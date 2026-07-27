@@ -15992,4 +15992,810 @@ class AppLocalizationsEn extends AppLocalizations {
   String subTrackerExportReady(String filename) {
     return '$filename is ready to share.';
   }
+
+  @override
+  String get adminAddSupportLink => 'Add link';
+
+  @override
+  String get adminAuthCallbackUrl => 'Callback URL';
+
+  @override
+  String get adminAuthClientId => 'Client ID';
+
+  @override
+  String get adminAuthClientSecret => 'Client secret';
+
+  @override
+  String get adminAuthProviderName => 'Provider name';
+
+  @override
+  String get adminBackupCronExpression => 'Cron expression';
+
+  @override
+  String get adminBackupCronHint => 'For example, 0 2 * * *';
+
+  @override
+  String get adminBackupExportConfirmBody =>
+      'Export all instance data to a backup file?';
+
+  @override
+  String get adminBackupScheduleLabel => 'Schedule name';
+
+  @override
+  String get adminBackupStrategyMerge => 'Merge';
+
+  @override
+  String get adminBackupStrategyReplace => 'Replace';
+
+  @override
+  String get adminBrandingIdentityDescription =>
+      'Choose the public name shown for this Hoomi instance.';
+
+  @override
+  String get adminBrandingIdentitySection => 'App identity';
+
+  @override
+  String get adminBrandingLinksDescription =>
+      'Provide secure links for support and privacy information.';
+
+  @override
+  String get adminBrandingLoadError => 'Branding settings could not be loaded.';
+
+  @override
+  String get adminBrandingLogoDescription =>
+      'Upload the image used to identify this instance.';
+
+  @override
+  String get adminBrandingLogoSection => 'Logo';
+
+  @override
+  String adminCollectionMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+      zero: 'No members',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminCollectionMembersEmpty => 'No members in this collection.';
+
+  @override
+  String get adminCollectionMembersLoadError =>
+      'Collection members could not be loaded.';
+
+  @override
+  String get adminCollectionsLoadError => 'Collections could not be loaded.';
+
+  @override
+  String get adminDefaultCurrency => 'Default currency';
+
+  @override
+  String get adminDefaultCurrencyHint => 'USD';
+
+  @override
+  String get adminDefaultTimezone => 'Default time zone';
+
+  @override
+  String get adminDefaultTimezoneHint => 'UTC';
+
+  @override
+  String get adminDeleteLogoBody =>
+      'The current instance logo will be removed.';
+
+  @override
+  String get adminDeleteLogoTitle => 'Delete logo?';
+
+  @override
+  String get adminDocumentationUrl => 'Documentation URL';
+
+  @override
+  String get adminGracePeriodHours => 'Grace period in hours';
+
+  @override
+  String get adminHelpLinksSection => 'Help links';
+
+  @override
+  String get adminInstanceFeaturesSection => 'Features';
+
+  @override
+  String get adminInstanceLimitsSection => 'Limits';
+
+  @override
+  String get adminInstanceLocalizationSection => 'Localization';
+
+  @override
+  String get adminInstanceRegistrationSection => 'Registration';
+
+  @override
+  String get adminInstanceSettingsLoadError =>
+      'Instance settings could not be loaded.';
+
+  @override
+  String get adminInstanceSettingsSaveError =>
+      'Instance settings could not be saved.';
+
+  @override
+  String get adminInstanceSettingsSaved => 'Instance settings saved.';
+
+  @override
+  String get adminInstanceSettingsTitle => 'Instance settings';
+
+  @override
+  String get adminInviteOnly => 'Invite only';
+
+  @override
+  String get adminLandingPageEnabled => 'Landing page enabled';
+
+  @override
+  String get adminLinkLabel => 'Label';
+
+  @override
+  String get adminLinkUrl => 'URL';
+
+  @override
+  String get adminMaxCollectionsPerUser => 'Maximum collections per user';
+
+  @override
+  String get adminMaxMembersPerCollection => 'Maximum members per collection';
+
+  @override
+  String get adminMcpAccessSettings => 'MCP access settings';
+
+  @override
+  String get adminMcpAccessSettingsDescription =>
+      'Configure the server-provided MCP options for this instance.';
+
+  @override
+  String get adminMcpConfigurationTitle => 'MCP configuration';
+
+  @override
+  String adminMemberEmailRole(String email, String role) {
+    return '$email · $role';
+  }
+
+  @override
+  String get adminNoConfigurableSettings =>
+      'No configurable settings are available.';
+
+  @override
+  String get adminOwnerRoleManagementEnabled => 'Owner role management enabled';
+
+  @override
+  String get adminRegistrationEnabled => 'Registration enabled';
+
+  @override
+  String get adminRemoveMemberAction => 'Remove member';
+
+  @override
+  String adminRemoveMemberBody(String name) {
+    return 'Remove $name from this collection?';
+  }
+
+  @override
+  String get adminRemoveMemberTitle => 'Remove member?';
+
+  @override
+  String get adminRemoveSupportLink => 'Remove link';
+
+  @override
+  String get adminReportBugUrl => 'Report bug URL';
+
+  @override
+  String get adminRequestFeatureUrl => 'Request feature URL';
+
+  @override
+  String get adminRequireTwoFactor => 'Require two-factor authentication';
+
+  @override
+  String get adminSelfSelectFreeTier => 'Allow users to select the free tier';
+
+  @override
+  String get adminStorageLimit => 'Storage limit';
+
+  @override
+  String get adminSubscriptionsEnabled => 'Subscriptions enabled';
+
+  @override
+  String get adminSupportIconCoffee => 'Coffee';
+
+  @override
+  String get adminSupportIconHeart => 'Heart';
+
+  @override
+  String get adminSupportIconLink => 'Link';
+
+  @override
+  String get adminSupportIconStar => 'Star';
+
+  @override
+  String get adminSupportLinksTitle => 'Support links';
+
+  @override
+  String get adminTierLimitsHint => 'Example: itemLimit 100, memberLimit 5';
+
+  @override
+  String get adminTierLimitsJsonError =>
+      'Invalid JSON. Check the entered limits.';
+
+  @override
+  String get adminTierLimitsObjectError => 'Limits must be a JSON object.';
+
+  @override
+  String get adminTiersLoadError => 'Subscription tiers could not be loaded.';
+
+  @override
+  String get adminUnblockOptionalReason => 'Optional reason';
+
+  @override
+  String get adminUserSubscriptionsLoadError =>
+      'User subscriptions could not be loaded.';
+
+  @override
+  String adminUsersSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count users selected',
+      one: '1 user selected',
+      zero: 'No users selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String apiKeyCreatedMetadata(String date, String lastUsed) {
+    return 'Created $date · $lastUsed';
+  }
+
+  @override
+  String get appearanceGeneralSection => 'General';
+
+  @override
+  String get comingSoonMessage => 'This feature is coming in a future update.';
+
+  @override
+  String get copyLinkTooltip => 'Copy link';
+
+  @override
+  String createdOn(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String get deleteInvitationAction => 'Delete invitation';
+
+  @override
+  String get deleteInvitationBody =>
+      'This invitation link will stop working immediately.';
+
+  @override
+  String get deleteInvitationTitle => 'Delete invitation?';
+
+  @override
+  String get deleteInvitationTooltip => 'Delete invitation';
+
+  @override
+  String get editProfileSectionDescription =>
+      'Update the name and email address associated with your account.';
+
+  @override
+  String get exportFailed => 'Export failed. Try again.';
+
+  @override
+  String get invalidEmailError => 'Enter a valid email address.';
+
+  @override
+  String get invitationLinkLabel => 'Invitation link';
+
+  @override
+  String get inviteRoleDefault => 'Use the default role';
+
+  @override
+  String get inviteRoleEditor => 'Editor';
+
+  @override
+  String get inviteRoleOwner => 'Owner';
+
+  @override
+  String get inviteRoleViewer => 'Viewer';
+
+  @override
+  String get invitesEmptyAction => 'Create an invitation to add someone.';
+
+  @override
+  String get invitesLoadError => 'Invitations could not be loaded.';
+
+  @override
+  String get mcpConfigSaveError => 'MCP configuration could not be saved.';
+
+  @override
+  String get memberDefaultRole => 'Member';
+
+  @override
+  String get nonNegativeIntegerError =>
+      'Enter a whole number that is zero or greater.';
+
+  @override
+  String get nonNegativeNumberError =>
+      'Enter a number that is zero or greater.';
+
+  @override
+  String get notificationLogAllStatuses => 'All statuses';
+
+  @override
+  String get notificationLogAllTopics => 'All topics';
+
+  @override
+  String get notificationLogClearAll => 'Clear all';
+
+  @override
+  String get notificationLogClearBody =>
+      'All notification history will be permanently deleted. This cannot be undone.';
+
+  @override
+  String get notificationLogClearHistory => 'Clear history';
+
+  @override
+  String get notificationLogClearTitle => 'Clear notification history?';
+
+  @override
+  String get notificationLogDeliveryFailed =>
+      'Delivery failed. Technical details are available in secure diagnostics.';
+
+  @override
+  String get notificationLogEmpty => 'No notification history';
+
+  @override
+  String get notificationLogEmptyBody =>
+      'Notifications sent to your configured notifiers will appear here.';
+
+  @override
+  String get notificationLogFailed => 'Failed';
+
+  @override
+  String get notificationLogLoadError =>
+      'Notification history could not be loaded.';
+
+  @override
+  String get notificationLogNoMatches => 'No matching entries';
+
+  @override
+  String get notificationLogNoMatchesBody =>
+      'Try a different topic or status filter.';
+
+  @override
+  String get notificationLogRetryError =>
+      'Failed notifications could not be retried.';
+
+  @override
+  String get notificationLogSent => 'Sent';
+
+  @override
+  String get notifierAppToken => 'App token';
+
+  @override
+  String get notifierBotToken => 'Bot token';
+
+  @override
+  String get notifierChannelId => 'Channel ID';
+
+  @override
+  String get notifierChatId => 'Chat ID';
+
+  @override
+  String get notifierChatIdHelp => 'User, group, or channel';
+
+  @override
+  String get notifierDiscordTokenHelp =>
+      'Copy this value from the Discord webhook URL.';
+
+  @override
+  String get notifierGenericUrlHelp =>
+      'Use the full Shoutrrr URL for your endpoint.';
+
+  @override
+  String get notifierHost => 'Host';
+
+  @override
+  String get notifierHostHelp => 'For example, gotify.example.com';
+
+  @override
+  String get notifierSlackWebhookHelp =>
+      'Paste the complete Slack webhook URL.';
+
+  @override
+  String get notifierSlackWebhookUrl => 'Slack webhook URL';
+
+  @override
+  String get notifierTelegramTokenHelp => 'Copy this value from BotFather.';
+
+  @override
+  String get notifierType => 'Type';
+
+  @override
+  String get notifierTypeDiscord => 'Discord';
+
+  @override
+  String get notifierTypeGeneric => 'Generic';
+
+  @override
+  String get notifierTypeGotify => 'Gotify';
+
+  @override
+  String get notifierTypeSlack => 'Slack';
+
+  @override
+  String get notifierTypeTelegram => 'Telegram';
+
+  @override
+  String get notifierWebhookToken => 'Webhook token';
+
+  @override
+  String get requiredFieldError => 'This field is required.';
+
+  @override
+  String get roleDeleteAction => 'Delete role';
+
+  @override
+  String roleDeleteBody(String name) {
+    return 'The role $name will be permanently deleted.';
+  }
+
+  @override
+  String get roleDeleteTitle => 'Delete role?';
+
+  @override
+  String get roleDeleteTooltip => 'Delete role';
+
+  @override
+  String get roleEditTooltip => 'Edit role';
+
+  @override
+  String roleMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+      zero: 'No members',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roleSystemLabel => 'System';
+
+  @override
+  String get securityRevokeSessionBody =>
+      'This device will be signed out of your account.';
+
+  @override
+  String securityRevokeSessionDeviceBody(String device) {
+    return 'This will sign out $device.';
+  }
+
+  @override
+  String get securityRevokeSessionTitle => 'Revoke session?';
+
+  @override
+  String get securityRevokeSessionTooltip => 'Revoke session';
+
+  @override
+  String get securitySessionRevoked => 'Session revoked.';
+
+  @override
+  String get shareCreateTitle => 'Create share link';
+
+  @override
+  String shareExpiresOn(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get shareExpiryHint => 'Select an optional expiry date.';
+
+  @override
+  String get shareNoExpiry => 'No expiry';
+
+  @override
+  String get shareRevokeAction => 'Revoke share';
+
+  @override
+  String get shareRevokeBody =>
+      'Anyone using this link will immediately lose access.';
+
+  @override
+  String get shareRevokeTitle => 'Revoke share link?';
+
+  @override
+  String get shareRevokeTooltip => 'Revoke share';
+
+  @override
+  String get sharesLoadError => 'Share links could not be loaded.';
+
+  @override
+  String get signOutConfirmationBody =>
+      'You will need to sign in again to access your account.';
+
+  @override
+  String get syncDiagnosticsSettingsSubtitle =>
+      'Review pending changes, attachments, and conflicts.';
+
+  @override
+  String get syncDiagnosticsTitle => 'Sync diagnostics';
+
+  @override
+  String get toolsBackupExportDescription =>
+      'Download all data as a backup file.';
+
+  @override
+  String get toolsBackupImportDescription => 'Restore data from a backup file.';
+
+  @override
+  String get toolsCsvExport => 'Export as CSV';
+
+  @override
+  String get toolsCsvExportDescription => 'Download items as a spreadsheet.';
+
+  @override
+  String get toolsCsvImport => 'Import from CSV';
+
+  @override
+  String get toolsCsvImportDescription => 'Upload a CSV file to add items.';
+
+  @override
+  String get toolsUtilityEnsureImportReferences => 'Ensure import references';
+
+  @override
+  String get toolsUtilityEnsureImportReferencesDescription =>
+      'Backfill missing import source identifiers.';
+
+  @override
+  String get validHttpsUrlError => 'Enter a valid HTTP or HTTPS URL.';
+
+  @override
+  String get syncDiagnosticsRefresh => 'Refresh';
+
+  @override
+  String get syncDiagnosticsOnline => 'Online';
+
+  @override
+  String get syncDiagnosticsOffline => 'Offline';
+
+  @override
+  String get syncDiagnosticsIdle => 'Idle';
+
+  @override
+  String get syncDiagnosticsPushing => 'Pushing changes';
+
+  @override
+  String get syncDiagnosticsPulling => 'Pulling updates';
+
+  @override
+  String get syncDiagnosticsError => 'Error';
+
+  @override
+  String get syncDiagnosticsLastSuccessful => 'Last successful sync';
+
+  @override
+  String get syncDiagnosticsNotSyncedYet => 'Not synced yet';
+
+  @override
+  String syncDiagnosticsLastSynced(String relativeTime) {
+    return 'Last synced $relativeTime';
+  }
+
+  @override
+  String get syncDiagnosticsLastError => 'Last error';
+
+  @override
+  String get syncDiagnosticsSyncNow => 'Sync now';
+
+  @override
+  String get syncDiagnosticsRetryFailed => 'Retry failed';
+
+  @override
+  String get syncDiagnosticsConnectionLost =>
+      'Connection lost. We’ll retry automatically.';
+
+  @override
+  String get syncDiagnosticsServerRejected =>
+      'The server rejected the change. We’ll retry automatically.';
+
+  @override
+  String get syncDiagnosticsRetryNextCycle =>
+      'Sync will retry on the next cycle.';
+
+  @override
+  String get syncDiagnosticsGenericError =>
+      'We couldn’t sync just now. Use Sync now to try again.';
+
+  @override
+  String get syncDiagnosticsChanges => 'Changes';
+
+  @override
+  String get syncDiagnosticsChangesEmpty => 'No changes are waiting to sync.';
+
+  @override
+  String get syncDiagnosticsAttachments => 'Attachments';
+
+  @override
+  String get syncDiagnosticsAttachmentsEmpty =>
+      'No attachments are waiting to upload.';
+
+  @override
+  String get syncDiagnosticsConflicts => 'Conflicts';
+
+  @override
+  String get syncDiagnosticsConflictsEmpty => 'No conflicts need review.';
+
+  @override
+  String get syncDiagnosticsModules => 'Modules';
+
+  @override
+  String get syncDiagnosticsModulesEmpty => 'No cached data yet.';
+
+  @override
+  String get syncDiagnosticsRetry => 'Retry';
+
+  @override
+  String get syncDiagnosticsMarkReviewed => 'Mark as reviewed';
+
+  @override
+  String syncDiagnosticsAttachmentsUploading(int completed, int total) {
+    return 'Uploading $completed of $total attachments';
+  }
+
+  @override
+  String syncDiagnosticsAttachmentsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attachments waiting',
+      one: '1 attachment waiting',
+      zero: 'No attachments waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsAttachmentsFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attachments failed',
+      one: '1 attachment failed',
+      zero: 'No failed attachments',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncDiagnosticsCreate => 'Create';
+
+  @override
+  String get syncDiagnosticsUpdate => 'Update';
+
+  @override
+  String get syncDiagnosticsDelete => 'Delete';
+
+  @override
+  String syncDiagnosticsMutation(String operation, String entity) {
+    return '$operation $entity';
+  }
+
+  @override
+  String syncDiagnosticsQueued(String relativeTime) {
+    return 'Queued $relativeTime';
+  }
+
+  @override
+  String syncDiagnosticsFailedAttempts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Failed after $count attempts',
+      one: 'Failed after 1 attempt',
+      zero: 'Failed before the first retry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsConflictResolved(String entity, String kind) {
+    return '$entity conflict resolved ($kind)';
+  }
+
+  @override
+  String syncDiagnosticsConflictWinner(String relativeTime, String winner) {
+    return 'Resolved $relativeTime · $winner won';
+  }
+
+  @override
+  String get syncDiagnosticsEntityItem => 'Item';
+
+  @override
+  String get syncDiagnosticsEntitySpoolUse => 'Spool use';
+
+  @override
+  String get syncDiagnosticsEntitySpoolWeight => 'Spool weight';
+
+  @override
+  String get syncDiagnosticsEntityMeterReading => 'Meter reading';
+
+  @override
+  String get syncDiagnosticsEntityMaintenance => 'Maintenance';
+
+  @override
+  String get syncDiagnosticsEntityRecipe => 'Recipe';
+
+  @override
+  String get syncDiagnosticsEntityTemplate => 'Template';
+
+  @override
+  String get syncDiagnosticsConflictServerNewer => 'server newer';
+
+  @override
+  String get syncDiagnosticsConflictLocalNewer => 'local newer';
+
+  @override
+  String get syncDiagnosticsConflictServerRemoved => 'server removed';
+
+  @override
+  String get syncDiagnosticsConflictLocalRemoved => 'local removed';
+
+  @override
+  String get syncDiagnosticsConflictMerged => 'merged';
+
+  @override
+  String get syncDiagnosticsJustNow => 'just now';
+
+  @override
+  String syncDiagnosticsMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifierTestAction => 'Test notifier';
+
+  @override
+  String get notifierIsInactive => 'Inactive';
+
+  @override
+  String get adminSupportIconGithub => 'GitHub';
+
+  @override
+  String get adminSupportIconPaypal => 'PayPal';
 }

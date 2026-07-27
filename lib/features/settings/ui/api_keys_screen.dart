@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
-import '../../../core/logging/logs.dart';
 import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../controllers/api_keys_controller.dart';
@@ -12,7 +14,12 @@ import '../models/settings_models.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class ApiKeysScreen extends ConsumerStatefulWidget {
-  const ApiKeysScreen({super.key});
+  const ApiKeysScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<ApiKeysScreen> createState() => _ApiKeysScreenState();
@@ -27,6 +34,9 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
     final canWrite = user?.can('api-keys:write') ?? false;
 
     return ResponsiveScaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+      // When optional app bar support is enabled, keep this page title and
+      // create action single-source.
       appBar: AppBar(title: Text(l10n.apiKeyScreenTitle)),
       floatingActionButton: canWrite
           ? FloatingActionButton.extended(
@@ -54,33 +64,25 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
               TextButton(
                 onPressed: () =>
                     ref.read(apiKeysControllerProvider.notifier).load(),
-                child: const Text('Retry'),
+                child: Text(l10n.retry),
               ),
             ],
           ),
         ),
         data: (keys) => keys.isEmpty
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(HoomiSpacing.lg),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.key_off_outlined, size: 48),
-                      const SizedBox(height: HoomiSpacing.md),
-                      Text(
-                        l10n.apiKeyEmptyTitle,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      Text(
-                        l10n.apiKeyEmptyBody,
-                        style: Theme.of(context).textTheme.bodySmall,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                ),
+            ? EmptyStateView(
+                icon: Icons.key_off_outlined,
+                title: l10n.apiKeyEmptyTitle,
+                subtitle: l10n.apiKeyEmptyBody,
+                action: canWrite
+                    ? FilledButton.icon(
+                        onPressed: state.isSubmitting
+                            ? null
+                            : () => _showCreateDialog(context),
+                        icon: const Icon(Icons.add),
+                        label: Text(l10n.apiKeyCreate),
+                      )
+                    : null,
               )
             : ListView.builder(
                 itemCount: keys.length,
@@ -127,8 +129,9 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
       ),
     );
 
-    if (confirmed != true || !context.mounted) return;
     final name = nameController.text.trim();
+    nameController.dispose();
+    if (confirmed != true || !context.mounted) return;
     if (name.isEmpty) {
       ScaffoldMessenger.of(
         context,
@@ -198,37 +201,20 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
 
   Future<void> _confirmDelete(BuildContext context, ApiKey key) async {
     final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
+    await showModalBottomSheet<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.apiKeyDeleteTitle),
-        content: Text(l10n.apiKeyDeleteBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            style: TextButton.styleFrom(
-              foregroundColor: Theme.of(ctx).colorScheme.error,
-            ),
-            child: Text(l10n.apiKeyDeleteConfirm),
-          ),
-        ],
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.key_off_outlined,
+        title: l10n.apiKeyDeleteTitle,
+        description: l10n.apiKeyDeleteBody,
+        destructiveLabel: l10n.apiKeyDeleteConfirm,
+        keepLabel: l10n.cancel,
+        onConfirm: () =>
+            ref.read(apiKeysControllerProvider.notifier).deleteKey(key.id),
       ),
     );
-    if (confirmed != true || !context.mounted) return;
-    try {
-      await ref.read(apiKeysControllerProvider.notifier).deleteKey(key.id);
-    } catch (e) {
-      printLog('[ApiKeysScreen] _confirmDelete: $e');
-      if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.apiKeyDeleteError)));
-      }
-    }
   }
 }
 
@@ -250,14 +236,17 @@ class _ApiKeyTile extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     final lastUsedText = apiKey.lastUsedAt != null
-        ? l10n.apiKeyLastUsed(_formatDate(apiKey.lastUsedAt!))
+        ? l10n.apiKeyLastUsed(_formatDate(context, apiKey.lastUsedAt!))
         : l10n.apiKeyLastUsedNever;
 
     return ListTile(
       leading: Icon(Icons.key_outlined, color: colorScheme.onSurfaceVariant),
       title: Text(apiKey.name, style: textTheme.bodyLarge),
       subtitle: Text(
-        'Created ${_formatDate(apiKey.createdAt)} · $lastUsedText',
+        l10n.apiKeyCreatedMetadata(
+          _formatDate(context, apiKey.createdAt),
+          lastUsedText,
+        ),
         style: textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurfaceVariant,
         ),
@@ -277,7 +266,7 @@ class _ApiKeyTile extends StatelessWidget {
     );
   }
 
-  String _formatDate(DateTime date) {
-    return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
-  }
+  String _formatDate(BuildContext context, DateTime date) => DateFormat.yMMMd(
+    Localizations.localeOf(context).toLanguageTag(),
+  ).format(date);
 }

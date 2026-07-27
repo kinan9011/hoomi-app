@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/security_repository.dart';
 import '../../models/security_models.dart';
 
@@ -28,46 +31,45 @@ class _SecuritySessionsSectionState
   }
 
   Future<void> _revokeSession(UserSession session) async {
-    final confirmed = await showDialog<bool>(
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Revoke session?'),
-        content: Text(
-          'This will sign out the device: '
-          '${session.deviceLabel ?? 'Unknown device'}',
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.logout,
+        title: l10n.securityRevokeSessionTitle,
+        description: l10n.securityRevokeSessionDeviceBody(
+          session.deviceLabel ?? l10n.securityUnknownDevice,
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            style: TextButton.styleFrom(
-              foregroundColor: Theme.of(ctx).colorScheme.error,
-            ),
-            child: const Text('Revoke'),
-          ),
-        ],
+        destructiveLabel: l10n.securityRevoke,
+        keepLabel: l10n.cancel,
+        onConfirm: () async {
+          await ref.read(securityRepositoryProvider).revokeSession(session.id);
+          if (!mounted) return;
+          setState(() {
+            _sessionsFuture = ref
+                .read(securityRepositoryProvider)
+                .fetchSessions();
+          });
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.securitySessionRevoked)));
+        },
       ),
     );
-    if (confirmed != true || !mounted) return;
-    await ref.read(securityRepositoryProvider).revokeSession(session.id);
-    if (!mounted) return;
-    setState(() {
-      _sessionsFuture = ref.read(securityRepositoryProvider).fetchSessions();
-    });
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Session revoked')));
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     return ExpansionTile(
       leading: const Icon(Icons.devices_outlined),
-      title: Text('Active Sessions', style: theme.textTheme.titleMedium),
+      title: Text(
+        l10n.securityActiveSessions,
+        style: theme.textTheme.titleMedium,
+      ),
       onExpansionChanged: _onExpansionChanged,
       children: [
         if (!_expanded)
@@ -86,7 +88,7 @@ class _SecuritySessionsSectionState
                 return Padding(
                   padding: const EdgeInsets.all(HoomiSpacing.md),
                   child: Text(
-                    'Failed to load sessions',
+                    l10n.securityFailedToLoadSessions,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.error,
                     ),
@@ -95,9 +97,9 @@ class _SecuritySessionsSectionState
               }
               final sessions = snapshot.data ?? [];
               if (sessions.isEmpty) {
-                return const Padding(
+                return Padding(
                   padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: Center(child: Text('No active sessions')),
+                  child: Center(child: Text(l10n.securityNoActiveSessions)),
                 );
               }
               return Column(
@@ -126,9 +128,10 @@ class _SessionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final label = session.deviceLabel ?? 'Unknown device';
+    final l10n = AppLocalizations.of(context)!;
+    final label = session.deviceLabel ?? l10n.securityUnknownDevice;
     final expires = session.expiresAt != null
-        ? 'Expires ${_formatDate(session.expiresAt!)}'
+        ? l10n.securitySessionExpires(_formatDate(context, session.expiresAt!))
         : session.ipAddress.isNotEmpty
         ? session.ipAddress
         : '';
@@ -139,17 +142,18 @@ class _SessionTile extends StatelessWidget {
       subtitle: expires.isNotEmpty ? Text(expires) : null,
       trailing: session.isCurrent
           ? Chip(
-              label: const Text('This device'),
+              label: Text(l10n.securityThisDevice),
               visualDensity: VisualDensity.compact,
             )
           : IconButton(
               icon: Icon(Icons.logout, color: theme.colorScheme.error),
-              tooltip: 'Revoke session',
+              tooltip: l10n.securityRevokeSessionTooltip,
               onPressed: onRevoke,
             ),
     );
   }
 
-  String _formatDate(DateTime dt) =>
-      '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+  String _formatDate(BuildContext context, DateTime dt) => DateFormat.yMMMd(
+    Localizations.localeOf(context).toLanguageTag(),
+  ).format(dt);
 }

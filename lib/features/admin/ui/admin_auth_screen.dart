@@ -11,7 +11,12 @@ import 'widgets/auth_provider_dialog.dart';
 import 'widgets/auth_provider_list_tile.dart';
 
 class AdminAuthScreen extends ConsumerWidget {
-  const AdminAuthScreen({super.key});
+  const AdminAuthScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -19,6 +24,7 @@ class AdminAuthScreen extends ConsumerWidget {
     final state = ref.watch(authProvidersControllerProvider);
 
     return Scaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.add),
         label: Text(l10n.adminAuthAddProvider),

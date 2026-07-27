@@ -12,7 +12,12 @@ import 'widgets/role_list_tile.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class RolesScreen extends ConsumerWidget {
-  const RolesScreen({super.key});
+  const RolesScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,6 +30,7 @@ class RolesScreen extends ConsumerWidget {
     final canManageRoles = user?.can('roles:manage') ?? false;
 
     return ResponsiveScaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.rolesTitle)),
       floatingActionButton: canManageRoles
           ? FloatingActionButton(

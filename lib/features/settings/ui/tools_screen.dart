@@ -17,7 +17,12 @@ import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/tools_controller.dart';
 
 class ToolsScreen extends ConsumerWidget {
-  const ToolsScreen({super.key});
+  const ToolsScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,16 +30,19 @@ class ToolsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
 
     Widget sectionHeader(String label) => Padding(
-      padding: const EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        0,
         HoomiSpacing.lg,
-        HoomiSpacing.md,
+        0,
         HoomiSpacing.sm,
       ),
       child: SectionHeader(label: label),
     );
 
     return ResponsiveScaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
+      // When optional app bar support is enabled, keep this page title and
+      // its actions single-source.
       appBar: AppBar(title: Text(l10n.toolsTile)),
       body: ListView(
         padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -43,91 +51,121 @@ class ToolsScreen extends ConsumerWidget {
             AuthErrorBanner(message: state.sectionError!),
 
           // Section: CSV Import / Export
-          sectionHeader('CSV Import / Export'),
+          sectionHeader(l10n.toolsSectionCsv),
           SettingsCard(
             children: [
               SettingsTile(
                 icon: Icons.upload_file_outlined,
-                title: 'Export as CSV',
-                subtitle: 'Download items as a spreadsheet',
-                onTap: state.isSubmitting ? null : () => _onExportCsv(context, ref),
+                title: l10n.toolsCsvExport,
+                subtitle: l10n.toolsCsvExportDescription,
+                onTap: state.isSubmitting
+                    ? null
+                    : () => _onExportCsv(context, ref),
               ),
               SettingsTile(
                 icon: Icons.download_outlined,
-                title: 'Import from CSV',
-                subtitle: 'Upload a CSV to add items',
-                onTap: state.isSubmitting ? null : () => _onImportCsv(context, ref),
+                title: l10n.toolsCsvImport,
+                subtitle: l10n.toolsCsvImportDescription,
+                onTap: state.isSubmitting
+                    ? null
+                    : () => _onImportCsv(context, ref),
               ),
             ],
           ),
 
           // Section: Backup
-          sectionHeader('Backup'),
+          sectionHeader(l10n.toolsSectionBackup),
           SettingsCard(
             children: [
               SettingsTile(
                 icon: Icons.backup_outlined,
-                title: 'Export Full Backup',
-                subtitle: 'Download all data as a backup file',
-                onTap: state.isSubmitting ? null : () => _onExportBackup(context, ref),
+                title: l10n.toolsBackupExport,
+                subtitle: l10n.toolsBackupExportDescription,
+                onTap: state.isSubmitting
+                    ? null
+                    : () => _onExportBackup(context, ref),
               ),
               SettingsTile(
                 icon: Icons.restore_outlined,
-                title: 'Import Backup',
-                subtitle: 'Restore from a backup file',
-                onTap: state.isSubmitting ? null : () => _onImportBackup(context, ref),
+                title: l10n.toolsBackupImport,
+                subtitle: l10n.toolsBackupImportDescription,
+                onTap: state.isSubmitting
+                    ? null
+                    : () => _onImportBackup(context, ref),
               ),
             ],
           ),
 
           // Section: Utilities
-          sectionHeader('Utilities'),
+          sectionHeader(l10n.toolsSectionUtilities),
           SettingsCard(
             children: [
               SettingsTile(
                 icon: Icons.tag_outlined,
-                title: 'Ensure Asset IDs',
-                trailing: state.isSubmitting ? const CircularProgressIndicator() : null,
-                onTap: state.isSubmitting ? null : () => _onEnsureAssetIds(context, ref),
+                title: l10n.toolsUtilityEnsureAssetIds,
+                trailing: state.isSubmitting
+                    ? const CircularProgressIndicator()
+                    : null,
+                onTap: state.isSubmitting
+                    ? null
+                    : () => _onEnsureAssetIds(context, ref),
               ),
               SettingsTile(
                 icon: Icons.photo_outlined,
-                title: 'Set Primary Photos',
-                trailing: state.isSubmitting ? const CircularProgressIndicator() : null,
-                onTap: state.isSubmitting ? null : () => _onSetPrimaryPhotos(context, ref),
+                title: l10n.toolsUtilitySetPrimaryPhotos,
+                trailing: state.isSubmitting
+                    ? const CircularProgressIndicator()
+                    : null,
+                onTap: state.isSubmitting
+                    ? null
+                    : () => _onSetPrimaryPhotos(context, ref),
               ),
               SettingsTile(
                 icon: Icons.image_outlined,
-                title: 'Create Missing Thumbnails',
-                trailing: state.isSubmitting ? const CircularProgressIndicator() : null,
-                onTap: state.isSubmitting ? null : () => _onCreateMissingThumbnails(context, ref),
+                title: l10n.toolsUtilityCreateThumbnails,
+                trailing: state.isSubmitting
+                    ? const CircularProgressIndicator()
+                    : null,
+                onTap: state.isSubmitting
+                    ? null
+                    : () => _onCreateMissingThumbnails(context, ref),
               ),
               SettingsTile(
                 icon: Icons.schedule_outlined,
-                title: 'Zero Item Time Fields',
-                trailing: state.isSubmitting ? const CircularProgressIndicator() : null,
-                onTap: state.isSubmitting ? null : () => _onZeroItemTimeFields(context, ref),
+                title: l10n.toolsUtilityZeroDatetimes,
+                trailing: state.isSubmitting
+                    ? const CircularProgressIndicator()
+                    : null,
+                onTap: state.isSubmitting
+                    ? null
+                    : () => _onZeroItemTimeFields(context, ref),
               ),
               SettingsTile(
                 icon: Icons.numbers_outlined,
-                title: 'Ensure Import References',
-                subtitle: 'Backfill missing import source IDs',
-                trailing: state.isSubmitting ? const CircularProgressIndicator() : null,
-                onTap: state.isSubmitting ? null : () => _onEnsureImportRefs(context, ref),
+                title: l10n.toolsUtilityEnsureImportReferences,
+                subtitle: l10n.toolsUtilityEnsureImportReferencesDescription,
+                trailing: state.isSubmitting
+                    ? const CircularProgressIndicator()
+                    : null,
+                onTap: state.isSubmitting
+                    ? null
+                    : () => _onEnsureImportRefs(context, ref),
               ),
             ],
           ),
 
           // Section: Danger Zone
-          sectionHeader('Danger Zone'),
+          sectionHeader(l10n.toolsSectionDangerZone),
           SettingsCard(
             children: [
               SettingsTile(
                 icon: Icons.delete_forever_outlined,
-                title: 'Wipe Inventory',
-                subtitle: 'Permanently delete all items',
+                title: l10n.toolsWipeTitle,
+                subtitle: l10n.toolsWipeBody,
                 isDestructive: true,
-                onTap: state.isSubmitting ? null : () => _onWipeInventory(context, ref),
+                onTap: state.isSubmitting
+                    ? null
+                    : () => _onWipeInventory(context, ref),
               ),
             ],
           ),
@@ -160,9 +198,9 @@ class ToolsScreen extends ConsumerWidget {
     } catch (e) {
       printLog('[ToolsScreen] _onExportCsv: $e');
       if (!context.mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Export failed.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.exportFailed)),
+      );
     } finally {
       await tempFile?.delete().catchError((_) => File(''));
     }
@@ -268,7 +306,9 @@ class ToolsScreen extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(ok ? l10n.toolsBackupImportSuccess : l10n.toolsImportFailed),
+        content: Text(
+          ok ? l10n.toolsBackupImportSuccess : l10n.toolsImportFailed,
+        ),
       ),
     );
   }
@@ -279,9 +319,11 @@ class ToolsScreen extends ConsumerWidget {
         .read(toolsControllerProvider.notifier)
         .runEnsureAssetIds();
     if (!context.mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(ok ? l10n.toolsOperationDone : l10n.toolsOperationFailed)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(ok ? l10n.toolsOperationDone : l10n.toolsOperationFailed),
+      ),
+    );
   }
 
   Future<void> _onSetPrimaryPhotos(BuildContext context, WidgetRef ref) async {
@@ -290,9 +332,11 @@ class ToolsScreen extends ConsumerWidget {
         .read(toolsControllerProvider.notifier)
         .runSetPrimaryPhotos();
     if (!context.mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(ok ? l10n.toolsOperationDone : l10n.toolsOperationFailed)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(ok ? l10n.toolsOperationDone : l10n.toolsOperationFailed),
+      ),
+    );
   }
 
   Future<void> _onCreateMissingThumbnails(
@@ -304,9 +348,11 @@ class ToolsScreen extends ConsumerWidget {
         .read(toolsControllerProvider.notifier)
         .runCreateMissingThumbnails();
     if (!context.mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(ok ? l10n.toolsOperationDone : l10n.toolsOperationFailed)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(ok ? l10n.toolsOperationDone : l10n.toolsOperationFailed),
+      ),
+    );
   }
 
   Future<void> _onZeroItemTimeFields(
@@ -318,9 +364,11 @@ class ToolsScreen extends ConsumerWidget {
         .read(toolsControllerProvider.notifier)
         .runZeroItemTimeFields();
     if (!context.mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(ok ? l10n.toolsOperationDone : l10n.toolsOperationFailed)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(ok ? l10n.toolsOperationDone : l10n.toolsOperationFailed),
+      ),
+    );
   }
 
   Future<void> _onEnsureImportRefs(BuildContext context, WidgetRef ref) async {
@@ -329,9 +377,11 @@ class ToolsScreen extends ConsumerWidget {
         .read(toolsControllerProvider.notifier)
         .runEnsureImportRefs();
     if (!context.mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(ok ? l10n.toolsOperationDone : l10n.toolsOperationFailed)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(ok ? l10n.toolsOperationDone : l10n.toolsOperationFailed),
+      ),
+    );
   }
 
   Future<void> _onWipeInventory(BuildContext context, WidgetRef ref) async {
@@ -348,7 +398,9 @@ class ToolsScreen extends ConsumerWidget {
         .wipeInventory('DELETE');
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(ok ? l10n.toolsWipeInventory : l10n.toolsWipeFailed)),
+      SnackBar(
+        content: Text(ok ? l10n.toolsWipeInventory : l10n.toolsWipeFailed),
+      ),
     );
   }
 }
@@ -436,7 +488,7 @@ class _ImportStrategySheetState extends State<_ImportStrategySheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     final options = [
       ('merge', l10n.toolsImportStrategyMerge),
       ('replace', l10n.toolsImportStrategyReplace),
@@ -490,18 +542,17 @@ class _WipeConfirmDialogState extends State<_WipeConfirmDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
-      title: const Text('Wipe Inventory'),
+      title: Text(l10n.toolsWipeTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(
-            'This will permanently delete ALL items. Type DELETE to confirm.',
-          ),
+          Text(l10n.toolsWipeBody),
           const SizedBox(height: 12),
           TextField(
             controller: _ctrl,
-            decoration: const InputDecoration(labelText: 'Type DELETE'),
+            decoration: InputDecoration(labelText: l10n.toolsWipeConfirmLabel),
             onChanged: (_) => setState(() {}),
           ),
         ],
@@ -509,7 +560,7 @@ class _WipeConfirmDialogState extends State<_WipeConfirmDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           onPressed: _ctrl.text == 'DELETE'
@@ -518,7 +569,7 @@ class _WipeConfirmDialogState extends State<_WipeConfirmDialog> {
           style: FilledButton.styleFrom(
             backgroundColor: Theme.of(context).colorScheme.error,
           ),
-          child: const Text('Wipe'),
+          child: Text(l10n.toolsWipeConfirm),
         ),
       ],
     );

@@ -5,12 +5,19 @@ import 'package:go_router/go_router.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 
 class AdminShell extends ConsumerWidget {
-  const AdminShell({super.key, required this.child});
+  const AdminShell({
+    super.key,
+    required this.child,
+    // this.showAppBar = true,
+  });
 
   final Widget child;
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -110,22 +117,20 @@ class AdminShell extends ConsumerWidget {
         selectedIcon: const Icon(Icons.view_module),
         label: Text(l10n.adminModulesTitle),
       ),
-      const NavigationRailDestination(
-        icon: Icon(Icons.link_outlined),
-        selectedIcon: Icon(Icons.link),
-        label: Text(
-          'Support Links',
-        ), // TODO: add l10n key adminSupportLinksTitle
+      NavigationRailDestination(
+        icon: const Icon(Icons.link_outlined),
+        selectedIcon: const Icon(Icons.link),
+        label: Text(l10n.adminSupportLinksTitle),
       ),
-      const NavigationRailDestination(
-        icon: Icon(Icons.settings_outlined),
-        selectedIcon: Icon(Icons.settings),
-        label: Text('Instance Settings'),
+      NavigationRailDestination(
+        icon: const Icon(Icons.settings_outlined),
+        selectedIcon: const Icon(Icons.settings),
+        label: Text(l10n.adminInstanceSettingsTitle),
       ),
-      const NavigationRailDestination(
-        icon: Icon(Icons.smart_toy_outlined),
-        selectedIcon: Icon(Icons.smart_toy),
-        label: Text('MCP Configuration'),
+      NavigationRailDestination(
+        icon: const Icon(Icons.smart_toy_outlined),
+        selectedIcon: const Icon(Icons.smart_toy),
+        label: Text(l10n.adminMcpConfigurationTitle),
       ),
     ];
 
@@ -219,9 +224,7 @@ class AdminShell extends ConsumerWidget {
       ),
       ListTile(
         leading: Icon(selectedIndex == 10 ? Icons.link : Icons.link_outlined),
-        title: const Text(
-          'Support Links',
-        ), // TODO: add l10n key adminSupportLinksTitle
+        title: Text(l10n.adminSupportLinksTitle),
         selected: selectedIndex == 10,
         onTap: () => context.go(Routes.adminSupportLinks_),
       ),
@@ -229,7 +232,7 @@ class AdminShell extends ConsumerWidget {
         leading: Icon(
           selectedIndex == 11 ? Icons.settings : Icons.settings_outlined,
         ),
-        title: const Text('Instance Settings'),
+        title: Text(l10n.adminInstanceSettingsTitle),
         selected: selectedIndex == 11,
         onTap: () => context.go(Routes.adminInstanceSettings_),
       ),
@@ -237,7 +240,7 @@ class AdminShell extends ConsumerWidget {
         leading: Icon(
           selectedIndex == 12 ? Icons.smart_toy : Icons.smart_toy_outlined,
         ),
-        title: const Text('MCP Configuration'),
+        title: Text(l10n.adminMcpConfigurationTitle),
         selected: selectedIndex == 12,
         onTap: () => context.go(Routes.adminMcpConfig_),
       ),
@@ -245,6 +248,9 @@ class AdminShell extends ConsumerWidget {
 
     return switch (breakpoint) {
       LayoutBreakpoint.compact => Scaffold(
+        // appBar: showAppBar ? _buildAppBar(context) : null,
+        // When optional app bar support is enabled, keep this shell header as
+        // the single source for navigation and the admin title.
         appBar: AppBar(
           title: Text(l10n.adminPanelTitle),
           leading: IconButton(
@@ -263,9 +269,14 @@ class AdminShell extends ConsumerWidget {
         drawer: Drawer(
           child: SafeArea(child: ListView(children: drawerItems)),
         ),
-        body: child,
+        body: HoomiFoldAwarePane(
+          child: HoomiOneUiResponsiveContent(child: child),
+        ),
       ),
       _ => Scaffold(
+        // appBar: showAppBar ? _buildAppBar(context) : null,
+        // When optional app bar support is enabled, keep this shell header as
+        // the single source for navigation and the admin title.
         appBar: AppBar(
           title: Text(l10n.adminPanelTitle),
           leading: IconButton(
@@ -282,7 +293,11 @@ class AdminShell extends ConsumerWidget {
               labelType: NavigationRailLabelType.all,
             ),
             const VerticalDivider(width: 1),
-            Expanded(child: child),
+            Expanded(
+              child: HoomiFoldAwarePane(
+                child: HoomiOneUiResponsiveContent(child: child),
+              ),
+            ),
           ],
         ),
       ),

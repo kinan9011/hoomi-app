@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../core/widgets/one_ui.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../data/security_controller.dart';
@@ -13,7 +16,12 @@ import 'widgets/security_totp_section.dart';
 import 'widgets/security_webauthn_section.dart';
 
 class SecurityScreen extends ConsumerStatefulWidget {
-  const SecurityScreen({super.key});
+  const SecurityScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<SecurityScreen> createState() => _SecurityScreenState();
@@ -26,40 +34,37 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
     final state = ref.watch(securityControllerProvider);
     final notifier = ref.read(securityControllerProvider.notifier);
 
-    return Scaffold(
+    return ResponsiveScaffold(
+      maxContentWidth: HoomiOneUi.detailMaxContentWidth,
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+      // When optional app bar support is enabled, keep this title and
+      // navigation action single-source.
       appBar: AppBar(title: Text(l10n.securityTitle)),
       body: RefreshIndicator(
         onRefresh: () async {
           await notifier.load();
         },
-        child: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 600),
-              child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (state.sectionError != null)
-                      AuthErrorBanner(message: state.sectionError!),
-                    const SecurityTotpSection(),
-                    const SizedBox(height: HoomiSpacing.lg),
-                    const SecurityWebAuthnSection(),
-                    const SizedBox(height: HoomiSpacing.lg),
-                    const SecurityAuthLinksSection(),
-                    const SizedBox(height: HoomiSpacing.lg),
-                    _SessionsExpansionTile(notifier: notifier, state: state),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    _SecurityEventsExpansionTile(notifier: notifier, state: state),
-                    const SizedBox(height: HoomiSpacing.lg),
-                    const SecurityDangerZone(),
-                    const SizedBox(height: HoomiSpacing.xl),
-                  ],
-                ),
-              ),
-            ),
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (state.sectionError != null)
+                AuthErrorBanner(message: state.sectionError!),
+              const SecurityTotpSection(),
+              const SizedBox(height: HoomiSpacing.lg),
+              const SecurityWebAuthnSection(),
+              const SizedBox(height: HoomiSpacing.lg),
+              const SecurityAuthLinksSection(),
+              const SizedBox(height: HoomiSpacing.lg),
+              _SessionsExpansionTile(notifier: notifier, state: state),
+              const SizedBox(height: HoomiSpacing.sm),
+              _SecurityEventsExpansionTile(notifier: notifier, state: state),
+              const SizedBox(height: HoomiSpacing.lg),
+              const SecurityDangerZone(),
+              const SizedBox(height: HoomiSpacing.xl),
+            ],
           ),
         ),
       ),
@@ -155,7 +160,9 @@ class _SessionTile extends StatelessWidget {
         (session.deviceLabel?.isNotEmpty == true
             ? session.deviceLabel!
             : null) ??
-        (session.userAgent.isNotEmpty ? session.userAgent : l10n.securityUnknownDevice);
+        (session.userAgent.isNotEmpty
+            ? session.userAgent
+            : l10n.securityUnknownDevice);
     return ListTile(
       leading: Icon(
         session.isCurrent ? Icons.phone_android : Icons.devices_other,
@@ -175,12 +182,31 @@ class _SessionTile extends StatelessWidget {
       trailing: session.isCurrent
           ? null
           : TextButton(
-              onPressed: () => notifier.revokeSession(session.id),
+              onPressed: () => _confirmRevoke(context),
               style: TextButton.styleFrom(
                 foregroundColor: theme.colorScheme.error,
               ),
               child: Text(l10n.securityRevoke),
             ),
+    );
+  }
+
+  Future<void> _confirmRevoke(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheetContext) => ConfirmDeleteSheet(
+        icon: Icons.logout,
+        title: l10n.securityRevokeSessionTitle,
+        description: l10n.securityRevokeSessionBody,
+        destructiveLabel: l10n.securityRevoke,
+        keepLabel: l10n.cancel,
+        onConfirm: () async {
+          await notifier.revokeSession(session.id);
+        },
+      ),
     );
   }
 }

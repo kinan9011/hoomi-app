@@ -11098,5 +11098,360 @@
   "subTrackerExportReady": "{filename} is ready to share.",
   "@subTrackerExportReady": {
     "placeholders": {"filename": {"type": "String"}}
-  }
+  },
+  "adminAddSupportLink": "Add link",
+  "adminAuthCallbackUrl": "Callback URL",
+  "adminAuthClientId": "Client ID",
+  "adminAuthClientSecret": "Client secret",
+  "adminAuthProviderName": "Provider name",
+  "adminBackupCronExpression": "Cron expression",
+  "adminBackupCronHint": "For example, 0 2 * * *",
+  "adminBackupExportConfirmBody": "Export all instance data to a backup file?",
+  "adminBackupScheduleLabel": "Schedule name",
+  "adminBackupStrategyMerge": "Merge",
+  "adminBackupStrategyReplace": "Replace",
+  "adminBrandingIdentityDescription": "Choose the public name shown for this Hoomi instance.",
+  "adminBrandingIdentitySection": "App identity",
+  "adminBrandingLinksDescription": "Provide secure links for support and privacy information.",
+  "adminBrandingLoadError": "Branding settings could not be loaded.",
+  "adminBrandingLogoDescription": "Upload the image used to identify this instance.",
+  "adminBrandingLogoSection": "Logo",
+  "adminCollectionMemberCount": "{count, plural, =0{No members} =1{1 member} other{{count} members}}",
+  "@adminCollectionMemberCount": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "adminCollectionMembersEmpty": "No members in this collection.",
+  "adminCollectionMembersLoadError": "Collection members could not be loaded.",
+  "adminCollectionsLoadError": "Collections could not be loaded.",
+  "adminDefaultCurrency": "Default currency",
+  "adminDefaultCurrencyHint": "USD",
+  "adminDefaultTimezone": "Default time zone",
+  "adminDefaultTimezoneHint": "UTC",
+  "adminDeleteLogoBody": "The current instance logo will be removed.",
+  "adminDeleteLogoTitle": "Delete logo?",
+  "adminDocumentationUrl": "Documentation URL",
+  "adminGracePeriodHours": "Grace period in hours",
+  "adminHelpLinksSection": "Help links",
+  "adminInstanceFeaturesSection": "Features",
+  "adminInstanceLimitsSection": "Limits",
+  "adminInstanceLocalizationSection": "Localization",
+  "adminInstanceRegistrationSection": "Registration",
+  "adminInstanceSettingsLoadError": "Instance settings could not be loaded.",
+  "adminInstanceSettingsSaveError": "Instance settings could not be saved.",
+  "adminInstanceSettingsSaved": "Instance settings saved.",
+  "adminInstanceSettingsTitle": "Instance settings",
+  "adminInviteOnly": "Invite only",
+  "adminLandingPageEnabled": "Landing page enabled",
+  "adminLinkLabel": "Label",
+  "adminLinkUrl": "URL",
+  "adminMaxCollectionsPerUser": "Maximum collections per user",
+  "adminMaxMembersPerCollection": "Maximum members per collection",
+  "adminMcpAccessSettings": "MCP access settings",
+  "adminMcpAccessSettingsDescription": "Configure the server-provided MCP options for this instance.",
+  "adminMcpConfigurationTitle": "MCP configuration",
+  "adminMemberEmailRole": "{email} · {role}",
+  "@adminMemberEmailRole": {
+    "placeholders": {
+      "email": {"type": "String"},
+      "role": {"type": "String"}
+    }
+  },
+  "adminNoConfigurableSettings": "No configurable settings are available.",
+  "adminOwnerRoleManagementEnabled": "Owner role management enabled",
+  "adminRegistrationEnabled": "Registration enabled",
+  "adminRemoveMemberAction": "Remove member",
+  "adminRemoveMemberBody": "Remove {name} from this collection?",
+  "@adminRemoveMemberBody": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "adminRemoveMemberTitle": "Remove member?",
+  "adminRemoveSupportLink": "Remove link",
+  "adminReportBugUrl": "Report bug URL",
+  "adminRequestFeatureUrl": "Request feature URL",
+  "adminRequireTwoFactor": "Require two-factor authentication",
+  "adminSelfSelectFreeTier": "Allow users to select the free tier",
+  "adminStorageLimit": "Storage limit",
+  "adminSubscriptionsEnabled": "Subscriptions enabled",
+  "adminSupportIconCoffee": "Coffee",
+  "adminSupportIconHeart": "Heart",
+  "adminSupportIconLink": "Link",
+  "adminSupportIconStar": "Star",
+  "adminSupportLinksTitle": "Support links",
+  "adminTierLimitsHint": "Example: itemLimit 100, memberLimit 5",
+  "adminTierLimitsJsonError": "Invalid JSON. Check the entered limits.",
+  "adminTierLimitsObjectError": "Limits must be a JSON object.",
+  "adminTiersLoadError": "Subscription tiers could not be loaded.",
+  "adminUnblockOptionalReason": "Optional reason",
+  "adminUserSubscriptionsLoadError": "User subscriptions could not be loaded.",
+  "adminUsersSelected": "{count, plural, =0{No users selected} =1{1 user selected} other{{count} users selected}}",
+  "@adminUsersSelected": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "apiKeyCreatedMetadata": "Created {date} · {lastUsed}",
+  "@apiKeyCreatedMetadata": {
+    "placeholders": {
+      "date": {"type": "String"},
+      "lastUsed": {"type": "String"}
+    }
+  },
+  "appearanceGeneralSection": "General",
+  "comingSoonMessage": "This feature is coming in a future update.",
+  "copyLinkTooltip": "Copy link",
+  "createdOn": "Created {date}",
+  "@createdOn": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "deleteInvitationAction": "Delete invitation",
+  "deleteInvitationBody": "This invitation link will stop working immediately.",
+  "deleteInvitationTitle": "Delete invitation?",
+  "deleteInvitationTooltip": "Delete invitation",
+  "editProfileSectionDescription": "Update the name and email address associated with your account.",
+  "exportFailed": "Export failed. Try again.",
+  "invalidEmailError": "Enter a valid email address.",
+  "invitationLinkLabel": "Invitation link",
+  "inviteRoleDefault": "Use the default role",
+  "inviteRoleEditor": "Editor",
+  "inviteRoleOwner": "Owner",
+  "inviteRoleViewer": "Viewer",
+  "invitesEmptyAction": "Create an invitation to add someone.",
+  "invitesLoadError": "Invitations could not be loaded.",
+  "mcpConfigSaveError": "MCP configuration could not be saved.",
+  "memberDefaultRole": "Member",
+  "nonNegativeIntegerError": "Enter a whole number that is zero or greater.",
+  "nonNegativeNumberError": "Enter a number that is zero or greater.",
+  "notificationLogAllStatuses": "All statuses",
+  "notificationLogAllTopics": "All topics",
+  "notificationLogClearAll": "Clear all",
+  "notificationLogClearBody": "All notification history will be permanently deleted. This cannot be undone.",
+  "notificationLogClearHistory": "Clear history",
+  "notificationLogClearTitle": "Clear notification history?",
+  "notificationLogDeliveryFailed": "Delivery failed. Technical details are available in secure diagnostics.",
+  "notificationLogEmpty": "No notification history",
+  "notificationLogEmptyBody": "Notifications sent to your configured notifiers will appear here.",
+  "notificationLogFailed": "Failed",
+  "notificationLogLoadError": "Notification history could not be loaded.",
+  "notificationLogNoMatches": "No matching entries",
+  "notificationLogNoMatchesBody": "Try a different topic or status filter.",
+  "notificationLogRetryError": "Failed notifications could not be retried.",
+  "notificationLogSent": "Sent",
+  "notifierAppToken": "App token",
+  "notifierBotToken": "Bot token",
+  "notifierChannelId": "Channel ID",
+  "notifierChatId": "Chat ID",
+  "notifierChatIdHelp": "User, group, or channel",
+  "notifierDiscordTokenHelp": "Copy this value from the Discord webhook URL.",
+  "notifierGenericUrlHelp": "Use the full Shoutrrr URL for your endpoint.",
+  "notifierHost": "Host",
+  "notifierHostHelp": "For example, gotify.example.com",
+  "notifierSlackWebhookHelp": "Paste the complete Slack webhook URL.",
+  "notifierSlackWebhookUrl": "Slack webhook URL",
+  "notifierTelegramTokenHelp": "Copy this value from BotFather.",
+  "notifierType": "Type",
+  "notifierTypeDiscord": "Discord",
+  "notifierTypeGeneric": "Generic",
+  "notifierTypeGotify": "Gotify",
+  "notifierTypeSlack": "Slack",
+  "notifierTypeTelegram": "Telegram",
+  "notifierWebhookToken": "Webhook token",
+  "requiredFieldError": "This field is required.",
+  "roleDeleteAction": "Delete role",
+  "roleDeleteBody": "The role {name} will be permanently deleted.",
+  "@roleDeleteBody": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "roleDeleteTitle": "Delete role?",
+  "roleDeleteTooltip": "Delete role",
+  "roleEditTooltip": "Edit role",
+  "roleMemberCount": "{count, plural, =0{No members} =1{1 member} other{{count} members}}",
+  "@roleMemberCount": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "roleSystemLabel": "System",
+  "securityRevokeSessionBody": "This device will be signed out of your account.",
+  "securityRevokeSessionDeviceBody": "This will sign out {device}.",
+  "@securityRevokeSessionDeviceBody": {
+    "placeholders": {"device": {"type": "String"}}
+  },
+  "securityRevokeSessionTitle": "Revoke session?",
+  "securityRevokeSessionTooltip": "Revoke session",
+  "securitySessionRevoked": "Session revoked.",
+  "shareCreateTitle": "Create share link",
+  "shareExpiresOn": "Expires {date}",
+  "@shareExpiresOn": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "shareExpiryHint": "Select an optional expiry date.",
+  "shareNoExpiry": "No expiry",
+  "shareRevokeAction": "Revoke share",
+  "shareRevokeBody": "Anyone using this link will immediately lose access.",
+  "shareRevokeTitle": "Revoke share link?",
+  "shareRevokeTooltip": "Revoke share",
+  "sharesLoadError": "Share links could not be loaded.",
+  "signOutConfirmationBody": "You will need to sign in again to access your account.",
+  "syncDiagnosticsSettingsSubtitle": "Review pending changes, attachments, and conflicts.",
+  "syncDiagnosticsTitle": "Sync diagnostics",
+  "toolsBackupExportDescription": "Download all data as a backup file.",
+  "toolsBackupImportDescription": "Restore data from a backup file.",
+  "toolsCsvExport": "Export as CSV",
+  "toolsCsvExportDescription": "Download items as a spreadsheet.",
+  "toolsCsvImport": "Import from CSV",
+  "toolsCsvImportDescription": "Upload a CSV file to add items.",
+  "toolsUtilityEnsureImportReferences": "Ensure import references",
+  "toolsUtilityEnsureImportReferencesDescription": "Backfill missing import source identifiers.",
+  "validHttpsUrlError": "Enter a valid HTTP or HTTPS URL.",
+  "syncDiagnosticsRefresh": "Refresh",
+  "syncDiagnosticsOnline": "Online",
+  "syncDiagnosticsOffline": "Offline",
+  "syncDiagnosticsIdle": "Idle",
+  "syncDiagnosticsPushing": "Pushing changes",
+  "syncDiagnosticsPulling": "Pulling updates",
+  "syncDiagnosticsError": "Error",
+  "syncDiagnosticsLastSuccessful": "Last successful sync",
+  "syncDiagnosticsNotSyncedYet": "Not synced yet",
+  "syncDiagnosticsLastSynced": "Last synced {relativeTime}",
+  "@syncDiagnosticsLastSynced": {
+    "placeholders": {
+      "relativeTime": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDiagnosticsLastError": "Last error",
+  "syncDiagnosticsSyncNow": "Sync now",
+  "syncDiagnosticsRetryFailed": "Retry failed",
+  "syncDiagnosticsConnectionLost": "Connection lost. We’ll retry automatically.",
+  "syncDiagnosticsServerRejected": "The server rejected the change. We’ll retry automatically.",
+  "syncDiagnosticsRetryNextCycle": "Sync will retry on the next cycle.",
+  "syncDiagnosticsGenericError": "We couldn’t sync just now. Use Sync now to try again.",
+  "syncDiagnosticsChanges": "Changes",
+  "syncDiagnosticsChangesEmpty": "No changes are waiting to sync.",
+  "syncDiagnosticsAttachments": "Attachments",
+  "syncDiagnosticsAttachmentsEmpty": "No attachments are waiting to upload.",
+  "syncDiagnosticsConflicts": "Conflicts",
+  "syncDiagnosticsConflictsEmpty": "No conflicts need review.",
+  "syncDiagnosticsModules": "Modules",
+  "syncDiagnosticsModulesEmpty": "No cached data yet.",
+  "syncDiagnosticsRetry": "Retry",
+  "syncDiagnosticsMarkReviewed": "Mark as reviewed",
+  "syncDiagnosticsAttachmentsUploading": "Uploading {completed} of {total} attachments",
+  "@syncDiagnosticsAttachmentsUploading": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDiagnosticsAttachmentsWaiting": "{count, plural, =0{No attachments waiting} =1{1 attachment waiting} other{{count} attachments waiting}}",
+  "@syncDiagnosticsAttachmentsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDiagnosticsAttachmentsFailed": "{count, plural, =0{No failed attachments} =1{1 attachment failed} other{{count} attachments failed}}",
+  "@syncDiagnosticsAttachmentsFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDiagnosticsCreate": "Create",
+  "syncDiagnosticsUpdate": "Update",
+  "syncDiagnosticsDelete": "Delete",
+  "syncDiagnosticsMutation": "{operation} {entity}",
+  "@syncDiagnosticsMutation": {
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "entity": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDiagnosticsQueued": "Queued {relativeTime}",
+  "@syncDiagnosticsQueued": {
+    "placeholders": {
+      "relativeTime": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDiagnosticsFailedAttempts": "{count, plural, =0{Failed before the first retry} =1{Failed after 1 attempt} other{Failed after {count} attempts}}",
+  "@syncDiagnosticsFailedAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDiagnosticsConflictResolved": "{entity} conflict resolved ({kind})",
+  "@syncDiagnosticsConflictResolved": {
+    "placeholders": {
+      "entity": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDiagnosticsConflictWinner": "Resolved {relativeTime} · {winner} won",
+  "@syncDiagnosticsConflictWinner": {
+    "placeholders": {
+      "relativeTime": {
+        "type": "String"
+      },
+      "winner": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDiagnosticsEntityItem": "Item",
+  "syncDiagnosticsEntitySpoolUse": "Spool use",
+  "syncDiagnosticsEntitySpoolWeight": "Spool weight",
+  "syncDiagnosticsEntityMeterReading": "Meter reading",
+  "syncDiagnosticsEntityMaintenance": "Maintenance",
+  "syncDiagnosticsEntityRecipe": "Recipe",
+  "syncDiagnosticsEntityTemplate": "Template",
+  "syncDiagnosticsConflictServerNewer": "server newer",
+  "syncDiagnosticsConflictLocalNewer": "local newer",
+  "syncDiagnosticsConflictServerRemoved": "server removed",
+  "syncDiagnosticsConflictLocalRemoved": "local removed",
+  "syncDiagnosticsConflictMerged": "merged",
+  "syncDiagnosticsJustNow": "just now",
+  "syncDiagnosticsMinutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
+  "@syncDiagnosticsMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDiagnosticsHoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@syncDiagnosticsHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDiagnosticsDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@syncDiagnosticsDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifierTestAction": "Test notifier",
+  "notifierIsInactive": "Inactive",
+  "adminAuthEnabled": "Enabled",
+  "adminSupportIconGithub": "GitHub",
+  "adminSupportIconPaypal": "PayPal"
 }

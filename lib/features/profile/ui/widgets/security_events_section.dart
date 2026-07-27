@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/safe_async_boundary.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/security_repository.dart';
 import '../../models/security_models.dart';
 
@@ -32,9 +34,13 @@ class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     return ExpansionTile(
       leading: const Icon(Icons.history_outlined),
-      title: Text('Recent Security Events', style: theme.textTheme.titleMedium),
+      title: Text(
+        l10n.securityRecentEvents,
+        style: theme.textTheme.titleMedium,
+      ),
       onExpansionChanged: _onExpansionChanged,
       children: [
         if (!_expanded)
@@ -45,9 +51,9 @@ class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
             builder: (context, snapshot) {
               return SafeAsyncBoundary<List<SecurityEvent>>(
                 snapshot: snapshot,
-                emptyBuilder: (_) => const Padding(
+                emptyBuilder: (_) => Padding(
                   padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: Center(child: Text('No recent security events')),
+                  child: Center(child: Text(l10n.securityNoRecentEvents)),
                 ),
                 builder: (_, events) {
                   final recent = events.take(5).toList();
@@ -73,7 +79,7 @@ class _EventTile extends StatelessWidget {
     final theme = Theme.of(context);
     final subtitle = [
       if (event.ipAddress.isNotEmpty) event.ipAddress,
-      _formatDate(event.createdAt),
+      _formatDate(context, event.createdAt),
     ].join(' · ');
 
     return ListTile(
@@ -92,6 +98,7 @@ class _EventTile extends StatelessWidget {
       .map((w) => w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}')
       .join(' ');
 
-  String _formatDate(DateTime dt) =>
-      '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+  String _formatDate(BuildContext context, DateTime dt) => DateFormat.yMMMd(
+    Localizations.localeOf(context).toLanguageTag(),
+  ).format(dt);
 }

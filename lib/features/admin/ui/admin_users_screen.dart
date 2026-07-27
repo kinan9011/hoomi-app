@@ -14,7 +14,12 @@ import '../controllers/users_controller.dart';
 import 'widgets/user_list_tile.dart';
 
 class AdminUsersScreen extends ConsumerStatefulWidget {
-  const AdminUsersScreen({super.key});
+  const AdminUsersScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<AdminUsersScreen> createState() => _AdminUsersScreenState();
@@ -64,6 +69,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
     final state = ref.watch(usersControllerProvider);
 
     return Scaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
         child: Column(
           children: [
@@ -99,7 +105,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                   return ListView.builder(
                     controller: _scrollController,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 80),
+                    padding: const EdgeInsetsDirectional.only(bottom: 80),
                     itemCount: users.length + (state.isLoadingMore ? 1 : 0),
                     itemBuilder: (_, i) {
                       if (i == users.length) {

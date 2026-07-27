@@ -97,17 +97,23 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
               children: [
                 TextFormField(
                   controller: _nameCtrl,
-                  decoration: const InputDecoration(labelText: 'Provider Name'),
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  decoration: InputDecoration(
+                    labelText: l10n.adminAuthProviderName,
+                  ),
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? l10n.requiredFieldError
+                      : null,
                   textInputAction: TextInputAction.next,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
                   controller: _clientIdCtrl,
-                  decoration: const InputDecoration(labelText: 'Client ID'),
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  decoration: InputDecoration(
+                    labelText: l10n.adminAuthClientId,
+                  ),
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? l10n.requiredFieldError
+                      : null,
                   textInputAction: TextInputAction.next,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
@@ -116,7 +122,7 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
                     controller: _clientSecretCtrl,
                     obscureText: !_secretVisible,
                     decoration: InputDecoration(
-                      labelText: 'Client Secret',
+                      labelText: l10n.adminAuthClientSecret,
                       suffixIcon: IconButton(
                         icon: Icon(
                           _secretVisible
@@ -128,8 +134,9 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
                         },
                       ),
                     ),
-                    validator: (v) =>
-                        (v == null || v.trim().isEmpty) ? 'Required' : null,
+                    validator: (v) => (v == null || v.trim().isEmpty)
+                        ? l10n.requiredFieldError
+                        : null,
                     textInputAction: TextInputAction.next,
                   ),
                 ),
@@ -137,7 +144,20 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
                 TextFormField(
                   controller: _callbackUrlCtrl,
                   keyboardType: TextInputType.url,
-                  decoration: const InputDecoration(labelText: 'Callback URL'),
+                  decoration: InputDecoration(
+                    labelText: l10n.adminAuthCallbackUrl,
+                  ),
+                  validator: (value) {
+                    final normalized = value?.trim() ?? '';
+                    if (normalized.isEmpty) return null;
+                    final uri = Uri.tryParse(normalized);
+                    if (uri == null ||
+                        uri.host.isEmpty ||
+                        (!uri.isScheme('http') && !uri.isScheme('https'))) {
+                      return l10n.validHttpsUrlError;
+                    }
+                    return null;
+                  },
                   textInputAction: TextInputAction.next,
                 ),
                 const SizedBox(height: HoomiSpacing.md),

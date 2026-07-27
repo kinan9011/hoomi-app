@@ -11,7 +11,12 @@ import '../controllers/landing_page_controller.dart';
 import '../models/admin_models.dart';
 
 class AdminLandingPageScreen extends ConsumerStatefulWidget {
-  const AdminLandingPageScreen({super.key});
+  const AdminLandingPageScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<AdminLandingPageScreen> createState() =>
@@ -81,6 +86,7 @@ class _AdminLandingPageScreenState
         if (confirmed == true && context.mounted) Navigator.pop(context);
       },
       child: Scaffold(
+        // appBar: widget.showAppBar ? _buildAppBar(context) : null,
         body: SafeArea(
           child: Column(
             children: [
@@ -89,7 +95,8 @@ class _AdminLandingPageScreenState
               Expanded(
                 child: state.content.when(
                   loading: () => const LoadingView(),
-                  error: (e, _) => ErrorView(message: e.toString()),
+                  error: (e, _) =>
+                      ErrorView(message: l10n.adminLandingPageLoadError),
                   data: (content) => _buildForm(context, state, content),
                 ),
               ),
@@ -120,7 +127,10 @@ class _AdminLandingPageScreenState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('HTML Content', style: theme.textTheme.titleMedium),
+              Text(
+                l10n.adminLandingPageHtmlLabel,
+                style: theme.textTheme.titleMedium,
+              ),
               const SizedBox(height: HoomiSpacing.sm),
               TextFormField(
                 controller: _htmlCtrl,

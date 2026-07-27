@@ -106,7 +106,11 @@ class UnblockRequestCard extends ConsumerWidget {
         content: StatefulBuilder(
           builder: (context, setState) => TextField(
             maxLines: 3,
-            decoration: const InputDecoration(hintText: 'Optional reason'),
+            decoration: InputDecoration(
+              hintText: AppLocalizations.of(
+                context,
+              )!.adminUnblockOptionalReason,
+            ),
             onChanged: (v) => setState(() => reason = v),
           ),
         ),

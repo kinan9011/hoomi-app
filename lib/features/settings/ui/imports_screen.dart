@@ -12,7 +12,12 @@ import '../../items/data/items_controller.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class ImportsScreen extends ConsumerStatefulWidget {
-  const ImportsScreen({super.key});
+  const ImportsScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<ImportsScreen> createState() => _ImportsScreenState();
@@ -27,6 +32,7 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
     final theme = Theme.of(context);
 
     return ResponsiveScaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.importsTitle)),
       body: AbsorbPointer(
         absorbing: _busy,

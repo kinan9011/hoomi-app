@@ -9,7 +9,12 @@ import '../../_shared/providers.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class ModulesScreen extends ConsumerWidget {
-  const ModulesScreen({super.key});
+  const ModulesScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,6 +28,7 @@ class ModulesScreen extends ConsumerWidget {
         : 3;
 
     return ResponsiveScaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.settingsModulesTitle)),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

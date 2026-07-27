@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/collections_controller.dart';
 import '../../data/admin_repository.dart';
@@ -33,36 +34,30 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
   }
 
   Future<void> _removeMember(MemberDetail member) async {
-    final confirmed = await showDialog<bool>(
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Remove member?'),
-        content: Text('Remove ${member.userName} from this collection?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            style: TextButton.styleFrom(
-              foregroundColor: Theme.of(ctx).colorScheme.error,
-            ),
-            child: const Text('Remove'),
-          ),
-        ],
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.person_remove_outlined,
+        title: l10n.adminRemoveMemberTitle,
+        description: l10n.adminRemoveMemberBody(member.userName),
+        destructiveLabel: l10n.adminRemoveMemberAction,
+        keepLabel: l10n.cancel,
+        onConfirm: () async {
+          await ref
+              .read(adminRepositoryProvider)
+              .removeCollectionMember(widget.collection.id, member.userId);
+          if (!mounted) return;
+          setState(() {
+            _membersFuture = ref
+                .read(adminRepositoryProvider)
+                .fetchCollectionMembers(widget.collection.id);
+          });
+        },
       ),
     );
-    if (confirmed != true || !mounted) return;
-    await ref
-        .read(adminRepositoryProvider)
-        .removeCollectionMember(widget.collection.id, member.userId);
-    if (!mounted) return;
-    setState(() {
-      _membersFuture = ref
-          .read(adminRepositoryProvider)
-          .fetchCollectionMembers(widget.collection.id);
-    });
   }
 
   @override
@@ -70,6 +65,7 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final state = ref.watch(collectionsControllerProvider);
+    final l10n = AppLocalizations.of(context)!;
     final isDeleting = state.deletingId == widget.collection.id;
     return Card(
       margin: EdgeInsets.zero,
@@ -94,7 +90,7 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
               ),
             ),
             Text(
-              ' · ${widget.collection.memberCount} members',
+              l10n.adminCollectionMemberCount(widget.collection.memberCount),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -128,7 +124,7 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
                   return Padding(
                     padding: const EdgeInsets.all(HoomiSpacing.md),
                     child: Text(
-                      'Failed to load members',
+                      l10n.adminCollectionMembersLoadError,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colorScheme.error,
                       ),
@@ -137,9 +133,11 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
                 }
                 final members = snapshot.data ?? [];
                 if (members.isEmpty) {
-                  return const Padding(
+                  return Padding(
                     padding: EdgeInsets.all(HoomiSpacing.md),
-                    child: Center(child: Text('No members in this collection')),
+                    child: Center(
+                      child: Text(l10n.adminCollectionMembersEmpty),
+                    ),
                   );
                 }
                 return Column(
@@ -204,6 +202,7 @@ class _MemberTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     return ListTile(
       leading: CircleAvatar(
         child: Text(
@@ -211,13 +210,15 @@ class _MemberTile extends StatelessWidget {
         ),
       ),
       title: Text(member.userName, style: theme.textTheme.bodyMedium),
-      subtitle: Text('${member.userEmail} · ${member.roleName}'),
+      subtitle: Text(
+        l10n.adminMemberEmailRole(member.userEmail, member.roleName),
+      ),
       trailing: IconButton(
         icon: Icon(
           Icons.person_remove_outlined,
           color: theme.colorScheme.error,
         ),
-        tooltip: 'Remove member',
+        tooltip: l10n.adminRemoveMemberAction,
         onPressed: onRemove,
       ),
     );

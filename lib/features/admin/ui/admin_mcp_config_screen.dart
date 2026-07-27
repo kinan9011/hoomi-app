@@ -3,13 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../../settings/data/settings_repository.dart';
 import '../../settings/models/mcp_models.dart';
 
 class AdminMcpConfigScreen extends ConsumerStatefulWidget {
-  const AdminMcpConfigScreen({super.key});
+  const AdminMcpConfigScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<AdminMcpConfigScreen> createState() =>
@@ -43,7 +49,7 @@ class _AdminMcpConfigScreenState extends ConsumerState<AdminMcpConfigScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _loadError = e.toString();
+        _loadError = AppLocalizations.of(context)!.mcpConfigLoadError;
         _isLoading = false;
       });
     }
@@ -52,13 +58,13 @@ class _AdminMcpConfigScreenState extends ConsumerState<AdminMcpConfigScreen> {
   Future<void> _save() async {
     final cfg = _config;
     if (cfg == null) return;
+    final l10n = AppLocalizations.of(context)!;
     setState(() => _isSaving = true);
     try {
       final updated = await ref
           .read(settingsRepositoryProvider)
           .updateMcpConfig(cfg);
       if (!mounted) return;
-      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(l10n.mcpConfigSaved)));
@@ -71,7 +77,7 @@ class _AdminMcpConfigScreenState extends ConsumerState<AdminMcpConfigScreen> {
       setState(() => _isSaving = false);
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(e.toString())));
+      ).showSnackBar(SnackBar(content: Text(l10n.mcpConfigSaveError)));
     }
   }
 
@@ -93,20 +99,19 @@ class _AdminMcpConfigScreenState extends ConsumerState<AdminMcpConfigScreen> {
     final cfg = _config;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.mcpConfigTitle),
-        actions: [
-          TextButton(
-            onPressed: cfg == null || _isLoading || _isSaving ? null : _save,
-            child: _isSaving
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(l10n.save),
-          ),
-        ],
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+      // AdminShell currently owns the page title and navigation. A future
+      // optional app bar must not duplicate the save action below.
+      bottomNavigationBar: HoomiOneUiBottomActionBar(
+        child: FilledButton(
+          onPressed: cfg == null || _isLoading || _isSaving ? null : _save,
+          child: _isSaving
+              ? const SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(l10n.save),
+        ),
       ),
       body: SafeArea(
         child: _isLoading
@@ -119,7 +124,7 @@ class _AdminMcpConfigScreenState extends ConsumerState<AdminMcpConfigScreen> {
                     padding: const EdgeInsets.all(HoomiSpacing.md),
                     child: FilledButton(
                       onPressed: _load,
-                      child: const Text('Retry'),
+                      child: Text(l10n.retry),
                     ),
                   ),
                 ],
@@ -149,7 +154,7 @@ class _AdminMcpConfigScreenState extends ConsumerState<AdminMcpConfigScreen> {
                       horizontal: HoomiSpacing.md,
                     ),
                     child: DropdownButtonFormField<String>(
-                      value: cfg.accessLevel,
+                      initialValue: cfg.accessLevel,
                       decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                       ),

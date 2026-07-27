@@ -11,7 +11,12 @@ import '../controllers/unblock_requests_controller.dart';
 import 'widgets/unblock_request_card.dart';
 
 class AdminUnblockScreen extends ConsumerWidget {
-  const AdminUnblockScreen({super.key});
+  const AdminUnblockScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,6 +25,7 @@ class AdminUnblockScreen extends ConsumerWidget {
     final notifier = ref.read(unblockRequestsControllerProvider.notifier);
 
     return Scaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
         child: Column(
           children: [
@@ -30,7 +36,8 @@ class AdminUnblockScreen extends ConsumerWidget {
                 onRefresh: () async => notifier.load(),
                 child: state.requests.when(
                   loading: () => const LoadingView(),
-                  error: (e, _) => ErrorView(message: l10n.adminUnblockLoadError),
+                  error: (e, _) =>
+                      ErrorView(message: l10n.adminUnblockLoadError),
                   data: (requests) {
                     if (requests.isEmpty) {
                       return EmptyStateView(
@@ -44,7 +51,9 @@ class AdminUnblockScreen extends ConsumerWidget {
                       padding: const EdgeInsets.all(HoomiSpacing.md),
                       itemCount: requests.length,
                       itemBuilder: (_, i) => Padding(
-                        padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                        padding: const EdgeInsetsDirectional.only(
+                          bottom: HoomiSpacing.sm,
+                        ),
                         child: UnblockRequestCard(request: requests[i]),
                       ),
                     );

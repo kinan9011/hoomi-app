@@ -16052,4 +16052,829 @@ class AppLocalizationsAr extends AppLocalizations {
   String subTrackerExportReady(String filename) {
     return 'الملف $filename جاهز للمشاركة.';
   }
+
+  @override
+  String get adminAddSupportLink => 'إضافة رابط';
+
+  @override
+  String get adminAuthCallbackUrl => 'عنوان URL لمعاودة الاتصال';
+
+  @override
+  String get adminAuthClientId => 'معرّف العميل';
+
+  @override
+  String get adminAuthClientSecret => 'سر العميل';
+
+  @override
+  String get adminAuthProviderName => 'اسم المزوّد';
+
+  @override
+  String get adminBackupCronExpression => 'تعبير Cron';
+
+  @override
+  String get adminBackupCronHint => 'مثال: 0 2 * * *';
+
+  @override
+  String get adminBackupExportConfirmBody =>
+      'هل تريد تصدير جميع بيانات المثيل إلى ملف نسخة احتياطية؟';
+
+  @override
+  String get adminBackupScheduleLabel => 'اسم الجدول';
+
+  @override
+  String get adminBackupStrategyMerge => 'دمج';
+
+  @override
+  String get adminBackupStrategyReplace => 'استبدال';
+
+  @override
+  String get adminBrandingIdentityDescription =>
+      'اختر الاسم العام الذي يظهر لهذا المثيل من Hoomi.';
+
+  @override
+  String get adminBrandingIdentitySection => 'هوية التطبيق';
+
+  @override
+  String get adminBrandingLinksDescription =>
+      'أضف روابط آمنة لمعلومات الدعم والخصوصية.';
+
+  @override
+  String get adminBrandingLoadError => 'تعذّر تحميل إعدادات العلامة التجارية.';
+
+  @override
+  String get adminBrandingLogoDescription =>
+      'حمّل الصورة المستخدمة للتعريف بهذا المثيل.';
+
+  @override
+  String get adminBrandingLogoSection => 'الشعار';
+
+  @override
+  String adminCollectionMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عضو',
+      many: '$count عضواً',
+      few: '$count أعضاء',
+      two: 'عضوان',
+      one: 'عضو واحد',
+      zero: 'لا أعضاء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminCollectionMembersEmpty => 'لا يوجد أعضاء في هذه المجموعة.';
+
+  @override
+  String get adminCollectionMembersLoadError => 'تعذّر تحميل أعضاء المجموعة.';
+
+  @override
+  String get adminCollectionsLoadError => 'تعذّر تحميل المجموعات.';
+
+  @override
+  String get adminDefaultCurrency => 'العملة الافتراضية';
+
+  @override
+  String get adminDefaultCurrencyHint => 'USD';
+
+  @override
+  String get adminDefaultTimezone => 'المنطقة الزمنية الافتراضية';
+
+  @override
+  String get adminDefaultTimezoneHint => 'UTC';
+
+  @override
+  String get adminDeleteLogoBody => 'سيُزال شعار المثيل الحالي.';
+
+  @override
+  String get adminDeleteLogoTitle => 'حذف الشعار؟';
+
+  @override
+  String get adminDocumentationUrl => 'عنوان URL للتوثيق';
+
+  @override
+  String get adminGracePeriodHours => 'فترة السماح بالساعات';
+
+  @override
+  String get adminHelpLinksSection => 'روابط المساعدة';
+
+  @override
+  String get adminInstanceFeaturesSection => 'الميزات';
+
+  @override
+  String get adminInstanceLimitsSection => 'الحدود';
+
+  @override
+  String get adminInstanceLocalizationSection => 'الترجمة والإعدادات المحلية';
+
+  @override
+  String get adminInstanceRegistrationSection => 'التسجيل';
+
+  @override
+  String get adminInstanceSettingsLoadError => 'تعذّر تحميل إعدادات المثيل.';
+
+  @override
+  String get adminInstanceSettingsSaveError => 'تعذّر حفظ إعدادات المثيل.';
+
+  @override
+  String get adminInstanceSettingsSaved => 'تم حفظ إعدادات المثيل.';
+
+  @override
+  String get adminInstanceSettingsTitle => 'إعدادات المثيل';
+
+  @override
+  String get adminInviteOnly => 'بدعوة فقط';
+
+  @override
+  String get adminLandingPageEnabled => 'الصفحة المقصودة مفعّلة';
+
+  @override
+  String get adminLinkLabel => 'التسمية';
+
+  @override
+  String get adminLinkUrl => 'عنوان URL';
+
+  @override
+  String get adminMaxCollectionsPerUser => 'الحد الأقصى للمجموعات لكل مستخدم';
+
+  @override
+  String get adminMaxMembersPerCollection => 'الحد الأقصى للأعضاء لكل مجموعة';
+
+  @override
+  String get adminMcpAccessSettings => 'إعدادات وصول MCP';
+
+  @override
+  String get adminMcpAccessSettingsDescription =>
+      'اضبط خيارات MCP التي يوفّرها الخادم لهذا المثيل.';
+
+  @override
+  String get adminMcpConfigurationTitle => 'إعداد MCP';
+
+  @override
+  String adminMemberEmailRole(String email, String role) {
+    return '$email · $role';
+  }
+
+  @override
+  String get adminNoConfigurableSettings => 'لا توجد إعدادات قابلة للضبط.';
+
+  @override
+  String get adminOwnerRoleManagementEnabled => 'إدارة دور المالك مفعّلة';
+
+  @override
+  String get adminRegistrationEnabled => 'التسجيل مفعّل';
+
+  @override
+  String get adminRemoveMemberAction => 'إزالة العضو';
+
+  @override
+  String adminRemoveMemberBody(String name) {
+    return 'هل تريد إزالة $name من هذه المجموعة؟';
+  }
+
+  @override
+  String get adminRemoveMemberTitle => 'إزالة العضو؟';
+
+  @override
+  String get adminRemoveSupportLink => 'إزالة الرابط';
+
+  @override
+  String get adminReportBugUrl => 'عنوان URL للإبلاغ عن خلل';
+
+  @override
+  String get adminRequestFeatureUrl => 'عنوان URL لطلب ميزة';
+
+  @override
+  String get adminRequireTwoFactor => 'فرض المصادقة الثنائية';
+
+  @override
+  String get adminSelfSelectFreeTier =>
+      'السماح للمستخدمين باختيار الفئة المجانية';
+
+  @override
+  String get adminStorageLimit => 'حد التخزين';
+
+  @override
+  String get adminSubscriptionsEnabled => 'الاشتراكات مفعّلة';
+
+  @override
+  String get adminSupportIconCoffee => 'قهوة';
+
+  @override
+  String get adminSupportIconHeart => 'قلب';
+
+  @override
+  String get adminSupportIconLink => 'رابط';
+
+  @override
+  String get adminSupportIconStar => 'نجمة';
+
+  @override
+  String get adminSupportLinksTitle => 'روابط الدعم';
+
+  @override
+  String get adminTierLimitsHint => 'مثال: itemLimit 100، memberLimit 5';
+
+  @override
+  String get adminTierLimitsJsonError =>
+      'بيانات JSON غير صالحة. تحقّق من الحدود المدخلة.';
+
+  @override
+  String get adminTierLimitsObjectError => 'يجب أن تكون الحدود كائن JSON.';
+
+  @override
+  String get adminTiersLoadError => 'تعذّر تحميل فئات الاشتراك.';
+
+  @override
+  String get adminUnblockOptionalReason => 'سبب اختياري';
+
+  @override
+  String get adminUserSubscriptionsLoadError =>
+      'تعذّر تحميل اشتراكات المستخدمين.';
+
+  @override
+  String adminUsersSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم تحديد $count مستخدم',
+      many: 'تم تحديد $count مستخدماً',
+      few: 'تم تحديد $count مستخدمين',
+      two: 'تم تحديد مستخدمين',
+      one: 'تم تحديد مستخدم واحد',
+      zero: 'لم يتم تحديد مستخدمين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String apiKeyCreatedMetadata(String date, String lastUsed) {
+    return 'أُنشئ في $date · $lastUsed';
+  }
+
+  @override
+  String get appearanceGeneralSection => 'عام';
+
+  @override
+  String get comingSoonMessage => 'ستتوفر هذه الميزة في تحديث قادم.';
+
+  @override
+  String get copyLinkTooltip => 'نسخ الرابط';
+
+  @override
+  String createdOn(String date) {
+    return 'أُنشئ في $date';
+  }
+
+  @override
+  String get deleteInvitationAction => 'حذف الدعوة';
+
+  @override
+  String get deleteInvitationBody => 'سيتوقف رابط الدعوة هذا عن العمل فوراً.';
+
+  @override
+  String get deleteInvitationTitle => 'حذف الدعوة؟';
+
+  @override
+  String get deleteInvitationTooltip => 'حذف الدعوة';
+
+  @override
+  String get editProfileSectionDescription =>
+      'حدّث الاسم وعنوان البريد الإلكتروني المرتبطين بحسابك.';
+
+  @override
+  String get exportFailed => 'فشل التصدير. حاول مجدداً.';
+
+  @override
+  String get invalidEmailError => 'أدخل عنوان بريد إلكتروني صالحاً.';
+
+  @override
+  String get invitationLinkLabel => 'رابط الدعوة';
+
+  @override
+  String get inviteRoleDefault => 'استخدام الدور الافتراضي';
+
+  @override
+  String get inviteRoleEditor => 'محرّر';
+
+  @override
+  String get inviteRoleOwner => 'مالك';
+
+  @override
+  String get inviteRoleViewer => 'مشاهد';
+
+  @override
+  String get invitesEmptyAction => 'أنشئ دعوة لإضافة شخص.';
+
+  @override
+  String get invitesLoadError => 'تعذّر تحميل الدعوات.';
+
+  @override
+  String get mcpConfigSaveError => 'تعذّر حفظ إعداد MCP.';
+
+  @override
+  String get memberDefaultRole => 'عضو';
+
+  @override
+  String get nonNegativeIntegerError =>
+      'أدخل عدداً صحيحاً يساوي صفراً أو أكبر.';
+
+  @override
+  String get nonNegativeNumberError => 'أدخل رقماً يساوي صفراً أو أكبر.';
+
+  @override
+  String get notificationLogAllStatuses => 'كل الحالات';
+
+  @override
+  String get notificationLogAllTopics => 'كل المواضيع';
+
+  @override
+  String get notificationLogClearAll => 'مسح الكل';
+
+  @override
+  String get notificationLogClearBody =>
+      'سيُحذف سجل الإشعارات بالكامل نهائياً. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get notificationLogClearHistory => 'مسح السجل';
+
+  @override
+  String get notificationLogClearTitle => 'مسح سجل الإشعارات؟';
+
+  @override
+  String get notificationLogDeliveryFailed =>
+      'فشل التسليم. تتوفر التفاصيل التقنية في التشخيصات الآمنة.';
+
+  @override
+  String get notificationLogEmpty => 'لا يوجد سجل إشعارات';
+
+  @override
+  String get notificationLogEmptyBody =>
+      'ستظهر هنا الإشعارات المرسلة إلى خدمات الإشعار التي أعددتها.';
+
+  @override
+  String get notificationLogFailed => 'فشل';
+
+  @override
+  String get notificationLogLoadError => 'تعذّر تحميل سجل الإشعارات.';
+
+  @override
+  String get notificationLogNoMatches => 'لا توجد إدخالات مطابقة';
+
+  @override
+  String get notificationLogNoMatchesBody =>
+      'جرّب موضوعاً أو عامل تصفية حالة مختلفاً.';
+
+  @override
+  String get notificationLogRetryError =>
+      'تعذّرت إعادة محاولة الإشعارات الفاشلة.';
+
+  @override
+  String get notificationLogSent => 'تم الإرسال';
+
+  @override
+  String get notifierAppToken => 'رمز التطبيق';
+
+  @override
+  String get notifierBotToken => 'رمز الروبوت';
+
+  @override
+  String get notifierChannelId => 'معرّف القناة';
+
+  @override
+  String get notifierChatId => 'معرّف المحادثة';
+
+  @override
+  String get notifierChatIdHelp => 'مستخدم أو مجموعة أو قناة';
+
+  @override
+  String get notifierDiscordTokenHelp =>
+      'انسخ هذه القيمة من عنوان webhook في Discord.';
+
+  @override
+  String get notifierGenericUrlHelp =>
+      'استخدم عنوان Shoutrrr الكامل لنقطة النهاية.';
+
+  @override
+  String get notifierHost => 'المضيف';
+
+  @override
+  String get notifierHostHelp => 'مثال: gotify.example.com';
+
+  @override
+  String get notifierSlackWebhookHelp => 'ألصق عنوان webhook الكامل في Slack.';
+
+  @override
+  String get notifierSlackWebhookUrl => 'عنوان webhook في Slack';
+
+  @override
+  String get notifierTelegramTokenHelp => 'انسخ هذه القيمة من BotFather.';
+
+  @override
+  String get notifierType => 'النوع';
+
+  @override
+  String get notifierTypeDiscord => 'Discord';
+
+  @override
+  String get notifierTypeGeneric => 'عام';
+
+  @override
+  String get notifierTypeGotify => 'Gotify';
+
+  @override
+  String get notifierTypeSlack => 'Slack';
+
+  @override
+  String get notifierTypeTelegram => 'Telegram';
+
+  @override
+  String get notifierWebhookToken => 'رمز webhook';
+
+  @override
+  String get requiredFieldError => 'هذا الحقل مطلوب.';
+
+  @override
+  String get roleDeleteAction => 'حذف الدور';
+
+  @override
+  String roleDeleteBody(String name) {
+    return 'سيُحذف الدور $name نهائياً.';
+  }
+
+  @override
+  String get roleDeleteTitle => 'حذف الدور؟';
+
+  @override
+  String get roleDeleteTooltip => 'حذف الدور';
+
+  @override
+  String get roleEditTooltip => 'تعديل الدور';
+
+  @override
+  String roleMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عضو',
+      many: '$count عضواً',
+      few: '$count أعضاء',
+      two: 'عضوان',
+      one: 'عضو واحد',
+      zero: 'لا أعضاء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roleSystemLabel => 'النظام';
+
+  @override
+  String get securityRevokeSessionBody =>
+      'سيتم تسجيل خروج هذا الجهاز من حسابك.';
+
+  @override
+  String securityRevokeSessionDeviceBody(String device) {
+    return 'سيؤدي ذلك إلى تسجيل خروج $device.';
+  }
+
+  @override
+  String get securityRevokeSessionTitle => 'إلغاء الجلسة؟';
+
+  @override
+  String get securityRevokeSessionTooltip => 'إلغاء الجلسة';
+
+  @override
+  String get securitySessionRevoked => 'تم إلغاء الجلسة.';
+
+  @override
+  String get shareCreateTitle => 'إنشاء رابط مشاركة';
+
+  @override
+  String shareExpiresOn(String date) {
+    return 'تنتهي الصلاحية في $date';
+  }
+
+  @override
+  String get shareExpiryHint => 'اختر تاريخ انتهاء اختياري.';
+
+  @override
+  String get shareNoExpiry => 'بلا تاريخ انتهاء';
+
+  @override
+  String get shareRevokeAction => 'إلغاء المشاركة';
+
+  @override
+  String get shareRevokeBody => 'سيفقد كل من يستخدم هذا الرابط الوصول فوراً.';
+
+  @override
+  String get shareRevokeTitle => 'إلغاء رابط المشاركة؟';
+
+  @override
+  String get shareRevokeTooltip => 'إلغاء المشاركة';
+
+  @override
+  String get sharesLoadError => 'تعذّر تحميل روابط المشاركة.';
+
+  @override
+  String get signOutConfirmationBody =>
+      'ستحتاج إلى تسجيل الدخول مجدداً للوصول إلى حسابك.';
+
+  @override
+  String get syncDiagnosticsSettingsSubtitle =>
+      'راجع التغييرات والمرفقات والتعارضات المعلقة.';
+
+  @override
+  String get syncDiagnosticsTitle => 'تشخيصات المزامنة';
+
+  @override
+  String get toolsBackupExportDescription =>
+      'نزّل جميع البيانات كملف نسخة احتياطية.';
+
+  @override
+  String get toolsBackupImportDescription =>
+      'استعد البيانات من ملف نسخة احتياطية.';
+
+  @override
+  String get toolsCsvExport => 'تصدير بصيغة CSV';
+
+  @override
+  String get toolsCsvExportDescription => 'نزّل العناصر كجدول بيانات.';
+
+  @override
+  String get toolsCsvImport => 'استيراد من CSV';
+
+  @override
+  String get toolsCsvImportDescription => 'حمّل ملف CSV لإضافة عناصر.';
+
+  @override
+  String get toolsUtilityEnsureImportReferences => 'ضمان مراجع الاستيراد';
+
+  @override
+  String get toolsUtilityEnsureImportReferencesDescription =>
+      'استكمل معرّفات مصادر الاستيراد المفقودة.';
+
+  @override
+  String get validHttpsUrlError => 'أدخل عنوان HTTP أو HTTPS صالحاً.';
+
+  @override
+  String get syncDiagnosticsRefresh => 'تحديث';
+
+  @override
+  String get syncDiagnosticsOnline => 'متصل';
+
+  @override
+  String get syncDiagnosticsOffline => 'غير متصل';
+
+  @override
+  String get syncDiagnosticsIdle => 'خامل';
+
+  @override
+  String get syncDiagnosticsPushing => 'جارٍ رفع التغييرات';
+
+  @override
+  String get syncDiagnosticsPulling => 'جارٍ جلب التحديثات';
+
+  @override
+  String get syncDiagnosticsError => 'خطأ';
+
+  @override
+  String get syncDiagnosticsLastSuccessful => 'آخر مزامنة ناجحة';
+
+  @override
+  String get syncDiagnosticsNotSyncedYet => 'لم تتم المزامنة بعد';
+
+  @override
+  String syncDiagnosticsLastSynced(String relativeTime) {
+    return 'آخر مزامنة: $relativeTime';
+  }
+
+  @override
+  String get syncDiagnosticsLastError => 'آخر خطأ';
+
+  @override
+  String get syncDiagnosticsSyncNow => 'مزامنة الآن';
+
+  @override
+  String get syncDiagnosticsRetryFailed => 'إعادة محاولة العناصر الفاشلة';
+
+  @override
+  String get syncDiagnosticsConnectionLost =>
+      'انقطع الاتصال. سنعيد المحاولة تلقائياً.';
+
+  @override
+  String get syncDiagnosticsServerRejected =>
+      'رفض الخادم التغيير. سنعيد المحاولة تلقائياً.';
+
+  @override
+  String get syncDiagnosticsRetryNextCycle =>
+      'ستُعاد محاولة المزامنة في الدورة التالية.';
+
+  @override
+  String get syncDiagnosticsGenericError =>
+      'تعذّرت المزامنة الآن. استخدم «مزامنة الآن» للمحاولة مجدداً.';
+
+  @override
+  String get syncDiagnosticsChanges => 'التغييرات';
+
+  @override
+  String get syncDiagnosticsChangesEmpty => 'لا توجد تغييرات تنتظر المزامنة.';
+
+  @override
+  String get syncDiagnosticsAttachments => 'المرفقات';
+
+  @override
+  String get syncDiagnosticsAttachmentsEmpty => 'لا توجد مرفقات تنتظر الرفع.';
+
+  @override
+  String get syncDiagnosticsConflicts => 'التعارضات';
+
+  @override
+  String get syncDiagnosticsConflictsEmpty =>
+      'لا توجد تعارضات تحتاج إلى مراجعة.';
+
+  @override
+  String get syncDiagnosticsModules => 'الوحدات';
+
+  @override
+  String get syncDiagnosticsModulesEmpty => 'لا توجد بيانات مخزنة مؤقتاً بعد.';
+
+  @override
+  String get syncDiagnosticsRetry => 'إعادة المحاولة';
+
+  @override
+  String get syncDiagnosticsMarkReviewed => 'وضع علامة تمت المراجعة';
+
+  @override
+  String syncDiagnosticsAttachmentsUploading(int completed, int total) {
+    return 'جارٍ رفع $completed من أصل $total مرفقاً';
+  }
+
+  @override
+  String syncDiagnosticsAttachmentsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مرفق ينتظر',
+      many: '$count مرفقاً ينتظر',
+      few: '$count مرفقات تنتظر',
+      two: 'مرفقان ينتظران',
+      one: 'مرفق واحد ينتظر',
+      zero: 'لا توجد مرفقات منتظرة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsAttachmentsFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'فشل $count مرفق',
+      many: 'فشل $count مرفقاً',
+      few: 'فشلت $count مرفقات',
+      two: 'فشل مرفقان',
+      one: 'فشل مرفق واحد',
+      zero: 'لا توجد مرفقات فاشلة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncDiagnosticsCreate => 'إنشاء';
+
+  @override
+  String get syncDiagnosticsUpdate => 'تحديث';
+
+  @override
+  String get syncDiagnosticsDelete => 'حذف';
+
+  @override
+  String syncDiagnosticsMutation(String operation, String entity) {
+    return '$operation: $entity';
+  }
+
+  @override
+  String syncDiagnosticsQueued(String relativeTime) {
+    return 'في قائمة الانتظار: $relativeTime';
+  }
+
+  @override
+  String syncDiagnosticsFailedAttempts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'فشل بعد $count محاولة',
+      many: 'فشل بعد $count محاولة',
+      few: 'فشل بعد $count محاولات',
+      two: 'فشل بعد محاولتين',
+      one: 'فشل بعد محاولة واحدة',
+      zero: 'فشل قبل المحاولة الأولى',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsConflictResolved(String entity, String kind) {
+    return 'تم حل تعارض $entity ($kind)';
+  }
+
+  @override
+  String syncDiagnosticsConflictWinner(String relativeTime, String winner) {
+    return 'تم الحل $relativeTime · فاز $winner';
+  }
+
+  @override
+  String get syncDiagnosticsEntityItem => 'عنصر';
+
+  @override
+  String get syncDiagnosticsEntitySpoolUse => 'استخدام البكرة';
+
+  @override
+  String get syncDiagnosticsEntitySpoolWeight => 'وزن البكرة';
+
+  @override
+  String get syncDiagnosticsEntityMeterReading => 'قراءة العداد';
+
+  @override
+  String get syncDiagnosticsEntityMaintenance => 'الصيانة';
+
+  @override
+  String get syncDiagnosticsEntityRecipe => 'وصفة';
+
+  @override
+  String get syncDiagnosticsEntityTemplate => 'قالب';
+
+  @override
+  String get syncDiagnosticsConflictServerNewer => 'نسخة الخادم أحدث';
+
+  @override
+  String get syncDiagnosticsConflictLocalNewer => 'النسخة المحلية أحدث';
+
+  @override
+  String get syncDiagnosticsConflictServerRemoved => 'محذوف من الخادم';
+
+  @override
+  String get syncDiagnosticsConflictLocalRemoved => 'محذوف محلياً';
+
+  @override
+  String get syncDiagnosticsConflictMerged => 'مدمج';
+
+  @override
+  String get syncDiagnosticsJustNow => 'الآن';
+
+  @override
+  String syncDiagnosticsMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل $count دقيقة',
+      many: 'قبل $count دقيقة',
+      few: 'قبل $count دقائق',
+      two: 'قبل دقيقتين',
+      one: 'قبل دقيقة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل $count ساعة',
+      many: 'قبل $count ساعة',
+      few: 'قبل $count ساعات',
+      two: 'قبل ساعتين',
+      one: 'قبل ساعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل $count يوم',
+      many: 'قبل $count يوماً',
+      few: 'قبل $count أيام',
+      two: 'قبل يومين',
+      one: 'قبل يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifierTestAction => 'اختبار وسيلة الإشعار';
+
+  @override
+  String get notifierIsInactive => 'غير مفعّل';
+
+  @override
+  String get adminSupportIconGithub => 'GitHub';
+
+  @override
+  String get adminSupportIconPaypal => 'PayPal';
 }

@@ -17,7 +17,12 @@ import 'widgets/theme_selector_tile.dart';
 /// Provides live-preview controls for theme mode, accent palette,
 /// card style, density, and language.
 class AppearanceScreen extends ConsumerWidget {
-  const AppearanceScreen({super.key});
+  const AppearanceScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,12 +39,13 @@ class AppearanceScreen extends ConsumerWidget {
     );
 
     return ResponsiveScaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.appearance)),
       body: ListView(
         padding: const EdgeInsets.all(HoomiSpacing.md),
         children: [
           // ── General Appearance ───────────────────────────────────────
-          sectionHeader('GENERAL'),
+          sectionHeader(l10n.appearanceGeneralSection),
           const SettingsCard(
             children: [ThemeSelectorTile(), LanguageSelectorTile()],
           ),
@@ -51,9 +57,7 @@ class AppearanceScreen extends ConsumerWidget {
               ...HoomiAccentPalette.values.map(
                 (palette) => _AccentSwatchTile(palette: palette),
               ),
-              _CustomAccentTile(
-                state: ref.watch(appearanceNotifierProvider),
-              ),
+              _CustomAccentTile(state: ref.watch(appearanceNotifierProvider)),
             ],
           ),
 
@@ -80,9 +84,7 @@ class AppearanceScreen extends ConsumerWidget {
                         label: Text(l10n.appearanceCardElevated),
                       ),
                     ],
-                    selected: {
-                      ref.watch(appearanceNotifierProvider).cardStyle,
-                    },
+                    selected: {ref.watch(appearanceNotifierProvider).cardStyle},
                     onSelectionChanged: (s) => ref
                         .read(appearanceNotifierProvider.notifier)
                         .setCardStyle(s.first),
@@ -115,9 +117,7 @@ class AppearanceScreen extends ConsumerWidget {
                         label: Text(l10n.appearanceDensityCozy),
                       ),
                     ],
-                    selected: {
-                      ref.watch(appearanceNotifierProvider).density,
-                    },
+                    selected: {ref.watch(appearanceNotifierProvider).density},
                     onSelectionChanged: (s) => ref
                         .read(appearanceNotifierProvider.notifier)
                         .setDensity(s.first),

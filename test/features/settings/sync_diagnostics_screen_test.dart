@@ -25,6 +25,7 @@ import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/settings/ui/sync_diagnostics_screen.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockItemsRepository extends Mock implements ItemsRepository {}
@@ -74,17 +75,29 @@ class _NullTransport implements AttachmentUploadTransport {
     required AttachmentUploadProgress progress,
     required FutureOr<void> Function(AttachmentUploadProgress) onProgress,
   }) async {
-    await onProgress(
-      AttachmentUploadProgress(uploadedOffset: record.byteSize),
-    );
+    await onProgress(AttachmentUploadProgress(uploadedOffset: record.byteSize));
   }
 }
 
-Widget _wrap(Widget child, ProviderContainer container) {
+Widget _wrap(
+  Widget child,
+  ProviderContainer container, {
+  Locale? locale,
+  double textScale = 1,
+}) {
   return UncontrolledProviderScope(
     container: container,
     child: MaterialApp(
+      locale: locale,
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
+      ),
       home: child,
     ),
   );
@@ -115,21 +128,23 @@ void main() {
   }) async {
     final groupId = activeGroupId!;
     final id = 'outbox-$entityType-$entityId-${op.value}';
-    await db.into(db.outboxEntries).insert(
-      OutboxEntriesCompanion.insert(
-        id: id,
-        groupId: groupId,
-        entityType: entityType,
-        operation: op.value,
-        payloadJson: jsonEncode(
-          payload ?? {'id': entityId, 'name': 'Test $entityId'},
-        ),
-        createdAt: DateTime.now().millisecondsSinceEpoch,
-        idempotencyKey: Value('idem-$id'),
-        status: Value(status),
-        attempts: Value(attempts),
-      ),
-    );
+    await db
+        .into(db.outboxEntries)
+        .insert(
+          OutboxEntriesCompanion.insert(
+            id: id,
+            groupId: groupId,
+            entityType: entityType,
+            operation: op.value,
+            payloadJson: jsonEncode(
+              payload ?? {'id': entityId, 'name': 'Test $entityId'},
+            ),
+            createdAt: DateTime.now().millisecondsSinceEpoch,
+            idempotencyKey: Value('idem-$id'),
+            status: Value(status),
+            attempts: Value(attempts),
+          ),
+        );
     outbox.notifyListeners();
   }
 
@@ -139,28 +154,34 @@ void main() {
     required int updatedAtMs,
   }) async {
     final groupId = activeGroupId!;
-    await db.into(db.cachedEntities).insertOnConflictUpdate(
-      CachedEntitiesCompanion.insert(
-        id: '$groupId:$entityType:$entityId',
-        groupId: groupId,
-        entityType: entityType,
-        entityId: entityId,
-        payloadJson: '{"id":"$entityId","name":"Cached"}',
-        updatedAt: updatedAtMs,
-      ),
-    );
+    await db
+        .into(db.cachedEntities)
+        .insertOnConflictUpdate(
+          CachedEntitiesCompanion.insert(
+            id: '$groupId:$entityType:$entityId',
+            groupId: groupId,
+            entityType: entityType,
+            entityId: entityId,
+            payloadJson: '{"id":"$entityId","name":"Cached"}',
+            updatedAt: updatedAtMs,
+          ),
+        );
   }
 
   Future<void> seedSyncCursor({required int updatedAtMs}) async {
     final groupId = activeGroupId!;
-    await db.into(db.syncCursors).insertOnConflictUpdate(
-      SyncCursorsCompanion.insert(
-        key: 'items:updated_since',
-        groupId: groupId,
-        value: DateTime.fromMillisecondsSinceEpoch(updatedAtMs).toIso8601String(),
-        updatedAt: updatedAtMs,
-      ),
-    );
+    await db
+        .into(db.syncCursors)
+        .insertOnConflictUpdate(
+          SyncCursorsCompanion.insert(
+            key: 'items:updated_since',
+            groupId: groupId,
+            value: DateTime.fromMillisecondsSinceEpoch(
+              updatedAtMs,
+            ).toIso8601String(),
+            updatedAt: updatedAtMs,
+          ),
+        );
   }
 
   Future<void> seedAttachment({
@@ -169,19 +190,21 @@ void main() {
     int byteSize = 1024,
   }) async {
     final now = DateTime.now().millisecondsSinceEpoch;
-    await db.into(db.attachmentUploadEntries).insertOnConflictUpdate(
-      AttachmentUploadEntriesCompanion.insert(
-        uploadId: uploadId,
-        groupId: activeGroupId!,
-        localFilePath: '/tmp/$uploadId.bin',
-        targetEntityType: 'item',
-        targetEntityId: 'item-1',
-        byteSize: byteSize,
-        createdAt: now,
-        updatedAt: now,
-        status: Value(status),
-      ),
-    );
+    await db
+        .into(db.attachmentUploadEntries)
+        .insertOnConflictUpdate(
+          AttachmentUploadEntriesCompanion.insert(
+            uploadId: uploadId,
+            groupId: activeGroupId!,
+            localFilePath: '/tmp/$uploadId.bin',
+            targetEntityType: 'item',
+            targetEntityId: 'item-1',
+            byteSize: byteSize,
+            createdAt: now,
+            updatedAt: now,
+            status: Value(status),
+          ),
+        );
   }
 
   Future<void> seedConflict({
@@ -286,37 +309,36 @@ void main() {
     expect(find.text('Not synced yet'), findsOneWidget);
   });
 
-  testWidgets(
-    'shows pending changes section with no destructive action',
-    (tester) async {
-      await seedMutation(
-        entityType: 'item',
-        entityId: 'item-1',
-        op: OutboxOperation.update,
-        status: 'pending',
-      );
-      await seedMutation(
-        entityType: 'recipe',
-        entityId: 'recipe-1',
-        op: OutboxOperation.create,
-        status: 'pending',
-      );
-      final container = buildContainer();
-      addTearDown(container.dispose);
+  testWidgets('shows pending changes section with no destructive action', (
+    tester,
+  ) async {
+    await seedMutation(
+      entityType: 'item',
+      entityId: 'item-1',
+      op: OutboxOperation.update,
+      status: 'pending',
+    );
+    await seedMutation(
+      entityType: 'recipe',
+      entityId: 'recipe-1',
+      op: OutboxOperation.create,
+      status: 'pending',
+    );
+    final container = buildContainer();
+    addTearDown(container.dispose);
 
-      await tester.pumpWidget(_wrap(const SyncDiagnosticsScreen(), container));
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(_wrap(const SyncDiagnosticsScreen(), container));
+    await tester.pumpAndSettle();
 
-      expect(
-        find.byKey(const ValueKey('sync_diagnostics.section_count.Changes')),
-        findsOneWidget,
-      );
-      expect(find.textContaining('Update Item'), findsOneWidget);
-      expect(find.textContaining('Create Recipe'), findsOneWidget);
-      // No destructive action on pending rows (D-08).
-      expect(find.byIcon(Icons.delete_outline), findsNothing);
-    },
-  );
+    expect(
+      find.byKey(const ValueKey('sync_diagnostics.section_count.Changes')),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Update Item'), findsOneWidget);
+    expect(find.textContaining('Create Recipe'), findsOneWidget);
+    // No destructive action on pending rows (D-08).
+    expect(find.byIcon(Icons.delete_outline), findsNothing);
+  });
 
   testWidgets(
     'shows failed mutations with retry action and never exposes payload',
@@ -340,9 +362,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.byKey(
-          const ValueKey('change.retry.outbox-item-item-1-update'),
-        ),
+        find.byKey(const ValueKey('change.retry.outbox-item-item-1-update')),
         findsOneWidget,
       );
       // Operational label only — payload data is never rendered (D-09).
@@ -399,7 +419,9 @@ void main() {
     await tester.pumpWidget(_wrap(const SyncDiagnosticsScreen(), container));
     await tester.pumpAndSettle();
 
-    final retryAll = find.byKey(const ValueKey('sync_diagnostics.retry_failed'));
+    final retryAll = find.byKey(
+      const ValueKey('sync_diagnostics.retry_failed'),
+    );
     await tester.tap(retryAll);
     await tester.pumpAndSettle();
 
@@ -422,46 +444,43 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.byKey(
-        const ValueKey('sync_diagnostics.section_count.Attachments'),
-      ),
+      find.byKey(const ValueKey('sync_diagnostics.section_count.Attachments')),
       findsOneWidget,
     );
     // 1 failed row is rendered.
     expect(find.textContaining('failed'), findsWidgets);
   });
 
-  testWidgets('conflicts section lists unreviewed records and supports review', (
-    tester,
-  ) async {
-    await seedConflict(id: 'cr-1', entityId: 'item-1');
-    await seedConflict(
-      id: 'cr-2',
-      entityId: 'item-2',
-      kind: ConflictKind.lwwLocalNewer,
-    );
-    final container = buildContainer();
-    addTearDown(container.dispose);
+  testWidgets(
+    'conflicts section lists unreviewed records and supports review',
+    (tester) async {
+      await seedConflict(id: 'cr-1', entityId: 'item-1');
+      await seedConflict(
+        id: 'cr-2',
+        entityId: 'item-2',
+        kind: ConflictKind.lwwLocalNewer,
+      );
+      final container = buildContainer();
+      addTearDown(container.dispose);
 
-    await tester.pumpWidget(_wrap(const SyncDiagnosticsScreen(), container));
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(_wrap(const SyncDiagnosticsScreen(), container));
+      await tester.pumpAndSettle();
 
-    expect(
-      find.byKey(
-        const ValueKey('sync_diagnostics.section_count.Conflicts'),
-      ),
-      findsOneWidget,
-    );
-    expect(find.byKey(const ValueKey('conflict.cr-1')), findsOneWidget);
-    expect(find.byKey(const ValueKey('conflict.cr-2')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('sync_diagnostics.section_count.Conflicts')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('conflict.cr-1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('conflict.cr-2')), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.check_circle_outline).first);
-    await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.check_circle_outline).first);
+      await tester.pumpAndSettle();
 
-    final reviewed = await conflictStore.unreviewedForGroup(groupId: 7);
-    expect(reviewed, hasLength(1));
-    expect(reviewed.single.id, 'cr-2');
-  });
+      final reviewed = await conflictStore.unreviewedForGroup(groupId: 7);
+      expect(reviewed, hasLength(1));
+      expect(reviewed.single.id, 'cr-2');
+    },
+  );
 
   testWidgets('modules section renders per-entity timestamps from cache', (
     tester,
@@ -470,12 +489,16 @@ void main() {
     await seedCachedEntity(
       entityType: 'item',
       entityId: 'item-1',
-      updatedAtMs: now.subtract(const Duration(minutes: 5)).millisecondsSinceEpoch,
+      updatedAtMs: now
+          .subtract(const Duration(minutes: 5))
+          .millisecondsSinceEpoch,
     );
     await seedCachedEntity(
       entityType: 'recipe',
       entityId: 'recipe-1',
-      updatedAtMs: now.subtract(const Duration(hours: 2)).millisecondsSinceEpoch,
+      updatedAtMs: now
+          .subtract(const Duration(hours: 2))
+          .millisecondsSinceEpoch,
     );
     await seedSyncCursor(updatedAtMs: now.millisecondsSinceEpoch);
 
@@ -545,5 +568,30 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(guardedEngine.flushCalls, 1);
+  });
+
+  testWidgets('supports Arabic RTL at 200% text scale without overflow', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(400, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final container = buildContainer();
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      _wrap(
+        const SyncDiagnosticsScreen(),
+        container,
+        locale: const Locale('ar'),
+        textScale: 2,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      Directionality.of(tester.element(find.byType(ListView))),
+      TextDirection.rtl,
+    );
+    expect(tester.takeException(), isNull);
   });
 }

@@ -15,7 +15,12 @@ import '../models/admin_models.dart';
 import 'widgets/schedule_dialog.dart';
 
 class AdminBackupScreen extends ConsumerStatefulWidget {
-  const AdminBackupScreen({super.key});
+  const AdminBackupScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<AdminBackupScreen> createState() => _AdminBackupScreenState();
@@ -50,7 +55,7 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.adminBackupExport),
-        content: const Text('Export all data to a backup file?'),
+        content: Text(l10n.adminBackupExportConfirmBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -123,11 +128,14 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
                       decoration: InputDecoration(
                         labelText: l10n.adminBackupStrategy,
                       ),
-                      items: const [
-                        DropdownMenuItem(value: 'merge', child: Text('Merge')),
+                      items: [
+                        DropdownMenuItem(
+                          value: 'merge',
+                          child: Text(l10n.adminBackupStrategyMerge),
+                        ),
                         DropdownMenuItem(
                           value: 'replace',
-                          child: Text('Replace'),
+                          child: Text(l10n.adminBackupStrategyReplace),
                         ),
                       ],
                       onChanged: (v) =>
@@ -201,6 +209,7 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
     final state = ref.watch(backupControllerProvider);
 
     return Scaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       floatingActionButton: _tabController.index == 1
           ? FloatingActionButton.extended(
               onPressed: () => showDialog<void>(

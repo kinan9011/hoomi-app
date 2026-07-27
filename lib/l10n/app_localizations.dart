@@ -28571,6 +28571,1338 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{filename} is ready to share.'**
   String subTrackerExportReady(String filename);
+
+  /// No description provided for @adminAddSupportLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Add link'**
+  String get adminAddSupportLink;
+
+  /// No description provided for @adminAuthCallbackUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Callback URL'**
+  String get adminAuthCallbackUrl;
+
+  /// No description provided for @adminAuthClientId.
+  ///
+  /// In en, this message translates to:
+  /// **'Client ID'**
+  String get adminAuthClientId;
+
+  /// No description provided for @adminAuthClientSecret.
+  ///
+  /// In en, this message translates to:
+  /// **'Client secret'**
+  String get adminAuthClientSecret;
+
+  /// No description provided for @adminAuthProviderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider name'**
+  String get adminAuthProviderName;
+
+  /// No description provided for @adminBackupCronExpression.
+  ///
+  /// In en, this message translates to:
+  /// **'Cron expression'**
+  String get adminBackupCronExpression;
+
+  /// No description provided for @adminBackupCronHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, 0 2 * * *'**
+  String get adminBackupCronHint;
+
+  /// No description provided for @adminBackupExportConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Export all instance data to a backup file?'**
+  String get adminBackupExportConfirmBody;
+
+  /// No description provided for @adminBackupScheduleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule name'**
+  String get adminBackupScheduleLabel;
+
+  /// No description provided for @adminBackupStrategyMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get adminBackupStrategyMerge;
+
+  /// No description provided for @adminBackupStrategyReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get adminBackupStrategyReplace;
+
+  /// No description provided for @adminBrandingIdentityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the public name shown for this Hoomi instance.'**
+  String get adminBrandingIdentityDescription;
+
+  /// No description provided for @adminBrandingIdentitySection.
+  ///
+  /// In en, this message translates to:
+  /// **'App identity'**
+  String get adminBrandingIdentitySection;
+
+  /// No description provided for @adminBrandingLinksDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide secure links for support and privacy information.'**
+  String get adminBrandingLinksDescription;
+
+  /// No description provided for @adminBrandingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Branding settings could not be loaded.'**
+  String get adminBrandingLoadError;
+
+  /// No description provided for @adminBrandingLogoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload the image used to identify this instance.'**
+  String get adminBrandingLogoDescription;
+
+  /// No description provided for @adminBrandingLogoSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo'**
+  String get adminBrandingLogoSection;
+
+  /// No description provided for @adminCollectionMemberCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No members} =1{1 member} other{{count} members}}'**
+  String adminCollectionMemberCount(int count);
+
+  /// No description provided for @adminCollectionMembersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No members in this collection.'**
+  String get adminCollectionMembersEmpty;
+
+  /// No description provided for @adminCollectionMembersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection members could not be loaded.'**
+  String get adminCollectionMembersLoadError;
+
+  /// No description provided for @adminCollectionsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections could not be loaded.'**
+  String get adminCollectionsLoadError;
+
+  /// No description provided for @adminDefaultCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Default currency'**
+  String get adminDefaultCurrency;
+
+  /// No description provided for @adminDefaultCurrencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'USD'**
+  String get adminDefaultCurrencyHint;
+
+  /// No description provided for @adminDefaultTimezone.
+  ///
+  /// In en, this message translates to:
+  /// **'Default time zone'**
+  String get adminDefaultTimezone;
+
+  /// No description provided for @adminDefaultTimezoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'UTC'**
+  String get adminDefaultTimezoneHint;
+
+  /// No description provided for @adminDeleteLogoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The current instance logo will be removed.'**
+  String get adminDeleteLogoBody;
+
+  /// No description provided for @adminDeleteLogoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete logo?'**
+  String get adminDeleteLogoTitle;
+
+  /// No description provided for @adminDocumentationUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Documentation URL'**
+  String get adminDocumentationUrl;
+
+  /// No description provided for @adminGracePeriodHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Grace period in hours'**
+  String get adminGracePeriodHours;
+
+  /// No description provided for @adminHelpLinksSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Help links'**
+  String get adminHelpLinksSection;
+
+  /// No description provided for @adminInstanceFeaturesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get adminInstanceFeaturesSection;
+
+  /// No description provided for @adminInstanceLimitsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits'**
+  String get adminInstanceLimitsSection;
+
+  /// No description provided for @adminInstanceLocalizationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Localization'**
+  String get adminInstanceLocalizationSection;
+
+  /// No description provided for @adminInstanceRegistrationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration'**
+  String get adminInstanceRegistrationSection;
+
+  /// No description provided for @adminInstanceSettingsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Instance settings could not be loaded.'**
+  String get adminInstanceSettingsLoadError;
+
+  /// No description provided for @adminInstanceSettingsSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Instance settings could not be saved.'**
+  String get adminInstanceSettingsSaveError;
+
+  /// No description provided for @adminInstanceSettingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Instance settings saved.'**
+  String get adminInstanceSettingsSaved;
+
+  /// No description provided for @adminInstanceSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Instance settings'**
+  String get adminInstanceSettingsTitle;
+
+  /// No description provided for @adminInviteOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite only'**
+  String get adminInviteOnly;
+
+  /// No description provided for @adminLandingPageEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Landing page enabled'**
+  String get adminLandingPageEnabled;
+
+  /// No description provided for @adminLinkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get adminLinkLabel;
+
+  /// No description provided for @adminLinkUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'URL'**
+  String get adminLinkUrl;
+
+  /// No description provided for @adminMaxCollectionsPerUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum collections per user'**
+  String get adminMaxCollectionsPerUser;
+
+  /// No description provided for @adminMaxMembersPerCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum members per collection'**
+  String get adminMaxMembersPerCollection;
+
+  /// No description provided for @adminMcpAccessSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP access settings'**
+  String get adminMcpAccessSettings;
+
+  /// No description provided for @adminMcpAccessSettingsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure the server-provided MCP options for this instance.'**
+  String get adminMcpAccessSettingsDescription;
+
+  /// No description provided for @adminMcpConfigurationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP configuration'**
+  String get adminMcpConfigurationTitle;
+
+  /// No description provided for @adminMemberEmailRole.
+  ///
+  /// In en, this message translates to:
+  /// **'{email} · {role}'**
+  String adminMemberEmailRole(String email, String role);
+
+  /// No description provided for @adminNoConfigurableSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'No configurable settings are available.'**
+  String get adminNoConfigurableSettings;
+
+  /// No description provided for @adminOwnerRoleManagementEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner role management enabled'**
+  String get adminOwnerRoleManagementEnabled;
+
+  /// No description provided for @adminRegistrationEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration enabled'**
+  String get adminRegistrationEnabled;
+
+  /// No description provided for @adminRemoveMemberAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove member'**
+  String get adminRemoveMemberAction;
+
+  /// No description provided for @adminRemoveMemberBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from this collection?'**
+  String adminRemoveMemberBody(String name);
+
+  /// No description provided for @adminRemoveMemberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove member?'**
+  String get adminRemoveMemberTitle;
+
+  /// No description provided for @adminRemoveSupportLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove link'**
+  String get adminRemoveSupportLink;
+
+  /// No description provided for @adminReportBugUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Report bug URL'**
+  String get adminReportBugUrl;
+
+  /// No description provided for @adminRequestFeatureUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Request feature URL'**
+  String get adminRequestFeatureUrl;
+
+  /// No description provided for @adminRequireTwoFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'Require two-factor authentication'**
+  String get adminRequireTwoFactor;
+
+  /// No description provided for @adminSelfSelectFreeTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow users to select the free tier'**
+  String get adminSelfSelectFreeTier;
+
+  /// No description provided for @adminStorageLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage limit'**
+  String get adminStorageLimit;
+
+  /// No description provided for @adminSubscriptionsEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions enabled'**
+  String get adminSubscriptionsEnabled;
+
+  /// No description provided for @adminSupportIconCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get adminSupportIconCoffee;
+
+  /// No description provided for @adminSupportIconHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart'**
+  String get adminSupportIconHeart;
+
+  /// No description provided for @adminSupportIconLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get adminSupportIconLink;
+
+  /// No description provided for @adminSupportIconStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get adminSupportIconStar;
+
+  /// No description provided for @adminSupportLinksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support links'**
+  String get adminSupportLinksTitle;
+
+  /// No description provided for @adminTierLimitsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: itemLimit 100, memberLimit 5'**
+  String get adminTierLimitsHint;
+
+  /// No description provided for @adminTierLimitsJsonError.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid JSON. Check the entered limits.'**
+  String get adminTierLimitsJsonError;
+
+  /// No description provided for @adminTierLimitsObjectError.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits must be a JSON object.'**
+  String get adminTierLimitsObjectError;
+
+  /// No description provided for @adminTiersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription tiers could not be loaded.'**
+  String get adminTiersLoadError;
+
+  /// No description provided for @adminUnblockOptionalReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional reason'**
+  String get adminUnblockOptionalReason;
+
+  /// No description provided for @adminUserSubscriptionsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'User subscriptions could not be loaded.'**
+  String get adminUserSubscriptionsLoadError;
+
+  /// No description provided for @adminUsersSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No users selected} =1{1 user selected} other{{count} users selected}}'**
+  String adminUsersSelected(int count);
+
+  /// No description provided for @apiKeyCreatedMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date} · {lastUsed}'**
+  String apiKeyCreatedMetadata(String date, String lastUsed);
+
+  /// No description provided for @appearanceGeneralSection.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get appearanceGeneralSection;
+
+  /// No description provided for @comingSoonMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is coming in a future update.'**
+  String get comingSoonMessage;
+
+  /// No description provided for @copyLinkTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get copyLinkTooltip;
+
+  /// No description provided for @createdOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date}'**
+  String createdOn(String date);
+
+  /// No description provided for @deleteInvitationAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete invitation'**
+  String get deleteInvitationAction;
+
+  /// No description provided for @deleteInvitationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation link will stop working immediately.'**
+  String get deleteInvitationBody;
+
+  /// No description provided for @deleteInvitationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete invitation?'**
+  String get deleteInvitationTitle;
+
+  /// No description provided for @deleteInvitationTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete invitation'**
+  String get deleteInvitationTooltip;
+
+  /// No description provided for @editProfileSectionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the name and email address associated with your account.'**
+  String get editProfileSectionDescription;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed. Try again.'**
+  String get exportFailed;
+
+  /// No description provided for @invalidEmailError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get invalidEmailError;
+
+  /// No description provided for @invitationLinkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation link'**
+  String get invitationLinkLabel;
+
+  /// No description provided for @inviteRoleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the default role'**
+  String get inviteRoleDefault;
+
+  /// No description provided for @inviteRoleEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor'**
+  String get inviteRoleEditor;
+
+  /// No description provided for @inviteRoleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get inviteRoleOwner;
+
+  /// No description provided for @inviteRoleViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewer'**
+  String get inviteRoleViewer;
+
+  /// No description provided for @invitesEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an invitation to add someone.'**
+  String get invitesEmptyAction;
+
+  /// No description provided for @invitesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations could not be loaded.'**
+  String get invitesLoadError;
+
+  /// No description provided for @mcpConfigSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP configuration could not be saved.'**
+  String get mcpConfigSaveError;
+
+  /// No description provided for @memberDefaultRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get memberDefaultRole;
+
+  /// No description provided for @nonNegativeIntegerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number that is zero or greater.'**
+  String get nonNegativeIntegerError;
+
+  /// No description provided for @nonNegativeNumberError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number that is zero or greater.'**
+  String get nonNegativeNumberError;
+
+  /// No description provided for @notificationLogAllStatuses.
+  ///
+  /// In en, this message translates to:
+  /// **'All statuses'**
+  String get notificationLogAllStatuses;
+
+  /// No description provided for @notificationLogAllTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'All topics'**
+  String get notificationLogAllTopics;
+
+  /// No description provided for @notificationLogClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get notificationLogClearAll;
+
+  /// No description provided for @notificationLogClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All notification history will be permanently deleted. This cannot be undone.'**
+  String get notificationLogClearBody;
+
+  /// No description provided for @notificationLogClearHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get notificationLogClearHistory;
+
+  /// No description provided for @notificationLogClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear notification history?'**
+  String get notificationLogClearTitle;
+
+  /// No description provided for @notificationLogDeliveryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery failed. Technical details are available in secure diagnostics.'**
+  String get notificationLogDeliveryFailed;
+
+  /// No description provided for @notificationLogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notification history'**
+  String get notificationLogEmpty;
+
+  /// No description provided for @notificationLogEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications sent to your configured notifiers will appear here.'**
+  String get notificationLogEmptyBody;
+
+  /// No description provided for @notificationLogFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get notificationLogFailed;
+
+  /// No description provided for @notificationLogLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification history could not be loaded.'**
+  String get notificationLogLoadError;
+
+  /// No description provided for @notificationLogNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching entries'**
+  String get notificationLogNoMatches;
+
+  /// No description provided for @notificationLogNoMatchesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different topic or status filter.'**
+  String get notificationLogNoMatchesBody;
+
+  /// No description provided for @notificationLogRetryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed notifications could not be retried.'**
+  String get notificationLogRetryError;
+
+  /// No description provided for @notificationLogSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get notificationLogSent;
+
+  /// No description provided for @notifierAppToken.
+  ///
+  /// In en, this message translates to:
+  /// **'App token'**
+  String get notifierAppToken;
+
+  /// No description provided for @notifierBotToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Bot token'**
+  String get notifierBotToken;
+
+  /// No description provided for @notifierChannelId.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel ID'**
+  String get notifierChannelId;
+
+  /// No description provided for @notifierChatId.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat ID'**
+  String get notifierChatId;
+
+  /// No description provided for @notifierChatIdHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'User, group, or channel'**
+  String get notifierChatIdHelp;
+
+  /// No description provided for @notifierDiscordTokenHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy this value from the Discord webhook URL.'**
+  String get notifierDiscordTokenHelp;
+
+  /// No description provided for @notifierGenericUrlHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the full Shoutrrr URL for your endpoint.'**
+  String get notifierGenericUrlHelp;
+
+  /// No description provided for @notifierHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Host'**
+  String get notifierHost;
+
+  /// No description provided for @notifierHostHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, gotify.example.com'**
+  String get notifierHostHelp;
+
+  /// No description provided for @notifierSlackWebhookHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the complete Slack webhook URL.'**
+  String get notifierSlackWebhookHelp;
+
+  /// No description provided for @notifierSlackWebhookUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Slack webhook URL'**
+  String get notifierSlackWebhookUrl;
+
+  /// No description provided for @notifierTelegramTokenHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy this value from BotFather.'**
+  String get notifierTelegramTokenHelp;
+
+  /// No description provided for @notifierType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get notifierType;
+
+  /// No description provided for @notifierTypeDiscord.
+  ///
+  /// In en, this message translates to:
+  /// **'Discord'**
+  String get notifierTypeDiscord;
+
+  /// No description provided for @notifierTypeGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Generic'**
+  String get notifierTypeGeneric;
+
+  /// No description provided for @notifierTypeGotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Gotify'**
+  String get notifierTypeGotify;
+
+  /// No description provided for @notifierTypeSlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Slack'**
+  String get notifierTypeSlack;
+
+  /// No description provided for @notifierTypeTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram'**
+  String get notifierTypeTelegram;
+
+  /// No description provided for @notifierWebhookToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Webhook token'**
+  String get notifierWebhookToken;
+
+  /// No description provided for @requiredFieldError.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get requiredFieldError;
+
+  /// No description provided for @roleDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete role'**
+  String get roleDeleteAction;
+
+  /// No description provided for @roleDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The role {name} will be permanently deleted.'**
+  String roleDeleteBody(String name);
+
+  /// No description provided for @roleDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete role?'**
+  String get roleDeleteTitle;
+
+  /// No description provided for @roleDeleteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete role'**
+  String get roleDeleteTooltip;
+
+  /// No description provided for @roleEditTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit role'**
+  String get roleEditTooltip;
+
+  /// No description provided for @roleMemberCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No members} =1{1 member} other{{count} members}}'**
+  String roleMemberCount(int count);
+
+  /// No description provided for @roleSystemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get roleSystemLabel;
+
+  /// No description provided for @securityRevokeSessionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This device will be signed out of your account.'**
+  String get securityRevokeSessionBody;
+
+  /// No description provided for @securityRevokeSessionDeviceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This will sign out {device}.'**
+  String securityRevokeSessionDeviceBody(String device);
+
+  /// No description provided for @securityRevokeSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke session?'**
+  String get securityRevokeSessionTitle;
+
+  /// No description provided for @securityRevokeSessionTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke session'**
+  String get securityRevokeSessionTooltip;
+
+  /// No description provided for @securitySessionRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Session revoked.'**
+  String get securitySessionRevoked;
+
+  /// No description provided for @shareCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create share link'**
+  String get shareCreateTitle;
+
+  /// No description provided for @shareExpiresOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String shareExpiresOn(String date);
+
+  /// No description provided for @shareExpiryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an optional expiry date.'**
+  String get shareExpiryHint;
+
+  /// No description provided for @shareNoExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'No expiry'**
+  String get shareNoExpiry;
+
+  /// No description provided for @shareRevokeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke share'**
+  String get shareRevokeAction;
+
+  /// No description provided for @shareRevokeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone using this link will immediately lose access.'**
+  String get shareRevokeBody;
+
+  /// No description provided for @shareRevokeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke share link?'**
+  String get shareRevokeTitle;
+
+  /// No description provided for @shareRevokeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke share'**
+  String get shareRevokeTooltip;
+
+  /// No description provided for @sharesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Share links could not be loaded.'**
+  String get sharesLoadError;
+
+  /// No description provided for @signOutConfirmationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to sign in again to access your account.'**
+  String get signOutConfirmationBody;
+
+  /// No description provided for @syncDiagnosticsSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review pending changes, attachments, and conflicts.'**
+  String get syncDiagnosticsSettingsSubtitle;
+
+  /// No description provided for @syncDiagnosticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync diagnostics'**
+  String get syncDiagnosticsTitle;
+
+  /// No description provided for @toolsBackupExportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Download all data as a backup file.'**
+  String get toolsBackupExportDescription;
+
+  /// No description provided for @toolsBackupImportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore data from a backup file.'**
+  String get toolsBackupImportDescription;
+
+  /// No description provided for @toolsCsvExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as CSV'**
+  String get toolsCsvExport;
+
+  /// No description provided for @toolsCsvExportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Download items as a spreadsheet.'**
+  String get toolsCsvExportDescription;
+
+  /// No description provided for @toolsCsvImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from CSV'**
+  String get toolsCsvImport;
+
+  /// No description provided for @toolsCsvImportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a CSV file to add items.'**
+  String get toolsCsvImportDescription;
+
+  /// No description provided for @toolsUtilityEnsureImportReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Ensure import references'**
+  String get toolsUtilityEnsureImportReferences;
+
+  /// No description provided for @toolsUtilityEnsureImportReferencesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Backfill missing import source identifiers.'**
+  String get toolsUtilityEnsureImportReferencesDescription;
+
+  /// No description provided for @validHttpsUrlError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid HTTP or HTTPS URL.'**
+  String get validHttpsUrlError;
+
+  /// No description provided for @syncDiagnosticsRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get syncDiagnosticsRefresh;
+
+  /// No description provided for @syncDiagnosticsOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get syncDiagnosticsOnline;
+
+  /// No description provided for @syncDiagnosticsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get syncDiagnosticsOffline;
+
+  /// No description provided for @syncDiagnosticsIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Idle'**
+  String get syncDiagnosticsIdle;
+
+  /// No description provided for @syncDiagnosticsPushing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pushing changes'**
+  String get syncDiagnosticsPushing;
+
+  /// No description provided for @syncDiagnosticsPulling.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulling updates'**
+  String get syncDiagnosticsPulling;
+
+  /// No description provided for @syncDiagnosticsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get syncDiagnosticsError;
+
+  /// No description provided for @syncDiagnosticsLastSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Last successful sync'**
+  String get syncDiagnosticsLastSuccessful;
+
+  /// No description provided for @syncDiagnosticsNotSyncedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get syncDiagnosticsNotSyncedYet;
+
+  /// No description provided for @syncDiagnosticsLastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {relativeTime}'**
+  String syncDiagnosticsLastSynced(String relativeTime);
+
+  /// No description provided for @syncDiagnosticsLastError.
+  ///
+  /// In en, this message translates to:
+  /// **'Last error'**
+  String get syncDiagnosticsLastError;
+
+  /// No description provided for @syncDiagnosticsSyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncDiagnosticsSyncNow;
+
+  /// No description provided for @syncDiagnosticsRetryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry failed'**
+  String get syncDiagnosticsRetryFailed;
+
+  /// No description provided for @syncDiagnosticsConnectionLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost. We’ll retry automatically.'**
+  String get syncDiagnosticsConnectionLost;
+
+  /// No description provided for @syncDiagnosticsServerRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The server rejected the change. We’ll retry automatically.'**
+  String get syncDiagnosticsServerRejected;
+
+  /// No description provided for @syncDiagnosticsRetryNextCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync will retry on the next cycle.'**
+  String get syncDiagnosticsRetryNextCycle;
+
+  /// No description provided for @syncDiagnosticsGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t sync just now. Use Sync now to try again.'**
+  String get syncDiagnosticsGenericError;
+
+  /// No description provided for @syncDiagnosticsChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get syncDiagnosticsChanges;
+
+  /// No description provided for @syncDiagnosticsChangesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes are waiting to sync.'**
+  String get syncDiagnosticsChangesEmpty;
+
+  /// No description provided for @syncDiagnosticsAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get syncDiagnosticsAttachments;
+
+  /// No description provided for @syncDiagnosticsAttachmentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No attachments are waiting to upload.'**
+  String get syncDiagnosticsAttachmentsEmpty;
+
+  /// No description provided for @syncDiagnosticsConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts'**
+  String get syncDiagnosticsConflicts;
+
+  /// No description provided for @syncDiagnosticsConflictsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No conflicts need review.'**
+  String get syncDiagnosticsConflictsEmpty;
+
+  /// No description provided for @syncDiagnosticsModules.
+  ///
+  /// In en, this message translates to:
+  /// **'Modules'**
+  String get syncDiagnosticsModules;
+
+  /// No description provided for @syncDiagnosticsModulesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No cached data yet.'**
+  String get syncDiagnosticsModulesEmpty;
+
+  /// No description provided for @syncDiagnosticsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get syncDiagnosticsRetry;
+
+  /// No description provided for @syncDiagnosticsMarkReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as reviewed'**
+  String get syncDiagnosticsMarkReviewed;
+
+  /// No description provided for @syncDiagnosticsAttachmentsUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading {completed} of {total} attachments'**
+  String syncDiagnosticsAttachmentsUploading(int completed, int total);
+
+  /// No description provided for @syncDiagnosticsAttachmentsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No attachments waiting} =1{1 attachment waiting} other{{count} attachments waiting}}'**
+  String syncDiagnosticsAttachmentsWaiting(int count);
+
+  /// No description provided for @syncDiagnosticsAttachmentsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No failed attachments} =1{1 attachment failed} other{{count} attachments failed}}'**
+  String syncDiagnosticsAttachmentsFailed(int count);
+
+  /// No description provided for @syncDiagnosticsCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get syncDiagnosticsCreate;
+
+  /// No description provided for @syncDiagnosticsUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get syncDiagnosticsUpdate;
+
+  /// No description provided for @syncDiagnosticsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get syncDiagnosticsDelete;
+
+  /// No description provided for @syncDiagnosticsMutation.
+  ///
+  /// In en, this message translates to:
+  /// **'{operation} {entity}'**
+  String syncDiagnosticsMutation(String operation, String entity);
+
+  /// No description provided for @syncDiagnosticsQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued {relativeTime}'**
+  String syncDiagnosticsQueued(String relativeTime);
+
+  /// No description provided for @syncDiagnosticsFailedAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Failed before the first retry} =1{Failed after 1 attempt} other{Failed after {count} attempts}}'**
+  String syncDiagnosticsFailedAttempts(int count);
+
+  /// No description provided for @syncDiagnosticsConflictResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'{entity} conflict resolved ({kind})'**
+  String syncDiagnosticsConflictResolved(String entity, String kind);
+
+  /// No description provided for @syncDiagnosticsConflictWinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved {relativeTime} · {winner} won'**
+  String syncDiagnosticsConflictWinner(String relativeTime, String winner);
+
+  /// No description provided for @syncDiagnosticsEntityItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get syncDiagnosticsEntityItem;
+
+  /// No description provided for @syncDiagnosticsEntitySpoolUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Spool use'**
+  String get syncDiagnosticsEntitySpoolUse;
+
+  /// No description provided for @syncDiagnosticsEntitySpoolWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Spool weight'**
+  String get syncDiagnosticsEntitySpoolWeight;
+
+  /// No description provided for @syncDiagnosticsEntityMeterReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter reading'**
+  String get syncDiagnosticsEntityMeterReading;
+
+  /// No description provided for @syncDiagnosticsEntityMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get syncDiagnosticsEntityMaintenance;
+
+  /// No description provided for @syncDiagnosticsEntityRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe'**
+  String get syncDiagnosticsEntityRecipe;
+
+  /// No description provided for @syncDiagnosticsEntityTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Template'**
+  String get syncDiagnosticsEntityTemplate;
+
+  /// No description provided for @syncDiagnosticsConflictServerNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'server newer'**
+  String get syncDiagnosticsConflictServerNewer;
+
+  /// No description provided for @syncDiagnosticsConflictLocalNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'local newer'**
+  String get syncDiagnosticsConflictLocalNewer;
+
+  /// No description provided for @syncDiagnosticsConflictServerRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'server removed'**
+  String get syncDiagnosticsConflictServerRemoved;
+
+  /// No description provided for @syncDiagnosticsConflictLocalRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'local removed'**
+  String get syncDiagnosticsConflictLocalRemoved;
+
+  /// No description provided for @syncDiagnosticsConflictMerged.
+  ///
+  /// In en, this message translates to:
+  /// **'merged'**
+  String get syncDiagnosticsConflictMerged;
+
+  /// No description provided for @syncDiagnosticsJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get syncDiagnosticsJustNow;
+
+  /// No description provided for @syncDiagnosticsMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute ago} other{{count} minutes ago}}'**
+  String syncDiagnosticsMinutesAgo(int count);
+
+  /// No description provided for @syncDiagnosticsHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
+  String syncDiagnosticsHoursAgo(int count);
+
+  /// No description provided for @syncDiagnosticsDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String syncDiagnosticsDaysAgo(int count);
+
+  /// No description provided for @notifierTestAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notifier'**
+  String get notifierTestAction;
+
+  /// No description provided for @notifierIsInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get notifierIsInactive;
+
+  /// No description provided for @adminSupportIconGithub.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub'**
+  String get adminSupportIconGithub;
+
+  /// No description provided for @adminSupportIconPaypal.
+  ///
+  /// In en, this message translates to:
+  /// **'PayPal'**
+  String get adminSupportIconPaypal;
 }
 
 class _AppLocalizationsDelegate

@@ -6,14 +6,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/branding_controller.dart';
 import '../models/admin_models.dart';
 
 class AdminBrandingScreen extends ConsumerStatefulWidget {
-  const AdminBrandingScreen({super.key});
+  const AdminBrandingScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<AdminBrandingScreen> createState() =>
@@ -56,6 +64,7 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
     });
 
     return Scaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
         child: Column(
           children: [
@@ -64,8 +73,11 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
             Expanded(
               child: state.branding.when(
                 loading: () => const LoadingView(),
-                error: (e, _) =>
-                    Center(child: AuthErrorBanner(message: e.toString())),
+                error: (e, _) => ErrorView(
+                  message: AppLocalizations.of(context)!.adminBrandingLoadError,
+                  retryLabel: AppLocalizations.of(context)!.retry,
+                  onRetry: () => ref.invalidate(brandingControllerProvider),
+                ),
                 data: (settings) => _buildForm(context, state, settings),
               ),
             ),
@@ -95,57 +107,58 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // App Identity
-              Text('App Identity', style: theme.textTheme.titleMedium),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextFormField(
-                controller: _appNameCtrl,
-                decoration: InputDecoration(labelText: l10n.adminAppName),
-                validator: (v) => v == null || v.isEmpty ? 'Required' : null,
-                textInputAction: TextInputAction.next,
+              HoomiOneUiFormSection(
+                title: l10n.adminBrandingIdentitySection,
+                description: l10n.adminBrandingIdentityDescription,
+                focus: true,
+                child: TextFormField(
+                  controller: _appNameCtrl,
+                  enabled: !state.isSubmitting,
+                  decoration: InputDecoration(labelText: l10n.adminAppName),
+                  validator: (v) => v == null || v.trim().isEmpty
+                      ? l10n.requiredFieldError
+                      : null,
+                  textInputAction: TextInputAction.next,
+                ),
               ),
               const SizedBox(height: HoomiSpacing.lg),
 
-              // Support Links
-              Text('Support Links', style: theme.textTheme.titleMedium),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextFormField(
-                controller: _supportUrlCtrl,
-                decoration: InputDecoration(labelText: l10n.adminSupportUrl),
-                keyboardType: TextInputType.url,
-                textInputAction: TextInputAction.next,
-                validator: (v) {
-                  if (v == null || v.trim().isEmpty) return null;
-                  final uri = Uri.tryParse(v.trim());
-                  if (uri == null ||
-                      (!uri.isScheme('http') && !uri.isScheme('https'))) {
-                    return 'Must be a valid https:// URL';
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              TextFormField(
-                controller: _privacyUrlCtrl,
-                decoration: InputDecoration(labelText: l10n.adminPrivacyUrl),
-                keyboardType: TextInputType.url,
-                textInputAction: TextInputAction.done,
-                validator: (v) {
-                  if (v == null || v.trim().isEmpty) return null;
-                  final uri = Uri.tryParse(v.trim());
-                  if (uri == null ||
-                      (!uri.isScheme('http') && !uri.isScheme('https'))) {
-                    return 'Must be a valid https:// URL';
-                  }
-                  return null;
-                },
+              HoomiOneUiFormSection(
+                title: l10n.adminSupportLinksTitle,
+                description: l10n.adminBrandingLinksDescription,
+                child: Column(
+                  children: [
+                    TextFormField(
+                      controller: _supportUrlCtrl,
+                      enabled: !state.isSubmitting,
+                      decoration: InputDecoration(
+                        labelText: l10n.adminSupportUrl,
+                      ),
+                      keyboardType: TextInputType.url,
+                      textInputAction: TextInputAction.next,
+                      validator: (v) => _validateOptionalUrl(v, l10n),
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                    TextFormField(
+                      controller: _privacyUrlCtrl,
+                      enabled: !state.isSubmitting,
+                      decoration: InputDecoration(
+                        labelText: l10n.adminPrivacyUrl,
+                      ),
+                      keyboardType: TextInputType.url,
+                      textInputAction: TextInputAction.done,
+                      validator: (v) => _validateOptionalUrl(v, l10n),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: HoomiSpacing.lg),
 
-              // Logo
-              Text('Logo', style: theme.textTheme.titleMedium),
-              const SizedBox(height: HoomiSpacing.sm),
-              _buildLogoSection(context, state, settings),
+              HoomiOneUiFormSection(
+                title: l10n.adminBrandingLogoSection,
+                description: l10n.adminBrandingLogoDescription,
+                child: _buildLogoSection(context, state, settings),
+              ),
               const SizedBox(height: HoomiSpacing.xl),
 
               // Save button
@@ -224,8 +237,9 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
                 icon: const Icon(Icons.delete_outline),
                 label: Text(l10n.adminDeleteLogo),
                 style: TextButton.styleFrom(foregroundColor: colorScheme.error),
-                onPressed: () =>
-                    ref.read(brandingControllerProvider.notifier).deleteLogo(),
+                onPressed: state.isSubmitting
+                    ? null
+                    : () => _confirmDeleteLogo(context),
               ),
             ],
           ],
@@ -257,5 +271,35 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
             privacyUrl: _privacyUrlCtrl.text.trim(),
           ),
         );
+  }
+
+  String? _validateOptionalUrl(String? value, AppLocalizations l10n) {
+    final normalized = value?.trim() ?? '';
+    if (normalized.isEmpty) return null;
+    final uri = Uri.tryParse(normalized);
+    if (uri == null ||
+        (!uri.isScheme('http') && !uri.isScheme('https')) ||
+        uri.host.isEmpty) {
+      return l10n.validHttpsUrlError;
+    }
+    return null;
+  }
+
+  Future<void> _confirmDeleteLogo(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.image_not_supported_outlined,
+        title: l10n.adminDeleteLogoTitle,
+        description: l10n.adminDeleteLogoBody,
+        destructiveLabel: l10n.adminDeleteLogo,
+        keepLabel: l10n.cancel,
+        onConfirm: () =>
+            ref.read(brandingControllerProvider.notifier).deleteLogo(),
+      ),
+    );
   }
 }

@@ -11,7 +11,12 @@ import '../../../core/widgets/responsive_scaffold.dart';
 /// Calls [SettingsRepository.changePassword] on submit.
 /// Disables submit button while in-flight (T-08-03-01).
 class ChangePasswordScreen extends ConsumerStatefulWidget {
-  const ChangePasswordScreen({super.key});
+  const ChangePasswordScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<ChangePasswordScreen> createState() =>
@@ -77,6 +82,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return ResponsiveScaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.changePasswordTitle)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(HoomiSpacing.md),

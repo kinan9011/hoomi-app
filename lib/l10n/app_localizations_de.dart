@@ -129,7 +129,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get adminAuthEmptyHeading => 'No auth providers';
 
   @override
-  String get adminAuthEnabled => 'Enabled';
+  String get adminAuthEnabled => 'Aktiviert';
 
   @override
   String get adminAuthLoadError => 'Failed to load auth providers.';
@@ -16127,4 +16127,831 @@ class AppLocalizationsDe extends AppLocalizations {
   String subTrackerExportReady(String filename) {
     return '$filename kann jetzt geteilt werden.';
   }
+
+  @override
+  String get adminAddSupportLink => 'Link hinzufügen';
+
+  @override
+  String get adminAuthCallbackUrl => 'Rückruf-URL';
+
+  @override
+  String get adminAuthClientId => 'Client-ID';
+
+  @override
+  String get adminAuthClientSecret => 'Client-Geheimnis';
+
+  @override
+  String get adminAuthProviderName => 'Name des Anbieters';
+
+  @override
+  String get adminBackupCronExpression => 'Cron-Ausdruck';
+
+  @override
+  String get adminBackupCronHint => 'Zum Beispiel 0 2 * * *';
+
+  @override
+  String get adminBackupExportConfirmBody =>
+      'Alle Instanzdaten in eine Sicherungsdatei exportieren?';
+
+  @override
+  String get adminBackupScheduleLabel => 'Name des Zeitplans';
+
+  @override
+  String get adminBackupStrategyMerge => 'Zusammenführen';
+
+  @override
+  String get adminBackupStrategyReplace => 'Ersetzen';
+
+  @override
+  String get adminBrandingIdentityDescription =>
+      'Wählen Sie den öffentlichen Namen dieser Hoomi-Instanz.';
+
+  @override
+  String get adminBrandingIdentitySection => 'App-Identität';
+
+  @override
+  String get adminBrandingLinksDescription =>
+      'Geben Sie sichere Links für Support- und Datenschutzinformationen an.';
+
+  @override
+  String get adminBrandingLoadError =>
+      'Die Branding-Einstellungen konnten nicht geladen werden.';
+
+  @override
+  String get adminBrandingLogoDescription =>
+      'Laden Sie das Bild hoch, das diese Instanz kennzeichnet.';
+
+  @override
+  String get adminBrandingLogoSection => 'Logo';
+
+  @override
+  String adminCollectionMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mitglieder',
+      one: '1 Mitglied',
+      zero: 'Keine Mitglieder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminCollectionMembersEmpty =>
+      'Keine Mitglieder in dieser Sammlung.';
+
+  @override
+  String get adminCollectionMembersLoadError =>
+      'Die Mitglieder der Sammlung konnten nicht geladen werden.';
+
+  @override
+  String get adminCollectionsLoadError =>
+      'Die Sammlungen konnten nicht geladen werden.';
+
+  @override
+  String get adminDefaultCurrency => 'Standardwährung';
+
+  @override
+  String get adminDefaultCurrencyHint => 'EUR';
+
+  @override
+  String get adminDefaultTimezone => 'Standardzeitzone';
+
+  @override
+  String get adminDefaultTimezoneHint => 'Europe/Berlin';
+
+  @override
+  String get adminDeleteLogoBody => 'Das aktuelle Instanzlogo wird entfernt.';
+
+  @override
+  String get adminDeleteLogoTitle => 'Logo löschen?';
+
+  @override
+  String get adminDocumentationUrl => 'Dokumentations-URL';
+
+  @override
+  String get adminGracePeriodHours => 'Kulanzzeitraum in Stunden';
+
+  @override
+  String get adminHelpLinksSection => 'Hilfelinks';
+
+  @override
+  String get adminInstanceFeaturesSection => 'Funktionen';
+
+  @override
+  String get adminInstanceLimitsSection => 'Grenzwerte';
+
+  @override
+  String get adminInstanceLocalizationSection => 'Lokalisierung';
+
+  @override
+  String get adminInstanceRegistrationSection => 'Registrierung';
+
+  @override
+  String get adminInstanceSettingsLoadError =>
+      'Die Instanzeinstellungen konnten nicht geladen werden.';
+
+  @override
+  String get adminInstanceSettingsSaveError =>
+      'Die Instanzeinstellungen konnten nicht gespeichert werden.';
+
+  @override
+  String get adminInstanceSettingsSaved => 'Instanzeinstellungen gespeichert.';
+
+  @override
+  String get adminInstanceSettingsTitle => 'Instanzeinstellungen';
+
+  @override
+  String get adminInviteOnly => 'Nur mit Einladung';
+
+  @override
+  String get adminLandingPageEnabled => 'Landingpage aktiviert';
+
+  @override
+  String get adminLinkLabel => 'Bezeichnung';
+
+  @override
+  String get adminLinkUrl => 'URL';
+
+  @override
+  String get adminMaxCollectionsPerUser => 'Maximale Sammlungen pro Benutzer';
+
+  @override
+  String get adminMaxMembersPerCollection => 'Maximale Mitglieder pro Sammlung';
+
+  @override
+  String get adminMcpAccessSettings => 'MCP-Zugriffseinstellungen';
+
+  @override
+  String get adminMcpAccessSettingsDescription =>
+      'Konfigurieren Sie die serverseitig bereitgestellten MCP-Optionen dieser Instanz.';
+
+  @override
+  String get adminMcpConfigurationTitle => 'MCP-Konfiguration';
+
+  @override
+  String adminMemberEmailRole(String email, String role) {
+    return '$email · $role';
+  }
+
+  @override
+  String get adminNoConfigurableSettings =>
+      'Es sind keine konfigurierbaren Einstellungen verfügbar.';
+
+  @override
+  String get adminOwnerRoleManagementEnabled =>
+      'Verwaltung der Eigentümerrolle aktiviert';
+
+  @override
+  String get adminRegistrationEnabled => 'Registrierung aktiviert';
+
+  @override
+  String get adminRemoveMemberAction => 'Mitglied entfernen';
+
+  @override
+  String adminRemoveMemberBody(String name) {
+    return '$name aus dieser Sammlung entfernen?';
+  }
+
+  @override
+  String get adminRemoveMemberTitle => 'Mitglied entfernen?';
+
+  @override
+  String get adminRemoveSupportLink => 'Link entfernen';
+
+  @override
+  String get adminReportBugUrl => 'URL zum Melden eines Fehlers';
+
+  @override
+  String get adminRequestFeatureUrl => 'URL für Funktionswünsche';
+
+  @override
+  String get adminRequireTwoFactor => 'Zwei-Faktor-Authentifizierung verlangen';
+
+  @override
+  String get adminSelfSelectFreeTier =>
+      'Auswahl des kostenlosen Tarifs erlauben';
+
+  @override
+  String get adminStorageLimit => 'Speicherlimit';
+
+  @override
+  String get adminSubscriptionsEnabled => 'Abonnements aktiviert';
+
+  @override
+  String get adminSupportIconCoffee => 'Kaffee';
+
+  @override
+  String get adminSupportIconHeart => 'Herz';
+
+  @override
+  String get adminSupportIconLink => 'Link';
+
+  @override
+  String get adminSupportIconStar => 'Stern';
+
+  @override
+  String get adminSupportLinksTitle => 'Supportlinks';
+
+  @override
+  String get adminTierLimitsHint => 'Beispiel: itemLimit 100, memberLimit 5';
+
+  @override
+  String get adminTierLimitsJsonError =>
+      'Ungültiges JSON. Prüfen Sie die eingegebenen Grenzwerte.';
+
+  @override
+  String get adminTierLimitsObjectError =>
+      'Grenzwerte müssen ein JSON-Objekt sein.';
+
+  @override
+  String get adminTiersLoadError =>
+      'Die Abonnementtarife konnten nicht geladen werden.';
+
+  @override
+  String get adminUnblockOptionalReason => 'Optionaler Grund';
+
+  @override
+  String get adminUserSubscriptionsLoadError =>
+      'Die Benutzerabonnements konnten nicht geladen werden.';
+
+  @override
+  String adminUsersSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Benutzer ausgewählt',
+      one: '1 Benutzer ausgewählt',
+      zero: 'Keine Benutzer ausgewählt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String apiKeyCreatedMetadata(String date, String lastUsed) {
+    return 'Erstellt am $date · $lastUsed';
+  }
+
+  @override
+  String get appearanceGeneralSection => 'Allgemein';
+
+  @override
+  String get comingSoonMessage =>
+      'Diese Funktion ist in einem zukünftigen Update verfügbar.';
+
+  @override
+  String get copyLinkTooltip => 'Link kopieren';
+
+  @override
+  String createdOn(String date) {
+    return 'Erstellt am $date';
+  }
+
+  @override
+  String get deleteInvitationAction => 'Einladung löschen';
+
+  @override
+  String get deleteInvitationBody =>
+      'Dieser Einladungslink funktioniert danach sofort nicht mehr.';
+
+  @override
+  String get deleteInvitationTitle => 'Einladung löschen?';
+
+  @override
+  String get deleteInvitationTooltip => 'Einladung löschen';
+
+  @override
+  String get editProfileSectionDescription =>
+      'Aktualisieren Sie den Namen und die E-Mail-Adresse Ihres Kontos.';
+
+  @override
+  String get exportFailed =>
+      'Der Export ist fehlgeschlagen. Versuchen Sie es erneut.';
+
+  @override
+  String get invalidEmailError => 'Geben Sie eine gültige E-Mail-Adresse ein.';
+
+  @override
+  String get invitationLinkLabel => 'Einladungslink';
+
+  @override
+  String get inviteRoleDefault => 'Standardrolle verwenden';
+
+  @override
+  String get inviteRoleEditor => 'Bearbeiter';
+
+  @override
+  String get inviteRoleOwner => 'Eigentümer';
+
+  @override
+  String get inviteRoleViewer => 'Betrachter';
+
+  @override
+  String get invitesEmptyAction =>
+      'Erstellen Sie eine Einladung, um jemanden hinzuzufügen.';
+
+  @override
+  String get invitesLoadError =>
+      'Die Einladungen konnten nicht geladen werden.';
+
+  @override
+  String get mcpConfigSaveError =>
+      'Die MCP-Konfiguration konnte nicht gespeichert werden.';
+
+  @override
+  String get memberDefaultRole => 'Mitglied';
+
+  @override
+  String get nonNegativeIntegerError =>
+      'Geben Sie eine ganze Zahl größer oder gleich null ein.';
+
+  @override
+  String get nonNegativeNumberError =>
+      'Geben Sie eine Zahl größer oder gleich null ein.';
+
+  @override
+  String get notificationLogAllStatuses => 'Alle Status';
+
+  @override
+  String get notificationLogAllTopics => 'Alle Themen';
+
+  @override
+  String get notificationLogClearAll => 'Alle löschen';
+
+  @override
+  String get notificationLogClearBody =>
+      'Der gesamte Benachrichtigungsverlauf wird dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get notificationLogClearHistory => 'Verlauf löschen';
+
+  @override
+  String get notificationLogClearTitle => 'Benachrichtigungsverlauf löschen?';
+
+  @override
+  String get notificationLogDeliveryFailed =>
+      'Die Zustellung ist fehlgeschlagen. Technische Details sind in der sicheren Diagnose verfügbar.';
+
+  @override
+  String get notificationLogEmpty => 'Kein Benachrichtigungsverlauf';
+
+  @override
+  String get notificationLogEmptyBody =>
+      'Benachrichtigungen an Ihre eingerichteten Dienste werden hier angezeigt.';
+
+  @override
+  String get notificationLogFailed => 'Fehlgeschlagen';
+
+  @override
+  String get notificationLogLoadError =>
+      'Der Benachrichtigungsverlauf konnte nicht geladen werden.';
+
+  @override
+  String get notificationLogNoMatches => 'Keine passenden Einträge';
+
+  @override
+  String get notificationLogNoMatchesBody =>
+      'Versuchen Sie ein anderes Thema oder einen anderen Statusfilter.';
+
+  @override
+  String get notificationLogRetryError =>
+      'Fehlgeschlagene Benachrichtigungen konnten nicht erneut gesendet werden.';
+
+  @override
+  String get notificationLogSent => 'Gesendet';
+
+  @override
+  String get notifierAppToken => 'App-Token';
+
+  @override
+  String get notifierBotToken => 'Bot-Token';
+
+  @override
+  String get notifierChannelId => 'Kanal-ID';
+
+  @override
+  String get notifierChatId => 'Chat-ID';
+
+  @override
+  String get notifierChatIdHelp => 'Benutzer, Gruppe oder Kanal';
+
+  @override
+  String get notifierDiscordTokenHelp =>
+      'Kopieren Sie diesen Wert aus der Discord-Webhook-URL.';
+
+  @override
+  String get notifierGenericUrlHelp =>
+      'Verwenden Sie die vollständige Shoutrrr-URL Ihres Endpunkts.';
+
+  @override
+  String get notifierHost => 'Host';
+
+  @override
+  String get notifierHostHelp => 'Zum Beispiel gotify.example.com';
+
+  @override
+  String get notifierSlackWebhookHelp =>
+      'Fügen Sie die vollständige Slack-Webhook-URL ein.';
+
+  @override
+  String get notifierSlackWebhookUrl => 'Slack-Webhook-URL';
+
+  @override
+  String get notifierTelegramTokenHelp =>
+      'Kopieren Sie diesen Wert von BotFather.';
+
+  @override
+  String get notifierType => 'Typ';
+
+  @override
+  String get notifierTypeDiscord => 'Discord';
+
+  @override
+  String get notifierTypeGeneric => 'Allgemein';
+
+  @override
+  String get notifierTypeGotify => 'Gotify';
+
+  @override
+  String get notifierTypeSlack => 'Slack';
+
+  @override
+  String get notifierTypeTelegram => 'Telegram';
+
+  @override
+  String get notifierWebhookToken => 'Webhook-Token';
+
+  @override
+  String get requiredFieldError => 'Dieses Feld ist erforderlich.';
+
+  @override
+  String get roleDeleteAction => 'Rolle löschen';
+
+  @override
+  String roleDeleteBody(String name) {
+    return 'Die Rolle $name wird dauerhaft gelöscht.';
+  }
+
+  @override
+  String get roleDeleteTitle => 'Rolle löschen?';
+
+  @override
+  String get roleDeleteTooltip => 'Rolle löschen';
+
+  @override
+  String get roleEditTooltip => 'Rolle bearbeiten';
+
+  @override
+  String roleMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mitglieder',
+      one: '1 Mitglied',
+      zero: 'Keine Mitglieder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roleSystemLabel => 'System';
+
+  @override
+  String get securityRevokeSessionBody =>
+      'Dieses Gerät wird von Ihrem Konto abgemeldet.';
+
+  @override
+  String securityRevokeSessionDeviceBody(String device) {
+    return '$device wird dadurch abgemeldet.';
+  }
+
+  @override
+  String get securityRevokeSessionTitle => 'Sitzung widerrufen?';
+
+  @override
+  String get securityRevokeSessionTooltip => 'Sitzung widerrufen';
+
+  @override
+  String get securitySessionRevoked => 'Sitzung widerrufen.';
+
+  @override
+  String get shareCreateTitle => 'Freigabelink erstellen';
+
+  @override
+  String shareExpiresOn(String date) {
+    return 'Läuft am $date ab';
+  }
+
+  @override
+  String get shareExpiryHint => 'Wählen Sie optional ein Ablaufdatum.';
+
+  @override
+  String get shareNoExpiry => 'Kein Ablaufdatum';
+
+  @override
+  String get shareRevokeAction => 'Freigabe widerrufen';
+
+  @override
+  String get shareRevokeBody =>
+      'Alle Personen mit diesem Link verlieren sofort den Zugriff.';
+
+  @override
+  String get shareRevokeTitle => 'Freigabelink widerrufen?';
+
+  @override
+  String get shareRevokeTooltip => 'Freigabe widerrufen';
+
+  @override
+  String get sharesLoadError =>
+      'Die Freigabelinks konnten nicht geladen werden.';
+
+  @override
+  String get signOutConfirmationBody =>
+      'Sie müssen sich erneut anmelden, um auf Ihr Konto zuzugreifen.';
+
+  @override
+  String get syncDiagnosticsSettingsSubtitle =>
+      'Prüfen Sie ausstehende Änderungen, Anhänge und Konflikte.';
+
+  @override
+  String get syncDiagnosticsTitle => 'Synchronisierungsdiagnose';
+
+  @override
+  String get toolsBackupExportDescription =>
+      'Alle Daten als Sicherungsdatei herunterladen.';
+
+  @override
+  String get toolsBackupImportDescription =>
+      'Daten aus einer Sicherungsdatei wiederherstellen.';
+
+  @override
+  String get toolsCsvExport => 'Als CSV exportieren';
+
+  @override
+  String get toolsCsvExportDescription => 'Elemente als Tabelle herunterladen.';
+
+  @override
+  String get toolsCsvImport => 'Aus CSV importieren';
+
+  @override
+  String get toolsCsvImportDescription =>
+      'Eine CSV-Datei hochladen, um Elemente hinzuzufügen.';
+
+  @override
+  String get toolsUtilityEnsureImportReferences =>
+      'Importreferenzen sicherstellen';
+
+  @override
+  String get toolsUtilityEnsureImportReferencesDescription =>
+      'Fehlende Importquellen-IDs ergänzen.';
+
+  @override
+  String get validHttpsUrlError =>
+      'Geben Sie eine gültige HTTP- oder HTTPS-URL ein.';
+
+  @override
+  String get syncDiagnosticsRefresh => 'Aktualisieren';
+
+  @override
+  String get syncDiagnosticsOnline => 'Online';
+
+  @override
+  String get syncDiagnosticsOffline => 'Offline';
+
+  @override
+  String get syncDiagnosticsIdle => 'Inaktiv';
+
+  @override
+  String get syncDiagnosticsPushing => 'Änderungen werden übertragen';
+
+  @override
+  String get syncDiagnosticsPulling => 'Aktualisierungen werden abgerufen';
+
+  @override
+  String get syncDiagnosticsError => 'Fehler';
+
+  @override
+  String get syncDiagnosticsLastSuccessful =>
+      'Letzte erfolgreiche Synchronisierung';
+
+  @override
+  String get syncDiagnosticsNotSyncedYet => 'Noch nicht synchronisiert';
+
+  @override
+  String syncDiagnosticsLastSynced(String relativeTime) {
+    return 'Zuletzt synchronisiert: $relativeTime';
+  }
+
+  @override
+  String get syncDiagnosticsLastError => 'Letzter Fehler';
+
+  @override
+  String get syncDiagnosticsSyncNow => 'Jetzt synchronisieren';
+
+  @override
+  String get syncDiagnosticsRetryFailed => 'Fehlgeschlagene wiederholen';
+
+  @override
+  String get syncDiagnosticsConnectionLost =>
+      'Verbindung unterbrochen. Wir versuchen es automatisch erneut.';
+
+  @override
+  String get syncDiagnosticsServerRejected =>
+      'Der Server hat die Änderung abgelehnt. Wir versuchen es automatisch erneut.';
+
+  @override
+  String get syncDiagnosticsRetryNextCycle =>
+      'Die Synchronisierung wird beim nächsten Durchlauf erneut versucht.';
+
+  @override
+  String get syncDiagnosticsGenericError =>
+      'Die Synchronisierung war gerade nicht möglich. Versuchen Sie es mit „Jetzt synchronisieren“ erneut.';
+
+  @override
+  String get syncDiagnosticsChanges => 'Änderungen';
+
+  @override
+  String get syncDiagnosticsChangesEmpty =>
+      'Keine Änderungen warten auf die Synchronisierung.';
+
+  @override
+  String get syncDiagnosticsAttachments => 'Anhänge';
+
+  @override
+  String get syncDiagnosticsAttachmentsEmpty =>
+      'Keine Anhänge warten auf den Upload.';
+
+  @override
+  String get syncDiagnosticsConflicts => 'Konflikte';
+
+  @override
+  String get syncDiagnosticsConflictsEmpty =>
+      'Keine Konflikte müssen geprüft werden.';
+
+  @override
+  String get syncDiagnosticsModules => 'Module';
+
+  @override
+  String get syncDiagnosticsModulesEmpty =>
+      'Noch keine Daten zwischengespeichert.';
+
+  @override
+  String get syncDiagnosticsRetry => 'Erneut versuchen';
+
+  @override
+  String get syncDiagnosticsMarkReviewed => 'Als geprüft markieren';
+
+  @override
+  String syncDiagnosticsAttachmentsUploading(int completed, int total) {
+    return '$completed von $total Anhängen werden hochgeladen';
+  }
+
+  @override
+  String syncDiagnosticsAttachmentsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Anhänge warten',
+      one: '1 Anhang wartet',
+      zero: 'Keine wartenden Anhänge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsAttachmentsFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Anhänge fehlgeschlagen',
+      one: '1 Anhang fehlgeschlagen',
+      zero: 'Keine fehlgeschlagenen Anhänge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncDiagnosticsCreate => 'Erstellen';
+
+  @override
+  String get syncDiagnosticsUpdate => 'Aktualisieren';
+
+  @override
+  String get syncDiagnosticsDelete => 'Löschen';
+
+  @override
+  String syncDiagnosticsMutation(String operation, String entity) {
+    return '$operation: $entity';
+  }
+
+  @override
+  String syncDiagnosticsQueued(String relativeTime) {
+    return 'Eingereiht: $relativeTime';
+  }
+
+  @override
+  String syncDiagnosticsFailedAttempts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nach $count Versuchen fehlgeschlagen',
+      one: 'Nach 1 Versuch fehlgeschlagen',
+      zero: 'Vor dem ersten Versuch fehlgeschlagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsConflictResolved(String entity, String kind) {
+    return 'Konflikt bei „$entity“ gelöst ($kind)';
+  }
+
+  @override
+  String syncDiagnosticsConflictWinner(String relativeTime, String winner) {
+    return 'Gelöst: $relativeTime · $winner hat Vorrang';
+  }
+
+  @override
+  String get syncDiagnosticsEntityItem => 'Element';
+
+  @override
+  String get syncDiagnosticsEntitySpoolUse => 'Spulenverbrauch';
+
+  @override
+  String get syncDiagnosticsEntitySpoolWeight => 'Spulengewicht';
+
+  @override
+  String get syncDiagnosticsEntityMeterReading => 'Zählerstand';
+
+  @override
+  String get syncDiagnosticsEntityMaintenance => 'Wartung';
+
+  @override
+  String get syncDiagnosticsEntityRecipe => 'Rezept';
+
+  @override
+  String get syncDiagnosticsEntityTemplate => 'Vorlage';
+
+  @override
+  String get syncDiagnosticsConflictServerNewer => 'Serverversion neuer';
+
+  @override
+  String get syncDiagnosticsConflictLocalNewer => 'lokale Version neuer';
+
+  @override
+  String get syncDiagnosticsConflictServerRemoved => 'auf dem Server entfernt';
+
+  @override
+  String get syncDiagnosticsConflictLocalRemoved => 'lokal entfernt';
+
+  @override
+  String get syncDiagnosticsConflictMerged => 'zusammengeführt';
+
+  @override
+  String get syncDiagnosticsJustNow => 'gerade eben';
+
+  @override
+  String syncDiagnosticsMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'vor $count Minuten',
+      one: 'vor 1 Minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'vor $count Stunden',
+      one: 'vor 1 Stunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncDiagnosticsDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'vor $count Tagen',
+      one: 'vor 1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifierTestAction => 'Benachrichtigung testen';
+
+  @override
+  String get notifierIsInactive => 'Inaktiv';
+
+  @override
+  String get adminSupportIconGithub => 'GitHub';
+
+  @override
+  String get adminSupportIconPaypal => 'PayPal';
 }

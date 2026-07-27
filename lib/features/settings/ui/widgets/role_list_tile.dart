@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../controllers/roles_controller.dart';
 import '../../models/settings_models.dart';
 
@@ -22,6 +24,7 @@ class RoleListTile extends ConsumerWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final state = ref.watch(rolesControllerProvider);
+    final l10n = AppLocalizations.of(context)!;
     final isDeleting = state.deletingId == role.id;
 
     return ListTile(
@@ -44,7 +47,7 @@ class RoleListTile extends ConsumerWidget {
             children: [
               if (role.isSystem)
                 Chip(
-                  label: const Text('System'),
+                  label: Text(l10n.roleSystemLabel),
                   backgroundColor: colorScheme.secondaryContainer,
                   padding: EdgeInsets.zero,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -54,7 +57,7 @@ class RoleListTile extends ConsumerWidget {
                 ),
               const SizedBox(width: HoomiSpacing.xs),
               Text(
-                '${role.userCount} members',
+                l10n.roleMemberCount(role.userCount),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -77,7 +80,7 @@ class RoleListTile extends ConsumerWidget {
                   IconButton(
                     icon: const Icon(Icons.edit_outlined),
                     onPressed: onEdit,
-                    tooltip: 'Edit role',
+                    tooltip: l10n.roleEditTooltip,
                   ),
                 const SizedBox(width: HoomiSpacing.xs),
                 isDeleting
@@ -91,14 +94,30 @@ class RoleListTile extends ConsumerWidget {
                           Icons.delete_outline,
                           color: colorScheme.error,
                         ),
-                        onPressed: () => ref
-                            .read(rolesControllerProvider.notifier)
-                            .deleteRole(role.id),
-                        tooltip: 'Delete role',
+                        onPressed: () => _confirmDelete(context, ref),
+                        tooltip: l10n.roleDeleteTooltip,
                       ),
               ],
             )
           : null,
+    );
+  }
+
+  Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline,
+        title: l10n.roleDeleteTitle,
+        description: l10n.roleDeleteBody(role.name),
+        destructiveLabel: l10n.roleDeleteAction,
+        keepLabel: l10n.cancel,
+        onConfirm: () =>
+            ref.read(rolesControllerProvider.notifier).deleteRole(role.id),
+      ),
     );
   }
 }

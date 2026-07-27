@@ -10,7 +10,12 @@ import 'widgets/notifier_list_tile.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class NotifiersScreen extends ConsumerWidget {
-  const NotifiersScreen({super.key});
+  const NotifiersScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -21,6 +26,9 @@ class NotifiersScreen extends ConsumerWidget {
     final controller = ref.read(notifiersControllerProvider.notifier);
 
     return ResponsiveScaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
+      // When optional app bar support is enabled, keep this title and create
+      // action single-source.
       appBar: AppBar(title: Text(l10n.notifiersTitle)),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showNotifierDialog(context, ref),
@@ -154,13 +162,6 @@ class NotifiersScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setStateLocal) {
-          nameCtrl.addListener(() => setStateLocal(() {}));
-          urlCtrl.addListener(() => setStateLocal(() {}));
-          tokenCtrl.addListener(() => setStateLocal(() {}));
-          chatIdCtrl.addListener(() => setStateLocal(() {}));
-          channelCtrl.addListener(() => setStateLocal(() {}));
-          hostCtrl.addListener(() => setStateLocal(() {}));
-
           bool isEmpty() {
             if (nameCtrl.text.trim().isEmpty) return true;
             return switch (selectedType) {
@@ -202,34 +203,47 @@ class NotifiersScreen extends ConsumerWidget {
                   TextField(
                     controller: nameCtrl,
                     decoration: InputDecoration(labelText: l10n.notifierName),
+                    onChanged: (_) => setStateLocal(() {}),
                   ),
                   const SizedBox(height: HoomiSpacing.sm),
                   // Type selector
                   DropdownButtonFormField<NotifierType>(
                     initialValue: selectedType,
-                    decoration: const InputDecoration(labelText: 'Type'),
-                    items: const [
+                    decoration: InputDecoration(labelText: l10n.notifierType),
+                    items: [
                       DropdownMenuItem(
                         value: NotifierType.generic,
-                        child: _TypeLabel(Icons.webhook_outlined, 'Generic'),
+                        child: _TypeLabel(
+                          Icons.webhook_outlined,
+                          l10n.notifierTypeGeneric,
+                        ),
                       ),
                       DropdownMenuItem(
                         value: NotifierType.discord,
-                        child: _TypeLabel(Icons.forum_outlined, 'Discord'),
+                        child: _TypeLabel(
+                          Icons.forum_outlined,
+                          l10n.notifierTypeDiscord,
+                        ),
                       ),
                       DropdownMenuItem(
                         value: NotifierType.slack,
-                        child: _TypeLabel(Icons.tag_outlined, 'Slack'),
+                        child: _TypeLabel(
+                          Icons.tag_outlined,
+                          l10n.notifierTypeSlack,
+                        ),
                       ),
                       DropdownMenuItem(
                         value: NotifierType.telegram,
-                        child: _TypeLabel(Icons.telegram, 'Telegram'),
+                        child: _TypeLabel(
+                          Icons.telegram,
+                          l10n.notifierTypeTelegram,
+                        ),
                       ),
                       DropdownMenuItem(
                         value: NotifierType.gotify,
                         child: _TypeLabel(
                           Icons.notifications_active_outlined,
-                          'Gotify',
+                          l10n.notifierTypeGotify,
                         ),
                       ),
                     ],
@@ -251,71 +265,79 @@ class NotifiersScreen extends ConsumerWidget {
                   if (selectedType == NotifierType.generic) ...[
                     TextField(
                       controller: urlCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Shoutrrr URL',
-                        helperText:
-                            'Format: generic://https://your-endpoint?template=...',
+                      decoration: InputDecoration(
+                        labelText: l10n.notifierUrl,
+                        helperText: l10n.notifierGenericUrlHelp,
                         helperMaxLines: 2,
                       ),
                       keyboardType: TextInputType.url,
+                      onChanged: (_) => setStateLocal(() {}),
                     ),
                   ] else if (selectedType == NotifierType.discord) ...[
                     TextField(
                       controller: tokenCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Webhook Token',
-                        helperText: 'From Discord webhook URL',
+                      decoration: InputDecoration(
+                        labelText: l10n.notifierWebhookToken,
+                        helperText: l10n.notifierDiscordTokenHelp,
                       ),
+                      onChanged: (_) => setStateLocal(() {}),
                     ),
                     const SizedBox(height: HoomiSpacing.sm),
                     TextField(
                       controller: channelCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Channel ID',
+                      decoration: InputDecoration(
+                        labelText: l10n.notifierChannelId,
                       ),
                       keyboardType: TextInputType.number,
+                      onChanged: (_) => setStateLocal(() {}),
                     ),
                   ] else if (selectedType == NotifierType.slack) ...[
                     TextField(
                       controller: urlCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Slack Webhook URL',
-                        helperText:
-                            'Paste the full https://hooks.slack.com/... URL',
+                      decoration: InputDecoration(
+                        labelText: l10n.notifierSlackWebhookUrl,
+                        helperText: l10n.notifierSlackWebhookHelp,
                         helperMaxLines: 2,
                       ),
                       keyboardType: TextInputType.url,
+                      onChanged: (_) => setStateLocal(() {}),
                     ),
                   ] else if (selectedType == NotifierType.telegram) ...[
                     TextField(
                       controller: tokenCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Bot Token',
-                        helperText: 'From @BotFather',
+                      decoration: InputDecoration(
+                        labelText: l10n.notifierBotToken,
+                        helperText: l10n.notifierTelegramTokenHelp,
                       ),
+                      onChanged: (_) => setStateLocal(() {}),
                     ),
                     const SizedBox(height: HoomiSpacing.sm),
                     TextField(
                       controller: chatIdCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Chat ID',
-                        helperText: 'User, group, or @channel',
+                      decoration: InputDecoration(
+                        labelText: l10n.notifierChatId,
+                        helperText: l10n.notifierChatIdHelp,
                       ),
                       keyboardType: TextInputType.number,
+                      onChanged: (_) => setStateLocal(() {}),
                     ),
                   ] else if (selectedType == NotifierType.gotify) ...[
                     TextField(
                       controller: hostCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Host',
-                        helperText: 'e.g. gotify.example.com',
+                      decoration: InputDecoration(
+                        labelText: l10n.notifierHost,
+                        helperText: l10n.notifierHostHelp,
                       ),
                       keyboardType: TextInputType.url,
+                      onChanged: (_) => setStateLocal(() {}),
                     ),
                     const SizedBox(height: HoomiSpacing.sm),
                     TextField(
                       controller: tokenCtrl,
-                      decoration: const InputDecoration(labelText: 'App Token'),
+                      decoration: InputDecoration(
+                        labelText: l10n.notifierAppToken,
+                      ),
+                      onChanged: (_) => setStateLocal(() {}),
                     ),
                   ],
                   const SizedBox(height: HoomiSpacing.sm),

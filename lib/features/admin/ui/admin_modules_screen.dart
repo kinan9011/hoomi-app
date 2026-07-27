@@ -11,7 +11,12 @@ import '../controllers/modules_controller.dart';
 import '../models/admin_models.dart';
 
 class AdminModulesScreen extends ConsumerWidget {
-  const AdminModulesScreen({super.key});
+  const AdminModulesScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -19,6 +24,7 @@ class AdminModulesScreen extends ConsumerWidget {
     final state = ref.watch(modulesControllerProvider);
 
     return Scaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
         child: Column(
           children: [
@@ -30,7 +36,8 @@ class AdminModulesScreen extends ConsumerWidget {
                     ref.read(modulesControllerProvider.notifier).load(),
                 child: state.modules.when(
                   loading: () => const LoadingView(),
-                  error: (e, _) => ErrorView(message: l10n.adminModulesLoadError),
+                  error: (e, _) =>
+                      ErrorView(message: l10n.adminModulesLoadError),
                   data: (modules) {
                     if (modules.isEmpty) {
                       return EmptyStateView(

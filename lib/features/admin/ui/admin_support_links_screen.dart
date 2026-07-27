@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/admin_support_links_controller.dart';
 import '../models/admin_models.dart';
@@ -10,7 +11,12 @@ import '../models/admin_models.dart';
 /// Admin screen to manage Help Links (docs/bug/feature URLs) and
 /// Support Links (dynamic label/url/icon entries). Requirement: ADMIN-01.
 class AdminSupportLinksScreen extends ConsumerStatefulWidget {
-  const AdminSupportLinksScreen({super.key});
+  const AdminSupportLinksScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<AdminSupportLinksScreen> createState() =>
@@ -19,6 +25,7 @@ class AdminSupportLinksScreen extends ConsumerStatefulWidget {
 
 class _AdminSupportLinksScreenState
     extends ConsumerState<AdminSupportLinksScreen> {
+  final _formKey = GlobalKey<FormState>();
   late TextEditingController _docsCtrl;
   late TextEditingController _bugCtrl;
   late TextEditingController _featureCtrl;
@@ -81,14 +88,14 @@ class _AdminSupportLinksScreenState
     }
   }
 
-  static const Map<String, String> _iconOptions = {
-    'coffee': '☕ Coffee',
-    'heart': '❤️ Heart',
-    'star': '⭐ Star',
-    'github': '🐙 GitHub',
-    'paypal': '💳 PayPal',
-    'link': '🔗 Link',
-  };
+  static const _iconOptions = [
+    'coffee',
+    'heart',
+    'star',
+    'github',
+    'paypal',
+    'link',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -108,6 +115,7 @@ class _AdminSupportLinksScreenState
     final colorScheme = theme.colorScheme;
 
     return Scaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
         child: Column(
           children: [
@@ -131,87 +139,105 @@ class _AdminSupportLinksScreenState
     ThemeData theme,
     ColorScheme colorScheme,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: HoomiSpacing.md,
           vertical: HoomiSpacing.lg,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ── Section 1: Help Links ─────────────────────────────────────
-            Text('Help Links', style: theme.textTheme.titleMedium),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextFormField(
-              controller: _docsCtrl,
-              decoration: const InputDecoration(labelText: 'Documentation URL'),
-              keyboardType: TextInputType.url,
-              textInputAction: TextInputAction.next,
-              onChanged: controller.setDocsUrl,
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            TextFormField(
-              controller: _bugCtrl,
-              decoration: const InputDecoration(labelText: 'Report Bug URL'),
-              keyboardType: TextInputType.url,
-              textInputAction: TextInputAction.next,
-              onChanged: controller.setBugUrl,
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            TextFormField(
-              controller: _featureCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Request Feature URL',
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.adminHelpLinksSection,
+                style: theme.textTheme.titleMedium,
               ),
-              keyboardType: TextInputType.url,
-              textInputAction: TextInputAction.done,
-              onChanged: controller.setFeatureUrl,
-            ),
-            const SizedBox(height: HoomiSpacing.xl),
+              const SizedBox(height: HoomiSpacing.sm),
+              TextFormField(
+                controller: _docsCtrl,
+                decoration: InputDecoration(
+                  labelText: l10n.adminDocumentationUrl,
+                ),
+                keyboardType: TextInputType.url,
+                textInputAction: TextInputAction.next,
+                onChanged: controller.setDocsUrl,
+                validator: (value) => _validateOptionalUrl(value, l10n),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _bugCtrl,
+                decoration: InputDecoration(labelText: l10n.adminReportBugUrl),
+                keyboardType: TextInputType.url,
+                textInputAction: TextInputAction.next,
+                onChanged: controller.setBugUrl,
+                validator: (value) => _validateOptionalUrl(value, l10n),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _featureCtrl,
+                decoration: InputDecoration(
+                  labelText: l10n.adminRequestFeatureUrl,
+                ),
+                keyboardType: TextInputType.url,
+                textInputAction: TextInputAction.done,
+                onChanged: controller.setFeatureUrl,
+                validator: (value) => _validateOptionalUrl(value, l10n),
+              ),
+              const SizedBox(height: HoomiSpacing.xl),
 
-            // ── Section 2: Support Links ──────────────────────────────────
-            Text('Support Links', style: theme.textTheme.titleMedium),
-            const SizedBox(height: HoomiSpacing.sm),
+              // ── Section 2: Support Links ──────────────────────────────────
+              Text(
+                l10n.adminSupportLinksTitle,
+                style: theme.textTheme.titleMedium,
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
 
-            // Support link rows.
-            for (var i = 0; i < state.supportLinks.length; i++)
-              _buildSupportLinkRow(
-                context,
-                i,
-                state.supportLinks[i],
-                controller,
+              // Support link rows.
+              for (var i = 0; i < state.supportLinks.length; i++)
+                _buildSupportLinkRow(
+                  context,
+                  i,
+                  state.supportLinks[i],
+                  controller,
+                ),
+
+              TextButton.icon(
+                icon: const Icon(Icons.add),
+                label: Text(l10n.adminAddSupportLink),
+                onPressed: controller.addSupportLink,
               ),
 
-            TextButton.icon(
-              icon: const Icon(Icons.add),
-              label: const Text('+ Add Link'),
-              onPressed: controller.addSupportLink,
-            ),
+              const SizedBox(height: HoomiSpacing.xl),
 
-            const SizedBox(height: HoomiSpacing.xl),
-
-            // ── Save Changes ──────────────────────────────────────────────
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: (state.isLoading || state.isSaving)
-                    ? null
-                    : controller.save,
-                child: state.isSaving
-                    ? SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: colorScheme.onPrimary,
-                        ),
-                      )
-                    : const Text('Save Changes'),
+              // ── Save Changes ──────────────────────────────────────────────
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: (state.isLoading || state.isSaving)
+                      ? null
+                      : () {
+                          if (_formKey.currentState!.validate()) {
+                            controller.save();
+                          }
+                        },
+                  child: state.isSaving
+                      ? SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: colorScheme.onPrimary,
+                          ),
+                        )
+                      : Text(l10n.adminSaveChanges),
+                ),
               ),
-            ),
-            const SizedBox(height: HoomiSpacing.lg),
-          ],
+              const SizedBox(height: HoomiSpacing.lg),
+            ],
+          ),
         ),
       ),
     );
@@ -223,56 +249,111 @@ class _AdminSupportLinksScreenState
     SupportLink link,
     AdminSupportLinksController controller,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          // Label field.
-          Expanded(
-            child: TextFormField(
-              controller: _labelCtrls[index],
-              decoration: const InputDecoration(labelText: 'Label'),
-              textInputAction: TextInputAction.next,
-              onChanged: (v) =>
-                  controller.updateSupportLink(index, link.copyWith(label: v)),
-            ),
-          ),
-          const SizedBox(width: 8),
-          // URL field.
-          Expanded(
-            child: TextFormField(
-              controller: _urlCtrls[index],
-              decoration: const InputDecoration(labelText: 'URL'),
-              keyboardType: TextInputType.url,
-              textInputAction: TextInputAction.done,
-              onChanged: (v) =>
-                  controller.updateSupportLink(index, link.copyWith(url: v)),
-            ),
-          ),
-          const SizedBox(width: 8),
-          // Icon dropdown.
-          DropdownButton<String>(
-            value: _iconOptions.containsKey(link.icon) ? link.icon : 'link',
-            underline: const SizedBox(),
-            items: _iconOptions.entries
-                .map(
-                  (e) => DropdownMenuItem(value: e.key, child: Text(e.value)),
-                )
-                .toList(),
-            onChanged: (v) {
-              if (v != null) {
-                controller.updateSupportLink(index, link.copyWith(icon: v));
-              }
-            },
-          ),
-          // Remove button.
-          IconButton(
-            icon: const Icon(Icons.remove_circle_outline),
-            onPressed: () => controller.removeSupportLink(index),
-          ),
-        ],
+      padding: const EdgeInsetsDirectional.only(bottom: HoomiSpacing.sm),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final compact = constraints.maxWidth < 700;
+          final labelField = TextFormField(
+            controller: _labelCtrls[index],
+            decoration: InputDecoration(labelText: l10n.adminLinkLabel),
+            textInputAction: TextInputAction.next,
+            validator: (value) => value == null || value.trim().isEmpty
+                ? l10n.requiredFieldError
+                : null,
+            onChanged: (v) =>
+                controller.updateSupportLink(index, link.copyWith(label: v)),
+          );
+          final urlField = TextFormField(
+            controller: _urlCtrls[index],
+            decoration: InputDecoration(labelText: l10n.adminLinkUrl),
+            keyboardType: TextInputType.url,
+            textInputAction: TextInputAction.done,
+            validator: (value) => _validateRequiredUrl(value, l10n),
+            onChanged: (v) =>
+                controller.updateSupportLink(index, link.copyWith(url: v)),
+          );
+          final trailing = Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              DropdownButton<String>(
+                value: _iconOptions.contains(link.icon) ? link.icon : 'link',
+                underline: const SizedBox(),
+                items: _iconOptions
+                    .map(
+                      (value) => DropdownMenuItem(
+                        value: value,
+                        child: Text(_iconLabel(value, l10n)),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (v) {
+                  if (v != null) {
+                    controller.updateSupportLink(index, link.copyWith(icon: v));
+                  }
+                },
+              ),
+              IconButton(
+                icon: const Icon(Icons.remove_circle_outline),
+                tooltip: l10n.adminRemoveSupportLink,
+                onPressed: () => controller.removeSupportLink(index),
+              ),
+            ],
+          );
+          if (compact) {
+            return Column(
+              children: [
+                labelField,
+                const SizedBox(height: HoomiSpacing.sm),
+                urlField,
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: trailing,
+                ),
+              ],
+            );
+          }
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // Label field.
+              Expanded(child: labelField),
+              const SizedBox(width: HoomiSpacing.sm),
+              // URL field.
+              Expanded(child: urlField),
+              const SizedBox(width: HoomiSpacing.sm),
+              trailing,
+            ],
+          );
+        },
       ),
     );
   }
+
+  String? _validateOptionalUrl(String? value, AppLocalizations l10n) {
+    if (value == null || value.trim().isEmpty) return null;
+    return _isValidWebUrl(value) ? null : l10n.validHttpsUrlError;
+  }
+
+  String? _validateRequiredUrl(String? value, AppLocalizations l10n) {
+    if (value == null || value.trim().isEmpty) return l10n.requiredFieldError;
+    return _isValidWebUrl(value) ? null : l10n.validHttpsUrlError;
+  }
+
+  bool _isValidWebUrl(String value) {
+    final uri = Uri.tryParse(value.trim());
+    return uri != null &&
+        uri.host.isNotEmpty &&
+        (uri.isScheme('http') || uri.isScheme('https'));
+  }
+
+  String _iconLabel(String value, AppLocalizations l10n) => switch (value) {
+    'coffee' => l10n.adminSupportIconCoffee,
+    'heart' => l10n.adminSupportIconHeart,
+    'star' => l10n.adminSupportIconStar,
+    'github' => l10n.adminSupportIconGithub,
+    'paypal' => l10n.adminSupportIconPaypal,
+    _ => l10n.adminSupportIconLink,
+  };
 }

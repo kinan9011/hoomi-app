@@ -88,9 +88,7 @@ class SecurityWebAuthnSection extends ConsumerWidget {
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(
-                          l10n.securityRegisterPasskeyComingSoon,
-                        ),
+                        content: Text(l10n.securityRegisterPasskeyComingSoon),
                       ),
                     );
                   },
@@ -104,9 +102,7 @@ class SecurityWebAuthnSection extends ConsumerWidget {
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(
-                          l10n.securityManagePasskeysComingSoon,
-                        ),
+                        content: Text(l10n.securityManagePasskeysComingSoon),
                       ),
                     );
                   },

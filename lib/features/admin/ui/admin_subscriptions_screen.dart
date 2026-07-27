@@ -18,7 +18,12 @@ import 'widgets/tier_list_tile.dart';
 import 'widgets/user_tier_list_tile.dart';
 
 class AdminSubscriptionsScreen extends ConsumerStatefulWidget {
-  const AdminSubscriptionsScreen({super.key});
+  const AdminSubscriptionsScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<AdminSubscriptionsScreen> createState() =>
@@ -81,13 +86,25 @@ class _AdminSubscriptionsScreenState
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.adminSubscriptionsTitle),
-        bottom: TabBar(
-          controller: _tabController,
-          tabs: [
-            Tab(text: l10n.adminTiersTab),
-            Tab(text: l10n.adminUsersTab),
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+      // AdminShell owns the title and navigation. Keep the tab control below
+      // single-source if optional app bar support is enabled.
+      body: SafeArea(
+        child: Column(
+          children: [
+            TabBar(
+              controller: _tabController,
+              tabs: [
+                Tab(text: l10n.adminTiersTab),
+                Tab(text: l10n.adminUsersTab),
+              ],
+            ),
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: [_buildTiersTab(context), _buildUsersTab(context)],
+              ),
+            ),
           ],
         ),
       ),
@@ -97,12 +114,6 @@ class _AdminSubscriptionsScreenState
               child: const Icon(Icons.add),
             )
           : null,
-      body: SafeArea(
-        child: TabBarView(
-          controller: _tabController,
-          children: [_buildTiersTab(context), _buildUsersTab(context)],
-        ),
-      ),
     );
   }
 
@@ -120,8 +131,7 @@ class _AdminSubscriptionsScreenState
                 ref.read(subscriptionTiersControllerProvider.notifier).load(),
             child: state.tiers.when(
               loading: () => const LoadingView(),
-              error: (e, _) =>
-                  ErrorView(message: 'Failed to load subscription tiers.'),
+              error: (e, _) => ErrorView(message: l10n.adminTiersLoadError),
               data: (tiers) {
                 if (tiers.isEmpty) {
                   return EmptyStateView(
@@ -171,7 +181,7 @@ class _AdminSubscriptionsScreenState
                 child: state.users.when(
                   loading: () => const LoadingView(),
                   error: (e, _) =>
-                      ErrorView(message: 'Failed to load user subscriptions.'),
+                      ErrorView(message: l10n.adminUserSubscriptionsLoadError),
                   data: (users) {
                     if (users.isEmpty) {
                       return EmptyStateView(
@@ -242,7 +252,7 @@ class _AdminSubscriptionsScreenState
                 .clearSelection(),
           ),
           Text(
-            '${state.selectedUserIds.length} selected',
+            l10n.adminUsersSelected(state.selectedUserIds.length),
             style: Theme.of(context).textTheme.bodyLarge,
           ),
           const Spacer(),
@@ -320,6 +330,7 @@ class _TierDialogState extends ConsumerState<_TierDialog> {
   }
 
   Future<void> _save(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
     setState(() => _limitsError = null);
 
     // Parse limits JSON (T-27-06-01 mitigation)
@@ -331,19 +342,19 @@ class _TierDialogState extends ConsumerState<_TierDialog> {
         if (decoded is Map<String, dynamic>) {
           limits = decoded;
         } else {
-          setState(() => _limitsError = 'Must be a JSON object.');
+          setState(() => _limitsError = l10n.adminTierLimitsObjectError);
           return;
         }
       } catch (e) {
         printLog('[AdminSubscriptionsScreen] _save limits JSON: $e');
-        setState(() => _limitsError = 'Invalid JSON. Check your input.');
+        setState(() => _limitsError = l10n.adminTierLimitsJsonError);
         return;
       }
     }
 
     if (!_formKey.currentState!.validate()) return;
 
-    final price = double.tryParse(_priceCtrl.text.trim()) ?? 0;
+    final price = double.parse(_priceCtrl.text.trim());
     final stripeLink = _stripeLinkCtrl.text.trim();
 
     final input = SubscriptionTierInput(
@@ -391,15 +402,16 @@ class _TierDialogState extends ConsumerState<_TierDialog> {
                 TextFormField(
                   controller: _nameCtrl,
                   decoration: InputDecoration(labelText: l10n.adminTierName),
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? l10n.requiredFieldError
+                      : null,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
                   controller: _limitsCtrl,
                   decoration: InputDecoration(
                     labelText: l10n.adminTierLimits,
-                    hintText: '{"itemLimit": 100, "memberLimit": 5}',
+                    hintText: l10n.adminTierLimitsHint,
                     errorText: _limitsError,
                   ),
                   maxLines: 4,
@@ -411,8 +423,13 @@ class _TierDialogState extends ConsumerState<_TierDialog> {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  validator: (v) {
+                    final value = double.tryParse(v?.trim() ?? '');
+                    if (value == null || value < 0) {
+                      return l10n.nonNegativeNumberError;
+                    }
+                    return null;
+                  },
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(

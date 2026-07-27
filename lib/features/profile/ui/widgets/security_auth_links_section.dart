@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../core/widgets/settings_card.dart';
 import '../../../../core/widgets/settings_tile.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -35,16 +36,19 @@ class SecurityAuthLinksSection extends ConsumerWidget {
                   title: l10n.securityLinkedAccountsNone,
                 )
               else
-                ...links.map((link) => SettingsTile(
-                  icon: Icons.link,
-                  title: link.providerSlug,
-                  subtitle: link.providerEmail,
-                  trailing: IconButton(
-                    icon: const Icon(Icons.link_off),
-                    tooltip: l10n.securityLinkedAccountsUnlink,
-                    onPressed: () => _confirmUnlink(context, ref, l10n, link.id),
+                ...links.map(
+                  (link) => SettingsTile(
+                    icon: Icons.link,
+                    title: link.providerSlug,
+                    subtitle: link.providerEmail,
+                    trailing: IconButton(
+                      icon: const Icon(Icons.link_off),
+                      tooltip: l10n.securityLinkedAccountsUnlink,
+                      onPressed: () =>
+                          _confirmUnlink(context, ref, l10n, link.id),
+                    ),
                   ),
-                )),
+                ),
               SettingsTile(
                 icon: Icons.add_link,
                 title: l10n.securityLinkedAccountsAdd,
@@ -63,31 +67,25 @@ class SecurityAuthLinksSection extends ConsumerWidget {
     AppLocalizations l10n,
     String id,
   ) async {
-    final confirmed = await showDialog<bool>(
+    await showModalBottomSheet<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.securityLinkedAccountsUnlinkTitle),
-        content: Text(l10n.securityLinkedAccountsUnlinkBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.securityLinkedAccountsUnlink),
-          ),
-        ],
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.link_off,
+        title: l10n.securityLinkedAccountsUnlinkTitle,
+        description: l10n.securityLinkedAccountsUnlinkBody,
+        destructiveLabel: l10n.securityLinkedAccountsUnlink,
+        keepLabel: l10n.cancel,
+        onConfirm: () =>
+            ref.read(securityControllerProvider.notifier).deleteAuthLink(id),
       ),
     );
-    if (confirmed == true) {
-      await ref.read(securityControllerProvider.notifier).deleteAuthLink(id);
-    }
   }
 
   void _showComingSoon(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Coming soon in a future update')),
+      SnackBar(content: Text(AppLocalizations.of(context)!.comingSoonMessage)),
     );
   }
 }

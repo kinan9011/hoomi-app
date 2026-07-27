@@ -54,7 +54,9 @@ class NotifierListTile extends ConsumerWidget {
               ),
               const SizedBox(width: HoomiSpacing.xs),
               Text(
-                notifier.isActive ? l10n.notifierIsActive : 'Inactive',
+                notifier.isActive
+                    ? l10n.notifierIsActive
+                    : l10n.notifierIsInactive,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: notifier.isActive
                       ? colorScheme.primary
@@ -80,7 +82,7 @@ class NotifierListTile extends ConsumerWidget {
                 )
               : IconButton(
                   icon: Icon(Icons.send_outlined, color: colorScheme.secondary),
-                  tooltip: 'Test',
+                  tooltip: l10n.notifierTestAction,
                   onPressed: () => _testNotifier(context, ref),
                 ),
           isDeleting

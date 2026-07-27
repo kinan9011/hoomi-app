@@ -81,21 +81,25 @@ class _ScheduleDialogState extends ConsumerState<ScheduleDialog> {
               children: [
                 TextFormField(
                   controller: _labelCtrl,
-                  decoration: const InputDecoration(labelText: 'Label'),
+                  decoration: InputDecoration(
+                    labelText: l10n.adminBackupScheduleLabel,
+                  ),
                   textInputAction: TextInputAction.next,
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? l10n.requiredFieldError
+                      : null,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
                   controller: _cronCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Cron expression',
-                    hintText: '0 2 * * *',
+                  decoration: InputDecoration(
+                    labelText: l10n.adminBackupCronExpression,
+                    hintText: l10n.adminBackupCronHint,
                   ),
                   textInputAction: TextInputAction.done,
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? l10n.requiredFieldError
+                      : null,
                 ),
               ],
             ),

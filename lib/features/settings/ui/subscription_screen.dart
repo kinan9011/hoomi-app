@@ -11,7 +11,12 @@ import '../models/settings_models.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class SubscriptionScreen extends ConsumerWidget {
-  const SubscriptionScreen({super.key});
+  const SubscriptionScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -21,6 +26,7 @@ class SubscriptionScreen extends ConsumerWidget {
     final state = ref.watch(subscriptionControllerProvider);
 
     return ResponsiveScaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.subscriptionTitle)),
       body: Column(
         children: [

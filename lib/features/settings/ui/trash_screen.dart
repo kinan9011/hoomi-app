@@ -8,7 +8,12 @@ import '../controllers/trash_controller.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class TrashScreen extends ConsumerWidget {
-  const TrashScreen({super.key});
+  const TrashScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -19,6 +24,7 @@ class TrashScreen extends ConsumerWidget {
     final notifier = ref.read(trashControllerProvider.notifier);
 
     return ResponsiveScaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.trashTitle)),
       floatingActionButton: state.data.maybeWhen(
         data: (items) => items.isEmpty

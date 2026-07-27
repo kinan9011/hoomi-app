@@ -3,32 +3,41 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/invites_controller.dart';
 import 'widgets/invitation_list_tile.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
 
 class InvitesScreen extends ConsumerWidget {
-  const InvitesScreen({super.key});
+  const InvitesScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     final colors = theme.extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(invitesControllerProvider);
     final notifier = ref.read(invitesControllerProvider.notifier);
     final user = ref.watch(authControllerProvider).user;
     final canManage = user?.can('members:manage') ?? false;
 
     return ResponsiveScaffold(
-      appBar: AppBar(title: const Text('Invitations')),
+      // appBar: showAppBar ? _buildAppBar(context) : null,
+      // When optional app bar support is enabled, keep this page title and
+      // create action single-source.
+      appBar: AppBar(title: Text(l10n.invitesTitle)),
       floatingActionButton: canManage
           ? FloatingActionButton(
               onPressed: () => _showCreateDialog(context, ref),
-              tooltip: 'Create Invitation',
+              tooltip: l10n.inviteCreate,
               backgroundColor: colors.accent,
               foregroundColor: Colors.white,
               child: const Icon(Icons.add),
@@ -43,11 +52,12 @@ class InvitesScreen extends ConsumerWidget {
               onRefresh: () async => notifier.load(),
               child: state.invitations.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) =>
-                    Center(child: AuthErrorBanner(message: e.toString())),
+                error: (e, _) => Center(
+                  child: AuthErrorBanner(message: l10n.invitesLoadError),
+                ),
                 data: (invitations) {
                   if (invitations.isEmpty) {
-                    return _buildEmpty(context, theme, colorScheme);
+                    return _buildEmpty(context, canManage);
                   }
                   return ListView.builder(
                     physics: const AlwaysScrollableScrollPhysics(),
@@ -65,58 +75,52 @@ class InvitesScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildEmpty(
-    BuildContext context,
-    ThemeData theme,
-    ColorScheme colorScheme,
-  ) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.mail_lock_outlined,
-            size: 48,
-            color: colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            'No active invitations.',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-          Text(
-            'Tap + to create one.',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
+  Widget _buildEmpty(BuildContext context, bool canManage) {
+    final l10n = AppLocalizations.of(context)!;
+    return EmptyStateView(
+      icon: Icons.mail_lock_outlined,
+      title: l10n.invitesEmpty,
+      subtitle: canManage ? l10n.invitesEmptyAction : null,
+      action: canManage
+          ? FilledButton.icon(
+              onPressed: () => _showCreateDialog(context, null),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.inviteCreate),
+            )
+          : null,
     );
   }
 
-  void _showCreateDialog(BuildContext context, WidgetRef ref) {
+  void _showCreateDialog(BuildContext context, WidgetRef? ref) {
     String? selectedRole;
+    final l10n = AppLocalizations.of(context)!;
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('New Invitation'),
+        title: Text(l10n.inviteCreateTitle),
         content: StatefulBuilder(
           builder: (context, setStateLocal) {
             return DropdownButton<String?>(
               value: selectedRole,
               isExpanded: true,
-              hint: const Text('Role (optional)'),
-              items: const [
+              hint: Text(l10n.inviteRole),
+              items: [
                 DropdownMenuItem(
                   value: null,
-                  child: Text('No role (inherit default)'),
+                  child: Text(l10n.inviteRoleDefault),
                 ),
-                DropdownMenuItem(value: 'owner', child: Text('Owner')),
-                DropdownMenuItem(value: 'editor', child: Text('Editor')),
-                DropdownMenuItem(value: 'viewer', child: Text('Viewer')),
+                DropdownMenuItem(
+                  value: 'owner',
+                  child: Text(l10n.inviteRoleOwner),
+                ),
+                DropdownMenuItem(
+                  value: 'editor',
+                  child: Text(l10n.inviteRoleEditor),
+                ),
+                DropdownMenuItem(
+                  value: 'viewer',
+                  child: Text(l10n.inviteRoleViewer),
+                ),
               ],
               onChanged: (v) => setStateLocal(() => selectedRole = v),
             );
@@ -125,7 +129,7 @@ class InvitesScreen extends ConsumerWidget {
         actions: [
           OutlinedButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Discard'),
+            child: Text(l10n.inviteCreateDiscard),
           ),
           Consumer(
             builder: (context, ref, _) {
@@ -155,7 +159,7 @@ class InvitesScreen extends ConsumerWidget {
                           color: Colors.white,
                         ),
                       )
-                    : const Text('Create Invitation'),
+                    : Text(l10n.inviteCreate),
               );
             },
           ),

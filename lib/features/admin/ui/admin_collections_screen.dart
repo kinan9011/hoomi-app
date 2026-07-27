@@ -11,7 +11,12 @@ import '../controllers/collections_controller.dart';
 import 'widgets/collection_list_tile.dart';
 
 class AdminCollectionsScreen extends ConsumerWidget {
-  const AdminCollectionsScreen({super.key});
+  const AdminCollectionsScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,6 +25,7 @@ class AdminCollectionsScreen extends ConsumerWidget {
     final notifier = ref.read(collectionsControllerProvider.notifier);
 
     return Scaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
         child: Column(
           children: [
@@ -31,7 +37,7 @@ class AdminCollectionsScreen extends ConsumerWidget {
                 child: state.collections.when(
                   loading: () => const LoadingView(),
                   error: (e, _) =>
-                      const ErrorView(message: 'Failed to load collections.'),
+                      ErrorView(message: l10n.adminCollectionsLoadError),
                   data: (collections) {
                     if (collections.isEmpty) {
                       return EmptyStateView(
@@ -45,7 +51,9 @@ class AdminCollectionsScreen extends ConsumerWidget {
                       padding: const EdgeInsets.all(HoomiSpacing.md),
                       itemCount: collections.length,
                       itemBuilder: (_, i) => Padding(
-                        padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                        padding: const EdgeInsetsDirectional.only(
+                          bottom: HoomiSpacing.sm,
+                        ),
                         child: CollectionListTile(collection: collections[i]),
                       ),
                     );

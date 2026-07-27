@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../auth/auth_controller.dart';
 import '../../controllers/members_controller.dart';
 import '../../models/settings_models.dart';
@@ -87,7 +89,7 @@ class MemberListTile extends ConsumerWidget {
     bool isSelf,
   ) {
     final chip = Chip(
-      label: Text(_capitalize(member.role ?? 'Member')),
+      label: Text(_roleLabel(context, member.role)),
       backgroundColor: colorScheme.secondaryContainer,
       labelStyle: theme.textTheme.bodySmall?.copyWith(
         fontWeight: FontWeight.w500,
@@ -105,7 +107,7 @@ class MemberListTile extends ConsumerWidget {
           .map(
             (role) => PopupMenuItem<String>(
               value: role,
-              child: Text(_capitalize(role)),
+              child: Text(_roleLabel(context, role)),
             ),
           )
           .toList(),
@@ -130,39 +132,35 @@ class MemberListTile extends ConsumerWidget {
     }
     return IconButton(
       icon: Icon(Icons.person_remove_outlined, color: colorScheme.error),
-      onPressed: () => _showRemoveDialog(context, notifier, colorScheme),
-      tooltip: 'Remove Member',
+      onPressed: () => _showRemoveDialog(context, notifier),
+      tooltip: AppLocalizations.of(context)!.memberRemoveConfirm,
     );
   }
 
-  void _showRemoveDialog(
-    BuildContext context,
-    MembersController notifier,
-    ColorScheme colorScheme,
-  ) {
-    showDialog<void>(
+  void _showRemoveDialog(BuildContext context, MembersController notifier) {
+    final l10n = AppLocalizations.of(context)!;
+    showModalBottomSheet<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('Remove ${member.name}?'),
-        content: const Text('This member will lose access to the collection.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Discard'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(ctx);
-              notifier.removeMember(member.id);
-            },
-            style: TextButton.styleFrom(foregroundColor: colorScheme.error),
-            child: const Text('Remove Member'),
-          ),
-        ],
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.person_remove_outlined,
+        title: l10n.memberRemoveTitle(member.name),
+        description: l10n.memberRemoveBody,
+        destructiveLabel: l10n.memberRemoveConfirm,
+        keepLabel: l10n.cancel,
+        onConfirm: () => notifier.removeMember(member.id),
       ),
     );
   }
 
-  String _capitalize(String s) =>
-      s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
+  String _roleLabel(BuildContext context, String? role) {
+    final l10n = AppLocalizations.of(context)!;
+    return switch (role) {
+      'owner' => l10n.inviteRoleOwner,
+      'editor' => l10n.inviteRoleEditor,
+      'viewer' => l10n.inviteRoleViewer,
+      _ => l10n.memberDefaultRole,
+    };
+  }
 }

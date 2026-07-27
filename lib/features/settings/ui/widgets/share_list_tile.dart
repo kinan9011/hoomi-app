@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/api/dio_provider.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/shares_controller.dart';
 import '../../models/settings_models.dart';
@@ -32,7 +33,11 @@ class ShareListTile extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Created ${DateFormat('MMM d, yyyy').format(share.createdAt)}',
+            AppLocalizations.of(context)!.createdOn(
+              DateFormat.yMMMd(
+                AppLocalizations.of(context)!.localeName,
+              ).format(share.createdAt),
+            ),
             style: theme.textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -46,7 +51,7 @@ class ShareListTile extends ConsumerWidget {
         children: [
           _buildCopyButton(context, ref, colorScheme),
           const SizedBox(width: HoomiSpacing.xs),
-          _buildRevokeButton(notifier, colorScheme, isDeleting),
+          _buildRevokeButton(context, notifier, colorScheme, isDeleting),
         ],
       ),
     );
@@ -84,7 +89,7 @@ class ShareListTile extends ConsumerWidget {
     return IconButton(
       icon: Icon(Icons.copy_outlined, color: colorScheme.secondary),
       onPressed: () => _copyLink(context, ref),
-      tooltip: 'Copy link',
+      tooltip: AppLocalizations.of(context)!.copyLinkTooltip,
     );
   }
 
@@ -100,6 +105,7 @@ class ShareListTile extends ConsumerWidget {
   }
 
   Widget _buildRevokeButton(
+    BuildContext context,
     SharesController notifier,
     ColorScheme colorScheme,
     bool isDeleting,
@@ -113,8 +119,28 @@ class ShareListTile extends ConsumerWidget {
     }
     return IconButton(
       icon: Icon(Icons.delete_outline, color: colorScheme.error),
-      onPressed: () => notifier.revokeShare(share.id),
-      tooltip: 'Revoke share',
+      onPressed: () => _confirmRevoke(context, notifier),
+      tooltip: AppLocalizations.of(context)!.shareRevokeTooltip,
+    );
+  }
+
+  Future<void> _confirmRevoke(
+    BuildContext context,
+    SharesController notifier,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.link_off,
+        title: l10n.shareRevokeTitle,
+        description: l10n.shareRevokeBody,
+        destructiveLabel: l10n.shareRevokeAction,
+        keepLabel: l10n.cancel,
+        onConfirm: () => notifier.revokeShare(share.id),
+      ),
     );
   }
 }

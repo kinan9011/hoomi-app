@@ -10,7 +10,12 @@ import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/collection_controller.dart';
 
 class CollectionScreen extends ConsumerStatefulWidget {
-  const CollectionScreen({super.key});
+  const CollectionScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<CollectionScreen> createState() => _CollectionScreenState();
@@ -83,6 +88,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
     });
 
     return ResponsiveScaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(
         title: Text(l10n.collectionSettingsTitle),
         actions: [
@@ -143,8 +149,9 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                     border: const OutlineInputBorder(),
                   ),
                   textInputAction: TextInputAction.next,
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Name is required.' : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? 'Name is required.'
+                      : null,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 DropdownButtonFormField<String>(
@@ -155,7 +162,9 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                     border: const OutlineInputBorder(),
                   ),
                   items: _currencies
-                      .map((c) => DropdownMenuItem(value: c.$1, child: Text(c.$2)))
+                      .map(
+                        (c) => DropdownMenuItem(value: c.$1, child: Text(c.$2)),
+                      )
                       .toList(),
                   onChanged: (v) => setState(() => _selectedCurrency = v),
                   validator: (v) => v == null ? 'Select a currency.' : null,

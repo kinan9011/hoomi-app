@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/shares_controller.dart';
@@ -9,7 +11,12 @@ import 'widgets/share_list_tile.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class SharesScreen extends ConsumerWidget {
-  const SharesScreen({super.key});
+  const SharesScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,6 +27,9 @@ class SharesScreen extends ConsumerWidget {
     final notifier = ref.read(sharesControllerProvider.notifier);
 
     return ResponsiveScaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
+      // When optional app bar support is enabled, keep this title and create
+      // action single-source.
       appBar: AppBar(title: Text(l10n.sharesTitle)),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _createShare(context, ref),
@@ -37,53 +47,30 @@ class SharesScreen extends ConsumerWidget {
               onRefresh: () async => notifier.load(),
               child: state.shares.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) =>
-                    Center(child: AuthErrorBanner(message: e.toString())),
+                error: (e, _) => Center(
+                  child: AuthErrorBanner(message: l10n.sharesLoadError),
+                ),
                 data: (shares) {
                   if (shares.isEmpty) {
-                    return _buildEmpty(context, theme, colorScheme);
+                    return EmptyStateView(
+                      icon: Icons.link_off_outlined,
+                      title: l10n.sharesEmpty,
+                      subtitle: l10n.sharesEmptyHint,
+                      action: FilledButton.icon(
+                        onPressed: () => _createShare(context, ref),
+                        icon: const Icon(Icons.add),
+                        label: Text(l10n.shareCreate),
+                      ),
+                    );
                   }
                   return ListView.builder(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 80),
+                    padding: const EdgeInsetsDirectional.only(bottom: 80),
                     itemCount: shares.length,
                     itemBuilder: (_, i) => ShareListTile(share: shares[i]),
                   );
                 },
               ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEmpty(
-    BuildContext context,
-    ThemeData theme,
-    ColorScheme colorScheme,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.link_off_outlined,
-            size: 48,
-            color: colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            l10n.sharesEmpty,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-          Text(
-            l10n.sharesEmptyHint,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
             ),
           ),
         ],
@@ -136,6 +123,7 @@ class _CreateShareSheetState extends State<_CreateShareSheet> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Container(
       decoration: BoxDecoration(
@@ -144,7 +132,7 @@ class _CreateShareSheetState extends State<_CreateShareSheet> {
           top: Radius.circular(HoomiSpacing.radiusXl),
         ),
       ),
-      padding: EdgeInsets.fromLTRB(
+      padding: EdgeInsetsDirectional.fromSTEB(
         HoomiSpacing.md,
         HoomiSpacing.sm,
         HoomiSpacing.md,
@@ -159,7 +147,7 @@ class _CreateShareSheetState extends State<_CreateShareSheet> {
             child: Container(
               width: 40,
               height: 4,
-              margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
+              margin: const EdgeInsetsDirectional.only(bottom: HoomiSpacing.md),
               decoration: BoxDecoration(
                 color: colorScheme.outlineVariant,
                 borderRadius: BorderRadius.circular(2),
@@ -167,7 +155,7 @@ class _CreateShareSheetState extends State<_CreateShareSheet> {
             ),
           ),
           Text(
-            'Create Share Link',
+            l10n.shareCreateTitle,
             style: textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w700,
               color: colorScheme.onSurface,
@@ -183,13 +171,15 @@ class _CreateShareSheetState extends State<_CreateShareSheet> {
             ),
             title: Text(
               _expiresAt == null
-                  ? 'No expiry'
-                  : 'Expires ${_expiresAt!.day}/${_expiresAt!.month}/${_expiresAt!.year}',
+                  ? l10n.shareNoExpiry
+                  : l10n.shareExpiresOn(
+                      DateFormat.yMMMd(l10n.localeName).format(_expiresAt!),
+                    ),
               style: textTheme.bodyMedium?.copyWith(
                 color: colorScheme.onSurface,
               ),
             ),
-            subtitle: const Text('Tap to set an expiry date'),
+            subtitle: Text(l10n.shareExpiryHint),
             trailing: _expiresAt != null
                 ? IconButton(
                     icon: Icon(
@@ -219,7 +209,7 @@ class _CreateShareSheetState extends State<_CreateShareSheet> {
                       color: Colors.white,
                     ),
                   )
-                : const Text('Create Share'),
+                : Text(l10n.shareCreate),
           ),
         ],
       ),

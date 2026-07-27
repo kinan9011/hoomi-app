@@ -11,7 +11,12 @@ import 'widgets/member_list_tile.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class MembersScreen extends ConsumerStatefulWidget {
-  const MembersScreen({super.key});
+  const MembersScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
 
   @override
   ConsumerState<MembersScreen> createState() => _MembersScreenState();
@@ -42,6 +47,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
     final canManage = user?.can('members:manage') ?? false;
 
     return ResponsiveScaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.membersTitle)),
       body: Column(
         children: [

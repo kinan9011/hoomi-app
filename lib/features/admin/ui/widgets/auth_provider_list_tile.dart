@@ -42,7 +42,7 @@ class AuthProviderListTile extends ConsumerWidget {
         children: [
           if (provider.enabled)
             Chip(
-              label: const Text('Enabled'),
+              label: Text(l10n.adminAuthEnabled),
               backgroundColor:
                   hoomiColors?.successContainer ?? colorScheme.primaryContainer,
               padding: EdgeInsets.zero,
