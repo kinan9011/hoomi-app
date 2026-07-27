@@ -34,7 +34,7 @@ class _UtilitiesMeterEditSheetState
   late final TextEditingController _notesController = TextEditingController(
     text: widget.meter.notes,
   );
-  
+
   late MeterType _type = widget.meter.type;
   late String _selectedIconKey;
   late Color? _selectedColor;
@@ -58,7 +58,9 @@ class _UtilitiesMeterEditSheetState
   }
 
   String get _iconValue {
-    final hex = _selectedColor != null ? '#${_selectedColor!.toARGB32().toRadixString(16).padLeft(8, '0')}' : null;
+    final hex = _selectedColor != null
+        ? '#${_selectedColor!.toARGB32().toRadixString(16).padLeft(8, '0')}'
+        : null;
     return MeterIconData(_selectedIconKey, hex).encode();
   }
 
@@ -69,7 +71,10 @@ class _UtilitiesMeterEditSheetState
     final color = await showColorPickerDialog(
       context,
       initialColor,
-      title: Text(l10n.utilitiesColorPickerTitle, style: TextStyle(color: colors.ink)),
+      title: Text(
+        l10n.utilitiesColorPickerTitle,
+        style: TextStyle(color: colors.ink),
+      ),
       width: 40,
       height: 40,
       spacing: 0,
@@ -94,13 +99,15 @@ class _UtilitiesMeterEditSheetState
   void _showIconPicker() {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    
+
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: colors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(HoomiSpacing.radiusLg)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusLg),
+        ),
       ),
       builder: (ctx) {
         return SizedBox(
@@ -112,13 +119,19 @@ class _UtilitiesMeterEditSheetState
                 padding: const EdgeInsets.all(HoomiSpacing.md),
                 child: Text(
                   l10n.utilitiesMeterSelectIcon,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: colors.ink),
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: colors.ink,
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HoomiSpacing.md,
+                ),
                 child: Wrap(
                   spacing: HoomiSpacing.sm,
                   children: meterIconPool.entries.map((e) {
@@ -131,10 +144,16 @@ class _UtilitiesMeterEditSheetState
                       child: Container(
                         padding: const EdgeInsets.all(HoomiSpacing.sm),
                         decoration: BoxDecoration(
-                          color: isSelected ? colors.accentSoft : colors.surfaceAlt,
+                          color: isSelected
+                              ? colors.accentSoft
+                              : colors.surfaceAlt,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(e.value, color: isSelected ? colors.accent : colors.inkSoft, size: 28),
+                        child: Icon(
+                          e.value,
+                          color: isSelected ? colors.accent : colors.inkSoft,
+                          size: 28,
+                        ),
                       ),
                     );
                   }).toList(),
@@ -272,7 +291,7 @@ class _UtilitiesMeterEditSheetState
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
-                
+
                 // Custom Icon & Color Picker Row
                 Card(
                   color: colors.surfaceAlt,
@@ -291,12 +310,17 @@ class _UtilitiesMeterEditSheetState
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: (_selectedColor ?? meterTypeDefaultColor(colors, _type)).withValues(alpha: 0.2),
+                            color:
+                                (_selectedColor ??
+                                        meterTypeDefaultColor(colors, _type))
+                                    .withValues(alpha: 0.2),
                           ),
                           child: buildMeterIconWidget(
                             _selectedIconKey,
                             size: 24,
-                            color: _selectedColor ?? meterTypeDefaultColor(colors, _type),
+                            color:
+                                _selectedColor ??
+                                meterTypeDefaultColor(colors, _type),
                           ),
                         ),
                         const SizedBox(width: HoomiSpacing.md),
@@ -304,19 +328,37 @@ class _UtilitiesMeterEditSheetState
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(l10n.utilitiesIconOverrideLabel, style: TextStyle(fontWeight: FontWeight.w600, color: colors.ink)),
+                              Text(
+                                l10n.utilitiesIconOverrideLabel,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  color: colors.ink,
+                                ),
+                              ),
                               const SizedBox(height: 4),
-                              Text(l10n.utilitiesMeterIconHelp, style: TextStyle(fontSize: 12, color: colors.inkSoft)),
+                              Text(
+                                l10n.utilitiesMeterIconHelp,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: colors.inkSoft,
+                                ),
+                              ),
                             ],
                           ),
                         ),
                         IconButton(
-                          icon: Icon(Icons.palette_outlined, color: colors.accent),
+                          icon: Icon(
+                            Icons.palette_outlined,
+                            color: colors.accent,
+                          ),
                           onPressed: _pickColor,
                           tooltip: l10n.utilitiesMeterSelectColor,
                         ),
                         IconButton(
-                          icon: Icon(Icons.emoji_emotions_outlined, color: colors.accent),
+                          icon: Icon(
+                            Icons.emoji_emotions_outlined,
+                            color: colors.accent,
+                          ),
                           onPressed: _showIconPicker,
                           tooltip: l10n.utilitiesMeterSelectIcon,
                         ),

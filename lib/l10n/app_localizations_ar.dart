@@ -14487,6 +14487,75 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesAddMeterTitle => 'إضافة عدّاد';
 
   @override
+  String get utilitiesAddFirstReading => 'إضافة القراءة الأولى';
+
+  @override
+  String get utilitiesAddFirstContract => 'إضافة العقد الأول';
+
+  @override
+  String get utilitiesOnboardingSkip => 'التخطي الآن';
+
+  @override
+  String get utilitiesViewList => 'عرض القائمة';
+
+  @override
+  String get utilitiesViewGrid => 'عرض الشبكة';
+
+  @override
+  String get utilitiesViewTable => 'عرض الجدول';
+
+  @override
+  String get utilitiesDashboardSubtitle =>
+      'راقب الاستهلاك والتكاليف والعدّادات المتصلة.';
+
+  @override
+  String get utilitiesContractSectionBasicDescription => 'حدّد المزوّد والعقد.';
+
+  @override
+  String get utilitiesContractSectionBillingDescription =>
+      'اختر كيفية احتساب الرسوم.';
+
+  @override
+  String get utilitiesContractSectionDatesDescription =>
+      'حدّد دورة الفوترة ومدة العقد.';
+
+  @override
+  String get utilitiesContractSectionRatesDescription =>
+      'أدخل الأسعار والحصص والرسوم الثابتة.';
+
+  @override
+  String get utilitiesContractSectionOtherDescription =>
+      'أضف ملاحظات اختيارية لهذا العقد.';
+
+  @override
+  String get utilitiesPaymentDeleteTitle => 'إزالة هذه الدفعة؟';
+
+  @override
+  String get utilitiesPaymentDeleteBody => 'ستُزال هذه الدفعة اليدوية نهائياً.';
+
+  @override
+  String get utilitiesPrepaymentDeleteTitle => 'إزالة هذا التعديل؟';
+
+  @override
+  String get utilitiesPrepaymentDeleteBody =>
+      'سيُزال تعديل الدفعة المقدمة نهائياً.';
+
+  @override
+  String get utilitiesContractCurrencyCodeHint => 'EUR';
+
+  @override
+  String utilitiesMetricSemantics(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get utilitiesMeterCreatedTitle => 'تم إنشاء العدّاد';
+
+  @override
+  String get utilitiesMeterCreatedBody =>
+      'أضف قراءة أولى أو عقداً لمتابعة الإعداد.';
+
+  @override
   String get utilitiesAddMeterTooltip => 'إضافة عدّاد';
 
   @override
@@ -14596,7 +14665,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractAutoRenewHelp =>
-      'Whether this contract renews automatically when it expires. Example: Check if it automatically extends for another year.';
+      'يحدد ما إذا كان العقد يتجدد تلقائياً عند انتهائه. مثال: تحقق مما إذا كان يمتد تلقائياً لسنة أخرى.';
 
   @override
   String get utilitiesContractBasePrice => 'السعر الأساسي';
@@ -14607,7 +14676,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractBasePriceHelp =>
-      'The fixed basic cost applied for the billing cycle regardless of usage. Example: A fixed 10 USD per month base fee.';
+      'التكلفة الأساسية الثابتة لكل دورة فوترة بغض النظر عن الاستهلاك. مثال: رسم أساسي ثابت قدره 10 دولارات شهرياً.';
 
   @override
   String get utilitiesContractBillingAnnual => 'سنوي';
@@ -14656,7 +14725,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractCurrencyHelp =>
-      'The currency used for billing. Example: \'USD\' or \'EUR\'.';
+      'العملة المستخدمة للفوترة. مثال: «USD» أو «EUR».';
 
   @override
   String get utilitiesContractCurrencyRequired => 'أدخل رمز العملة';
@@ -14672,7 +14741,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء';
 
   @override
-  String get utilitiesContractFieldHelpTitle => 'Help';
+  String get utilitiesContractFieldHelpTitle => 'مساعدة';
 
   @override
   String get utilitiesContractInactive => 'غير نشط';
@@ -14695,7 +14764,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractIncludedUnitsHelp =>
-      'The amount of usage already included in the base price for each billing cycle. Example: If your billing period is Annually, this might be 1000 kWh per year. If Monthly, 100 kWh per month.';
+      'كمية الاستهلاك المشمولة في السعر الأساسي لكل دورة فوترة. مثال: 1000 كيلوواط ساعة سنوياً أو 100 كيلوواط ساعة شهرياً.';
 
   @override
   String get utilitiesContractLoadError => 'تعذّر تحميل العقود. اسحب للتحديث.';
@@ -14705,7 +14774,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractNotesHelp =>
-      'Any additional information or reminders regarding this contract. Example: \'Call support before renewal to get a discount\'.';
+      'أي معلومات أو تذكيرات إضافية بشأن هذا العقد. مثال: «اتصل بالدعم قبل التجديد لطلب خصم».';
 
   @override
   String get utilitiesContractNotesTooLong => 'الحد الأقصى 500 حرف';
@@ -14715,7 +14784,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractNumberHelp =>
-      'Your account or contract number for this utility. Example: \'ACC-123456789\'.';
+      'رقم حسابك أو عقدك لدى مزود الخدمة. مثال: «ACC-123456789».';
 
   @override
   String get utilitiesContractNumberTooLong => 'الحد الأقصى 64 حرفاً';
@@ -14725,14 +14794,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractOverageRateHelp =>
-      'The cost per unit applied only after you exceed the included units. Example: 0.20 per kWh after the first 100 kWh.';
+      'تكلفة الوحدة التي تُطبق بعد تجاوز الوحدات المشمولة فقط. مثال: 0.20 لكل كيلوواط ساعة بعد أول 100 كيلوواط ساعة.';
 
   @override
   String get utilitiesContractPeriodKind => 'دورة الفوترة';
 
   @override
   String get utilitiesContractPeriodKindHelp =>
-      'How often you are billed. Example: Monthly, Quarterly, or Annually.';
+      'وتيرة إصدار الفاتورة. مثال: شهرياً أو كل ثلاثة أشهر أو سنوياً.';
 
   @override
   String get utilitiesContractPeriodKindRequired => 'اختر دورة الفوترة';
@@ -14742,7 +14811,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractPeriodStartHelp =>
-      'The date when this billing cycle starts. Example: If you are billed on the 15th of every month, pick the 15th.';
+      'تاريخ بدء دورة الفوترة. مثال: إذا كانت الفاتورة تصدر في اليوم الخامس عشر من كل شهر، فاختر اليوم 15.';
 
   @override
   String get utilitiesContractPeriodStartRequired => 'اختر تاريخ بداية الدورة';
@@ -14755,7 +14824,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractPrepaymentCycleHelp =>
-      'How often your prepayment is made. Example: Monthly or Quarterly.';
+      'وتيرة دفع الدفعة المقدمة. مثال: شهرياً أو كل ثلاثة أشهر.';
 
   @override
   String get utilitiesContractPrepaymentDesc =>
@@ -14763,14 +14832,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractPrepaymentHelp =>
-      'The estimated amount you pay in advance each cycle. Example: 50 USD paid every month.';
+      'المبلغ التقديري الذي تدفعه مقدماً في كل دورة. مثال: 50 دولاراً شهرياً.';
 
   @override
   String get utilitiesContractProvider => 'المزوّد';
 
   @override
   String get utilitiesContractProviderHelp =>
-      'The name of the company supplying this utility. Example: \'Pacific Gas & Electric\' or \'Vodafone\'.';
+      'اسم الشركة المزودة للخدمة. مثال: شركة الكهرباء المحلية أو «Vodafone».';
 
   @override
   String get utilitiesContractProviderRequired => 'أدخل اسم المزوّد';
@@ -14797,16 +14866,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesContractSearchHint => 'البحث عن طريق المزود أو الرقم...';
 
   @override
-  String get utilitiesContractSectionBasic => 'Basic Information';
+  String get utilitiesContractSectionBasic => 'المعلومات الأساسية';
 
   @override
-  String get utilitiesContractSectionDates => 'Billing & Dates';
+  String get utilitiesContractSectionDates => 'الفوترة والتواريخ';
 
   @override
-  String get utilitiesContractSectionOther => 'Other';
+  String get utilitiesContractSectionOther => 'معلومات أخرى';
 
   @override
-  String get utilitiesContractSectionRates => 'Rates & Allowances';
+  String get utilitiesContractSectionRates => 'الأسعار والحصص';
 
   @override
   String get utilitiesContractsEmpty => 'لا توجد عقود بعد';
@@ -14840,7 +14909,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractStandingChargeCycleHelp =>
-      'How often the standing charge is calculated. Example: Daily or Monthly.';
+      'وتيرة احتساب الرسم الثابت. مثال: يومياً أو شهرياً.';
 
   @override
   String get utilitiesContractStandingChargeDesc =>
@@ -14848,7 +14917,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractStandingChargeHelp =>
-      'A fixed fee you pay just to have the service active, regardless of how much you actually use. It\'s like a basic subscription or connection fee for the meter. Example: A fixed charge of 0.50 per day or 15 per month.';
+      'رسم ثابت تدفعه مقابل إبقاء الخدمة فعالة بغض النظر عن مقدار الاستهلاك. مثال: 0.50 يومياً أو 15 شهرياً.';
 
   @override
   String get utilitiesContractStandingChargeInvalid =>
@@ -14869,7 +14938,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractUnitRateHelp =>
-      'The cost per single unit of usage. Example: 0.15 per kWh.';
+      'تكلفة وحدة الاستهلاك الواحدة. مثال: 0.15 لكل كيلوواط ساعة.';
 
   @override
   String get utilitiesContractUpdatedSuccess => 'تم تحديث العقد';
@@ -14883,7 +14952,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractValidFromHelp =>
-      'The date this contract becomes active. Example: The day your service was installed.';
+      'التاريخ الذي يبدأ فيه سريان العقد. مثال: يوم تركيب الخدمة.';
 
   @override
   String get utilitiesContractValidFromRequired => 'اختر تاريخ السريان';
@@ -14893,7 +14962,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesContractValidUntilHelp =>
-      'The date this contract expires. Example: Dec 31st, 2026. Leave empty if indefinite.';
+      'التاريخ الذي ينتهي فيه العقد. مثال: 31 ديسمبر 2026. اتركه فارغاً إذا كان العقد غير محدد المدة.';
 
   @override
   String get utilitiesContractValidUntilInPastError =>
@@ -14939,7 +15008,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesCostEngineTitle => 'محرك التكلفة';
 
   @override
-  String get utilitiesCreateAddAnother => 'Create and Add Another';
+  String get utilitiesCreateAddAnother => 'إنشاء وإضافة عدّاد آخر';
 
   @override
   String get utilitiesCsvExportAction => 'تصدير CSV';
@@ -15277,7 +15346,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesMeterNumberHint => 'e.g. E-123456';
 
   @override
-  String get utilitiesMeterNumberLabel => 'Meter Number';
+  String get utilitiesMeterNumberLabel => 'Meter number';
 
   @override
   String get utilitiesMeterSavedSuccess => 'تم حفظ العدّاد';

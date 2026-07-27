@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_device_list_controller.dart';
 import '../models/utilities_models.dart';
@@ -15,6 +18,8 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
   const UtilitiesDeviceListScreen({super.key, required this.meterId});
 
   final String meterId;
+  // final bool showAppBar;
+  // Future constructor integration: this.showAppBar = true,
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -37,17 +42,19 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
     if (state.status == DeviceListStatus.loading && state.devices.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
-        body: const LoadingView(),
+        body: _responsiveBody(const LoadingView()),
       );
     }
 
     if (state.status == DeviceListStatus.failure && state.devices.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
-        body: ErrorView(
-          message: l10n.utilitiesDevicesLoadError,
-          retryLabel: l10n.retry,
-          onRetry: controller.load,
+        body: _responsiveBody(
+          ErrorView(
+            message: l10n.utilitiesDevicesLoadError,
+            retryLabel: l10n.retry,
+            onRetry: controller.load,
+          ),
         ),
       );
     }
@@ -55,30 +62,16 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
     if (state.status == DeviceListStatus.empty && state.devices.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.devices_outlined, size: 64, color: colors.inkMuted),
-              const SizedBox(height: HoomiSpacing.lg),
-              Text(
-                l10n.utilitiesDevicesEmpty,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  color: colors.ink,
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(
-                l10n.utilitiesDevicesEmptyBody,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: colors.inkMuted,
-                ),
-              ),
-            ],
+        body: _responsiveBody(
+          EmptyStateView(
+            icon: Icons.devices_outlined,
+            title: l10n.utilitiesDevicesEmpty,
+            subtitle: l10n.utilitiesDevicesEmptyBody,
+            action: FilledButton.icon(
+              onPressed: () => _showDeviceDialog(context, ref, null, l10n),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.utilitiesAddDeviceTooltip),
+            ),
           ),
         ),
         floatingActionButton: FloatingActionButton(
@@ -92,15 +85,19 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
     }
 
     return Scaffold(
+      // appBar: showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
-      body: ListView.separated(
-        itemCount: state.devices.length,
-        separatorBuilder: (context2, index2) =>
-            Divider(color: colors.hairlineSoft),
-        itemBuilder: (context, index) {
-          final device = state.devices[index];
-          return _buildDeviceRow(context, ref, device, l10n, colors);
-        },
+      body: _responsiveBody(
+        ListView.separated(
+          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+          itemCount: state.devices.length,
+          separatorBuilder: (context2, index2) =>
+              Divider(color: colors.hairlineSoft),
+          itemBuilder: (context, index) {
+            final device = state.devices[index];
+            return _buildDeviceRow(context, ref, device, l10n, colors);
+          },
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.utilitiesAddDeviceTooltip,
@@ -108,6 +105,18 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
         foregroundColor: colors.accentInk,
         onPressed: () => _showDeviceDialog(context, ref, null, l10n),
         child: const Icon(Icons.add),
+      ),
+    );
+  }
+
+  Widget _responsiveBody(Widget child) {
+    return SafeArea(
+      child: HoomiFoldAwarePane(
+        child: HoomiOneUiResponsiveContent(
+          maxWidth: HoomiOneUi.detailMaxContentWidth,
+          padding: EdgeInsets.zero,
+          child: child,
+        ),
       ),
     );
   }
@@ -124,8 +133,8 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
       direction: DismissDirection.endToStart,
       background: Container(
         color: colors.danger.withValues(alpha: 0.12),
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: HoomiSpacing.lg),
+        alignment: AlignmentDirectional.centerEnd,
+        padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.lg),
         child: Icon(Icons.delete_outline, color: colors.danger, size: 24),
       ),
       confirmDismiss: (_) => _showDeleteSheet(context, l10n, colors),

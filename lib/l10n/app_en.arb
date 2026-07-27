@@ -9409,6 +9409,94 @@
   "@utilitiesAddMeterTitle": {
     "description": "AppBar title for the add-meter screen"
   },
+  "utilitiesAddFirstReading": "Add first reading",
+  "@utilitiesAddFirstReading": {
+    "description": "Action shown after creating a meter to record its first reading"
+  },
+  "utilitiesAddFirstContract": "Add first contract",
+  "@utilitiesAddFirstContract": {
+    "description": "Action shown after creating a meter to attach its first contract"
+  },
+  "utilitiesOnboardingSkip": "Skip for now",
+  "@utilitiesOnboardingSkip": {
+    "description": "Action that closes the post-meter-creation onboarding step"
+  },
+  "utilitiesViewList": "List view",
+  "@utilitiesViewList": {
+    "description": "Accessible label for the utilities list layout"
+  },
+  "utilitiesViewGrid": "Grid view",
+  "@utilitiesViewGrid": {
+    "description": "Accessible label for the utilities grid layout"
+  },
+  "utilitiesViewTable": "Table view",
+  "@utilitiesViewTable": {
+    "description": "Accessible label for the utilities table layout"
+  },
+  "utilitiesDashboardSubtitle": "Monitor usage, costs, and connected meters.",
+  "@utilitiesDashboardSubtitle": {
+    "description": "Subtitle in the utilities dashboard viewing area"
+  },
+  "utilitiesContractSectionBasicDescription": "Identify the provider and contract.",
+  "@utilitiesContractSectionBasicDescription": {
+    "description": "Description for the basic contract form section"
+  },
+  "utilitiesContractSectionBillingDescription": "Choose how charges are calculated.",
+  "@utilitiesContractSectionBillingDescription": {
+    "description": "Description for the billing-model contract form section"
+  },
+  "utilitiesContractSectionDatesDescription": "Set the billing cycle and contract term.",
+  "@utilitiesContractSectionDatesDescription": {
+    "description": "Description for the dates contract form section"
+  },
+  "utilitiesContractSectionRatesDescription": "Enter prices, allowances, and standing charges.",
+  "@utilitiesContractSectionRatesDescription": {
+    "description": "Description for the rates contract form section"
+  },
+  "utilitiesContractSectionOtherDescription": "Add optional notes for this contract.",
+  "@utilitiesContractSectionOtherDescription": {
+    "description": "Description for the notes contract form section"
+  },
+  "utilitiesPaymentDeleteTitle": "Remove this payment?",
+  "@utilitiesPaymentDeleteTitle": {
+    "description": "Title in the payment deletion confirmation sheet"
+  },
+  "utilitiesPaymentDeleteBody": "This manual payment will be permanently removed.",
+  "@utilitiesPaymentDeleteBody": {
+    "description": "Body in the payment deletion confirmation sheet"
+  },
+  "utilitiesPrepaymentDeleteTitle": "Remove this adjustment?",
+  "@utilitiesPrepaymentDeleteTitle": {
+    "description": "Title in the prepayment adjustment deletion confirmation sheet"
+  },
+  "utilitiesPrepaymentDeleteBody": "This prepayment adjustment will be permanently removed.",
+  "@utilitiesPrepaymentDeleteBody": {
+    "description": "Body in the prepayment adjustment deletion confirmation sheet"
+  },
+  "utilitiesContractCurrencyCodeHint": "EUR",
+  "@utilitiesContractCurrencyCodeHint": {
+    "description": "Example three-letter currency code in the custom currency field"
+  },
+  "utilitiesMetricSemantics": "{label}: {value}",
+  "@utilitiesMetricSemantics": {
+    "description": "Spoken label and value for a utilities statistics metric",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesMeterCreatedTitle": "Meter created",
+  "@utilitiesMeterCreatedTitle": {
+    "description": "Heading in the post-meter-creation onboarding step"
+  },
+  "utilitiesMeterCreatedBody": "Add a first reading or contract to continue setup.",
+  "@utilitiesMeterCreatedBody": {
+    "description": "Instructions in the post-meter-creation onboarding step"
+  },
   "utilitiesAddMeterTooltip": "Add meter",
   "@utilitiesAddMeterTooltip": {
     "description": "Tooltip for the add-meter icon button"
@@ -9918,7 +10006,7 @@
   "@utilitiesCostEngineTitle": {
     "description": "AppBar title for the cost engine screen"
   },
-  "utilitiesCreateAddAnother": "Create and Add Another",
+  "utilitiesCreateAddAnother": "Create and add another",
   "utilitiesCsvExportAction": "Export CSV",
   "@utilitiesCsvExportAction": {
     "description": "Action label for the CSV export button"
@@ -10315,7 +10403,7 @@
   },
   "utilitiesMeterNumberErrorLength": "Meter number must be 64 characters or less",
   "utilitiesMeterNumberHint": "e.g. E-123456",
-  "utilitiesMeterNumberLabel": "Meter Number",
+  "utilitiesMeterNumberLabel": "Meter number",
   "utilitiesMeterSavedSuccess": "Meter saved",
   "@utilitiesMeterSavedSuccess": {
     "description": "Snackbar after a meter is created"

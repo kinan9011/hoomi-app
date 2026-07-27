@@ -14425,6 +14425,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get utilitiesAddMeterTitle => 'Add Meter';
 
   @override
+  String get utilitiesAddFirstReading => 'Add first reading';
+
+  @override
+  String get utilitiesAddFirstContract => 'Add first contract';
+
+  @override
+  String get utilitiesOnboardingSkip => 'Skip for now';
+
+  @override
+  String get utilitiesViewList => 'List view';
+
+  @override
+  String get utilitiesViewGrid => 'Grid view';
+
+  @override
+  String get utilitiesViewTable => 'Table view';
+
+  @override
+  String get utilitiesDashboardSubtitle =>
+      'Monitor usage, costs, and connected meters.';
+
+  @override
+  String get utilitiesContractSectionBasicDescription =>
+      'Identify the provider and contract.';
+
+  @override
+  String get utilitiesContractSectionBillingDescription =>
+      'Choose how charges are calculated.';
+
+  @override
+  String get utilitiesContractSectionDatesDescription =>
+      'Set the billing cycle and contract term.';
+
+  @override
+  String get utilitiesContractSectionRatesDescription =>
+      'Enter prices, allowances, and standing charges.';
+
+  @override
+  String get utilitiesContractSectionOtherDescription =>
+      'Add optional notes for this contract.';
+
+  @override
+  String get utilitiesPaymentDeleteTitle => 'Remove this payment?';
+
+  @override
+  String get utilitiesPaymentDeleteBody =>
+      'This manual payment will be permanently removed.';
+
+  @override
+  String get utilitiesPrepaymentDeleteTitle => 'Remove this adjustment?';
+
+  @override
+  String get utilitiesPrepaymentDeleteBody =>
+      'This prepayment adjustment will be permanently removed.';
+
+  @override
+  String get utilitiesContractCurrencyCodeHint => 'EUR';
+
+  @override
+  String utilitiesMetricSemantics(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get utilitiesMeterCreatedTitle => 'Meter created';
+
+  @override
+  String get utilitiesMeterCreatedBody =>
+      'Add a first reading or contract to continue setup.';
+
+  @override
   String get utilitiesAddMeterTooltip => 'Add meter';
 
   @override
@@ -14881,7 +14952,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get utilitiesCostEngineTitle => 'Cost engine';
 
   @override
-  String get utilitiesCreateAddAnother => 'Create and Add Another';
+  String get utilitiesCreateAddAnother => 'Create and add another';
 
   @override
   String get utilitiesCsvExportAction => 'Export CSV';
@@ -15225,7 +15296,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get utilitiesMeterNumberHint => 'e.g. E-123456';
 
   @override
-  String get utilitiesMeterNumberLabel => 'Meter Number';
+  String get utilitiesMeterNumberLabel => 'Meter number';
 
   @override
   String get utilitiesMeterSavedSuccess => 'Meter saved';

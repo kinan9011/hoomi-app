@@ -20,7 +20,8 @@ IconData meterTypeIcon(MeterType type) => switch (type) {
 };
 
 /// Returns the semantic color for a [MeterType].
-Color meterTypeColor(HoomiColors colors, MeterType type) => meterTypeDefaultColor(colors, type);
+Color meterTypeColor(HoomiColors colors, MeterType type) =>
+    meterTypeDefaultColor(colors, type);
 
 /// Returns the localized label for a [MeterType].
 String meterTypeLabel(AppLocalizations l10n, MeterType type) => switch (type) {
@@ -97,8 +98,19 @@ class UtilitiesMeterCard extends ConsumerWidget {
     // Resolve icon and color
     final iconData = MeterIconData.parse(meter.icon);
     final isCustomIcon = iconData.iconKey.isNotEmpty;
-    final displayIcon = isCustomIcon ? buildMeterIconWidget(iconData.iconKey, size: 20, color: iconData.getColor() ?? meterTypeColor(colors, meter.type)) : Icon(meterTypeIcon(meter.type), size: 20, color: meterTypeColor(colors, meter.type));
-    final displayColor = iconData.getColor() ?? meterTypeColor(colors, meter.type);
+    final displayIcon = isCustomIcon
+        ? buildMeterIconWidget(
+            iconData.iconKey,
+            size: 20,
+            color: iconData.getColor() ?? meterTypeColor(colors, meter.type),
+          )
+        : Icon(
+            meterTypeIcon(meter.type),
+            size: 20,
+            color: meterTypeColor(colors, meter.type),
+          );
+    final displayColor =
+        iconData.getColor() ?? meterTypeColor(colors, meter.type);
 
     return Semantics(
       label: l10n.utilitiesMeterCardSemantics(meter.name, typeStr, meter.unit),
@@ -258,4 +270,3 @@ class UtilitiesMeterCard extends ConsumerWidget {
     return value.toStringAsFixed(2);
   }
 }
-

@@ -79,14 +79,18 @@ class MeterDetailStatsSection extends ConsumerWidget {
         ];
         return LayoutBuilder(
           builder: (ctx, constraints) {
-            return GridView.count(
-              crossAxisCount: constraints.maxWidth > 480 ? 5 : 3,
-              crossAxisSpacing: HoomiSpacing.sm,
-              mainAxisSpacing: HoomiSpacing.sm,
+            final largeText = MediaQuery.textScalerOf(ctx).scale(1) >= 1.5;
+            return GridView.builder(
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 180,
+                mainAxisExtent: largeText ? 116 : 96,
+                crossAxisSpacing: HoomiSpacing.sm,
+                mainAxisSpacing: HoomiSpacing.sm,
+              ),
+              itemCount: tiles.length,
+              itemBuilder: (context, index) => tiles[index],
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              childAspectRatio: 1.2,
-              children: tiles,
             );
           },
         );
@@ -107,7 +111,8 @@ class MeterDetailStatsSection extends ConsumerWidget {
 }
 
 class MeterDetailStatTile extends StatelessWidget {
-  const MeterDetailStatTile({super.key, 
+  const MeterDetailStatTile({
+    super.key,
     required this.label,
     required this.value,
     required this.unit,
@@ -143,7 +148,7 @@ class MeterDetailStatTile extends StatelessWidget {
           const SizedBox(height: HoomiSpacing.xs),
           FittedBox(
             fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
@@ -239,7 +244,8 @@ class MeterDetailPriorPeriodStrip extends ConsumerWidget {
 }
 
 class MeterDetailDeltaChip extends StatelessWidget {
-  const MeterDetailDeltaChip({super.key, 
+  const MeterDetailDeltaChip({
+    super.key,
     required this.label,
     required this.delta,
     required this.l10n,
@@ -371,7 +377,11 @@ class MeterDetailUsageSection extends ConsumerWidget {
 }
 
 class MeterDetailUsageChart extends StatelessWidget {
-  const MeterDetailUsageChart({super.key, required this.series, required this.colors});
+  const MeterDetailUsageChart({
+    super.key,
+    required this.series,
+    required this.colors,
+  });
 
   final List<TimeSeriesBucket> series;
   final HoomiColors colors;

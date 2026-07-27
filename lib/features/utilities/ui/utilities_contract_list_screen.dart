@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -6,8 +7,11 @@ import 'package:intl/intl.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_contract_list_controller.dart';
 import '../models/utilities_models.dart';
@@ -17,6 +21,8 @@ class UtilitiesContractListScreen extends ConsumerStatefulWidget {
   const UtilitiesContractListScreen({super.key, required this.meterId});
 
   final String meterId;
+  // final bool showAppBar;
+  // Future constructor integration: this.showAppBar = true,
 
   @override
   ConsumerState<UtilitiesContractListScreen> createState() =>
@@ -26,6 +32,7 @@ class UtilitiesContractListScreen extends ConsumerStatefulWidget {
 class _UtilitiesContractListScreenState
     extends ConsumerState<UtilitiesContractListScreen> {
   final TextEditingController _searchController = TextEditingController();
+  final FocusNode _searchFocusNode = FocusNode();
   String _searchQuery = '';
 
   @override
@@ -40,6 +47,7 @@ class _UtilitiesContractListScreenState
 
   @override
   void dispose() {
+    _searchFocusNode.dispose();
     _searchController.dispose();
     super.dispose();
   }
@@ -86,46 +94,26 @@ class _UtilitiesContractListScreenState
             physics: const AlwaysScrollableScrollPhysics(),
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.description_outlined,
-                        size: 64, color: colors.inkMuted),
-                    const SizedBox(height: HoomiSpacing.lg),
-                    Text(
-                      l10n.utilitiesContractsEmpty,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                        color: colors.ink,
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: HoomiSpacing.xl),
-                      child: Text(
-                        l10n.utilitiesContractsEmptyBody,
-                        style: TextStyle(fontSize: 14, color: colors.inkMuted),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.xl),
-                    FilledButton(
-                      onPressed: () async {
-                        await context.push(
-                            Routes.meterContractCreate_(id: widget.meterId));
-                        if (context.mounted) {
-                          ref
-                              .read(contractListControllerProvider(widget.meterId)
-                              .notifier)
-                              .refresh();
-                        }
-                      },
-                      child: Text(l10n.utilitiesAddContractCta),
-                    ),
-                  ],
+              child: EmptyStateView(
+                icon: Icons.description_outlined,
+                title: l10n.utilitiesContractsEmpty,
+                subtitle: l10n.utilitiesContractsEmptyBody,
+                action: FilledButton(
+                  onPressed: () async {
+                    await context.push(
+                      Routes.meterContractCreate_(id: widget.meterId),
+                    );
+                    if (context.mounted) {
+                      ref
+                          .read(
+                            contractListControllerProvider(
+                              widget.meterId,
+                            ).notifier,
+                          )
+                          .refresh();
+                    }
+                  },
+                  child: Text(l10n.utilitiesAddContractCta),
                 ),
               ),
             ),
@@ -147,16 +135,18 @@ class _UtilitiesContractListScreenState
             padding: const EdgeInsets.all(HoomiSpacing.md),
             child: TextField(
               controller: _searchController,
+              focusNode: _searchFocusNode,
               decoration: InputDecoration(
                 hintText: l10n.utilitiesContractSearchHint,
                 prefixIcon: Icon(Icons.search, color: colors.inkMuted),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
-                  icon: Icon(Icons.clear, color: colors.inkMuted),
-                  onPressed: () {
-                    _searchController.clear();
-                  },
-                )
+                        icon: Icon(Icons.clear, color: colors.inkMuted),
+                        tooltip: l10n.utilitiesClearSearchTooltip,
+                        onPressed: () {
+                          _searchController.clear();
+                        },
+                      )
                     : null,
                 filled: true,
                 fillColor: colors.surfaceAlt,
@@ -178,35 +168,40 @@ class _UtilitiesContractListScreenState
                   .refresh(),
               child: filteredContracts.isEmpty
                   ? SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                child: Padding(
-                  padding: const EdgeInsets.all(HoomiSpacing.xl),
-                  child: Center(
-                    child: Text(
-                      l10n.utilitiesContractSearchEmpty,
-                      style:
-                      TextStyle(fontSize: 16, color: colors.inkMuted),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ),
-              )
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      child: Padding(
+                        padding: const EdgeInsets.all(HoomiSpacing.xl),
+                        child: Center(
+                          child: Text(
+                            l10n.utilitiesContractSearchEmpty,
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: colors.inkMuted,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    )
                   : ListView.separated(
-                physics: const AlwaysScrollableScrollPhysics(),
-                itemCount: filteredContracts.length,
-                separatorBuilder: (context2, index) =>
-                    Divider(color: colors.hairlineSoft, height: 1),
-                itemBuilder: (ctx, i) => _ContractCard(
-                  contract: filteredContracts[i],
-                  meterId: widget.meterId,
-                  l10n: l10n,
-                  colors: colors,
-                  onDelete: () => ref
-                      .read(contractListControllerProvider(widget.meterId)
-                      .notifier)
-                      .delete(filteredContracts[i].id),
-                ),
-              ),
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      itemCount: filteredContracts.length,
+                      separatorBuilder: (context2, index) =>
+                          Divider(color: colors.hairlineSoft, height: 1),
+                      itemBuilder: (ctx, i) => _ContractCard(
+                        contract: filteredContracts[i],
+                        meterId: widget.meterId,
+                        l10n: l10n,
+                        colors: colors,
+                        onDelete: () => ref
+                            .read(
+                              contractListControllerProvider(
+                                widget.meterId,
+                              ).notifier,
+                            )
+                            .delete(filteredContracts[i].id),
+                      ),
+                    ),
             ),
           ),
         ],
@@ -214,7 +209,8 @@ class _UtilitiesContractListScreenState
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.utilitiesContractsTitle),),
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+      appBar: AppBar(title: Text(l10n.utilitiesContractsTitle)),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.utilitiesAddContractCta,
         backgroundColor: colors.accent,
@@ -230,8 +226,25 @@ class _UtilitiesContractListScreenState
         child: const Icon(Icons.add),
       ),
       body: SafeArea(
-        child: Center(
-          child: body,
+        child: HoomiFoldAwarePane(
+          child: CallbackShortcuts(
+            bindings: <ShortcutActivator, VoidCallback>{
+              const SingleActivator(LogicalKeyboardKey.keyF, control: true):
+                  _searchFocusNode.requestFocus,
+              const SingleActivator(LogicalKeyboardKey.escape): () {
+                if (_searchController.text.isNotEmpty) {
+                  _searchController.clear();
+                } else {
+                  _searchFocusNode.unfocus();
+                }
+              },
+            },
+            child: HoomiOneUiResponsiveContent(
+              maxWidth: HoomiOneUi.defaultMaxContentWidth,
+              padding: EdgeInsets.zero,
+              child: body,
+            ),
+          ),
         ),
       ),
     );
@@ -273,7 +286,7 @@ class _ContractCard extends ConsumerWidget {
   String _cycleLabel() => periodKindLabel(l10n, contract.periodKind);
 
   String _dateRange() {
-    final fmt = DateFormat('d MMM yyyy');
+    final fmt = DateFormat('d MMM yyyy', l10n.localeName);
     if (contract.validUntil == null) {
       return '${fmt.format(contract.validFrom)} →';
     }
@@ -320,23 +333,23 @@ class _ContractCard extends ConsumerWidget {
     final summary = _summaryRows();
     final semanticsLabel = active
         ? l10n.utilitiesContractActiveBadgeSemantics(
-      contract.provider,
-      billingLabel,
-      cycleLabel,
-    )
+            contract.provider,
+            billingLabel,
+            cycleLabel,
+          )
         : l10n.utilitiesContractInactiveBadgeSemantics(
-      contract.provider,
-      billingLabel,
-      cycleLabel,
-    );
+            contract.provider,
+            billingLabel,
+            cycleLabel,
+          );
 
     return Dismissible(
       key: ValueKey(contract.id),
       direction: DismissDirection.endToStart,
       background: Container(
         color: colors.danger.withValues(alpha: 0.12),
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: HoomiSpacing.lg),
+        alignment: AlignmentDirectional.centerEnd,
+        padding: const EdgeInsetsDirectional.only(end: HoomiSpacing.lg),
         child: Icon(Icons.delete_outline, color: colors.danger, size: 24),
       ),
       confirmDismiss: (_) async => _showDeleteSheet(context),

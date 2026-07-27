@@ -14556,6 +14556,77 @@ class AppLocalizationsDe extends AppLocalizations {
   String get utilitiesAddMeterTitle => 'Add Meter';
 
   @override
+  String get utilitiesAddFirstReading => 'Ersten Zählerstand erfassen';
+
+  @override
+  String get utilitiesAddFirstContract => 'Ersten Vertrag hinzufügen';
+
+  @override
+  String get utilitiesOnboardingSkip => 'Vorerst überspringen';
+
+  @override
+  String get utilitiesViewList => 'Listenansicht';
+
+  @override
+  String get utilitiesViewGrid => 'Rasteransicht';
+
+  @override
+  String get utilitiesViewTable => 'Tabellenansicht';
+
+  @override
+  String get utilitiesDashboardSubtitle =>
+      'Verbrauch, Kosten und verbundene Zähler im Blick behalten.';
+
+  @override
+  String get utilitiesContractSectionBasicDescription =>
+      'Anbieter und Vertrag angeben.';
+
+  @override
+  String get utilitiesContractSectionBillingDescription =>
+      'Festlegen, wie die Kosten berechnet werden.';
+
+  @override
+  String get utilitiesContractSectionDatesDescription =>
+      'Abrechnungszeitraum und Vertragslaufzeit festlegen.';
+
+  @override
+  String get utilitiesContractSectionRatesDescription =>
+      'Preise, Freimengen und Grundgebühren eingeben.';
+
+  @override
+  String get utilitiesContractSectionOtherDescription =>
+      'Optionale Notizen zu diesem Vertrag hinzufügen.';
+
+  @override
+  String get utilitiesPaymentDeleteTitle => 'Diese Zahlung entfernen?';
+
+  @override
+  String get utilitiesPaymentDeleteBody =>
+      'Diese manuelle Zahlung wird dauerhaft entfernt.';
+
+  @override
+  String get utilitiesPrepaymentDeleteTitle => 'Diese Anpassung entfernen?';
+
+  @override
+  String get utilitiesPrepaymentDeleteBody =>
+      'Diese Abschlagsanpassung wird dauerhaft entfernt.';
+
+  @override
+  String get utilitiesContractCurrencyCodeHint => 'EUR';
+
+  @override
+  String utilitiesMetricSemantics(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get utilitiesMeterCreatedTitle => 'Zähler erstellt';
+
+  @override
+  String get utilitiesMeterCreatedBody =>
+      'Erfassen Sie einen ersten Zählerstand oder fügen Sie einen Vertrag hinzu, um die Einrichtung fortzusetzen.';
+
+  @override
   String get utilitiesAddMeterTooltip => 'Add meter';
 
   @override
@@ -14667,7 +14738,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractAutoRenewHelp =>
-      'Whether this contract renews automatically when it expires. Example: Check if it automatically extends for another year.';
+      'Legt fest, ob sich dieser Vertrag nach Ablauf automatisch verlängert. Beispiel: Prüfen Sie, ob er automatisch um ein weiteres Jahr verlängert wird.';
 
   @override
   String get utilitiesContractBasePrice => 'Base price';
@@ -14678,7 +14749,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractBasePriceHelp =>
-      'The fixed basic cost applied for the billing cycle regardless of usage. Example: A fixed 10 USD per month base fee.';
+      'Der feste Grundpreis pro Abrechnungszeitraum, unabhängig vom Verbrauch. Beispiel: 10 USD Grundpreis pro Monat.';
 
   @override
   String get utilitiesContractBillingAnnual => 'Annual';
@@ -14727,7 +14798,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractCurrencyHelp =>
-      'The currency used for billing. Example: \'USD\' or \'EUR\'.';
+      'Die für die Abrechnung verwendete Währung. Beispiel: „USD“ oder „EUR“.';
 
   @override
   String get utilitiesContractCurrencyRequired => 'Enter a currency code';
@@ -14743,7 +14814,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'End date must be after the start date';
 
   @override
-  String get utilitiesContractFieldHelpTitle => 'Help';
+  String get utilitiesContractFieldHelpTitle => 'Hilfe';
 
   @override
   String get utilitiesContractInactive => 'Inactive';
@@ -14766,7 +14837,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractIncludedUnitsHelp =>
-      'The amount of usage already included in the base price for each billing cycle. Example: If your billing period is Annually, this might be 1000 kWh per year. If Monthly, 100 kWh per month.';
+      'Die Verbrauchsmenge, die pro Abrechnungszeitraum bereits im Grundpreis enthalten ist. Beispiel: 1.000 kWh pro Jahr oder 100 kWh pro Monat.';
 
   @override
   String get utilitiesContractLoadError =>
@@ -14777,7 +14848,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractNotesHelp =>
-      'Any additional information or reminders regarding this contract. Example: \'Call support before renewal to get a discount\'.';
+      'Zusätzliche Informationen oder Erinnerungen zu diesem Vertrag. Beispiel: „Vor der Verlängerung beim Kundenservice nach einem Rabatt fragen“.';
 
   @override
   String get utilitiesContractNotesTooLong => 'Maximum 500 characters';
@@ -14787,7 +14858,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractNumberHelp =>
-      'Your account or contract number for this utility. Example: \'ACC-123456789\'.';
+      'Ihre Kunden- oder Vertragsnummer für diesen Versorgungsvertrag. Beispiel: „ACC-123456789“.';
 
   @override
   String get utilitiesContractNumberTooLong => 'Maximum 64 characters';
@@ -14797,14 +14868,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractOverageRateHelp =>
-      'The cost per unit applied only after you exceed the included units. Example: 0.20 per kWh after the first 100 kWh.';
+      'Der Preis pro Einheit, der erst nach Überschreiten der enthaltenen Menge gilt. Beispiel: 0,20 pro kWh nach den ersten 100 kWh.';
 
   @override
   String get utilitiesContractPeriodKind => 'Billing period';
 
   @override
   String get utilitiesContractPeriodKindHelp =>
-      'How often you are billed. Example: Monthly, Quarterly, or Annually.';
+      'Wie häufig die Abrechnung erfolgt. Beispiel: monatlich, vierteljährlich oder jährlich.';
 
   @override
   String get utilitiesContractPeriodKindRequired => 'Select a billing period';
@@ -14814,7 +14885,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractPeriodStartHelp =>
-      'The date when this billing cycle starts. Example: If you are billed on the 15th of every month, pick the 15th.';
+      'Das Datum, an dem der Abrechnungszeitraum beginnt. Beispiel: Bei einer Abrechnung am 15. jedes Monats wählen Sie den 15.';
 
   @override
   String get utilitiesContractPeriodStartRequired =>
@@ -14828,7 +14899,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractPrepaymentCycleHelp =>
-      'How often your prepayment is made. Example: Monthly or Quarterly.';
+      'Wie häufig die Abschlagszahlung erfolgt. Beispiel: monatlich oder vierteljährlich.';
 
   @override
   String get utilitiesContractPrepaymentDesc =>
@@ -14836,14 +14907,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractPrepaymentHelp =>
-      'The estimated amount you pay in advance each cycle. Example: 50 USD paid every month.';
+      'Der geschätzte Betrag, den Sie pro Zeitraum im Voraus zahlen. Beispiel: 50 USD pro Monat.';
 
   @override
   String get utilitiesContractProvider => 'Provider';
 
   @override
   String get utilitiesContractProviderHelp =>
-      'The name of the company supplying this utility. Example: \'Pacific Gas & Electric\' or \'Vodafone\'.';
+      'Der Name des Versorgungsunternehmens. Beispiel: „Stadtwerke“ oder „Vodafone“.';
 
   @override
   String get utilitiesContractProviderRequired => 'Enter a provider name';
@@ -14873,16 +14944,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nach Anbieter oder Nummer suchen...';
 
   @override
-  String get utilitiesContractSectionBasic => 'Basic Information';
+  String get utilitiesContractSectionBasic => 'Grundinformationen';
 
   @override
-  String get utilitiesContractSectionDates => 'Billing & Dates';
+  String get utilitiesContractSectionDates => 'Abrechnung und Laufzeit';
 
   @override
-  String get utilitiesContractSectionOther => 'Other';
+  String get utilitiesContractSectionOther => 'Weitere Angaben';
 
   @override
-  String get utilitiesContractSectionRates => 'Rates & Allowances';
+  String get utilitiesContractSectionRates => 'Preise und Freimengen';
 
   @override
   String get utilitiesContractsEmpty => 'No contracts yet';
@@ -14916,7 +14987,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractStandingChargeCycleHelp =>
-      'How often the standing charge is calculated. Example: Daily or Monthly.';
+      'Wie häufig die Grundgebühr berechnet wird. Beispiel: täglich oder monatlich.';
 
   @override
   String get utilitiesContractStandingChargeDesc =>
@@ -14924,7 +14995,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractStandingChargeHelp =>
-      'A fixed fee you pay just to have the service active, regardless of how much you actually use. It\'s like a basic subscription or connection fee for the meter. Example: A fixed charge of 0.50 per day or 15 per month.';
+      'Eine feste Gebühr für die Bereitstellung des Anschlusses, unabhängig vom tatsächlichen Verbrauch. Beispiel: 0,50 pro Tag oder 15 pro Monat.';
 
   @override
   String get utilitiesContractStandingChargeInvalid =>
@@ -14945,7 +15016,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractUnitRateHelp =>
-      'The cost per single unit of usage. Example: 0.15 per kWh.';
+      'Der Preis pro verbrauchter Einheit. Beispiel: 0,15 pro kWh.';
 
   @override
   String get utilitiesContractUpdatedSuccess => 'Contract updated';
@@ -14958,7 +15029,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractValidFromHelp =>
-      'The date this contract becomes active. Example: The day your service was installed.';
+      'Das Datum, ab dem der Vertrag gilt. Beispiel: der Tag der Inbetriebnahme.';
 
   @override
   String get utilitiesContractValidFromRequired => 'Select a valid-from date';
@@ -14968,7 +15039,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesContractValidUntilHelp =>
-      'The date this contract expires. Example: Dec 31st, 2026. Leave empty if indefinite.';
+      'Das Datum, an dem der Vertrag endet. Beispiel: 31. Dezember 2026. Für eine unbefristete Laufzeit leer lassen.';
 
   @override
   String get utilitiesContractValidUntilInPastError =>
@@ -15014,7 +15085,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get utilitiesCostEngineTitle => 'Cost engine';
 
   @override
-  String get utilitiesCreateAddAnother => 'Create and Add Another';
+  String get utilitiesCreateAddAnother => 'Erstellen und weiteren hinzufügen';
 
   @override
   String get utilitiesCsvExportAction => 'Export CSV';
@@ -15358,7 +15429,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get utilitiesMeterNumberHint => 'e.g. E-123456';
 
   @override
-  String get utilitiesMeterNumberLabel => 'Meter Number';
+  String get utilitiesMeterNumberLabel => 'Meter number';
 
   @override
   String get utilitiesMeterSavedSuccess => 'Meter saved';

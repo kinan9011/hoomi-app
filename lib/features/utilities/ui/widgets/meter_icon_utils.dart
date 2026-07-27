@@ -20,11 +20,13 @@ const meterIconPool = <String, IconData>{
 class MeterIconData {
   final String iconKey;
   final String? colorHex;
-  
+
   const MeterIconData(this.iconKey, this.colorHex);
 
   static MeterIconData parse(String? value) {
-    if (value == null || value.trim().isEmpty) return const MeterIconData('', null);
+    if (value == null || value.trim().isEmpty) {
+      return const MeterIconData('', null);
+    }
     final parts = value.split('|');
     if (parts.length >= 2) {
       return MeterIconData(parts[0], parts[1]);
@@ -64,12 +66,13 @@ Widget buildMeterIconWidget(String iconKey, {double size = 20, Color? color}) {
 }
 
 /// Returns the default color for a [MeterType].
-Color meterTypeDefaultColor(HoomiColors colors, MeterType type) => switch (type) {
-  MeterType.electricity => colors.warning,
-  MeterType.gas => colors.danger,
-  MeterType.water => colors.info,
-  MeterType.heating => colors.warning,
-  MeterType.heat => colors.warning,
-  MeterType.solar => colors.success,
-  MeterType.other => colors.inkMuted,
-};
+Color meterTypeDefaultColor(HoomiColors colors, MeterType type) =>
+    switch (type) {
+      MeterType.electricity => colors.warning,
+      MeterType.gas => colors.danger,
+      MeterType.water => colors.info,
+      MeterType.heating => colors.warning,
+      MeterType.heat => colors.warning,
+      MeterType.solar => colors.success,
+      MeterType.other => colors.inkMuted,
+    };

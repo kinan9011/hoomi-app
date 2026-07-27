@@ -33,7 +33,11 @@ class _FakeUtilitiesRepository extends UtilitiesRepository {
   }
 }
 
-Widget _host(_FakeUtilitiesRepository repo) {
+Widget _host(
+  _FakeUtilitiesRepository repo, {
+  Locale locale = const Locale('en'),
+  double textScale = 1,
+}) {
   final router = GoRouter(
     initialLocation: '/',
     routes: [
@@ -51,10 +55,17 @@ Widget _host(_FakeUtilitiesRepository repo) {
   return ProviderScope(
     overrides: [utilitiesRepositoryProvider.overrideWithValue(repo)],
     child: MaterialApp.router(
+      locale: locale,
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
+      ),
     ),
   );
 }
@@ -157,5 +168,29 @@ void main() {
       find.text('/utilities/meters/meter-1?openReading=1'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('form stays usable on a narrow RTL display at 200% text', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(390, 844)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      _host(
+        _FakeUtilitiesRepository(),
+        locale: const Locale('ar'),
+        textScale: 2,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(TextField), findsWidgets);
+    await tester.ensureVisible(find.text('إنشاء وإضافة عدّاد آخر'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

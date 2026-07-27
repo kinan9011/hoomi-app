@@ -28,7 +28,7 @@ class UtilitiesTableView extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    
+
     final sortedColumns = visibleColumns.toList()
       ..sort((a, b) => a.index.compareTo(b.index));
 
@@ -47,9 +47,9 @@ class UtilitiesTableView extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 l10n.utilitiesEmptyHeading,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: colors.inkMuted,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(color: colors.inkMuted),
               ),
             ],
           ),
@@ -68,7 +68,8 @@ class UtilitiesTableView extends StatelessWidget {
             itemBuilder: (_, index) {
               final meter = meters[index];
               final stats = state.meterStatsById[meter.id];
-              final statsLoading = state.isLoadingStats &&
+              final statsLoading =
+                  state.isLoadingStats &&
                   (stats == null || stats.costToDate.total == 0);
               return UtilitiesMeterCard(
                 meter: meter,
@@ -127,7 +128,11 @@ class UtilitiesTableView extends StatelessWidget {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(meterTypeIcon(meter.type), size: 20, color: meterTypeColor(colors, meter.type)),
+                          Icon(
+                            meterTypeIcon(meter.type),
+                            size: 20,
+                            color: meterTypeColor(colors, meter.type),
+                          ),
                           const SizedBox(width: 8),
                           Text(
                             meter.name,
@@ -141,22 +146,28 @@ class UtilitiesTableView extends StatelessWidget {
                     );
                   case UtilitiesTableColumn.category:
                     return DataCell(
-                      Text(
-                        typeStr,
-                        style: TextStyle(color: colors.inkSoft),
-                      ),
+                      Text(typeStr, style: TextStyle(color: colors.inkSoft)),
                     );
                   case UtilitiesTableColumn.consumed:
                     return DataCell(
                       Text(
-                        stats == null ? '-' : l10n.utilitiesCardConsumed(_formatConsumed(stats.consumed), meter.unit),
+                        stats == null
+                            ? '-'
+                            : l10n.utilitiesCardConsumed(
+                                _formatConsumed(stats.consumed),
+                                meter.unit,
+                              ),
                         style: TextStyle(color: colors.inkSoft),
                       ),
                     );
                   case UtilitiesTableColumn.cost:
                     return DataCell(
                       Text(
-                        stats == null ? '-' : NumberFormat.simpleCurrency().format(stats.costToDate.total),
+                        stats == null
+                            ? '-'
+                            : NumberFormat.simpleCurrency().format(
+                                stats.costToDate.total,
+                              ),
                         style: TextStyle(color: colors.inkSoft),
                       ),
                     );
@@ -175,7 +186,11 @@ class UtilitiesTableView extends StatelessWidget {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            stats == null ? statusLabel : l10n.utilitiesCardBalance(signedAmount(stats.balance)),
+                            stats == null
+                                ? statusLabel
+                                : l10n.utilitiesCardBalance(
+                                    signedAmount(stats.balance),
+                                  ),
                             style: TextStyle(
                               fontWeight: FontWeight.w500,
                               color: colors.ink,

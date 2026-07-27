@@ -37,15 +37,24 @@ class _UtilitiesSortSheetState extends State<UtilitiesSortSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.utilitiesSortBy, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              l10n.utilitiesSortBy,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
-            for (final key in UtilitiesSortKey.values)
-              RadioListTile<UtilitiesSortKey>(
-                value: key,
-                groupValue: _selected,
-                onChanged: (v) => setState(() => _selected = v!),
-                title: Text(_labelFor(key, l10n)),
+            RadioGroup<UtilitiesSortKey>(
+              groupValue: _selected,
+              onChanged: (v) => setState(() => _selected = v!),
+              child: Column(
+                children: [
+                  for (final key in UtilitiesSortKey.values)
+                    RadioListTile<UtilitiesSortKey>(
+                      value: key,
+                      title: Text(_labelFor(key, l10n)),
+                    ),
+                ],
               ),
+            ),
             const Divider(),
             SwitchListTile(
               title: Text(l10n.utilitiesSortAscending),

@@ -6,7 +6,9 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_contract_form_controller.dart';
 import '../data/utilities_repository.dart';
@@ -24,6 +26,8 @@ class UtilitiesContractFormScreen extends ConsumerStatefulWidget {
 
   final String meterId;
   final String? contractId;
+  // final bool showAppBar;
+  // Future constructor integration: this.showAppBar = true,
 
   @override
   ConsumerState<UtilitiesContractFormScreen> createState() =>
@@ -281,7 +285,6 @@ class _UtilitiesContractFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     if (_isLoading) {
       return Scaffold(
@@ -297,35 +300,40 @@ class _UtilitiesContractFormScreenState
     }
 
     return Scaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(
         title: Text(
           _isEdit
               ? l10n.utilitiesEditContractTitle
               : l10n.utilitiesAddContractTitle,
         ),
-        actions: [
-          TextButton(
-            onPressed: _submitting ? null : () => context.pop(),
-            child: Text(l10n.utilitiesContractCancel),
-          ),
-        ],
+      ),
+      bottomNavigationBar: HoomiOneUiSubmitBar(
+        isSubmitting: _submitting,
+        submitLabel: _isEdit
+            ? l10n.utilitiesContractSaveChanges
+            : l10n.utilitiesContractSave,
+        cancelLabel: l10n.utilitiesContractCancel,
+        onCancel: _submitting ? null : () => context.pop(),
+        onSubmit: _submitting ? null : _submit,
       ),
       body: SafeArea(
-        child: Center(
+        child: HoomiFoldAwarePane(
+          child: HoomiOneUiResponsiveContent(
+            maxWidth: HoomiOneUi.formMaxContentWidth,
+            padding: EdgeInsets.zero,
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(HoomiSpacing.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _SectionCard(
-                    title:
-                        (l10n as dynamic).utilitiesContractSectionBasic ??
-                        'Basic Information',
+                    title: l10n.utilitiesContractSectionBasic,
+                    description: l10n.utilitiesContractSectionBasicDescription,
                     children: [
                       _LabeledField(
                         label: l10n.utilitiesContractProvider,
-                        helpText:
-                            (l10n as dynamic).utilitiesContractProviderHelp,
+                        helpText: l10n.utilitiesContractProviderHelp,
                         errorText: _providerError,
                         child: TextField(
                           controller: _providerController,
@@ -343,7 +351,7 @@ class _UtilitiesContractFormScreenState
                       const SizedBox(height: HoomiSpacing.md),
                       _LabeledField(
                         label: l10n.utilitiesContractNumber,
-                        helpText: (l10n as dynamic).utilitiesContractNumberHelp,
+                        helpText: l10n.utilitiesContractNumberHelp,
                         errorText: _contractNumberError,
                         child: TextField(
                           controller: _contractNumberController,
@@ -364,6 +372,8 @@ class _UtilitiesContractFormScreenState
 
                   _SectionCard(
                     title: l10n.utilitiesContractBillingModel,
+                    description:
+                        l10n.utilitiesContractSectionBillingDescription,
                     children: [
                       _LabeledField(
                         label: l10n.utilitiesContractBillingModel,
@@ -384,8 +394,7 @@ class _UtilitiesContractFormScreenState
                         isCustom: _isCustomCurrency,
                         enabled: !_submitting,
                         errorText: _currencyError,
-                        helpText:
-                            (l10n as dynamic).utilitiesContractCurrencyHelp,
+                        helpText: l10n.utilitiesContractCurrencyHelp,
                         onPresetChanged: (v) {
                           setState(() {
                             if (v == _currencyCustomSentinel) {
@@ -413,14 +422,12 @@ class _UtilitiesContractFormScreenState
                   const SizedBox(height: HoomiSpacing.md),
 
                   _SectionCard(
-                    title:
-                        (l10n as dynamic).utilitiesContractSectionDates ??
-                        'Billing & Dates',
+                    title: l10n.utilitiesContractSectionDates,
+                    description: l10n.utilitiesContractSectionDatesDescription,
                     children: [
                       _LabeledField(
                         label: l10n.utilitiesContractPeriodKind,
-                        helpText:
-                            (l10n as dynamic).utilitiesContractPeriodKindHelp,
+                        helpText: l10n.utilitiesContractPeriodKindHelp,
                         errorText: _periodKindError,
                         child: DropdownButtonFormField<PeriodKind>(
                           initialValue: _periodKind,
@@ -446,8 +453,7 @@ class _UtilitiesContractFormScreenState
                       const SizedBox(height: HoomiSpacing.md),
                       _DatePickerField(
                         label: l10n.utilitiesContractPeriodStart,
-                        helpText:
-                            (l10n as dynamic).utilitiesContractPeriodStartHelp,
+                        helpText: l10n.utilitiesContractPeriodStartHelp,
                         value: _periodStart,
                         enabled: !_submitting,
                         errorText: _periodStartError,
@@ -461,8 +467,7 @@ class _UtilitiesContractFormScreenState
                       const SizedBox(height: HoomiSpacing.md),
                       _DatePickerField(
                         label: l10n.utilitiesContractValidFrom,
-                        helpText:
-                            (l10n as dynamic).utilitiesContractValidFromHelp,
+                        helpText: l10n.utilitiesContractValidFromHelp,
                         value: _validFrom,
                         enabled: !_submitting,
                         errorText: _validFromError,
@@ -476,8 +481,7 @@ class _UtilitiesContractFormScreenState
                       const SizedBox(height: HoomiSpacing.md),
                       _DatePickerField(
                         label: l10n.utilitiesContractValidUntil,
-                        helpText:
-                            (l10n as dynamic).utilitiesContractValidUntilHelp,
+                        helpText: l10n.utilitiesContractValidUntilHelp,
                         value: _validUntil,
                         enabled: !_submitting,
                         errorText: _validUntilError,
@@ -493,8 +497,7 @@ class _UtilitiesContractFormScreenState
                           Expanded(
                             child: _SectionLabel(
                               text: l10n.utilitiesContractAutoRenew,
-                              helpText: (l10n as dynamic)
-                                  .utilitiesContractAutoRenewHelp,
+                              helpText: l10n.utilitiesContractAutoRenewHelp,
                             ),
                           ),
                           Switch(
@@ -511,16 +514,16 @@ class _UtilitiesContractFormScreenState
 
                   if (_billingModel != null)
                     _SectionCard(
-                      title:
-                          (l10n as dynamic).utilitiesContractSectionRates ??
-                          'Rates & Allowances',
+                      title: l10n.utilitiesContractSectionRates,
+                      description:
+                          l10n.utilitiesContractSectionRatesDescription,
                       children: [
                         if (_billingModel == BillingModel.allowance ||
                             _billingModel == BillingModel.flatRate) ...[
                           _LabeledField(
                             label: l10n.utilitiesContractBasePrice,
                             helper: l10n.utilitiesContractBasePriceDesc,
-                            helpText: (l10n as dynamic).utilitiesContractBasePriceHelp,
+                            helpText: l10n.utilitiesContractBasePriceHelp,
                             child: TextField(
                               controller: _basePriceController,
                               enabled: !_submitting,
@@ -539,7 +542,7 @@ class _UtilitiesContractFormScreenState
                           _LabeledField(
                             label: l10n.utilitiesContractIncludedUnits,
                             helper: l10n.utilitiesContractIncludedUnitsDesc,
-                            helpText: (l10n as dynamic).utilitiesContractIncludedUnitsHelp,
+                            helpText: l10n.utilitiesContractIncludedUnitsHelp,
                             child: TextField(
                               controller: _includedUnitsController,
                               enabled: !_submitting,
@@ -560,8 +563,8 @@ class _UtilitiesContractFormScreenState
                               : l10n.utilitiesContractUnitRate,
                           helper: l10n.utilitiesContractUnitRateDesc,
                           helpText: _billingModel == BillingModel.allowance
-                              ? (l10n as dynamic).utilitiesContractOverageRateHelp
-                              : (l10n as dynamic).utilitiesContractUnitRateHelp,
+                              ? l10n.utilitiesContractOverageRateHelp
+                              : l10n.utilitiesContractUnitRateHelp,
                           child: TextField(
                             controller: _unitRateController,
                             enabled: !_submitting,
@@ -578,7 +581,7 @@ class _UtilitiesContractFormScreenState
                           _LabeledField(
                             label: l10n.utilitiesContractStandingCharge,
                             helper: l10n.utilitiesContractStandingChargeDesc,
-                            helpText: (l10n as dynamic).utilitiesContractStandingChargeHelp,
+                            helpText: l10n.utilitiesContractStandingChargeHelp,
                             child: TextField(
                               controller: _standingChargeController,
                               enabled: !_submitting,
@@ -594,7 +597,8 @@ class _UtilitiesContractFormScreenState
                           const SizedBox(height: HoomiSpacing.md),
                           _LabeledField(
                             label: l10n.utilitiesContractStandingChargeCycle,
-                            helpText: (l10n as dynamic).utilitiesContractStandingChargeCycleHelp,
+                            helpText:
+                                l10n.utilitiesContractStandingChargeCycleHelp,
                             child: DropdownButtonFormField<StandingChargeCycle>(
                               initialValue: _standingChargeCycle,
                               decoration: const InputDecoration(
@@ -622,7 +626,7 @@ class _UtilitiesContractFormScreenState
                         _LabeledField(
                           label: l10n.utilitiesContractPrepayment,
                           helper: l10n.utilitiesContractPrepaymentDesc,
-                          helpText: (l10n as dynamic).utilitiesContractPrepaymentHelp,
+                          helpText: l10n.utilitiesContractPrepaymentHelp,
                           child: TextField(
                             controller: _prepaymentController,
                             enabled: !_submitting,
@@ -637,7 +641,7 @@ class _UtilitiesContractFormScreenState
                         const SizedBox(height: HoomiSpacing.md),
                         _LabeledField(
                           label: l10n.utilitiesContractPrepaymentCycle,
-                          helpText: (l10n as dynamic).utilitiesContractPrepaymentCycleHelp,
+                          helpText: l10n.utilitiesContractPrepaymentCycleHelp,
                           child: DropdownButtonFormField<PrepaymentCycle>(
                             initialValue: _prepaymentCycle,
                             decoration: const InputDecoration(
@@ -672,13 +676,12 @@ class _UtilitiesContractFormScreenState
                     const SizedBox(height: HoomiSpacing.md),
 
                   _SectionCard(
-                    title:
-                        (l10n as dynamic).utilitiesContractSectionOther ??
-                        'Other',
+                    title: l10n.utilitiesContractSectionOther,
+                    description: l10n.utilitiesContractSectionOtherDescription,
                     children: [
                       _LabeledField(
                         label: l10n.utilitiesContractNotes,
-                        helpText: (l10n as dynamic).utilitiesContractNotesHelp,
+                        helpText: l10n.utilitiesContractNotesHelp,
                         errorText: _notesError,
                         child: TextField(
                           controller: _notesController,
@@ -695,37 +698,11 @@ class _UtilitiesContractFormScreenState
                       ),
                     ],
                   ),
-                  const SizedBox(height: HoomiSpacing.xl),
-                  SizedBox(
-                    height: 56,
-                    child: FilledButton(
-                      onPressed: _submitting ? null : _submit,
-                      child: _submitting
-                          ? SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: colors.accentInk,
-                              ),
-                            )
-                          : Text(
-                              _submitting
-                                  ? l10n.utilitiesContractSaving
-                                  : (_isEdit
-                                        ? l10n.utilitiesContractSaveChanges
-                                        : l10n.utilitiesContractSave),
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                    ),
-                  ),
                   const SizedBox(height: HoomiSpacing.xl2),
                 ],
               ),
             ),
+          ),
         ),
       ),
     );
@@ -741,7 +718,7 @@ String _formatNumber(double v) {
 
 void _showHelpDialog(BuildContext context, String title, String content) {
   final l10n = AppLocalizations.of(context)!;
-  final titleText = (l10n as dynamic).utilitiesContractFieldHelpTitle ?? 'Help';
+  final titleText = l10n.utilitiesContractFieldHelpTitle;
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
@@ -793,40 +770,24 @@ void _showHelpDialog(BuildContext context, String title, String content) {
 // ─── Section Card ────────────────────────────────────────────────────────────
 
 class _SectionCard extends StatelessWidget {
-  const _SectionCard({required this.title, required this.children});
+  const _SectionCard({
+    required this.title,
+    required this.description,
+    required this.children,
+  });
 
   final String title;
+  final String description;
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
-
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        side: BorderSide(color: colors.hairline, width: 1),
-      ),
-      color: theme.colorScheme.surface,
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              title,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: colors.ink,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.lg),
-            ...children,
-          ],
-        ),
+    return HoomiOneUiFormSection(
+      title: title,
+      description: description,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
       ),
     );
   }
@@ -835,10 +796,9 @@ class _SectionCard extends StatelessWidget {
 // ─── Section Label ────────────────────────────────────────────────────────────
 
 class _SectionLabel extends StatelessWidget {
-  const _SectionLabel({required this.text, this.errorText, this.helpText});
+  const _SectionLabel({required this.text, this.helpText});
 
   final String text;
-  final String? errorText;
   final String? helpText;
 
   @override
@@ -868,15 +828,6 @@ class _SectionLabel extends StatelessWidget {
             ],
           ],
         ),
-        if (errorText != null) ...[
-          const SizedBox(height: 2),
-          Text(
-            errorText!,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.error,
-            ),
-          ),
-        ],
       ],
     );
   }
@@ -1005,61 +956,76 @@ class _BillingModelRadioCards extends StatelessWidget {
       }
     }
 
-    return Column(
-      children: [
-        for (final (opt, model) in options)
-          Padding(
-            padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-              onTap: enabled ? () => onChanged(model) : null,
-              child: Container(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: value == model ? colors.accent : colors.hairline,
-                    width: value == model ? 2 : 1,
-                  ),
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                  color: value == model
-                      ? colors.accent.withValues(alpha: 0.06)
-                      : Colors.transparent,
-                ),
-                child: Row(
-                  children: [
-                    Radio<BillingModel>(
-                      value: model,
-                      groupValue: value,
-                      onChanged: enabled ? handleChanged : null,
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            opt.label,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              color: colors.ink,
-                            ),
+    return Semantics(
+      enabled: enabled,
+      child: IgnorePointer(
+        ignoring: !enabled,
+        child: Opacity(
+          opacity: enabled ? 1 : 0.6,
+          child: RadioGroup<BillingModel>(
+            groupValue: value,
+            onChanged: handleChanged,
+            child: Column(
+              children: [
+                for (final (opt, model) in options)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusMd,
+                      ),
+                      onTap: enabled ? () => onChanged(model) : null,
+                      child: Container(
+                        padding: const EdgeInsets.all(HoomiSpacing.md),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: value == model
+                                ? colors.accent
+                                : colors.hairline,
+                            width: value == model ? 2 : 1,
                           ),
-                          const SizedBox(height: 4),
-                          Text(
-                            opt.description,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: colors.inkMuted,
-                            ),
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusMd,
                           ),
-                        ],
+                          color: value == model
+                              ? colors.accent.withValues(alpha: 0.06)
+                              : Colors.transparent,
+                        ),
+                        child: Row(
+                          children: [
+                            Radio<BillingModel>(value: model),
+                            const SizedBox(width: HoomiSpacing.sm),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    opt.label,
+                                    style: theme.textTheme.bodyLarge?.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                      color: colors.ink,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    opt.description,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: colors.inkMuted,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ],
-                ),
-              ),
+                  ),
+              ],
             ),
           ),
-      ],
+        ),
+      ),
     );
   }
 }
@@ -1133,9 +1099,9 @@ class _CurrencyPicker extends StatelessWidget {
                 FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z]')),
                 LengthLimitingTextInputFormatter(3),
               ],
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 border: OutlineInputBorder(),
-                hintText: 'EUR',
+                hintText: l10n.utilitiesContractCurrencyCodeHint,
                 counterText: '',
               ),
               onChanged: onCustomChanged,
@@ -1191,9 +1157,10 @@ class _DatePickerField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final formatted = value != null
-        ? DateFormat('d MMM yyyy').format(value!)
+        ? DateFormat('d MMM yyyy', l10n.localeName).format(value!)
         : null;
 
     return _LabeledField(

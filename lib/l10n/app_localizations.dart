@@ -25860,6 +25860,126 @@ abstract class AppLocalizations {
   /// **'Add Meter'**
   String get utilitiesAddMeterTitle;
 
+  /// Action shown after creating a meter to record its first reading
+  ///
+  /// In en, this message translates to:
+  /// **'Add first reading'**
+  String get utilitiesAddFirstReading;
+
+  /// Action shown after creating a meter to attach its first contract
+  ///
+  /// In en, this message translates to:
+  /// **'Add first contract'**
+  String get utilitiesAddFirstContract;
+
+  /// Action that closes the post-meter-creation onboarding step
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get utilitiesOnboardingSkip;
+
+  /// Accessible label for the utilities list layout
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get utilitiesViewList;
+
+  /// Accessible label for the utilities grid layout
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get utilitiesViewGrid;
+
+  /// Accessible label for the utilities table layout
+  ///
+  /// In en, this message translates to:
+  /// **'Table view'**
+  String get utilitiesViewTable;
+
+  /// Subtitle in the utilities dashboard viewing area
+  ///
+  /// In en, this message translates to:
+  /// **'Monitor usage, costs, and connected meters.'**
+  String get utilitiesDashboardSubtitle;
+
+  /// Description for the basic contract form section
+  ///
+  /// In en, this message translates to:
+  /// **'Identify the provider and contract.'**
+  String get utilitiesContractSectionBasicDescription;
+
+  /// Description for the billing-model contract form section
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how charges are calculated.'**
+  String get utilitiesContractSectionBillingDescription;
+
+  /// Description for the dates contract form section
+  ///
+  /// In en, this message translates to:
+  /// **'Set the billing cycle and contract term.'**
+  String get utilitiesContractSectionDatesDescription;
+
+  /// Description for the rates contract form section
+  ///
+  /// In en, this message translates to:
+  /// **'Enter prices, allowances, and standing charges.'**
+  String get utilitiesContractSectionRatesDescription;
+
+  /// Description for the notes contract form section
+  ///
+  /// In en, this message translates to:
+  /// **'Add optional notes for this contract.'**
+  String get utilitiesContractSectionOtherDescription;
+
+  /// Title in the payment deletion confirmation sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this payment?'**
+  String get utilitiesPaymentDeleteTitle;
+
+  /// Body in the payment deletion confirmation sheet
+  ///
+  /// In en, this message translates to:
+  /// **'This manual payment will be permanently removed.'**
+  String get utilitiesPaymentDeleteBody;
+
+  /// Title in the prepayment adjustment deletion confirmation sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this adjustment?'**
+  String get utilitiesPrepaymentDeleteTitle;
+
+  /// Body in the prepayment adjustment deletion confirmation sheet
+  ///
+  /// In en, this message translates to:
+  /// **'This prepayment adjustment will be permanently removed.'**
+  String get utilitiesPrepaymentDeleteBody;
+
+  /// Example three-letter currency code in the custom currency field
+  ///
+  /// In en, this message translates to:
+  /// **'EUR'**
+  String get utilitiesContractCurrencyCodeHint;
+
+  /// Spoken label and value for a utilities statistics metric
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String utilitiesMetricSemantics(String label, String value);
+
+  /// Heading in the post-meter-creation onboarding step
+  ///
+  /// In en, this message translates to:
+  /// **'Meter created'**
+  String get utilitiesMeterCreatedTitle;
+
+  /// Instructions in the post-meter-creation onboarding step
+  ///
+  /// In en, this message translates to:
+  /// **'Add a first reading or contract to continue setup.'**
+  String get utilitiesMeterCreatedBody;
+
   /// Tooltip for the add-meter icon button
   ///
   /// In en, this message translates to:
@@ -26663,7 +26783,7 @@ abstract class AppLocalizations {
   /// No description provided for @utilitiesCreateAddAnother.
   ///
   /// In en, this message translates to:
-  /// **'Create and Add Another'**
+  /// **'Create and add another'**
   String get utilitiesCreateAddAnother;
 
   /// Action label for the CSV export button
@@ -27249,7 +27369,7 @@ abstract class AppLocalizations {
   /// No description provided for @utilitiesMeterNumberLabel.
   ///
   /// In en, this message translates to:
-  /// **'Meter Number'**
+  /// **'Meter number'**
   String get utilitiesMeterNumberLabel;
 
   /// Snackbar after a meter is created

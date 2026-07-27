@@ -123,7 +123,7 @@ class _UtilitiesCsvImportSheetState
     });
   }
 
-  Future<void> _submit(AppLocalizations l10n, HoomiColors colors) async {
+  Future<void> _submit(AppLocalizations l10n) async {
     final text = _pasteController.text;
     if (text.trim().isEmpty) return;
     FocusScope.of(context).unfocus();
@@ -182,7 +182,9 @@ class _UtilitiesCsvImportSheetState
         : _missing(_requiredHeader, headerRow);
     final preview = rows.length > 10 ? rows.sublist(0, 10) : rows;
     final headerError = state.error is CsvImportHeaderException
-        ? (state.error as CsvImportHeaderException).message
+        ? (missing.isNotEmpty
+              ? l10n.utilitiesCsvImportHeaderMissing(missing.join(', '))
+              : l10n.utilitiesCsvImportFailure)
         : null;
 
     return Padding(
@@ -293,7 +295,7 @@ class _UtilitiesCsvImportSheetState
                             headerRow.isEmpty ||
                             missing.isNotEmpty
                         ? null
-                        : () => _submit(l10n, colors),
+                        : () => _submit(l10n),
                     child: submitting || parsing
                         ? SizedBox(
                             width: 18,

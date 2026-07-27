@@ -90,7 +90,7 @@ class MeterDetailDevicesSection extends ConsumerWidget {
         }
         children.add(
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: () => context.push(Routes.meterDevices_(id: meter.id)),
               child: Text(l10n.utilitiesContractsManageCta),
@@ -164,7 +164,7 @@ class MeterDetailContractsSection extends ConsumerWidget {
         );
         children.add(
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: FilledButton.tonal(
               onPressed: () =>
                   context.push(Routes.meterContracts_(id: meter.id)),
@@ -203,7 +203,7 @@ class MeterDetailContractsSection extends ConsumerWidget {
         }
         children.add(
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: () =>
                   context.push(Routes.meterContracts_(id: meter.id)),

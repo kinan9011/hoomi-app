@@ -6,13 +6,14 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_contract_list_controller.dart';
 import '../data/utilities_device_list_controller.dart';
 import '../data/utilities_meter_form_controller.dart';
 import '../data/utilities_payment_list_controller.dart';
-import '../data/utilities_prepayment_list_controller.dart';
 import '../data/utilities_reading_history_controller.dart';
 import '../data/utilities_repository.dart';
 import '../models/utilities_models.dart';
@@ -70,6 +71,8 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
   const UtilitiesMeterDetailScreen({super.key, required this.meterId});
 
   final String meterId;
+  // final bool showAppBar;
+  // Future constructor integration: this.showAppBar = true,
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -185,6 +188,7 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final meter = widget.meter;
     return Scaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(
         title: Text(meter.name),
         actions: [
@@ -206,95 +210,117 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
         label: Text(l10n.utilitiesAddReadingTitle),
       ),
       body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () async {
-            ref.invalidate(_meterDetailProvider(widget.meterId));
-            ref.invalidate(meterStatsProvider(widget.meterId));
-            ref.read(readingHistoryControllerProvider(widget.meterId).notifier).refresh();
-            ref.read(contractPaymentListControllerProvider(widget.meterId).notifier).refresh();
-            ref.read(contractListControllerProvider(widget.meterId).notifier).refresh();
-            ref.read(deviceListControllerProvider(widget.meterId).notifier).refresh();
-            try {
-              await ref.read(_meterDetailProvider(widget.meterId).future);
-            } catch (_) {}
-          },
-          child: LayoutBuilder(
-          builder: (context, constraints) {
-            if (constraints.maxWidth >= 800) {
-              // Desktop/Tablet 2-column layout
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: ListView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: HoomiFoldAwarePane(
+          child: HoomiOneUiResponsiveContent(
+            maxWidth: HoomiOneUi.detailMaxContentWidth,
+            padding: EdgeInsets.zero,
+            child: RefreshIndicator(
+              onRefresh: () async {
+                ref.invalidate(_meterDetailProvider(widget.meterId));
+                ref.invalidate(meterStatsProvider(widget.meterId));
+                ref
+                    .read(
+                      readingHistoryControllerProvider(widget.meterId).notifier,
+                    )
+                    .refresh();
+                ref
+                    .read(
+                      contractPaymentListControllerProvider(
+                        widget.meterId,
+                      ).notifier,
+                    )
+                    .refresh();
+                ref
+                    .read(
+                      contractListControllerProvider(widget.meterId).notifier,
+                    )
+                    .refresh();
+                ref
+                    .read(deviceListControllerProvider(widget.meterId).notifier)
+                    .refresh();
+                try {
+                  await ref.read(_meterDetailProvider(widget.meterId).future);
+                } catch (_) {}
+              },
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  if (constraints.maxWidth >= 800) {
+                    // Desktop/Tablet 2-column layout
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        MeterDetailMeterHeader(meter: meter),
-                        const SizedBox(height: HoomiSpacing.md),
-                        MeterDetailStatsSection(meter: meter),
-                        const SizedBox(height: HoomiSpacing.md),
-                        MeterDetailPriorPeriodStrip(meter: meter),
-                        const SizedBox(height: HoomiSpacing.md),
-                        MeterDetailUsageSection(meter: meter),
+                        Expanded(
+                          flex: 2,
+                          child: ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            padding: const EdgeInsets.all(HoomiSpacing.md),
+                            children: [
+                              MeterDetailMeterHeader(meter: meter),
+                              const SizedBox(height: HoomiSpacing.md),
+                              MeterDetailStatsSection(meter: meter),
+                              const SizedBox(height: HoomiSpacing.md),
+                              MeterDetailPriorPeriodStrip(meter: meter),
+                              const SizedBox(height: HoomiSpacing.md),
+                              MeterDetailUsageSection(meter: meter),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          flex: 3,
+                          child: ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            padding: const EdgeInsetsDirectional.only(
+                              top: HoomiSpacing.md,
+                              end: HoomiSpacing.md,
+                              bottom: HoomiSpacing.md,
+                            ),
+                            children: [
+                              MeterDetailDevicesSection(meter: meter),
+                              const SizedBox(height: HoomiSpacing.md),
+                              MeterDetailContractsSection(meter: meter),
+                              const SizedBox(height: HoomiSpacing.md),
+                              MeterDetailReadingsSection(meter: meter),
+                              const SizedBox(height: HoomiSpacing.md),
+                              MeterDetailPrepaymentSection(meter: meter),
+                              const SizedBox(height: HoomiSpacing.md),
+                              MeterDetailPaymentsSection(meter: meter),
+                              const SizedBox(height: HoomiSpacing.lg),
+                            ],
+                          ),
+                        ),
                       ],
-                    ),
-                  ),
-                  Expanded(
-                    flex: 3,
-                    child: ListView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.only(
-                        top: HoomiSpacing.md,
-                        right: HoomiSpacing.md,
-                        bottom: HoomiSpacing.md,
-                      ),
-                      children: [
-                        MeterDetailDevicesSection(meter: meter),
-                        const SizedBox(height: HoomiSpacing.md),
-                        MeterDetailContractsSection(meter: meter),
-                        const SizedBox(height: HoomiSpacing.md),
-                        MeterDetailReadingsSection(meter: meter),
-                        const SizedBox(height: HoomiSpacing.md),
-                        MeterDetailPrepaymentSection(meter: meter),
-                        const SizedBox(height: HoomiSpacing.md),
-                        MeterDetailPaymentsSection(meter: meter),
-                        const SizedBox(height: HoomiSpacing.lg),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            }
+                    );
+                  }
 
-            // Mobile Layout
-            return ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              children: [
-                MeterDetailMeterHeader(meter: meter),
-                const SizedBox(height: HoomiSpacing.md),
-                MeterDetailStatsSection(meter: meter),
-                const SizedBox(height: HoomiSpacing.md),
-                MeterDetailPriorPeriodStrip(meter: meter),
-                const SizedBox(height: HoomiSpacing.md),
-                MeterDetailUsageSection(meter: meter),
-                const SizedBox(height: HoomiSpacing.md),
-                MeterDetailDevicesSection(meter: meter),
-                const SizedBox(height: HoomiSpacing.md),
-                MeterDetailContractsSection(meter: meter),
-                const SizedBox(height: HoomiSpacing.md),
-                MeterDetailReadingsSection(meter: meter),
-                const SizedBox(height: HoomiSpacing.md),
-                MeterDetailPrepaymentSection(meter: meter),
-                const SizedBox(height: HoomiSpacing.md),
-                MeterDetailPaymentsSection(meter: meter),
-                const SizedBox(height: HoomiSpacing.lg),
-              ],
-            );
-          },
-        ),
+                  // Mobile Layout
+                  return ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.all(HoomiSpacing.md),
+                    children: [
+                      MeterDetailMeterHeader(meter: meter),
+                      const SizedBox(height: HoomiSpacing.md),
+                      MeterDetailStatsSection(meter: meter),
+                      const SizedBox(height: HoomiSpacing.md),
+                      MeterDetailPriorPeriodStrip(meter: meter),
+                      const SizedBox(height: HoomiSpacing.md),
+                      MeterDetailUsageSection(meter: meter),
+                      const SizedBox(height: HoomiSpacing.md),
+                      MeterDetailDevicesSection(meter: meter),
+                      const SizedBox(height: HoomiSpacing.md),
+                      MeterDetailContractsSection(meter: meter),
+                      const SizedBox(height: HoomiSpacing.md),
+                      MeterDetailReadingsSection(meter: meter),
+                      const SizedBox(height: HoomiSpacing.md),
+                      MeterDetailPrepaymentSection(meter: meter),
+                      const SizedBox(height: HoomiSpacing.md),
+                      MeterDetailPaymentsSection(meter: meter),
+                      const SizedBox(height: HoomiSpacing.lg),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
         ),
       ),
     );

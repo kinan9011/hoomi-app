@@ -246,8 +246,12 @@ class _DateTimePickerField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final formatted = DateFormat('d MMM yyyy, HH:mm').format(value);
+    final formatted = DateFormat(
+      'd MMM yyyy, HH:mm',
+      l10n.localeName,
+    ).format(value);
 
     return InkWell(
       onTap: enabled ? () => _pick(context) : null,

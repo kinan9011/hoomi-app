@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/utilities_contract_list_controller.dart';
 import '../../data/utilities_prepayment_list_controller.dart';
@@ -201,7 +202,12 @@ class MeterDetailPrepaymentSection extends ConsumerWidget {
                     decoration: InputDecoration(
                       labelText: l10n.utilitiesInlineDateLabel,
                     ),
-                    child: Text(DateFormat('d MMM yyyy').format(pickedDate)),
+                    child: Text(
+                      DateFormat(
+                        'd MMM yyyy',
+                        l10n.localeName,
+                      ).format(pickedDate),
+                    ),
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
@@ -295,44 +301,41 @@ class MeterDetailPrepaymentSection extends ConsumerWidget {
     String contractId,
     PrepaymentAdjustmentOut a,
   ) async {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final confirmed = await showDialog<bool>(
+    await showModalBottomSheet<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.utilitiesReadingDeleteTitle),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l10n.utilitiesInlineCancelAction),
-          ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: colors.danger),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l10n.utilitiesMeterHeaderDelete),
-          ),
-        ],
+      showDragHandle: true,
+      builder: (sheetContext) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline,
+        title: l10n.utilitiesPrepaymentDeleteTitle,
+        description: l10n.utilitiesPrepaymentDeleteBody,
+        destructiveLabel: l10n.utilitiesInlineDeleteTooltip,
+        keepLabel: l10n.utilitiesInlineCancelAction,
+        onConfirm: () async {
+          if (!context.mounted) return;
+          final messenger = ScaffoldMessenger.of(context);
+          try {
+            await ref
+                .read(
+                  contractPrepaymentListControllerProvider(contractId).notifier,
+                )
+                .delete(a.id);
+            messenger.showSnackBar(
+              SnackBar(content: Text(l10n.utilitiesPrepaymentDeleteSuccess)),
+            );
+          } catch (_) {
+            messenger.showSnackBar(
+              SnackBar(content: Text(l10n.utilitiesPrepaymentDeleteError)),
+            );
+          }
+        },
       ),
     );
-    if (confirmed != true) return;
-    if (!context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await ref
-          .read(contractPrepaymentListControllerProvider(contractId).notifier)
-          .delete(a.id);
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesPrepaymentDeleteSuccess)),
-      );
-    } catch (_) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesPrepaymentDeleteError)),
-      );
-    }
   }
 }
 
 class MeterDetailPrepaymentRow extends StatelessWidget {
-  const MeterDetailPrepaymentRow({super.key, 
+  const MeterDetailPrepaymentRow({
+    super.key,
     required this.item,
     required this.onEdit,
     required this.onDelete,
@@ -346,7 +349,10 @@ class MeterDetailPrepaymentRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final date = DateFormat('d MMM yyyy').format(item.effectiveFrom);
+    final date = DateFormat(
+      'd MMM yyyy',
+      l10n.localeName,
+    ).format(item.effectiveFrom);
     return Container(
       padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
       decoration: BoxDecoration(
@@ -398,7 +404,8 @@ class MeterDetailPrepaymentRow extends StatelessWidget {
 }
 
 class MeterDetailPrepaymentInlineAdd extends ConsumerStatefulWidget {
-  const MeterDetailPrepaymentInlineAdd({super.key, 
+  const MeterDetailPrepaymentInlineAdd({
+    super.key,
     required this.contractId,
     required this.meterId,
   });
@@ -526,7 +533,7 @@ class MeterDetailPrepaymentInlineAddState
                       hintText: l10n.utilitiesInlineDateLabel,
                     ),
                     child: Text(
-                      DateFormat('d MMM yyyy').format(_date),
+                      DateFormat('d MMM yyyy', l10n.localeName).format(_date),
                       style: TextStyle(fontSize: 14, color: colors.ink),
                     ),
                   ),
@@ -545,7 +552,7 @@ class MeterDetailPrepaymentInlineAddState
           ),
           const SizedBox(height: HoomiSpacing.xs),
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: FilledButton.tonal(
               onPressed: _submitting ? null : () => _submit(l10n),
               child: Text(l10n.utilitiesInlineAddAction),

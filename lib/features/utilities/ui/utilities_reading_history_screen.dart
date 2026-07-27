@@ -8,8 +8,11 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_reading_history_controller.dart';
 import '../data/utilities_repository.dart';
@@ -22,6 +25,8 @@ class UtilitiesReadingHistoryScreen extends ConsumerStatefulWidget {
   const UtilitiesReadingHistoryScreen({super.key, required this.meterId});
 
   final String meterId;
+  // final bool showAppBar;
+  // Future constructor integration: this.showAppBar = true,
 
   @override
   ConsumerState<UtilitiesReadingHistoryScreen> createState() =>
@@ -119,15 +124,19 @@ class _UtilitiesReadingHistoryScreenState
     // State guard 1: loading with no data yet
     if (state.status == ReadingHistoryStatus.loading &&
         state.readings.isEmpty) {
-      return const Scaffold(body: SafeArea(child: LoadingView()));
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.utilitiesReadingsTitle)),
+        body: _responsiveBody(const LoadingView()),
+      );
     }
 
     // State guard 2: failure with no data
     if (state.status == ReadingHistoryStatus.failure &&
         state.readings.isEmpty) {
       return Scaffold(
-        body: SafeArea(
-          child: ErrorView(
+        appBar: AppBar(title: Text(l10n.utilitiesReadingsTitle)),
+        body: _responsiveBody(
+          ErrorView(
             message: l10n.utilitiesReadingsLoadError,
             retryLabel: l10n.retry,
             onRetry: () => ref
@@ -149,32 +158,15 @@ class _UtilitiesReadingHistoryScreenState
           onPressed: () => _showReadingSheet(context),
           child: const Icon(Icons.add),
         ),
-        body: SafeArea(
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.history_outlined, size: 64, color: colors.inkMuted),
-                const SizedBox(height: HoomiSpacing.lg),
-                Text(
-                  l10n.utilitiesReadingsEmpty,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Text(
-                  l10n.utilitiesReadingsEmptyBody,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    color: colors.inkMuted,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ],
+        body: _responsiveBody(
+          EmptyStateView(
+            icon: Icons.history_outlined,
+            title: l10n.utilitiesReadingsEmpty,
+            subtitle: l10n.utilitiesReadingsEmptyBody,
+            action: FilledButton.icon(
+              onPressed: () => _showReadingSheet(context),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.utilitiesAddReadingTitle),
             ),
           ),
         ),
@@ -183,6 +175,7 @@ class _UtilitiesReadingHistoryScreenState
 
     // Data view
     return Scaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       appBar: AppBar(
         title: Text(l10n.utilitiesReadingsTitle),
         actions: [
@@ -206,8 +199,9 @@ class _UtilitiesReadingHistoryScreenState
         onPressed: () => _showReadingSheet(context),
         child: const Icon(Icons.add),
       ),
-      body: SafeArea(
-        child: ListView.builder(
+      body: _responsiveBody(
+        ListView.builder(
+          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
           controller: _scrollController,
           itemCount: state.readings.length + (state.hasMore ? 1 : 0),
           itemBuilder: (ctx, i) {
@@ -234,6 +228,18 @@ class _UtilitiesReadingHistoryScreenState
       ),
     );
   }
+
+  Widget _responsiveBody(Widget child) {
+    return SafeArea(
+      child: HoomiFoldAwarePane(
+        child: HoomiOneUiResponsiveContent(
+          maxWidth: HoomiOneUi.detailMaxContentWidth,
+          padding: EdgeInsets.zero,
+          child: child,
+        ),
+      ),
+    );
+  }
 }
 
 // ─── Private Widgets ──────────────────────────────────────────────────────────
@@ -251,7 +257,10 @@ class _ReadingRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dateStr = DateFormat('d MMM yyyy, HH:mm').format(reading.readingAt);
+    final dateStr = DateFormat(
+      'd MMM yyyy, HH:mm',
+      l10n.localeName,
+    ).format(reading.readingAt);
     final typeLabel = reading.readingType == ReadingType.cumulative
         ? l10n.utilitiesReadingModeCumulative
         : l10n.utilitiesReadingModeDelta;

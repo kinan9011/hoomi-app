@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,6 +13,9 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/filter_controls.dart';
+import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_meters_controller.dart';
 import '../models/utilities_models.dart';
@@ -38,6 +42,9 @@ enum UtilitiesViewMode { list, grid, table }
 
 class UtilitiesDashboardScreen extends ConsumerStatefulWidget {
   const UtilitiesDashboardScreen({super.key});
+
+  // final bool showAppBar;
+  // Future constructor integration: this.showAppBar = true,
 
   @override
   ConsumerState<UtilitiesDashboardScreen> createState() =>
@@ -192,6 +199,17 @@ class _UtilitiesDashboardScreenState
     _syncQueryParams(search: '', types: const <MeterType>{});
   }
 
+  void _focusSearch() => _searchFocusNode.requestFocus();
+
+  void _clearOrDismissSearch() {
+    if (_searchController.text.isNotEmpty) {
+      _searchController.clear();
+      _onSearchChanged('');
+      return;
+    }
+    _searchFocusNode.unfocus();
+  }
+
   void _syncQueryParams({String? search, Set<MeterType>? types}) {
     if (!mounted) return;
     final router = GoRouter.of(context);
@@ -299,235 +317,287 @@ class _UtilitiesDashboardScreenState
     final filtered = _filterMeters(metersState.meters, metersState, l10n);
 
     return Scaffold(
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
       floatingActionButton: _buildFab(context, l10n, colors),
       body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: controller.refresh,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final breakpoint = constraints.breakpoint;
-              final hPad = switch (breakpoint) {
-                LayoutBreakpoint.compact => HoomiSpacing.md,
-                LayoutBreakpoint.medium => HoomiSpacing.lg,
-                LayoutBreakpoint.expanded => HoomiSpacing.xl,
-              };
+        child: HoomiFoldAwarePane(
+          child: CallbackShortcuts(
+            bindings: <ShortcutActivator, VoidCallback>{
+              const SingleActivator(LogicalKeyboardKey.keyF, control: true):
+                  _focusSearch,
+              const SingleActivator(LogicalKeyboardKey.escape):
+                  _clearOrDismissSearch,
+            },
+            child: RefreshIndicator(
+              onRefresh: controller.refresh,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final breakpoint = constraints.breakpoint;
+                  final hPad = switch (breakpoint) {
+                    LayoutBreakpoint.compact => HoomiOneUi.minimumSideMargin,
+                    LayoutBreakpoint.medium => HoomiSpacing.lg,
+                    LayoutBreakpoint.expanded => HoomiSpacing.xl,
+                  };
 
-              return CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  // SliverAppBar(
-                  //   pinned: true,
-                  //   backgroundColor: colors.bgRaised,
-                  //   title: Text(
-                  //     l10n.utilitiesTitle,
-                  //     style: TextStyle(
-                  //       fontSize: 28,
-                  //       fontWeight: FontWeight.w600,
-                  //       color: colors.ink,
-                  //     ),
-                  //   ),
-                  // ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        hPad,
-                        HoomiSpacing.sm,
-                        hPad,
-                        0,
+                  return CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: HoomiOneUiSliverContent(
+                          maxWidth: HoomiOneUi.defaultMaxContentWidth,
+                          padding: EdgeInsets.zero,
+                          // When optional app bar support is enabled, hide this
+                          // page header so the title remains single-source.
+                          child: HoomiOneUiViewingHeader(
+                            title: l10n.utilitiesTitle,
+                            subtitle: l10n.utilitiesDashboardSubtitle,
+                          ),
+                        ),
                       ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: TextField(
-                              controller: _searchController,
-                              focusNode: _searchFocusNode,
-                              onChanged: _onSearchChanged,
-                              textInputAction: TextInputAction.search,
-                              decoration: InputDecoration(
-                                hintText: l10n.utilitiesSearchHint,
-                                prefixIcon: const Icon(Icons.search_outlined),
-                                suffixIcon:
-                                    _searchFocusNode.hasFocus ||
-                                        _searchQuery.isNotEmpty
-                                    ? IconButton(
-                                        icon: const Icon(Icons.clear),
-                                        onPressed: () {
-                                          if (_searchQuery.isNotEmpty) {
-                                            _searchController.clear();
-                                            _onSearchChanged('');
-                                          } else {
-                                            _searchFocusNode.unfocus();
-                                          }
-                                        },
-                                      )
-                                    : null,
-                                filled: true,
-                                fillColor: colors.surfaceAlt,
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(
-                                    HoomiSpacing.radiusMd,
+                      // SliverAppBar(
+                      //   pinned: true,
+                      //   backgroundColor: colors.bgRaised,
+                      //   title: Text(
+                      //     l10n.utilitiesTitle,
+                      //     style: TextStyle(
+                      //       fontSize: 28,
+                      //       fontWeight: FontWeight.w600,
+                      //       color: colors.ink,
+                      //     ),
+                      //   ),
+                      // ),
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            hPad,
+                            HoomiSpacing.sm,
+                            hPad,
+                            0,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: TextField(
+                                  controller: _searchController,
+                                  focusNode: _searchFocusNode,
+                                  onChanged: _onSearchChanged,
+                                  textInputAction: TextInputAction.search,
+                                  decoration: InputDecoration(
+                                    hintText: l10n.utilitiesSearchHint,
+                                    prefixIcon: const Icon(
+                                      Icons.search_outlined,
+                                    ),
+                                    suffixIcon:
+                                        _searchFocusNode.hasFocus ||
+                                            _searchQuery.isNotEmpty
+                                        ? IconButton(
+                                            icon: const Icon(Icons.clear),
+                                            onPressed: () {
+                                              if (_searchQuery.isNotEmpty) {
+                                                _searchController.clear();
+                                                _onSearchChanged('');
+                                              } else {
+                                                _searchFocusNode.unfocus();
+                                              }
+                                            },
+                                          )
+                                        : null,
+                                    filled: true,
+                                    fillColor: colors.surfaceAlt,
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        HoomiSpacing.radiusMd,
+                                      ),
+                                      borderSide: BorderSide.none,
+                                    ),
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: HoomiSpacing.sm,
+                                      vertical: HoomiSpacing.sm,
+                                    ),
                                   ),
-                                  borderSide: BorderSide.none,
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: HoomiSpacing.sm,
-                                  vertical: HoomiSpacing.sm,
                                 ),
                               ),
-                            ),
-                          ),
-                          AnimatedSize(
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeOutCubic,
-                            child: _searchFocusNode.hasFocus
-                                ? const SizedBox(width: 0)
-                                : SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Stack(
-                                          alignment: Alignment.center,
+                              AnimatedSize(
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.easeOutCubic,
+                                child: _searchFocusNode.hasFocus
+                                    ? const SizedBox(width: 0)
+                                    : SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
                                           children: [
-                                            IconButton(
-                                              icon: const Icon(
-                                                Icons.tune_outlined,
-                                              ),
-                                              tooltip:
-                                                  l10n.utilitiesFilterTooltip,
-                                              onPressed: () =>
-                                                  _showFilterSheet(context),
-                                            ),
-                                            if (_selectedTypes.isNotEmpty)
-                                              Positioned(
-                                                top: 8,
-                                                right: 8,
-                                                child: Container(
-                                                  width: 16,
-                                                  height: 16,
-                                                  decoration: BoxDecoration(
-                                                    color: colors.accent,
-                                                    shape: BoxShape.circle,
+                                            Stack(
+                                              alignment: Alignment.center,
+                                              children: [
+                                                IconButton(
+                                                  icon: const Icon(
+                                                    Icons.tune_outlined,
                                                   ),
-                                                  child: Center(
-                                                    child: Text(
-                                                      '${_selectedTypes.length}',
-                                                      style: TextStyle(
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                            FontWeight.w700,
-                                                        color: colors.accentInk,
+                                                  tooltip: l10n
+                                                      .utilitiesFilterTooltip,
+                                                  onPressed: () =>
+                                                      _showFilterSheet(context),
+                                                ),
+                                                if (_selectedTypes.isNotEmpty)
+                                                  Positioned(
+                                                    top: 8,
+                                                    right: 8,
+                                                    child: Container(
+                                                      width: 16,
+                                                      height: 16,
+                                                      decoration: BoxDecoration(
+                                                        color: colors.accent,
+                                                        shape: BoxShape.circle,
+                                                      ),
+                                                      child: Center(
+                                                        child: Text(
+                                                          '${_selectedTypes.length}',
+                                                          style: TextStyle(
+                                                            fontSize: 10,
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                            color: colors
+                                                                .accentInk,
+                                                          ),
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
-                                                ),
-                                              ),
+                                              ],
+                                            ),
+                                            IconButton(
+                                              icon: const Icon(Icons.swap_vert),
+                                              tooltip: l10n.utilitiesSortBy,
+                                              onPressed: _showSortSheet,
+                                            ),
                                           ],
                                         ),
-                                        IconButton(
-                                          icon: const Icon(Icons.swap_vert),
-                                          tooltip: l10n.utilitiesSortBy,
-                                          onPressed: _showSortSheet,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: hPad,
-                        vertical: HoomiSpacing.sm,
-                      ),
-                      child: Row(
-                        children: [
-                          _ViewToggle(
-                            viewMode: _viewMode,
-                            onChanged: (v) {
-                              setState(() => _viewMode = v);
-                              _saveViewMode(v);
-                            },
-                          ),
-                          const Spacer(),
-                          if (_viewMode == UtilitiesViewMode.table)
-                            ActionChip(
-                              onPressed: _showColumnsSheet,
-                              label: Text(l10n.columns),
-                              avatar: const Icon(
-                                Icons.view_column_outlined,
-                                size: 18,
+                                      ),
                               ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  if (filtered.isEmpty)
-                    SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: _buildNoMatchesState(context, l10n, colors),
-                    )
-                  else if (_viewMode == UtilitiesViewMode.grid)
-                    SliverPadding(
-                      padding: EdgeInsets.fromLTRB(
-                        hPad,
-                        HoomiSpacing.xs,
-                        hPad,
-                        0,
-                      ),
-                      sliver: SliverGrid(
-                        gridDelegate:
-                            const SliverGridDelegateWithMaxCrossAxisExtent(
-                              maxCrossAxisExtent: 400,
-                              mainAxisExtent: 130,
-                              mainAxisSpacing: HoomiSpacing.sm,
-                              crossAxisSpacing: HoomiSpacing.sm,
-                            ),
-                        delegate: SliverChildBuilderDelegate(
-                          (context, index) =>
-                              _buildCard(context, filtered[index], metersState),
-                          childCount: filtered.length,
+                            ],
+                          ),
                         ),
                       ),
-                    )
-                  else if (_viewMode == UtilitiesViewMode.list)
-                    SliverPadding(
-                      padding: EdgeInsets.fromLTRB(
-                        hPad,
-                        HoomiSpacing.xs,
-                        hPad,
-                        0,
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: hPad,
+                            vertical: HoomiSpacing.sm,
+                          ),
+                          child: Row(
+                            children: [
+                              HoomiViewToggle<UtilitiesViewMode>(
+                                options: [
+                                  HoomiViewOption(
+                                    value: UtilitiesViewMode.list,
+                                    icon: Icons.format_list_bulleted,
+                                    label: l10n.utilitiesViewList,
+                                  ),
+                                  HoomiViewOption(
+                                    value: UtilitiesViewMode.grid,
+                                    icon: Icons.grid_view_outlined,
+                                    label: l10n.utilitiesViewGrid,
+                                  ),
+                                  HoomiViewOption(
+                                    value: UtilitiesViewMode.table,
+                                    icon: Icons.table_chart_outlined,
+                                    label: l10n.utilitiesViewTable,
+                                  ),
+                                ],
+                                selected: _viewMode,
+                                showLabels:
+                                    constraints.maxWidth >= 840 &&
+                                    !HoomiOneUi.isLargeText(context),
+                                onChanged: (v) {
+                                  setState(() => _viewMode = v);
+                                  _saveViewMode(v);
+                                },
+                              ),
+                              const Spacer(),
+                              if (_viewMode == UtilitiesViewMode.table)
+                                ActionChip(
+                                  onPressed: _showColumnsSheet,
+                                  label: Text(l10n.columns),
+                                  avatar: const Icon(
+                                    Icons.view_column_outlined,
+                                    size: 18,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
                       ),
-                      sliver: SliverList.separated(
-                        itemCount: filtered.length,
-                        separatorBuilder: (_, _) =>
-                            const SizedBox(height: HoomiSpacing.sm),
-                        itemBuilder: (context, index) =>
-                            _buildCard(context, filtered[index], metersState),
+                      if (filtered.isEmpty)
+                        SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: _buildNoMatchesState(context, l10n, colors),
+                        )
+                      else if (_viewMode == UtilitiesViewMode.grid)
+                        SliverPadding(
+                          padding: EdgeInsets.fromLTRB(
+                            hPad,
+                            HoomiSpacing.xs,
+                            hPad,
+                            0,
+                          ),
+                          sliver: SliverGrid(
+                            gridDelegate:
+                                const SliverGridDelegateWithMaxCrossAxisExtent(
+                                  maxCrossAxisExtent: 400,
+                                  mainAxisExtent: 130,
+                                  mainAxisSpacing: HoomiSpacing.sm,
+                                  crossAxisSpacing: HoomiSpacing.sm,
+                                ),
+                            delegate: SliverChildBuilderDelegate(
+                              (context, index) => _buildCard(
+                                context,
+                                filtered[index],
+                                metersState,
+                              ),
+                              childCount: filtered.length,
+                            ),
+                          ),
+                        )
+                      else if (_viewMode == UtilitiesViewMode.list)
+                        SliverPadding(
+                          padding: EdgeInsets.fromLTRB(
+                            hPad,
+                            HoomiSpacing.xs,
+                            hPad,
+                            0,
+                          ),
+                          sliver: SliverList.separated(
+                            itemCount: filtered.length,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: HoomiSpacing.sm),
+                            itemBuilder: (context, index) => _buildCard(
+                              context,
+                              filtered[index],
+                              metersState,
+                            ),
+                          ),
+                        )
+                      else
+                        SliverToBoxAdapter(
+                          child: UtilitiesTableView(
+                            meters: filtered,
+                            state: metersState,
+                            visibleColumns: _visibleColumns,
+                            onTap: (id) =>
+                                context.push(Routes.meterDetail_(id: id)),
+                          ),
+                        ),
+                      const SliverPadding(
+                        padding: EdgeInsets.only(bottom: HoomiSpacing.xl2),
                       ),
-                    )
-                  else
-                    SliverToBoxAdapter(
-                      child: UtilitiesTableView(
-                        meters: filtered,
-                        state: metersState,
-                        visibleColumns: _visibleColumns,
-                        onTap: (id) =>
-                            context.push(Routes.meterDetail_(id: id)),
-                      ),
-                    ),
-                  const SliverPadding(
-                    padding: EdgeInsets.only(bottom: HoomiSpacing.xl2),
-                  ),
-                ],
-              );
-            },
+                    ],
+                  );
+                },
+              ),
+            ),
           ),
         ),
       ),
@@ -764,37 +834,6 @@ class _UtilitiesDashboardScreenState
     });
 
     return list;
-  }
-}
-
-class _ViewToggle extends StatelessWidget {
-  const _ViewToggle({required this.viewMode, required this.onChanged});
-
-  final UtilitiesViewMode viewMode;
-  final ValueChanged<UtilitiesViewMode> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return SegmentedButton<UtilitiesViewMode>(
-      segments: const [
-        ButtonSegment(
-          value: UtilitiesViewMode.list,
-          icon: Icon(Icons.format_list_bulleted),
-        ),
-        ButtonSegment(
-          value: UtilitiesViewMode.grid,
-          icon: Icon(Icons.grid_view_outlined),
-        ),
-        ButtonSegment(
-          value: UtilitiesViewMode.table,
-          icon: Icon(Icons.table_chart_outlined),
-        ),
-      ],
-      selected: {viewMode},
-      onSelectionChanged: (s) => onChanged(s.first),
-      showSelectedIcon: false,
-      style: const ButtonStyle(visualDensity: VisualDensity.compact),
-    );
   }
 }
 

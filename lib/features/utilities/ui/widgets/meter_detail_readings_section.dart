@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/utilities_reading_edit_controller.dart';
 import '../../data/utilities_reading_history_controller.dart';
@@ -119,7 +120,7 @@ class MeterDetailReadingsSectionState
         if (state.readings.length > 15) {
           body.add(
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 onPressed: () =>
                     context.push(Routes.meterReadings_(id: widget.meter.id)),
@@ -175,7 +176,7 @@ class MeterDetailReadingsSectionState
           if (state.hasMore) ...[
             const SizedBox(height: HoomiSpacing.xs),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 onPressed: state.isLoadingMore
                     ? null
@@ -317,7 +318,10 @@ class MeterDetailReadingsSectionState
                         labelText: l10n.utilitiesReadingTimestamp,
                       ),
                       child: Text(
-                        DateFormat('d MMM yyyy, HH:mm').format(pickedDate),
+                        DateFormat(
+                          'd MMM yyyy, HH:mm',
+                          l10n.localeName,
+                        ).format(pickedDate),
                       ),
                     ),
                   ),
@@ -393,50 +397,45 @@ class MeterDetailReadingsSectionState
     AppLocalizations l10n,
     MeterReadingOut reading,
   ) async {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final confirmed = await showDialog<bool>(
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    await showModalBottomSheet<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.utilitiesReadingDeleteTitle),
-        content: Text(
-          l10n.utilitiesReadingDeleteBody(
-            reading.value.toString(),
-            DateFormat('d MMM yyyy, HH:mm').format(reading.readingAt),
-          ),
+      showDragHandle: true,
+      builder: (sheetContext) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline,
+        title: l10n.utilitiesReadingDeleteTitle,
+        description: l10n.utilitiesReadingDeleteBody(
+          reading.value.toString(),
+          DateFormat('d MMM yyyy, HH:mm', locale).format(reading.readingAt),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l10n.utilitiesInlineCancelAction),
-          ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: colors.danger),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l10n.utilitiesMeterHeaderDelete),
-          ),
-        ],
+        destructiveLabel: l10n.utilitiesInlineDeleteTooltip,
+        keepLabel: l10n.utilitiesInlineCancelAction,
+        onConfirm: () async {
+          if (!context.mounted) return;
+          final messenger = ScaffoldMessenger.of(context);
+          try {
+            await ref
+                .read(
+                  readingHistoryControllerProvider(widget.meter.id).notifier,
+                )
+                .deleteReading(widget.meter.id, reading.id);
+            messenger.showSnackBar(
+              SnackBar(content: Text(l10n.utilitiesReadingDeleteSuccess)),
+            );
+          } catch (_) {
+            messenger.showSnackBar(
+              SnackBar(content: Text(l10n.utilitiesReadingDeleteError)),
+            );
+          }
+        },
       ),
     );
-    if (confirmed != true) return;
-    if (!context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await ref
-          .read(readingHistoryControllerProvider(widget.meter.id).notifier)
-          .deleteReading(widget.meter.id, reading.id);
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesReadingDeleteSuccess)),
-      );
-    } catch (_) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesReadingDeleteError)),
-      );
-    }
   }
 }
 
 class MeterDetailReadingRow extends StatelessWidget {
-  const MeterDetailReadingRow({super.key, 
+  const MeterDetailReadingRow({
+    super.key,
     required this.reading,
     required this.unit,
     required this.onEdit,
@@ -452,7 +451,10 @@ class MeterDetailReadingRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final date = DateFormat('d MMM yyyy, HH:mm').format(reading.readingAt);
+    final date = DateFormat(
+      'd MMM yyyy, HH:mm',
+      l10n.localeName,
+    ).format(reading.readingAt);
     final typeLabel = utilitiesReadingTypeLabel(l10n, reading.readingType);
     final sourceLabel = utilitiesReadingSourceLabel(l10n, reading.source);
     return Container(
