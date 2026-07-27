@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
 import 'supplies_formatters.dart';
+import 'supplies_one_ui.dart';
 
 class SupplyItemCard extends StatelessWidget {
   const SupplyItemCard({
@@ -26,131 +26,161 @@ class SupplyItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
-    final l10n = AppLocalizations.of(context)!;
-    final isLowStock =
+    final colorScheme = theme.colorScheme;
+    final lowStock =
         item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
     final quantity = formatSupplyQuantity(context, item.quantity);
     final unit = l10n.foodUnitName(item.unit.name);
 
-    return AbsorbPointer(
-      absorbing: isBusy,
-      child: HoomiCard(
-        onTap: onTap,
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _ItemIcon(icon: item.icon, name: item.name),
-            const SizedBox(width: HoomiSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    item.name,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+    return Semantics(
+      button: true,
+      label: l10n.pantrySuppliesQuantityWithUnit(quantity, unit),
+      child: AbsorbPointer(
+        absorbing: isBusy,
+        child: Material(
+          color: colorScheme.surface,
+          child: InkWell(
+            onTap: onTap,
+            child: Column(
+              children: [
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 92),
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      SuppliesOneUi.internalPadding,
+                      14,
+                      8,
+                      14,
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _ItemIcon(icon: item.icon, name: item.name),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                item.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: SuppliesOneUi.mainList(context),
+                              ),
+                              const SizedBox(height: 5),
+                              Wrap(
+                                spacing: 12,
+                                runSpacing: 4,
+                                children: [
+                                  if (item.category != null)
+                                    _MetaValue(
+                                      icon: Icons.category_outlined,
+                                      label: item.category!.name,
+                                    ),
+                                  if (item.location != null)
+                                    _MetaValue(
+                                      icon: Icons.place_outlined,
+                                      label: item.location!.name,
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 7),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 6,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  Text(
+                                    l10n.pantrySuppliesQuantityWithUnit(
+                                      quantity,
+                                      unit,
+                                    ),
+                                    style: SuppliesOneUi.body(context)
+                                        ?.copyWith(
+                                          color: lowStock
+                                              ? colors.warning
+                                              : colorScheme.onSurface,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                  ),
+                                  if (lowStock)
+                                    _StatusLabel(
+                                      icon: Icons.warning_amber_rounded,
+                                      label: l10n.pantrySuppliesLowStockChip,
+                                      tone: colors.warning,
+                                    ),
+                                  _ExpiryLabel(expiryIso: item.expiryDate),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        if (isBusy)
+                          const Padding(
+                            padding: EdgeInsets.all(14),
+                            child: SizedBox.square(
+                              dimension: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                          )
+                        else
+                          PopupMenuButton<_SupplyAction>(
+                            tooltip: l10n.actions,
+                            onSelected: (action) {
+                              switch (action) {
+                                case _SupplyAction.restock:
+                                  onRestock();
+                                  break;
+                                case _SupplyAction.edit:
+                                  onEdit();
+                                  break;
+                                case _SupplyAction.delete:
+                                  onDelete();
+                                  break;
+                              }
+                            },
+                            itemBuilder: (_) => [
+                              PopupMenuItem(
+                                value: _SupplyAction.restock,
+                                child: _MenuRow(
+                                  icon: Icons.add_box_outlined,
+                                  label: l10n.suppliesRestockAction,
+                                  color: colors.success,
+                                ),
+                              ),
+                              PopupMenuItem(
+                                value: _SupplyAction.edit,
+                                child: _MenuRow(
+                                  icon: Icons.edit_outlined,
+                                  label: l10n.pantrySuppliesEditItemMenu,
+                                ),
+                              ),
+                              PopupMenuItem(
+                                value: _SupplyAction.delete,
+                                child: _MenuRow(
+                                  icon: Icons.delete_outline,
+                                  label: l10n.pantrySuppliesDeleteItemMenu,
+                                  color: colorScheme.error,
+                                ),
+                              ),
+                            ],
+                          ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Wrap(
-                    spacing: HoomiSpacing.sm,
-                    runSpacing: HoomiSpacing.xs,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      if (item.category != null)
-                        _MetaPill(
-                          icon: Icons.category_outlined,
-                          label: item.category!.name,
-                        ),
-                      if (item.location != null)
-                        _MetaPill(
-                          icon: Icons.place_outlined,
-                          label: item.location!.name,
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  Wrap(
-                    spacing: HoomiSpacing.sm,
-                    runSpacing: HoomiSpacing.xs,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(
-                        l10n.pantrySuppliesQuantityWithUnit(quantity, unit),
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          color: isLowStock ? colors.warning : colors.inkSoft,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      if (isLowStock)
-                        _StatusPill(
-                          icon: Icons.warning_amber_rounded,
-                          label: l10n.pantrySuppliesLowStockChip,
-                          foreground: colors.warning,
-                        ),
-                      _ExpiryPill(expiryIso: item.expiryDate),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            if (isBusy)
-              const Padding(
-                padding: EdgeInsets.all(HoomiSpacing.sm),
-                child: SizedBox.square(
-                  dimension: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
                 ),
-              )
-            else
-              PopupMenuButton<_SupplyAction>(
-                tooltip: l10n.actions,
-                icon: const Icon(Icons.more_vert),
-                onSelected: (value) {
-                  switch (value) {
-                    case _SupplyAction.restock:
-                      onRestock();
-                      break;
-                    case _SupplyAction.edit:
-                      onEdit();
-                      break;
-                    case _SupplyAction.delete:
-                      onDelete();
-                      break;
-                  }
-                },
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: _SupplyAction.restock,
-                    child: _MenuRow(
-                      icon: Icons.add_box_outlined,
-                      label: l10n.suppliesRestockAction,
-                      color: colors.success,
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: _SupplyAction.edit,
-                    child: _MenuRow(
-                      icon: Icons.edit_outlined,
-                      label: l10n.pantrySuppliesEditItemMenu,
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: _SupplyAction.delete,
-                    child: _MenuRow(
-                      icon: Icons.delete_outline,
-                      label: l10n.pantrySuppliesDeleteItemMenu,
-                      color: colors.danger,
-                    ),
-                  ),
-                ],
-              ),
-          ],
+                Divider(
+                  height: 1,
+                  indent: 84,
+                  color: colorScheme.outlineVariant,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -165,21 +195,23 @@ class _ItemIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final hasIcon = icon.isNotEmpty;
+    final colorScheme = Theme.of(context).colorScheme;
     final Widget content;
-    if (hasIcon) {
+    if (icon.isNotEmpty) {
       content = Text(icon, style: const TextStyle(fontSize: 26));
     } else if (name.isNotEmpty) {
       content = Text(
         name.characters.first.toUpperCase(),
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.w700,
-          color: colors.inkSoft,
+        style: SuppliesOneUi.title(context)?.copyWith(
+          color: colorScheme.onPrimaryContainer,
+          fontWeight: FontWeight.w500,
         ),
       );
     } else {
-      content = Icon(Icons.inventory_2_outlined, color: colors.inkSoft);
+      content = Icon(
+        Icons.inventory_2_outlined,
+        color: colorScheme.onPrimaryContainer,
+      );
     }
 
     return Container(
@@ -187,37 +219,37 @@ class _ItemIcon extends StatelessWidget {
       height: 52,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        color: colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(
+          SuppliesOneUi.compactThumbnailRadius,
+        ),
       ),
       child: content,
     );
   }
 }
 
-class _MetaPill extends StatelessWidget {
-  const _MetaPill({required this.icon, required this.label});
+class _MetaValue extends StatelessWidget {
+  const _MetaValue({required this.icon, required this.label});
 
   final IconData icon;
   final String label;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final color = Theme.of(context).colorScheme.onSurfaceVariant;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 15, color: colors.inkMuted),
-        const SizedBox(width: HoomiSpacing.xs),
+        Icon(icon, size: 15, color: color),
+        const SizedBox(width: 4),
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 180),
+          constraints: const BoxConstraints(maxWidth: 190),
           child: Text(
             label,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
+            style: SuppliesOneUi.subList(context)?.copyWith(color: color),
           ),
         ),
       ],
@@ -225,91 +257,80 @@ class _MetaPill extends StatelessWidget {
   }
 }
 
-class _StatusPill extends StatelessWidget {
-  const _StatusPill({
+class _StatusLabel extends StatelessWidget {
+  const _StatusLabel({
     required this.icon,
     required this.label,
-    required this.foreground,
+    required this.tone,
   });
 
   final IconData icon;
   final String label;
-  final Color foreground;
+  final Color tone;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       liveRegion: true,
       label: label,
-      child: Container(
-        padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: HoomiSpacing.sm,
-          vertical: HoomiSpacing.xs,
-        ),
-        decoration: BoxDecoration(
-          color: foreground.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 14, color: foreground),
-            const SizedBox(width: HoomiSpacing.xs),
-            Text(
-              label,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: foreground,
-              ),
-            ),
-          ],
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 15, color: tone),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: SuppliesOneUi.subList(
+              context,
+            )?.copyWith(color: tone, fontWeight: FontWeight.w500),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _ExpiryPill extends StatelessWidget {
-  const _ExpiryPill({required this.expiryIso});
+class _ExpiryLabel extends StatelessWidget {
+  const _ExpiryLabel({required this.expiryIso});
 
   final String? expiryIso;
 
   @override
   Widget build(BuildContext context) {
-    final iso = expiryIso;
-    if (iso == null || iso.isEmpty) return const SizedBox.shrink();
-    final expiry = DateTime.tryParse(iso);
+    final raw = expiryIso;
+    if (raw == null || raw.isEmpty) return const SizedBox.shrink();
+    final expiry = DateTime.tryParse(raw);
     if (expiry == null) return const SizedBox.shrink();
 
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final today = DateUtils.dateOnly(DateTime.now());
-    final date = DateUtils.dateOnly(expiry);
-    final days = date.difference(today).inDays;
+    final days = DateUtils.dateOnly(
+      expiry,
+    ).difference(DateUtils.dateOnly(DateTime.now())).inDays;
 
     final String label;
-    final Color foreground;
+    final Color tone;
     if (days < 0) {
       label = l10n.foodBatchExpired;
-      foreground = colors.danger;
+      tone = colors.danger;
     } else if (days == 0) {
       label = l10n.foodBatchExpiresToday;
-      foreground = colors.warning;
+      tone = colors.warning;
     } else if (days == 1) {
       label = l10n.foodBatchExpiresTomorrow;
-      foreground = colors.warning;
+      tone = colors.warning;
     } else if (days <= 30) {
       label = l10n.foodBatchExpiresInDays(days);
-      foreground = colors.warning;
+      tone = colors.warning;
     } else {
       label = l10n.foodBatchExpiresOn(formatSupplyShortDate(context, expiry));
-      foreground = colors.success;
+      tone = Theme.of(context).colorScheme.onSurfaceVariant;
     }
 
-    return _StatusPill(
-      icon: Icons.event_outlined,
+    return _StatusLabel(
+      icon: days < 0 ? Icons.event_busy_outlined : Icons.event_outlined,
       label: label,
-      foreground: foreground,
+      tone: tone,
     );
   }
 }
@@ -325,13 +346,18 @@ class _MenuRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final foreground = color ?? Theme.of(context).colorScheme.onSurface;
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 48),
+      constraints: const BoxConstraints(
+        minHeight: SuppliesOneUi.minimumTouchTarget,
+      ),
       child: Row(
         children: [
           Icon(icon, size: 20, color: foreground),
-          const SizedBox(width: HoomiSpacing.sm),
+          const SizedBox(width: 8),
           Expanded(
-            child: Text(label, style: TextStyle(color: foreground)),
+            child: Text(
+              label,
+              style: SuppliesOneUi.body(context)?.copyWith(color: foreground),
+            ),
           ),
         ],
       ),

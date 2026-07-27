@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../features/locations/data/locations_repository.dart';
 import '../../../../features/locations/models/location_models.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/supplies_categories_controller.dart';
 import '../../data/supplies_controller.dart';
 import '../../models/supplies_models.dart';
+import 'supplies_one_ui.dart';
 
 final _suppliesLocationsProvider =
     FutureProvider.autoDispose<List<LocationSummary>>((ref) {
@@ -53,7 +52,7 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final colorScheme = theme.colorScheme;
     final viewInsets = MediaQuery.viewInsetsOf(context);
     final categories = ref.watch(
       suppliesCategoriesControllerProvider.select((state) => state.categories),
@@ -66,207 +65,211 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
     );
 
     return SafeArea(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720),
-        child: Padding(
-          padding: EdgeInsetsDirectional.fromSTEB(
-            HoomiSpacing.md,
-            HoomiSpacing.sm,
-            HoomiSpacing.md,
-            viewInsets.bottom + HoomiSpacing.md,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const _SheetHandle(),
-              const SizedBox(height: HoomiSpacing.md),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.pantrySuppliesFilterTitle,
-                      style: theme.textTheme.headlineSmall,
-                    ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Text(
-                    l10n.foodItemsShowingCount(
-                      showing.visible,
-                      showing.total,
-                    ),
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colors.inkSoft,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              Flexible(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _FilterSection(
-                        title: l10n.pantrySuppliesFilterCategory,
-                        child: categories.isEmpty
-                            ? Text(
-                                l10n.pantryCategoriesEmpty,
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: colors.inkMuted,
-                                ),
-                              )
-                            : Wrap(
-                                spacing: HoomiSpacing.sm,
-                                runSpacing: HoomiSpacing.sm,
-                                children: [
-                                  for (final category in categories)
-                                    FilterChip(
-                                      label: Text(category.name),
-                                      selected: _categoryId == category.id,
-                                      onSelected: _isApplying
-                                          ? null
-                                          : (_) {
-                                              setState(() {
-                                                _categoryId =
-                                                    _categoryId == category.id
-                                                    ? null
-                                                    : category.id;
-                                              });
-                                            },
-                                    ),
-                                ],
-                              ),
+      child: AnimatedPadding(
+        duration: SuppliesOneUi.motionDuration(
+          context,
+          const Duration(milliseconds: 180),
+        ),
+        curve: Curves.easeOutCubic,
+        padding: EdgeInsets.only(bottom: viewInsets.bottom),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              SuppliesOneUi.minimumSideMargin,
+              8,
+              SuppliesOneUi.minimumSideMargin,
+              SuppliesOneUi.sectionSpacing,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.pantrySuppliesFilterTitle,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontFamily: 'Roboto',
+                          fontSize: 20,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                      const SizedBox(height: HoomiSpacing.lg),
-                      _FilterSection(
-                        title: l10n.pantrySuppliesFilterLocation,
-                        child: locationsAsync.when(
-                          loading: () => Row(
-                            children: [
-                              const SizedBox.square(
-                                dimension: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              ),
-                              const SizedBox(width: HoomiSpacing.sm),
-                              Flexible(
-                                child: Text(
-                                  l10n.pantrySuppliesLocationsLoading,
-                                ),
-                              ),
-                            ],
-                          ),
-                          error: (_, _) => Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n.pantrySuppliesLocationsError,
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: colors.danger,
-                                ),
-                              ),
-                              const SizedBox(height: HoomiSpacing.xs),
-                              ActionChip(
-                                avatar: const Icon(Icons.refresh, size: 18),
-                                label: Text(l10n.commonRetry),
-                                onPressed: _isApplying
-                                    ? null
-                                    : () => ref.invalidate(
-                                        _suppliesLocationsProvider,
-                                      ),
-                              ),
-                            ],
-                          ),
-                          data: (locations) => locations.isEmpty
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      l10n.foodItemsShowingCount(
+                        showing.visible,
+                        showing.total,
+                      ),
+                      style: SuppliesOneUi.subList(
+                        context,
+                      )?.copyWith(color: colorScheme.onSurfaceVariant),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: SuppliesOneUi.sectionSpacing),
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _FilterSection(
+                          title: l10n.pantrySuppliesFilterCategory,
+                          child: categories.isEmpty
                               ? Text(
-                                  l10n.pantrySuppliesNoLocations,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: colors.inkMuted,
+                                  l10n.pantryCategoriesEmpty,
+                                  style: SuppliesOneUi.body(context)?.copyWith(
+                                    color: colorScheme.onSurfaceVariant,
                                   ),
                                 )
                               : Wrap(
-                                  spacing: HoomiSpacing.sm,
-                                  runSpacing: HoomiSpacing.sm,
+                                  spacing: 8,
+                                  runSpacing: 8,
                                   children: [
-                                    for (final location in locations)
+                                    for (final category in categories)
                                       FilterChip(
-                                        label: Text(location.name),
-                                        selected:
-                                            _locationId == location.id,
+                                        label: Text(category.name),
+                                        selected: _categoryId == category.id,
                                         onSelected: _isApplying
                                             ? null
                                             : (_) {
                                                 setState(() {
-                                                  _locationId =
-                                                      _locationId == location.id
+                                                  _categoryId =
+                                                      _categoryId == category.id
                                                       ? null
-                                                      : location.id;
+                                                      : category.id;
                                                 });
                                               },
                                       ),
                                   ],
                                 ),
                         ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.lg),
-                      SwitchListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(
-                          l10n.pantrySuppliesFilterLowStockOnly,
+                        const SizedBox(height: SuppliesOneUi.sectionSpacing),
+                        _FilterSection(
+                          title: l10n.pantrySuppliesFilterLocation,
+                          child: locationsAsync.when(
+                            loading: () => Row(
+                              children: [
+                                const SizedBox.square(
+                                  dimension: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    l10n.pantrySuppliesLocationsLoading,
+                                    style: SuppliesOneUi.body(context),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            error: (_, _) => Semantics(
+                              liveRegion: true,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(
+                                    Icons.error_outline,
+                                    color: colorScheme.error,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      l10n.pantrySuppliesLocationsError,
+                                      style: SuppliesOneUi.body(
+                                        context,
+                                      )?.copyWith(color: colorScheme.error),
+                                    ),
+                                  ),
+                                  TextButton(
+                                    onPressed: _isApplying
+                                        ? null
+                                        : () => ref.invalidate(
+                                            _suppliesLocationsProvider,
+                                          ),
+                                    child: Text(l10n.commonRetry),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            data: (locations) => locations.isEmpty
+                                ? Text(
+                                    l10n.pantrySuppliesNoLocations,
+                                    style: SuppliesOneUi.body(context)
+                                        ?.copyWith(
+                                          color: colorScheme.onSurfaceVariant,
+                                        ),
+                                  )
+                                : Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: [
+                                      for (final location in locations)
+                                        FilterChip(
+                                          label: Text(location.name),
+                                          selected: _locationId == location.id,
+                                          onSelected: _isApplying
+                                              ? null
+                                              : (_) {
+                                                  setState(() {
+                                                    _locationId =
+                                                        _locationId ==
+                                                            location.id
+                                                        ? null
+                                                        : location.id;
+                                                  });
+                                                },
+                                        ),
+                                    ],
+                                  ),
+                          ),
                         ),
-                        secondary: const Icon(Icons.warning_amber_outlined),
-                        value: _lowStockOnly,
-                        onChanged: _isApplying
-                            ? null
-                            : (value) {
-                                setState(() => _lowStockOnly = value);
-                              },
-                      ),
-                    ],
+                        const SizedBox(height: SuppliesOneUi.sectionSpacing),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(
+                            l10n.pantrySuppliesFilterLowStockOnly,
+                            style: SuppliesOneUi.body(context),
+                          ),
+                          secondary: const Icon(Icons.warning_amber_outlined),
+                          value: _lowStockOnly,
+                          onChanged: _isApplying
+                              ? null
+                              : (value) {
+                                  setState(() => _lowStockOnly = value);
+                                },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final reset = OutlinedButton(
-                    onPressed: _isApplying ? null : _reset,
-                    child: Text(l10n.pantrySuppliesFilterReset),
-                  );
-                  final apply = FilledButton(
-                    onPressed: _isApplying ? null : _apply,
-                    child: _isApplying
-                        ? const SizedBox.square(
-                            dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(l10n.pantrySuppliesFilterApply),
-                  );
-
-                  if (constraints.maxWidth < 360) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        apply,
-                        const SizedBox(height: HoomiSpacing.sm),
-                        reset,
-                      ],
-                    );
-                  }
-
-                  return Row(
-                    children: [
-                      Expanded(child: reset),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      Expanded(child: apply),
-                    ],
-                  );
-                },
-              ),
-            ],
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: _isApplying ? null : _reset,
+                      child: Text(l10n.pantrySuppliesFilterReset),
+                    ),
+                    const SizedBox(width: 8),
+                    TextButton(
+                      onPressed: _isApplying ? null : _apply,
+                      child: _isApplying
+                          ? const SizedBox.square(
+                              dimension: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : Text(l10n.pantrySuppliesFilterApply),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -308,11 +311,12 @@ class _SuppliesFilterSheetState extends ConsumerState<SuppliesFilterSheet> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _isApplying = false);
-      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
-          SnackBar(content: Text(l10n.foodFilterApplyError)),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.foodFilterApplyError),
+          ),
         );
     }
   }
@@ -332,32 +336,13 @@ class _FilterSection extends StatelessWidget {
       children: [
         Text(
           title,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-            color: colorScheme.onSurfaceVariant,
-            fontWeight: FontWeight.w600,
-          ),
+          style: SuppliesOneUi.subheader(
+            context,
+          )?.copyWith(color: colorScheme.onSurfaceVariant),
         ),
-        const SizedBox(height: HoomiSpacing.sm),
+        const SizedBox(height: 8),
         child,
       ],
-    );
-  }
-}
-
-class _SheetHandle extends StatelessWidget {
-  const _SheetHandle();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        width: 32,
-        height: 4,
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.outlineVariant,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-        ),
-      ),
     );
   }
 }

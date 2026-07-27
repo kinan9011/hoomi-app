@@ -19,6 +19,7 @@ import '../data/supplies_controller.dart';
 import '../data/supplies_detail_controller.dart';
 import '../models/supplies_models.dart';
 import 'widgets/supplies_category_picker_sheet.dart';
+import 'widgets/supplies_one_ui.dart';
 import 'widgets/supply_icon_picker.dart';
 
 class SupplyItemCreateScreen extends ConsumerStatefulWidget {
@@ -93,16 +94,16 @@ class _SupplyItemCreateScreenState
     );
     final isSubmitting = ref.watch(
       suppliesControllerProvider.select(
-            (state) => state.createStatus == SuppliesMutationStatus.submitting,
+        (state) => state.createStatus == SuppliesMutationStatus.submitting,
       ),
     );
     final categoryName = _selectedCategoryId == null
         ? l10n.pantrySuppliesTotalCategoryNone
         : categories
-        .where((category) => category.id == _selectedCategoryId)
-        .firstOrNull
-        ?.name ??
-        l10n.pantrySuppliesTotalCategoryNone;
+                  .where((category) => category.id == _selectedCategoryId)
+                  .firstOrNull
+                  ?.name ??
+              l10n.pantrySuppliesTotalCategoryNone;
 
     return Scaffold(
       appBar: widget.showAppBar ? _buildAppBar(l10n) : null,
@@ -114,73 +115,61 @@ class _SupplyItemCreateScreenState
           child: LayoutBuilder(
             builder: (context, constraints) {
               final isWide = constraints.maxWidth >= _wideLayoutBreakpoint;
-              final pagePadding = isWide ? HoomiSpacing.lg : HoomiSpacing.md;
-
               return Scrollbar(
                 controller: _scrollController,
                 thumbVisibility: isWide,
                 child: SingleChildScrollView(
                   controller: _scrollController,
                   keyboardDismissBehavior:
-                  ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: EdgeInsets.fromLTRB(
-                    pagePadding,
-                    HoomiSpacing.md,
-                    pagePadding,
-                    HoomiSpacing.xl2,
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  padding: const EdgeInsets.only(
+                    top: SuppliesOneUi.sectionSpacing,
+                    bottom: SuppliesOneUi.largeSectionSpacing,
                   ),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: _contentMaxWidth,
-                      ),
-                      child: isWide
-                          ? Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            flex: 6,
-                            child: Column(
-                              children: [
-                                _buildItemSection(context, l10n),
-                                const SizedBox(height: HoomiSpacing.md),
-                                _buildNotesSection(context, l10n),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: HoomiSpacing.lg),
-                          Expanded(
-                            flex: 5,
-                            child: Column(
-                              children: [
-                                _buildStorageSection(
-                                  context,
-                                  l10n,
-                                  categoryName,
+                  child: SuppliesOneUiResponsiveContent(
+                    maxWidth: _contentMaxWidth,
+                    child: isWide
+                        ? Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                flex: 6,
+                                child: Column(
+                                  children: [
+                                    _buildItemSection(context, l10n),
+                                    const SizedBox(height: HoomiSpacing.md),
+                                    _buildNotesSection(context, l10n),
+                                  ],
                                 ),
-                                const SizedBox(height: HoomiSpacing.md),
-                                _buildStockInformation(context, l10n),
-                              ],
-                            ),
+                              ),
+                              const SizedBox(width: HoomiSpacing.lg),
+                              Expanded(
+                                flex: 5,
+                                child: Column(
+                                  children: [
+                                    _buildStorageSection(
+                                      context,
+                                      l10n,
+                                      categoryName,
+                                    ),
+                                    const SizedBox(height: HoomiSpacing.md),
+                                    _buildStockInformation(context, l10n),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          )
+                        : Column(
+                            children: [
+                              _buildItemSection(context, l10n),
+                              const SizedBox(height: HoomiSpacing.md),
+                              _buildStorageSection(context, l10n, categoryName),
+                              const SizedBox(height: HoomiSpacing.md),
+                              _buildNotesSection(context, l10n),
+                              const SizedBox(height: HoomiSpacing.md),
+                              _buildStockInformation(context, l10n),
+                            ],
                           ),
-                        ],
-                      )
-                          : Column(
-                        children: [
-                          _buildItemSection(context, l10n),
-                          const SizedBox(height: HoomiSpacing.md),
-                          _buildStorageSection(
-                            context,
-                            l10n,
-                            categoryName,
-                          ),
-                          const SizedBox(height: HoomiSpacing.md),
-                          _buildNotesSection(context, l10n),
-                          const SizedBox(height: HoomiSpacing.md),
-                          _buildStockInformation(context, l10n),
-                        ],
-                      ),
-                    ),
                   ),
                 ),
               );
@@ -212,11 +201,9 @@ class _SupplyItemCreateScreenState
     );
   }
 
-  Widget _buildItemSection(
-      BuildContext context,
-      AppLocalizations l10n,
-      ) {
+  Widget _buildItemSection(BuildContext context, AppLocalizations l10n) {
     return _FormSection(
+      focus: true,
       title: l10n.pantrySuppliesCreateItemSectionTitle,
       description: l10n.pantrySuppliesCreateItemSectionBody,
       child: Column(
@@ -260,7 +247,7 @@ class _SupplyItemCreateScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   iconPicker,
-                  const SizedBox(width: HoomiSpacing.md),
+                  const SizedBox(width: SuppliesOneUi.sectionSpacing),
                   Expanded(child: nameField),
                 ],
               );
@@ -285,11 +272,12 @@ class _SupplyItemCreateScreenState
   }
 
   Widget _buildStorageSection(
-      BuildContext context,
-      AppLocalizations l10n,
-      String categoryName,
-      ) {
+    BuildContext context,
+    AppLocalizations l10n,
+    String categoryName,
+  ) {
     return _FormSection(
+      focus: true,
       title: l10n.pantrySuppliesCreateStorageSectionTitle,
       description: l10n.pantrySuppliesCreateStorageSectionBody,
       child: Column(
@@ -326,9 +314,8 @@ class _SupplyItemCreateScreenState
               final useRow = constraints.maxWidth >= 520;
               final unitField = PantryUnitDropdown(
                 value: _selectedUnit,
-                onChanged: (value) => setState(
-                      () => _selectedUnit = value ?? _selectedUnit,
-                ),
+                onChanged: (value) =>
+                    setState(() => _selectedUnit = value ?? _selectedUnit),
                 decoration: InputDecoration(
                   labelText: l10n.pantrySuppliesUnitLabel,
                 ),
@@ -363,7 +350,7 @@ class _SupplyItemCreateScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(child: unitField),
-                  const SizedBox(width: HoomiSpacing.md),
+                  const SizedBox(width: SuppliesOneUi.sectionSpacing),
                   Expanded(child: thresholdField),
                 ],
               );
@@ -374,10 +361,7 @@ class _SupplyItemCreateScreenState
     );
   }
 
-  Widget _buildNotesSection(
-      BuildContext context,
-      AppLocalizations l10n,
-      ) {
+  Widget _buildNotesSection(BuildContext context, AppLocalizations l10n) {
     return _FormSection(
       title: l10n.pantrySuppliesCreateNotesSectionTitle,
       description: l10n.pantrySuppliesCreateNotesSectionBody,
@@ -396,87 +380,55 @@ class _SupplyItemCreateScreenState
     );
   }
 
-  Widget _buildStockInformation(
-      BuildContext context,
-      AppLocalizations l10n,
-      ) {
+  Widget _buildStockInformation(BuildContext context, AppLocalizations l10n) {
     final colorScheme = Theme.of(context).colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colorScheme.primaryContainer.withValues(alpha: 0.35),
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        border: Border.all(color: colorScheme.outlineVariant),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(
-              Icons.info_outline,
-              color: colorScheme.onPrimaryContainer,
+    return SuppliesOneUiInteractionBlock(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.info_outline, color: colorScheme.onSurfaceVariant),
+          const SizedBox(width: HoomiSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.pantrySuppliesCreateStockSectionTitle,
+                  style: SuppliesOneUi.subheader(
+                    context,
+                  )?.copyWith(color: colorScheme.onSurfaceVariant),
+                ),
+                const SizedBox(height: HoomiSpacing.xs),
+                Text(
+                  l10n.pantrySuppliesCreateStockHint,
+                  style: SuppliesOneUi.subList(
+                    context,
+                  )?.copyWith(color: colorScheme.onSurfaceVariant),
+                ),
+              ],
             ),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.pantrySuppliesCreateStockSectionTitle,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: colorScheme.onPrimaryContainer,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.xs),
-                  Text(
-                    l10n.pantrySuppliesCreateStockHint,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onPrimaryContainer,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
   Future<void> _showCategoryPicker() async {
-    final isWide = MediaQuery.sizeOf(context).width >= 720;
-    if (isWide) {
-      await showDialog<void>(
-        context: context,
-        builder: (_) => Dialog(
-          clipBehavior: Clip.antiAlias,
-          child: SizedBox(
-            width: 560,
-            height: 620,
-            child: SuppliesCategoryPickerSheet(
-              selectedCategoryId: _selectedCategoryId,
-              showDragHandle: false,
-              onSelected: (id) => setState(() => _selectedCategoryId = id),
-            ),
-          ),
-        ),
-      );
-      return;
-    }
-
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
+      constraints: const BoxConstraints(maxWidth: 620),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
+          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
         ),
       ),
-      builder: (_) => SizedBox(
-        height: MediaQuery.sizeOf(context).height * 0.78,
+      builder: (_) => ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.78,
+        ),
         child: SuppliesCategoryPickerSheet(
           selectedCategoryId: _selectedCategoryId,
           onSelected: (id) => setState(() => _selectedCategoryId = id),
@@ -552,9 +504,7 @@ class _SupplyItemCreateScreenState
     }
 
     if (widget.isEditMode) {
-      ref.invalidate(
-        suppliesDetailControllerProvider(widget.initial!.id),
-      );
+      ref.invalidate(suppliesDetailControllerProvider(widget.initial!.id));
     } else {
       await controller.refresh();
     }
@@ -582,48 +532,42 @@ class _FormSection extends StatelessWidget {
     required this.title,
     required this.description,
     required this.child,
+    this.focus = false,
   });
 
   final String title;
   final String description;
   final Widget child;
+  final bool focus;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      color: colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-        side: BorderSide(color: colorScheme.outlineVariant),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              title,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text(
-              description,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.lg),
-            child,
-          ],
+    final colorScheme = Theme.of(context).colorScheme;
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(title, style: SuppliesOneUi.title(context)),
+        const SizedBox(height: 6),
+        Text(
+          description,
+          style: SuppliesOneUi.subList(
+            context,
+          )?.copyWith(color: colorScheme.onSurfaceVariant),
         ),
+        const SizedBox(height: SuppliesOneUi.sectionSpacing),
+        child,
+      ],
+    );
+
+    if (focus) {
+      return SuppliesOneUiFocusBlock(child: content);
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        vertical: SuppliesOneUi.internalPadding,
       ),
+      child: content,
     );
   }
 }
@@ -728,7 +672,7 @@ class _InlineLoadError extends StatelessWidget {
               style: TextStyle(color: colorScheme.onErrorContainer),
             ),
           ),
-          TextButton(onPressed: onRetry, child: Text(retryLabel)),
+          FilledButton.tonal(onPressed: onRetry, child: Text(retryLabel)),
         ],
       ),
     );
@@ -754,27 +698,24 @@ class _SubmitBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Center(
-          heightFactor: 1,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1120),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final isWide = constraints.maxWidth >= 720;
-                final cancelButton = OutlinedButton(
-                  onPressed: onCancel,
-                  child: Text(cancelLabel),
-                );
-                final submitButton = FilledButton(
-                  onPressed: onSubmit,
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 180),
-                    child: isSubmitting
-                        ? SizedBox.square(
+    return SuppliesOneUiBottomActionBar(
+      maxWidth: SuppliesOneUi.formMaxContentWidth,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isWide = constraints.maxWidth >= 720;
+          final cancelButton = FilledButton.tonal(
+            onPressed: onCancel,
+            child: Text(cancelLabel),
+          );
+          final submitButton = FilledButton(
+            onPressed: onSubmit,
+            child: AnimatedSwitcher(
+              duration: SuppliesOneUi.motionDuration(
+                context,
+                const Duration(milliseconds: 180),
+              ),
+              child: isSubmitting
+                  ? SizedBox.square(
                       key: const ValueKey('progress'),
                       dimension: 20,
                       child: CircularProgressIndicator(
@@ -782,35 +723,29 @@ class _SubmitBar extends StatelessWidget {
                         color: colorScheme.onPrimary,
                       ),
                     )
-                        : Text(
-                      submitLabel,
-                      key: const ValueKey('label'),
-                    ),
-                  ),
-                );
-
-                if (isWide) {
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      SizedBox(width: 160, child: cancelButton),
-                      const SizedBox(width: HoomiSpacing.md),
-                      SizedBox(width: 240, child: submitButton),
-                    ],
-                  );
-                }
-
-                return Row(
-                  children: [
-                    Expanded(child: cancelButton),
-                    const SizedBox(width: HoomiSpacing.md),
-                    Expanded(flex: 2, child: submitButton),
-                  ],
-                );
-              },
+                  : Text(submitLabel, key: const ValueKey('label')),
             ),
-          ),
-        ),
+          );
+
+          if (isWide) {
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                SizedBox(width: 160, child: cancelButton),
+                const SizedBox(width: SuppliesOneUi.sectionSpacing),
+                SizedBox(width: 240, child: submitButton),
+              ],
+            );
+          }
+
+          return Row(
+            children: [
+              Expanded(child: cancelButton),
+              const SizedBox(width: SuppliesOneUi.sectionSpacing),
+              Expanded(flex: 2, child: submitButton),
+            ],
+          );
+        },
       ),
     );
   }

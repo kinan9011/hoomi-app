@@ -7,6 +7,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
 import 'supplies_formatters.dart';
 import 'supplies_list_enums.dart';
+import 'supplies_one_ui.dart';
 
 class SupplyTableView extends StatelessWidget {
   const SupplyTableView({
@@ -68,7 +69,7 @@ class SupplyTableView extends StatelessWidget {
         if (constraints.maxWidth < 600) {
           return Padding(
             padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: HoomiSpacing.md,
+              horizontal: SuppliesOneUi.minimumSideMargin,
             ),
             child: Column(
               children: [
@@ -92,7 +93,7 @@ class SupplyTableView extends StatelessWidget {
 
         return Padding(
           padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: HoomiSpacing.md,
+            horizontal: SuppliesOneUi.minimumSideMargin,
           ),
           child: Scrollbar(
             child: SingleChildScrollView(
@@ -174,21 +175,32 @@ class SupplyTableView extends StatelessWidget {
         );
       case SupplyTableColumn.quantity:
         return DataCell(
-          Text(
-            l10n.pantrySuppliesQuantityWithUnit(
-              formatSupplyQuantity(context, item.quantity),
-              l10n.foodUnitName(item.unit.name),
-            ),
-            style: TextStyle(
-              color: isLowStock ? colors.warning : colors.inkSoft,
-              fontWeight: isLowStock ? FontWeight.w700 : FontWeight.normal,
-            ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                l10n.pantrySuppliesQuantityWithUnit(
+                  formatSupplyQuantity(context, item.quantity),
+                  l10n.foodUnitName(item.unit.name),
+                ),
+                style: TextStyle(
+                  color: isLowStock ? colors.warning : colors.inkSoft,
+                  fontWeight: isLowStock ? FontWeight.w500 : FontWeight.normal,
+                ),
+              ),
+              if (isLowStock) ...[
+                const SizedBox(width: 6),
+                Icon(
+                  Icons.warning_amber_rounded,
+                  size: 16,
+                  color: colors.warning,
+                ),
+              ],
+            ],
           ),
         );
       case SupplyTableColumn.location:
-        return DataCell(
-          Text(item.location?.name ?? l10n.foodLocationNone),
-        );
+        return DataCell(Text(item.location?.name ?? l10n.foodLocationNone));
       case SupplyTableColumn.price:
         return DataCell(
           Text(
@@ -213,10 +225,7 @@ class SupplyTableView extends StatelessWidget {
     }
   }
 
-  static String _label(
-    SupplyTableColumn column,
-    AppLocalizations l10n,
-  ) {
+  static String _label(SupplyTableColumn column, AppLocalizations l10n) {
     switch (column) {
       case SupplyTableColumn.name:
         return l10n.name;
@@ -262,8 +271,7 @@ class SupplyTableItemCard extends StatelessWidget {
     final details = <SupplyTableColumn>{
       SupplyTableColumn.name,
       ...visibleColumns,
-    }.toList()
-      ..sort((a, b) => a.index.compareTo(b.index));
+    }.toList()..sort((a, b) => a.index.compareTo(b.index));
     final visibleDetails = details
         .where((column) => column != SupplyTableColumn.name)
         .toList(growable: false);
@@ -271,7 +279,9 @@ class SupplyTableItemCard extends StatelessWidget {
     return Material(
       color: theme.colorScheme.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        borderRadius: BorderRadius.circular(
+          SuppliesOneUi.compactThumbnailRadius,
+        ),
         side: BorderSide(color: theme.colorScheme.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
@@ -292,9 +302,9 @@ class SupplyTableItemCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       item.name,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: SuppliesOneUi.mainList(
+                        context,
+                      )?.copyWith(fontWeight: FontWeight.w500),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -309,46 +319,46 @@ class SupplyTableItemCard extends StatelessWidget {
                     )
                   else
                     PopupMenuButton<_TableAction>(
-                    tooltip: l10n.actions,
-                    onSelected: (action) {
-                      switch (action) {
-                        case _TableAction.restock:
-                          onRestock();
-                          break;
-                        case _TableAction.edit:
-                          onEdit();
-                          break;
-                        case _TableAction.delete:
-                          onDelete();
-                          break;
-                      }
-                    },
-                    itemBuilder: (_) => [
-                      PopupMenuItem(
-                        value: _TableAction.restock,
-                        child: _ActionRow(
-                          icon: Icons.add_box_outlined,
-                          label: l10n.suppliesRestockAction,
-                          color: colors.success,
+                      tooltip: l10n.actions,
+                      onSelected: (action) {
+                        switch (action) {
+                          case _TableAction.restock:
+                            onRestock();
+                            break;
+                          case _TableAction.edit:
+                            onEdit();
+                            break;
+                          case _TableAction.delete:
+                            onDelete();
+                            break;
+                        }
+                      },
+                      itemBuilder: (_) => [
+                        PopupMenuItem(
+                          value: _TableAction.restock,
+                          child: _ActionRow(
+                            icon: Icons.add_box_outlined,
+                            label: l10n.suppliesRestockAction,
+                            color: colors.success,
+                          ),
                         ),
-                      ),
-                      PopupMenuItem(
-                        value: _TableAction.edit,
-                        child: _ActionRow(
-                          icon: Icons.edit_outlined,
-                          label: l10n.pantrySuppliesEditItemMenu,
+                        PopupMenuItem(
+                          value: _TableAction.edit,
+                          child: _ActionRow(
+                            icon: Icons.edit_outlined,
+                            label: l10n.pantrySuppliesEditItemMenu,
+                          ),
                         ),
-                      ),
-                      PopupMenuItem(
-                        value: _TableAction.delete,
-                        child: _ActionRow(
-                          icon: Icons.delete_outline,
-                          label: l10n.pantrySuppliesDeleteItemMenu,
-                          color: colors.danger,
+                        PopupMenuItem(
+                          value: _TableAction.delete,
+                          child: _ActionRow(
+                            icon: Icons.delete_outline,
+                            label: l10n.pantrySuppliesDeleteItemMenu,
+                            color: colors.danger,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
                 ],
               ),
               if (visibleDetails.isNotEmpty) ...[
@@ -392,22 +402,19 @@ class _MobileDetail extends StatelessWidget {
         return const SizedBox.shrink();
       case SupplyTableColumn.category:
         icon = Icons.category_outlined;
-        value =
-            item.category?.name ?? l10n.pantrySuppliesTotalCategoryNone;
+        value = item.category?.name ?? l10n.pantrySuppliesTotalCategoryNone;
         break;
       case SupplyTableColumn.quantity:
         icon = Icons.scale_outlined;
-        value =
-            l10n.pantrySuppliesQuantityWithUnit(
-              formatSupplyQuantity(context, item.quantity),
-              l10n.foodUnitName(item.unit.name),
-            );
+        value = l10n.pantrySuppliesQuantityWithUnit(
+          formatSupplyQuantity(context, item.quantity),
+          l10n.foodUnitName(item.unit.name),
+        );
         if (isLowStock) foreground = colors.warning;
         break;
       case SupplyTableColumn.location:
         icon = Icons.place_outlined;
-        value =
-            item.location?.name ?? l10n.foodLocationNone;
+        value = item.location?.name ?? l10n.foodLocationNone;
         break;
       case SupplyTableColumn.price:
         icon = Icons.payments_outlined;
@@ -438,10 +445,9 @@ class _MobileDetail extends StatelessWidget {
           Flexible(
             child: Text(
               value,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              style: SuppliesOneUi.subList(context)?.copyWith(
                 color: foreground,
-                fontWeight: isLowStock &&
-                        column == SupplyTableColumn.quantity
+                fontWeight: isLowStock && column == SupplyTableColumn.quantity
                     ? FontWeight.w700
                     : FontWeight.normal,
               ),
@@ -514,13 +520,18 @@ class _ActionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final foreground = color ?? Theme.of(context).colorScheme.onSurface;
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 48),
+      constraints: const BoxConstraints(
+        minHeight: SuppliesOneUi.minimumTouchTarget,
+      ),
       child: Row(
         children: [
           Icon(icon, size: 20, color: foreground),
           const SizedBox(width: HoomiSpacing.sm),
           Expanded(
-            child: Text(label, style: TextStyle(color: foreground)),
+            child: Text(
+              label,
+              style: SuppliesOneUi.body(context)?.copyWith(color: foreground),
+            ),
           ),
         ],
       ),

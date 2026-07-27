@@ -10,6 +10,7 @@ import 'package:hoomi_app/core/widgets/loading_view.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import '../data/supplies_categories_controller.dart';
 import '../models/supplies_models.dart';
+import 'widgets/supplies_one_ui.dart';
 import 'widgets/supply_category_row.dart';
 
 enum _CategoryViewMode { list, grid, table }
@@ -17,10 +18,7 @@ enum _CategoryViewMode { list, grid, table }
 enum _CategoryDescriptionFilter { all, withDescription, withoutDescription }
 
 class SuppliesCategoriesScreen extends ConsumerStatefulWidget {
-  const SuppliesCategoriesScreen({
-    super.key,
-    this.showAppBar = true,
-  });
+  const SuppliesCategoriesScreen({super.key, this.showAppBar = true});
 
   final bool showAppBar;
 
@@ -85,25 +83,23 @@ class _SuppliesCategoriesScreenState
       floatingActionButton: showDesktopAddButton
           ? null
           : FloatingActionButton(
-        tooltip: l10n.addSupplyCategoryTooltip,
-        onPressed: () => _showCreateForm(context, l10n),
-        child: const Icon(Icons.add),
-      ),
+              tooltip: l10n.addSupplyCategoryTooltip,
+              onPressed: () => _showCreateForm(context, l10n),
+              child: const Icon(Icons.add),
+            ),
       body: SafeArea(
         top: !widget.showAppBar,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
-            child: _buildBody(
-              context: context,
-              l10n: l10n,
-              state: state,
-              onLoad: controller.load,
-              onSetSearch: controller.setSearch,
-              onToggleNameSort: controller.toggleNameSort,
-              visibleCategories: visibleCategories,
-              showDesktopAddButton: showDesktopAddButton,
-            ),
+        child: SuppliesOneUiResponsiveContent(
+          maxWidth: _contentMaxWidth,
+          child: _buildBody(
+            context: context,
+            l10n: l10n,
+            state: state,
+            onLoad: controller.load,
+            onSetSearch: controller.setSearch,
+            onToggleNameSort: controller.toggleNameSort,
+            visibleCategories: visibleCategories,
+            showDesktopAddButton: showDesktopAddButton,
           ),
         ),
       ),
@@ -188,8 +184,14 @@ class _SuppliesCategoriesScreenState
         ),
         Expanded(
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 220),
-            reverseDuration: const Duration(milliseconds: 160),
+            duration: SuppliesOneUi.motionDuration(
+              context,
+              const Duration(milliseconds: 220),
+            ),
+            reverseDuration: SuppliesOneUi.motionDuration(
+              context,
+              const Duration(milliseconds: 160),
+            ),
             switchInCurve: Curves.easeOutCubic,
             switchOutCurve: Curves.easeInCubic,
             transitionBuilder: (child, animation) {
@@ -204,26 +206,26 @@ class _SuppliesCategoriesScreenState
             },
             child: visibleCategories.isEmpty
                 ? _FilteredEmptyState(
-              key: const ValueKey('supply-category-filtered-empty'),
-              query: state.searchQuery,
-              hasDescriptionFilter:
-              _descriptionFilter != _CategoryDescriptionFilter.all,
-              onClear: _clearSearchAndFilters,
-            )
+                    key: const ValueKey('supply-category-filtered-empty'),
+                    query: state.searchQuery,
+                    hasDescriptionFilter:
+                        _descriptionFilter != _CategoryDescriptionFilter.all,
+                    onClear: _clearSearchAndFilters,
+                  )
                 : _CategoryResults(
-              key: ValueKey(
-                '${_viewMode.name}-${visibleCategories.length}',
-              ),
-              categories: visibleCategories,
-              viewMode: _viewMode,
-              nameSort: state.nameSort,
-              onRefresh: onLoad,
-              onEdit: (category) =>
-                  _showEditForm(context, l10n, category),
-              onDelete: (category) =>
-                  _showDeleteSheet(context, l10n, category),
-              onToggleSort: onToggleNameSort,
-            ),
+                    key: ValueKey(
+                      '${_viewMode.name}-${visibleCategories.length}',
+                    ),
+                    categories: visibleCategories,
+                    viewMode: _viewMode,
+                    nameSort: state.nameSort,
+                    onRefresh: onLoad,
+                    onEdit: (category) =>
+                        _showEditForm(context, l10n, category),
+                    onDelete: (category) =>
+                        _showDeleteSheet(context, l10n, category),
+                    onToggleSort: onToggleNameSort,
+                  ),
           ),
         ),
       ],
@@ -231,17 +233,19 @@ class _SuppliesCategoriesScreenState
   }
 
   List<SupplyCategoryOut> _applyDescriptionFilter(
-      List<SupplyCategoryOut> categories,
-      _CategoryDescriptionFilter filter,
-      ) {
+    List<SupplyCategoryOut> categories,
+    _CategoryDescriptionFilter filter,
+  ) {
     return switch (filter) {
       _CategoryDescriptionFilter.all => categories,
-      _CategoryDescriptionFilter.withDescription => categories
-          .where((category) => category.description.trim().isNotEmpty)
-          .toList(growable: false),
-      _CategoryDescriptionFilter.withoutDescription => categories
-          .where((category) => category.description.trim().isEmpty)
-          .toList(growable: false),
+      _CategoryDescriptionFilter.withDescription =>
+        categories
+            .where((category) => category.description.trim().isNotEmpty)
+            .toList(growable: false),
+      _CategoryDescriptionFilter.withoutDescription =>
+        categories
+            .where((category) => category.description.trim().isEmpty)
+            .toList(growable: false),
     };
   }
 
@@ -256,9 +260,9 @@ class _SuppliesCategoriesScreenState
   }
 
   Future<void> _showCreateForm(
-      BuildContext context,
-      AppLocalizations l10n,
-      ) async {
+    BuildContext context,
+    AppLocalizations l10n,
+  ) async {
     final saved = await _showCategoryForm(
       context: context,
       title: l10n.addSupplyCategory,
@@ -266,8 +270,8 @@ class _SuppliesCategoriesScreenState
         await ref
             .read(suppliesCategoriesControllerProvider.notifier)
             .createCategory(
-          SupplyCategoryCreate(name: name, description: description),
-        );
+              SupplyCategoryCreate(name: name, description: description),
+            );
         final state = ref.read(suppliesCategoriesControllerProvider);
         return state.mutationStatus != SuppliesCategoryMutationStatus.failure;
       },
@@ -279,10 +283,10 @@ class _SuppliesCategoriesScreenState
   }
 
   Future<void> _showEditForm(
-      BuildContext context,
-      AppLocalizations l10n,
-      SupplyCategoryOut category,
-      ) async {
+    BuildContext context,
+    AppLocalizations l10n,
+    SupplyCategoryOut category,
+  ) async {
     final saved = await _showCategoryForm(
       context: context,
       title: l10n.pantryCategoryEdit,
@@ -292,9 +296,9 @@ class _SuppliesCategoriesScreenState
         await ref
             .read(suppliesCategoriesControllerProvider.notifier)
             .updateCategory(
-          category.id,
-          SupplyCategoryUpdate(name: name, description: description),
-        );
+              category.id,
+              SupplyCategoryUpdate(name: name, description: description),
+            );
         final state = ref.read(suppliesCategoriesControllerProvider);
         return state.mutationStatus != SuppliesCategoryMutationStatus.failure;
       },
@@ -341,7 +345,7 @@ class _SuppliesCategoriesScreenState
       showDragHandle: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
+          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => form,
@@ -349,17 +353,17 @@ class _SuppliesCategoriesScreenState
   }
 
   Future<void> _showDeleteSheet(
-      BuildContext context,
-      AppLocalizations l10n,
-      SupplyCategoryOut category,
-      ) async {
+    BuildContext context,
+    AppLocalizations l10n,
+    SupplyCategoryOut category,
+  ) async {
     await showModalBottomSheet<void>(
       context: context,
       useSafeArea: true,
       showDragHandle: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
+          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => ConfirmDeleteSheet(
@@ -435,10 +439,10 @@ class _CategoriesToolbar extends StatelessWidget {
 
         return Padding(
           padding: const EdgeInsets.fromLTRB(
-            HoomiSpacing.md,
-            HoomiSpacing.md,
-            HoomiSpacing.md,
-            HoomiSpacing.sm,
+            0,
+            SuppliesOneUi.sectionSpacing,
+            0,
+            8,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -496,7 +500,8 @@ class _CategoriesToolbar extends StatelessWidget {
                     ),
                     IconButton(
                       tooltip: l10n.pantrySuppliesCategoriesRefresh,
-                      onPressed: state.status == SuppliesCategoriesStatus.loading
+                      onPressed:
+                          state.status == SuppliesCategoriesStatus.loading
                           ? null
                           : onRefresh,
                       icon: const Icon(Icons.refresh_outlined),
@@ -545,7 +550,7 @@ class _CategoriesToolbar extends StatelessWidget {
                         icon: const Icon(Icons.filter_alt_off_outlined),
                       )
                     else
-                      TextButton.icon(
+                      FilledButton.tonalIcon(
                         onPressed: () => onDescriptionFilterChanged(
                           _CategoryDescriptionFilter.all,
                         ),
@@ -595,22 +600,28 @@ class _SearchField extends StatelessWidget {
             suffixIcon: value.text.isEmpty
                 ? null
                 : IconButton(
-              tooltip: l10n.pantryCategoriesClearSearch,
-              onPressed: onClear,
-              icon: const Icon(Icons.close),
-            ),
+                    tooltip: l10n.pantryCategoriesClearSearch,
+                    onPressed: onClear,
+                    icon: const Icon(Icons.close),
+                  ),
             filled: true,
             fillColor: colors.surfaceAlt,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+              borderRadius: BorderRadius.circular(
+                SuppliesOneUi.mediumGridRadius,
+              ),
               borderSide: BorderSide(color: colors.hairlineSoft),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+              borderRadius: BorderRadius.circular(
+                SuppliesOneUi.mediumGridRadius,
+              ),
               borderSide: BorderSide(color: colors.hairlineSoft),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+              borderRadius: BorderRadius.circular(
+                SuppliesOneUi.mediumGridRadius,
+              ),
               borderSide: BorderSide(color: colors.accent, width: 1.5),
             ),
           ),
@@ -736,22 +747,22 @@ class _DescriptionFilterMenu extends StatelessWidget {
           ),
           child: compact
               ? Icon(
-            isActive ? Icons.filter_alt : Icons.filter_alt_outlined,
-            size: 20,
-          )
+                  isActive ? Icons.filter_alt : Icons.filter_alt_outlined,
+                  size: 20,
+                )
               : Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                isActive ? Icons.filter_alt : Icons.filter_alt_outlined,
-                size: 20,
-              ),
-              const SizedBox(width: HoomiSpacing.xs),
-              Text(_descriptionFilterLabel(l10n, value)),
-              const SizedBox(width: HoomiSpacing.xs),
-              const Icon(Icons.arrow_drop_down, size: 20),
-            ],
-          ),
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      isActive ? Icons.filter_alt : Icons.filter_alt_outlined,
+                      size: 20,
+                    ),
+                    const SizedBox(width: HoomiSpacing.xs),
+                    Text(_descriptionFilterLabel(l10n, value)),
+                    const SizedBox(width: HoomiSpacing.xs),
+                    const Icon(Icons.arrow_drop_down, size: 20),
+                  ],
+                ),
         ),
       ),
     );
@@ -881,17 +892,16 @@ class _CategoryListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: onRefresh,
-      child: ListView.separated(
+      child: ListView.builder(
         key: const PageStorageKey('supply-category-list'),
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(
-          HoomiSpacing.md,
-          HoomiSpacing.xs,
-          HoomiSpacing.md,
-          HoomiSpacing.lg,
+          0,
+          4,
+          0,
+          SuppliesOneUi.sectionSpacing,
         ),
         itemCount: categories.length,
-        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
         itemBuilder: (context, index) {
           final category = categories[index];
           return RepaintBoundary(
@@ -929,10 +939,10 @@ class _CategoryGridView extends StatelessWidget {
         key: const PageStorageKey('supply-category-grid'),
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(
-          HoomiSpacing.md,
-          HoomiSpacing.xs,
-          HoomiSpacing.md,
-          HoomiSpacing.lg,
+          0,
+          4,
+          0,
+          SuppliesOneUi.sectionSpacing,
         ),
         gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
           maxCrossAxisExtent: 360,
@@ -987,7 +997,7 @@ class _CategoryGridCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         color: colorScheme.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+          borderRadius: BorderRadius.circular(SuppliesOneUi.mediumGridRadius),
           side: BorderSide(color: colorScheme.outlineVariant),
         ),
         child: InkWell(
@@ -1015,10 +1025,7 @@ class _CategoryGridCard extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    _CategoryActionsMenu(
-                      onEdit: onEdit,
-                      onDelete: onDelete,
-                    ),
+                    _CategoryActionsMenu(onEdit: onEdit, onDelete: onDelete),
                   ],
                 ),
                 const SizedBox(height: HoomiSpacing.md),
@@ -1026,9 +1033,9 @@ class _CategoryGridCard extends StatelessWidget {
                   category.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: SuppliesOneUi.mainList(
+                    context,
+                  )?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: HoomiSpacing.xs),
                 Expanded(
@@ -1040,8 +1047,9 @@ class _CategoryGridCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: hasDescription ? colors.inkSoft : colors.inkMuted,
-                      fontStyle:
-                      hasDescription ? FontStyle.normal : FontStyle.italic,
+                      fontStyle: hasDescription
+                          ? FontStyle.normal
+                          : FontStyle.italic,
                     ),
                   ),
                 ),
@@ -1090,10 +1098,10 @@ class _CategoryTableView extends StatelessWidget {
             key: const PageStorageKey('supply-category-table-vertical'),
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(
-              HoomiSpacing.md,
-              HoomiSpacing.xs,
-              HoomiSpacing.md,
-              HoomiSpacing.lg,
+              0,
+              4,
+              0,
+              SuppliesOneUi.sectionSpacing,
             ),
             child: SingleChildScrollView(
               key: const PageStorageKey('supply-category-table-horizontal'),
@@ -1105,15 +1113,16 @@ class _CategoryTableView extends StatelessWidget {
                   elevation: 0,
                   clipBehavior: Clip.antiAlias,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+                    borderRadius: BorderRadius.circular(
+                      SuppliesOneUi.mediumGridRadius,
+                    ),
                     side: BorderSide(color: colorScheme.outlineVariant),
                   ),
                   child: DataTable(
                     sortColumnIndex: 0,
                     sortAscending: nameSort == SuppliesCategoryNameSort.asc,
                     showCheckboxColumn: false,
-                    headingRowColor:
-                    WidgetStateProperty.all(colors.surfaceAlt),
+                    headingRowColor: WidgetStateProperty.all(colors.surfaceAlt),
                     columns: [
                       DataColumn(
                         label: Text(
@@ -1167,8 +1176,8 @@ class _CategoryTableView extends StatelessWidget {
                                         overflow: TextOverflow.ellipsis,
                                         style: theme.textTheme.bodyMedium
                                             ?.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                        ),
+                                              fontWeight: FontWeight.w600,
+                                            ),
                                       ),
                                     ),
                                   ],
@@ -1180,8 +1189,7 @@ class _CategoryTableView extends StatelessWidget {
                                 width: 420,
                                 child: Text(
                                   category.description.trim().isEmpty
-                                      ? l10n
-                                      .pantrySuppliesCategoryNoDescription
+                                      ? l10n.pantrySuppliesCategoryNoDescription
                                       : category.description,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
@@ -1309,10 +1317,10 @@ class _FilteredEmptyState extends StatelessWidget {
           : null,
       action: hasQuery || hasDescriptionFilter
           ? FilledButton.icon(
-        onPressed: onClear,
-        icon: const Icon(Icons.filter_alt_off_outlined),
-        label: Text(l10n.pantrySuppliesClearFilters),
-      )
+              onPressed: onClear,
+              icon: const Icon(Icons.filter_alt_off_outlined),
+              label: Text(l10n.pantrySuppliesClearFilters),
+            )
           : null,
     );
   }
@@ -1344,7 +1352,7 @@ class _InlineLoadError extends StatelessWidget {
             Icon(Icons.error_outline, color: colors.danger),
             const SizedBox(width: HoomiSpacing.sm),
             Expanded(child: Text(message)),
-            TextButton(onPressed: onRetry, child: Text(retryLabel)),
+            FilledButton.tonal(onPressed: onRetry, child: Text(retryLabel)),
           ],
         ),
       ),
@@ -1432,15 +1440,18 @@ class _CategoryFormState extends State<_CategoryForm> {
     final viewInsets = MediaQuery.viewInsetsOf(context);
 
     return AnimatedPadding(
-      duration: const Duration(milliseconds: 180),
+      duration: SuppliesOneUi.motionDuration(
+        context,
+        const Duration(milliseconds: 180),
+      ),
       curve: Curves.easeOutCubic,
       padding: EdgeInsets.only(bottom: viewInsets.bottom),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
-          HoomiSpacing.lg,
-          HoomiSpacing.md,
-          HoomiSpacing.lg,
-          HoomiSpacing.lg,
+          SuppliesOneUi.minimumSideMargin,
+          8,
+          SuppliesOneUi.minimumSideMargin,
+          SuppliesOneUi.sectionSpacing,
         ),
         child: Form(
           key: _formKey,
@@ -1453,10 +1464,11 @@ class _CategoryFormState extends State<_CategoryForm> {
                   Expanded(
                     child: Text(
                       widget.title,
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            fontWeight: FontWeight.w700,
+                          ),
                     ),
                   ),
                   if (widget.isDialog)
@@ -1504,7 +1516,7 @@ class _CategoryFormState extends State<_CategoryForm> {
               LayoutBuilder(
                 builder: (context, constraints) {
                   final stackButtons = constraints.maxWidth < 380;
-                  final cancelButton = OutlinedButton(
+                  final cancelButton = FilledButton.tonal(
                     onPressed: _isSubmitting
                         ? null
                         : () => Navigator.of(context).pop(false),
@@ -1514,10 +1526,10 @@ class _CategoryFormState extends State<_CategoryForm> {
                     onPressed: _isSubmitting ? null : _submit,
                     icon: _isSubmitting
                         ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
                         : const Icon(Icons.check),
                     label: Text(l10n.save),
                   );
@@ -1551,16 +1563,15 @@ class _CategoryFormState extends State<_CategoryForm> {
 }
 
 String _descriptionFilterLabel(
-    AppLocalizations l10n,
-    _CategoryDescriptionFilter filter,
-    ) {
+  AppLocalizations l10n,
+  _CategoryDescriptionFilter filter,
+) {
   return switch (filter) {
-    _CategoryDescriptionFilter.all =>
-    l10n.pantrySuppliesCategoriesFilterAll,
+    _CategoryDescriptionFilter.all => l10n.pantrySuppliesCategoriesFilterAll,
     _CategoryDescriptionFilter.withDescription =>
-    l10n.pantrySuppliesCategoriesFilterWithDescription,
+      l10n.pantrySuppliesCategoriesFilterWithDescription,
     _CategoryDescriptionFilter.withoutDescription =>
-    l10n.pantrySuppliesCategoriesFilterWithoutDescription,
+      l10n.pantrySuppliesCategoriesFilterWithoutDescription,
   };
 }
 

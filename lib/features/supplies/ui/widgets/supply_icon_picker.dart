@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'supplies_one_ui.dart';
 
 class SupplyIconPicker extends StatelessWidget {
   const SupplyIconPicker({
@@ -52,7 +53,9 @@ class SupplyIconPicker extends StatelessWidget {
         message: l10n.pantrySuppliesSelectIcon,
         child: InkWell(
           onTap: () => _show(context),
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          borderRadius: BorderRadius.circular(
+            SuppliesOneUi.compactThumbnailRadius,
+          ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
             child: DecoratedBox(
@@ -65,7 +68,9 @@ class SupplyIconPicker extends StatelessWidget {
                       ? colorScheme.primary
                       : colorScheme.outlineVariant,
                 ),
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                borderRadius: BorderRadius.circular(
+                  SuppliesOneUi.compactThumbnailRadius,
+                ),
               ),
               child: Center(
                 child: hasValue
@@ -89,6 +94,11 @@ class SupplyIconPicker extends StatelessWidget {
       useSafeArea: true,
       constraints: const BoxConstraints(maxWidth: 640),
       showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+        ),
+      ),
       builder: (_) => _IconGrid(icons: _icons, selected: value),
     );
     if (picked != null) {
@@ -119,21 +129,25 @@ class _IconGrid extends StatelessWidget {
           slivers: [
             SliverPadding(
               padding: const EdgeInsetsDirectional.fromSTEB(
-                HoomiSpacing.md,
-                HoomiSpacing.xs,
-                HoomiSpacing.md,
-                HoomiSpacing.sm,
+                SuppliesOneUi.minimumSideMargin,
+                4,
+                SuppliesOneUi.minimumSideMargin,
+                8,
               ),
               sliver: SliverToBoxAdapter(
                 child: Text(
                   l10n.foodIconPickerTitle,
-                  style: Theme.of(context).textTheme.headlineSmall,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontFamily: 'Roboto',
+                    fontSize: 20,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ),
             SliverPadding(
               padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: HoomiSpacing.md,
+                horizontal: SuppliesOneUi.minimumSideMargin,
               ),
               sliver: SliverToBoxAdapter(
                 child: ListTile(
@@ -152,7 +166,7 @@ class _IconGrid extends StatelessWidget {
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
+              padding: const EdgeInsets.all(SuppliesOneUi.minimumSideMargin),
               sliver: SliverLayoutBuilder(
                 builder: (context, constraints) {
                   final crossAxisCount = switch (constraints.crossAxisExtent) {
@@ -166,46 +180,43 @@ class _IconGrid extends StatelessWidget {
                       mainAxisSpacing: HoomiSpacing.sm,
                       crossAxisSpacing: HoomiSpacing.sm,
                     ),
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        final emoji = icons[index];
-                        final isSelected = emoji == selected;
-                        return Semantics(
-                          button: true,
-                          selected: isSelected,
-                          label: l10n.pantrySuppliesIconOption(index + 1),
-                          child: InkWell(
-                            onTap: () => Navigator.of(context).pop(emoji),
-                            borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusMd,
-                            ),
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                      final emoji = icons[index];
+                      final isSelected = emoji == selected;
+                      return Semantics(
+                        button: true,
+                        selected: isSelected,
+                        label: l10n.pantrySuppliesIconOption(index + 1),
+                        child: InkWell(
+                          onTap: () => Navigator.of(context).pop(emoji),
+                          borderRadius: BorderRadius.circular(
+                            SuppliesOneUi.mediumGridRadius,
+                          ),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? colorScheme.primaryContainer
+                                  : colorScheme.surfaceContainerLow,
+                              border: Border.all(
                                 color: isSelected
-                                    ? colorScheme.primaryContainer
-                                    : colorScheme.surfaceContainerLow,
-                                border: Border.all(
-                                  color: isSelected
-                                      ? colorScheme.primary
-                                      : colorScheme.outlineVariant,
-                                  width: isSelected ? 2 : 1,
-                                ),
-                                borderRadius: BorderRadius.circular(
-                                  HoomiSpacing.radiusMd,
-                                ),
+                                    ? colorScheme.primary
+                                    : colorScheme.outlineVariant,
+                                width: isSelected ? 2 : 1,
                               ),
-                              child: Center(
-                                child: Text(
-                                  emoji,
-                                  style: const TextStyle(fontSize: 28),
-                                ),
+                              borderRadius: BorderRadius.circular(
+                                SuppliesOneUi.mediumGridRadius,
+                              ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                emoji,
+                                style: const TextStyle(fontSize: 28),
                               ),
                             ),
                           ),
-                        );
-                      },
-                      childCount: icons.length,
-                    ),
+                        ),
+                      );
+                    }, childCount: icons.length),
                   );
                 },
               ),

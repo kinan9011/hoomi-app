@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/supplies_categories_controller.dart';
+import 'supplies_one_ui.dart';
 
 class SuppliesCategoryPickerSheet extends ConsumerWidget {
   const SuppliesCategoryPickerSheet({
@@ -25,7 +25,7 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
     );
 
     final list = ListView.builder(
-      padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
+      padding: const EdgeInsets.only(bottom: SuppliesOneUi.sectionSpacing),
       itemCount: categories.length + 1,
       itemBuilder: (context, index) {
         if (index == 0) {
@@ -52,16 +52,18 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
           children: [
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(
-                HoomiSpacing.lg,
-                HoomiSpacing.lg,
-                HoomiSpacing.lg,
-                HoomiSpacing.sm,
+                SuppliesOneUi.minimumSideMargin,
+                SuppliesOneUi.sectionSpacing,
+                SuppliesOneUi.minimumSideMargin,
+                8,
               ),
               child: Text(
                 l10n.pantrySuppliesCategoryLabel,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontFamily: 'Roboto',
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
             Expanded(child: list),
@@ -82,22 +84,24 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
             children: [
               Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.sm,
-                  HoomiSpacing.md,
-                  HoomiSpacing.xs,
+                  SuppliesOneUi.minimumSideMargin,
+                  8,
+                  SuppliesOneUi.minimumSideMargin,
+                  4,
                 ),
                 child: Text(
                   l10n.pantrySuppliesCategoryLabel,
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               Expanded(
                 child: ListView.builder(
                   controller: controller,
-                  padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
+                  padding: const EdgeInsets.only(
+                    bottom: SuppliesOneUi.sectionSpacing,
+                  ),
                   itemCount: categories.length + 1,
                   itemBuilder: (context, index) {
                     if (index == 0) {
@@ -151,23 +155,21 @@ class _CategoryOption extends StatelessWidget {
     return Semantics(
       selected: selected,
       child: ListTile(
-        minTileHeight: 56,
         contentPadding: const EdgeInsetsDirectional.symmetric(
-          horizontal: HoomiSpacing.md,
+          horizontal: SuppliesOneUi.minimumSideMargin,
         ),
         leading: Icon(
           selected ? Icons.check_circle : Icons.circle_outlined,
-          color: selected
-              ? colorScheme.primary
-              : colorScheme.onSurfaceVariant,
+          color: selected ? colorScheme.primary : colorScheme.onSurfaceVariant,
         ),
-        title: Text(title),
+        title: Text(title, style: SuppliesOneUi.mainList(context)),
         subtitle: subtitle == null
             ? null
             : Text(
                 subtitle!,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
+                style: SuppliesOneUi.subList(context),
               ),
         onTap: onTap,
       ),

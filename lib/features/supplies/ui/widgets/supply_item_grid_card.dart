@@ -5,6 +5,7 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
 import 'supplies_formatters.dart';
+import 'supplies_one_ui.dart';
 
 class SupplyItemGridCard extends StatelessWidget {
   const SupplyItemGridCard({
@@ -33,12 +34,15 @@ class SupplyItemGridCard extends StatelessWidget {
     final isLowStock =
         item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
     final quantity = formatSupplyQuantity(context, item.quantity);
+    final cardRadius = MediaQuery.sizeOf(context).width < 600
+        ? SuppliesOneUi.focusBlockRadius
+        : SuppliesOneUi.mediumGridRadius;
     final unit = l10n.foodUnitName(item.unit.name);
 
     return Material(
       color: colorScheme.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        borderRadius: BorderRadius.circular(cardRadius),
         side: BorderSide(color: colorScheme.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
@@ -112,18 +116,17 @@ class SupplyItemGridCard extends StatelessWidget {
                 item.name,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  height: 1.2,
-                ),
+                style: SuppliesOneUi.mainList(
+                  context,
+                )?.copyWith(fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: HoomiSpacing.xs),
               if (item.category != null)
                 Text(
                   item.category!.name,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.inkMuted,
-                  ),
+                  style: SuppliesOneUi.subList(
+                    context,
+                  )?.copyWith(color: colors.inkMuted),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -131,14 +134,18 @@ class SupplyItemGridCard extends StatelessWidget {
               if (item.location != null) ...[
                 Row(
                   children: [
-                    Icon(Icons.place_outlined, size: 16, color: colors.inkMuted),
+                    Icon(
+                      Icons.place_outlined,
+                      size: 16,
+                      color: colors.inkMuted,
+                    ),
                     const SizedBox(width: HoomiSpacing.xs),
                     Expanded(
                       child: Text(
                         item.location!.name,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkSoft,
-                        ),
+                        style: SuppliesOneUi.subList(
+                          context,
+                        )?.copyWith(color: colors.inkSoft),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -147,27 +154,38 @@ class SupplyItemGridCard extends StatelessWidget {
                 ),
                 const SizedBox(height: HoomiSpacing.xs),
               ],
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Expanded(
-                    child: Text(
-                      l10n.pantrySuppliesQuantityWithUnit(quantity, unit),
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: isLowStock ? colors.warning : colors.ink,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                  Text(
+                    l10n.pantrySuppliesQuantityWithUnit(quantity, unit),
+                    style: SuppliesOneUi.body(context)?.copyWith(
+                      color: isLowStock ? colors.warning : colors.ink,
+                      fontWeight: FontWeight.w500,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   if (isLowStock)
-                    Tooltip(
-                      message: l10n.pantrySuppliesLowStockChip,
-                      child: Icon(
-                        Icons.warning_amber_rounded,
-                        size: 18,
-                        color: colors.warning,
-                      ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.warning_amber_rounded,
+                          size: 16,
+                          color: colors.warning,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          l10n.pantrySuppliesLowStockChip,
+                          style: SuppliesOneUi.subList(context)?.copyWith(
+                            color: colors.warning,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
                     ),
                 ],
               ),
@@ -213,7 +231,9 @@ class _GridIcon extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        borderRadius: BorderRadius.circular(
+          SuppliesOneUi.compactThumbnailRadius,
+        ),
       ),
       child: content,
     );
@@ -237,9 +257,9 @@ class _ExpiryLine extends StatelessWidget {
         Expanded(
           child: Text(
             formatSupplyDate(context, date),
-            style: Theme.of(
+            style: SuppliesOneUi.subList(
               context,
-            ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+            )?.copyWith(color: colors.inkMuted),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -250,11 +270,7 @@ class _ExpiryLine extends StatelessWidget {
 }
 
 class _GridMenuRow extends StatelessWidget {
-  const _GridMenuRow({
-    required this.icon,
-    required this.label,
-    this.color,
-  });
+  const _GridMenuRow({required this.icon, required this.label, this.color});
 
   final IconData icon;
   final String label;
@@ -264,13 +280,18 @@ class _GridMenuRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final foreground = color ?? Theme.of(context).colorScheme.onSurface;
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 48),
+      constraints: const BoxConstraints(
+        minHeight: SuppliesOneUi.minimumTouchTarget,
+      ),
       child: Row(
         children: [
           Icon(icon, size: 20, color: foreground),
           const SizedBox(width: HoomiSpacing.sm),
           Expanded(
-            child: Text(label, style: TextStyle(color: foreground)),
+            child: Text(
+              label,
+              style: SuppliesOneUi.body(context)?.copyWith(color: foreground),
+            ),
           ),
         ],
       ),

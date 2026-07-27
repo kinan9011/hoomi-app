@@ -5,13 +5,14 @@ import 'package:intl/intl.dart';
 import '../../../core/pantry/widgets/pantry_batch_form_sheet.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/supplies_batches_controller.dart';
 import '../models/supplies_models.dart';
 import 'widgets/supplies_formatters.dart';
+import 'widgets/supplies_one_ui.dart';
 
 enum _BatchViewMode { list, grid, table }
 
@@ -36,8 +37,7 @@ class SuppliesBatchesScreen extends ConsumerStatefulWidget {
       _SuppliesBatchesScreenState();
 }
 
-class _SuppliesBatchesScreenState
-    extends ConsumerState<SuppliesBatchesScreen> {
+class _SuppliesBatchesScreenState extends ConsumerState<SuppliesBatchesScreen> {
   final TextEditingController _searchController = TextEditingController();
 
   _BatchViewMode _viewMode = _BatchViewMode.list;
@@ -63,18 +63,18 @@ class _SuppliesBatchesScreenState
     return Scaffold(
       appBar: widget.showAppBar
           ? AppBar(
-        leading: const BackButton(),
-        title: Text(l10n.pantryBatchesTitle),
-        scrolledUnderElevation: 1,
-        actions: [
-          if (!isWide)
-            IconButton(
-              icon: const Icon(Icons.add_rounded),
-              tooltip: l10n.pantryBatchesEmptyCta,
-              onPressed: () => _openAddSheet(context, controller),
-            ),
-        ],
-      )
+              leading: const BackButton(),
+              title: Text(l10n.pantryBatchesTitle),
+              scrolledUnderElevation: 1,
+              actions: [
+                if (!isWide)
+                  IconButton(
+                    icon: const Icon(Icons.add_rounded),
+                    tooltip: l10n.pantryBatchesEmptyCta,
+                    onPressed: () => _openAddSheet(context, controller),
+                  ),
+              ],
+            )
           : null,
       body: SafeArea(
         top: !widget.showAppBar,
@@ -84,10 +84,10 @@ class _SuppliesBatchesScreenState
   }
 
   Widget _buildBody(
-      BuildContext context,
-      SuppliesBatchesState state,
-      SuppliesBatchesController controller,
-      ) {
+    BuildContext context,
+    SuppliesBatchesState state,
+    SuppliesBatchesController controller,
+  ) {
     final l10n = AppLocalizations.of(context)!;
 
     if (state.status == SuppliesBatchesStatus.loading &&
@@ -130,9 +130,9 @@ class _SuppliesBatchesScreenState
             child: _ResponsiveContent(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
+                  0,
+                  SuppliesOneUi.sectionSpacing,
+                  0,
                   0,
                 ),
                 child: _BatchSummary(
@@ -148,9 +148,9 @@ class _SuppliesBatchesScreenState
             child: _ResponsiveContent(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
+                  0,
+                  SuppliesOneUi.sectionSpacing,
+                  0,
                   0,
                 ),
                 child: _buildToolbar(
@@ -182,25 +182,19 @@ class _SuppliesBatchesScreenState
               child: _NoResultsState(onClear: _clearFilters),
             )
           else
-            ..._buildResultsSlivers(
-              context,
-              filteredBatches,
-              controller,
-            ),
-          const SliverToBoxAdapter(
-            child: SizedBox(height: HoomiSpacing.xl),
-          ),
+            ..._buildResultsSlivers(context, filteredBatches, controller),
+          const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl)),
         ],
       ),
     );
   }
 
   Widget _buildToolbar(
-      BuildContext context, {
-        required int totalCount,
-        required int shownCount,
-        required SuppliesBatchesController controller,
-      }) {
+    BuildContext context, {
+    required int totalCount,
+    required int shownCount,
+    required SuppliesBatchesController controller,
+  }) {
     final l10n = AppLocalizations.of(context)!;
 
     return LayoutBuilder(
@@ -229,7 +223,7 @@ class _SuppliesBatchesScreenState
           runSpacing: HoomiSpacing.sm,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            OutlinedButton.icon(
+            FilledButton.tonalIcon(
               onPressed: () => _openSortSheet(context),
               icon: const Icon(Icons.sort_rounded),
               label: Text(l10n.pantryBatchesSortButton),
@@ -279,14 +273,14 @@ class _SuppliesBatchesScreenState
                   child: Text(
                     l10n.pantryBatchesShowingCount(shownCount, totalCount),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context)
-                          .extension<HoomiColors>()!
-                          .inkSoft,
+                      color: Theme.of(
+                        context,
+                      ).extension<HoomiColors>()!.inkSoft,
                     ),
                   ),
                 ),
                 if (_hasActiveFilters)
-                  TextButton.icon(
+                  FilledButton.tonalIcon(
                     onPressed: _clearFilters,
                     icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
                     label: Text(l10n.pantryBatchesClearFilters),
@@ -300,24 +294,33 @@ class _SuppliesBatchesScreenState
   }
 
   List<Widget> _buildResultsSlivers(
-      BuildContext context,
-      List<SupplyItemBatchOut> batches,
-      SuppliesBatchesController controller,
-      ) {
-    switch (_viewMode) {
+    BuildContext context,
+    List<SupplyItemBatchOut> batches,
+    SuppliesBatchesController controller,
+  ) {
+    final effectiveViewMode =
+        SuppliesOneUi.isLargeText(context) && _viewMode == _BatchViewMode.grid
+        ? _BatchViewMode.list
+        : _viewMode;
+    final horizontalPadding = SuppliesOneUi.horizontalInset(
+      context,
+      maxWidth: 1440,
+    );
+
+    switch (effectiveViewMode) {
       case _BatchViewMode.list:
         return [
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(
-              HoomiSpacing.md,
-              HoomiSpacing.md,
-              HoomiSpacing.md,
+            padding: EdgeInsetsDirectional.fromSTEB(
+              horizontalPadding,
+              SuppliesOneUi.sectionSpacing,
+              horizontalPadding,
               0,
             ),
             sliver: SliverList.separated(
               itemCount: batches.length,
               separatorBuilder: (_, _) =>
-              const SizedBox(height: HoomiSpacing.sm),
+                  const SizedBox(height: HoomiSpacing.sm),
               itemBuilder: (context, index) {
                 final batch = batches[index];
                 return _BatchCard(
@@ -334,10 +337,10 @@ class _SuppliesBatchesScreenState
       case _BatchViewMode.grid:
         return [
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(
-              HoomiSpacing.md,
-              HoomiSpacing.md,
-              HoomiSpacing.md,
+            padding: EdgeInsetsDirectional.fromSTEB(
+              horizontalPadding,
+              SuppliesOneUi.sectionSpacing,
+              horizontalPadding,
               0,
             ),
             sliver: SliverGrid.builder(
@@ -367,17 +370,15 @@ class _SuppliesBatchesScreenState
             child: _ResponsiveContent(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
-                  HoomiSpacing.md,
+                  0,
+                  SuppliesOneUi.sectionSpacing,
+                  0,
                   0,
                 ),
                 child: _BatchTable(
                   batches: batches,
-                  onOpen: (batch) =>
-                      _openEditSheet(context, controller, batch),
-                  onEdit: (batch) =>
-                      _openEditSheet(context, controller, batch),
+                  onOpen: (batch) => _openEditSheet(context, controller, batch),
+                  onEdit: (batch) => _openEditSheet(context, controller, batch),
                   onDelete: (batch) =>
                       _confirmDelete(context, controller, batch),
                 ),
@@ -388,41 +389,44 @@ class _SuppliesBatchesScreenState
     }
   }
 
-  List<SupplyItemBatchOut> _filterAndSort(
-      List<SupplyItemBatchOut> source,
-      ) {
+  List<SupplyItemBatchOut> _filterAndSort(List<SupplyItemBatchOut> source) {
     final query = _searchController.text.trim().toLowerCase();
-    final filtered = source.where((batch) {
-      final matchesQuery = query.isEmpty ||
-          batch.batchNumber.toLowerCase().contains(query) ||
-          batch.lotNumber.toLowerCase().contains(query) ||
-          batch.manufacturer.toLowerCase().contains(query) ||
-          batch.notes.toLowerCase().contains(query);
-      if (!matchesQuery) return false;
+    final filtered = source
+        .where((batch) {
+          final matchesQuery =
+              query.isEmpty ||
+              batch.batchNumber.toLowerCase().contains(query) ||
+              batch.lotNumber.toLowerCase().contains(query) ||
+              batch.manufacturer.toLowerCase().contains(query) ||
+              batch.notes.toLowerCase().contains(query);
+          if (!matchesQuery) return false;
 
-      return switch (_filter) {
-        _BatchFilter.all => true,
-        _BatchFilter.priced => batch.price != null,
-        _BatchFilter.unpriced => batch.price == null,
-        _BatchFilter.withLot => batch.lotNumber.trim().isNotEmpty,
-        _BatchFilter.withManufacturer =>
-        batch.manufacturer.trim().isNotEmpty,
-      };
-    }).toList(growable: false);
+          return switch (_filter) {
+            _BatchFilter.all => true,
+            _BatchFilter.priced => batch.price != null,
+            _BatchFilter.unpriced => batch.price == null,
+            _BatchFilter.withLot => batch.lotNumber.trim().isNotEmpty,
+            _BatchFilter.withManufacturer =>
+              batch.manufacturer.trim().isNotEmpty,
+          };
+        })
+        .toList(growable: false);
 
     final sorted = filtered.toList(growable: true)
       ..sort((first, second) {
         final comparison = switch (_sortKey) {
-          _BatchSortKey.batchNumber => _normalizedBatchName(first).compareTo(
-            _normalizedBatchName(second),
+          _BatchSortKey.batchNumber => _normalizedBatchName(
+            first,
+          ).compareTo(_normalizedBatchName(second)),
+          _BatchSortKey.quantity => first.quantity.compareTo(second.quantity),
+          _BatchSortKey.price => _compareNullableNumbers(
+            first.price,
+            second.price,
           ),
-          _BatchSortKey.quantity =>
-              first.quantity.compareTo(second.quantity),
-          _BatchSortKey.price =>
-              _compareNullableNumbers(first.price, second.price),
-          _BatchSortKey.manufacturer => first.manufacturer
-              .toLowerCase()
-              .compareTo(second.manufacturer.toLowerCase()),
+          _BatchSortKey.manufacturer =>
+            first.manufacturer.toLowerCase().compareTo(
+              second.manufacturer.toLowerCase(),
+            ),
         };
         if (comparison != 0) return _ascending ? comparison : -comparison;
         return first.id.compareTo(second.id);
@@ -440,16 +444,21 @@ class _SuppliesBatchesScreenState
 
   Future<void> _openSortSheet(BuildContext context) async {
     final result =
-    await showModalBottomSheet<({_BatchSortKey key, bool ascending})>(
-      context: context,
-      showDragHandle: true,
-      useSafeArea: true,
-      constraints: const BoxConstraints(maxWidth: 620),
-      builder: (_) => _BatchSortSheet(
-        initialKey: _sortKey,
-        initialAscending: _ascending,
-      ),
-    );
+        await showModalBottomSheet<({_BatchSortKey key, bool ascending})>(
+          context: context,
+          showDragHandle: true,
+          useSafeArea: true,
+          constraints: const BoxConstraints(maxWidth: 620),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+            ),
+          ),
+          builder: (_) => _BatchSortSheet(
+            initialKey: _sortKey,
+            initialAscending: _ascending,
+          ),
+        );
     if (result == null || !mounted) return;
     setState(() {
       _sortKey = result.key;
@@ -458,9 +467,9 @@ class _SuppliesBatchesScreenState
   }
 
   void _openAddSheet(
-      BuildContext context,
-      SuppliesBatchesController controller,
-      ) {
+    BuildContext context,
+    SuppliesBatchesController controller,
+  ) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -469,7 +478,7 @@ class _SuppliesBatchesScreenState
       constraints: const BoxConstraints(maxWidth: 640),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
+          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
         ),
       ),
       builder: (sheetContext) => PantryBatchFormSheet(
@@ -487,10 +496,10 @@ class _SuppliesBatchesScreenState
   }
 
   void _openEditSheet(
-      BuildContext context,
-      SuppliesBatchesController controller,
-      SupplyItemBatchOut batch,
-      ) {
+    BuildContext context,
+    SuppliesBatchesController controller,
+    SupplyItemBatchOut batch,
+  ) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -499,7 +508,7 @@ class _SuppliesBatchesScreenState
       constraints: const BoxConstraints(maxWidth: 640),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusXl),
+          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
         ),
       ),
       builder: (sheetContext) => PantryBatchFormSheet(
@@ -529,35 +538,30 @@ class _SuppliesBatchesScreenState
   }
 
   Future<void> _confirmDelete(
-      BuildContext context,
-      SuppliesBatchesController controller,
-      SupplyItemBatchOut batch,
-      ) async {
+    BuildContext context,
+    SuppliesBatchesController controller,
+    SupplyItemBatchOut batch,
+  ) async {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-    final confirmed = await showDialog<bool>(
+    await showModalBottomSheet<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: Icon(Icons.delete_outline_rounded, color: colorScheme.error),
-        title: Text(l10n.pantryBatchDeleteTitle),
-        content: Text(l10n.pantryBatchDeleteDescription),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: colorScheme.error,
-              foregroundColor: colorScheme.onError,
-            ),
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.delete),
-          ),
-        ],
+      useSafeArea: true,
+      showDragHandle: true,
+      constraints: const BoxConstraints(maxWidth: 620),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(SuppliesOneUi.focusBlockRadius),
+        ),
+      ),
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline_rounded,
+        title: l10n.pantryBatchDeleteTitle,
+        description: l10n.pantryBatchDeleteDescription,
+        destructiveLabel: l10n.delete,
+        keepLabel: l10n.cancel,
+        onConfirm: () => controller.deleteBatch(batch.id),
       ),
     );
-    if (confirmed == true) await controller.deleteBatch(batch.id);
   }
 }
 
@@ -568,20 +572,12 @@ class _ResponsiveContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 1440),
-        child: child,
-      ),
-    );
+    return SuppliesOneUiResponsiveContent(maxWidth: 1440, child: child);
   }
 }
 
 class _BatchSummary extends StatelessWidget {
-  const _BatchSummary({
-    required this.batches,
-    required this.onFilterSelected,
-  });
+  const _BatchSummary({required this.batches, required this.onFilterSelected});
 
   final List<SupplyItemBatchOut> batches;
   final ValueChanged<_BatchFilter> onFilterSelected;
@@ -596,67 +592,69 @@ class _BatchSummary extends StatelessWidget {
     final withManufacturer = batches
         .where((batch) => batch.manufacturer.trim().isNotEmpty)
         .length;
-
     final entries = [
       (
-      label: l10n.pantrySuppliesBatchesSummaryTotal,
-      value: batches.length,
-      icon: Icons.inventory_2_outlined,
-      filter: _BatchFilter.all,
+        label: l10n.pantrySuppliesBatchesSummaryTotal,
+        value: batches.length,
+        icon: Icons.inventory_2_outlined,
+        filter: _BatchFilter.all,
       ),
       (
-      label: l10n.pantrySuppliesBatchesSummaryPriced,
-      value: priced,
-      icon: Icons.payments_outlined,
-      filter: _BatchFilter.priced,
+        label: l10n.pantrySuppliesBatchesSummaryPriced,
+        value: priced,
+        icon: Icons.payments_outlined,
+        filter: _BatchFilter.priced,
       ),
       (
-      label: l10n.pantrySuppliesBatchesSummaryWithLot,
-      value: withLot,
-      icon: Icons.confirmation_number_outlined,
-      filter: _BatchFilter.withLot,
+        label: l10n.pantrySuppliesBatchesSummaryWithLot,
+        value: withLot,
+        icon: Icons.confirmation_number_outlined,
+        filter: _BatchFilter.withLot,
       ),
       (
-      label: l10n.pantrySuppliesBatchesSummaryWithManufacturer,
-      value: withManufacturer,
-      icon: Icons.factory_outlined,
-      filter: _BatchFilter.withManufacturer,
+        label: l10n.pantrySuppliesBatchesSummaryWithManufacturer,
+        value: withManufacturer,
+        icon: Icons.factory_outlined,
+        filter: _BatchFilter.withManufacturer,
       ),
     ];
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 980
-            ? 4
-            : constraints.maxWidth >= 360
-            ? 2
-            : 1;
-        final itemWidth =
-            (constraints.maxWidth - (columns - 1) * HoomiSpacing.sm) / columns;
-
-        return Wrap(
-          spacing: HoomiSpacing.sm,
-          runSpacing: HoomiSpacing.sm,
-          children: [
-            for (final entry in entries)
-              SizedBox(
-                width: itemWidth,
-                child: _SummaryCard(
-                  label: entry.label,
-                  value: entry.value,
-                  icon: entry.icon,
-                  onTap: () => onFilterSelected(entry.filter),
+    return SuppliesOneUiFocusBlock(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final columns = constraints.maxWidth >= 860
+              ? 4
+              : constraints.maxWidth >= 420
+              ? 2
+              : 1;
+          final width =
+              (constraints.maxWidth -
+                  (columns - 1) * SuppliesOneUi.internalPadding) /
+              columns;
+          return Wrap(
+            spacing: SuppliesOneUi.internalPadding,
+            runSpacing: SuppliesOneUi.internalPadding,
+            children: [
+              for (final entry in entries)
+                SizedBox(
+                  width: width,
+                  child: _SummaryMetric(
+                    label: entry.label,
+                    value: entry.value,
+                    icon: entry.icon,
+                    onTap: () => onFilterSelected(entry.filter),
+                  ),
                 ),
-              ),
-          ],
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 }
 
-class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({
+class _SummaryMetric extends StatelessWidget {
+  const _SummaryMetric({
     required this.label,
     required this.value,
     required this.icon,
@@ -671,47 +669,66 @@ class _SummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.extension<HoomiColors>()!;
+    final colorScheme = theme.colorScheme;
+    final formatted = NumberFormat.decimalPattern(
+      Localizations.localeOf(context).toString(),
+    ).format(value);
 
-    return HoomiCard(
-      onTap: onTap,
-      child: Row(
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            ),
-            child: Icon(icon, color: theme.colorScheme.onPrimaryContainer),
+    return Semantics(
+      button: true,
+      label: '$label, $formatted',
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(
+          SuppliesOneUi.compactThumbnailRadius,
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: SuppliesOneUi.minimumTouchTarget,
           ),
-          const SizedBox(width: HoomiSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Row(
               children: [
-                Text(
-                  NumberFormat.decimalPattern(
-                    Localizations.localeOf(context).toString(),
-                  ).format(value),
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
+                Container(
+                  width: 44,
+                  height: 44,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(
+                      SuppliesOneUi.compactThumbnailRadius,
+                    ),
                   ),
+                  child: Icon(icon, color: colorScheme.onPrimaryContainer),
                 ),
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.inkSoft,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        formatted,
+                        style: SuppliesOneUi.title(
+                          context,
+                        )?.copyWith(fontWeight: FontWeight.w500),
+                      ),
+                      Text(
+                        label,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: SuppliesOneUi.subList(
+                          context,
+                        )?.copyWith(color: colorScheme.onSurfaceVariant),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -766,25 +783,24 @@ class _FilterBar extends StatelessWidget {
       (_BatchFilter.unpriced, l10n.pantrySuppliesBatchesFilterUnpriced),
       (_BatchFilter.withLot, l10n.pantrySuppliesBatchesFilterWithLot),
       (
-      _BatchFilter.withManufacturer,
-      l10n.pantrySuppliesBatchesFilterWithManufacturer,
+        _BatchFilter.withManufacturer,
+        l10n.pantrySuppliesBatchesFilterWithManufacturer,
       ),
     ];
 
-    return SizedBox(
-      height: 42,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: entries.length,
-        separatorBuilder: (_, _) => const SizedBox(width: HoomiSpacing.sm),
-        itemBuilder: (context, index) {
-          final entry = entries[index];
-          return FilterChip(
-            label: Text(entry.$2),
-            selected: selected == entry.$1,
-            onSelected: (_) => onSelected(entry.$1),
-          );
-        },
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (var index = 0; index < entries.length; index++) ...[
+            if (index > 0) const SizedBox(width: 8),
+            FilterChip(
+              label: Text(entries[index].$2),
+              selected: selected == entries[index].$1,
+              onSelected: (_) => onSelected(entries[index].$1),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -814,64 +830,78 @@ class _BatchCard extends StatelessWidget {
         ? l10n.pantrySuppliesBatchUnnamed
         : batch.batchNumber.trim();
     final quantity = NumberFormat.decimalPattern(locale).format(batch.quantity);
+    final radius = compact
+        ? SuppliesOneUi.focusBlockRadius
+        : SuppliesOneUi.mediumGridRadius;
 
     return Semantics(
       container: true,
       button: true,
       label: l10n.pantrySuppliesBatchSemantics(name, quantity),
-      child: HoomiCard(
-        onTap: onTap,
-        child: compact
-            ? Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const _BatchLeadingIcon(),
-            const SizedBox(width: HoomiSpacing.md),
-            Expanded(child: _BatchDetails(batch: batch)),
-            const SizedBox(width: HoomiSpacing.sm),
-            _BatchActions(onEdit: onEdit, onDelete: onDelete),
-          ],
-        )
-            : Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const _BatchLeadingIcon(),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(
-                  child: Column(
+      child: Material(
+        color: theme.colorScheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radius),
+          side: BorderSide(color: theme.colorScheme.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(SuppliesOneUi.internalPadding),
+            child: compact
+                ? Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
+                      const _BatchLeadingIcon(),
+                      const SizedBox(width: 16),
+                      Expanded(child: _BatchDetails(batch: batch)),
+                      const SizedBox(width: 8),
+                      _BatchActions(onEdit: onEdit, onDelete: onDelete),
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const _BatchLeadingIcon(),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: SuppliesOneUi.mainList(
+                                    context,
+                                  )?.copyWith(fontWeight: FontWeight.w500),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  l10n.pantryBatchesQuantityValue(quantity),
+                                  style: SuppliesOneUi.subList(context)
+                                      ?.copyWith(
+                                        color:
+                                            theme.colorScheme.onSurfaceVariant,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          _BatchActions(onEdit: onEdit, onDelete: onDelete),
+                        ],
                       ),
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Text(
-                        l10n.pantryBatchesQuantityValue(quantity),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme
-                              .extension<HoomiColors>()!
-                              .inkSoft,
-                        ),
+                      const SizedBox(height: 16),
+                      Expanded(
+                        child: _BatchDetails(batch: batch, showTitle: false),
                       ),
                     ],
                   ),
-                ),
-                _BatchActions(onEdit: onEdit, onDelete: onDelete),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Expanded(
-              child: _BatchDetails(batch: batch, showTitle: false),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -890,7 +920,9 @@ class _BatchLeadingIcon extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: theme.colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        borderRadius: BorderRadius.circular(
+          SuppliesOneUi.compactThumbnailRadius,
+        ),
       ),
       child: Icon(
         Icons.inventory_2_outlined,
@@ -926,9 +958,9 @@ class _BatchDetails extends StatelessWidget {
             name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: SuppliesOneUi.mainList(
+              context,
+            )?.copyWith(fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: HoomiSpacing.xs),
         ],
@@ -1058,10 +1090,9 @@ class _MetaChip extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: colors.inkSoft,
-                fontWeight: FontWeight.w700,
-              ),
+              style: SuppliesOneUi.subList(
+                context,
+              )?.copyWith(color: colors.inkSoft, fontWeight: FontWeight.w500),
             ),
           ),
         ],
@@ -1095,7 +1126,7 @@ class _BatchTable extends StatelessWidget {
       elevation: 0,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        borderRadius: BorderRadius.circular(SuppliesOneUi.mediumGridRadius),
         side: BorderSide(color: colors.hairlineSoft),
       ),
       child: SingleChildScrollView(
@@ -1131,7 +1162,9 @@ class _BatchTable extends StatelessWidget {
                   ),
                   DataCell(
                     Text(
-                      NumberFormat.decimalPattern(locale).format(batch.quantity),
+                      NumberFormat.decimalPattern(
+                        locale,
+                      ).format(batch.quantity),
                     ),
                   ),
                   DataCell(
@@ -1143,11 +1176,13 @@ class _BatchTable extends StatelessWidget {
                       ),
                     ),
                   ),
-                  DataCell(Text(
-                    batch.lotNumber.isEmpty
-                        ? l10n.foodAuditNotAvailable
-                        : batch.lotNumber,
-                  )),
+                  DataCell(
+                    Text(
+                      batch.lotNumber.isEmpty
+                          ? l10n.foodAuditNotAvailable
+                          : batch.lotNumber,
+                    ),
+                  ),
                   DataCell(
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 220),
@@ -1223,10 +1258,10 @@ class _BatchSortSheetState extends State<_BatchSortSheet> {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
+        SuppliesOneUi.minimumSideMargin,
         0,
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
+        SuppliesOneUi.minimumSideMargin,
+        SuppliesOneUi.sectionSpacing,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -1234,19 +1269,27 @@ class _BatchSortSheetState extends State<_BatchSortSheet> {
         children: [
           Text(
             l10n.pantryBatchesSortBy,
-            style: Theme.of(context).textTheme.titleLarge,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontFamily: 'Roboto',
+              fontSize: 20,
+              fontWeight: FontWeight.w500,
+            ),
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          for (final key in _BatchSortKey.values)
-            RadioListTile<_BatchSortKey>(
-              value: key,
-              groupValue: _selectedKey,
-              title: Text(labels[key]!),
-              contentPadding: EdgeInsets.zero,
-              onChanged: (value) {
-                if (value != null) setState(() => _selectedKey = value);
-              },
+          RadioGroup<_BatchSortKey>(
+            groupValue: _selectedKey,
+            onChanged: (value) => setState(() => _selectedKey = value!),
+            child: Column(
+              children: [
+                for (final key in _BatchSortKey.values)
+                  RadioListTile<_BatchSortKey>(
+                    value: key,
+                    title: Text(labels[key]!),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+              ],
             ),
+          ),
           const Divider(),
           SegmentedButton<bool>(
             segments: [
@@ -1266,13 +1309,22 @@ class _BatchSortSheetState extends State<_BatchSortSheet> {
               setState(() => _ascending = selection.first);
             },
           ),
-          const SizedBox(height: HoomiSpacing.lg),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop((
-            key: _selectedKey,
-            ascending: _ascending,
-            )),
-            child: Text(l10n.pantryBatchesSortApply),
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text(l10n.cancel),
+              ),
+              const SizedBox(width: 8),
+              TextButton(
+                onPressed: () => Navigator.of(
+                  context,
+                ).pop((key: _selectedKey, ascending: _ascending)),
+                child: Text(l10n.pantryBatchesSortApply),
+              ),
+            ],
           ),
         ],
       ),
@@ -1323,9 +1375,9 @@ class _EmptyBatchesState extends StatelessWidget {
               const SizedBox(height: HoomiSpacing.sm),
               Text(
                 l10n.pantrySuppliesBatchesEmptyBody,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colors.inkSoft,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: HoomiSpacing.lg),
@@ -1368,13 +1420,13 @@ class _NoResultsState extends StatelessWidget {
             const SizedBox(height: HoomiSpacing.sm),
             Text(
               l10n.pantryBatchesNoResultsBody,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: colors.inkSoft,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: HoomiSpacing.md),
-            OutlinedButton.icon(
+            FilledButton.tonalIcon(
               onPressed: onClear,
               icon: const Icon(Icons.filter_alt_off_outlined),
               label: Text(l10n.pantryBatchesClearFilters),
@@ -1406,7 +1458,7 @@ class _InlineLoadError extends StatelessWidget {
             Icon(Icons.error_outline_rounded, color: colors.danger),
             const SizedBox(width: HoomiSpacing.sm),
             Expanded(child: Text(l10n.pantryBatchesError)),
-            TextButton(onPressed: onRetry, child: Text(l10n.retry)),
+            FilledButton.tonal(onPressed: onRetry, child: Text(l10n.retry)),
           ],
         ),
       ),

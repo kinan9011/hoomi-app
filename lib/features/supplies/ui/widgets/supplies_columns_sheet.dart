@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'supplies_list_enums.dart';
+import 'supplies_one_ui.dart';
 
 class SuppliesColumnsSheet extends StatefulWidget {
   const SuppliesColumnsSheet({
@@ -25,7 +25,9 @@ class _SuppliesColumnsSheetState extends State<SuppliesColumnsSheet> {
   void initState() {
     super.initState();
     _selectedColumns = Set<SupplyTableColumn>.from(widget.initialColumns);
-    _selectedColumns.add(SupplyTableColumn.name);
+    if (_selectedColumns.isEmpty) {
+      _selectedColumns.add(SupplyTableColumn.name);
+    }
   }
 
   @override
@@ -34,118 +36,103 @@ class _SuppliesColumnsSheetState extends State<SuppliesColumnsSheet> {
     final viewInsets = MediaQuery.viewInsetsOf(context);
 
     return SafeArea(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 640),
-        child: Padding(
-          padding: EdgeInsetsDirectional.only(bottom: viewInsets.bottom),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  HoomiSpacing.md,
-                  HoomiSpacing.sm,
-                  HoomiSpacing.sm,
-                  HoomiSpacing.xs,
+      child: AnimatedPadding(
+        duration: SuppliesOneUi.motionDuration(
+          context,
+          const Duration(milliseconds: 180),
+        ),
+        curve: Curves.easeOutCubic,
+        padding: EdgeInsets.only(bottom: viewInsets.bottom),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 620),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              SuppliesOneUi.minimumSideMargin,
+              8,
+              SuppliesOneUi.minimumSideMargin,
+              SuppliesOneUi.sectionSpacing,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  l10n.columns,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontFamily: 'Roboto',
+                    fontSize: 20,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-                child: Row(
+                const SizedBox(height: 12),
+                Flexible(
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: SupplyTableColumn.values.length,
+                    itemBuilder: (context, index) {
+                      final column = SupplyTableColumn.values[index];
+                      final selected = _selectedColumns.contains(column);
+                      final lastSelected =
+                          selected && _selectedColumns.length == 1;
+                      return CheckboxListTile(
+                        value: selected,
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        title: Text(
+                          _columnName(column, l10n),
+                          style: SuppliesOneUi.body(context),
+                        ),
+                        onChanged: lastSelected
+                            ? null
+                            : (value) {
+                                setState(() {
+                                  if (value == true) {
+                                    _selectedColumns.add(column);
+                                  } else {
+                                    _selectedColumns.remove(column);
+                                  }
+                                });
+                              },
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Expanded(
-                      child: Text(
-                        l10n.foodColumnsTitle,
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: l10n.commonClose,
-                      icon: const Icon(Icons.close),
+                    TextButton(
                       onPressed: () => Navigator.of(context).pop(),
+                      child: Text(l10n.commonCancel),
+                    ),
+                    const SizedBox(width: 8),
+                    TextButton(
+                      onPressed: () {
+                        widget.onApply(
+                          Set<SupplyTableColumn>.from(_selectedColumns),
+                        );
+                        Navigator.of(context).pop();
+                      },
+                      child: Text(l10n.foodFilterApply),
                     ),
                   ],
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsetsDirectional.symmetric(
-                  horizontal: HoomiSpacing.md,
-                ),
-                child: Text(
-                  l10n.foodColumnsDescription,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Flexible(
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  padding: const EdgeInsetsDirectional.symmetric(
-                    horizontal: HoomiSpacing.sm,
-                  ),
-                  itemCount: SupplyTableColumn.values.length,
-                  itemBuilder: (context, index) {
-                    final column = SupplyTableColumn.values[index];
-                    final selected = _selectedColumns.contains(column);
-                    final isRequired = column == SupplyTableColumn.name;
-                    return CheckboxListTile(
-                      title: Text(_getColumnName(column, l10n)),
-                      subtitle: isRequired
-                          ? Text(l10n.foodColumnsNameRequired)
-                          : null,
-                      value: selected,
-                      onChanged: isRequired
-                          ? null
-                          : (value) {
-                              setState(() {
-                                if (value == true) {
-                                  _selectedColumns.add(column);
-                                } else {
-                                  _selectedColumns.remove(column);
-                                }
-                              });
-                            },
-                      controlAffinity: ListTileControlAffinity.leading,
-                    );
-                  },
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                child: FilledButton(
-                  onPressed: () {
-                    widget.onApply(
-                      Set<SupplyTableColumn>.unmodifiable(_selectedColumns),
-                    );
-                    Navigator.of(context).pop();
-                  },
-                  child: Text(l10n.foodFilterApply),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  String _getColumnName(
-    SupplyTableColumn column,
-    AppLocalizations l10n,
-  ) {
-    switch (column) {
-      case SupplyTableColumn.name:
-        return l10n.name;
-      case SupplyTableColumn.category:
-        return l10n.category;
-      case SupplyTableColumn.quantity:
-        return l10n.quantity;
-      case SupplyTableColumn.location:
-        return l10n.location;
-      case SupplyTableColumn.price:
-        return l10n.price;
-      case SupplyTableColumn.expiry:
-        return l10n.expiry;
-    }
+  String _columnName(SupplyTableColumn column, AppLocalizations l10n) {
+    return switch (column) {
+      SupplyTableColumn.name => l10n.name,
+      SupplyTableColumn.category => l10n.category,
+      SupplyTableColumn.quantity => l10n.quantity,
+      SupplyTableColumn.location => l10n.location,
+      SupplyTableColumn.price => l10n.price,
+      SupplyTableColumn.expiry => l10n.expiry,
+    };
   }
 }

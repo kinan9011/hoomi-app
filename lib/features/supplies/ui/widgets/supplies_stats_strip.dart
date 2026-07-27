@@ -5,6 +5,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/supplies_stats_provider.dart';
+import 'supplies_one_ui.dart';
 
 class SuppliesStatsStrip extends ConsumerWidget {
   const SuppliesStatsStrip({super.key});
@@ -17,10 +18,10 @@ class SuppliesStatsStrip extends ConsumerWidget {
 
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
-        HoomiSpacing.md,
-        HoomiSpacing.xs,
-        HoomiSpacing.md,
-        HoomiSpacing.sm,
+        SuppliesOneUi.minimumSideMargin,
+        4,
+        SuppliesOneUi.minimumSideMargin,
+        8,
       ),
       child: stats.when(
         loading: () => Semantics(
@@ -47,9 +48,7 @@ class SuppliesStatsStrip extends ConsumerWidget {
             ),
             _StatChip(
               icon: Icons.warning_amber_outlined,
-              label: l10n.pantrySuppliesStatsLowStockLabel(
-                value.lowStockCount,
-              ),
+              label: l10n.pantrySuppliesStatsLowStockLabel(value.lowStockCount),
               background: colors.warning.withValues(alpha: 0.12),
               foreground: colors.warning,
             ),
@@ -95,10 +94,9 @@ class _StatChip extends StatelessWidget {
             Flexible(
               child: Text(
                 label,
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: foreground,
-                ),
+                style: SuppliesOneUi.subList(
+                  context,
+                )?.copyWith(fontWeight: FontWeight.w500, color: foreground),
               ),
             ),
           ],

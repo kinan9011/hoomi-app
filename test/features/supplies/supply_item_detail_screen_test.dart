@@ -74,9 +74,7 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('restock stepper carries selected quantity into batch form', (
-    tester,
-  ) async {
+  testWidgets('restock action opens the batch form', (tester) async {
     tester.view.physicalSize = const Size(800, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -84,23 +82,24 @@ void main() {
 
     await pumpScreen(tester);
 
-    expect(find.byIcon(Icons.add_circle_outline), findsNWidgets(2));
-    expect(find.byType(TextField), findsNWidgets(2));
-
-    await tester.tap(find.byIcon(Icons.add_circle_outline).first);
-    await tester.pump();
-
-    final fields = find.byType(TextField);
-    expect(tester.widget<TextField>(fields.first).controller!.text, '2');
-
-    await tester.tap(find.widgetWithText(FilledButton, 'Add stock').first);
+    await tester.tap(find.widgetWithText(FilledButton, 'Restock'));
     await tester.pumpAndSettle();
 
     final form = find.byType(PantryBatchFormSheet);
     expect(form, findsOneWidget);
-    final formQuantity = find
-        .descendant(of: form, matching: find.byType(TextField))
-        .first;
-    expect(tester.widget<TextField>(formQuantity).controller!.text, '2');
+  });
+
+  testWidgets('tablet layout keeps the detail content visible', (tester) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpScreen(tester);
+
+    final scrollView = find.byType(CustomScrollView);
+    expect(scrollView, findsOneWidget);
+    expect(tester.getSize(scrollView).height, greaterThan(100));
+    expect(find.text('Olive oil'), findsWidgets);
   });
 }
