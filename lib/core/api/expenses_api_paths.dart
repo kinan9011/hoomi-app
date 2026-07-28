@@ -131,6 +131,18 @@ abstract final class ExpensesApiPaths {
   /// Commit a previewed import.
   static const String importConfirm = '/api/v1/expenses/import/confirm';
 
+  /// Enqueue an async import job. Returns `202 Accepted` with `{job_id}`.
+  /// (Phase 22 — v2.3)
+  static const String importEnqueue = '/api/v1/expenses/import';
+
+  /// GET the state of an import job. (Phase 22 — v2.3)
+  static String importJob(String id) => '/api/v1/expenses/import/jobs/$id';
+
+  /// Reset a failed import job to `pending` so the scheduler reclaims it.
+  /// (Phase 22 — v2.3)
+  static String importJobRetry(String id) =>
+      '/api/v1/expenses/import/jobs/$id/retry';
+
   /// List import batches (for rollback).
   static const String importBatches = '/api/v1/expenses/import/batches';
 
@@ -192,6 +204,40 @@ abstract final class ExpensesApiPaths {
 
   /// Get per-group format preferences.
   static const String formatPreferences = '/api/v1/expenses/settings/format';
+
+  /// ─── Phase 23 — Merchant clustering (v2.3) ──────────────────────────────
+
+  /// List merchant clusters. Optional `status` filter.
+  static const String clusters = '/api/v1/expenses/clusters';
+
+  /// Accept a pending cluster (promote to a normalization rule).
+  static String clusterAccept(String id) =>
+      '/api/v1/expenses/clusters/$id/accept';
+
+  /// Reject a pending cluster.
+  static String clusterReject(String id) =>
+      '/api/v1/expenses/clusters/$id/reject';
+
+  /// List merchant normalization rules. `active=true|false` filter.
+  static const String clusterRules = '/api/v1/expenses/clusters/rules';
+
+  /// ─── Phase 24 — Envelope budgeting (v2.3) ────────────────────────────────
+  /// NOTE: Chi routes literal segments before `/{id}`; the forecast and
+  /// funding-events constants must be registered ahead of envelope(id).
+
+  /// List / create envelopes.
+  static const String envelopes = '/api/v1/expenses/envelopes';
+
+  /// GET forecast for an envelope.
+  static String envelopeForecast(String id) =>
+      '/api/v1/expenses/envelopes/$id/forecast';
+
+  /// GET funding events for an envelope.
+  static String envelopeFundingEvents(String id) =>
+      '/api/v1/expenses/envelopes/$id/funding-events';
+
+  /// GET / PATCH / DELETE a single envelope.
+  static String envelope(String id) => '/api/v1/expenses/envelopes/$id';
 
   /// MCP JSON-RPC 2.0 endpoint for AI assistants.
   static const String mcp = '/api/v1/expenses/mcp';

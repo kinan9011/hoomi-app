@@ -68,6 +68,20 @@ void main() {
         '/api/v1/expenses/settings/format',
         '/api/v1/expenses/mcp',
         '/api/v1/expenses/map/tiles/{provider}/{z}/{x}/{y}',
+        // v2.3 — Phase 22 async imports
+        '/api/v1/expenses/import',
+        '/api/v1/expenses/import/jobs/{id}',
+        '/api/v1/expenses/import/jobs/{id}/retry',
+        // v2.3 — Phase 23 merchant clustering
+        '/api/v1/expenses/clusters',
+        '/api/v1/expenses/clusters/{id}/accept',
+        '/api/v1/expenses/clusters/{id}/reject',
+        '/api/v1/expenses/clusters/rules',
+        // v2.3 — Phase 24 envelope budgeting
+        '/api/v1/expenses/envelopes',
+        '/api/v1/expenses/envelopes/{id}/forecast',
+        '/api/v1/expenses/envelopes/{id}/funding-events',
+        '/api/v1/expenses/envelopes/{id}',
       };
 
       final declaredPaths = <String>{
@@ -92,6 +106,7 @@ void main() {
         ExpensesApiPaths.exchangeRatesHistory,
         ExpensesApiPaths.importPreview,
         ExpensesApiPaths.importConfirm,
+        ExpensesApiPaths.importEnqueue,
         ExpensesApiPaths.importBatches,
         ExpensesApiPaths.importRules,
         ExpensesApiPaths.importTemplate,
@@ -105,6 +120,9 @@ void main() {
         ExpensesApiPaths.explorers,
         ExpensesApiPaths.budgets,
         ExpensesApiPaths.formatPreferences,
+        ExpensesApiPaths.clusters,
+        ExpensesApiPaths.clusterRules,
+        ExpensesApiPaths.envelopes,
         ExpensesApiPaths.mcp,
       };
 
@@ -146,6 +164,38 @@ void main() {
       expect(
         ExpensesApiPaths.mapTile('osm', 10, 5, 3),
         '/api/v1/expenses/map/tiles/osm/10/5/3',
+      );
+      // v2.3 — Phase 22 async imports
+      expect(
+        ExpensesApiPaths.importJob('j1'),
+        '/api/v1/expenses/import/jobs/j1',
+      );
+      expect(
+        ExpensesApiPaths.importJobRetry('j1'),
+        '/api/v1/expenses/import/jobs/j1/retry',
+      );
+      // v2.3 — Phase 23 merchant clustering
+      expect(
+        ExpensesApiPaths.clusterAccept('c1'),
+        '/api/v1/expenses/clusters/c1/accept',
+      );
+      expect(
+        ExpensesApiPaths.clusterReject('c1'),
+        '/api/v1/expenses/clusters/c1/reject',
+      );
+      // v2.3 — Phase 24 envelope budgeting (forecast + funding-events MUST
+      // register before envelope(id) — route order matters under Chi).
+      expect(
+        ExpensesApiPaths.envelopeForecast('e1'),
+        '/api/v1/expenses/envelopes/e1/forecast',
+      );
+      expect(
+        ExpensesApiPaths.envelopeFundingEvents('e1'),
+        '/api/v1/expenses/envelopes/e1/funding-events',
+      );
+      expect(
+        ExpensesApiPaths.envelope('e1'),
+        '/api/v1/expenses/envelopes/e1',
       );
     });
 

@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../models/expenses_models.dart';
+import '../models/expenses_v23_models.dart';
 import 'expenses_repository.dart';
 
 /// Cache-aware decorator for [ExpensesRepository].
@@ -886,4 +887,124 @@ class CachedExpensesRepository implements ExpensesRepository {
     CancelToken? cancelToken,
   }) =>
       _inner.fetchMapTile(provider, z, x, y, cancelToken: cancelToken);
+
+  // ─── v2.3 pass-throughs (Phase 22 / 23 / 24) ─────────────────────────────
+
+  // Phase 22 — async imports.
+  @override
+  Future<ImportJobEnqueueOut> enqueueImport({
+    required String filePath,
+    required String format,
+    required String accountId,
+    String? filename,
+    String? columnMapping,
+    String? delimiter,
+    String? notes,
+    CancelToken? cancelToken,
+  }) =>
+      _inner.enqueueImport(
+        filePath: filePath,
+        format: format,
+        accountId: accountId,
+        filename: filename,
+        columnMapping: columnMapping,
+        delimiter: delimiter,
+        notes: notes,
+        cancelToken: cancelToken,
+      );
+
+  @override
+  Future<ImportJobOut> fetchImportJob(
+    String id, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.fetchImportJob(id, cancelToken: cancelToken);
+
+  @override
+  Future<ImportJobOut> retryImportJob(
+    String id, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.retryImportJob(id, cancelToken: cancelToken);
+
+  // Phase 23 — merchant clustering.
+  @override
+  Future<List<MerchantClusterOut>> fetchClusters({
+    String? status,
+    CancelToken? cancelToken,
+  }) =>
+      _inner.fetchClusters(status: status, cancelToken: cancelToken);
+
+  @override
+  Future<MerchantClusterOut> acceptCluster(
+    String id,
+    ClusterAcceptRequest request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.acceptCluster(id, request, cancelToken: cancelToken);
+
+  @override
+  Future<MerchantClusterOut> rejectCluster(
+    String id, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.rejectCluster(id, cancelToken: cancelToken);
+
+  @override
+  Future<List<NormalizationRuleOut>> fetchNormalizationRules({
+    bool? active,
+    CancelToken? cancelToken,
+  }) =>
+      _inner.fetchNormalizationRules(active: active, cancelToken: cancelToken);
+
+  // Phase 24 — envelope budgeting.
+  @override
+  Future<List<EnvelopeOutV2>> fetchEnvelopes({
+    String? status,
+    CancelToken? cancelToken,
+  }) =>
+      _inner.fetchEnvelopes(status: status, cancelToken: cancelToken);
+
+  @override
+  Future<EnvelopeOutV2> createEnvelope(
+    EnvelopeCreate request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.createEnvelope(request, cancelToken: cancelToken);
+
+  @override
+  Future<EnvelopeOutV2> fetchEnvelope(
+    String id, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.fetchEnvelope(id, cancelToken: cancelToken);
+
+  @override
+  Future<EnvelopeOutV2> updateEnvelope(
+    String id,
+    EnvelopeUpdate request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.updateEnvelope(id, request, cancelToken: cancelToken);
+
+  @override
+  Future<EnvelopeOutV2> archiveEnvelope(
+    String id, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.archiveEnvelope(id, cancelToken: cancelToken);
+
+  @override
+  Future<EnvelopeForecastOutV2> fetchEnvelopeForecast(
+    String id, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.fetchEnvelopeForecast(id, cancelToken: cancelToken);
+
+  @override
+  Future<List<FundingEventOutV2>> fetchFundingEvents(
+    String id, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.fetchFundingEvents(id, cancelToken: cancelToken);
 }

@@ -5,6 +5,7 @@ import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/expenses_api_paths.dart';
 import '../models/expenses_models.dart';
+import '../models/expenses_v23_models.dart';
 
 final expensesRepositoryProvider = Provider<ExpensesRepository>((ref) {
   return ExpensesRepository(ref.watch(dioProvider));
@@ -1329,5 +1330,140 @@ class ExpensesRepository {
     } on DioException catch (e) {
       throw ApiErrorMapper.map(e);
     }
+  }
+
+  // ─── v2.3 — Phase 22 (async imports), Phase 23 (clustering), Phase 24 (envelopes) ──
+  //
+  // Phase 0 (TDD RED baseline). Implementations land in Phases 1-4. Each
+  // method here will replace its `throw UnimplementedError` with a typed Dio
+  // call against the matching `ExpensesApiPaths.*` constant.
+
+  // Phase 22 ────────────────────────────────────────────────────────────────
+
+  /// Multipart POST to `/import`. Returns `202 Accepted` with `{job_id}`.
+  /// The wizard polls `/import/jobs/{id}` for status (Phase 22 — v2.3).
+  Future<ImportJobEnqueueOut> enqueueImport({
+    required String filePath,
+    required String format,
+    required String accountId,
+    String? filename,
+    String? columnMapping,
+    String? delimiter,
+    String? notes,
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('enqueueImport — Phase 22 implementation');
+  }
+
+  /// GET `/import/jobs/{id}` — poll target for the import wizard.
+  Future<ImportJobOut> fetchImportJob(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('fetchImportJob — Phase 22 implementation');
+  }
+
+  /// POST `/import/jobs/{id}/retry` — reset a failed job to `pending`.
+  Future<ImportJobOut> retryImportJob(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('retryImportJob — Phase 22 implementation');
+  }
+
+  // Phase 23 ────────────────────────────────────────────────────────────────
+
+  /// GET `/clusters?status=…`. Default filter is `pending`.
+  Future<List<MerchantClusterOut>> fetchClusters({
+    String? status,
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('fetchClusters — Phase 23 implementation');
+  }
+
+  /// POST `/clusters/{id}/accept` — promote a pending cluster to a rule.
+  Future<MerchantClusterOut> acceptCluster(
+    String id,
+    ClusterAcceptRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('acceptCluster — Phase 23 implementation');
+  }
+
+  /// POST `/clusters/{id}/reject` — flip a pending cluster to rejected.
+  Future<MerchantClusterOut> rejectCluster(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('rejectCluster — Phase 23 implementation');
+  }
+
+  /// GET `/clusters/rules?active=true|false`.
+  Future<List<NormalizationRuleOut>> fetchNormalizationRules({
+    bool? active,
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError(
+      'fetchNormalizationRules — Phase 23 implementation',
+    );
+  }
+
+  // Phase 24 ────────────────────────────────────────────────────────────────
+
+  /// GET `/envelopes?status=…`. Default hides archived.
+  Future<List<EnvelopeOutV2>> fetchEnvelopes({
+    String? status,
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('fetchEnvelopes — Phase 24 implementation');
+  }
+
+  /// POST `/envelopes` — atomically creates envelope + first funding schedule.
+  Future<EnvelopeOutV2> createEnvelope(
+    EnvelopeCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('createEnvelope — Phase 24 implementation');
+  }
+
+  /// GET `/envelopes/{id}` — `404` for archived envelopes.
+  Future<EnvelopeOutV2> fetchEnvelope(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('fetchEnvelope — Phase 24 implementation');
+  }
+
+  /// PATCH `/envelopes/{id}` — `null`/missing fields mean "do not touch".
+  Future<EnvelopeOutV2> updateEnvelope(
+    String id,
+    EnvelopeUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('updateEnvelope — Phase 24 implementation');
+  }
+
+  /// DELETE `/envelopes/{id}` — soft archive; idempotent (always 200).
+  Future<EnvelopeOutV2> archiveEnvelope(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('archiveEnvelope — Phase 24 implementation');
+  }
+
+  /// GET `/envelopes/{id}/forecast` — projection at dueDate with status badge.
+  Future<EnvelopeForecastOutV2> fetchEnvelopeForecast(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('fetchEnvelopeForecast — Phase 24 implementation');
+  }
+
+  /// GET `/envelopes/{id}/funding-events` — desc-sorted by occurredAt.
+  Future<List<FundingEventOutV2>> fetchFundingEvents(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    throw UnimplementedError('fetchFundingEvents — Phase 24 implementation');
   }
 }
