@@ -1,20 +1,16 @@
 ---
 gsd_state_version: 1.0
-milestone: v8.0
-milestone_name: Offline Mode + Sync (Complete)
-current_phase: 164
-current_phase_name: offline-ux-polish-attachment-sync
-status: complete
-stopped_at: Completed 164-06-PLAN.md
-last_updated: "2026-07-25T16:50:00.000Z"
-last_activity: 2026-07-25
-last_activity_desc: Phase hoomi_app-164 execution complete
+milestone: v8.1
+milestone_name: Expenses v2.3 Alignment
+status: planning
+last_updated: "2026-07-28T14:21:53.098Z"
+last_activity: 2026-07-28
 progress:
-  total_phases: 8
-  completed_phases: 8
-  total_plans: 34
-  completed_plans: 34
-  percent: 100
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State: Hoomi Flutter App
@@ -24,16 +20,14 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-24)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase hoomi_app-164 — offline-ux-polish-attachment-sync — COMPLETE. v8.0 milestone is ready for audit / lifecycle completion.
+**Current focus:** v8.1 — Expenses v2.3 Alignment. Bringing the Expenses module into compliance with the v2.3 backend contract (Phase 21/22/23/24).
 
 ## Current Position
 
-Phase: hoomi_app-164 (offline-ux-polish-attachment-sync) — COMPLETE
-Plan: 6 of 6 — COMPLETE
-Status: All 6 OFFUX requirements covered. End-to-end integration test (`test/integration/phase164_offline_ux_test.dart`, 12 tests) exercises banner states, offline query parity, single-flight guards, attachment independence + process-restart persistence, background pre-sync, group isolation, and dead-network timeout fallback.
-Last activity: 2026-07-25 — Phase hoomi_app-164 execution complete
-
-Progress: [██████████] 100%
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-07-28 — Milestone v8.1 started
 
 ## v8.0 Roadmap Overview
 

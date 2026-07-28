@@ -16,7 +16,25 @@ Users can reliably find, manage, and update their home inventory across devices 
 **Open debt (carried):** v7.7.1 Test Mocks Completion (60 pre-existing runtime failures, MockDio infrastructure + auth/platform-channel override)
 **HUMAN-NEEDED:** Live backend round-trip (CI cannot exercise `hoomi-backend.kinan.me`), camera E2E (`mobile_scanner` needs device), deep-link device test (`web+hoomi` scheme needs platform build)
 
-## Current Milestone: v8.0 Offline Mode + Sync — SHIPPED 2026-07-25
+## Current Milestone: v8.1 Expenses v2.3 Alignment — IN PROGRESS 2026-07-28
+
+**Goal:** Bring hoomi_app's Expenses module into full compliance with the Hoomi-Modules/expenses v2.3 backend contract — async file imports, merchant clustering, envelope budgeting, and breaking changes (parens, signed duplicate-check, soft archive, fiscalYearStart).
+
+**Target features:**
+- **Async file imports** — replace synchronous `/import/confirm` with poll-based `/import/jobs/{id}` (202 + job_id, exponential-backoff polling, retry, progress UI)
+- **Merchant clustering** — accept/reject review UI for `MerchantCluster`; surface `NormalizationRule` list
+- **Envelope budgeting** — full CRUD over `/envelopes` (goal/expense, cadence, funding schedule) plus forecast (`/forecast`) and funding-events timeline (`/funding-events`)
+- **Bug fixes & behavior changes** — emit `parens` (not `parentheses`) for negative format; signed duplicate-check; idempotent soft-archive envelope delete; pass `fiscalYearStart` to `/statistics/monthly`
+- **DTO additions** — `ImportJobStatus`, `MerchantCluster`, `NormalizationRule`, `Envelope`, `EnvelopeForecast`, `FundingEvent`
+
+**Source contract:** `/home/kinan/Other/Develope/Hoomi-Modules/expenses/docs/FLUTTER_HANDOFF_v2.3.md` (Shipped: 2026-07-27, 4/4 phases verified).
+
+**Architecture decisions:**
+- Keep `/api/v1/expenses/...` basepath everywhere (existing gateway strips `/api/v1`); no edits to existing path strings.
+- TDD RED baseline as Phase 0; 4 feature phases mirror the backend's 22/23/24 + 21.
+- 15 new endpoints, ~28 new files (mostly tests + 4 new screens + 5 new controllers + DTOs), ~9 modified files.
+
+## Previous Milestone: v8.0 Offline Mode + Sync — SHIPPED 2026-07-25
 
 **Goal:** Make hoomi_app fully usable offline — browse, search, create, edit, delete across all 29 feature modules — and sync bidirectionally with the cloud backend on reconnect.
 
