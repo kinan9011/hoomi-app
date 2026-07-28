@@ -106,6 +106,7 @@
   "expensesFormatFiscalYearNone": "Nicht gesetzt",
   "expensesFormatFiscalYearSection": "Geschäftsjahr",
   "expensesFormatFiscalYearStartLabel": "Startmonat",
+  "expensesFormatFiscalYearLabel": "Geschäftsjahr",
   "expensesFormatLoadError": "Formateinstellungen konnten nicht geladen werden.",
   "expensesFormatNegativeFormatLabel": "Negativformat",
   "expensesFormatNegativeMinus": "-10",

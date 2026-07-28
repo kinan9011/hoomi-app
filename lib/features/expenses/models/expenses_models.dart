@@ -1065,6 +1065,9 @@ class StatsQuery with _$StatsQuery {
     @Default(<String>[]) List<String> tagIds,
     TransactionType? type,
     StatsGranularity? granularity,
+    // Phase 21 (v2.3): forwarded to `/statistics/monthly`; 1..12 (default 1),
+    // 0 = calendar January. UI uses this to compute fiscal-year buckets.
+    @Default(0) int fiscalYearStart,
   }) = _StatsQuery;
 
   factory StatsQuery.fromJson(Map<String, dynamic> json) =>
@@ -1077,7 +1080,8 @@ class StatsQuery with _$StatsQuery {
       '$startTime|$endTime|'
       '${accountId ?? ''}|${categoryId ?? ''}|'
       '${tagIds.join(",")}|${type?.wireValue ?? ""}|'
-      '${granularity?.wireValue ?? ""}';
+      '${granularity?.wireValue ?? ""}|'
+      'fys=$fiscalYearStart';
 
   /// Build the Dio query string, omitting empty/optional fields.
   Map<String, dynamic> toQueryParameters() {
@@ -1096,6 +1100,11 @@ class StatsQuery with _$StatsQuery {
     }
     if (granularity != null) {
       out['granularity'] = granularity!.wireValue;
+    }
+    // Phase 21 (v2.3): always forward when non-zero so the server uses the
+    // configured fiscal year. Omit when 0 (calendar year = same as default).
+    if (fiscalYearStart > 0) {
+      out['fiscalYearStart'] = fiscalYearStart;
     }
     return out;
   }

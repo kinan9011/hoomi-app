@@ -16005,7 +16005,10 @@ mixin _$StatsQuery {
   String? get categoryId => throw _privateConstructorUsedError;
   List<String> get tagIds => throw _privateConstructorUsedError;
   TransactionType? get type => throw _privateConstructorUsedError;
-  StatsGranularity? get granularity => throw _privateConstructorUsedError;
+  StatsGranularity? get granularity =>
+      throw _privateConstructorUsedError; // Phase 21 (v2.3): forwarded to `/statistics/monthly`; 1..12 (default 1),
+  // 0 = calendar January. UI uses this to compute fiscal-year buckets.
+  int get fiscalYearStart => throw _privateConstructorUsedError;
 
   /// Serializes this StatsQuery to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -16032,6 +16035,7 @@ abstract class $StatsQueryCopyWith<$Res> {
     List<String> tagIds,
     TransactionType? type,
     StatsGranularity? granularity,
+    int fiscalYearStart,
   });
 }
 
@@ -16057,6 +16061,7 @@ class _$StatsQueryCopyWithImpl<$Res, $Val extends StatsQuery>
     Object? tagIds = null,
     Object? type = freezed,
     Object? granularity = freezed,
+    Object? fiscalYearStart = null,
   }) {
     return _then(
       _value.copyWith(
@@ -16088,6 +16093,10 @@ class _$StatsQueryCopyWithImpl<$Res, $Val extends StatsQuery>
                 ? _value.granularity
                 : granularity // ignore: cast_nullable_to_non_nullable
                       as StatsGranularity?,
+            fiscalYearStart: null == fiscalYearStart
+                ? _value.fiscalYearStart
+                : fiscalYearStart // ignore: cast_nullable_to_non_nullable
+                      as int,
           )
           as $Val,
     );
@@ -16111,6 +16120,7 @@ abstract class _$$StatsQueryImplCopyWith<$Res>
     List<String> tagIds,
     TransactionType? type,
     StatsGranularity? granularity,
+    int fiscalYearStart,
   });
 }
 
@@ -16135,6 +16145,7 @@ class __$$StatsQueryImplCopyWithImpl<$Res>
     Object? tagIds = null,
     Object? type = freezed,
     Object? granularity = freezed,
+    Object? fiscalYearStart = null,
   }) {
     return _then(
       _$StatsQueryImpl(
@@ -16166,6 +16177,10 @@ class __$$StatsQueryImplCopyWithImpl<$Res>
             ? _value.granularity
             : granularity // ignore: cast_nullable_to_non_nullable
                   as StatsGranularity?,
+        fiscalYearStart: null == fiscalYearStart
+            ? _value.fiscalYearStart
+            : fiscalYearStart // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -16182,6 +16197,7 @@ class _$StatsQueryImpl extends _StatsQuery {
     final List<String> tagIds = const <String>[],
     this.type,
     this.granularity,
+    this.fiscalYearStart = 0,
   }) : _tagIds = tagIds,
        super._();
 
@@ -16211,10 +16227,15 @@ class _$StatsQueryImpl extends _StatsQuery {
   final TransactionType? type;
   @override
   final StatsGranularity? granularity;
+  // Phase 21 (v2.3): forwarded to `/statistics/monthly`; 1..12 (default 1),
+  // 0 = calendar January. UI uses this to compute fiscal-year buckets.
+  @override
+  @JsonKey()
+  final int fiscalYearStart;
 
   @override
   String toString() {
-    return 'StatsQuery(startTime: $startTime, endTime: $endTime, accountId: $accountId, categoryId: $categoryId, tagIds: $tagIds, type: $type, granularity: $granularity)';
+    return 'StatsQuery(startTime: $startTime, endTime: $endTime, accountId: $accountId, categoryId: $categoryId, tagIds: $tagIds, type: $type, granularity: $granularity, fiscalYearStart: $fiscalYearStart)';
   }
 
   @override
@@ -16232,7 +16253,9 @@ class _$StatsQueryImpl extends _StatsQuery {
             const DeepCollectionEquality().equals(other._tagIds, _tagIds) &&
             (identical(other.type, type) || other.type == type) &&
             (identical(other.granularity, granularity) ||
-                other.granularity == granularity));
+                other.granularity == granularity) &&
+            (identical(other.fiscalYearStart, fiscalYearStart) ||
+                other.fiscalYearStart == fiscalYearStart));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -16246,6 +16269,7 @@ class _$StatsQueryImpl extends _StatsQuery {
     const DeepCollectionEquality().hash(_tagIds),
     type,
     granularity,
+    fiscalYearStart,
   );
 
   /// Create a copy of StatsQuery
@@ -16271,6 +16295,7 @@ abstract class _StatsQuery extends StatsQuery {
     final List<String> tagIds,
     final TransactionType? type,
     final StatsGranularity? granularity,
+    final int fiscalYearStart,
   }) = _$StatsQueryImpl;
   const _StatsQuery._() : super._();
 
@@ -16290,7 +16315,10 @@ abstract class _StatsQuery extends StatsQuery {
   @override
   TransactionType? get type;
   @override
-  StatsGranularity? get granularity;
+  StatsGranularity? get granularity; // Phase 21 (v2.3): forwarded to `/statistics/monthly`; 1..12 (default 1),
+  // 0 = calendar January. UI uses this to compute fiscal-year buckets.
+  @override
+  int get fiscalYearStart;
 
   /// Create a copy of StatsQuery
   /// with the given fields replaced by the non-null parameter values.

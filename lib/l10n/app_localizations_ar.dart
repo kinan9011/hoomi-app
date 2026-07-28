@@ -2242,6 +2242,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesFormatFiscalYearStartLabel => 'شهر بداية السنة المالية';
 
   @override
+  String get expensesFormatFiscalYearLabel => 'مالي';
+
+  @override
   String get expensesFormatLoadError => 'تعذّر تحميل تفضيلات التنسيق.';
 
   @override

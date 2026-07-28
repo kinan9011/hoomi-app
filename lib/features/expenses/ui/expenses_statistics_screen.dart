@@ -8,6 +8,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/format_preferences_controller.dart';
 import '../data/statistics_controller.dart';
 import '../models/expenses_models.dart';
 import 'expenses_statistics_amounts.dart';
@@ -111,7 +112,7 @@ class _ExpensesStatisticsScreenState
                 child: ExpensesCategoriesPieChart(rows: state.categories),
               ),
               _SectionCard(
-                title: l10n.expensesStatisticsMonthlyTitle,
+                title: _monthlyTitle(l10n, ref),
                 child: ExpensesMonthlyBarChart(rows: state.monthly),
               ),
               _SectionCard(
@@ -222,6 +223,19 @@ class _ExpensesStatisticsScreenState
         ),
       ),
     );
+  }
+
+  /// Phase 21 (v2.3): append "(Fiscal)" when the user has set a non-default
+  /// fiscalYearStart in format preferences. The server then returns yearly
+  /// buckets aligned to the configured month instead of calendar months.
+  String _monthlyTitle(AppLocalizations l10n, WidgetRef ref) {
+    final fys =
+        ref.watch(formatPreferencesControllerProvider).preferences?.fiscalYearStart ?? 0;
+    if (fys > 1) {
+      return '${l10n.expensesStatisticsMonthlyTitle} '
+          '(${l10n.expensesFormatFiscalYearLabel})';
+    }
+    return l10n.expensesStatisticsMonthlyTitle;
   }
 }
 

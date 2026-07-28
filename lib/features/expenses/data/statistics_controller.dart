@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../models/expenses_models.dart';
 import 'expenses_repository.dart';
+import 'format_preferences_controller.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
@@ -82,6 +83,7 @@ final statisticsControllerProvider =
       return StatisticsController(
         repository: ref.read(expensesRepositoryProvider),
         cancelToken: cancelToken,
+        ref: ref,
       );
     });
 
@@ -91,12 +93,29 @@ class StatisticsController extends StateNotifier<StatisticsState> {
   StatisticsController({
     required ExpensesRepository repository,
     required CancelToken cancelToken,
+    required Ref ref,
   }) : _repository = repository,
        _cancelToken = cancelToken,
+       _ref = ref,
        super(const StatisticsState.initial());
 
   final ExpensesRepository _repository;
   final CancelToken _cancelToken;
+  final Ref _ref;
+
+  /// Phase 21 (v2.3): read the user's configured fiscal year start and
+  /// forward it to `/statistics/monthly`. Falls back to 0 (calendar January)
+  /// when format preferences have not loaded.
+  int get _fiscalYearStart {
+    final prefs = _ref.read(formatPreferencesControllerProvider).preferences;
+    return prefs?.fiscalYearStart ?? 0;
+  }
+
+  StatsQuery _withFiscalYear(StatsQuery q) {
+    final fys = _fiscalYearStart;
+    if (fys == q.fiscalYearStart) return q;
+    return q.copyWith(fiscalYearStart: fys);
+  }
 
   /// Default groupBy for `/statistics/amounts`. Mutable via [setAmountsGroupBy].
   AmountsGroupBy _groupBy = AmountsGroupBy.category;
@@ -116,7 +135,7 @@ class StatisticsController extends StateNotifier<StatisticsState> {
   Future<void> _refetchAmounts(StatsQuery query) async {
     try {
       final amounts = await _repository.fetchStatsAmounts(
-        query,
+        _withFiscalYear(query),
         groupBy: _groupBy,
         cancelToken: _cancelToken,
       );
@@ -144,20 +163,23 @@ class StatisticsController extends StateNotifier<StatisticsState> {
   /// dashboard into the error state — partial data would be confusing for
   /// the user (they'd see some charts but not others for the same query).
   Future<void> load(StatsQuery query) async {
+    // Phase 21 (v2.3): inject fiscalYearStart from format preferences so
+    // `/statistics/monthly` produces fiscal-year buckets.
+    final effective = _withFiscalYear(query);
     state = state.copyWith(
       status: StatisticsSectionStatus.loading,
       clearError: true,
-      lastQuery: query,
+      lastQuery: effective,
     );
     try {
       final results = await Future.wait(<Future<Object?>>[
-        _repository.fetchStatsCategories(query, cancelToken: _cancelToken),
-        _repository.fetchStatsMonthly(query, cancelToken: _cancelToken),
-        _repository.fetchStatsAssetTrends(query, cancelToken: _cancelToken),
-        _repository.fetchStatsSankey(query, cancelToken: _cancelToken),
-        _repository.fetchStatsHeatmap(query, cancelToken: _cancelToken),
+        _repository.fetchStatsCategories(effective, cancelToken: _cancelToken),
+        _repository.fetchStatsMonthly(effective, cancelToken: _cancelToken),
+        _repository.fetchStatsAssetTrends(effective, cancelToken: _cancelToken),
+        _repository.fetchStatsSankey(effective, cancelToken: _cancelToken),
+        _repository.fetchStatsHeatmap(effective, cancelToken: _cancelToken),
         _repository.fetchStatsAmounts(
-          query,
+          effective,
           groupBy: _groupBy,
           cancelToken: _cancelToken,
         ),

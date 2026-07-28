@@ -775,6 +775,7 @@
   "expensesFormatFiscalYearNone": "غير محدد",
   "expensesFormatFiscalYearSection": "السنة المالية",
   "expensesFormatFiscalYearStartLabel": "شهر بداية السنة المالية",
+  "expensesFormatFiscalYearLabel": "مالي",
   "expensesFormatLoadError": "تعذّر تحميل تفضيلات التنسيق.",
   "expensesFormatNegativeFormatLabel": "تنسيق الأرقام السالبة",
   "expensesFormatNegativeMinus": "-10",

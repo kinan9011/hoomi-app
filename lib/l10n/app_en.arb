@@ -1247,6 +1247,10 @@
   "@expensesFormatFiscalYearStartLabel": {
     "description": "UI-14"
   },
+  "expensesFormatFiscalYearLabel": "Fiscal",
+  "@expensesFormatFiscalYearLabel": {
+    "description": "v8.1 Phase 21 — used as a suffix on the statistics monthly chart title when a non-default fiscal year is configured."
+  },
   "expensesFormatLoadError": "Could not load format preferences.",
   "@expensesFormatLoadError": {
     "description": "UI-14"

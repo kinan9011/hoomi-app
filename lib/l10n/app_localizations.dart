@@ -4354,6 +4354,12 @@ abstract class AppLocalizations {
   /// **'Fiscal year start month'**
   String get expensesFormatFiscalYearStartLabel;
 
+  /// v8.1 Phase 21 — used as a suffix on the statistics monthly chart title when a non-default fiscal year is configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal'**
+  String get expensesFormatFiscalYearLabel;
+
   /// UI-14
   ///
   /// In en, this message translates to:

@@ -2272,6 +2272,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesFormatFiscalYearStartLabel => 'Startmonat';
 
   @override
+  String get expensesFormatFiscalYearLabel => 'Geschäftsjahr';
+
+  @override
   String get expensesFormatLoadError =>
       'Formateinstellungen konnten nicht geladen werden.';
 

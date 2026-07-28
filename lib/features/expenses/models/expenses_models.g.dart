@@ -1287,6 +1287,7 @@ _$StatsQueryImpl _$$StatsQueryImplFromJson(Map<String, dynamic> json) =>
         _$StatsGranularityEnumMap,
         json['granularity'],
       ),
+      fiscalYearStart: (json['fiscalYearStart'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$$StatsQueryImplToJson(_$StatsQueryImpl instance) =>
@@ -1298,6 +1299,7 @@ Map<String, dynamic> _$$StatsQueryImplToJson(_$StatsQueryImpl instance) =>
       'tagIds': instance.tagIds,
       'type': _$TransactionTypeEnumMap[instance.type],
       'granularity': _$StatsGranularityEnumMap[instance.granularity],
+      'fiscalYearStart': instance.fiscalYearStart,
     };
 
 const _$StatsGranularityEnumMap = {
