@@ -14,8 +14,10 @@ import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/expenses_repository.dart';
 import '../data/import_batches_list_controller.dart';
+import '../data/import_job_status_controller.dart';
 import '../data/import_rules_list_controller.dart';
 import '../models/expenses_models.dart';
+import 'widgets/import_progress_card.dart';
 
 /// Import wizard: file picker → preview (≤100 rows) → confirm + batches list
 /// (with rollback) + rules CRUD + CSV template download. Phase 106 — UI-09.
@@ -132,6 +134,10 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
   bool _busy = false;
   String? _errorMessage;
 
+  /// Phase 22 (v2.3): when non-null, an async import job is in flight and
+  /// the wizard mounts the polling controller for this job id.
+  String? _activeJobId;
+
   @override
   void dispose() {
     _formatController.dispose();
@@ -179,7 +185,10 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
     }
   }
 
-  Future<void> _runConfirm() async {
+  /// Phase 22 (v2.3): replaces the synchronous `/import/confirm` with an
+  /// async enqueue + poll loop. Returns immediately with `{job_id}` and the
+  /// wizard mounts the polling controller.
+  Future<void> _runEnqueue() async {
     final l10n = AppLocalizations.of(context)!;
     if (_pickedFilePath == null) {
       setState(() => _errorMessage = l10n.expensesImportPickFile);
@@ -190,35 +199,26 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
       _errorMessage = null;
     });
     final repo = ref.read(expensesRepositoryProvider);
-    final messenger = ScaffoldMessenger.of(context);
     try {
-      final res = await repo.importConfirm(
+      final enqueue = await repo.enqueueImport(
         filePath: _pickedFilePath!,
         filename: _pickedFilename,
         format: _formatController.text.trim(),
         accountId: _accountIdController.text.trim(),
       );
       if (!mounted) return;
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            l10n.expensesImportResultSummary(
-              res.result.inserted,
-              res.result.skipped,
-              res.result.failed,
-            ),
-          ),
-        ),
-      );
-      await ref.read(importBatchesListControllerProvider.notifier).load();
-      if (!mounted) return;
-      setState(() => _preview = null);
+      setState(() {
+        _activeJobId = enqueue.jobId;
+        _busy = false;
+        _preview = null;
+      });
     } catch (error) {
-      printError(error, null, '[ExpensesImportScreen] importConfirm failed');
+      printError(error, null, '[ExpensesImportScreen] enqueueImport failed');
       if (!mounted) return;
-      setState(() => _errorMessage = l10n.expensesImportConfirmError);
-    } finally {
-      if (mounted) setState(() => _busy = false);
+      setState(() {
+        _busy = false;
+        _errorMessage = l10n.expensesImportConfirmError;
+      });
     }
   }
 
@@ -247,7 +247,9 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
               Row(
                 children: [
                   FilledButton.icon(
-                    onPressed: _busy ? null : _pickFile,
+                    onPressed: _busy || _activeJobId != null
+                        ? null
+                        : _pickFile,
                     icon: const Icon(Icons.upload_file_outlined),
                     label: Text(l10n.expensesImportPickFile),
                   ),
@@ -281,12 +283,17 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
               Row(
                 children: [
                   FilledButton.tonal(
-                    onPressed: _busy ? null : _runPreview,
+                    onPressed:
+                        _busy || _activeJobId != null ? null : _runPreview,
                     child: Text(l10n.expensesImportRunPreview),
                   ),
                   const SizedBox(width: HoomiSpacing.sm),
                   FilledButton(
-                    onPressed: _busy || _preview == null ? null : _runConfirm,
+                    onPressed: _busy ||
+                            _activeJobId != null ||
+                            _pickedFilePath == null
+                        ? null
+                        : _runEnqueue,
                     child: Text(l10n.expensesImportRunConfirm),
                   ),
                 ],
@@ -295,8 +302,31 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
           ),
         ),
         const SizedBox(height: HoomiSpacing.md),
+        // Phase 22 (v2.3): when a job is queued, the progress card replaces
+        // the synchronous preview table.
+        if (_activeJobId != null)
+          _JobProgressSection(
+            jobId: _activeJobId!,
+            onCompleted: () async {
+              await ref.read(importBatchesListControllerProvider.notifier).load();
+              if (!mounted) return;
+              setState(() {
+                _activeJobId = null;
+                _preview = null;
+                _pickedFilePath = null;
+                _pickedFilename = null;
+              });
+            },
+            onCancel: () {
+              ref
+                  .read(importJobStatusControllerProvider(_activeJobId!)
+                      .notifier)
+                  .cancel();
+              setState(() => _activeJobId = null);
+            },
+          ),
         if (_busy) const LoadingView(),
-        if (!_busy && _preview == null)
+        if (!_busy && _activeJobId == null && _preview == null)
           HoomiOneUiResponsiveContent(
             padding: const EdgeInsets.all(HoomiSpacing.lg),
             child: EmptyStateView(
@@ -304,12 +334,81 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
               title: l10n.expensesImportEmptyPreview,
             ),
           ),
-        if (!_busy && _preview != null)
+        if (!_busy && _activeJobId == null && _preview != null)
           HoomiOneUiResponsiveContent(
             padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
             child: _PreviewTable(preview: _preview!),
           ),
       ],
+    );
+  }
+}
+
+/// Phase 22 (v2.3): subscribes to the polling controller for a single
+/// import job and renders the progress card. Hands off to the parent's
+/// `onCompleted` / `onCancel` callbacks when the loop terminates.
+class _JobProgressSection extends ConsumerWidget {
+  const _JobProgressSection({
+    required this.jobId,
+    required this.onCompleted,
+    required this.onCancel,
+  });
+
+  final String jobId;
+  final Future<void> Function() onCompleted;
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final state = ref.watch(importJobStatusControllerProvider(jobId));
+    final controller =
+        ref.read(importJobStatusControllerProvider(jobId).notifier);
+
+    ref.listen<ImportJobPollState>(
+      importJobStatusControllerProvider(jobId),
+      (prev, next) {
+        if (prev?.status == ImportJobPollStatus.polling &&
+            next.status == ImportJobPollStatus.completed) {
+          messenger.showSnackBar(
+            SnackBar(
+              content: Text(
+                l10n.expensesImportResultSummary(
+                  next.job?.inserted ?? 0,
+                  next.job?.skipped ?? 0,
+                  next.job?.failed ?? 0,
+                ),
+              ),
+            ),
+          );
+          onCompleted();
+        } else if (prev?.status == ImportJobPollStatus.polling &&
+            next.status == ImportJobPollStatus.failed) {
+          messenger.showSnackBar(
+            SnackBar(
+              content: Text(
+                next.job != null && next.job!.errorMessage.isNotEmpty
+                    ? next.job!.errorMessage
+                    : l10n.expensesImportJobFailed,
+              ),
+            ),
+          );
+        } else if (next.status == ImportJobPollStatus.stalled) {
+          messenger.showSnackBar(
+            SnackBar(content: Text(l10n.expensesImportJobStalled)),
+          );
+        }
+      },
+    );
+
+    return HoomiOneUiResponsiveContent(
+      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+      child: ImportProgressCard(
+        state: state,
+        onRetry: () => controller.retry(),
+        onCancel: onCancel,
+      ),
     );
   }
 }

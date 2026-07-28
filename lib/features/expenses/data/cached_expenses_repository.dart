@@ -717,28 +717,6 @@ class CachedExpensesRepository implements ExpensesRepository {
       );
 
   @override
-  Future<({ImportResult result, String? batchId})> importConfirm({
-    required String filePath,
-    required String format,
-    required String accountId,
-    String? filename,
-    String? columnMapping,
-    String? delimiter,
-    String? notes,
-    CancelToken? cancelToken,
-  }) =>
-      _inner.importConfirm(
-        filePath: filePath,
-        format: format,
-        accountId: accountId,
-        filename: filename,
-        columnMapping: columnMapping,
-        delimiter: delimiter,
-        notes: notes,
-        cancelToken: cancelToken,
-      );
-
-  @override
   Future<List<ImportBatchOut>> fetchImportBatches({CancelToken? cancelToken}) =>
       _inner.fetchImportBatches(cancelToken: cancelToken);
 

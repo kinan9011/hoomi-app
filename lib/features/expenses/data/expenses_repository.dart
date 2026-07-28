@@ -915,51 +915,6 @@ class ExpensesRepository {
     return ImportPreviewResponse.fromJson(response.data ?? const {});
   }
 
-  /// Multipart POST to `/import/confirm`. Returns the [ImportResult] plus the
-  /// batch id read from the `X-Batch-Id` response header (so the UI can show
-  /// "imported into batch `xxx`" and the batches list auto-refreshes).
-  Future<({ImportResult result, String? batchId})> importConfirm({
-    required String filePath,
-    required String format,
-    required String accountId,
-    String? filename,
-    String? columnMapping,
-    String? delimiter,
-    String? notes,
-    CancelToken? cancelToken,
-  }) async {
-    final multipartFile = filename == null
-        ? await MultipartFile.fromFile(filePath)
-        : await MultipartFile.fromFile(filePath, filename: filename);
-    final formMap = <String, dynamic>{
-      'format': format,
-      'file': multipartFile,
-      'account_id': accountId,
-    };
-    if (columnMapping != null && columnMapping.isNotEmpty) {
-      formMap['column_mapping'] = columnMapping;
-    }
-    if (delimiter != null && delimiter.isNotEmpty) {
-      formMap['delimiter'] = delimiter;
-    }
-    if (notes != null && notes.isNotEmpty) {
-      formMap['notes'] = notes;
-    }
-    final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
-        ExpensesApiPaths.importConfirm,
-        data: FormData.fromMap(formMap),
-        cancelToken: cancelToken,
-      ),
-    );
-    final rawId = response.headers.value('x-batch-id');
-    final batchId = rawId == null || rawId.isEmpty ? null : rawId;
-    return (
-      result: ImportResult.fromJson(response.data ?? const {}),
-      batchId: batchId,
-    );
-  }
-
   Future<List<ImportBatchOut>> fetchImportBatches({
     CancelToken? cancelToken,
   }) async {
@@ -1352,7 +1307,35 @@ class ExpensesRepository {
     String? notes,
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('enqueueImport — Phase 22 implementation');
+    final multipartFile = filename == null
+        ? await MultipartFile.fromFile(filePath)
+        : await MultipartFile.fromFile(filePath, filename: filename);
+    final formMap = <String, dynamic>{
+      'format': format,
+      'file': multipartFile,
+      'account_id': accountId,
+    };
+    if (columnMapping != null && columnMapping.isNotEmpty) {
+      formMap['column_mapping'] = columnMapping;
+    }
+    if (delimiter != null && delimiter.isNotEmpty) {
+      formMap['delimiter'] = delimiter;
+    }
+    if (notes != null && notes.isNotEmpty) {
+      formMap['notes'] = notes;
+    }
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.importEnqueue,
+        data: FormData.fromMap(formMap),
+        options: Options(
+          validateStatus: (status) =>
+              status != null && (status >= 200 && status < 300),
+        ),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ImportJobEnqueueOut.fromJson(response.data ?? const {});
   }
 
   /// GET `/import/jobs/{id}` — poll target for the import wizard.
@@ -1360,7 +1343,13 @@ class ExpensesRepository {
     String id, {
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('fetchImportJob — Phase 22 implementation');
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.importJob(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ImportJobOut.fromJson(response.data ?? const {});
   }
 
   /// POST `/import/jobs/{id}/retry` — reset a failed job to `pending`.
@@ -1368,7 +1357,13 @@ class ExpensesRepository {
     String id, {
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('retryImportJob — Phase 22 implementation');
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.importJobRetry(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ImportJobOut.fromJson(response.data ?? const {});
   }
 
   // Phase 23 ────────────────────────────────────────────────────────────────

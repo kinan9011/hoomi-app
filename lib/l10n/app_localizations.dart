@@ -1858,7 +1858,7 @@ abstract class AppLocalizations {
   /// **'Coming Soon'**
   String get comingSoon;
 
-  /// No description provided for @commonCancel.
+  /// Generic cancel CTA — used by the import progress card
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
@@ -4506,6 +4506,60 @@ abstract class AppLocalizations {
     Object failed,
     Object inserted,
     Object skipped,
+  );
+
+  /// v8.1 Phase 22 — status banner for a freshly enqueued async import job
+  ///
+  /// In en, this message translates to:
+  /// **'Import queued'**
+  String get expensesImportJobQueued;
+
+  /// v8.1 Phase 22 — status banner while polling /import/jobs/{id}
+  ///
+  /// In en, this message translates to:
+  /// **'Processing…'**
+  String get expensesImportJobProcessing;
+
+  /// v8.1 Phase 22 — terminal status when the job reaches status=completed
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete'**
+  String get expensesImportJobCompleted;
+
+  /// v8.1 Phase 22 — terminal status when the job reaches status=failed
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed'**
+  String get expensesImportJobFailed;
+
+  /// v8.1 Phase 22 — terminal status when the user cancels polling
+  ///
+  /// In en, this message translates to:
+  /// **'Import cancelled'**
+  String get expensesImportJobCancelled;
+
+  /// v8.1 Phase 22 — terminal status when no updatedAtMs advance for 30 iterations
+  ///
+  /// In en, this message translates to:
+  /// **'Import stalled — server not making progress. Try retry.'**
+  String get expensesImportJobStalled;
+
+  /// v8.1 Phase 22 — retry CTA on a failed or stalled job
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get expensesImportJobRetry;
+
+  /// v8.1 Phase 22 — body of the progress card showing live counters
+  ///
+  /// In en, this message translates to:
+  /// **'Processed {rowsProcessed}/{totalRows} · inserted {inserted}, skipped {skipped}, failed {failed}'**
+  String expensesImportJobProgress(
+    int rowsProcessed,
+    int totalRows,
+    int inserted,
+    int skipped,
+    int failed,
   );
 
   /// Rollback CTA on a batch row

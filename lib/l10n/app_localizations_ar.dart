@@ -2324,6 +2324,39 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get expensesImportJobQueued => 'تم إدراج الاستيراد في قائمة الانتظار';
+
+  @override
+  String get expensesImportJobProcessing => 'جارٍ المعالجة…';
+
+  @override
+  String get expensesImportJobCompleted => 'اكتمل الاستيراد';
+
+  @override
+  String get expensesImportJobFailed => 'فشل الاستيراد';
+
+  @override
+  String get expensesImportJobCancelled => 'تم إلغاء الاستيراد';
+
+  @override
+  String get expensesImportJobStalled =>
+      'تعطّل الاستيراد — الخادم لا يُحرز تقدماً. حاول مجدداً.';
+
+  @override
+  String get expensesImportJobRetry => 'إعادة المحاولة';
+
+  @override
+  String expensesImportJobProgress(
+    int rowsProcessed,
+    int totalRows,
+    int inserted,
+    int skipped,
+    int failed,
+  ) {
+    return 'تمت معالجة $rowsProcessed/$totalRows · مُدرج $inserted، تم التخطي $skipped، فشل $failed';
+  }
+
+  @override
   String get expensesImportRollback => 'تراجع';
 
   @override

@@ -80,10 +80,14 @@ final statisticsControllerProvider =
     StateNotifierProvider<StatisticsController, StatisticsState>((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
+      // Phase 21 (v2.3): read fiscalYearStart from format preferences and
+      // forward it to `/statistics/monthly`. The reader is a closure so
+      // the controller receives a fresh value on every query.
       return StatisticsController(
         repository: ref.read(expensesRepositoryProvider),
         cancelToken: cancelToken,
-        ref: ref,
+        fiscalYearReader: () =>
+            ref.read(formatPreferencesControllerProvider).preferences?.fiscalYearStart ?? 0,
       );
     });
 
@@ -93,23 +97,21 @@ class StatisticsController extends StateNotifier<StatisticsState> {
   StatisticsController({
     required ExpensesRepository repository,
     required CancelToken cancelToken,
-    required Ref ref,
+    int Function()? fiscalYearReader,
   }) : _repository = repository,
        _cancelToken = cancelToken,
-       _ref = ref,
+       _fiscalYearReader = fiscalYearReader,
        super(const StatisticsState.initial());
 
   final ExpensesRepository _repository;
   final CancelToken _cancelToken;
-  final Ref _ref;
 
-  /// Phase 21 (v2.3): read the user's configured fiscal year start and
-  /// forward it to `/statistics/monthly`. Falls back to 0 (calendar January)
-  /// when format preferences have not loaded.
-  int get _fiscalYearStart {
-    final prefs = _ref.read(formatPreferencesControllerProvider).preferences;
-    return prefs?.fiscalYearStart ?? 0;
-  }
+  /// Phase 21 (v2.3): injected so tests can supply a known fiscal year
+  /// without wiring up a full Riverpod container. In production this is
+  /// wired by the provider to read `formatPreferencesControllerProvider`.
+  final int Function()? _fiscalYearReader;
+
+  int get _fiscalYearStart => _fiscalYearReader?.call() ?? 0;
 
   StatsQuery _withFiscalYear(StatsQuery q) {
     final fys = _fiscalYearStart;

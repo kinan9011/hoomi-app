@@ -128,9 +128,6 @@ abstract final class ExpensesApiPaths {
   /// Preview a CSV import before committing.
   static const String importPreview = '/api/v1/expenses/import/preview';
 
-  /// Commit a previewed import.
-  static const String importConfirm = '/api/v1/expenses/import/confirm';
-
   /// Enqueue an async import job. Returns `202 Accepted` with `{job_id}`.
   /// (Phase 22 — v2.3)
   static const String importEnqueue = '/api/v1/expenses/import';

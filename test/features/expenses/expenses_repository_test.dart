@@ -975,32 +975,6 @@ void main() {
       },
     );
 
-    test(
-      'importConfirm POSTs multipart /import/confirm and reads X-Batch-Id',
-      () async {
-        adapter.responseHeadersOverride = <String, List<String>>{
-          'x-batch-id': ['batch-from-server'],
-        };
-        adapter.onPostMultipartJson = (_) => {
-          'inserted': 100,
-          'skipped': 2,
-          'failed': 1,
-        };
-        final tmp = await _writeTempCsv('confirm');
-        final result = await repo.importConfirm(
-          filePath: tmp.path,
-          format: 'csv-default',
-          accountId: 'acc1',
-          notes: 'trial',
-        );
-        expect(result.result.inserted, 100);
-        expect(result.result.skipped, 2);
-        expect(result.result.failed, 1);
-        expect(result.batchId, 'batch-from-server');
-        expect(adapter.lastPost, '/api/v1/expenses/import/confirm');
-        expect(adapter.lastPostWasMultipart, isTrue);
-      },
-    );
   });
 
   group('Statistics (Phase 108 — API-11)', () {

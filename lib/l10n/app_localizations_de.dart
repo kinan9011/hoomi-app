@@ -2357,6 +2357,39 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get expensesImportJobQueued => 'Import eingereiht';
+
+  @override
+  String get expensesImportJobProcessing => 'Wird verarbeitet…';
+
+  @override
+  String get expensesImportJobCompleted => 'Import abgeschlossen';
+
+  @override
+  String get expensesImportJobFailed => 'Import fehlgeschlagen';
+
+  @override
+  String get expensesImportJobCancelled => 'Import abgebrochen';
+
+  @override
+  String get expensesImportJobStalled =>
+      'Import hängt — Server reagiert nicht. Bitte erneut versuchen.';
+
+  @override
+  String get expensesImportJobRetry => 'Erneut versuchen';
+
+  @override
+  String expensesImportJobProgress(
+    int rowsProcessed,
+    int totalRows,
+    int inserted,
+    int skipped,
+    int failed,
+  ) {
+    return 'Verarbeitet $rowsProcessed/$totalRows · eingefügt $inserted, übersprungen $skipped, fehlgeschlagen $failed';
+  }
+
+  @override
   String get expensesImportRollback => 'Rollback';
 
   @override

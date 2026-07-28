@@ -1347,6 +1347,49 @@
   "@expensesImportResultSummary": {
     "description": "Snackbar after import confirm"
   },
+  "expensesImportJobQueued": "Import queued",
+  "@expensesImportJobQueued": {
+    "description": "v8.1 Phase 22 — status banner for a freshly enqueued async import job"
+  },
+  "expensesImportJobProcessing": "Processing…",
+  "@expensesImportJobProcessing": {
+    "description": "v8.1 Phase 22 — status banner while polling /import/jobs/{id}"
+  },
+  "expensesImportJobCompleted": "Import complete",
+  "@expensesImportJobCompleted": {
+    "description": "v8.1 Phase 22 — terminal status when the job reaches status=completed"
+  },
+  "expensesImportJobFailed": "Import failed",
+  "@expensesImportJobFailed": {
+    "description": "v8.1 Phase 22 — terminal status when the job reaches status=failed"
+  },
+  "expensesImportJobCancelled": "Import cancelled",
+  "@expensesImportJobCancelled": {
+    "description": "v8.1 Phase 22 — terminal status when the user cancels polling"
+  },
+  "expensesImportJobStalled": "Import stalled — server not making progress. Try retry.",
+  "@expensesImportJobStalled": {
+    "description": "v8.1 Phase 22 — terminal status when no updatedAtMs advance for 30 iterations"
+  },
+  "expensesImportJobRetry": "Retry",
+  "@expensesImportJobRetry": {
+    "description": "v8.1 Phase 22 — retry CTA on a failed or stalled job"
+  },
+  "expensesImportJobProgress": "Processed {rowsProcessed}/{totalRows} · inserted {inserted}, skipped {skipped}, failed {failed}",
+  "@expensesImportJobProgress": {
+    "description": "v8.1 Phase 22 — body of the progress card showing live counters",
+    "placeholders": {
+      "rowsProcessed": { "type": "int" },
+      "totalRows": { "type": "int" },
+      "inserted": { "type": "int" },
+      "skipped": { "type": "int" },
+      "failed": { "type": "int" }
+    }
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Generic cancel CTA — used by the import progress card"
+  },
   "expensesImportRollback": "Rollback",
   "@expensesImportRollback": {
     "description": "Rollback CTA on a batch row"
