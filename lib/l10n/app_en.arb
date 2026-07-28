@@ -1307,6 +1307,134 @@
   "@expensesNormalizationRulesActiveToggle": {
     "description": "v8.1 Phase 23 — label for the active-only filter toggle"
   },
+  "expensesEnvelopesTitle": "Envelopes",
+  "@expensesEnvelopesTitle": {
+    "description": "v8.1 Phase 24 — list-screen title"
+  },
+  "expensesEnvelopesEmpty": "No envelopes yet. Create one to start budgeting.",
+  "@expensesEnvelopesEmpty": {
+    "description": "v8.1 Phase 24 — empty state for the list screen"
+  },
+  "expensesEnvelopesAdd": "New envelope",
+  "@expensesEnvelopesAdd": {
+    "description": "v8.1 Phase 24 — FAB / button label for create"
+  },
+  "expensesEnvelopeStatusFilter": "Status",
+  "@expensesEnvelopeStatusFilter": {
+    "description": "v8.1 Phase 24 — label for the active/completed/archived filter chips"
+  },
+  "expensesEnvelopeShowArchived": "View archived",
+  "@expensesEnvelopeShowArchived": {
+    "description": "v8.1 Phase 24 — toggle label for showing archived envelopes"
+  },
+  "expensesEnvelopeKindGoal": "Goal",
+  "@expensesEnvelopeKindGoal": {
+    "description": "v8.1 Phase 24 — picker label for envelope kind=goal"
+  },
+  "expensesEnvelopeKindExpense": "Expense",
+  "@expensesEnvelopeKindExpense": {
+    "description": "v8.1 Phase 24 — picker label for envelope kind=expense"
+  },
+  "expensesEnvelopeCadenceMonthly": "Monthly",
+  "@expensesEnvelopeCadenceMonthly": {
+    "description": "v8.1 Phase 24 — picker label for cadence=monthly"
+  },
+  "expensesEnvelopeCadenceBiweekly": "Bi-weekly",
+  "@expensesEnvelopeCadenceBiweekly": {
+    "description": "v8.1 Phase 24 — picker label for cadence=biweekly"
+  },
+  "expensesEnvelopeCadenceWeekly": "Weekly",
+  "@expensesEnvelopeCadenceWeekly": {
+    "description": "v8.1 Phase 24 — picker label for cadence=weekly"
+  },
+  "expensesEnvelopeFormNameLabel": "Name",
+  "@expensesEnvelopeFormNameLabel": {
+    "description": "v8.1 Phase 24 — form field label"
+  },
+  "expensesEnvelopeFormTargetLabel": "Target amount (cents)",
+  "@expensesEnvelopeFormTargetLabel": {
+    "description": "v8.1 Phase 24 — form field label (cents string)"
+  },
+  "expensesEnvelopeFormCurrencyLabel": "Currency (ISO 4217)",
+  "@expensesEnvelopeFormCurrencyLabel": {
+    "description": "v8.1 Phase 24 — form field label"
+  },
+  "expensesEnvelopeFormFundingAccountLabel": "Funding account id",
+  "@expensesEnvelopeFormFundingAccountLabel": {
+    "description": "v8.1 Phase 24 — form field label"
+  },
+  "expensesEnvelopeFormDueDateLabel": "Due date",
+  "@expensesEnvelopeFormDueDateLabel": {
+    "description": "v8.1 Phase 24 — form field label"
+  },
+  "expensesEnvelopeFormRolloverLabel": "Roll over surplus",
+  "@expensesEnvelopeFormRolloverLabel": {
+    "description": "v8.1 Phase 24 — switch label"
+  },
+  "expensesEnvelopeFormNotesLabel": "Notes",
+  "@expensesEnvelopeFormNotesLabel": {
+    "description": "v8.1 Phase 24 — form field label"
+  },
+  "expensesEnvelopeFormValidationRequired": "Required",
+  "@expensesEnvelopeFormValidationRequired": {
+    "description": "v8.1 Phase 24 — generic validation error"
+  },
+  "expensesEnvelopeForecastTitle": "Forecast",
+  "@expensesEnvelopeForecastTitle": {
+    "description": "v8.1 Phase 24 — section title on detail screen"
+  },
+  "expensesEnvelopeForecastBehind": "Behind",
+  "@expensesEnvelopeForecastBehind": {
+    "description": "v8.1 Phase 24 — projectedStatus=behind label (color-blind safe via text)"
+  },
+  "expensesEnvelopeForecastOnTrack": "On track",
+  "@expensesEnvelopeForecastOnTrack": {
+    "description": "v8.1 Phase 24 — projectedStatus=on_track label"
+  },
+  "expensesEnvelopeForecastAhead": "Ahead",
+  "@expensesEnvelopeForecastAhead": {
+    "description": "v8.1 Phase 24 — projectedStatus=ahead label"
+  },
+  "expensesEnvelopeFundingEventsTitle": "Funding events",
+  "@expensesEnvelopeFundingEventsTitle": {
+    "description": "v8.1 Phase 24 — section title on detail screen"
+  },
+  "expensesEnvelopeFundingEventApplied": "Applied",
+  "@expensesEnvelopeFundingEventApplied": {
+    "description": "v8.1 Phase 24 — funding event status label"
+  },
+  "expensesEnvelopeFundingEventSkipped": "Skipped",
+  "@expensesEnvelopeFundingEventSkipped": {
+    "description": "v8.1 Phase 24 — funding event status label"
+  },
+  "expensesEnvelopeFundingEventPending": "Pending",
+  "@expensesEnvelopeFundingEventPending": {
+    "description": "v8.1 Phase 24 — funding event status label"
+  },
+  "expensesEnvelopeArchiveTitle": "Archive envelope",
+  "@expensesEnvelopeArchiveTitle": {
+    "description": "v8.1 Phase 24 — confirm dialog title"
+  },
+  "expensesEnvelopeArchiveBody": "This is a one-way soft archive. The envelope will be hidden from the default list.",
+  "@expensesEnvelopeArchiveBody": {
+    "description": "v8.1 Phase 24 — confirm dialog body"
+  },
+  "expensesEnvelopeCurrentBalance": "Current balance",
+  "@expensesEnvelopeCurrentBalance": {
+    "description": "v8.1 Phase 24 — section header on detail screen"
+  },
+  "expensesEnvelopeTargetAmount": "Target",
+  "@expensesEnvelopeTargetAmount": {
+    "description": "v8.1 Phase 24 — section header on detail screen"
+  },
+  "expensesEnvelopeSavedSuccess": "Envelope saved",
+  "@expensesEnvelopeSavedSuccess": {
+    "description": "v8.1 Phase 24 — snackbar after form submit"
+  },
+  "expensesEnvelopeArchivedSuccess": "Envelope archived",
+  "@expensesEnvelopeArchivedSuccess": {
+    "description": "v8.1 Phase 24 — snackbar after archive"
+  },
   "expensesFormatLoadError": "Could not load format preferences.",
   "@expensesFormatLoadError": {
     "description": "UI-14"

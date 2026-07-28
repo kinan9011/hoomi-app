@@ -4438,6 +4438,198 @@ abstract class AppLocalizations {
   /// **'Active'**
   String get expensesNormalizationRulesActiveToggle;
 
+  /// v8.1 Phase 24 — list-screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Envelopes'**
+  String get expensesEnvelopesTitle;
+
+  /// v8.1 Phase 24 — empty state for the list screen
+  ///
+  /// In en, this message translates to:
+  /// **'No envelopes yet. Create one to start budgeting.'**
+  String get expensesEnvelopesEmpty;
+
+  /// v8.1 Phase 24 — FAB / button label for create
+  ///
+  /// In en, this message translates to:
+  /// **'New envelope'**
+  String get expensesEnvelopesAdd;
+
+  /// v8.1 Phase 24 — label for the active/completed/archived filter chips
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get expensesEnvelopeStatusFilter;
+
+  /// v8.1 Phase 24 — toggle label for showing archived envelopes
+  ///
+  /// In en, this message translates to:
+  /// **'View archived'**
+  String get expensesEnvelopeShowArchived;
+
+  /// v8.1 Phase 24 — picker label for envelope kind=goal
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get expensesEnvelopeKindGoal;
+
+  /// v8.1 Phase 24 — picker label for envelope kind=expense
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get expensesEnvelopeKindExpense;
+
+  /// v8.1 Phase 24 — picker label for cadence=monthly
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get expensesEnvelopeCadenceMonthly;
+
+  /// v8.1 Phase 24 — picker label for cadence=biweekly
+  ///
+  /// In en, this message translates to:
+  /// **'Bi-weekly'**
+  String get expensesEnvelopeCadenceBiweekly;
+
+  /// v8.1 Phase 24 — picker label for cadence=weekly
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get expensesEnvelopeCadenceWeekly;
+
+  /// v8.1 Phase 24 — form field label
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get expensesEnvelopeFormNameLabel;
+
+  /// v8.1 Phase 24 — form field label (cents string)
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount (cents)'**
+  String get expensesEnvelopeFormTargetLabel;
+
+  /// v8.1 Phase 24 — form field label
+  ///
+  /// In en, this message translates to:
+  /// **'Currency (ISO 4217)'**
+  String get expensesEnvelopeFormCurrencyLabel;
+
+  /// v8.1 Phase 24 — form field label
+  ///
+  /// In en, this message translates to:
+  /// **'Funding account id'**
+  String get expensesEnvelopeFormFundingAccountLabel;
+
+  /// v8.1 Phase 24 — form field label
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get expensesEnvelopeFormDueDateLabel;
+
+  /// v8.1 Phase 24 — switch label
+  ///
+  /// In en, this message translates to:
+  /// **'Roll over surplus'**
+  String get expensesEnvelopeFormRolloverLabel;
+
+  /// v8.1 Phase 24 — form field label
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get expensesEnvelopeFormNotesLabel;
+
+  /// v8.1 Phase 24 — generic validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get expensesEnvelopeFormValidationRequired;
+
+  /// v8.1 Phase 24 — section title on detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast'**
+  String get expensesEnvelopeForecastTitle;
+
+  /// v8.1 Phase 24 — projectedStatus=behind label (color-blind safe via text)
+  ///
+  /// In en, this message translates to:
+  /// **'Behind'**
+  String get expensesEnvelopeForecastBehind;
+
+  /// v8.1 Phase 24 — projectedStatus=on_track label
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get expensesEnvelopeForecastOnTrack;
+
+  /// v8.1 Phase 24 — projectedStatus=ahead label
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead'**
+  String get expensesEnvelopeForecastAhead;
+
+  /// v8.1 Phase 24 — section title on detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Funding events'**
+  String get expensesEnvelopeFundingEventsTitle;
+
+  /// v8.1 Phase 24 — funding event status label
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get expensesEnvelopeFundingEventApplied;
+
+  /// v8.1 Phase 24 — funding event status label
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get expensesEnvelopeFundingEventSkipped;
+
+  /// v8.1 Phase 24 — funding event status label
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get expensesEnvelopeFundingEventPending;
+
+  /// v8.1 Phase 24 — confirm dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Archive envelope'**
+  String get expensesEnvelopeArchiveTitle;
+
+  /// v8.1 Phase 24 — confirm dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'This is a one-way soft archive. The envelope will be hidden from the default list.'**
+  String get expensesEnvelopeArchiveBody;
+
+  /// v8.1 Phase 24 — section header on detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Current balance'**
+  String get expensesEnvelopeCurrentBalance;
+
+  /// v8.1 Phase 24 — section header on detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get expensesEnvelopeTargetAmount;
+
+  /// v8.1 Phase 24 — snackbar after form submit
+  ///
+  /// In en, this message translates to:
+  /// **'Envelope saved'**
+  String get expensesEnvelopeSavedSuccess;
+
+  /// v8.1 Phase 24 — snackbar after archive
+  ///
+  /// In en, this message translates to:
+  /// **'Envelope archived'**
+  String get expensesEnvelopeArchivedSuccess;
+
   /// UI-14
   ///
   /// In en, this message translates to:

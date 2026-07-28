@@ -1451,7 +1451,22 @@ class ExpensesRepository {
     String? status,
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('fetchEnvelopes — Phase 24 implementation');
+    final query = <String, dynamic>{};
+    if (status != null && status.isNotEmpty) {
+      query['status'] = status;
+    }
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.envelopes,
+        queryParameters: query.isEmpty ? null : query,
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(EnvelopeOutV2.fromJson)
+        .toList(growable: false);
   }
 
   /// POST `/envelopes` — atomically creates envelope + first funding schedule.
@@ -1459,7 +1474,14 @@ class ExpensesRepository {
     EnvelopeCreate request, {
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('createEnvelope — Phase 24 implementation');
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.envelopes,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return EnvelopeOutV2.fromJson(response.data ?? const {});
   }
 
   /// GET `/envelopes/{id}` — `404` for archived envelopes.
@@ -1467,7 +1489,13 @@ class ExpensesRepository {
     String id, {
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('fetchEnvelope — Phase 24 implementation');
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.envelope(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return EnvelopeOutV2.fromJson(response.data ?? const {});
   }
 
   /// PATCH `/envelopes/{id}` — `null`/missing fields mean "do not touch".
@@ -1476,15 +1504,29 @@ class ExpensesRepository {
     EnvelopeUpdate request, {
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('updateEnvelope — Phase 24 implementation');
+    final response = await _guard(
+      () => _dio.patch<Map<String, dynamic>>(
+        ExpensesApiPaths.envelope(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return EnvelopeOutV2.fromJson(response.data ?? const {});
   }
 
   /// DELETE `/envelopes/{id}` — soft archive; idempotent (always 200).
+  /// Returns the archived row (never 404) — see v2.3 §4.5.
   Future<EnvelopeOutV2> archiveEnvelope(
     String id, {
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('archiveEnvelope — Phase 24 implementation');
+    final response = await _guard(
+      () => _dio.delete<Map<String, dynamic>>(
+        ExpensesApiPaths.envelope(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return EnvelopeOutV2.fromJson(response.data ?? const {});
   }
 
   /// GET `/envelopes/{id}/forecast` — projection at dueDate with status badge.
@@ -1492,7 +1534,13 @@ class ExpensesRepository {
     String id, {
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('fetchEnvelopeForecast — Phase 24 implementation');
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.envelopeForecast(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return EnvelopeForecastOutV2.fromJson(response.data ?? const {});
   }
 
   /// GET `/envelopes/{id}/funding-events` — desc-sorted by occurredAt.
@@ -1500,6 +1548,16 @@ class ExpensesRepository {
     String id, {
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('fetchFundingEvents — Phase 24 implementation');
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.envelopeFundingEvents(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(FundingEventOutV2.fromJson)
+        .toList(growable: false);
   }
 }

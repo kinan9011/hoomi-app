@@ -2305,6 +2305,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesNormalizationRulesActiveToggle => 'Active';
 
   @override
+  String get expensesEnvelopesTitle => 'Envelopes';
+
+  @override
+  String get expensesEnvelopesEmpty =>
+      'No envelopes yet. Create one to start budgeting.';
+
+  @override
+  String get expensesEnvelopesAdd => 'New envelope';
+
+  @override
+  String get expensesEnvelopeStatusFilter => 'Status';
+
+  @override
+  String get expensesEnvelopeShowArchived => 'View archived';
+
+  @override
+  String get expensesEnvelopeKindGoal => 'Goal';
+
+  @override
+  String get expensesEnvelopeKindExpense => 'Expense';
+
+  @override
+  String get expensesEnvelopeCadenceMonthly => 'Monthly';
+
+  @override
+  String get expensesEnvelopeCadenceBiweekly => 'Bi-weekly';
+
+  @override
+  String get expensesEnvelopeCadenceWeekly => 'Weekly';
+
+  @override
+  String get expensesEnvelopeFormNameLabel => 'Name';
+
+  @override
+  String get expensesEnvelopeFormTargetLabel => 'Target amount (cents)';
+
+  @override
+  String get expensesEnvelopeFormCurrencyLabel => 'Currency (ISO 4217)';
+
+  @override
+  String get expensesEnvelopeFormFundingAccountLabel => 'Funding account id';
+
+  @override
+  String get expensesEnvelopeFormDueDateLabel => 'Due date';
+
+  @override
+  String get expensesEnvelopeFormRolloverLabel => 'Roll over surplus';
+
+  @override
+  String get expensesEnvelopeFormNotesLabel => 'Notes';
+
+  @override
+  String get expensesEnvelopeFormValidationRequired => 'Required';
+
+  @override
+  String get expensesEnvelopeForecastTitle => 'Forecast';
+
+  @override
+  String get expensesEnvelopeForecastBehind => 'Behind';
+
+  @override
+  String get expensesEnvelopeForecastOnTrack => 'On track';
+
+  @override
+  String get expensesEnvelopeForecastAhead => 'Ahead';
+
+  @override
+  String get expensesEnvelopeFundingEventsTitle => 'Funding events';
+
+  @override
+  String get expensesEnvelopeFundingEventApplied => 'Applied';
+
+  @override
+  String get expensesEnvelopeFundingEventSkipped => 'Skipped';
+
+  @override
+  String get expensesEnvelopeFundingEventPending => 'Pending';
+
+  @override
+  String get expensesEnvelopeArchiveTitle => 'Archive envelope';
+
+  @override
+  String get expensesEnvelopeArchiveBody =>
+      'This is a one-way soft archive. The envelope will be hidden from the default list.';
+
+  @override
+  String get expensesEnvelopeCurrentBalance => 'Current balance';
+
+  @override
+  String get expensesEnvelopeTargetAmount => 'Target';
+
+  @override
+  String get expensesEnvelopeSavedSuccess => 'Envelope saved';
+
+  @override
+  String get expensesEnvelopeArchivedSuccess => 'Envelope archived';
+
+  @override
   String get expensesFormatLoadError => 'Could not load format preferences.';
 
   @override

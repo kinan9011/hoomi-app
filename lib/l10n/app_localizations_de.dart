@@ -2319,6 +2319,104 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesNormalizationRulesActiveToggle => 'Aktiv';
 
   @override
+  String get expensesEnvelopesTitle => 'Umschläge';
+
+  @override
+  String get expensesEnvelopesEmpty =>
+      'Noch keine Umschläge. Erstelle einen, um zu budgetieren.';
+
+  @override
+  String get expensesEnvelopesAdd => 'Neuer Umschlag';
+
+  @override
+  String get expensesEnvelopeStatusFilter => 'Status';
+
+  @override
+  String get expensesEnvelopeShowArchived => 'Archivierte anzeigen';
+
+  @override
+  String get expensesEnvelopeKindGoal => 'Ziel';
+
+  @override
+  String get expensesEnvelopeKindExpense => 'Ausgabe';
+
+  @override
+  String get expensesEnvelopeCadenceMonthly => 'Monatlich';
+
+  @override
+  String get expensesEnvelopeCadenceBiweekly => 'Zweiwöchentlich';
+
+  @override
+  String get expensesEnvelopeCadenceWeekly => 'Wöchentlich';
+
+  @override
+  String get expensesEnvelopeFormNameLabel => 'Name';
+
+  @override
+  String get expensesEnvelopeFormTargetLabel => 'Zielbetrag (Cent)';
+
+  @override
+  String get expensesEnvelopeFormCurrencyLabel => 'Währung (ISO 4217)';
+
+  @override
+  String get expensesEnvelopeFormFundingAccountLabel => 'Finanzierungskonto-ID';
+
+  @override
+  String get expensesEnvelopeFormDueDateLabel => 'Fälligkeitsdatum';
+
+  @override
+  String get expensesEnvelopeFormRolloverLabel => 'Überschuss übertragen';
+
+  @override
+  String get expensesEnvelopeFormNotesLabel => 'Notizen';
+
+  @override
+  String get expensesEnvelopeFormValidationRequired => 'Erforderlich';
+
+  @override
+  String get expensesEnvelopeForecastTitle => 'Prognose';
+
+  @override
+  String get expensesEnvelopeForecastBehind => 'Zurück';
+
+  @override
+  String get expensesEnvelopeForecastOnTrack => 'Im Plan';
+
+  @override
+  String get expensesEnvelopeForecastAhead => 'Voraus';
+
+  @override
+  String get expensesEnvelopeFundingEventsTitle => 'Finanzierungsereignisse';
+
+  @override
+  String get expensesEnvelopeFundingEventApplied => 'Angewendet';
+
+  @override
+  String get expensesEnvelopeFundingEventSkipped => 'Übersprungen';
+
+  @override
+  String get expensesEnvelopeFundingEventPending => 'Ausstehend';
+
+  @override
+  String get expensesEnvelopeArchiveTitle => 'Umschlag archivieren';
+
+  @override
+  String get expensesEnvelopeArchiveBody =>
+      'Dies ist eine unwiderrufliche Soft-Archivierung. Der Umschlag wird aus der Standardliste ausgeblendet.';
+
+  @override
+  String get expensesEnvelopeCurrentBalance => 'Aktueller Saldo';
+
+  @override
+  String get expensesEnvelopeTargetAmount => 'Ziel';
+
+  @override
+  String get expensesEnvelopeSavedSuccess => 'Umschlag gespeichert';
+
+  @override
+  String get expensesEnvelopeArchivedSuccess => 'Umschlag archiviert';
+
+  @override
   String get expensesFormatLoadError =>
       'Formateinstellungen konnten nicht geladen werden.';
 

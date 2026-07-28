@@ -2288,6 +2288,104 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesNormalizationRulesActiveToggle => 'نشطة';
 
   @override
+  String get expensesEnvelopesTitle => 'المظاريف';
+
+  @override
+  String get expensesEnvelopesEmpty =>
+      'لا توجد مظاريف بعد. أنشئ واحداً لبدء الميزانية.';
+
+  @override
+  String get expensesEnvelopesAdd => 'مظروف جديد';
+
+  @override
+  String get expensesEnvelopeStatusFilter => 'الحالة';
+
+  @override
+  String get expensesEnvelopeShowArchived => 'عرض المؤرشف';
+
+  @override
+  String get expensesEnvelopeKindGoal => 'هدف';
+
+  @override
+  String get expensesEnvelopeKindExpense => 'مصروف';
+
+  @override
+  String get expensesEnvelopeCadenceMonthly => 'شهري';
+
+  @override
+  String get expensesEnvelopeCadenceBiweekly => 'كل أسبوعين';
+
+  @override
+  String get expensesEnvelopeCadenceWeekly => 'أسبوعي';
+
+  @override
+  String get expensesEnvelopeFormNameLabel => 'الاسم';
+
+  @override
+  String get expensesEnvelopeFormTargetLabel => 'المبلغ المستهدف (سنت)';
+
+  @override
+  String get expensesEnvelopeFormCurrencyLabel => 'العملة (ISO 4217)';
+
+  @override
+  String get expensesEnvelopeFormFundingAccountLabel => 'معرّف حساب التمويل';
+
+  @override
+  String get expensesEnvelopeFormDueDateLabel => 'تاريخ الاستحقاق';
+
+  @override
+  String get expensesEnvelopeFormRolloverLabel => 'ترحيل الفائض';
+
+  @override
+  String get expensesEnvelopeFormNotesLabel => 'ملاحظات';
+
+  @override
+  String get expensesEnvelopeFormValidationRequired => 'مطلوب';
+
+  @override
+  String get expensesEnvelopeForecastTitle => 'التوقع';
+
+  @override
+  String get expensesEnvelopeForecastBehind => 'متأخر';
+
+  @override
+  String get expensesEnvelopeForecastOnTrack => 'في المسار';
+
+  @override
+  String get expensesEnvelopeForecastAhead => 'متقدم';
+
+  @override
+  String get expensesEnvelopeFundingEventsTitle => 'أحداث التمويل';
+
+  @override
+  String get expensesEnvelopeFundingEventApplied => 'مُطبَّق';
+
+  @override
+  String get expensesEnvelopeFundingEventSkipped => 'تم التخطي';
+
+  @override
+  String get expensesEnvelopeFundingEventPending => 'قيد الانتظار';
+
+  @override
+  String get expensesEnvelopeArchiveTitle => 'أرشفة المظروف';
+
+  @override
+  String get expensesEnvelopeArchiveBody =>
+      'هذه أرشفة ناعمة في اتجاه واحد. سيتم إخفاء المظروف من القائمة الافتراضية.';
+
+  @override
+  String get expensesEnvelopeCurrentBalance => 'الرصيد الحالي';
+
+  @override
+  String get expensesEnvelopeTargetAmount => 'الهدف';
+
+  @override
+  String get expensesEnvelopeSavedSuccess => 'تم حفظ المظروف';
+
+  @override
+  String get expensesEnvelopeArchivedSuccess => 'تمت أرشفة المظروف';
+
+  @override
   String get expensesFormatLoadError => 'تعذّر تحميل تفضيلات التنسيق.';
 
   @override
