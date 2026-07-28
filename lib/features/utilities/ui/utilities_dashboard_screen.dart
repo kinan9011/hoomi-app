@@ -41,10 +41,9 @@ const _searchQueryParam = 'q';
 enum UtilitiesViewMode { list, grid, table }
 
 class UtilitiesDashboardScreen extends ConsumerStatefulWidget {
-  const UtilitiesDashboardScreen({super.key});
+  const UtilitiesDashboardScreen({super.key, this.showAppBar = false});
 
-  // final bool showAppBar;
-  // Future constructor integration: this.showAppBar = true,
+  final bool showAppBar;
 
   @override
   ConsumerState<UtilitiesDashboardScreen> createState() =>
@@ -234,6 +233,11 @@ class _UtilitiesDashboardScreenState
     router.replace(nextLocation.toString());
   }
 
+  PreferredSizeWidget _buildAppBar(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AppBar(title: Text(l10n.utilitiesTitle));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -317,7 +321,7 @@ class _UtilitiesDashboardScreenState
     final filtered = _filterMeters(metersState.meters, metersState, l10n);
 
     return Scaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+      appBar: widget.showAppBar ? _buildAppBar(context) : null,
       floatingActionButton: _buildFab(context, l10n, colors),
       body: SafeArea(
         child: HoomiFoldAwarePane(
@@ -354,18 +358,6 @@ class _UtilitiesDashboardScreenState
                           ),
                         ),
                       ),
-                      // SliverAppBar(
-                      //   pinned: true,
-                      //   backgroundColor: colors.bgRaised,
-                      //   title: Text(
-                      //     l10n.utilitiesTitle,
-                      //     style: TextStyle(
-                      //       fontSize: 28,
-                      //       fontWeight: FontWeight.w600,
-                      //       color: colors.ink,
-                      //     ),
-                      //   ),
-                      // ),
                       SliverToBoxAdapter(
                         child: Padding(
                           padding: EdgeInsets.fromLTRB(
@@ -374,110 +366,125 @@ class _UtilitiesDashboardScreenState
                             hPad,
                             0,
                           ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: TextField(
-                                  controller: _searchController,
-                                  focusNode: _searchFocusNode,
-                                  onChanged: _onSearchChanged,
-                                  textInputAction: TextInputAction.search,
-                                  decoration: InputDecoration(
-                                    hintText: l10n.utilitiesSearchHint,
-                                    prefixIcon: const Icon(
-                                      Icons.search_outlined,
-                                    ),
-                                    suffixIcon:
-                                        _searchFocusNode.hasFocus ||
-                                            _searchQuery.isNotEmpty
-                                        ? IconButton(
-                                            icon: const Icon(Icons.clear),
-                                            onPressed: () {
-                                              if (_searchQuery.isNotEmpty) {
-                                                _searchController.clear();
-                                                _onSearchChanged('');
-                                              } else {
-                                                _searchFocusNode.unfocus();
-                                              }
-                                            },
-                                          )
-                                        : null,
-                                    filled: true,
-                                    fillColor: colors.surfaceAlt,
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        HoomiSpacing.radiusMd,
+                          child: HoomiOneUiFocusBlock(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: HoomiSpacing.md,
+                              vertical: HoomiSpacing.sm,
+                            ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: TextField(
+                                    controller: _searchController,
+                                    focusNode: _searchFocusNode,
+                                    onChanged: _onSearchChanged,
+                                    textInputAction: TextInputAction.search,
+                                    decoration: InputDecoration(
+                                      hintText: l10n.utilitiesSearchHint,
+                                      prefixIcon: const Icon(
+                                        Icons.search_outlined,
                                       ),
-                                      borderSide: BorderSide.none,
-                                    ),
-                                    contentPadding: const EdgeInsets.symmetric(
-                                      horizontal: HoomiSpacing.sm,
-                                      vertical: HoomiSpacing.sm,
+                                      suffixIcon:
+                                          _searchFocusNode.hasFocus ||
+                                              _searchQuery.isNotEmpty
+                                          ? IconButton(
+                                              icon: const Icon(Icons.clear),
+                                              onPressed: () {
+                                                if (_searchQuery.isNotEmpty) {
+                                                  _searchController.clear();
+                                                  _onSearchChanged('');
+                                                } else {
+                                                  _searchFocusNode.unfocus();
+                                                }
+                                              },
+                                            )
+                                          : null,
+                                      filled: true,
+                                      fillColor: colors.surfaceAlt,
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          HoomiSpacing.radiusMd,
+                                        ),
+                                        borderSide: BorderSide.none,
+                                      ),
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            horizontal: HoomiSpacing.sm,
+                                            vertical: HoomiSpacing.sm,
+                                          ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              AnimatedSize(
-                                duration: const Duration(milliseconds: 300),
-                                curve: Curves.easeOutCubic,
-                                child: _searchFocusNode.hasFocus
-                                    ? const SizedBox(width: 0)
-                                    : SingleChildScrollView(
-                                        scrollDirection: Axis.horizontal,
-                                        physics:
-                                            const NeverScrollableScrollPhysics(),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Stack(
-                                              alignment: Alignment.center,
-                                              children: [
-                                                IconButton(
-                                                  icon: const Icon(
-                                                    Icons.tune_outlined,
+                                AnimatedSize(
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.easeOutCubic,
+                                  child: _searchFocusNode.hasFocus
+                                      ? const SizedBox(width: 0)
+                                      : SingleChildScrollView(
+                                          scrollDirection: Axis.horizontal,
+                                          physics:
+                                              const NeverScrollableScrollPhysics(),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Stack(
+                                                alignment: Alignment.center,
+                                                children: [
+                                                  IconButton(
+                                                    icon: const Icon(
+                                                      Icons.tune_outlined,
+                                                    ),
+                                                    tooltip: l10n
+                                                        .utilitiesFilterTooltip,
+                                                    onPressed: () =>
+                                                        _showFilterSheet(
+                                                          context,
+                                                        ),
                                                   ),
-                                                  tooltip: l10n
-                                                      .utilitiesFilterTooltip,
-                                                  onPressed: () =>
-                                                      _showFilterSheet(context),
-                                                ),
-                                                if (_selectedTypes.isNotEmpty)
-                                                  Positioned(
-                                                    top: 8,
-                                                    right: 8,
-                                                    child: Container(
-                                                      width: 16,
-                                                      height: 16,
-                                                      decoration: BoxDecoration(
-                                                        color: colors.accent,
-                                                        shape: BoxShape.circle,
-                                                      ),
-                                                      child: Center(
-                                                        child: Text(
-                                                          '${_selectedTypes.length}',
-                                                          style: TextStyle(
-                                                            fontSize: 10,
-                                                            fontWeight:
-                                                                FontWeight.w700,
-                                                            color: colors
-                                                                .accentInk,
+                                                  if (_selectedTypes.isNotEmpty)
+                                                    Positioned(
+                                                      top: 8,
+                                                      right: 8,
+                                                      child: Container(
+                                                        width: 16,
+                                                        height: 16,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                              color:
+                                                                  colors.accent,
+                                                              shape: BoxShape
+                                                                  .circle,
+                                                            ),
+                                                        child: Center(
+                                                          child: Text(
+                                                            '${_selectedTypes.length}',
+                                                            style: TextStyle(
+                                                              fontSize: 10,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w700,
+                                                              color: colors
+                                                                  .accentInk,
+                                                            ),
                                                           ),
                                                         ),
                                                       ),
                                                     ),
-                                                  ),
-                                              ],
-                                            ),
-                                            IconButton(
-                                              icon: const Icon(Icons.swap_vert),
-                                              tooltip: l10n.utilitiesSortBy,
-                                              onPressed: _showSortSheet,
-                                            ),
-                                          ],
+                                                ],
+                                              ),
+                                              IconButton(
+                                                icon: const Icon(
+                                                  Icons.swap_vert,
+                                                ),
+                                                tooltip: l10n.utilitiesSortBy,
+                                                onPressed: _showSortSheet,
+                                              ),
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                              ),
-                            ],
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),

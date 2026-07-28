@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/env.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/appearance_notifier.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'stat_card.dart';
 
 /// Renders the 7 subscription-gated stat cards, each with a locked overlay.
@@ -15,6 +16,7 @@ class GatedStatsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final unlocked = Env.devUnlockAll;
     final density = ref.watch(appearanceNotifierProvider).density;
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -25,7 +27,7 @@ class GatedStatsSection extends ConsumerWidget {
             Expanded(
               child: StatCard(
                 icon: Icons.pie_chart_outline,
-                label: 'Value by Category',
+                label: l10n.analyticsCategoryValueTitle,
                 value: '—',
                 isLocked: !unlocked,
               ),
@@ -34,7 +36,7 @@ class GatedStatsSection extends ConsumerWidget {
             Expanded(
               child: StatCard(
                 icon: Icons.location_on_outlined,
-                label: 'Value by Location',
+                label: l10n.analyticsLocationValueTitle,
                 value: '—',
                 isLocked: !unlocked,
               ),
@@ -48,7 +50,7 @@ class GatedStatsSection extends ConsumerWidget {
             Expanded(
               child: StatCard(
                 icon: Icons.build_circle_outlined,
-                label: 'Maintenance Costs',
+                label: l10n.dashboardMaintenanceCostsLabel,
                 value: '—',
                 isLocked: !unlocked,
               ),
@@ -57,7 +59,7 @@ class GatedStatsSection extends ConsumerWidget {
             Expanded(
               child: StatCard(
                 icon: Icons.star_outline,
-                label: 'Top Value Assets',
+                label: l10n.dashboardTopValueAssets,
                 value: '—',
                 isLocked: !unlocked,
               ),
@@ -71,7 +73,7 @@ class GatedStatsSection extends ConsumerWidget {
             Expanded(
               child: StatCard(
                 icon: Icons.verified_outlined,
-                label: 'Warranty Pulse',
+                label: l10n.dashboardWarrantyPulse,
                 value: '—',
                 isLocked: !unlocked,
               ),
@@ -80,7 +82,7 @@ class GatedStatsSection extends ConsumerWidget {
             Expanded(
               child: StatCard(
                 icon: Icons.calendar_today_outlined,
-                label: 'Upcoming Maintenance',
+                label: l10n.dashboardUpcomingMaintenanceLabel,
                 value: '—',
                 isLocked: !unlocked,
               ),
@@ -94,7 +96,7 @@ class GatedStatsSection extends ConsumerWidget {
             Expanded(
               child: StatCard(
                 icon: Icons.swap_horiz_outlined,
-                label: 'Lent Items',
+                label: l10n.analyticsLentItemsTitle,
                 value: '—',
                 isLocked: !unlocked,
               ),

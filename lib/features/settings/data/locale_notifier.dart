@@ -38,8 +38,8 @@ class LocaleNotifier extends StateNotifier<Locale?> {
   /// (Pitfall 4 in RESEARCH.md).
   Future<void> setLocale(String languageCode) async {
     assert(
-      languageCode == 'en' || languageCode == 'ar',
-      'LocaleNotifier.setLocale: only en and ar are supported; got $languageCode',
+      languageCode == 'en' || languageCode == 'ar' || languageCode == 'de',
+      'LocaleNotifier.setLocale: only en, ar, and de are supported; got $languageCode',
     );
     await _prefs.setString(Env.keyAppLocale, languageCode);
     state = Locale(languageCode);

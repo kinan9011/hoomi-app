@@ -360,12 +360,38 @@
   "closeAttachments": "Close Attachments",
   "closeScannerSemantic": "Close scanner",
   "collectionCurrencyLabel": "Currency",
+  "collectionCurrencyRequired": "Select a currency.",
+  "@collectionCurrencyRequired": {
+    "description": "Validation message when no collection currency is selected."
+  },
+  "collectionLoadError": "Collection settings could not be loaded. Pull down to retry.",
+  "@collectionLoadError": {
+    "description": "Recoverable error shown when collection settings fail to load."
+  },
   "collectionNameLabel": "Collection Name",
+  "collectionNameRequired": "Enter a collection name.",
+  "@collectionNameRequired": {
+    "description": "Validation message when the collection name is empty."
+  },
   "collectionSaveButton": "Save Collection",
   "collectionSaveSuccess": "Collection settings saved.",
   "collectionSettingsTile": "Collection",
   "collectionSettingsTitle": "Collection Settings",
+  "collectionWarrantyDaysRange": "Enter a value from 1 to 365.",
+  "@collectionWarrantyDaysRange": {
+    "description": "Validation message for the warranty alert day range."
+  },
   "collectionsModule": "Collections",
+  "currencyAed": "AED — UAE dirham",
+  "currencyCny": "CNY — Chinese yuan",
+  "currencyEgp": "EGP — Egyptian pound",
+  "currencyEur": "EUR — Euro",
+  "currencyGbp": "GBP — British pound",
+  "currencyInr": "INR — Indian rupee",
+  "currencyJpy": "JPY — Japanese yen",
+  "currencySar": "SAR — Saudi riyal",
+  "currencyTry": "TRY — Turkish lira",
+  "currencyUsd": "USD — US dollar",
   "columns": "Columns",
   "comingSoon": "Coming Soon",
   "commonCancel": "Cancel",
@@ -473,6 +499,10 @@
   "currentPasswordLabel": "Current Password",
   "customFieldsSection": "Custom Fields",
   "dashboard": "Dashboard",
+  "dashboard3dPrinting": "3D Printing",
+  "@dashboard3dPrinting": {
+    "description": "Section header for 3D printing on the dashboard"
+  },
   "dashboardComingSoon": "Coming Soon",
   "dashboardError": "Hoomi could not load your dashboard. Check the connection and try again.",
   "dashboardGreetingWithoutUser": "Good morning",
@@ -511,6 +541,14 @@
   "dashboardMaintenanceEmptyTitle": "No maintenance due",
   "dashboardMaintenanceError": "Maintenance alerts could not load. Try refreshing this section.",
   "dashboardMaintenanceRetry": "Reload Maintenance Alerts",
+  "dashboardMaintenanceStatusOverdue": "Overdue",
+  "@dashboardMaintenanceStatusOverdue": {
+    "description": "Status text for overdue maintenance alerts"
+  },
+  "dashboardMaintenanceStatusUpcoming": "Upcoming",
+  "@dashboardMaintenanceStatusUpcoming": {
+    "description": "Status text for upcoming maintenance alerts"
+  },
   "dashboardMaintenanceTitle": "Maintenance Alerts",
   "@dashboardMaintenanceTitle": {
     "description": "Section header for the maintenance alerts widget on the dashboard"
@@ -524,6 +562,10 @@
   "@dashboardPantryExpiryTitle": {
     "description": "Title for the dashboard pantry expiry widget section"
   },
+  "dashboardPantrySnapshot": "Pantry Snapshot",
+  "@dashboardPantrySnapshot": {
+    "description": "Section header for pantry snapshot on the dashboard"
+  },
   "dashboardPlaceholderBody": "Your home inventory overview will appear here after the dashboard phase.",
   "dashboardPlaceholderTitle": "Dashboard Coming Next",
   "dashboardRecentEmptyBody": "New inventory items will appear here after they are added.",
@@ -533,6 +575,10 @@
   "dashboardRecentRetry": "Reload Recent Items",
   "dashboardRefresh": "Refresh Dashboard",
   "dashboardRefreshing": "Refreshing dashboard data",
+  "dashboardSeeAll": "See all",
+  "@dashboardSeeAll": {
+    "description": "See all link label for dashboard sections"
+  },
   "dashboardRetry": "Reload Dashboard",
   "dashboardShoppingListItemsCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
   "@dashboardShoppingListItemsCount": {
@@ -546,11 +592,19 @@
   "dashboardStatsError": "Inventory stats could not load. Try refreshing the dashboard.",
   "dashboardStatsRetry": "Reload Dashboard Stats",
   "dashboardTitle": "Dashboard",
+  "dashboardTopValueAssets": "Top Value Assets",
+  "@dashboardTopValueAssets": {
+    "description": "Label for top value assets stats card on the dashboard"
+  },
   "dashboardTotalItems": "Total Items",
   "dashboardTotalValue": "Total Value",
   "dashboardUpcomingMaintenanceLabel": "Upcoming Maintenance",
   "@dashboardUpcomingMaintenanceLabel": {
     "description": "Label for the upcoming maintenance stat tile on the dashboard"
+  },
+  "dashboardWarrantyPulse": "Warranty Pulse",
+  "@dashboardWarrantyPulse": {
+    "description": "Label for warranty pulse stats card on the dashboard"
   },
   "dashboardWelcomeBack": "Welcome back",
   "days": "days",
@@ -2221,14 +2275,12 @@
   "foodCategoryNone": "No category",
   "foodCategorySaveError": "Could not save category. Try again.",
   "foodCategoryUpdateSuccess": "Category updated",
-  "foodCategoryNone": "No category",
   "foodClearDate": "Clear date",
   "foodClearFilters": "Clear search and filters",
   "foodClearIcon": "Remove icon",
   "foodColumnsDescription": "Choose the information shown in the table.",
   "foodColumnsNameRequired": "The item name is always shown.",
   "foodColumnsTitle": "Table columns",
-  "foodClearIcon": "Remove icon",
   "foodConsumeAction": "Consume",
   "foodConsumeCancel": "Keep batch",
   "foodConsumeCta": "Confirm Consumption",
@@ -2379,7 +2431,6 @@
   "foodItemOptions": "Item options",
   "foodInventorySubtitle": "Search, filter, sort, and switch views without leaving the dashboard.",
   "foodInventoryTitle": "Pantry inventory",
-  "foodItemOptions": "Item options",
   "foodItemsEmpty": "No food items yet",
   "foodItemsEmptyBody": "Tap + to add your first food item.",
   "foodItemsError": "Could not load food items. Check your connection and try again.",
@@ -2424,7 +2475,6 @@
   "foodNoCategory": "No category",
   "foodNoExpiry": "No expiry date",
   "foodNoExpiryDate": "No expiry date",
-  "foodNameRequired": "Enter a name",
   "foodNoExpiryItems": "No food items with an expiry date.",
   "foodNoPrice": "No price",
   "foodNotesLabel": "Notes",
@@ -3612,6 +3662,10 @@
   },
   "membersEmpty": "No members yet.",
   "membersEmptyHint": "Invite someone using the Invitations screen.",
+  "membersLoadError": "Members could not be loaded. Pull down to retry.",
+  "@membersLoadError": {
+    "description": "Recoverable error shown when the member list fails to load."
+  },
   "membersSearchHint": "Search members...",
   "membersTile": "Members",
   "membersTitle": "Members",
@@ -3680,6 +3734,10 @@
   "notifierSave": "Save",
   "notifiersEmpty": "No webhook notifiers yet.",
   "notifiersEmptyHint": "Tap + to add a notifier.",
+  "notifiersLoadError": "Webhook notifiers could not be loaded. Pull down to retry.",
+  "@notifiersLoadError": {
+    "description": "Recoverable error shown when webhook notifiers fail to load."
+  },
   "notifiersTile": "Webhook Notifiers",
   "notifiersTitle": "Webhook Notifiers",
   "notifierTestFailed": "Test failed.",
@@ -6385,6 +6443,10 @@
   "@printingSpoolsWidgetEmpty": {
     "description": "Empty state for PrintingSpoolsWidget"
   },
+  "printingSpoolsWidgetError": "Failed to load active spools. Tap to try again.",
+  "@printingSpoolsWidgetError": {
+    "description": "Error banner message in PrintingSpoolsWidget"
+  },
   "printingSpoolsWidgetHeader": "3D Printing",
   "@printingSpoolsWidgetHeader": {
     "description": "Header for PrintingSpoolsWidget on dashboard"
@@ -7598,8 +7660,18 @@
   },
   "rolePermissions": "Permissions",
   "roleSave": "Save",
+  "roleNameRequired": "Enter a role name.",
+  "@roleNameRequired": {
+    "description": "Validation message when a custom role name is empty."
+  },
   "rolesEmpty": "No custom roles yet.",
   "rolesEmptyHint": "Tap + to create a custom role.",
+  "rolesLoadError": "Roles could not be loaded. Pull down to retry.",
+  "@rolesLoadError": {
+    "description": "Recoverable error shown when roles fail to load."
+  },
+  "rolesManagePermissionHint": "Only administrators can manage roles.",
+  "rolesReadOnlyHint": "System roles are read-only. Tap + to create a custom role.",
   "rolesTile": "Roles",
   "rolesTitle": "Roles",
   "routeOpenError": "Hoomi could not open that route right now.",
@@ -7801,6 +7873,10 @@
   "sessionLoading": "Checking your Hoomi session...",
   "setPrimaryPhotoTooltip": "Set as primary photo",
   "settings": "Settings",
+  "settingsActionError": "The action could not be completed. Try again.",
+  "@settingsActionError": {
+    "description": "Safe generic error shown after a failed settings mutation."
+  },
   "settingsMenuModules": "Modules",
   "settingsMenuNotificationChannels": "Notification Channels",
   "settingsMenuNotificationLog": "Notification Log",
@@ -7832,7 +7908,9 @@
       }
     }
   },
+  "settingsSubtitle": "Configure your account, collection, and app preferences.",
   "settingsTitle": "Settings",
+  "languageGerman": "German",
   "settingUpHoomi": "Setting up Hoomi...",
   "setupCompleteBody": "The app foundation is set up. Inventory features will appear as they are added.",
   "setupCompleteTitle": "Hoomi is ready",
@@ -9289,6 +9367,10 @@
   "toolsBackupStrategyReplace": "Replace (overwrite existing)",
   "toolsBackupStrategySkip": "Skip duplicates",
   "toolsContinue": "Continue",
+  "toolsCsvImportSuccess": "CSV file imported.",
+  "@toolsCsvImportSuccess": {
+    "description": "Snackbar shown after a CSV file is imported successfully from Tools."
+  },
   "toolsDeselectAll": "Deselect All",
   "toolsExport": "Export",
   "toolsImportFailed": "Import failed.",
@@ -11041,8 +11123,12 @@
   "subTrackerBudgetSpentOf": "{spent} spent of {limit}",
   "@subTrackerBudgetSpentOf": {
     "placeholders": {
-      "spent": {"type": "String"},
-      "limit": {"type": "String"}
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
     }
   },
   "subTrackerGeneralInfoDescription": "Name the subscription and choose the category used for reporting.",
@@ -11071,33 +11157,51 @@
   "subTrackerImportRows": "{count, plural, =0{No rows detected} =1{1 row detected} other{{count} rows detected}}",
   "@subTrackerImportRows": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "subTrackerImportResult": "{created, plural, =0{No subscriptions imported} =1{1 subscription imported} other{{created} subscriptions imported}}. {failed, plural, =0{No rows failed} =1{1 row failed} other{{failed} rows failed}}.",
   "@subTrackerImportResult": {
     "placeholders": {
-      "created": {"type": "int"},
-      "failed": {"type": "int"}
+      "created": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
     }
   },
   "subTrackerBillingCycleSemantics": "Billing cycle: {cycle}",
   "@subTrackerBillingCycleSemantics": {
-    "placeholders": {"cycle": {"type": "String"}}
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      }
+    }
   },
   "subTrackerApplyColumns": "Apply columns",
   "subTrackerCategorySpendSemantics": "{category}: {amount} per month",
   "@subTrackerCategorySpendSemantics": {
     "placeholders": {
-      "category": {"type": "String"},
-      "amount": {"type": "String"}
+      "category": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "subTrackerDocumentsEmpty": "No documents attached",
   "subTrackerDocumentsError": "Documents could not be loaded.",
   "subTrackerExportReady": "{filename} is ready to share.",
   "@subTrackerExportReady": {
-    "placeholders": {"filename": {"type": "String"}}
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
   },
   "adminAddSupportLink": "Add link",
   "adminAuthCallbackUrl": "Callback URL",
@@ -11118,7 +11222,11 @@
   "adminBrandingLogoSection": "Logo",
   "adminCollectionMemberCount": "{count, plural, =0{No members} =1{1 member} other{{count} members}}",
   "@adminCollectionMemberCount": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "adminCollectionMembersEmpty": "No members in this collection.",
   "adminCollectionMembersLoadError": "Collection members could not be loaded.",
@@ -11152,8 +11260,12 @@
   "adminMemberEmailRole": "{email} · {role}",
   "@adminMemberEmailRole": {
     "placeholders": {
-      "email": {"type": "String"},
-      "role": {"type": "String"}
+      "email": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
     }
   },
   "adminNoConfigurableSettings": "No configurable settings are available.",
@@ -11162,7 +11274,11 @@
   "adminRemoveMemberAction": "Remove member",
   "adminRemoveMemberBody": "Remove {name} from this collection?",
   "@adminRemoveMemberBody": {
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "adminRemoveMemberTitle": "Remove member?",
   "adminRemoveSupportLink": "Remove link",
@@ -11185,13 +11301,21 @@
   "adminUserSubscriptionsLoadError": "User subscriptions could not be loaded.",
   "adminUsersSelected": "{count, plural, =0{No users selected} =1{1 user selected} other{{count} users selected}}",
   "@adminUsersSelected": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "apiKeyCreatedMetadata": "Created {date} · {lastUsed}",
   "@apiKeyCreatedMetadata": {
     "placeholders": {
-      "date": {"type": "String"},
-      "lastUsed": {"type": "String"}
+      "date": {
+        "type": "String"
+      },
+      "lastUsed": {
+        "type": "String"
+      }
     }
   },
   "appearanceGeneralSection": "General",
@@ -11199,7 +11323,11 @@
   "copyLinkTooltip": "Copy link",
   "createdOn": "Created {date}",
   "@createdOn": {
-    "placeholders": {"date": {"type": "String"}}
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "deleteInvitationAction": "Delete invitation",
   "deleteInvitationBody": "This invitation link will stop working immediately.",
@@ -11257,20 +11385,32 @@
   "roleDeleteAction": "Delete role",
   "roleDeleteBody": "The role {name} will be permanently deleted.",
   "@roleDeleteBody": {
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "roleDeleteTitle": "Delete role?",
   "roleDeleteTooltip": "Delete role",
   "roleEditTooltip": "Edit role",
   "roleMemberCount": "{count, plural, =0{No members} =1{1 member} other{{count} members}}",
   "@roleMemberCount": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "roleSystemLabel": "System",
   "securityRevokeSessionBody": "This device will be signed out of your account.",
   "securityRevokeSessionDeviceBody": "This will sign out {device}.",
   "@securityRevokeSessionDeviceBody": {
-    "placeholders": {"device": {"type": "String"}}
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
   },
   "securityRevokeSessionTitle": "Revoke session?",
   "securityRevokeSessionTooltip": "Revoke session",
@@ -11278,7 +11418,11 @@
   "shareCreateTitle": "Create share link",
   "shareExpiresOn": "Expires {date}",
   "@shareExpiresOn": {
-    "placeholders": {"date": {"type": "String"}}
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "shareExpiryHint": "Select an optional expiry date.",
   "shareNoExpiry": "No expiry",
@@ -11451,7 +11595,175 @@
   },
   "notifierTestAction": "Test notifier",
   "notifierIsInactive": "Inactive",
-  "adminAuthEnabled": "Enabled",
   "adminSupportIconGithub": "GitHub",
-  "adminSupportIconPaypal": "PayPal"
+  "adminSupportIconPaypal": "PayPal",
+  "adminAiSaveError": "The AI configuration could not be saved.",
+  "adminAiSubtitle": "Review and update the server-provided AI and MCP options.",
+  "adminAuthActionError": "The authentication provider change could not be completed.",
+  "adminAuthProviderMetadata": "{clientId} · {status}",
+  "@adminAuthProviderMetadata": {
+    "placeholders": {
+      "clientId": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "adminAuthSubtitle": "Manage the OIDC providers available for instance sign-in.",
+  "adminBackToDashboard": "Back to dashboard",
+  "adminBackupActionError": "The backup action could not be completed.",
+  "adminBackupFileMetadata": "{size} · {date}",
+  "@adminBackupFileMetadata": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminBackupLoadError": "Backup files could not be loaded.",
+  "adminBackupNoNextRun": "No next run scheduled",
+  "adminBackupSchedulesEmptyBody": "Add a schedule to create backups automatically.",
+  "adminBackupSchedulesEmptyHeading": "No backup schedules",
+  "adminBackupSchedulesLoadError": "Backup schedules could not be loaded.",
+  "adminBackupSizeMegabytes": "{value} MB",
+  "@adminBackupSizeMegabytes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adminBackupSubtitle": "Export, restore, and schedule protected instance snapshots.",
+  "adminBrandingLogoReady": "The selected logo will be uploaded when you save.",
+  "adminBrandingLogoSemanticLabel": "Current instance logo",
+  "adminBrandingSaveError": "The branding settings could not be saved.",
+  "adminBrandingSubtitle": "Control the public identity, links, and logo for this instance.",
+  "adminCollectionActionError": "The collection change could not be completed.",
+  "adminCollectionMetadata": "{owner} · {members}",
+  "@adminCollectionMetadata": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCollectionOwnerUnknown": "Owner unavailable",
+  "adminCollectionsSubtitle": "Review instance collections, membership, and data removal.",
+  "adminFileUploadUnavailable": "File upload is not available on this platform.",
+  "adminHelpLinksDescription": "Set the destinations used for documentation, bug reports, and feature requests.",
+  "adminInstanceFeaturesDescription": "Choose which instance-wide product capabilities are available.",
+  "adminInstanceLimitsDescription": "Set non-negative limits enforced for new and existing accounts.",
+  "adminInstanceLocalizationDescription": "Set the default currency and time zone used by the instance.",
+  "adminInstanceRegistrationDescription": "Control who can register and which sign-in safeguards are required.",
+  "adminInstanceSettingsSubtitle": "Manage registration, defaults, limits, and instance-wide capabilities.",
+  "adminInstanceSubscriptionsDescription": "Enable subscriptions and set the account grace period.",
+  "adminLandingPageSaveError": "The landing page could not be saved.",
+  "adminLandingPageSubtitle": "Edit the public HTML shown before users sign in.",
+  "adminLinkIcon": "Icon",
+  "adminMcpAccessLevelDescription": "Choose the highest operation level granted to MCP clients.",
+  "adminMcpAdminOperationsDescription": "Allow MCP clients to request instance administration operations.",
+  "adminMcpConfigurationSubtitle": "Control runtime access for the instance MCP service.",
+  "adminMcpRuntimeDescription": "Turn the instance MCP service on or off.",
+  "adminMcpRuntimeSection": "MCP service",
+  "adminModuleActionError": "The module state could not be changed.",
+  "adminModulesSubtitle": "Control which server modules are active for this instance.",
+  "adminRemoveMemberError": "The member could not be removed from the collection.",
+  "adminRoleEditor": "Editor",
+  "adminRoleOwner": "Owner",
+  "adminRoleViewer": "Viewer",
+  "adminSubscriptionsSubtitle": "Manage subscription tiers and assign them to users.",
+  "adminSupportLinksDescription": "Add the public support destinations displayed throughout the app.",
+  "adminSupportLinksEmpty": "No support links have been added.",
+  "adminSupportLinksLoadError": "Support links could not be loaded.",
+  "adminSupportLinksSaveError": "The support links could not be saved.",
+  "adminSupportLinksSaved": "Support links saved.",
+  "adminSupportLinksSubtitle": "Manage help and support destinations for this instance.",
+  "adminTierActionError": "The subscription tier change could not be completed.",
+  "adminTierMonthlyPrice": "{price} per month",
+  "@adminTierMonthlyPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUnblockActionError": "The unblock request could not be completed.",
+  "adminUnblockSubtitle": "Review blocked-account requests and record a decision.",
+  "adminUserActionError": "The user account change could not be completed.",
+  "adminUserMetadata": "{email} · {role}",
+  "@adminUserMetadata": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUserSubscriptionActionError": "The user subscription change could not be completed.",
+  "adminUsersSubtitle": "Find users and manage their access and instance role.",
+  "clearSearch": "Clear search",
+  "disabled": "Disabled",
+  "moreOptions": "More options",
+  "profileEditDescription": "Update your display name and email address.",
+  "profileSecurityDescription": "Manage sign-in methods, sessions, and account security.",
+  "profileAccountOverviewSemantics": "Account for {name}, {email}",
+  "@profileAccountOverviewSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "securityPageDescription": "Manage how you sign in, review account activity, and protect your data.",
+  "securityAuthenticationSection": "Sign-in security",
+  "securityActivitySection": "Activity and account",
+  "securityActionError": "Hoomi could not complete that security action. Check the connection and try again.",
+  "securitySessionsRetry": "Reload sessions",
+  "securityEventsRetry": "Reload events",
+  "securityEventLoginSuccess": "Successful sign-in",
+  "securityEventUnknown": "Security activity",
+  "securityPasskeyUnavailable": "Passkey management is not available in this app yet.",
+  "securityDeleteAccountEmailLabel": "Account email",
+  "securityDeleteAccountError": "Hoomi could not delete your account. Your account and data were not changed.",
+  "securityDisableTotpTitle": "Remove authenticator app?",
+  "securityDisableTotpBody": "You will no longer be able to use authenticator codes to sign in. Make sure another sign-in method is available.",
+  "securityDisableTotpConfirm": "Remove authenticator",
+  "securityCopied": "Copied to clipboard.",
+  "utilitiesMeterFormSectionBasicTitle": "Basic Details",
+  "@utilitiesMeterFormSectionBasicTitle": {
+    "description": "Form section title for basic details"
+  },
+  "utilitiesMeterFormSectionBasicDesc": "Core information about this meter.",
+  "@utilitiesMeterFormSectionBasicDesc": {
+    "description": "Form section description for basic details"
+  },
+  "utilitiesMeterFormSectionIdTitle": "Identification",
+  "@utilitiesMeterFormSectionIdTitle": {
+    "description": "Form section title for identification"
+  },
+  "utilitiesMeterFormSectionIdDesc": "Optional details to identify this specific meter.",
+  "@utilitiesMeterFormSectionIdDesc": {
+    "description": "Form section description for identification"
+  },
+  "utilitiesMeterFormSectionCustomTitle": "Customization",
+  "@utilitiesMeterFormSectionCustomTitle": {
+    "description": "Form section title for customization"
+  },
+  "utilitiesMeterFormSectionCustomDesc": "Appearance and personal notes.",
+  "@utilitiesMeterFormSectionCustomDesc": {
+    "description": "Form section description for customization"
+  }
 }

@@ -970,53 +970,44 @@ class _BillingModelRadioCards extends StatelessWidget {
                 for (final (opt, model) in options)
                   Padding(
                     padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusMd,
-                      ),
-                      onTap: enabled ? () => onChanged(model) : null,
-                      child: Container(
-                        padding: const EdgeInsets.all(HoomiSpacing.md),
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: value == model
-                                ? colors.accent
-                                : colors.hairline,
-                            width: value == model ? 2 : 1,
-                          ),
-                          borderRadius: BorderRadius.circular(
-                            HoomiSpacing.radiusMd,
-                          ),
+                    child: HoomiOneUiInteractionBlock(
+                      padding: EdgeInsets.zero,
+                      child: InkWell(
+                        onTap: enabled ? () => onChanged(model) : null,
+                        child: Container(
+                          padding: const EdgeInsets.all(HoomiSpacing.md),
                           color: value == model
                               ? colors.accent.withValues(alpha: 0.06)
                               : Colors.transparent,
-                        ),
-                        child: Row(
-                          children: [
-                            Radio<BillingModel>(value: model),
-                            const SizedBox(width: HoomiSpacing.sm),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    opt.label,
-                                    style: theme.textTheme.bodyLarge?.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      color: colors.ink,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    opt.description,
-                                    style: theme.textTheme.bodySmall?.copyWith(
-                                      color: colors.inkMuted,
-                                    ),
-                                  ),
-                                ],
+                          child: Row(
+                            children: [
+                              Radio<BillingModel>(
+                                value: model,
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: HoomiSpacing.sm),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      opt.label,
+                                      style: theme.textTheme.bodyLarge
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                            color: colors.ink,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      opt.description,
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(color: colors.inkMuted),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

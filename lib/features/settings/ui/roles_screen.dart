@@ -44,7 +44,7 @@ class RolesScreen extends ConsumerWidget {
       body: Column(
         children: [
           if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
+            AuthErrorBanner(message: l10n.settingsActionError),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               HoomiSpacing.md,
@@ -63,8 +63,8 @@ class RolesScreen extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     canManageRoles
-                        ? 'System roles are read-only. Tap + to create a custom role.'
-                        : 'Only administrators can manage roles.',
+                        ? l10n.rolesReadOnlyHint
+                        : l10n.rolesManagePermissionHint,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
@@ -78,8 +78,9 @@ class RolesScreen extends ConsumerWidget {
               onRefresh: () async => notifier.load(),
               child: state.roles.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) =>
-                    Center(child: AuthErrorBanner(message: e.toString())),
+                error: (_, _) => Center(
+                  child: AuthErrorBanner(message: l10n.rolesLoadError),
+                ),
                 data: (roles) {
                   if (roles.isEmpty) {
                     return _buildEmpty(context, theme, colorScheme);
@@ -142,138 +143,169 @@ class RolesScreen extends ConsumerWidget {
     );
   }
 
-  void _showRoleDialog(
+  Future<void> _showRoleDialog(
     BuildContext context,
     WidgetRef ref, {
     GroupRole? existing,
-  }) {
+  }) async {
     final l10n = AppLocalizations.of(context)!;
     final categories = ref.read(rolesControllerProvider).permissions;
+    final formKey = GlobalKey<FormState>();
     final nameCtrl = TextEditingController(text: existing?.name ?? '');
     final descCtrl = TextEditingController(text: existing?.description ?? '');
     final selected = <String>{...?existing?.permissions};
 
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(
-          existing == null ? l10n.roleCreateTitle : l10n.roleEditTitle,
-        ),
-        content: StatefulBuilder(
-          builder: (context, setStateLocal) => SizedBox(
-            width: double.maxFinite,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(
-                  controller: nameCtrl,
-                  decoration: InputDecoration(labelText: l10n.roleName),
+    try {
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(
+            existing == null ? l10n.roleCreateTitle : l10n.roleEditTitle,
+          ),
+          content: StatefulBuilder(
+            builder: (context, setStateLocal) => SizedBox(
+              width: double.maxFinite,
+              child: Form(
+                key: formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextFormField(
+                      controller: nameCtrl,
+                      decoration: InputDecoration(labelText: l10n.roleName),
+                      textInputAction: TextInputAction.next,
+                      validator: (value) =>
+                          value == null || value.trim().isEmpty
+                          ? l10n.roleNameRequired
+                          : null,
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    TextField(
+                      controller: descCtrl,
+                      maxLines: 2,
+                      decoration: InputDecoration(
+                        labelText: l10n.roleDescription,
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    Text(
+                      l10n.rolePermissions,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    Flexible(
+                      child: ListView(
+                        shrinkWrap: true,
+                        children: categories
+                            .map(
+                              (cat) => ExpansionTile(
+                                title: Text(
+                                  cat.name,
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                                initiallyExpanded: false,
+                                children: cat.permissions
+                                    .map(
+                                      (perm) => CheckboxListTile(
+                                        title: Text(
+                                          perm,
+                                          style: Theme.of(
+                                            context,
+                                          ).textTheme.bodySmall,
+                                        ),
+                                        value: selected.contains(perm),
+                                        onChanged: (v) => setStateLocal(() {
+                                          if (v!) {
+                                            selected.add(perm);
+                                          } else {
+                                            selected.remove(perm);
+                                          }
+                                        }),
+                                        dense: true,
+                                        controlAffinity:
+                                            ListTileControlAffinity.leading,
+                                      ),
+                                    )
+                                    .toList(),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: HoomiSpacing.sm),
-                TextField(
-                  controller: descCtrl,
-                  maxLines: 2,
-                  decoration: InputDecoration(labelText: l10n.roleDescription),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Text(
-                  l10n.rolePermissions,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
-                ),
-                Flexible(
-                  child: ListView(
-                    shrinkWrap: true,
-                    children: categories
-                        .map(
-                          (cat) => ExpansionTile(
-                            title: Text(
-                              cat.name,
-                              style: Theme.of(context).textTheme.bodyMedium,
-                            ),
-                            initiallyExpanded: false,
-                            children: cat.permissions
-                                .map(
-                                  (perm) => CheckboxListTile(
-                                    title: Text(
-                                      perm,
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.bodySmall,
-                                    ),
-                                    value: selected.contains(perm),
-                                    onChanged: (v) => setStateLocal(() {
-                                      if (v!) {
-                                        selected.add(perm);
-                                      } else {
-                                        selected.remove(perm);
-                                      }
-                                    }),
-                                    dense: true,
-                                    controlAffinity:
-                                        ListTileControlAffinity.leading,
-                                  ),
-                                )
-                                .toList(),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l10n.cancel),
-          ),
-          Consumer(
-            builder: (context, ref, _) {
-              final isSubmitting = ref
-                  .watch(rolesControllerProvider)
-                  .isSubmitting;
-              return FilledButton(
-                onPressed: isSubmitting
-                    ? null
-                    : () async {
-                        if (existing == null) {
-                          await ref
-                              .read(rolesControllerProvider.notifier)
-                              .createRole(
-                                nameCtrl.text,
-                                descCtrl.text,
-                                selected.toList(),
-                              );
-                        } else {
-                          await ref
-                              .read(rolesControllerProvider.notifier)
-                              .updateRole(
-                                existing.id,
-                                nameCtrl.text,
-                                descCtrl.text,
-                                selected.toList(),
-                              );
-                        }
-                        if (context.mounted) Navigator.pop(context);
-                      },
-                child: isSubmitting
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l10n.cancel),
+            ),
+            Consumer(
+              builder: (context, ref, _) {
+                final isSubmitting = ref
+                    .watch(rolesControllerProvider)
+                    .isSubmitting;
+                return FilledButton(
+                  onPressed: isSubmitting
+                      ? null
+                      : () async {
+                          if (!(formKey.currentState?.validate() ?? false)) {
+                            return;
+                          }
+                          if (existing == null) {
+                            await ref
+                                .read(rolesControllerProvider.notifier)
+                                .createRole(
+                                  nameCtrl.text.trim(),
+                                  descCtrl.text.trim(),
+                                  selected.toList(),
+                                );
+                          } else {
+                            await ref
+                                .read(rolesControllerProvider.notifier)
+                                .updateRole(
+                                  existing.id,
+                                  nameCtrl.text.trim(),
+                                  descCtrl.text.trim(),
+                                  selected.toList(),
+                                );
+                          }
+                          if (!context.mounted) return;
+                          final succeeded =
+                              ref.read(rolesControllerProvider).sectionError ==
+                              null;
+                          if (succeeded) {
+                            Navigator.pop(context);
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(l10n.settingsActionError)),
+                            );
+                          }
+                        },
+                  child: isSubmitting
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : Text(
+                          existing == null ? l10n.roleCreate : l10n.roleSave,
                         ),
-                      )
-                    : Text(existing == null ? l10n.roleCreate : l10n.roleSave),
-              );
-            },
-          ),
-        ],
-      ),
-    );
+                );
+              },
+            ),
+          ],
+        ),
+      );
+    } finally {
+      nameCtrl.dispose();
+      descCtrl.dispose();
+    }
   }
 }

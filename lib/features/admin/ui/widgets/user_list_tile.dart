@@ -17,8 +17,9 @@ class UserListTile extends ConsumerWidget {
     final colorScheme = theme.colorScheme;
     final hoomiColors = theme.extension<HoomiColors>();
     final l10n = AppLocalizations.of(context)!;
-    final state = ref.watch(usersControllerProvider);
-    final isActioning = state.actionUserId == user.id;
+    final isActioning = ref.watch(
+      usersControllerProvider.select((state) => state.actionUserId == user.id),
+    );
 
     return ListTile(
       leading: CircleAvatar(
@@ -30,13 +31,13 @@ class UserListTile extends ConsumerWidget {
         ),
       ),
       title: Text(
-        user.name,
+        user.name.trim().isEmpty ? user.email : user.name,
         overflow: TextOverflow.ellipsis,
         maxLines: 1,
         style: theme.textTheme.bodyLarge,
       ),
       subtitle: Text(
-        user.email,
+        l10n.adminUserMetadata(user.email, _roleLabel(user.role, l10n)),
         overflow: TextOverflow.ellipsis,
         maxLines: 1,
         style: theme.textTheme.bodySmall?.copyWith(
@@ -50,6 +51,7 @@ class UserListTile extends ConsumerWidget {
               child: CircularProgressIndicator(strokeWidth: 2),
             )
           : PopupMenuButton<String>(
+              tooltip: l10n.moreOptions,
               icon: const Icon(Icons.more_vert),
               onSelected: (value) => _onAction(
                 context,
@@ -79,7 +81,7 @@ class UserListTile extends ConsumerWidget {
     ColorScheme colorScheme,
   ) {
     final dangerColor = hoomiColors?.danger ?? colorScheme.error;
-    final successColor = hoomiColors?.success ?? Colors.green.shade800;
+    final successColor = hoomiColors?.success ?? colorScheme.primary;
 
     return [
       if (!user.isBlocked)
@@ -208,7 +210,7 @@ class UserListTile extends ConsumerWidget {
     AppLocalizations l10n,
   ) async {
     String selectedRole = user.role;
-    await showDialog<void>(
+    final role = await showDialog<String>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setStateLocal) => AlertDialog(
@@ -219,7 +221,7 @@ class UserListTile extends ConsumerWidget {
                 .map(
                   (role) => DropdownMenuItem<String>(
                     value: role,
-                    child: Text(_capitalize(role)),
+                    child: Text(_roleLabel(role, l10n)),
                   ),
                 )
                 .toList(),
@@ -233,20 +235,24 @@ class UserListTile extends ConsumerWidget {
               child: Text(l10n.cancel),
             ),
             FilledButton(
-              onPressed: () {
-                Navigator.pop(ctx);
-                ref
-                    .read(usersControllerProvider.notifier)
-                    .assignRole(user.id, selectedRole);
-              },
+              onPressed: () => Navigator.pop(ctx, selectedRole),
               child: Text(l10n.adminAssign),
             ),
           ],
         ),
       ),
     );
+    if (role != null) {
+      await ref
+          .read(usersControllerProvider.notifier)
+          .assignRole(user.id, role);
+    }
   }
 
-  String _capitalize(String s) =>
-      s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
+  String _roleLabel(String role, AppLocalizations l10n) => switch (role) {
+    'owner' => l10n.adminRoleOwner,
+    'editor' => l10n.adminRoleEditor,
+    'viewer' => l10n.adminRoleViewer,
+    _ => role,
+  };
 }

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/hoomi_color_picker_field.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/category_form_controller.dart';
 import '../data/category_list_controller.dart';
@@ -114,9 +115,10 @@ IconData _materialIconFromName(String name) {
 
 /// S5 — Category create/edit form with color swatch and icon picker.
 class ExpensesCategoryFormScreen extends ConsumerStatefulWidget {
-  const ExpensesCategoryFormScreen({super.key, this.categoryId});
+  const ExpensesCategoryFormScreen({super.key, this.categoryId, this.showAppBar = true});
 
   final String? categoryId;
+  final bool showAppBar;
 
   @override
   ConsumerState<ExpensesCategoryFormScreen> createState() =>
@@ -205,7 +207,6 @@ class _ExpensesCategoryFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final listState = ref.watch(categoryListControllerProvider);
 
     // Parent candidates: root categories excluding self (and self's children)
@@ -214,104 +215,97 @@ class _ExpensesCategoryFormScreenState
         .toList();
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: widget.showAppBar ? AppBar(
         title: Text(
           _isEdit
               ? l10n.expensesEditCategoryTitle
               : l10n.expensesAddCategoryTitle,
         ),
+      ) : null,
+      bottomNavigationBar: HoomiOneUiSubmitBar(
+        isSubmitting: _submitting,
+        submitLabel: _isEdit ? l10n.expensesCategorySaveChanges : l10n.expensesCategorySave,
+        cancelLabel: l10n.expensesDeleteCategoryCancel,
+        onCancel: () => Navigator.of(context).pop(),
+        onSubmit: _submitting ? null : () => _submit(l10n),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-          ).copyWith(top: HoomiSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // ── Name ──
-              TextFormField(
-                controller: _nameController,
-                autofocus: true,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: l10n.expensesCategoryNameLabel,
-                  hintText: l10n.expensesCategoryNameHint,
-                  errorText: _nameError,
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              // ── Parent category ──
-              DropdownButtonFormField<String?>(
-                decoration: InputDecoration(
-                  labelText: l10n.expensesCategoryParentLabel,
-                ),
-                initialValue: _parentId,
-                items: [
-                  DropdownMenuItem<String?>(
-                    value: null,
-                    child: Text(l10n.expensesCategoryNoParent),
+        child: HoomiOneUiResponsiveContent(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiOneUi.minimumSideMargin,
+            ).copyWith(top: HoomiSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (!widget.showAppBar)
+                  HoomiOneUiViewingHeader(
+                    title: _isEdit
+                        ? l10n.expensesEditCategoryTitle
+                        : l10n.expensesAddCategoryTitle,
+                    subtitle: '',
                   ),
-                  ...parentCandidates.map(
-                    (c) => DropdownMenuItem<String?>(
-                      value: c.id,
-                      child: Text(c.name),
+                HoomiOneUiFormSection(
+                  title: l10n.expensesCategoryNameLabel,
+                  description: l10n.expensesCategoryNameHint, // Reused as description
+                  focus: true,
+                  child: TextFormField(
+                    controller: _nameController,
+                    autofocus: true,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      labelText: l10n.expensesCategoryNameLabel,
+                      hintText: l10n.expensesCategoryNameHint,
+                      errorText: _nameError,
                     ),
                   ),
-                ],
-                onChanged: (v) => setState(() => _parentId = v),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              // ── Color picker ──
-              Text(
-                l10n.expensesCategoryColorLabel,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: colors.inkSoft,
                 ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              HoomiColorPickerField(
-                value: _color,
-                onChanged: (c) => setState(() => _color = c),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              // ── Icon picker ──
-              Text(
-                l10n.expensesCategoryIconLabel,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: colors.inkSoft,
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              _IconPickerGrid(
-                selected: _icon,
-                onSelected: (name) => setState(() => _icon = name),
-              ),
-              const SizedBox(height: HoomiSpacing.xl),
-              // ── Save button ──
-              FilledButton(
-                onPressed: _submitting ? null : () => _submit(l10n),
-                child: _submitting
-                    ? SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: colors.accentInk,
-                        ),
-                      )
-                    : Text(
-                        _isEdit
-                            ? l10n.expensesCategorySaveChanges
-                            : l10n.expensesCategorySave,
+                const SizedBox(height: HoomiOneUi.sectionSpacing),
+                HoomiOneUiFormSection(
+                  title: l10n.expensesCategoryParentLabel,
+                  description: l10n.expensesCategoryNoParent, // Reused as description
+                  child: DropdownButtonFormField<String?>(
+                    decoration: InputDecoration(
+                      labelText: l10n.expensesCategoryParentLabel,
+                    ),
+                    initialValue: _parentId,
+                    items: [
+                      DropdownMenuItem<String?>(
+                        value: null,
+                        child: Text(l10n.expensesCategoryNoParent),
                       ),
-              ),
-              const SizedBox(height: HoomiSpacing.xl2),
-            ],
+                      ...parentCandidates.map(
+                        (c) => DropdownMenuItem<String?>(
+                          value: c.id,
+                          child: Text(c.name),
+                        ),
+                      ),
+                    ],
+                    onChanged: (v) => setState(() => _parentId = v),
+                  ),
+                ),
+                const SizedBox(height: HoomiOneUi.sectionSpacing),
+                HoomiOneUiFormSection(
+                  title: 'Appearance', // Needs localization key if available, hardcoding for now
+                  description: l10n.expensesCategoryColorLabel,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      HoomiColorPickerField(
+                        value: _color,
+                        onChanged: (c) => setState(() => _color = c),
+                      ),
+                      const SizedBox(height: HoomiSpacing.lg),
+                      _IconPickerGrid(
+                        selected: _icon,
+                        onSelected: (name) => setState(() => _icon = name),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.xl2),
+              ],
+            ),
           ),
         ),
       ),

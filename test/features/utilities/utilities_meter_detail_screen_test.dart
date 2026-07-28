@@ -9,6 +9,7 @@ import 'package:hoomi_app/features/utilities/models/utilities_models.dart';
 import 'package:hoomi_app/features/utilities/ui/utilities_meter_detail_screen.dart';
 import 'package:hoomi_app/features/utilities/ui/widgets/utilities_reading_form_sheet.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import 'package:hoomi_app/core/widgets/one_ui.dart';
 
 class _FakeUtilitiesRepository extends UtilitiesRepository {
   _FakeUtilitiesRepository() : super(Dio());
@@ -61,6 +62,9 @@ class _FakeUtilitiesRepository extends UtilitiesRepository {
     String meterId, {
     CancelToken? cancelToken,
   }) async => const [];
+
+  @override
+  Future<void> deleteMeter(String meterId, {CancelToken? cancelToken}) async {}
 }
 
 Widget _host(_FakeUtilitiesRepository repo, String initialLocation) {
@@ -140,5 +144,76 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('contract-form-opened'), findsOneWidget);
+  });
+
+  testWidgets('showAppBar: false does not render AppBar', (tester) async {
+    final router = GoRouter(
+      initialLocation: '/utilities/meters/meter-1',
+      routes: [
+        GoRoute(
+          path: '/utilities/meters/:id',
+          builder: (context, state) => UtilitiesMeterDetailScreen(
+            meterId: state.pathParameters['id']!,
+            showAppBar: false,
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          utilitiesRepositoryProvider.overrideWithValue(
+            _FakeUtilitiesRepository(),
+          ),
+        ],
+        child: MaterialApp.router(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(AppBar), findsNothing);
+  });
+
+  testWidgets('Delete sheet interaction using HoomiOneUiSubmitBar', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(_FakeUtilitiesRepository(), '/utilities/meters/meter-1'),
+    );
+    await tester.pumpAndSettle();
+
+    // Tap delete icon in AppBar
+    await tester.tap(find.byIcon(Icons.delete_outline).first);
+    await tester.pumpAndSettle();
+
+    // Verify HoomiOneUiSubmitBar is visible
+    expect(find.text('Cancel'), findsOneWidget);
+
+    // Tap cancel
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    // Verify sheet is dismissed
+    expect(find.text('Cancel'), findsNothing);
+
+    // Tap delete icon again
+    await tester.tap(find.byIcon(Icons.delete_outline).first);
+    await tester.pumpAndSettle();
+
+    // Tap delete in submit bar
+    final submitButton = find.descendant(
+      of: find.byType(HoomiOneUiSubmitBar),
+      matching: find.byType(FilledButton),
+    ).last;
+    await tester.tap(submitButton);
+    await tester.pumpAndSettle();
+
+    // Verify sheet is dismissed
+    expect(find.text('Cancel'), findsNothing);
   });
 }

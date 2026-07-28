@@ -3,12 +3,12 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
-import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/one_ui.dart';
+import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/dashboard_controller.dart';
 import '../../models/dashboard_models.dart';
-import 'dashboard_inline_error.dart';
 
 class RecentItemsSection extends StatelessWidget {
   const RecentItemsSection({
@@ -33,14 +33,14 @@ class RecentItemsSection extends StatelessWidget {
         section.status == DashboardSectionStatus.empty ||
         (section.data != null && section.data!.isEmpty);
 
-    return HoomiCard(
+    return HoomiOneUiFocusBlock(
+      padding: const EdgeInsets.all(HoomiOneUi.internalPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SectionHeader(
-            // TODO: Move these hardcoded strings to AppLocalizations (.arb files)
-            label: 'Recent Items',
-            actionLabel: onSeeAll != null ? 'See All' : null,
+            label: l10n.dashboardRecentItems,
+            actionLabel: onSeeAll != null ? l10n.dashboardSeeAll : null,
             onAction: onSeeAll,
           ),
 
@@ -51,7 +51,7 @@ class RecentItemsSection extends StatelessWidget {
               subtitle: l10n.dashboardRecentEmptyBody,
             )
           else if (section.isFailure && !section.hasData)
-            DashboardInlineError(
+            HoomiInlineErrorBanner(
               message: l10n.dashboardRecentError,
               retryLabel: l10n.dashboardRecentRetry,
               onRetry: onRetry,
@@ -72,7 +72,7 @@ class RecentItemsSection extends StatelessWidget {
           // If we have cached data but the background refresh failed
           if (section.isFailure && section.hasData) ...[
             const SizedBox(height: HoomiSpacing.md),
-            DashboardInlineError(
+            HoomiInlineErrorBanner(
               message: l10n.dashboardRecentError,
               retryLabel: l10n.dashboardRecentRetry,
               onRetry: onRetry,
@@ -113,7 +113,9 @@ class _RecentItemsList extends StatelessWidget {
                 color: Colors
                     .transparent, // Ensures InkWell shows ripple over card background
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+                  borderRadius: BorderRadius.circular(
+                    HoomiOneUi.compactThumbnailRadius,
+                  ),
                   onTap: onOpenItem == null
                       ? null
                       : () => onOpenItem!(items[index].id),
@@ -132,7 +134,7 @@ class _RecentItemsList extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: theme.colorScheme.surfaceContainerHighest,
                             borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusMd,
+                              HoomiOneUi.compactThumbnailRadius,
                             ),
                           ),
                           child: Icon(

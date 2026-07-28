@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/transaction_detail_controller.dart';
 import '../data/transaction_form_controller.dart';
@@ -19,10 +20,12 @@ class ExpensesTransactionFormScreen extends ConsumerStatefulWidget {
     super.key,
     this.accountId,
     this.transactionId,
+    this.showAppBar = false,
   });
 
   final String? accountId;
   final String? transactionId;
+  final bool showAppBar;
 
   @override
   ConsumerState<ExpensesTransactionFormScreen> createState() =>
@@ -45,6 +48,7 @@ class _ExpensesTransactionFormScreenState
   bool _scanning = false;
   String? _amountError;
   String? _accountError;
+  bool _metaExpanded = false;
 
   bool get _isEdit => widget.transactionId != null;
 
@@ -72,6 +76,9 @@ class _ExpensesTransactionFormScreenState
         _payeeController.text = tx.merchant;
         _notesController.text = tx.comment;
         _selectedDate = tx.date;
+        if (tx.merchant.isNotEmpty || tx.comment.isNotEmpty) {
+          _metaExpanded = true;
+        }
       });
     });
   }
@@ -133,6 +140,7 @@ class _ExpensesTransactionFormScreenState
       setState(() {
         _pickedXFile = xFile;
         _pickedPlatformFile = null;
+        _metaExpanded = true;
       });
     }
   }
@@ -146,6 +154,7 @@ class _ExpensesTransactionFormScreenState
       setState(() {
         _pickedPlatformFile = result.files.single;
         _pickedXFile = null;
+        _metaExpanded = true;
       });
     }
   }
@@ -172,7 +181,10 @@ class _ExpensesTransactionFormScreenState
         if (amount != null && amount > 0) {
           _amountController.text = amount.toStringAsFixed(2);
         }
-        if (result.merchant.isNotEmpty) _payeeController.text = result.merchant;
+        if (result.merchant.isNotEmpty) {
+          _payeeController.text = result.merchant;
+          _metaExpanded = true;
+        }
         final parsedDate = DateTime.tryParse(result.date);
         if (parsedDate != null) _selectedDate = parsedDate;
       });
@@ -274,247 +286,311 @@ class _ExpensesTransactionFormScreenState
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final screenTitle = _isEdit
+        ? l10n.expensesTransactionEditTitle
+        : l10n.expensesTransactionAddTitle;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          _isEdit
-              ? l10n.expensesTransactionEditTitle
-              : l10n.expensesTransactionAddTitle,
-        ),
+      appBar: widget.showAppBar ? AppBar(title: Text(screenTitle)) : null,
+      bottomNavigationBar: HoomiOneUiSubmitBar(
+        isSubmitting: _submitting,
+        submitLabel: _isEdit
+            ? l10n.expensesTransactionSaveChanges
+            : l10n.expensesTransactionSave,
+        cancelLabel: l10n.commonCancel,
+        onCancel: () => context.pop(),
+        onSubmit: _submitting ? null : _submit,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-            ).copyWith(top: HoomiSpacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // 1. Type selector
-                SegmentedButton<TransactionType>(
-                  segments: [
-                    ButtonSegment(
-                      value: TransactionType.income,
-                      label: Text(l10n.expensesTransactionTypeIncome),
-                      icon: const Icon(Icons.arrow_downward),
+          child: HoomiOneUiResponsiveContent(
+            maxWidth: HoomiOneUi.formMaxContentWidth,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiOneUi.minimumSideMargin,
+              ).copyWith(
+                top: widget.showAppBar ? HoomiOneUi.sectionSpacing : 0,
+                bottom: HoomiOneUi.largeSectionSpacing,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (!widget.showAppBar)
+                    HoomiOneUiViewingHeader(
+                      title: screenTitle,
+                      subtitle: '',
                     ),
-                    ButtonSegment(
-                      value: TransactionType.expense,
-                      label: Text(l10n.expensesTransactionTypeExpense),
-                      icon: const Icon(Icons.arrow_upward),
-                    ),
-                    ButtonSegment(
-                      value: TransactionType.transfer,
-                      label: Text(l10n.expensesTransactionTypeTransfer),
-                      icon: const Icon(Icons.swap_horiz),
-                    ),
-                  ],
-                  selected: {_selectedType},
-                  onSelectionChanged: (s) =>
-                      setState(() => _selectedType = s.first),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
 
-                // Scan receipt (Phase 107 — UI-10): camera → recognize →
-                // prefill amount/payee/date.
-                OutlinedButton.icon(
-                  onPressed: (_submitting || _scanning) ? null : _scanReceipt,
-                  icon: _scanning
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.document_scanner_outlined, size: 18),
-                  label: Text(
-                    _scanning
-                        ? l10n.expensesReceiptScanning
-                        : l10n.expensesReceiptScan,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-
-                // 2. Amount field + calculator
-                TextFormField(
-                  controller: _amountController,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  enabled: !_submitting,
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesTransactionAmountLabel,
-                    errorText: _amountError,
-                    suffixIcon: IconButton(
-                      icon: const Icon(Icons.calculate_outlined),
-                      onPressed: _submitting
-                          ? null
-                          : () => _openCalculator(context),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-
-                // 3. Account selector (plain text field since account list
-                //    provider integration is future work — pre-filled from accountId)
-                TextFormField(
-                  initialValue: _selectedAccountId ?? '',
-                  enabled: !_submitting,
-                  onChanged: (v) => setState(
-                    () =>
-                        _selectedAccountId = v.trim().isEmpty ? null : v.trim(),
-                  ),
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesTransactionWalletLabel,
-                    errorText: _accountError,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-
-                // 4. Category (optional)
-                TextFormField(
-                  initialValue: _selectedCategoryId ?? '',
-                  enabled: !_submitting,
-                  onChanged: (v) => setState(
-                    () => _selectedCategoryId = v.trim().isEmpty
-                        ? null
-                        : v.trim(),
-                  ),
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesTransactionCategoryLabel,
-                    hintText: l10n.expensesTransactionCategoryOptional,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-
-                // 5. Payee
-                TextFormField(
-                  controller: _payeeController,
-                  enabled: !_submitting,
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesTransactionPayeeLabel,
-                    hintText: l10n.expensesTransactionPayeeHint,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-
-                // 6. Notes
-                TextFormField(
-                  controller: _notesController,
-                  maxLines: 3,
-                  enabled: !_submitting,
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesTransactionNotesLabel,
-                    hintText: l10n.expensesTransactionNotesHint,
-                    alignLabelWithHint: true,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-
-                // 7. Date picker
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.calendar_today_outlined),
-                  title: Text(l10n.expensesTransactionDateLabel),
-                  trailing: Text(
-                    _formatSelectedDate(l10n),
-                    style: TextStyle(color: colors.accent),
-                  ),
-                  onTap: _submitting
-                      ? null
-                      : () async {
-                          final picked = await showDatePicker(
-                            context: context,
-                            initialDate: _selectedDate ?? DateTime.now(),
-                            firstDate: DateTime(2000),
-                            lastDate: DateTime(2100),
-                          );
-                          if (picked != null && mounted) {
-                            setState(() => _selectedDate = picked);
-                          }
-                        },
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-
-                // 8. Attachment section
-                Text(
-                  l10n.expensesTransactionAttachmentLabel,
-                  style: TextStyle(fontSize: 14, color: colors.inkMuted),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                if (_pickedFileName != null)
-                  Chip(
-                    label: Text(
-                      _pickedFileName!,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    deleteIcon: const Icon(Icons.close, size: 16),
-                    onDeleted: () => setState(() {
-                      _pickedXFile = null;
-                      _pickedPlatformFile = null;
-                    }),
-                  ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _submitting
-                            ? null
-                            : () => _pickImage(ImageSource.gallery),
-                        icon: const Icon(
-                          Icons.photo_library_outlined,
-                          size: 18,
+                  // 1. Amount Section
+                  HoomiOneUiFormSection(
+                    title: l10n.expensesTransactionAmountLabel,
+                    description: '',
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SegmentedButton<TransactionType>(
+                          segments: [
+                            ButtonSegment(
+                              value: TransactionType.income,
+                              label: Text(l10n.expensesTransactionTypeIncome),
+                              icon: const Icon(Icons.arrow_downward),
+                            ),
+                            ButtonSegment(
+                              value: TransactionType.expense,
+                              label: Text(l10n.expensesTransactionTypeExpense),
+                              icon: const Icon(Icons.arrow_upward),
+                            ),
+                            ButtonSegment(
+                              value: TransactionType.transfer,
+                              label: Text(l10n.expensesTransactionTypeTransfer),
+                              icon: const Icon(Icons.swap_horiz),
+                            ),
+                          ],
+                          selected: {_selectedType},
+                          onSelectionChanged: (s) =>
+                              setState(() => _selectedType = s.first),
                         ),
-                        label: Text(
-                          l10n.expensesTransactionAttachmentPickImage,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _submitting
-                            ? null
-                            : () => _pickImage(ImageSource.camera),
-                        icon: const Icon(Icons.camera_alt_outlined, size: 18),
-                        label: Text(
-                          l10n.expensesTransactionAttachmentPickCamera,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: HoomiSpacing.sm),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _submitting ? null : _pickFile,
-                        icon: const Icon(Icons.attach_file_outlined, size: 18),
-                        label: Text(l10n.expensesTransactionAttachmentPickFile),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.xl),
-
-                // 9. Save button
-                FilledButton(
-                  onPressed: _submitting ? null : _submit,
-                  child: _submitting
-                      ? SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: colors.accentInk,
+                        const SizedBox(height: HoomiSpacing.md),
+                        HoomiOneUiFocusBlock(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: HoomiSpacing.lg,
+                            horizontal: HoomiSpacing.md,
                           ),
-                        )
-                      : Text(
-                          _isEdit
-                              ? l10n.expensesTransactionSaveChanges
-                              : l10n.expensesTransactionSave,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: TextFormField(
+                                  controller: _amountController,
+                                  keyboardType:
+                                      const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                  style: HoomiOneUi.expandedTitle(context)
+                                      ?.copyWith(color: colors.ink),
+                                  enabled: !_submitting,
+                                  decoration: InputDecoration(
+                                    border: InputBorder.none,
+                                    errorText: _amountError,
+                                    hintText: '0.00',
+                                    contentPadding: EdgeInsets.zero,
+                                  ),
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(
+                                  Icons.calculate_outlined,
+                                  size: 28,
+                                ),
+                                color: colors.accent,
+                                onPressed: _submitting
+                                    ? null
+                                    : () => _openCalculator(context),
+                              ),
+                            ],
+                          ),
                         ),
-                ),
-                const SizedBox(height: HoomiSpacing.xl2),
-              ],
+                        const SizedBox(height: HoomiSpacing.md),
+                        OutlinedButton.icon(
+                          onPressed: (_submitting || _scanning)
+                              ? null
+                              : _scanReceipt,
+                          icon: _scanning
+                              ? const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                      strokeWidth: 2),
+                                )
+                              : const Icon(
+                                  Icons.document_scanner_outlined,
+                                  size: 18,
+                                ),
+                          label: Text(
+                            _scanning
+                                ? l10n.expensesReceiptScanning
+                                : l10n.expensesReceiptScan,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // 2. Details Section
+                  HoomiOneUiFormSection(
+                    title: 'Details',
+                    description: '',
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TextFormField(
+                          initialValue: _selectedAccountId ?? '',
+                          enabled: !_submitting,
+                          onChanged: (v) => setState(
+                            () => _selectedAccountId =
+                                v.trim().isEmpty ? null : v.trim(),
+                          ),
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesTransactionWalletLabel,
+                            errorText: _accountError,
+                          ),
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        TextFormField(
+                          initialValue: _selectedCategoryId ?? '',
+                          enabled: !_submitting,
+                          onChanged: (v) => setState(
+                            () => _selectedCategoryId =
+                                v.trim().isEmpty ? null : v.trim(),
+                          ),
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesTransactionCategoryLabel,
+                            hintText: l10n.expensesTransactionCategoryOptional,
+                          ),
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.calendar_today_outlined),
+                          title: Text(l10n.expensesTransactionDateLabel),
+                          trailing: Text(
+                            _formatSelectedDate(l10n),
+                            style: TextStyle(color: colors.accent),
+                          ),
+                          onTap: _submitting
+                              ? null
+                              : () async {
+                                  final picked = await showDatePicker(
+                                    context: context,
+                                    initialDate:
+                                        _selectedDate ?? DateTime.now(),
+                                    firstDate: DateTime(2000),
+                                    lastDate: DateTime(2100),
+                                  );
+                                  if (picked != null && mounted) {
+                                    setState(() => _selectedDate = picked);
+                                  }
+                                },
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // 3. Meta Section (collapsible)
+                  HoomiOneUiFormSection(
+                    title: 'Additional details',
+                    description: '',
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text('Show tags, notes and attachments'),
+                          trailing: Icon(
+                            _metaExpanded
+                                ? Icons.expand_less
+                                : Icons.expand_more,
+                          ),
+                          onTap: () {
+                            setState(() {
+                              _metaExpanded = !_metaExpanded;
+                            });
+                          },
+                        ),
+                        if (_metaExpanded) ...[
+                          const SizedBox(height: HoomiSpacing.sm),
+                          TextFormField(
+                            controller: _payeeController,
+                            enabled: !_submitting,
+                            decoration: InputDecoration(
+                              labelText: l10n.expensesTransactionPayeeLabel,
+                              hintText: l10n.expensesTransactionPayeeHint,
+                            ),
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          TextFormField(
+                            controller: _notesController,
+                            maxLines: 3,
+                            enabled: !_submitting,
+                            decoration: InputDecoration(
+                              labelText: l10n.expensesTransactionNotesLabel,
+                              hintText: l10n.expensesTransactionNotesHint,
+                              alignLabelWithHint: true,
+                            ),
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          Text(
+                            l10n.expensesTransactionAttachmentLabel,
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: colors.inkMuted,
+                            ),
+                          ),
+                          const SizedBox(height: HoomiSpacing.sm),
+                          if (_pickedFileName != null)
+                            Chip(
+                              label: Text(
+                                _pickedFileName!,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              deleteIcon: const Icon(Icons.close, size: 16),
+                              onDeleted: () => setState(() {
+                                _pickedXFile = null;
+                                _pickedPlatformFile = null;
+                              }),
+                            ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: OutlinedButton.icon(
+                                  onPressed: _submitting
+                                      ? null
+                                      : () => _pickImage(ImageSource.gallery),
+                                  icon: const Icon(
+                                    Icons.photo_library_outlined,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    l10n.expensesTransactionAttachmentPickImage,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: HoomiSpacing.sm),
+                              Expanded(
+                                child: OutlinedButton.icon(
+                                  onPressed: _submitting
+                                      ? null
+                                      : () => _pickImage(ImageSource.camera),
+                                  icon: const Icon(
+                                    Icons.camera_alt_outlined,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    l10n.expensesTransactionAttachmentPickCamera,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: HoomiSpacing.sm),
+                              Expanded(
+                                child: OutlinedButton.icon(
+                                  onPressed: _submitting ? null : _pickFile,
+                                  icon: const Icon(
+                                    Icons.attach_file_outlined,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    l10n.expensesTransactionAttachmentPickFile,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

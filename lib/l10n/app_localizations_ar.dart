@@ -861,7 +861,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get collectionCurrencyLabel => 'العملة';
 
   @override
+  String get collectionCurrencyRequired => 'اختر عملة.';
+
+  @override
+  String get collectionLoadError =>
+      'تعذّر تحميل إعدادات المجموعة. اسحب إلى الأسفل لإعادة المحاولة.';
+
+  @override
   String get collectionNameLabel => 'اسم المجموعة';
+
+  @override
+  String get collectionNameRequired => 'أدخل اسم المجموعة.';
 
   @override
   String get collectionSaveButton => 'حفظ المجموعة';
@@ -876,7 +886,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String get collectionSettingsTitle => 'إعدادات المجموعة';
 
   @override
+  String get collectionWarrantyDaysRange => 'أدخل قيمة من 1 إلى 365.';
+
+  @override
   String get collectionsModule => 'المجموعات';
+
+  @override
+  String get currencyAed => 'AED — درهم إماراتي';
+
+  @override
+  String get currencyCny => 'CNY — يوان صيني';
+
+  @override
+  String get currencyEgp => 'EGP — جنيه مصري';
+
+  @override
+  String get currencyEur => 'EUR — يورو';
+
+  @override
+  String get currencyGbp => 'GBP — جنيه إسترليني';
+
+  @override
+  String get currencyInr => 'INR — روبية هندية';
+
+  @override
+  String get currencyJpy => 'JPY — ين ياباني';
+
+  @override
+  String get currencySar => 'SAR — ريال سعودي';
+
+  @override
+  String get currencyTry => 'TRY — ليرة تركية';
+
+  @override
+  String get currencyUsd => 'USD — دولار أمريكي';
 
   @override
   String get columns => 'الأعمدة';
@@ -1055,6 +1098,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboard => 'لوحة التحكم';
 
   @override
+  String get dashboard3dPrinting => 'الطباعة ثلاثية الأبعاد';
+
+  @override
   String get dashboardComingSoon => 'قريبًا';
 
   @override
@@ -1113,6 +1159,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboardMaintenanceRetry => 'إعادة تحميل تنبيهات الصيانة';
 
   @override
+  String get dashboardMaintenanceStatusOverdue => 'متأخر';
+
+  @override
+  String get dashboardMaintenanceStatusUpcoming => 'قادم';
+
+  @override
   String get dashboardMaintenanceTitle => 'تنبيهات الصيانة';
 
   @override
@@ -1123,6 +1175,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashboardPantryExpiryTitle => 'صلاحية المؤن';
+
+  @override
+  String get dashboardPantrySnapshot => 'لقطة المؤن';
 
   @override
   String get dashboardPlaceholderBody =>
@@ -1155,6 +1210,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboardRefreshing => 'جارٍ تحديث بيانات لوحة التحكم';
 
   @override
+  String get dashboardSeeAll => 'عرض الكل';
+
+  @override
   String get dashboardRetry => 'إعادة تحميل لوحة التحكم';
 
   @override
@@ -1180,6 +1238,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboardTitle => 'لوحة التحكم';
 
   @override
+  String get dashboardTopValueAssets => 'الأصول الأعلى قيمة';
+
+  @override
   String get dashboardTotalItems => 'إجمالي العناصر';
 
   @override
@@ -1187,6 +1248,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashboardUpcomingMaintenanceLabel => 'الصيانة القادمة';
+
+  @override
+  String get dashboardWarrantyPulse => 'نبض الضمان';
 
   @override
   String get dashboardWelcomeBack => 'مرحبًا بعودتك';
@@ -5966,6 +6030,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get membersEmptyHint => 'ادعُ شخصاً من شاشة الدعوات.';
 
   @override
+  String get membersLoadError =>
+      'تعذّر تحميل الأعضاء. اسحب إلى الأسفل لإعادة المحاولة.';
+
+  @override
   String get membersSearchHint => 'ابحث عن الأعضاء...';
 
   @override
@@ -6115,6 +6183,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifiersEmptyHint => 'اضغط + لإضافة إشعار.';
+
+  @override
+  String get notifiersLoadError =>
+      'تعذّر تحميل إشعارات الويب هوك. اسحب إلى الأسفل لإعادة المحاولة.';
 
   @override
   String get notifiersTile => 'إشعارات الويب هوك';
@@ -9146,6 +9218,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingSpoolsWidgetEmpty => 'لا توجد بكرات نشطة.';
 
   @override
+  String get printingSpoolsWidgetError =>
+      'فشل تحميل البكرات النشطة. انقر لإعادة المحاولة.';
+
+  @override
   String get printingSpoolsWidgetHeader => 'طباعة ثلاثية الأبعاد';
 
   @override
@@ -11094,7 +11170,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get requiredDisplayNameError => 'أدخل اسمًا معروضًا قبل الحفظ.';
 
   @override
-  String get requiredEmailError => 'Enter an email address.';
+  String get requiredEmailError => 'أدخل عنوان بريد إلكتروني.';
 
   @override
   String get requiredNewPasswordError => 'أدخل كلمة مرور جديدة.';
@@ -11140,10 +11216,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get roleSave => 'حفظ';
 
   @override
+  String get roleNameRequired => 'أدخل اسم الدور.';
+
+  @override
   String get rolesEmpty => 'لا توجد أدوار مخصصة بعد.';
 
   @override
   String get rolesEmptyHint => 'اضغط + لإنشاء دور مخصص.';
+
+  @override
+  String get rolesLoadError =>
+      'تعذّر تحميل الأدوار. اسحب إلى الأسفل لإعادة المحاولة.';
+
+  @override
+  String get rolesManagePermissionHint => 'يمكن للمسؤولين فقط إدارة الأدوار.';
+
+  @override
+  String get rolesReadOnlyHint =>
+      'أدوار النظام للقراءة فقط. اضغط + لإنشاء دور مخصص.';
 
   @override
   String get rolesTile => 'الأدوار';
@@ -11231,10 +11321,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get search => 'بحث';
 
   @override
-  String get securityActiveSessions => 'Active Sessions';
+  String get securityActiveSessions => 'الجلسات النشطة';
 
   @override
-  String get securityAuthenticatorApp => 'Authenticator App';
+  String get securityAuthenticatorApp => 'تطبيق المصادقة';
 
   @override
   String get securityDangerZone => 'منطقة الخطر';
@@ -11265,10 +11355,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get securityDeleteAccountTitle => 'حذف الحساب؟';
 
   @override
-  String get securityFailedToLoadEvents => 'Failed to load events';
+  String get securityFailedToLoadEvents => 'تعذّر تحميل الأحداث';
 
   @override
-  String get securityFailedToLoadSessions => 'Failed to load sessions';
+  String get securityFailedToLoadSessions => 'تعذّر تحميل الجلسات';
 
   @override
   String securityHoursAgo(int hours) {
@@ -11313,30 +11403,34 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get securityNoActiveSessions => 'No active sessions found.';
+  String get securityNoActiveSessions => 'لم يتم العثور على جلسات نشطة.';
 
   @override
-  String get securityNoPasskeys => 'No passkeys registered.';
+  String get securityNoPasskeys => 'لا توجد مفاتيح مرور مسجّلة.';
 
   @override
-  String get securityNoRecentEvents => 'No recent security events.';
+  String get securityNoRecentEvents => 'لا توجد أحداث أمان حديثة.';
 
   @override
   String securityPasskeysRegistered(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 's',
-      one: '',
+      other: 'لديك $count مفتاح مرور مسجّل.',
+      many: 'لديك $count مفتاح مرور مسجّلًا.',
+      few: 'لديك $count مفاتيح مرور مسجّلة.',
+      two: 'لديك مفتاحا مرور مسجّلان.',
+      one: 'لديك مفتاح مرور واحد مسجّل.',
+      zero: 'لا توجد مفاتيح مرور مسجّلة.',
     );
-    return 'You have $count passkey$_temp0 registered.';
+    return '$_temp0';
   }
 
   @override
-  String get securityPasskeyTitle => 'Passkey / WebAuthn';
+  String get securityPasskeyTitle => 'مفتاح المرور / WebAuthn';
 
   @override
-  String get securityRecentEvents => 'Recent Security Events';
+  String get securityRecentEvents => 'أحداث الأمان الأخيرة';
 
   @override
   String get securityRegisterPasskey => 'Register passkey';
@@ -11346,18 +11440,18 @@ class AppLocalizationsAr extends AppLocalizations {
       'Passkey registration requires device biometrics — full support coming in a future release.';
 
   @override
-  String get securityRemoveAuthenticator => 'Remove Authenticator';
+  String get securityRemoveAuthenticator => 'إزالة تطبيق المصادقة';
 
   @override
-  String get securityRevoke => 'Revoke';
+  String get securityRevoke => 'إلغاء';
 
   @override
   String securitySessionExpires(String date) {
-    return 'Expires $date';
+    return 'تنتهي في $date';
   }
 
   @override
-  String get securityThisDevice => 'This device';
+  String get securityThisDevice => 'هذا الجهاز';
 
   @override
   String get securityTitle => 'الأمان';
@@ -11386,7 +11480,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة للتحقق من الإعداد.';
 
   @override
-  String securityTotpRecoveryCodesRemaining(Object count) {
+  String securityTotpRecoveryCodesRemaining(num count) {
     return '$count رمز استرداد متبقٍ';
   }
 
@@ -11407,7 +11501,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get securityTotpSetup => 'تفعيل المصادقة الثنائية';
 
   @override
-  String get securityUnknownDevice => 'Unknown device';
+  String get securityUnknownDevice => 'جهاز غير معروف';
 
   @override
   String get securityWebAuthnComingSoon => 'تسجيل WebAuthn قريبًا';
@@ -11499,6 +11593,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settings => 'الإعدادات';
 
   @override
+  String get settingsActionError => 'تعذّر إكمال الإجراء. حاول مرة أخرى.';
+
+  @override
   String get settingsMenuModules => 'الوحدات';
 
   @override
@@ -11557,7 +11654,13 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get settingsSubtitle => 'تكوين حسابك، والمجموعة، وتفضيلات التطبيق.';
+
+  @override
   String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get languageGerman => 'الألمانية';
 
   @override
   String get settingUpHoomi => 'جاري إعداد هومي...';
@@ -14238,6 +14341,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get toolsContinue => 'Continue';
 
   @override
+  String get toolsCsvImportSuccess => 'تم استيراد ملف CSV.';
+
+  @override
   String get toolsDeselectAll => 'Deselect All';
 
   @override
@@ -16877,4 +16983,316 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminSupportIconPaypal => 'PayPal';
+
+  @override
+  String get adminAiSaveError => 'تعذّر حفظ إعدادات الذكاء الاصطناعي.';
+
+  @override
+  String get adminAiSubtitle =>
+      'راجع خيارات الذكاء الاصطناعي وMCP التي يوفرها الخادم وعدّلها.';
+
+  @override
+  String get adminAuthActionError => 'تعذّر إكمال التغيير على موفّر المصادقة.';
+
+  @override
+  String adminAuthProviderMetadata(String clientId, String status) {
+    return '$clientId · $status';
+  }
+
+  @override
+  String get adminAuthSubtitle =>
+      'أدِر موفّري OIDC المتاحين لتسجيل الدخول إلى هذه النسخة.';
+
+  @override
+  String get adminBackToDashboard => 'العودة إلى لوحة المعلومات';
+
+  @override
+  String get adminBackupActionError => 'تعذّر إكمال إجراء النسخ الاحتياطي.';
+
+  @override
+  String adminBackupFileMetadata(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String get adminBackupLoadError => 'تعذّر تحميل ملفات النسخ الاحتياطي.';
+
+  @override
+  String get adminBackupNoNextRun => 'لا يوجد تشغيل تالٍ مجدول';
+
+  @override
+  String get adminBackupSchedulesEmptyBody =>
+      'أضف جدولاً لإنشاء النسخ الاحتياطية تلقائياً.';
+
+  @override
+  String get adminBackupSchedulesEmptyHeading =>
+      'لا توجد جداول للنسخ الاحتياطي';
+
+  @override
+  String get adminBackupSchedulesLoadError =>
+      'تعذّر تحميل جداول النسخ الاحتياطي.';
+
+  @override
+  String adminBackupSizeMegabytes(String value) {
+    return '$value م.ب.';
+  }
+
+  @override
+  String get adminBackupSubtitle =>
+      'صدّر لقطات النسخة المحمية واستعدها وجدولها.';
+
+  @override
+  String get adminBrandingLogoReady => 'سيُرفع الشعار المحدد عند الحفظ.';
+
+  @override
+  String get adminBrandingLogoSemanticLabel => 'شعار النسخة الحالي';
+
+  @override
+  String get adminBrandingSaveError => 'تعذّر حفظ إعدادات الهوية البصرية.';
+
+  @override
+  String get adminBrandingSubtitle =>
+      'تحكّم في الهوية العامة والروابط والشعار لهذه النسخة.';
+
+  @override
+  String get adminCollectionActionError => 'تعذّر إكمال التغيير على المجموعة.';
+
+  @override
+  String adminCollectionMetadata(String owner, String members) {
+    return '$owner · $members';
+  }
+
+  @override
+  String get adminCollectionOwnerUnknown => 'المالك غير متاح';
+
+  @override
+  String get adminCollectionsSubtitle =>
+      'راجع مجموعات النسخة وعضوياتها وعمليات حذف البيانات.';
+
+  @override
+  String get adminFileUploadUnavailable =>
+      'رفع الملفات غير متاح على هذه المنصة.';
+
+  @override
+  String get adminHelpLinksDescription =>
+      'حدّد وجهات التوثيق وبلاغات الأخطاء وطلبات الميزات.';
+
+  @override
+  String get adminInstanceFeaturesDescription =>
+      'اختر إمكانات المنتج المتاحة على مستوى النسخة.';
+
+  @override
+  String get adminInstanceLimitsDescription =>
+      'حدّد قيوداً غير سالبة للحسابات الجديدة والحالية.';
+
+  @override
+  String get adminInstanceLocalizationDescription =>
+      'حدّد العملة والمنطقة الزمنية الافتراضيتين للنسخة.';
+
+  @override
+  String get adminInstanceRegistrationDescription =>
+      'تحكّم في من يمكنه التسجيل وإجراءات حماية تسجيل الدخول المطلوبة.';
+
+  @override
+  String get adminInstanceSettingsSubtitle =>
+      'أدِر التسجيل والقيم الافتراضية والقيود وإمكانات النسخة.';
+
+  @override
+  String get adminInstanceSubscriptionsDescription =>
+      'فعّل الاشتراكات وحدّد فترة السماح للحساب.';
+
+  @override
+  String get adminLandingPageSaveError => 'تعذّر حفظ الصفحة الترحيبية.';
+
+  @override
+  String get adminLandingPageSubtitle =>
+      'عدّل محتوى HTML العام الذي يظهر قبل تسجيل الدخول.';
+
+  @override
+  String get adminLinkIcon => 'الأيقونة';
+
+  @override
+  String get adminMcpAccessLevelDescription =>
+      'اختر أعلى مستوى عمليات يُمنح لعملاء MCP.';
+
+  @override
+  String get adminMcpAdminOperationsDescription =>
+      'اسمح لعملاء MCP بطلب عمليات إدارة النسخة.';
+
+  @override
+  String get adminMcpConfigurationSubtitle =>
+      'تحكّم في وصول وقت التشغيل إلى خدمة MCP للنسخة.';
+
+  @override
+  String get adminMcpRuntimeDescription => 'شغّل خدمة MCP للنسخة أو أوقفها.';
+
+  @override
+  String get adminMcpRuntimeSection => 'خدمة MCP';
+
+  @override
+  String get adminModuleActionError => 'تعذّر تغيير حالة الوحدة.';
+
+  @override
+  String get adminModulesSubtitle =>
+      'تحكّم في وحدات الخادم النشطة لهذه النسخة.';
+
+  @override
+  String get adminRemoveMemberError => 'تعذّرت إزالة العضو من المجموعة.';
+
+  @override
+  String get adminRoleEditor => 'محرّر';
+
+  @override
+  String get adminRoleOwner => 'مالك';
+
+  @override
+  String get adminRoleViewer => 'مشاهد';
+
+  @override
+  String get adminSubscriptionsSubtitle =>
+      'أدِر مستويات الاشتراك وعيّنها للمستخدمين.';
+
+  @override
+  String get adminSupportLinksDescription =>
+      'أضف وجهات الدعم العامة المعروضة في التطبيق.';
+
+  @override
+  String get adminSupportLinksEmpty => 'لم تُضف أي روابط دعم.';
+
+  @override
+  String get adminSupportLinksLoadError => 'تعذّر تحميل روابط الدعم.';
+
+  @override
+  String get adminSupportLinksSaveError => 'تعذّر حفظ روابط الدعم.';
+
+  @override
+  String get adminSupportLinksSaved => 'حُفظت روابط الدعم.';
+
+  @override
+  String get adminSupportLinksSubtitle =>
+      'أدِر وجهات المساعدة والدعم لهذه النسخة.';
+
+  @override
+  String get adminTierActionError => 'تعذّر إكمال التغيير على مستوى الاشتراك.';
+
+  @override
+  String adminTierMonthlyPrice(String price) {
+    return '$price شهرياً';
+  }
+
+  @override
+  String get adminUnblockActionError => 'تعذّر إكمال طلب إلغاء الحظر.';
+
+  @override
+  String get adminUnblockSubtitle =>
+      'راجع طلبات الحسابات المحظورة وسجّل قراراً.';
+
+  @override
+  String get adminUserActionError => 'تعذّر إكمال التغيير على حساب المستخدم.';
+
+  @override
+  String adminUserMetadata(String email, String role) {
+    return '$email · $role';
+  }
+
+  @override
+  String get adminUserSubscriptionActionError =>
+      'تعذّر إكمال التغيير على اشتراك المستخدم.';
+
+  @override
+  String get adminUsersSubtitle =>
+      'ابحث عن المستخدمين وأدِر وصولهم وأدوارهم في النسخة.';
+
+  @override
+  String get clearSearch => 'مسح البحث';
+
+  @override
+  String get disabled => 'معطّل';
+
+  @override
+  String get moreOptions => 'خيارات إضافية';
+
+  @override
+  String get profileEditDescription =>
+      'حدّث اسم العرض وعنوان البريد الإلكتروني.';
+
+  @override
+  String get profileSecurityDescription =>
+      'أدِر طرق تسجيل الدخول والجلسات وأمان الحساب.';
+
+  @override
+  String profileAccountOverviewSemantics(String name, String email) {
+    return 'حساب $name، $email';
+  }
+
+  @override
+  String get securityPageDescription =>
+      'أدِر طريقة تسجيل الدخول وراجع نشاط الحساب واحمِ بياناتك.';
+
+  @override
+  String get securityAuthenticationSection => 'أمان تسجيل الدخول';
+
+  @override
+  String get securityActivitySection => 'النشاط والحساب';
+
+  @override
+  String get securityActionError =>
+      'تعذّر على Hoomi إكمال إجراء الأمان. تحقّق من الاتصال وحاول مجددًا.';
+
+  @override
+  String get securitySessionsRetry => 'إعادة تحميل الجلسات';
+
+  @override
+  String get securityEventsRetry => 'إعادة تحميل الأحداث';
+
+  @override
+  String get securityEventLoginSuccess => 'تسجيل دخول ناجح';
+
+  @override
+  String get securityEventUnknown => 'نشاط أمني';
+
+  @override
+  String get securityPasskeyUnavailable =>
+      'إدارة مفاتيح المرور غير متاحة في هذا التطبيق حتى الآن.';
+
+  @override
+  String get securityDeleteAccountEmailLabel => 'البريد الإلكتروني للحساب';
+
+  @override
+  String get securityDeleteAccountError =>
+      'تعذّر على Hoomi حذف حسابك. لم يتغير حسابك أو بياناتك.';
+
+  @override
+  String get securityDisableTotpTitle => 'إزالة تطبيق المصادقة؟';
+
+  @override
+  String get securityDisableTotpBody =>
+      'لن تتمكن بعد ذلك من استخدام رموز المصادقة لتسجيل الدخول. تأكد من توفر طريقة تسجيل دخول أخرى.';
+
+  @override
+  String get securityDisableTotpConfirm => 'إزالة تطبيق المصادقة';
+
+  @override
+  String get securityCopied => 'تم النسخ إلى الحافظة.';
+
+  @override
+  String get utilitiesMeterFormSectionBasicTitle => 'البيانات الأساسية';
+
+  @override
+  String get utilitiesMeterFormSectionBasicDesc =>
+      'معلومات أساسية حول هذا العداد.';
+
+  @override
+  String get utilitiesMeterFormSectionIdTitle => 'التعريف';
+
+  @override
+  String get utilitiesMeterFormSectionIdDesc =>
+      'تفاصيل اختيارية للتعريف بهذا العداد.';
+
+  @override
+  String get utilitiesMeterFormSectionCustomTitle => 'التخصيص';
+
+  @override
+  String get utilitiesMeterFormSectionCustomDesc =>
+      'المظهر والملاحظات الشخصية.';
 }

@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/tag_groups_list_controller.dart';
 import '../models/expenses_models.dart';
@@ -14,7 +16,9 @@ import '../models/expenses_models.dart';
 /// Top-level Tag Groups manager with drag-reorder + add/delete.
 /// Phase 103 — UI-06.
 class ExpensesTagGroupsScreen extends ConsumerWidget {
-  const ExpensesTagGroupsScreen({super.key});
+  const ExpensesTagGroupsScreen({super.key, this.showAppBar = false});
+
+  final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -22,22 +26,27 @@ class ExpensesTagGroupsScreen extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(tagGroupsListControllerProvider);
 
-    Widget body;
+    Widget sliverBody;
     switch (state.status) {
       case TagGroupsListStatus.initial:
       case TagGroupsListStatus.loading:
-        body = const LoadingView();
+        sliverBody = const SliverFillRemaining(child: LoadingView());
       case TagGroupsListStatus.error:
-        body = ErrorView(
-          message: l10n.expensesTagGroupsLoadError,
-          onRetry: () =>
-              ref.read(tagGroupsListControllerProvider.notifier).load(),
+        sliverBody = SliverFillRemaining(
+          child: ErrorView(
+            message: l10n.expensesTagGroupsLoadError,
+            onRetry: () =>
+                ref.read(tagGroupsListControllerProvider.notifier).load(),
+          ),
         );
       case TagGroupsListStatus.loaded:
         if (state.groups.isEmpty) {
-          body = _TagGroupsEmptyState();
+          sliverBody = SliverFillRemaining(
+            hasScrollBody: false,
+            child: _TagGroupsEmptyState(),
+          );
         } else {
-          body = _TagGroupsList(
+          sliverBody = _TagGroupsList(
             groups: state.groups,
             tagCountFor: state.tagsForGroup,
           );
@@ -45,7 +54,7 @@ class ExpensesTagGroupsScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.expensesTagGroupsTitle)),
+      appBar: showAppBar ? AppBar(title: Text(l10n.expensesTagGroupsTitle)) : null,
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.expensesAddTagGroupCta,
         backgroundColor: colors.accent,
@@ -53,7 +62,23 @@ class ExpensesTagGroupsScreen extends ConsumerWidget {
         onPressed: () => _showCreateGroupSheet(context, ref),
         child: const Icon(Icons.add),
       ),
-      body: SafeArea(child: body),
+      body: SafeArea(
+        top: !showAppBar,
+        child: HoomiOneUiResponsiveContent(
+          child: CustomScrollView(
+            slivers: [
+              if (!showAppBar)
+                SliverToBoxAdapter(
+                  child: HoomiOneUiViewingHeader(
+                    title: l10n.expensesTagGroupsTitle,
+                    subtitle: '',
+                  ),
+                ),
+              sliverBody,
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -64,42 +89,14 @@ class _TagGroupsEmptyState extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.label_outline, size: 64, color: colors.inkMuted),
-            const SizedBox(height: HoomiSpacing.lg),
-            Text(
-              l10n.expensesTagGroupsEmpty,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.expensesTagGroupsEmptyBody,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: colors.inkMuted,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.xl),
-            FilledButton(
-              onPressed: () => _showCreateGroupSheet(context, ref),
-              child: Text(l10n.expensesAddTagGroupCta),
-            ),
-          ],
-        ),
+    return EmptyStateView(
+      icon: Icons.label_outline,
+      title: l10n.expensesTagGroupsEmpty,
+      subtitle: l10n.expensesTagGroupsEmptyBody,
+      action: FilledButton(
+        onPressed: () => _showCreateGroupSheet(context, ref),
+        child: Text(l10n.expensesAddTagGroupCta),
       ),
     );
   }
@@ -118,12 +115,7 @@ class _TagGroupsList extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
 
-    return ReorderableListView.builder(
-      padding: const EdgeInsets.only(
-        top: HoomiSpacing.sm,
-        bottom: HoomiSpacing.xl2,
-      ),
-      buildDefaultDragHandles: false,
+    return SliverReorderableList(
       itemCount: groups.length,
       onReorder: (oldIndex, newIndex) {
         ref
@@ -132,103 +124,79 @@ class _TagGroupsList extends ConsumerWidget {
       },
       itemBuilder: (context, i) {
         final group = groups[i];
-        final count = tagCountFor(group.id).length;
-        return _TagGroupRow(
+        final tags = tagCountFor(group.id);
+        final count = tags.length;
+        return ReorderableDelayedDragStartListener(
           key: ValueKey(group.id),
-          group: group,
           index: i,
-          tagCount: count,
-          tagCountLabel: l10n.expensesTagCount(count),
-        );
-      },
-      proxyDecorator: (child, index, animation) =>
-          Material(elevation: 4, color: colors.surface, child: child),
-    );
-  }
-}
-
-// ─── Row ──────────────────────────────────────────────────────────────────────
-
-class _TagGroupRow extends ConsumerWidget {
-  const _TagGroupRow({
-    super.key,
-    required this.group,
-    required this.index,
-    required this.tagCount,
-    required this.tagCountLabel,
-  });
-
-  final TagGroupOut group;
-  final int index;
-  final int tagCount;
-  final String tagCountLabel;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Semantics(
-      label: '${group.name}, $tagCountLabel',
-      button: true,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.xs,
-        ),
-        child: Row(
-          children: [
-            ReorderableDragStartListener(
-              index: index,
-              child: Icon(Icons.drag_handle, color: colors.inkMuted, size: 24),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiOneUi.minimumSideMargin,
+              vertical: HoomiSpacing.xs,
             ),
-            const SizedBox(width: HoomiSpacing.sm),
-            Expanded(
-              child: InkWell(
-                onTap: () => context.push(
-                  Routes.expensesTagGroupDetail_(groupId: group.id),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: HoomiSpacing.sm,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        group.name,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: colors.ink,
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Text(
-                        tagCountLabel,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: colors.inkMuted,
-                        ),
-                      ),
-                    ],
+            child: HoomiOneUiInteractionBlock(
+              padding: EdgeInsets.zero,
+              child: ExpansionTile(
+                title: Text(
+                  group.name,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
                   ),
                 ),
+                subtitle: Text(
+                  l10n.expensesTagCount(count),
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: colors.inkMuted,
+                  ),
+                ),
+                leading: Icon(Icons.drag_handle, color: colors.inkMuted),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      icon: Icon(Icons.add, color: colors.accent),
+                      onPressed: () => context.push(
+                        Routes.expensesTagGroupDetail_(groupId: group.id),
+                      ), // We simulate adding a tag to this group by navigating to its detail screen
+                    ),
+                    IconButton(
+                      tooltip: l10n.expensesDeleteTagGroupConfirm,
+                      icon: Icon(Icons.delete_outline, color: colors.danger),
+                      onPressed: () => _confirmDelete(context, ref, group),
+                    ),
+                  ],
+                ),
+                children: [
+                  if (tags.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(HoomiSpacing.md),
+                      child: Text(
+                        'No tags in this group.',
+                        style: TextStyle(color: colors.inkMuted),
+                      ),
+                    )
+                  else
+                    ...tags.map((tag) => ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: HoomiSpacing.lg,
+                          ),
+                          leading: Icon(Icons.label, color: colors.inkMuted),
+                          title: Text(tag.name),
+                        )),
+                ],
               ),
             ),
-            IconButton(
-              tooltip: l10n.expensesDeleteTagGroupConfirm,
-              icon: Icon(Icons.delete_outline, color: colors.danger, size: 22),
-              onPressed: () => _confirmDelete(context, ref),
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 
-  Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
+  Future<void> _confirmDelete(BuildContext context, WidgetRef ref, TagGroupOut group) async {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final ok = await showModalBottomSheet<bool>(
@@ -326,6 +294,8 @@ Future<void> _showCreateGroupSheet(BuildContext context, WidgetRef ref) async {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Icon(Icons.add_circle_outline, size: 48, color: colors.accent),
+            const SizedBox(height: HoomiSpacing.md),
             Text(
               l10n.expensesAddTagGroupCta,
               style: TextStyle(
@@ -333,6 +303,7 @@ Future<void> _showCreateGroupSheet(BuildContext context, WidgetRef ref) async {
                 fontWeight: FontWeight.w600,
                 color: colors.ink,
               ),
+              textAlign: TextAlign.center,
             ),
             const SizedBox(height: HoomiSpacing.lg),
             TextFormField(
@@ -371,6 +342,11 @@ Future<void> _showCreateGroupSheet(BuildContext context, WidgetRef ref) async {
                 }
               },
               child: Text(l10n.expensesAddTagGroupCta),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            TextButton(
+              onPressed: () => Navigator.pop(sheetCtx),
+              child: Text(l10n.expensesDeleteTagGroupCancel),
             ),
             const SizedBox(height: HoomiSpacing.lg),
           ],

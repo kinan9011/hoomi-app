@@ -3,12 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/category_reorder_controller.dart';
 
 /// Drag-reorderable category list with reset-to-defaults action.
 class ExpensesCategoryReorderScreen extends ConsumerWidget {
-  const ExpensesCategoryReorderScreen({super.key});
+  const ExpensesCategoryReorderScreen({super.key, this.showAppBar = true});
+
+  final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -18,41 +21,46 @@ class ExpensesCategoryReorderScreen extends ConsumerWidget {
     final controller = ref.read(categoryReorderControllerProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.expensesCategoryReorderTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.restart_alt),
-            tooltip: l10n.expensesCategoryResetDefaults,
-            onPressed: () => _confirmReset(context, controller),
-          ),
-          IconButton(
-            icon: const Icon(Icons.save_outlined),
-            onPressed: state.status == CategoryReorderStatus.saving
-                ? null
-                : controller.save,
-          ),
-        ],
-      ),
+      appBar: showAppBar
+          ? AppBar(
+              title: Text(l10n.expensesCategoryReorderTitle),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.restart_alt),
+                  tooltip: l10n.expensesCategoryResetDefaults,
+                  onPressed: () => _confirmReset(context, controller),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.save_outlined),
+                  onPressed: state.status == CategoryReorderStatus.saving
+                      ? null
+                      : controller.save,
+                ),
+              ],
+            )
+          : null,
       body: SafeArea(
-        child: state.categories.isEmpty
-            ? _EmptyState(colors: colors, l10n: l10n)
-            : ReorderableListView.builder(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                ).copyWith(top: HoomiSpacing.md),
-                itemCount: state.categories.length,
-                onReorder: (oldIndex, newIndex) =>
-                    controller.reorder(oldIndex, newIndex),
-                itemBuilder: (context, index) {
-                  final cat = state.categories[index];
-                  return ListTile(
-                    key: ValueKey(cat.id),
-                    leading: const Icon(Icons.drag_handle),
-                    title: Text(cat.name),
-                  );
-                },
-              ),
+        top: !showAppBar,
+        child: HoomiOneUiResponsiveContent(
+          child: state.categories.isEmpty
+              ? _EmptyState(colors: colors, l10n: l10n)
+              : ReorderableListView.builder(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiOneUi.minimumSideMargin,
+                  ).copyWith(top: HoomiSpacing.md),
+                  itemCount: state.categories.length,
+                  onReorder: (oldIndex, newIndex) =>
+                      controller.reorder(oldIndex, newIndex),
+                  itemBuilder: (context, index) {
+                    final cat = state.categories[index];
+                    return ListTile(
+                      key: ValueKey(cat.id),
+                      leading: const Icon(Icons.drag_handle),
+                      title: Text(cat.name),
+                    );
+                  },
+                ),
+        ),
       ),
     );
   }

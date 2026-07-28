@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/logging/logs.dart';
-import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/expenses_repository.dart';
 import '../data/templates_list_controller.dart';
@@ -13,9 +13,10 @@ import '../models/expenses_models.dart';
 
 /// Create / edit a template (Phase 104 — UI-07).
 class ExpensesTemplateFormScreen extends ConsumerStatefulWidget {
-  const ExpensesTemplateFormScreen({super.key, this.templateId});
+  const ExpensesTemplateFormScreen({super.key, this.templateId, this.showAppBar = true});
 
   final String? templateId;
+  final bool showAppBar;
 
   @override
   ConsumerState<ExpensesTemplateFormScreen> createState() =>
@@ -135,121 +136,119 @@ class _ExpensesTemplateFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final title = _isEdit ? l10n.expensesEditTemplateCta : l10n.expensesAddTemplateCta;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          _isEdit ? l10n.expensesEditTemplateCta : l10n.expensesAddTemplateCta,
-        ),
+      appBar: AppBar(title: Text(title)),
+      bottomNavigationBar: HoomiOneUiSubmitBar(
+        isSubmitting: _saving,
+        submitLabel: l10n.expensesTemplateSave,
+        cancelLabel: l10n.expensesTemplateDeleteCancel, // Use existing l10n for cancel
+        onCancel: () => context.pop(),
+        onSubmit: _saving ? null : _save,
       ),
       body: SafeArea(
         child: _loadingExisting
             ? const Center(child: CircularProgressIndicator())
-            : Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.lg),
-                child: Form(
-                  key: _formKey,
-                  child: ListView(
-                    children: [
-                      TextFormField(
-                        controller: _nameController,
-                        decoration: InputDecoration(
-                          labelText: l10n.expensesTemplateNameLabel,
-                        ),
-                        validator: (value) =>
-                            value == null || value.trim().isEmpty
-                            ? l10n.expensesTemplateNameRequired
-                            : null,
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      DropdownButtonFormField<TransactionType>(
-                        initialValue: _transactionType,
-                        decoration: const InputDecoration(labelText: 'Type'),
-                        items: TransactionType.values
-                            .map(
-                              (t) => DropdownMenuItem(
-                                value: t,
-                                child: Text(t.name),
+            : HoomiOneUiResponsiveContent(
+                maxWidth: HoomiOneUi.formMaxContentWidth,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiOneUi.minimumSideMargin,
+                    vertical: HoomiSpacing.lg,
+                  ),
+                  child: Form(
+                    key: _formKey,
+                    child: HoomiOneUiFormSection(
+                      title: title,
+                      description: '',
+                      focus: true,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          TextFormField(
+                            controller: _nameController,
+                            decoration: InputDecoration(
+                              labelText: l10n.expensesTemplateNameLabel,
+                            ),
+                            validator: (value) =>
+                                value == null || value.trim().isEmpty
+                                ? l10n.expensesTemplateNameRequired
+                                : null,
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          DropdownButtonFormField<TransactionType>(
+                            initialValue: _transactionType,
+                            decoration: const InputDecoration(labelText: 'Type'),
+                            items: TransactionType.values
+                                .map(
+                                  (t) => DropdownMenuItem(
+                                    value: t,
+                                    child: Text(t.name),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (v) {
+                              if (v != null) {
+                                setState(() => _transactionType = v);
+                              }
+                            },
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          TextFormField(
+                            controller: _amountController,
+                            decoration: InputDecoration(
+                              labelText: l10n.expensesTemplateAmountLabel,
+                            ),
+                            keyboardType: TextInputType.number,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.allow(
+                                RegExp(r'[0-9\.\-]'),
                               ),
-                            )
-                            .toList(),
-                        onChanged: (v) {
-                          if (v != null) {
-                            setState(() => _transactionType = v);
-                          }
-                        },
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      TextFormField(
-                        controller: _amountController,
-                        decoration: InputDecoration(
-                          labelText: l10n.expensesTemplateAmountLabel,
-                        ),
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(
-                            RegExp(r'[0-9\.\-]'),
+                            ],
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          TextFormField(
+                            controller: _commentController,
+                            decoration: InputDecoration(
+                              labelText: l10n.expensesTemplateCommentLabel,
+                            ),
+                            maxLines: 2,
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          DropdownButtonFormField<ScheduleType>(
+                            initialValue: _scheduleType,
+                            decoration: InputDecoration(
+                              labelText: l10n.expensesTemplateScheduleLabel,
+                            ),
+                            items: ScheduleType.values
+                                .map(
+                                  (t) => DropdownMenuItem(
+                                    value: t,
+                                    child: Text(t.name),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (v) {
+                              if (v != null) {
+                                setState(() => _scheduleType = v);
+                              }
+                            },
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          TextFormField(
+                            controller: _intervalController,
+                            decoration: const InputDecoration(
+                              labelText: 'Interval',
+                            ),
+                            keyboardType: TextInputType.number,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
                           ),
                         ],
                       ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      TextFormField(
-                        controller: _commentController,
-                        decoration: InputDecoration(
-                          labelText: l10n.expensesTemplateCommentLabel,
-                        ),
-                        maxLines: 2,
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      DropdownButtonFormField<ScheduleType>(
-                        initialValue: _scheduleType,
-                        decoration: InputDecoration(
-                          labelText: l10n.expensesTemplateScheduleLabel,
-                        ),
-                        items: ScheduleType.values
-                            .map(
-                              (t) => DropdownMenuItem(
-                                value: t,
-                                child: Text(t.name),
-                              ),
-                            )
-                            .toList(),
-                        onChanged: (v) {
-                          if (v != null) {
-                            setState(() => _scheduleType = v);
-                          }
-                        },
-                      ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      TextFormField(
-                        controller: _intervalController,
-                        decoration: const InputDecoration(
-                          labelText: 'Interval',
-                        ),
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
-                      ),
-                      const SizedBox(height: HoomiSpacing.xl),
-                      FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: colors.accent,
-                          foregroundColor: colors.accentInk,
-                        ),
-                        onPressed: _saving ? null : _save,
-                        child: _saving
-                            ? const SizedBox(
-                                height: 18,
-                                width: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : Text(l10n.expensesTemplateSave),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),

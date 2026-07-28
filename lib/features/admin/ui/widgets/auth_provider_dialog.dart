@@ -117,28 +117,28 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
                   textInputAction: TextInputAction.next,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                StatefulBuilder(
-                  builder: (context, setInner) => TextFormField(
-                    controller: _clientSecretCtrl,
-                    obscureText: !_secretVisible,
-                    decoration: InputDecoration(
-                      labelText: l10n.adminAuthClientSecret,
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          _secretVisible
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                        ),
-                        onPressed: () {
-                          setState(() => _secretVisible = !_secretVisible);
-                        },
+                TextFormField(
+                  controller: _clientSecretCtrl,
+                  obscureText: !_secretVisible,
+                  decoration: InputDecoration(
+                    labelText: l10n.adminAuthClientSecret,
+                    suffixIcon: IconButton(
+                      tooltip: _secretVisible
+                          ? l10n.hidePassword
+                          : l10n.showPassword,
+                      icon: Icon(
+                        _secretVisible
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                       ),
+                      onPressed: () =>
+                          setState(() => _secretVisible = !_secretVisible),
                     ),
-                    validator: (v) => (v == null || v.trim().isEmpty)
-                        ? l10n.requiredFieldError
-                        : null,
-                    textInputAction: TextInputAction.next,
                   ),
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? l10n.requiredFieldError
+                      : null,
+                  textInputAction: TextInputAction.next,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
@@ -162,14 +162,18 @@ class _AuthProviderDialogState extends ConsumerState<AuthProviderDialog> {
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
                   title: Text(l10n.adminAuthEnabled),
                   value: _enabled,
-                  onChanged: (v) => setState(() => _enabled = v),
+                  onChanged: isSubmitting
+                      ? null
+                      : (v) => setState(() => _enabled = v),
                 ),
                 if (sectionError != null) ...[
                   const SizedBox(height: HoomiSpacing.sm),
                   Text(
-                    sectionError,
+                    l10n.adminAuthActionError,
+                    semanticsLabel: l10n.adminAuthActionError,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.error,
                     ),

@@ -14,9 +14,14 @@ import '../models/expenses_models.dart';
 /// Renders the AmountsQueryRow[] returned by `fetchExplorerResults` as a
 /// compact DataTable. Phase 109 — UI-12 (results viewer).
 class ExpensesExplorerResultsScreen extends ConsumerWidget {
-  const ExpensesExplorerResultsScreen({super.key, required this.explorerId});
+  const ExpensesExplorerResultsScreen({
+    super.key,
+    required this.explorerId,
+    this.showAppBar = true,
+  });
 
   final String explorerId;
+  final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -49,19 +54,21 @@ class ExpensesExplorerResultsScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(explorer?.name ?? l10n.expensesExplorerResultsTitle),
-        actions: [
-          IconButton(
-            tooltip: l10n.expensesExplorerResultsRerun,
-            icon: const Icon(Icons.refresh),
-            onPressed: () => ref
-                .read(explorerResultsControllerProvider(explorerId).notifier)
-                .load(),
-          ),
-        ],
-      ),
-      body: SafeArea(
+      appBar: showAppBar
+          ? AppBar(
+              title: Text(explorer?.name ?? l10n.expensesExplorerResultsTitle),
+              actions: [
+                IconButton(
+                  tooltip: l10n.expensesExplorerResultsRerun,
+                  icon: const Icon(Icons.refresh),
+                  onPressed: () => ref
+                      .read(explorerResultsControllerProvider(explorerId).notifier)
+                      .load(),
+                ),
+              ],
+            )
+          : null,
+      body: SafeArea(top: !showAppBar,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

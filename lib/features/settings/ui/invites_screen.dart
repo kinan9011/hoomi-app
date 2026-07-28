@@ -46,7 +46,7 @@ class InvitesScreen extends ConsumerWidget {
       body: Column(
         children: [
           if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
+            AuthErrorBanner(message: l10n.settingsActionError),
           Expanded(
             child: RefreshIndicator(
               onRefresh: () async => notifier.load(),

@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/tag_groups_list_controller.dart';
 import '../data/tags_list_controller.dart';
@@ -14,9 +16,10 @@ import '../models/expenses_models.dart';
 /// Tags manager scoped to one group (or orphan tags if [groupId] is null).
 /// Phase 103 — UI-06.
 class ExpensesTagsScreen extends ConsumerWidget {
-  const ExpensesTagsScreen({super.key, this.groupId});
+  const ExpensesTagsScreen({super.key, this.groupId, this.showAppBar = false});
 
   final String? groupId;
+  final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,27 +36,32 @@ class ExpensesTagsScreen extends ConsumerWidget {
       title = l10n.expensesTagsTitle;
     }
 
-    Widget body;
+    Widget sliverBody;
     switch (state.status) {
       case TagsListStatus.initial:
       case TagsListStatus.loading:
-        body = const LoadingView();
+        sliverBody = const SliverFillRemaining(child: LoadingView());
       case TagsListStatus.error:
-        body = ErrorView(
-          message: l10n.expensesTagsLoadError,
-          onRetry: () =>
-              ref.read(tagsListControllerProvider(groupId).notifier).load(),
+        sliverBody = SliverFillRemaining(
+          child: ErrorView(
+            message: l10n.expensesTagsLoadError,
+            onRetry: () =>
+                ref.read(tagsListControllerProvider(groupId).notifier).load(),
+          ),
         );
       case TagsListStatus.loaded:
         if (state.tags.isEmpty) {
-          body = _TagsEmptyState(groupId: groupId);
+          sliverBody = SliverFillRemaining(
+            hasScrollBody: false,
+            child: _TagsEmptyState(groupId: groupId),
+          );
         } else {
-          body = _TagsList(tags: state.tags, groupId: groupId);
+          sliverBody = _TagsList(tags: state.tags, groupId: groupId);
         }
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: showAppBar ? AppBar(title: Text(title)) : null,
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.expensesAddTagCta,
         backgroundColor: colors.accent,
@@ -61,7 +69,23 @@ class ExpensesTagsScreen extends ConsumerWidget {
         onPressed: () => _showCreateTagSheet(context, ref, groupId: groupId),
         child: const Icon(Icons.add),
       ),
-      body: SafeArea(child: body),
+      body: SafeArea(
+        top: !showAppBar,
+        child: HoomiOneUiResponsiveContent(
+          child: CustomScrollView(
+            slivers: [
+              if (!showAppBar)
+                SliverToBoxAdapter(
+                  child: HoomiOneUiViewingHeader(
+                    title: title,
+                    subtitle: '',
+                  ),
+                ),
+              sliverBody,
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -76,49 +100,20 @@ class _TagsEmptyState extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.tag, size: 64, color: colors.inkMuted),
-            const SizedBox(height: HoomiSpacing.lg),
-            Text(
-              l10n.expensesTagsEmpty,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.expensesTagsEmptyBody,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: colors.inkMuted,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.xl),
-            FilledButton(
-              onPressed: () =>
-                  _showCreateTagSheet(context, ref, groupId: groupId),
-              child: Text(l10n.expensesAddTagCta),
-            ),
-          ],
-        ),
+    return EmptyStateView(
+      icon: Icons.tag,
+      title: l10n.expensesTagsEmpty,
+      subtitle: l10n.expensesTagsEmptyBody,
+      action: FilledButton(
+        onPressed: () => _showCreateTagSheet(context, ref, groupId: groupId),
+        child: Text(l10n.expensesAddTagCta),
       ),
     );
   }
 }
 
-// ─── Tag List (drag-reorder) ──────────────────────────────────────────────────
+// ─── Tag List ─────────────────────────────────────────────────────────────────
 
 class _TagsList extends ConsumerWidget {
   const _TagsList({required this.tags, required this.groupId});
@@ -128,98 +123,49 @@ class _TagsList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return ReorderableListView.builder(
-      padding: const EdgeInsets.only(
-        top: HoomiSpacing.sm,
-        bottom: HoomiSpacing.xl2,
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiOneUi.minimumSideMargin,
+        vertical: HoomiSpacing.md,
       ),
-      buildDefaultDragHandles: false,
-      itemCount: tags.length,
-      onReorder: (oldIndex, newIndex) {
-        ref
-            .read(tagsListControllerProvider(groupId).notifier)
-            .reorder(oldIndex, newIndex);
-      },
-      itemBuilder: (context, i) {
-        final tag = tags[i];
-        return _TagRow(
-          key: ValueKey(tag.id),
-          tag: tag,
-          index: i,
-          groupId: groupId,
-        );
-      },
-      proxyDecorator: (child, index, animation) =>
-          Material(elevation: 4, color: colors.surface, child: child),
+      sliver: SliverToBoxAdapter(
+        child: HoomiOneUiInteractionBlock(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Wrap(
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
+            children: tags.map((tag) => _TagChip(tag: tag, groupId: groupId)).toList(),
+          ),
+        ),
+      ),
     );
   }
 }
 
-// ─── Row ──────────────────────────────────────────────────────────────────────
+// ─── Tag Chip ─────────────────────────────────────────────────────────────────
 
-class _TagRow extends ConsumerWidget {
-  const _TagRow({
-    super.key,
+class _TagChip extends ConsumerWidget {
+  const _TagChip({
     required this.tag,
-    required this.index,
     required this.groupId,
   });
 
   final TagOut tag;
-  final int index;
   final String? groupId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final hex = tag.color.replaceFirst('#', '').padLeft(6, '0');
     final color = Color(int.parse('FF$hex', radix: 16));
 
-    return Semantics(
-      label: '${tag.name}, color ${tag.color}',
-      button: true,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.xs,
-        ),
-        child: Row(
-          children: [
-            ReorderableDragStartListener(
-              index: index,
-              child: Icon(Icons.drag_handle, color: colors.inkMuted, size: 24),
-            ),
-            const SizedBox(width: HoomiSpacing.sm),
-            Container(
-              width: 24,
-              height: 24,
-              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-            ),
-            const SizedBox(width: HoomiSpacing.md),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-                child: Text(
-                  tag.name,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
-                ),
-              ),
-            ),
-            IconButton(
-              tooltip: l10n.expensesDeleteTagConfirm,
-              icon: Icon(Icons.delete_outline, color: colors.danger, size: 22),
-              onPressed: () => _confirmDelete(context, ref),
-            ),
-          ],
-        ),
-      ),
+    return Chip(
+      avatar: CircleAvatar(backgroundColor: color, radius: 8),
+      label: Text(tag.name),
+      deleteIcon: Icon(Icons.close, size: 18, color: colors.inkMuted),
+      onDeleted: () => _confirmDelete(context, ref),
+      backgroundColor: colors.surfaceAlt,
+      side: BorderSide.none,
     );
   }
 
@@ -342,6 +288,8 @@ Future<void> _showCreateTagSheet(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Icon(Icons.add_circle_outline, size: 48, color: colors.accent),
+              const SizedBox(height: HoomiSpacing.md),
               Text(
                 l10n.expensesAddTagCta,
                 style: TextStyle(
@@ -349,6 +297,7 @@ Future<void> _showCreateTagSheet(
                   fontWeight: FontWeight.w600,
                   color: colors.ink,
                 ),
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: HoomiSpacing.lg),
               TextFormField(
@@ -406,6 +355,11 @@ Future<void> _showCreateTagSheet(
                   }
                 },
                 child: Text(l10n.expensesAddTagCta),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              TextButton(
+                onPressed: () => Navigator.pop(sheetCtx),
+                child: Text(l10n.expensesDeleteTagCancel), // using delete cancel l10n just as a cancel
               ),
               const SizedBox(height: HoomiSpacing.lg),
             ],

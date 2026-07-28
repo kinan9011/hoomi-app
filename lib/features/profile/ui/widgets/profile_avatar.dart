@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../auth/models/auth_models.dart';
 
 /// Renders user initials in a colored circle.
@@ -13,17 +14,18 @@ class ProfileAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
     final initials = _extractInitials(user);
 
     return Semantics(
       label: user.name.isNotEmpty ? user.name : user.email,
       child: CircleAvatar(
         radius: size / 2,
-        backgroundColor: theme.colorScheme.primaryContainer,
+        backgroundColor: colors.accentSoft,
         child: Text(
           initials,
           style: theme.textTheme.titleLarge?.copyWith(
-            color: theme.colorScheme.onPrimaryContainer,
+            color: colors.accent,
             fontWeight: FontWeight.w600,
           ),
         ),

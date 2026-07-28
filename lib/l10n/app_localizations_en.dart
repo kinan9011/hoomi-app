@@ -864,7 +864,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collectionCurrencyLabel => 'Currency';
 
   @override
+  String get collectionCurrencyRequired => 'Select a currency.';
+
+  @override
+  String get collectionLoadError =>
+      'Collection settings could not be loaded. Pull down to retry.';
+
+  @override
   String get collectionNameLabel => 'Collection Name';
+
+  @override
+  String get collectionNameRequired => 'Enter a collection name.';
 
   @override
   String get collectionSaveButton => 'Save Collection';
@@ -879,7 +889,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collectionSettingsTitle => 'Collection Settings';
 
   @override
+  String get collectionWarrantyDaysRange => 'Enter a value from 1 to 365.';
+
+  @override
   String get collectionsModule => 'Collections';
+
+  @override
+  String get currencyAed => 'AED — UAE dirham';
+
+  @override
+  String get currencyCny => 'CNY — Chinese yuan';
+
+  @override
+  String get currencyEgp => 'EGP — Egyptian pound';
+
+  @override
+  String get currencyEur => 'EUR — Euro';
+
+  @override
+  String get currencyGbp => 'GBP — British pound';
+
+  @override
+  String get currencyInr => 'INR — Indian rupee';
+
+  @override
+  String get currencyJpy => 'JPY — Japanese yen';
+
+  @override
+  String get currencySar => 'SAR — Saudi riyal';
+
+  @override
+  String get currencyTry => 'TRY — Turkish lira';
+
+  @override
+  String get currencyUsd => 'USD — US dollar';
 
   @override
   String get columns => 'Columns';
@@ -1060,6 +1103,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboard => 'Dashboard';
 
   @override
+  String get dashboard3dPrinting => '3D Printing';
+
+  @override
   String get dashboardComingSoon => 'Coming Soon';
 
   @override
@@ -1118,6 +1164,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardMaintenanceRetry => 'Reload Maintenance Alerts';
 
   @override
+  String get dashboardMaintenanceStatusOverdue => 'Overdue';
+
+  @override
+  String get dashboardMaintenanceStatusUpcoming => 'Upcoming';
+
+  @override
   String get dashboardMaintenanceTitle => 'Maintenance Alerts';
 
   @override
@@ -1128,6 +1180,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardPantryExpiryTitle => 'Pantry Expiry';
+
+  @override
+  String get dashboardPantrySnapshot => 'Pantry Snapshot';
 
   @override
   String get dashboardPlaceholderBody =>
@@ -1160,6 +1215,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardRefreshing => 'Refreshing dashboard data';
 
   @override
+  String get dashboardSeeAll => 'See all';
+
+  @override
   String get dashboardRetry => 'Reload Dashboard';
 
   @override
@@ -1185,6 +1243,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardTitle => 'Dashboard';
 
   @override
+  String get dashboardTopValueAssets => 'Top Value Assets';
+
+  @override
   String get dashboardTotalItems => 'Total Items';
 
   @override
@@ -1192,6 +1253,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardUpcomingMaintenanceLabel => 'Upcoming Maintenance';
+
+  @override
+  String get dashboardWarrantyPulse => 'Warranty Pulse';
 
   @override
   String get dashboardWelcomeBack => 'Welcome back';
@@ -5963,6 +6027,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersEmptyHint => 'Invite someone using the Invitations screen.';
 
   @override
+  String get membersLoadError =>
+      'Members could not be loaded. Pull down to retry.';
+
+  @override
   String get membersSearchHint => 'Search members...';
 
   @override
@@ -6114,6 +6182,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifiersEmptyHint => 'Tap + to add a notifier.';
+
+  @override
+  String get notifiersLoadError =>
+      'Webhook notifiers could not be loaded. Pull down to retry.';
 
   @override
   String get notifiersTile => 'Webhook Notifiers';
@@ -9126,6 +9198,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingSpoolsWidgetEmpty => 'No active spools.';
 
   @override
+  String get printingSpoolsWidgetError =>
+      'Failed to load active spools. Tap to try again.';
+
+  @override
   String get printingSpoolsWidgetHeader => '3D Printing';
 
   @override
@@ -11140,10 +11216,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleSave => 'Save';
 
   @override
+  String get roleNameRequired => 'Enter a role name.';
+
+  @override
   String get rolesEmpty => 'No custom roles yet.';
 
   @override
   String get rolesEmptyHint => 'Tap + to create a custom role.';
+
+  @override
+  String get rolesLoadError => 'Roles could not be loaded. Pull down to retry.';
+
+  @override
+  String get rolesManagePermissionHint =>
+      'Only administrators can manage roles.';
+
+  @override
+  String get rolesReadOnlyHint =>
+      'System roles are read-only. Tap + to create a custom role.';
 
   @override
   String get rolesTile => 'Roles';
@@ -11385,7 +11475,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter the 6-digit code from your authenticator app to verify setup.';
 
   @override
-  String securityTotpRecoveryCodesRemaining(Object count) {
+  String securityTotpRecoveryCodesRemaining(num count) {
     return '$count recovery codes remaining';
   }
 
@@ -11498,6 +11588,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
+  String get settingsActionError =>
+      'The action could not be completed. Try again.';
+
+  @override
   String get settingsMenuModules => 'Modules';
 
   @override
@@ -11556,7 +11650,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingsSubtitle =>
+      'Configure your account, collection, and app preferences.';
+
+  @override
   String get settingsTitle => 'Settings';
+
+  @override
+  String get languageGerman => 'German';
 
   @override
   String get settingUpHoomi => 'Setting up Hoomi...';
@@ -14179,6 +14280,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolsContinue => 'Continue';
 
   @override
+  String get toolsCsvImportSuccess => 'CSV file imported.';
+
+  @override
   String get toolsDeselectAll => 'Deselect All';
 
   @override
@@ -16798,4 +16902,327 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminSupportIconPaypal => 'PayPal';
+
+  @override
+  String get adminAiSaveError => 'The AI configuration could not be saved.';
+
+  @override
+  String get adminAiSubtitle =>
+      'Review and update the server-provided AI and MCP options.';
+
+  @override
+  String get adminAuthActionError =>
+      'The authentication provider change could not be completed.';
+
+  @override
+  String adminAuthProviderMetadata(String clientId, String status) {
+    return '$clientId · $status';
+  }
+
+  @override
+  String get adminAuthSubtitle =>
+      'Manage the OIDC providers available for instance sign-in.';
+
+  @override
+  String get adminBackToDashboard => 'Back to dashboard';
+
+  @override
+  String get adminBackupActionError =>
+      'The backup action could not be completed.';
+
+  @override
+  String adminBackupFileMetadata(String size, String date) {
+    return '$size · $date';
+  }
+
+  @override
+  String get adminBackupLoadError => 'Backup files could not be loaded.';
+
+  @override
+  String get adminBackupNoNextRun => 'No next run scheduled';
+
+  @override
+  String get adminBackupSchedulesEmptyBody =>
+      'Add a schedule to create backups automatically.';
+
+  @override
+  String get adminBackupSchedulesEmptyHeading => 'No backup schedules';
+
+  @override
+  String get adminBackupSchedulesLoadError =>
+      'Backup schedules could not be loaded.';
+
+  @override
+  String adminBackupSizeMegabytes(String value) {
+    return '$value MB';
+  }
+
+  @override
+  String get adminBackupSubtitle =>
+      'Export, restore, and schedule protected instance snapshots.';
+
+  @override
+  String get adminBrandingLogoReady =>
+      'The selected logo will be uploaded when you save.';
+
+  @override
+  String get adminBrandingLogoSemanticLabel => 'Current instance logo';
+
+  @override
+  String get adminBrandingSaveError =>
+      'The branding settings could not be saved.';
+
+  @override
+  String get adminBrandingSubtitle =>
+      'Control the public identity, links, and logo for this instance.';
+
+  @override
+  String get adminCollectionActionError =>
+      'The collection change could not be completed.';
+
+  @override
+  String adminCollectionMetadata(String owner, String members) {
+    return '$owner · $members';
+  }
+
+  @override
+  String get adminCollectionOwnerUnknown => 'Owner unavailable';
+
+  @override
+  String get adminCollectionsSubtitle =>
+      'Review instance collections, membership, and data removal.';
+
+  @override
+  String get adminFileUploadUnavailable =>
+      'File upload is not available on this platform.';
+
+  @override
+  String get adminHelpLinksDescription =>
+      'Set the destinations used for documentation, bug reports, and feature requests.';
+
+  @override
+  String get adminInstanceFeaturesDescription =>
+      'Choose which instance-wide product capabilities are available.';
+
+  @override
+  String get adminInstanceLimitsDescription =>
+      'Set non-negative limits enforced for new and existing accounts.';
+
+  @override
+  String get adminInstanceLocalizationDescription =>
+      'Set the default currency and time zone used by the instance.';
+
+  @override
+  String get adminInstanceRegistrationDescription =>
+      'Control who can register and which sign-in safeguards are required.';
+
+  @override
+  String get adminInstanceSettingsSubtitle =>
+      'Manage registration, defaults, limits, and instance-wide capabilities.';
+
+  @override
+  String get adminInstanceSubscriptionsDescription =>
+      'Enable subscriptions and set the account grace period.';
+
+  @override
+  String get adminLandingPageSaveError =>
+      'The landing page could not be saved.';
+
+  @override
+  String get adminLandingPageSubtitle =>
+      'Edit the public HTML shown before users sign in.';
+
+  @override
+  String get adminLinkIcon => 'Icon';
+
+  @override
+  String get adminMcpAccessLevelDescription =>
+      'Choose the highest operation level granted to MCP clients.';
+
+  @override
+  String get adminMcpAdminOperationsDescription =>
+      'Allow MCP clients to request instance administration operations.';
+
+  @override
+  String get adminMcpConfigurationSubtitle =>
+      'Control runtime access for the instance MCP service.';
+
+  @override
+  String get adminMcpRuntimeDescription =>
+      'Turn the instance MCP service on or off.';
+
+  @override
+  String get adminMcpRuntimeSection => 'MCP service';
+
+  @override
+  String get adminModuleActionError => 'The module state could not be changed.';
+
+  @override
+  String get adminModulesSubtitle =>
+      'Control which server modules are active for this instance.';
+
+  @override
+  String get adminRemoveMemberError =>
+      'The member could not be removed from the collection.';
+
+  @override
+  String get adminRoleEditor => 'Editor';
+
+  @override
+  String get adminRoleOwner => 'Owner';
+
+  @override
+  String get adminRoleViewer => 'Viewer';
+
+  @override
+  String get adminSubscriptionsSubtitle =>
+      'Manage subscription tiers and assign them to users.';
+
+  @override
+  String get adminSupportLinksDescription =>
+      'Add the public support destinations displayed throughout the app.';
+
+  @override
+  String get adminSupportLinksEmpty => 'No support links have been added.';
+
+  @override
+  String get adminSupportLinksLoadError => 'Support links could not be loaded.';
+
+  @override
+  String get adminSupportLinksSaveError =>
+      'The support links could not be saved.';
+
+  @override
+  String get adminSupportLinksSaved => 'Support links saved.';
+
+  @override
+  String get adminSupportLinksSubtitle =>
+      'Manage help and support destinations for this instance.';
+
+  @override
+  String get adminTierActionError =>
+      'The subscription tier change could not be completed.';
+
+  @override
+  String adminTierMonthlyPrice(String price) {
+    return '$price per month';
+  }
+
+  @override
+  String get adminUnblockActionError =>
+      'The unblock request could not be completed.';
+
+  @override
+  String get adminUnblockSubtitle =>
+      'Review blocked-account requests and record a decision.';
+
+  @override
+  String get adminUserActionError =>
+      'The user account change could not be completed.';
+
+  @override
+  String adminUserMetadata(String email, String role) {
+    return '$email · $role';
+  }
+
+  @override
+  String get adminUserSubscriptionActionError =>
+      'The user subscription change could not be completed.';
+
+  @override
+  String get adminUsersSubtitle =>
+      'Find users and manage their access and instance role.';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get disabled => 'Disabled';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get profileEditDescription =>
+      'Update your display name and email address.';
+
+  @override
+  String get profileSecurityDescription =>
+      'Manage sign-in methods, sessions, and account security.';
+
+  @override
+  String profileAccountOverviewSemantics(String name, String email) {
+    return 'Account for $name, $email';
+  }
+
+  @override
+  String get securityPageDescription =>
+      'Manage how you sign in, review account activity, and protect your data.';
+
+  @override
+  String get securityAuthenticationSection => 'Sign-in security';
+
+  @override
+  String get securityActivitySection => 'Activity and account';
+
+  @override
+  String get securityActionError =>
+      'Hoomi could not complete that security action. Check the connection and try again.';
+
+  @override
+  String get securitySessionsRetry => 'Reload sessions';
+
+  @override
+  String get securityEventsRetry => 'Reload events';
+
+  @override
+  String get securityEventLoginSuccess => 'Successful sign-in';
+
+  @override
+  String get securityEventUnknown => 'Security activity';
+
+  @override
+  String get securityPasskeyUnavailable =>
+      'Passkey management is not available in this app yet.';
+
+  @override
+  String get securityDeleteAccountEmailLabel => 'Account email';
+
+  @override
+  String get securityDeleteAccountError =>
+      'Hoomi could not delete your account. Your account and data were not changed.';
+
+  @override
+  String get securityDisableTotpTitle => 'Remove authenticator app?';
+
+  @override
+  String get securityDisableTotpBody =>
+      'You will no longer be able to use authenticator codes to sign in. Make sure another sign-in method is available.';
+
+  @override
+  String get securityDisableTotpConfirm => 'Remove authenticator';
+
+  @override
+  String get securityCopied => 'Copied to clipboard.';
+
+  @override
+  String get utilitiesMeterFormSectionBasicTitle => 'Basic Details';
+
+  @override
+  String get utilitiesMeterFormSectionBasicDesc =>
+      'Core information about this meter.';
+
+  @override
+  String get utilitiesMeterFormSectionIdTitle => 'Identification';
+
+  @override
+  String get utilitiesMeterFormSectionIdDesc =>
+      'Optional details to identify this specific meter.';
+
+  @override
+  String get utilitiesMeterFormSectionCustomTitle => 'Customization';
+
+  @override
+  String get utilitiesMeterFormSectionCustomDesc =>
+      'Appearance and personal notes.';
 }

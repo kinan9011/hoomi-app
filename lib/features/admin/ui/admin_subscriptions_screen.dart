@@ -2,15 +2,17 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/subscription_tiers_controller.dart';
 import '../controllers/user_subscriptions_controller.dart';
 import '../models/admin_models.dart';
@@ -36,6 +38,7 @@ class _AdminSubscriptionsScreenState
   late TabController _tabController;
   late ScrollController _usersScrollController;
   String? _bulkTierId;
+  bool _isBulkApplying = false;
 
   @override
   void initState() {
@@ -72,13 +75,18 @@ class _AdminSubscriptionsScreenState
 
   Future<void> _applyBulk() async {
     final tierId = _bulkTierId;
-    if (tierId == null) return;
+    if (tierId == null || _isBulkApplying) return;
     final selectedIds = ref
         .read(userSubscriptionsControllerProvider)
         .selectedUserIds;
-    await ref
-        .read(userSubscriptionsControllerProvider.notifier)
-        .bulkAssign(selectedIds.toList(), tierId);
+    setState(() => _isBulkApplying = true);
+    try {
+      await ref
+          .read(userSubscriptionsControllerProvider.notifier)
+          .bulkAssign(selectedIds.toList(), tierId);
+    } finally {
+      if (mounted) setState(() => _isBulkApplying = false);
+    }
   }
 
   @override
@@ -90,22 +98,29 @@ class _AdminSubscriptionsScreenState
       // AdminShell owns the title and navigation. Keep the tab control below
       // single-source if optional app bar support is enabled.
       body: SafeArea(
-        child: Column(
-          children: [
-            TabBar(
-              controller: _tabController,
-              tabs: [
-                Tab(text: l10n.adminTiersTab),
-                Tab(text: l10n.adminUsersTab),
-              ],
-            ),
-            Expanded(
-              child: TabBarView(
-                controller: _tabController,
-                children: [_buildTiersTab(context), _buildUsersTab(context)],
+        top: false,
+        child: HoomiOneUiResponsiveContent(
+          child: Column(
+            children: [
+              HoomiOneUiViewingHeader(
+                title: l10n.adminSubscriptionsTitle,
+                subtitle: l10n.adminSubscriptionsSubtitle,
               ),
-            ),
-          ],
+              TabBar(
+                controller: _tabController,
+                tabs: [
+                  Tab(text: l10n.adminTiersTab),
+                  Tab(text: l10n.adminUsersTab),
+                ],
+              ),
+              Expanded(
+                child: TabBarView(
+                  controller: _tabController,
+                  children: [_buildTiersTab(context), _buildUsersTab(context)],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
       floatingActionButton: _tabController.index == 0
@@ -124,14 +139,25 @@ class _AdminSubscriptionsScreenState
     return Column(
       children: [
         if (state.sectionError != null)
-          AuthErrorBanner(message: state.sectionError!),
+          HoomiInlineErrorBanner(
+            message: l10n.adminTierActionError,
+            retryLabel: l10n.retry,
+            onRetry: () =>
+                ref.read(subscriptionTiersControllerProvider.notifier).load(),
+          ),
         Expanded(
           child: RefreshIndicator(
             onRefresh: () async =>
                 ref.read(subscriptionTiersControllerProvider.notifier).load(),
             child: state.tiers.when(
               loading: () => const LoadingView(),
-              error: (e, _) => ErrorView(message: l10n.adminTiersLoadError),
+              error: (_, _) => ErrorView(
+                message: l10n.adminTiersLoadError,
+                retryLabel: l10n.retry,
+                onRetry: () => ref
+                    .read(subscriptionTiersControllerProvider.notifier)
+                    .load(),
+              ),
               data: (tiers) {
                 if (tiers.isEmpty) {
                   return EmptyStateView(
@@ -172,7 +198,13 @@ class _AdminSubscriptionsScreenState
         Column(
           children: [
             if (state.sectionError != null)
-              AuthErrorBanner(message: state.sectionError!),
+              HoomiInlineErrorBanner(
+                message: l10n.adminUserSubscriptionActionError,
+                retryLabel: l10n.retry,
+                onRetry: () => ref
+                    .read(userSubscriptionsControllerProvider.notifier)
+                    .load(),
+              ),
             Expanded(
               child: RefreshIndicator(
                 onRefresh: () async => ref
@@ -180,8 +212,13 @@ class _AdminSubscriptionsScreenState
                     .load(),
                 child: state.users.when(
                   loading: () => const LoadingView(),
-                  error: (e, _) =>
-                      ErrorView(message: l10n.adminUserSubscriptionsLoadError),
+                  error: (_, _) => ErrorView(
+                    message: l10n.adminUserSubscriptionsLoadError,
+                    retryLabel: l10n.retry,
+                    onRetry: () => ref
+                        .read(userSubscriptionsControllerProvider.notifier)
+                        .load(),
+                  ),
                   data: (users) {
                     if (users.isEmpty) {
                       return EmptyStateView(
@@ -193,7 +230,9 @@ class _AdminSubscriptionsScreenState
                     return ListView.builder(
                       controller: _usersScrollController,
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.only(bottom: 80),
+                      padding: EdgeInsets.only(
+                        bottom: state.selectedUserIds.isNotEmpty ? 200 : 24,
+                      ),
                       itemCount: users.length + (state.isLoadingMore ? 1 : 0),
                       itemBuilder: (_, i) {
                         if (i == users.length) {
@@ -219,16 +258,21 @@ class _AdminSubscriptionsScreenState
           bottom: 0,
           left: 0,
           right: 0,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            height: state.selectedUserIds.isNotEmpty ? 64.0 : 0.0,
-            decoration: BoxDecoration(
-              color: surfaceVariantColor,
-              border: Border(top: BorderSide(color: outlineVariantColor)),
+          child: AnimatedSize(
+            duration: HoomiOneUi.motionDuration(
+              context,
+              const Duration(milliseconds: 200),
             ),
-            child: state.selectedUserIds.isNotEmpty
-                ? _buildBulkBar(context, l10n, state, colorScheme)
-                : const SizedBox.shrink(),
+            child: state.selectedUserIds.isEmpty
+                ? const SizedBox.shrink()
+                : Material(
+                    color: surfaceVariantColor,
+                    shape: Border(top: BorderSide(color: outlineVariantColor)),
+                    child: SafeArea(
+                      top: false,
+                      child: _buildBulkBar(context, l10n, state, colorScheme),
+                    ),
+                  ),
           ),
         ),
       ],
@@ -241,46 +285,81 @@ class _AdminSubscriptionsScreenState
     UserSubscriptionsState state,
     ColorScheme colorScheme,
   ) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-      child: Row(
-        children: [
-          IconButton(
-            icon: const Icon(Icons.close),
-            onPressed: () => ref
-                .read(userSubscriptionsControllerProvider.notifier)
-                .clearSelection(),
-          ),
-          Text(
-            l10n.adminUsersSelected(state.selectedUserIds.length),
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-          const Spacer(),
-          DropdownButton<String>(
-            value:
-                _bulkTierId != null &&
-                    state.tiers.any((t) => t.id == _bulkTierId)
-                ? _bulkTierId
-                : null,
-            hint: Text(l10n.adminAssignTier),
-            items: state.tiers
-                .map(
-                  (t) => DropdownMenuItem<String>(
-                    value: t.id,
-                    child: Text(t.name),
-                  ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final stack =
+            constraints.maxWidth < 720 || HoomiOneUi.isLargeText(context);
+        final selection = Row(
+          children: [
+            IconButton(
+              tooltip: l10n.cancel,
+              icon: const Icon(Icons.close),
+              onPressed: _isBulkApplying
+                  ? null
+                  : () => ref
+                        .read(userSubscriptionsControllerProvider.notifier)
+                        .clearSelection(),
+            ),
+            Expanded(
+              child: Text(
+                l10n.adminUsersSelected(state.selectedUserIds.length),
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+            ),
+          ],
+        );
+        final tierPicker = DropdownButtonFormField<String>(
+          initialValue:
+              _bulkTierId != null &&
+                  state.tiers.any((tier) => tier.id == _bulkTierId)
+              ? _bulkTierId
+              : null,
+          decoration: InputDecoration(labelText: l10n.adminAssignTier),
+          items: state.tiers
+              .map(
+                (tier) =>
+                    DropdownMenuItem(value: tier.id, child: Text(tier.name)),
+              )
+              .toList(),
+          onChanged: _isBulkApplying
+              ? null
+              : (value) => setState(() => _bulkTierId = value),
+        );
+        final apply = FilledButton(
+          onPressed: _bulkTierId != null && !_isBulkApplying
+              ? _applyBulk
+              : null,
+          child: _isBulkApplying
+              ? const SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
                 )
-                .toList(),
-            onChanged: (v) => setState(() => _bulkTierId = v),
-          ),
-          const SizedBox(width: HoomiSpacing.sm),
-          FilledButton(
-            onPressed: _bulkTierId != null ? _applyBulk : null,
-            child: Text(l10n.adminApply),
-          ),
-          const SizedBox(width: HoomiSpacing.md),
-        ],
-      ),
+              : Text(l10n.adminApply),
+        );
+
+        return Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.sm),
+          child: stack
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    selection,
+                    const SizedBox(height: HoomiSpacing.sm),
+                    tierPicker,
+                    const SizedBox(height: HoomiSpacing.sm),
+                    apply,
+                  ],
+                )
+              : Row(
+                  children: [
+                    Expanded(child: selection),
+                    SizedBox(width: 240, child: tierPicker),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    apply,
+                  ],
+                ),
+        );
+      },
     );
   }
 }
@@ -354,7 +433,9 @@ class _TierDialogState extends ConsumerState<_TierDialog> {
 
     if (!_formKey.currentState!.validate()) return;
 
-    final price = double.parse(_priceCtrl.text.trim());
+    final price = NumberFormat.decimalPattern(
+      l10n.localeName,
+    ).parse(_priceCtrl.text.trim()).toDouble();
     final stripeLink = _stripeLinkCtrl.text.trim();
 
     final input = SubscriptionTierInput(
@@ -424,7 +505,14 @@ class _TierDialogState extends ConsumerState<_TierDialog> {
                     decimal: true,
                   ),
                   validator: (v) {
-                    final value = double.tryParse(v?.trim() ?? '');
+                    num? value;
+                    try {
+                      value = NumberFormat.decimalPattern(
+                        l10n.localeName,
+                      ).parse(v?.trim() ?? '');
+                    } on FormatException {
+                      value = null;
+                    }
                     if (value == null || value < 0) {
                       return l10n.nonNegativeNumberError;
                     }
@@ -438,6 +526,19 @@ class _TierDialogState extends ConsumerState<_TierDialog> {
                     labelText: l10n.adminTierStripeLink,
                   ),
                   keyboardType: TextInputType.url,
+                  textInputAction: TextInputAction.done,
+                  validator: (value) {
+                    final normalized = value?.trim() ?? '';
+                    if (normalized.isEmpty) return null;
+                    final uri = Uri.tryParse(normalized);
+                    if (uri == null ||
+                        uri.host.isEmpty ||
+                        !uri.isScheme('https')) {
+                      return l10n.validHttpsUrlError;
+                    }
+                    return null;
+                  },
+                  onFieldSubmitted: (_) => isSubmitting ? null : _save(context),
                 ),
               ],
             ),

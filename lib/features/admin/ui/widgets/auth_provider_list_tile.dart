@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
-import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/auth_providers_controller.dart';
 import '../../models/admin_models.dart';
@@ -23,40 +22,33 @@ class AuthProviderListTile extends ConsumerWidget {
     final colorScheme = theme.colorScheme;
     final hoomiColors = theme.extension<HoomiColors>();
     final l10n = AppLocalizations.of(context)!;
-    final isDeleting =
-        ref.watch(authProvidersControllerProvider).deletingId == provider.id;
+    final isDeleting = ref.watch(
+      authProvidersControllerProvider.select(
+        (state) => state.deletingId == provider.id,
+      ),
+    );
 
     return ListTile(
       leading: Icon(Icons.security_outlined, color: colorScheme.primary),
       title: Text(provider.name, style: theme.textTheme.bodyLarge),
       subtitle: Text(
-        provider.clientId,
+        l10n.adminAuthProviderMetadata(
+          provider.clientId,
+          provider.enabled ? l10n.adminAuthEnabled : l10n.disabled,
+        ),
         style: theme.textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurfaceVariant,
         ),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (provider.enabled)
-            Chip(
-              label: Text(l10n.adminAuthEnabled),
-              backgroundColor:
-                  hoomiColors?.successContainer ?? colorScheme.primaryContainer,
-              padding: EdgeInsets.zero,
-              visualDensity: VisualDensity.compact,
-            ),
-          const SizedBox(width: HoomiSpacing.xs),
-          if (isDeleting)
-            const SizedBox(
-              width: 20,
-              height: 20,
+      trailing: isDeleting
+          ? const SizedBox.square(
+              dimension: 24,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
-          else
-            PopupMenuButton<String>(
+          : PopupMenuButton<String>(
+              tooltip: l10n.moreOptions,
               icon: const Icon(Icons.more_vert),
               onSelected: (value) => _onAction(
                 context,
@@ -68,8 +60,6 @@ class AuthProviderListTile extends ConsumerWidget {
               ),
               itemBuilder: (_) => _buildItems(l10n, hoomiColors, colorScheme),
             ),
-        ],
-      ),
     );
   }
 

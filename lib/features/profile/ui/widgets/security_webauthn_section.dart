@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/security_controller.dart';
+import '../../models/security_models.dart';
 
 class SecurityWebAuthnSection extends ConsumerWidget {
   const SecurityWebAuthnSection({super.key});
@@ -16,102 +18,74 @@ class SecurityWebAuthnSection extends ConsumerWidget {
     final state = ref.watch(securityControllerProvider);
 
     return state.status.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Text(l10n.securityLoadError),
-      data: (status) => _buildCard(context, ref, colors, status),
+      loading: () => const Padding(
+        padding: EdgeInsets.all(HoomiSpacing.lg),
+        child: Center(child: CircularProgressIndicator()),
+      ),
+      error: (_, _) => Text(l10n.securityLoadError),
+      data: (status) => _buildCard(context, colors, status),
     );
   }
 
   Widget _buildCard(
     BuildContext context,
-    WidgetRef ref,
     HoomiColors colors,
-    dynamic status,
+    TwoFactorStatus status,
   ) {
-    final webauthnCount = status.webauthnCount as int;
+    final webauthnCount = status.webauthnCount;
     final l10n = AppLocalizations.of(context)!;
 
-    return Card(
-      color: colors.surfaceAlt,
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Pattern E: 48dp accentSoft icon header
-            Row(
-              children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: colors.accentSoft,
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                  ),
-                  child: Icon(
-                    Icons.fingerprint,
-                    color: colors.accent,
-                    size: 24,
-                  ),
+    return HoomiOneUiInteractionBlock(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: colors.accentSoft,
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
                 ),
-                const SizedBox(width: HoomiSpacing.md),
-                Text(
-                  l10n.securityPasskeyTitle,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: colors.ink,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              webauthnCount > 0
-                  ? l10n.securityPasskeysRegistered(webauthnCount)
-                  : l10n.securityNoPasskeys,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: colors.inkMuted,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            if (webauthnCount == 0) ...[
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(l10n.securityRegisterPasskeyComingSoon),
-                      ),
-                    );
-                  },
-                  child: Text(l10n.securityRegisterPasskey),
+                child: Icon(
+                  Icons.fingerprint,
+                  color: colors.accent,
+                  size: 24,
                 ),
               ),
-            ] else ...[
-              SizedBox(
-                width: double.infinity,
-                child: TextButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(l10n.securityManagePasskeysComingSoon),
-                      ),
-                    );
-                  },
-                  child: Text(l10n.securityManagePasskeys),
+              const SizedBox(width: HoomiSpacing.md),
+              Text(
+                l10n.securityPasskeyTitle,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: colors.ink,
                 ),
               ),
             ],
-          ],
-        ),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          Text(
+            webauthnCount > 0
+                ? l10n.securityPasskeysRegistered(webauthnCount)
+                : l10n.securityNoPasskeys,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              color: colors.inkMuted,
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          Text(
+            l10n.securityPasskeyUnavailable,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w400,
+              color: colors.inkMuted,
+            ),
+          ),
+        ],
       ),
     );
   }

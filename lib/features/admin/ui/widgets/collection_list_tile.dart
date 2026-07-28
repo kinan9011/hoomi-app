@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
@@ -46,15 +47,27 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
         destructiveLabel: l10n.adminRemoveMemberAction,
         keepLabel: l10n.cancel,
         onConfirm: () async {
-          await ref
-              .read(adminRepositoryProvider)
-              .removeCollectionMember(widget.collection.id, member.userId);
-          if (!mounted) return;
-          setState(() {
-            _membersFuture = ref
+          try {
+            await ref
                 .read(adminRepositoryProvider)
-                .fetchCollectionMembers(widget.collection.id);
-          });
+                .removeCollectionMember(widget.collection.id, member.userId);
+            if (!mounted) return;
+            setState(() {
+              _membersFuture = ref
+                  .read(adminRepositoryProvider)
+                  .fetchCollectionMembers(widget.collection.id);
+            });
+          } catch (error, stackTrace) {
+            printError(
+              error,
+              stackTrace,
+              '[CollectionListTile] remove member failed',
+            );
+            if (!mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.adminRemoveMemberError)),
+            );
+          }
         },
       ),
     );
@@ -64,9 +77,12 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final state = ref.watch(collectionsControllerProvider);
+    final isDeleting = ref.watch(
+      collectionsControllerProvider.select(
+        (state) => state.deletingId == widget.collection.id,
+      ),
+    );
     final l10n = AppLocalizations.of(context)!;
-    final isDeleting = state.deletingId == widget.collection.id;
     return Card(
       margin: EdgeInsets.zero,
       child: ExpansionTile(
@@ -76,26 +92,18 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
           child: const Icon(Icons.folder_outlined),
         ),
         title: Text(widget.collection.name, style: theme.textTheme.bodyLarge),
-        subtitle: Row(
-          children: [
-            Flexible(
-              child: Text(
-                widget.collection.owners.isNotEmpty
-                    ? widget.collection.owners.first
-                    : '',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            Text(
-              l10n.adminCollectionMemberCount(widget.collection.memberCount),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ],
+        subtitle: Text(
+          l10n.adminCollectionMetadata(
+            widget.collection.owners.isNotEmpty
+                ? widget.collection.owners.first
+                : l10n.adminCollectionOwnerUnknown,
+            l10n.adminCollectionMemberCount(widget.collection.memberCount),
+          ),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: colorScheme.onSurfaceVariant,
+          ),
         ),
         trailing: isDeleting
             ? const SizedBox(
@@ -106,6 +114,7 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
             : IconButton(
                 icon: const Icon(Icons.delete_outline),
                 color: colorScheme.error,
+                tooltip: l10n.adminDeleteCollection,
                 onPressed: () => _confirmDelete(context, ref),
               ),
         onExpansionChanged: _onExpansionChanged,
@@ -123,11 +132,24 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
                 if (snapshot.hasError) {
                   return Padding(
                     padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: Text(
-                      l10n.adminCollectionMembersLoadError,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.error,
-                      ),
+                    child: Column(
+                      children: [
+                        Text(
+                          l10n.adminCollectionMembersLoadError,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: colorScheme.error,
+                          ),
+                        ),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        FilledButton.tonal(
+                          onPressed: () => setState(() {
+                            _membersFuture = ref
+                                .read(adminRepositoryProvider)
+                                .fetchCollectionMembers(widget.collection.id);
+                          }),
+                          child: Text(l10n.retry),
+                        ),
+                      ],
                     ),
                   );
                 }

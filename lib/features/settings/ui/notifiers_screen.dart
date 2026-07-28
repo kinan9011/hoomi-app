@@ -40,14 +40,15 @@ class NotifiersScreen extends ConsumerWidget {
       body: Column(
         children: [
           if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
+            AuthErrorBanner(message: l10n.settingsActionError),
           Expanded(
             child: RefreshIndicator(
               onRefresh: () async => controller.load(),
               child: state.notifiers.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) =>
-                    Center(child: AuthErrorBanner(message: e.toString())),
+                error: (_, _) => Center(
+                  child: AuthErrorBanner(message: l10n.notifiersLoadError),
+                ),
                 data: (notifiers) {
                   if (notifiers.isEmpty) {
                     return _buildEmpty(context, theme, colorScheme);
@@ -387,7 +388,21 @@ class NotifiersScreen extends ConsumerWidget {
                                     isActive: isActive,
                                   );
                             }
-                            if (context.mounted) Navigator.pop(context);
+                            if (!context.mounted) return;
+                            final succeeded =
+                                ref
+                                    .read(notifiersControllerProvider)
+                                    .sectionError ==
+                                null;
+                            if (succeeded) {
+                              Navigator.pop(context);
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(l10n.settingsActionError),
+                                ),
+                              );
+                            }
                           },
                     child: isSubmitting
                         ? const SizedBox(

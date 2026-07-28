@@ -18,9 +18,12 @@ class UnblockRequestCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final colorScheme = theme.colorScheme;
-    final state = ref.watch(unblockRequestsControllerProvider);
+    final isActing = ref.watch(
+      unblockRequestsControllerProvider.select(
+        (state) => state.actionRequestId == request.id,
+      ),
+    );
     final notifier = ref.read(unblockRequestsControllerProvider.notifier);
-    final isActing = state.actionRequestId == request.id;
 
     return HoomiCard(
       child: Column(
@@ -52,20 +55,19 @@ class UnblockRequestCard extends ConsumerWidget {
           const SizedBox(height: HoomiSpacing.sm),
           Text(
             request.reason,
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
             style: textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: HoomiSpacing.md),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+          Wrap(
+            alignment: WrapAlignment.end,
+            spacing: HoomiSpacing.sm,
+            runSpacing: HoomiSpacing.sm,
             children: [
               if (isActing)
-                const SizedBox(
-                  width: 16,
-                  height: 16,
+                const SizedBox.square(
+                  dimension: 24,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               else ...[
@@ -78,7 +80,6 @@ class UnblockRequestCard extends ConsumerWidget {
                     foregroundColor: colorScheme.error,
                   ),
                 ),
-                const SizedBox(width: HoomiSpacing.sm),
                 FilledButton.icon(
                   onPressed: () => notifier.approveRequest(request.id),
                   icon: const Icon(Icons.check_circle_outlined),

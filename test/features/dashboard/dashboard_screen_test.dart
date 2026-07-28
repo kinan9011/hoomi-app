@@ -15,6 +15,9 @@ import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
 import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
 import 'package:hoomi_app/features/dashboard/ui/dashboard_screen.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/stat_card.dart';
+import 'package:hoomi_app/features/settings/controllers/collection_controller.dart';
+import 'package:hoomi_app/features/settings/data/settings_repository.dart';
+import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 class _FakeTokenStore extends AuthTokenStore {
@@ -108,6 +111,16 @@ class _ScreenDashboardController extends DashboardController {
   Future<void> reloadMaintenanceAlerts() async {}
 }
 
+class _FakeCollectionController extends CollectionController {
+  _FakeCollectionController({required CollectionState initialState})
+    : super(repository: SettingsRepository(Dio()), cancelToken: CancelToken()) {
+    state = initialState;
+  }
+
+  @override
+  Future<void> load() async {}
+}
+
 const _user = AuthUser(
   id: 'user-1',
   name: 'Test User',
@@ -167,6 +180,11 @@ void main() {
     WidgetTester tester, {
     required DashboardState state,
     Size size = const Size(390, 844),
+    CollectionState collectionState = const CollectionState(
+      groupInfo: AsyncData(
+        GroupInfo(id: 'group-1', name: 'Test Group', currency: 'USD'),
+      ),
+    ),
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -185,6 +203,9 @@ void main() {
       ),
     );
     final dashboardController = _ScreenDashboardController(initialState: state);
+    final collectionController = _FakeCollectionController(
+      initialState: collectionState,
+    );
 
     await tester.pumpWidget(
       ProviderScope(
@@ -192,6 +213,9 @@ void main() {
           authControllerProvider.overrideWith((ref) => authController),
           dashboardControllerProvider.overrideWith(
             (ref) => dashboardController,
+          ),
+          collectionControllerProvider.overrideWith(
+            (ref) => collectionController,
           ),
         ],
         child: MaterialApp(
@@ -219,8 +243,8 @@ void main() {
       ),
     );
 
-    expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Home Pulse'), findsOneWidget);
+    expect(find.text('Good morning, Test User'), findsOneWidget);
+    expect(find.text('Home inventory'), findsOneWidget);
     expect(find.text('Inventory Snapshot'), findsOneWidget);
     expect(find.text('Total Items'), findsOneWidget);
     expect(find.text('Total Value'), findsOneWidget);
@@ -366,6 +390,13 @@ void main() {
         ),
       ),
     );
+    final collectionController = _FakeCollectionController(
+      initialState: const CollectionState(
+        groupInfo: AsyncData(
+          GroupInfo(id: 'group-1', name: 'Test Group', currency: 'USD'),
+        ),
+      ),
+    );
     final router = GoRouter(
       initialLocation: Routes.dashboard_,
       routes: [
@@ -387,6 +418,9 @@ void main() {
           authControllerProvider.overrideWith((ref) => authController),
           dashboardControllerProvider.overrideWith(
             (ref) => dashboardController,
+          ),
+          collectionControllerProvider.overrideWith(
+            (ref) => collectionController,
           ),
         ],
         child: MaterialApp.router(

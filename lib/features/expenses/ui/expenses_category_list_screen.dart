@@ -7,6 +7,8 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/category_list_controller.dart';
 import '../models/expenses_models.dart';
@@ -58,7 +60,9 @@ IconData _materialIconFromName(String name) {
 
 /// S4 — Category list with flat hierarchy (parents first, children indented).
 class ExpensesCategoryListScreen extends ConsumerWidget {
-  const ExpensesCategoryListScreen({super.key});
+  const ExpensesCategoryListScreen({super.key, this.showAppBar = false});
+
+  final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -79,72 +83,45 @@ class ExpensesCategoryListScreen extends ConsumerWidget {
         );
       case CategoryListStatus.loaded:
         if (state.categories.isEmpty) {
-          body = _CategoryEmptyState();
+          body = EmptyStateView(
+            icon: Icons.label_outlined,
+            title: l10n.expensesCategoriesEmpty,
+            subtitle: l10n.expensesCategoriesEmptyBody,
+            action: FilledButton(
+              onPressed: () => context.push(Routes.expensesCategoryCreate_),
+              child: Text(l10n.expensesAddCategoryCta),
+            ),
+          );
         } else {
           body = _CategoryList(categories: state.categories);
         }
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.expensesCategoriesTitle),
-
+      appBar: showAppBar ? AppBar(
+        title: Text(l10n.expensesCategoriesTitle),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
+      ) : null,
+      floatingActionButton: FloatingActionButton.extended(
         tooltip: l10n.expensesAddCategoryTooltip,
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
         onPressed: () => context.push(Routes.expensesCategoryCreate_),
-        child: const Icon(Icons.add),
+        icon: const Icon(Icons.add),
+        label: Text(l10n.expensesAddCategoryCta),
       ),
-      body: SafeArea(child: body),
-    );
-  }
-}
-
-// ─── _CategoryEmptyState ──────────────────────────────────────────────────────
-
-class _CategoryEmptyState extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xl),
+      body: SafeArea(
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.label_outlined, size: 64, color: colors.inkMuted),
-            const SizedBox(height: HoomiSpacing.lg),
-            Text(
-              l10n.expensesCategoriesEmpty,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
+            if (!showAppBar)
+              HoomiOneUiViewingHeader(
+                title: l10n.expensesCategoriesTitle,
+                subtitle: l10n.expensesCategoriesEmptyBody, // Or a better subtitle if available
               ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.expensesCategoriesEmptyBody,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: colors.inkMuted,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.xl),
-            FilledButton(
-              onPressed: () => context.push(Routes.expensesCategoryCreate_),
-              child: Text(l10n.expensesAddCategoryCta),
-            ),
+            Expanded(child: body),
           ],
         ),
       ),
@@ -182,7 +159,7 @@ class _CategoryList extends StatelessWidget {
         top: HoomiSpacing.sm,
         bottom: HoomiSpacing.xl2,
       ),
-      separatorBuilder: (context, index) => Divider(color: colors.hairlineSoft),
+      separatorBuilder: (context, index) => Divider(color: colors.hairlineSoft, height: 1),
       itemCount: items.length,
       itemBuilder: (_, i) =>
           _CategoryRow(category: items[i].category, isChild: items[i].isChild),
@@ -230,33 +207,23 @@ class _CategoryRow extends ConsumerWidget {
             }
           }
         },
-        child: Padding(
+        child: Container(
+          color: isChild ? colors.bg : colors.surface,
           padding: EdgeInsetsDirectional.only(
-            start: isChild ? HoomiSpacing.md : 0,
+            start: isChild ? 32.0 : 0.0,
           ),
           child: ListTile(
             contentPadding: const EdgeInsets.symmetric(
               horizontal: HoomiSpacing.md,
               vertical: HoomiSpacing.sm,
             ),
-            leading: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: _hexToColor(category.color),
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: HoomiSpacing.sm),
-                Icon(
-                  _materialIconFromName(category.icon),
-                  color: colors.inkSoft,
-                  size: 20,
-                ),
-              ],
+            leading: CircleAvatar(
+              backgroundColor: _hexToColor(category.color),
+              foregroundColor: colors.surface,
+              child: Icon(
+                _materialIconFromName(category.icon),
+                size: 20,
+              ),
             ),
             title: Text(
               category.name,
@@ -266,20 +233,24 @@ class _CategoryRow extends ConsumerWidget {
                 color: colors.ink,
               ),
             ),
-            subtitle: !isChild && hasChildren
-                ? Text(
-                    l10n.expensesCategoryChildCount(childCount),
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                      color: colors.inkMuted,
-                    ),
-                  )
-                : null,
-            trailing: Icon(
-              Icons.chevron_right,
-              color: colors.inkMuted,
-              size: 20,
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (!isChild && hasChildren)
+                  Chip(
+                    label: Text(childCount.toString()),
+                    backgroundColor: colors.surfaceAlt,
+                    labelStyle: TextStyle(color: colors.inkSoft, fontSize: 12),
+                    padding: EdgeInsets.zero,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                const SizedBox(width: HoomiSpacing.sm),
+                Icon(
+                  Icons.chevron_right,
+                  color: colors.inkMuted,
+                  size: 20,
+                ),
+              ],
             ),
             onTap: () =>
                 context.push(Routes.expensesCategoryEdit_(id: category.id)),

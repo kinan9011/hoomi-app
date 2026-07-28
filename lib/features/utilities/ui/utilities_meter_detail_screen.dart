@@ -68,11 +68,14 @@ String utilitiesReadingTypeLabel(AppLocalizations l10n, ReadingType type) {
 // ─── Screen ───────────────────────────────────────────────────────────────────
 
 class UtilitiesMeterDetailScreen extends ConsumerWidget {
-  const UtilitiesMeterDetailScreen({super.key, required this.meterId});
+  const UtilitiesMeterDetailScreen({
+    super.key,
+    required this.meterId,
+    this.showAppBar = true,
+  });
 
   final String meterId;
-  // final bool showAppBar;
-  // Future constructor integration: this.showAppBar = true,
+  final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -96,6 +99,7 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
         meterId: meterId,
         openReading: query['openReading'] == '1',
         openContract: query['openContract'] == '1',
+        showAppBar: showAppBar,
       ),
     );
   }
@@ -107,12 +111,14 @@ class _DetailScaffold extends ConsumerStatefulWidget {
     required this.meterId,
     required this.openReading,
     required this.openContract,
+    required this.showAppBar,
   });
 
   final MeterOut meter;
   final String meterId;
   final bool openReading;
   final bool openContract;
+  final bool showAppBar;
 
   @override
   ConsumerState<_DetailScaffold> createState() => _DetailScaffoldState();
@@ -182,28 +188,35 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
     );
   }
 
+  PreferredSizeWidget _buildAppBar(
+    BuildContext context,
+    AppLocalizations l10n,
+    HoomiColors colors,
+  ) {
+    return AppBar(
+      title: Text(widget.meter.name),
+      actions: [
+        IconButton(
+          tooltip: l10n.utilitiesEditMeterLabel,
+          icon: const Icon(Icons.edit_outlined),
+          onPressed: () => _showEditSheet(context, l10n),
+        ),
+        IconButton(
+          tooltip: l10n.utilitiesMeterHeaderDelete,
+          icon: Icon(Icons.delete_outline, color: colors.danger),
+          onPressed: () => _showDeleteSheet(context, ref, l10n),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final meter = widget.meter;
     return Scaffold(
-      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
-      appBar: AppBar(
-        title: Text(meter.name),
-        actions: [
-          IconButton(
-            tooltip: l10n.utilitiesEditMeterLabel,
-            icon: const Icon(Icons.edit_outlined),
-            onPressed: () => _showEditSheet(context, l10n),
-          ),
-          IconButton(
-            tooltip: l10n.utilitiesMeterHeaderDelete,
-            icon: Icon(Icons.delete_outline, color: colors.danger),
-            onPressed: () => _showDeleteSheet(context, ref, l10n),
-          ),
-        ],
-      ),
+      appBar: widget.showAppBar ? _buildAppBar(context, l10n, colors) : null,
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showReadingSheet(),
         icon: const Icon(Icons.add),
@@ -257,11 +270,17 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
                             children: [
                               MeterDetailMeterHeader(meter: meter),
                               const SizedBox(height: HoomiSpacing.md),
-                              MeterDetailStatsSection(meter: meter),
-                              const SizedBox(height: HoomiSpacing.md),
-                              MeterDetailPriorPeriodStrip(meter: meter),
-                              const SizedBox(height: HoomiSpacing.md),
-                              MeterDetailUsageSection(meter: meter),
+                              HoomiOneUiFocusBlock(
+                                child: Column(
+                                  children: [
+                                    MeterDetailStatsSection(meter: meter),
+                                    const SizedBox(height: HoomiSpacing.md),
+                                    MeterDetailPriorPeriodStrip(meter: meter),
+                                    const SizedBox(height: HoomiSpacing.md),
+                                    MeterDetailUsageSection(meter: meter),
+                                  ],
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -275,15 +294,27 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
                               bottom: HoomiSpacing.md,
                             ),
                             children: [
-                              MeterDetailDevicesSection(meter: meter),
+                              HoomiOneUiFocusBlock(
+                                child: Column(
+                                  children: [
+                                    MeterDetailDevicesSection(meter: meter),
+                                    const SizedBox(height: HoomiSpacing.md),
+                                    MeterDetailContractsSection(meter: meter),
+                                  ],
+                                ),
+                              ),
                               const SizedBox(height: HoomiSpacing.md),
-                              MeterDetailContractsSection(meter: meter),
-                              const SizedBox(height: HoomiSpacing.md),
-                              MeterDetailReadingsSection(meter: meter),
-                              const SizedBox(height: HoomiSpacing.md),
-                              MeterDetailPrepaymentSection(meter: meter),
-                              const SizedBox(height: HoomiSpacing.md),
-                              MeterDetailPaymentsSection(meter: meter),
+                              HoomiOneUiFocusBlock(
+                                child: Column(
+                                  children: [
+                                    MeterDetailReadingsSection(meter: meter),
+                                    const SizedBox(height: HoomiSpacing.md),
+                                    MeterDetailPrepaymentSection(meter: meter),
+                                    const SizedBox(height: HoomiSpacing.md),
+                                    MeterDetailPaymentsSection(meter: meter),
+                                  ],
+                                ),
+                              ),
                               const SizedBox(height: HoomiSpacing.lg),
                             ],
                           ),
@@ -299,21 +330,39 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
                     children: [
                       MeterDetailMeterHeader(meter: meter),
                       const SizedBox(height: HoomiSpacing.md),
-                      MeterDetailStatsSection(meter: meter),
+                      HoomiOneUiFocusBlock(
+                        child: Column(
+                          children: [
+                            MeterDetailStatsSection(meter: meter),
+                            const SizedBox(height: HoomiSpacing.md),
+                            MeterDetailPriorPeriodStrip(meter: meter),
+                            const SizedBox(height: HoomiSpacing.md),
+                            MeterDetailUsageSection(meter: meter),
+                          ],
+                        ),
+                      ),
                       const SizedBox(height: HoomiSpacing.md),
-                      MeterDetailPriorPeriodStrip(meter: meter),
+                      HoomiOneUiFocusBlock(
+                        child: Column(
+                          children: [
+                            MeterDetailDevicesSection(meter: meter),
+                            const SizedBox(height: HoomiSpacing.md),
+                            MeterDetailContractsSection(meter: meter),
+                          ],
+                        ),
+                      ),
                       const SizedBox(height: HoomiSpacing.md),
-                      MeterDetailUsageSection(meter: meter),
-                      const SizedBox(height: HoomiSpacing.md),
-                      MeterDetailDevicesSection(meter: meter),
-                      const SizedBox(height: HoomiSpacing.md),
-                      MeterDetailContractsSection(meter: meter),
-                      const SizedBox(height: HoomiSpacing.md),
-                      MeterDetailReadingsSection(meter: meter),
-                      const SizedBox(height: HoomiSpacing.md),
-                      MeterDetailPrepaymentSection(meter: meter),
-                      const SizedBox(height: HoomiSpacing.md),
-                      MeterDetailPaymentsSection(meter: meter),
+                      HoomiOneUiFocusBlock(
+                        child: Column(
+                          children: [
+                            MeterDetailReadingsSection(meter: meter),
+                            const SizedBox(height: HoomiSpacing.md),
+                            MeterDetailPrepaymentSection(meter: meter),
+                            const SizedBox(height: HoomiSpacing.md),
+                            MeterDetailPaymentsSection(meter: meter),
+                          ],
+                        ),
+                      ),
                       const SizedBox(height: HoomiSpacing.lg),
                     ],
                   );
@@ -362,20 +411,13 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: HoomiSpacing.xl),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: colors.danger),
-                onPressed: () => Navigator.pop(ctx, true),
-                child: Text(l10n.utilitiesMeterHeaderDelete),
-              ),
+            HoomiOneUiSubmitBar(
+              isSubmitting: false,
+              submitLabel: l10n.utilitiesMeterHeaderDelete,
+              cancelLabel: l10n.utilitiesInlineCancelAction,
+              onSubmit: () => Navigator.pop(ctx, true),
+              onCancel: () => Navigator.pop(ctx, false),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(l10n.utilitiesInlineCancelAction),
-            ),
-            const SizedBox(height: HoomiSpacing.lg),
           ],
         ),
       ),

@@ -5,127 +5,413 @@ import 'package:go_router/go_router.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/theme/hoomi_typography.dart';
-import '../../auth/auth_controller.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../core/widgets/one_ui.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
+import '../../../core/widgets/section_header.dart';
+import '../../../core/widgets/settings_card.dart';
+import '../../../core/widgets/settings_tile.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/auth_controller.dart';
+import '../../payments/ui/widgets/tier_badge.dart';
+import '../../profile/ui/widgets/profile_avatar.dart';
+import '../../settings/data/settings_repository.dart';
+import '../../settings/models/settings_models.dart';
+import '../../settings/ui/widgets/force_offline_tile.dart';
+import '../../settings/ui/widgets/language_selector_tile.dart';
+import '../../settings/ui/widgets/notification_toggle_tile.dart';
+import '../../settings/ui/widgets/server_url_stub_tile.dart';
+import '../../settings/ui/widgets/theme_selector_tile.dart';
+
+final _groupStorageProvider = FutureProvider.autoDispose<GroupStorageInfo>((
+  ref,
+) {
+  return ref.watch(settingsRepositoryProvider).fetchGroupStorage();
+});
 
 /// More menu screen — index 3 of the bottom navigation shell.
 ///
-/// Lists 7 destination tiles: Profile, Appearance, Home Settings,
-/// People & Roles, Security, About, and Sign Out.
+/// Refactored to serve as the unified, One UI-compliant settings hub.
 class MoreMenuScreen extends ConsumerWidget {
-  const MoreMenuScreen({super.key});
+  const MoreMenuScreen({
+    super.key,
+    // this.showAppBar = true,
+  });
+
+  // final bool showAppBar;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final isSuperuser =
+        ref.watch(authControllerProvider).user?.isSuperuser ?? false;
+
+    Widget sectionHeader(String label) => Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        0,
+        HoomiSpacing.md,
+        0,
+        HoomiSpacing.xs,
+      ),
+      child: SectionHeader(label: label),
+    );
+
+    return ResponsiveScaffold(
+      maxContentWidth: HoomiOneUi.formMaxContentWidth,
+      // appBar: showAppBar ? _buildAppBar(context) : null,
+      // When optional app bar support is enabled, keep this title and
+      // navigation treatment single-source.
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: HoomiOneUi.largeSectionSpacing),
+        children: [
+          // When optional app bar support is enabled, hide this page header so the
+          // title and navigation action remain single-source.
+          HoomiOneUiViewingHeader(
+            title: l10n.more,
+            subtitle: l10n.settingsSubtitle,
+          ),
+
+          // User Profile Card / Identity Block
+          const _ProfileFocusBlock(),
+
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          // ── Admin Panel ──────────────────────────────────────────────
+          if (isSuperuser) ...[
+            sectionHeader(l10n.adminPanelTitle),
+            SettingsCard(
+              children: [
+                SettingsTile(
+                  icon: Icons.admin_panel_settings_outlined,
+                  title: l10n.adminUsersTitle,
+                  onTap: () => context.push(Routes.adminUsers_),
+                ),
+                SettingsTile(
+                  icon: Icons.block_outlined,
+                  title: l10n.adminUnblockTitle,
+                  onTap: () => context.push(Routes.adminUnblockRequests_),
+                ),
+                SettingsTile(
+                  icon: Icons.workspace_premium_outlined,
+                  title: l10n.adminSubscriptionsTitle,
+                  onTap: () => context.push(Routes.adminSubscriptions_),
+                ),
+                SettingsTile(
+                  icon: Icons.home_work_outlined,
+                  title: l10n.adminCollectionsTitle,
+                  onTap: () => context.push(Routes.adminCollections_),
+                ),
+                SettingsTile(
+                  icon: Icons.palette_outlined,
+                  title: l10n.adminBrandingTitle,
+                  onTap: () => context.push(Routes.adminBranding_),
+                ),
+                SettingsTile(
+                  icon: Icons.dashboard_customize_outlined,
+                  title: l10n.adminModulesTitle,
+                  onTap: () => context.push(Routes.adminModules_),
+                ),
+              ],
+            ),
+            const SizedBox(height: HoomiOneUi.sectionSpacing),
+          ],
+
+          // ── Appearance ───────────────────────────────────────────────
+          sectionHeader(l10n.settingsSectionAppearance),
+          SettingsCard(
+            children: [
+              const ThemeSelectorTile(),
+              const LanguageSelectorTile(),
+              SettingsTile(
+                icon: Icons.dashboard_customize_outlined,
+                title: l10n.settingsMenuModules,
+                onTap: () => context.push(Routes.settingsModules_),
+              ),
+              SettingsTile(
+                icon: Icons.palette_outlined,
+                title: l10n.appearance,
+                onTap: () => context.push(Routes.appearance_),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          // ── Collection ───────────────────────────────────────────────
+          sectionHeader(l10n.settingsSectionCollection),
+          SettingsCard(
+            children: [
+              SettingsTile(
+                icon: Icons.home_work_outlined,
+                title: l10n.collectionSettingsTile,
+                onTap: () => context.push(Routes.settingsCollection_),
+              ),
+              SettingsTile(
+                icon: Icons.group_outlined,
+                title: l10n.membersTile,
+                onTap: () => context.push(Routes.settingsMembers_),
+              ),
+              SettingsTile(
+                icon: Icons.mail_outline,
+                title: l10n.invitesTile,
+                onTap: () => context.push(Routes.settingsInvites_),
+              ),
+              const _GroupStorageTile(),
+            ],
+          ),
+
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          // ── Access Control ───────────────────────────────────────────
+          sectionHeader(l10n.settingsSectionAccessControl),
+          SettingsCard(
+            children: [
+              SettingsTile(
+                icon: Icons.shield_outlined,
+                title: l10n.rolesTile,
+                onTap: () => context.push(Routes.settingsRoles_),
+              ),
+              SettingsTile(
+                icon: Icons.key_outlined,
+                title: l10n.apiKeySettingsTile,
+                subtitle: l10n.apiKeySettingsTileSubtitle,
+                onTap: () => context.push(Routes.apiKeys_),
+              ),
+              SettingsTile(
+                icon: Icons.webhook_outlined,
+                title: l10n.notifiersTile,
+                onTap: () => context.push(Routes.settingsNotifiers_),
+              ),
+              SettingsTile(
+                icon: Icons.link_outlined,
+                title: l10n.sharesTile,
+                onTap: () => context.push(Routes.settingsShares_),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          // ── Notifications ────────────────────────────────────────────
+          sectionHeader(l10n.settingsSectionNotifications),
+          SettingsCard(
+            children: [
+              const NotificationToggleTile(),
+              SettingsTile(
+                icon: Icons.history_outlined,
+                title: l10n.settingsMenuNotificationLog,
+                onTap: () => context.push(Routes.settingsNotificationLog_),
+              ),
+              SettingsTile(
+                icon: Icons.tune_outlined,
+                title: l10n.settingsMenuNotificationChannels,
+                onTap: () => context.push(Routes.settingsNotificationChannels_),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          // ── Data ─────────────────────────────────────────────────────
+          sectionHeader(l10n.settingsSectionData),
+          SettingsCard(
+            children: [
+              SettingsTile(
+                icon: Icons.build_outlined,
+                title: l10n.toolsTile,
+                onTap: () => context.push(Routes.settingsTools_),
+              ),
+              SettingsTile(
+                icon: Icons.swap_horiz,
+                title: l10n.importsTile,
+                onTap: () => context.push(Routes.settingsImports_),
+              ),
+              SettingsTile(
+                icon: Icons.delete_outline,
+                title: l10n.trashTile,
+                onTap: () => context.push(Routes.settingsTrash_),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          // ── Server ───────────────────────────────────────────────────
+          sectionHeader(l10n.settingsSectionServer),
+          const SettingsCard(
+            children: [ServerUrlStubTile(), ForceOfflineTile()],
+          ),
+
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          // ── Account & Info ───────────────────────────────────────────
+          sectionHeader(l10n.settingsSectionAccount),
+          SettingsCard(
+            children: [
+              SettingsTile(
+                icon: Icons.lock_outline,
+                title: l10n.changePasswordTileLabel,
+                onTap: () => context.push(Routes.settingsChangePassword_),
+              ),
+              SettingsTile(
+                icon: Icons.shield_outlined,
+                title: l10n.securityTitle,
+                onTap: () => context.push(Routes.profileSecurity_),
+              ),
+              SettingsTile(
+                icon: Icons.workspace_premium_outlined,
+                title: l10n.subscriptionTile,
+                onTap: () => context.push(Routes.settingsSubscription_),
+              ),
+              SettingsTile(
+                icon: Icons.health_and_safety_outlined,
+                title: l10n.syncDiagnosticsTitle,
+                subtitle: l10n.syncDiagnosticsSettingsSubtitle,
+                onTap: () => context.push(Routes.syncDiagnostics_),
+              ),
+              SettingsTile(
+                icon: Icons.info_outline,
+                title: l10n.aboutTitle,
+                onTap: () => context.push(Routes.settingsAbout_),
+              ),
+              SettingsTile(
+                icon: Icons.logout,
+                title: l10n.signOut,
+                onTap: () => _confirmSignOut(context, ref, l10n),
+                isDestructive: true,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _confirmSignOut(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.logout,
+        title: l10n.signOutOfHoomi,
+        description: l10n.signOutConfirmationBody,
+        destructiveLabel: l10n.signOut,
+        keepLabel: l10n.cancel,
+        onConfirm: () => ref.read(authControllerProvider.notifier).logout(),
+      ),
+    );
+  }
+}
+
+class _ProfileFocusBlock extends ConsumerWidget {
+  const _ProfileFocusBlock();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final typography = Theme.of(context).extension<HoomiTypography>()!;
-    final isSuperuser =
-        ref.watch(authControllerProvider).user?.isSuperuser ?? false;
+    final user = ref.watch(authControllerProvider).user;
+    if (user == null) return const SizedBox.shrink();
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.more, style: typography.displayTitle)),
-      body: SafeArea(
-        child: ListView(
+    final displayName = user.name.trim();
+    final semanticName = displayName.isEmpty ? user.email : displayName;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+      child: HoomiOneUiFocusBlock(
+        semanticLabel: l10n.profileAccountOverviewSemantics(
+          semanticName,
+          user.email,
+        ),
+        onTap: () => context.push(Routes.profileRoot_),
+        child: Row(
           children: [
-            _tile(
-              context,
-              colors,
-              Icons.person_outline,
-              l10n.profile,
-              () => context.push(Routes.profileRoot_),
-            ),
-            _tile(
-              context,
-            colors,
-            Icons.palette_outlined,
-            l10n.appearance,
-            () => context.push(Routes.appearance_),
-          ),
-          _tile(
-            context,
-            colors,
-            Icons.home_work_outlined,
-            l10n.homeSettings,
-            () => context.push(Routes.settingsCollection_),
-          ),
-          _tile(
-            context,
-            colors,
-            Icons.group_outlined,
-            l10n.peopleAndRoles,
-            () => context.push(Routes.settingsMembers_),
-          ),
-          _tile(
-            context,
-            colors,
-            Icons.shield_outlined,
-            l10n.securityTitle,
-            () => context.push(Routes.profileSecurity_),
-          ),
-          _tile(
-            context,
-            colors,
-            Icons.settings,
-            l10n.settings,
-            () => context.push(Routes.settings_),
-          ),
-          if (isSuperuser)
-            _tile(
-              context,
-              colors,
-              Icons.admin_panel_settings_outlined,
-              l10n.adminPanelTitle,
-              () => context.push(Routes.adminUsers_),
-            ),
-          _tile(
-            context,
-            colors,
-            Icons.info_outline,
-            l10n.aboutTitle,
-            () => context.push(Routes.settingsAbout_),
-          ),
-          ListTile(
-            leading: Icon(Icons.logout, color: colors.danger),
-            title: Text(
-              l10n.signOut,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                height: 1.50,
-                color: colors.danger,
+            ProfileAvatar(user: user, size: 56),
+            const SizedBox(width: HoomiSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    displayName.isEmpty ? user.email : displayName,
+                    style: HoomiOneUi.title(
+                      context,
+                    )?.copyWith(color: colors.ink, fontWeight: FontWeight.w600),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (displayName.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      user.email,
+                      style: HoomiOneUi.subList(
+                        context,
+                      )?.copyWith(color: colors.inkMuted),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                  const SizedBox(height: 6),
+                  const TierBadge(),
+                ],
               ),
             ),
-            onTap: () => ref.read(authControllerProvider.notifier).logout(),
-          ),
+            Icon(Icons.chevron_right, color: colors.inkSoft, size: 20),
           ],
         ),
       ),
     );
   }
+}
 
-  ListTile _tile(
-    BuildContext context,
-    HoomiColors colors,
-    IconData icon,
-    String label,
-    VoidCallback onTap,
-  ) {
-    return ListTile(
-      leading: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: colors.accentSoft,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        ),
-        child: Icon(icon, color: colors.accent, size: 20),
-      ),
-      title: Text(label),
-      trailing: Icon(Icons.chevron_right, color: colors.inkSoft, size: 20),
-      onTap: onTap,
+class _GroupStorageTile extends ConsumerWidget {
+  const _GroupStorageTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final storageAsync = ref.watch(_groupStorageProvider);
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    return storageAsync.when(
+      loading: () => const SizedBox.shrink(),
+      error: (e, s) => const SizedBox.shrink(),
+      data: (info) {
+        if (info.limitBytes <= 0) return const SizedBox.shrink();
+        final usedMb = (info.usedBytes / (1024 * 1024)).toStringAsFixed(1);
+        final limitMb = (info.limitBytes / (1024 * 1024)).toStringAsFixed(1);
+        final pct = info.limitBytes > 0
+            ? (info.usedBytes / info.limitBytes).clamp(0.0, 1.0)
+            : 0.0;
+
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SettingsTile(
+              icon: Icons.storage_outlined,
+              title: l10n.settingsStorageUsage(usedMb, limitMb),
+            ),
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 12),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: pct,
+                  backgroundColor: colors.accentSoft,
+                  color: colors.accent,
+                  minHeight: 6,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
-
 }

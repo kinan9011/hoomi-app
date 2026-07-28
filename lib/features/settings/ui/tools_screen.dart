@@ -48,7 +48,7 @@ class ToolsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(HoomiSpacing.md),
         children: [
           if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
+            AuthErrorBanner(message: l10n.toolsOperationFailed),
 
           // Section: CSV Import / Export
           sectionHeader(l10n.toolsSectionCsv),
@@ -207,6 +207,7 @@ class ToolsScreen extends ConsumerWidget {
   }
 
   Future<void> _onImportCsv(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['csv'],
@@ -234,7 +235,7 @@ class ToolsScreen extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(ok ? 'CSV imported successfully.' : 'Import failed.'),
+        content: Text(ok ? l10n.toolsCsvImportSuccess : l10n.toolsImportFailed),
       ),
     );
   }

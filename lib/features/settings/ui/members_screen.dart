@@ -52,7 +52,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
       body: Column(
         children: [
           if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
+            AuthErrorBanner(message: l10n.settingsActionError),
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: HoomiSpacing.md,
@@ -72,7 +72,8 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
               onRefresh: () async => notifier.load(),
               child: state.members.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => AuthErrorBanner(message: e.toString()),
+                error: (_, _) =>
+                    AuthErrorBanner(message: l10n.membersLoadError),
                 data: (_) {
                   final members = notifier.filteredMembers;
                   if (members.isEmpty) {

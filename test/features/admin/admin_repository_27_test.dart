@@ -18,12 +18,12 @@ void main() {
 
   group('AdminRepository — Phase 27 methods', () {
     test(
-      'REPO27-01: fetchTiers() returns List<SubscriptionTier> from GET /api/v1/admin/subscriptions/tiers',
+      'REPO27-01: fetchTiers() returns tiers from the canonical admin endpoint',
       () async {
         when(
-          () => mockDio.get<Map<String, dynamic>>(
-            '/api/v1/admin/subscriptions/tiers',
-            queryParameters: any(named: 'queryParameters'),
+          () => mockDio.get<dynamic>(
+            '/api/v1/admin/subscription/tiers',
+            cancelToken: any(named: 'cancelToken'),
           ),
         ).thenAnswer(
           (_) async => Response(

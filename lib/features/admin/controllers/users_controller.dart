@@ -140,62 +140,102 @@ class UsersController extends StateNotifier<UsersState> {
   }
 
   Future<void> blockUser(String userId) async {
-    state = state.copyWith(clearSectionError: true);
+    if (state.actionUserId != null) return;
+    state = state.copyWith(actionUserId: userId, clearSectionError: true);
     try {
       await _repository.blockUser(userId, cancelToken: _cancelToken);
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[UsersController] blockUser failed');
-      state = state.copyWith(sectionError: e.toString());
+      state = state.copyWith(
+        clearActionUserId: true,
+        sectionError: e.toString(),
+      );
+      return;
     } catch (e) {
       printError(e, null, '[UsersController] blockUser failed');
-      state = state.copyWith(sectionError: e.toString());
+      state = state.copyWith(
+        clearActionUserId: true,
+        sectionError: e.toString(),
+      );
+      return;
     }
+    state = state.copyWith(clearActionUserId: true);
   }
 
   Future<void> unblockUser(String userId) async {
-    state = state.copyWith(clearSectionError: true);
+    if (state.actionUserId != null) return;
+    state = state.copyWith(actionUserId: userId, clearSectionError: true);
     try {
       await _repository.unblockUser(userId, cancelToken: _cancelToken);
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[UsersController] unblockUser failed');
-      state = state.copyWith(sectionError: e.toString());
+      state = state.copyWith(
+        clearActionUserId: true,
+        sectionError: e.toString(),
+      );
+      return;
     } catch (e) {
       printError(e, null, '[UsersController] unblockUser failed');
-      state = state.copyWith(sectionError: e.toString());
+      state = state.copyWith(
+        clearActionUserId: true,
+        sectionError: e.toString(),
+      );
+      return;
     }
+    state = state.copyWith(clearActionUserId: true);
   }
 
   Future<void> deleteUser(String userId) async {
-    state = state.copyWith(clearSectionError: true);
+    if (state.actionUserId != null) return;
+    state = state.copyWith(actionUserId: userId, clearSectionError: true);
     try {
       await _repository.deleteUser(userId, cancelToken: _cancelToken);
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[UsersController] deleteUser failed');
-      state = state.copyWith(sectionError: e.toString());
+      state = state.copyWith(
+        clearActionUserId: true,
+        sectionError: e.toString(),
+      );
+      return;
     } catch (e) {
       printError(e, null, '[UsersController] deleteUser failed');
-      state = state.copyWith(sectionError: e.toString());
+      state = state.copyWith(
+        clearActionUserId: true,
+        sectionError: e.toString(),
+      );
+      return;
     }
+    state = state.copyWith(clearActionUserId: true);
   }
 
   Future<void> assignRole(String userId, String role) async {
-    state = state.copyWith(clearSectionError: true);
+    if (state.actionUserId != null) return;
+    state = state.copyWith(actionUserId: userId, clearSectionError: true);
     try {
       await _repository.assignRole(userId, role, cancelToken: _cancelToken);
       await load();
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[UsersController] assignRole failed');
-      state = state.copyWith(sectionError: e.toString());
+      state = state.copyWith(
+        clearActionUserId: true,
+        sectionError: e.toString(),
+      );
+      return;
     } catch (e) {
       printError(e, null, '[UsersController] assignRole failed');
-      state = state.copyWith(sectionError: e.toString());
+      state = state.copyWith(
+        clearActionUserId: true,
+        sectionError: e.toString(),
+      );
+      return;
     }
+    state = state.copyWith(clearActionUserId: true);
   }
 }

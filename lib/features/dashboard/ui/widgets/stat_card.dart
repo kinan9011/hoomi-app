@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/appearance_notifier.dart';
+import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 
 class StatCard extends ConsumerWidget {
@@ -41,8 +42,8 @@ class StatCard extends ConsumerWidget {
     final cardContent = Container(
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-        // Optional: Add a very subtle shadow for depth
+        borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
+        // Subtle shadow for depth conforming to One UI specifications
         boxShadow: [
           BoxShadow(
             color: colors.ink.withValues(alpha: 0.03),
@@ -53,8 +54,8 @@ class StatCard extends ConsumerWidget {
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-        clipBehavior: Clip.hardEdge, // FIX: Prevents InkWell ripple bleed
+        borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
+        clipBehavior: Clip.hardEdge, // Prevents InkWell ripple bleed
         child: Semantics(
           label: '${l10n.semanticsOpenStatCard} $label',
           value: semanticValue,
@@ -68,7 +69,7 @@ class StatCard extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min, // Hug content tightly
                 children: [
                   Icon(icon, size: 20, color: colors.inkSoft),
-                  SizedBox(height: HoomiSpacing.sm),
+                  const SizedBox(height: HoomiSpacing.sm),
                   Text(
                     label,
                     style: TextStyle(
@@ -94,7 +95,7 @@ class StatCard extends ConsumerWidget {
                       ),
                       maxLines: 1,
                       overflow: TextOverflow
-                          .ellipsis, // FIX: Prevents layout breaking on huge values
+                          .ellipsis, // Prevents layout breaking on huge values
                     ),
                     if (hint != null) ...[
                       const SizedBox(height: 2),
@@ -127,7 +128,7 @@ class StatCard extends ConsumerWidget {
         // Premium Locked Blur Overlay
         Positioned.fill(
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+            borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
             child: BackdropFilter(
               filter: ImageFilter.blur(
                 sigmaX: 4.0,
@@ -145,7 +146,7 @@ class StatCard extends ConsumerWidget {
                     Icon(Icons.lock_outline, size: 24, color: colors.accent),
                     const SizedBox(height: 4),
                     Text(
-                      'Upgrade to unlock', // TODO: Move to AppLocalizations (e.g., l10n.upgradeToUnlock)
+                      l10n.upgradeToUnlock,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
@@ -160,13 +161,13 @@ class StatCard extends ConsumerWidget {
           ),
         ),
 
-        // FIX: Re-apply InkWell over the lock so tapping a locked card
-        // still shows a ripple if you want it to trigger a premium Paywall sheet.
+        // Re-apply InkWell over the lock so tapping a locked card
+        // still shows a ripple if it triggers a premium Paywall sheet.
         Positioned.fill(
           child: Material(
             color: Colors.transparent,
             child: InkWell(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+              borderRadius: BorderRadius.circular(HoomiOneUi.mediumGridRadius),
               onTap: onTap,
             ),
           ),

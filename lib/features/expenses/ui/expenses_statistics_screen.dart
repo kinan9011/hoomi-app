@@ -6,6 +6,7 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/statistics_controller.dart';
 import '../models/expenses_models.dart';
@@ -19,7 +20,9 @@ import 'expenses_statistics_sankey.dart';
 /// Statistics dashboard (Phase 108 — UI-11). Top filter (date range + type +
 /// amounts groupBy) feeds all 6 chart cards.
 class ExpensesStatisticsScreen extends ConsumerStatefulWidget {
-  const ExpensesStatisticsScreen({super.key});
+  const ExpensesStatisticsScreen({super.key, this.showAppBar = false});
+  
+  final bool showAppBar;
 
   @override
   ConsumerState<ExpensesStatisticsScreen> createState() =>
@@ -90,11 +93,13 @@ class _ExpensesStatisticsScreenState
       case StatisticsSectionStatus.idle:
       case StatisticsSectionStatus.loading:
         body = const LoadingView();
+        break;
       case StatisticsSectionStatus.error:
         body = ErrorView(
           message: l10n.expensesStatisticsLoadError,
           onRetry: _reload,
         );
+        break;
       case StatisticsSectionStatus.loaded:
         body = RefreshIndicator(
           onRefresh: () async => _reload(),
@@ -155,11 +160,12 @@ class _ExpensesStatisticsScreenState
             ],
           ),
         );
+        break;
     }
 
     return Scaffold(
-      backgroundColor: colors.surface,
-      appBar: AppBar(title: Text(l10n.expensesStatisticsTitle)),
+      backgroundColor: colors.bg,
+      appBar: widget.showAppBar ? AppBar(title: Text(l10n.expensesStatisticsTitle)) : null,
       body: SafeArea(
         child: Column(
           children: [
@@ -168,45 +174,47 @@ class _ExpensesStatisticsScreenState
                 horizontal: HoomiSpacing.md,
                 vertical: HoomiSpacing.sm,
               ),
-              child: Wrap(
-                spacing: HoomiSpacing.sm,
-                runSpacing: HoomiSpacing.sm,
-                children: [
-                  FilterChip(
-                    label: Text(
-                      '${dateFmt.format(_from)} → ${dateFmt.format(_to)}',
-                      overflow: TextOverflow.ellipsis,
+              child: HoomiOneUiInteractionBlock(
+                child: Wrap(
+                  spacing: HoomiSpacing.sm,
+                  runSpacing: HoomiSpacing.sm,
+                  children: [
+                    FilterChip(
+                      label: Text(
+                        '${dateFmt.format(_from)} → ${dateFmt.format(_to)}',
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      avatar: const Icon(Icons.calendar_today, size: 16),
+                      onSelected: (_) => _pickDateRange(),
                     ),
-                    avatar: const Icon(Icons.calendar_today, size: 16),
-                    onSelected: (_) => _pickDateRange(),
-                  ),
-                  DropdownButton<TransactionType?>(
-                    value: _type,
-                    hint: Text(l10n.expensesStatisticsTypeAll),
-                    onChanged: (next) {
-                      setState(() => _type = next);
-                      _reload();
-                    },
-                    items: [
-                      DropdownMenuItem(
-                        value: null,
-                        child: Text(l10n.expensesStatisticsTypeAll),
-                      ),
-                      DropdownMenuItem(
-                        value: TransactionType.expense,
-                        child: Text(l10n.expensesStatisticsTypeExpense),
-                      ),
-                      DropdownMenuItem(
-                        value: TransactionType.income,
-                        child: Text(l10n.expensesStatisticsTypeIncome),
-                      ),
-                      DropdownMenuItem(
-                        value: TransactionType.transfer,
-                        child: Text(l10n.expensesStatisticsTypeTransfer),
-                      ),
-                    ],
-                  ),
-                ],
+                    DropdownButton<TransactionType?>(
+                      value: _type,
+                      hint: Text(l10n.expensesStatisticsTypeAll),
+                      onChanged: (next) {
+                        setState(() => _type = next);
+                        _reload();
+                      },
+                      items: [
+                        DropdownMenuItem(
+                          value: null,
+                          child: Text(l10n.expensesStatisticsTypeAll),
+                        ),
+                        DropdownMenuItem(
+                          value: TransactionType.expense,
+                          child: Text(l10n.expensesStatisticsTypeExpense),
+                        ),
+                        DropdownMenuItem(
+                          value: TransactionType.income,
+                          child: Text(l10n.expensesStatisticsTypeIncome),
+                        ),
+                        DropdownMenuItem(
+                          value: TransactionType.transfer,
+                          child: Text(l10n.expensesStatisticsTypeTransfer),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
             Expanded(child: body),
@@ -225,25 +233,19 @@ class _SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.md,
         vertical: HoomiSpacing.sm,
       ),
-      child: Card(
-        color: colors.surface,
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: HoomiOneUiResponsiveContent(
+        child: HoomiOneUiFocusBlock(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
                 title,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: HoomiOneUi.title(context),
               ),
               const SizedBox(height: HoomiSpacing.md),
               child,

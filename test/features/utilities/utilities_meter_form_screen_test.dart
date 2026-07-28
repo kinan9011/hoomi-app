@@ -193,4 +193,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('renders form sections and submit bar', (tester) async {
+    final repo = _FakeUtilitiesRepository();
+    await tester.pumpWidget(_host(repo));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Basic Details'), findsOneWidget);
+    expect(find.text('Identification'), findsOneWidget);
+    expect(find.text('Customization'), findsOneWidget);
+
+    expect(find.text('Cancel'), findsOneWidget);
+    expect(
+      find.text('Add Meter'),
+      findsWidgets,
+    ); // Used in appBar and submit bar
+  });
 }

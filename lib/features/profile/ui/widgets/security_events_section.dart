@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/safe_async_boundary.dart';
+import '../../../../core/widgets/inline_error_banner.dart';
+import '../../../../core/widgets/one_ui.dart';
+import '../../../../core/widgets/settings_card.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../data/security_repository.dart';
+import '../../data/security_controller.dart';
 import '../../models/security_models.dart';
 
 class SecurityEventsSection extends ConsumerStatefulWidget {
@@ -17,88 +19,115 @@ class SecurityEventsSection extends ConsumerStatefulWidget {
 }
 
 class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
-  bool _expanded = false;
-  Future<List<SecurityEvent>>? _eventsFuture;
+  bool _loaded = false;
 
   void _onExpansionChanged(bool expanded) {
-    setState(() {
-      _expanded = expanded;
-      if (expanded && _eventsFuture == null) {
-        _eventsFuture = ref
-            .read(securityRepositoryProvider)
-            .fetchSecurityEvents();
-      }
-    });
+    if (!expanded || _loaded) return;
+    _loaded = true;
+    ref.read(securityControllerProvider.notifier).loadSecurityEvents();
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    return ExpansionTile(
-      leading: const Icon(Icons.history_outlined),
-      title: Text(
-        l10n.securityRecentEvents,
-        style: theme.textTheme.titleMedium,
-      ),
-      onExpansionChanged: _onExpansionChanged,
+    final events = ref.watch(
+      securityControllerProvider.select((state) => state.securityEvents),
+    );
+
+    return SettingsCard(
       children: [
-        if (!_expanded)
-          const SizedBox.shrink()
-        else
-          FutureBuilder<List<SecurityEvent>>(
-            future: _eventsFuture,
-            builder: (context, snapshot) {
-              return SafeAsyncBoundary<List<SecurityEvent>>(
-                snapshot: snapshot,
-                emptyBuilder: (_) => Padding(
-                  padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: Center(child: Text(l10n.securityNoRecentEvents)),
-                ),
-                builder: (_, events) {
-                  final recent = events.take(5).toList();
-                  return Column(
-                    children: recent.map((e) => _EventTile(event: e)).toList(),
-                  );
-                },
-              );
-            },
+        ExpansionTile(
+          leading: const Icon(Icons.history_outlined),
+          title: Text(
+            l10n.securityRecentEvents,
+            style: HoomiOneUi.mainList(context)?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
+          onExpansionChanged: _onExpansionChanged,
+          children: [
+            events.when(
+              loading: () => const Padding(
+                padding: EdgeInsets.all(HoomiSpacing.lg),
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              error: (_, _) => Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: HoomiInlineErrorBanner(
+                  message: l10n.securityFailedToLoadEvents,
+                  retryLabel: l10n.securityEventsRetry,
+                  onRetry: () => ref
+                      .read(securityControllerProvider.notifier)
+                      .loadSecurityEvents(),
+                ),
+              ),
+              data: (items) {
+                if (!_loaded) return const SizedBox.shrink();
+                if (items.isEmpty) {
+                  return Padding(
+                    padding: const EdgeInsets.all(HoomiSpacing.lg),
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.shield_outlined,
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        Text(
+                          l10n.securityNoRecentEvents,
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                return Column(
+                  children: [
+                    for (final event in items.take(5))
+                      _EventTile(key: ValueKey(event.id), event: event),
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
       ],
     );
   }
 }
 
 class _EventTile extends StatelessWidget {
-  const _EventTile({required this.event});
+  const _EventTile({super.key, required this.event});
 
   final SecurityEvent event;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final subtitle = [
+    final l10n = AppLocalizations.of(context)!;
+    final metadata = <String>[
       if (event.ipAddress.isNotEmpty) event.ipAddress,
-      _formatDate(context, event.createdAt),
-    ].join(' · ');
+      DateFormat.yMMMd(
+        Localizations.localeOf(context).toLanguageTag(),
+      ).add_jm().format(event.createdAt),
+    ];
 
     return ListTile(
-      leading: const Icon(Icons.shield_outlined),
-      title: Text(
-        _humanize(event.eventType),
-        style: theme.textTheme.bodyMedium,
+      contentPadding: const EdgeInsetsDirectional.symmetric(
+        horizontal: HoomiSpacing.md,
       ),
-      subtitle: Text(subtitle),
+      leading: const Icon(Icons.shield_outlined),
+      title: Text(_eventLabel(event.eventType, l10n)),
+      subtitle: Text(metadata.join(' · ')),
     );
   }
 
-  String _humanize(String s) => s
-      .replaceAll('_', ' ')
-      .split(' ')
-      .map((w) => w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}')
-      .join(' ');
-
-  String _formatDate(BuildContext context, DateTime dt) => DateFormat.yMMMd(
-    Localizations.localeOf(context).toLanguageTag(),
-  ).format(dt);
+  String _eventLabel(String type, AppLocalizations l10n) {
+    switch (type.toLowerCase()) {
+      case 'login_success':
+        return l10n.securityEventLoginSuccess;
+      default:
+        return l10n.securityEventUnknown;
+    }
+  }
 }

@@ -62,58 +62,132 @@ class _ProfileBody extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          HoomiOneUiFocusBlock(
-            semanticLabel: user.name.isNotEmpty ? user.name : user.email,
-            child: Row(
-              children: [
-                ProfileAvatar(user: user, size: 88),
-                const SizedBox(width: HoomiSpacing.lg),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        user.name,
-                        style: HoomiOneUi.title(
-                          context,
-                        )?.copyWith(color: colors.ink),
-                      ),
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Text(
-                        user.email,
-                        style: HoomiOneUi.body(
-                          context,
-                        )?.copyWith(color: colors.inkMuted),
-                      ),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      const TierBadge(),
-                    ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final expanded = constraints.maxWidth >= 840;
+        final identity = _IdentityBlock(user: user, colors: colors);
+        final actions = SettingsCard(
+          children: [
+            SettingsTile(
+              icon: Icons.person_outline,
+              title: l10n.editProfileAction,
+              subtitle: l10n.profileEditDescription,
+              onTap: () => context.push(Routes.settingsEditProfile_),
+            ),
+            SettingsTile(
+              icon: Icons.lock_outline,
+              title: l10n.securityTitle,
+              subtitle: l10n.profileSecurityDescription,
+              onTap: () => context.push(Routes.profileSecurity_),
+            ),
+          ],
+        );
+
+        return SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // When optional app bar support is enabled, hide this page header so the
+              // title and navigation action remain single-source.
+              HoomiOneUiViewingHeader(
+                title: l10n.profileTitle,
+                subtitle: user.email,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              expanded
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(flex: 5, child: identity),
+                        const SizedBox(width: HoomiSpacing.xl),
+                        Expanded(flex: 4, child: actions),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        identity,
+                        const SizedBox(height: HoomiSpacing.xl),
+                        actions,
+                      ],
+                    ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _IdentityBlock extends StatelessWidget {
+  const _IdentityBlock({required this.user, required this.colors});
+
+  final AuthUser user;
+  final HoomiColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final displayName = user.name.trim();
+    final semanticName = displayName.isEmpty ? user.email : displayName;
+
+    return HoomiOneUiFocusBlock(
+      semanticLabel: l10n.profileAccountOverviewSemantics(
+        semanticName,
+        user.email,
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final stack =
+              constraints.maxWidth < 420 || HoomiOneUi.isLargeText(context);
+          final details = Column(
+            crossAxisAlignment: stack
+                ? CrossAxisAlignment.center
+                : CrossAxisAlignment.start,
+            children: [
+              Text(
+                displayName.isEmpty ? user.email : displayName,
+                textAlign: stack ? TextAlign.center : TextAlign.start,
+                style: HoomiOneUi.title(context)?.copyWith(
+                  color: colors.ink,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              if (displayName.isNotEmpty) ...[
+                const SizedBox(height: HoomiSpacing.xs),
+                Text(
+                  user.email,
+                  textAlign: stack ? TextAlign.center : TextAlign.start,
+                  style: HoomiOneUi.body(context)?.copyWith(
+                    color: colors.inkMuted,
                   ),
                 ),
               ],
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.xl),
-          SettingsCard(
-            children: [
-              SettingsTile(
-                icon: Icons.person_outline,
-                title: l10n.editProfileAction,
-                onTap: () => context.go(Routes.settingsEditProfile_),
-              ),
-              SettingsTile(
-                icon: Icons.lock_outline,
-                title: l10n.securityTitle,
-                onTap: () => context.push(Routes.profileSecurity_),
-              ),
+              const SizedBox(height: HoomiSpacing.md),
+              const TierBadge(),
             ],
-          ),
-        ],
+          );
+
+          if (stack) {
+            return Column(
+              children: [
+                ExcludeSemantics(child: ProfileAvatar(user: user, size: 88)),
+                const SizedBox(height: HoomiSpacing.lg),
+                details,
+              ],
+            );
+          }
+
+          return Row(
+            children: [
+              ExcludeSemantics(child: ProfileAvatar(user: user, size: 88)),
+              const SizedBox(width: HoomiSpacing.lg),
+              Expanded(child: details),
+            ],
+          );
+        },
       ),
     );
   }

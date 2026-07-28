@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -235,6 +237,15 @@ void main() {
     });
 
     test('REPO28-05c: importBackup completes', () async {
+      final tempDirectory = await Directory.systemTemp.createTemp(
+        'hoomi-admin-backup-test-',
+      );
+      addTearDown(() => tempDirectory.delete(recursive: true));
+      final backupFile = File(
+        '${tempDirectory.path}${Platform.pathSeparator}backup.zip',
+      );
+      await backupFile.writeAsBytes(const [0x50, 0x4b, 0x03, 0x04]);
+
       when(
         () => mockDio.post<void>(
           BackupsApiPaths.import_,
@@ -249,7 +260,7 @@ void main() {
       );
 
       await expectLater(
-        repository.importBackup('/tmp/backup.zip', 'merge'),
+        repository.importBackup(backupFile.path, 'merge'),
         completes,
       );
     });

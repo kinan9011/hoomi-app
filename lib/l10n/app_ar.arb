@@ -1,5 +1,27 @@
 {
   "@@locale": "ar",
+  "collectionCurrencyRequired": "اختر عملة.",
+  "collectionLoadError": "تعذّر تحميل إعدادات المجموعة. اسحب إلى الأسفل لإعادة المحاولة.",
+  "collectionNameRequired": "أدخل اسم المجموعة.",
+  "collectionWarrantyDaysRange": "أدخل قيمة من 1 إلى 365.",
+  "currencyAed": "AED — درهم إماراتي",
+  "currencyCny": "CNY — يوان صيني",
+  "currencyEgp": "EGP — جنيه مصري",
+  "currencyEur": "EUR — يورو",
+  "currencyGbp": "GBP — جنيه إسترليني",
+  "currencyInr": "INR — روبية هندية",
+  "currencyJpy": "JPY — ين ياباني",
+  "currencySar": "SAR — ريال سعودي",
+  "currencyTry": "TRY — ليرة تركية",
+  "currencyUsd": "USD — دولار أمريكي",
+  "membersLoadError": "تعذّر تحميل الأعضاء. اسحب إلى الأسفل لإعادة المحاولة.",
+  "notifiersLoadError": "تعذّر تحميل إشعارات الويب هوك. اسحب إلى الأسفل لإعادة المحاولة.",
+  "roleNameRequired": "أدخل اسم الدور.",
+  "rolesLoadError": "تعذّر تحميل الأدوار. اسحب إلى الأسفل لإعادة المحاولة.",
+  "rolesManagePermissionHint": "يمكن للمسؤولين فقط إدارة الأدوار.",
+  "rolesReadOnlyHint": "أدوار النظام للقراءة فقط. اضغط + لإنشاء دور مخصص.",
+  "settingsActionError": "تعذّر إكمال الإجراء. حاول مرة أخرى.",
+  "toolsCsvImportSuccess": "تم استيراد ملف CSV.",
   "aboutTitle": "حول",
   "actions": "الإجراءات",
   "actionSearch": "بحث...",
@@ -336,6 +358,7 @@
   "currentPasswordLabel": "كلمة المرور الحالية",
   "customFieldsSection": "الحقول المخصصة",
   "dashboard": "لوحة التحكم",
+  "dashboard3dPrinting": "الطباعة ثلاثية الأبعاد",
   "dashboardComingSoon": "قريبًا",
   "dashboardError": "تعذر على هومي تحميل لوحة التحكم. تحقق من الاتصال وحاول مرة أخرى.",
   "dashboardGreetingWithoutUser": "صباح الخير",
@@ -370,10 +393,13 @@
   "dashboardMaintenanceEmptyTitle": "لا توجد صيانة مستحقة",
   "dashboardMaintenanceError": "تعذر تحميل تنبيهات الصيانة. حاول تحديث هذا القسم.",
   "dashboardMaintenanceRetry": "إعادة تحميل تنبيهات الصيانة",
+  "dashboardMaintenanceStatusOverdue": "متأخر",
+  "dashboardMaintenanceStatusUpcoming": "قادم",
   "dashboardMaintenanceTitle": "تنبيهات الصيانة",
   "dashboardMoreActions": "المزيد من الإجراءات",
   "dashboardNoActiveShoppingList": "لا توجد قائمة تسوق نشطة",
   "dashboardPantryExpiryTitle": "صلاحية المؤن",
+  "dashboardPantrySnapshot": "لقطة المؤن",
   "dashboardPlaceholderBody": "سيظهر ملخص مخزون منزلك هنا بعد مرحلة لوحة التحكم.",
   "dashboardPlaceholderTitle": "لوحة التحكم قريبًا",
   "dashboardRecentEmptyBody": "ستظهر عناصر المخزون الجديدة هنا بعد إضافتها.",
@@ -383,6 +409,7 @@
   "dashboardRecentRetry": "إعادة تحميل العناصر الحديثة",
   "dashboardRefresh": "تحديث لوحة التحكم",
   "dashboardRefreshing": "جارٍ تحديث بيانات لوحة التحكم",
+  "dashboardSeeAll": "عرض الكل",
   "dashboardRetry": "إعادة تحميل لوحة التحكم",
   "dashboardShoppingListItemsCount": "{count, plural, =0{لا توجد عناصر} =1{عنصر واحد} other{{count} عناصر}}",
   "@dashboardShoppingListItemsCount": {
@@ -395,9 +422,11 @@
   "dashboardStatsError": "تعذر تحميل إحصاءات المخزون. حاول تحديث لوحة التحكم.",
   "dashboardStatsRetry": "إعادة تحميل إحصاءات لوحة التحكم",
   "dashboardTitle": "لوحة التحكم",
+  "dashboardTopValueAssets": "الأصول الأعلى قيمة",
   "dashboardTotalItems": "إجمالي العناصر",
   "dashboardTotalValue": "القيمة الإجمالية",
   "dashboardUpcomingMaintenanceLabel": "الصيانة القادمة",
+  "dashboardWarrantyPulse": "نبض الضمان",
   "dashboardWelcomeBack": "مرحبًا بعودتك",
   "days": "أيام",
   "decreaseQuantityTooltip": "تقليل الكمية",
@@ -3429,6 +3458,7 @@
   "printingSpoolsWidgetEmpty": "لا توجد بكرات نشطة.",
   "printingSpoolsWidgetHeader": "طباعة ثلاثية الأبعاد",
   "printingSpoolsWidgetViewAll": "عرض الكل",
+  "printingSpoolsWidgetError": "فشل تحميل البكرات النشطة. انقر لإعادة المحاولة.",
   "printingSpoolUnknownFilament": "خيط غير معروف",
   "printingSpoolVolume": "الحجم (مل)",
   "printingSpoolWeight": "الوزن الإجمالي (غ)",
@@ -4428,7 +4458,9 @@
       }
     }
   },
+  "settingsSubtitle": "تكوين حسابك، والمجموعة، وتفضيلات التطبيق.",
   "settingsTitle": "الإعدادات",
+  "languageGerman": "الألمانية",
   "settingUpHoomi": "جاري إعداد هومي...",
   "setupCompleteBody": "تم إعداد أساس التطبيق. ستظهر ميزات المخزون عند إضافتها.",
   "setupCompleteTitle": "هومي جاهز",
@@ -6291,7 +6323,163 @@
   "syncDiagnosticsDaysAgo": "{count, plural, =1{قبل يوم واحد} =2{قبل يومين} few{قبل {count} أيام} many{قبل {count} يوماً} other{قبل {count} يوم}}",
   "notifierTestAction": "اختبار وسيلة الإشعار",
   "notifierIsInactive": "غير مفعّل",
-  "adminAuthEnabled": "مفعّل",
   "adminSupportIconGithub": "GitHub",
-  "adminSupportIconPaypal": "PayPal"
+  "adminSupportIconPaypal": "PayPal",
+  "adminAiSaveError": "تعذّر حفظ إعدادات الذكاء الاصطناعي.",
+  "adminAiSubtitle": "راجع خيارات الذكاء الاصطناعي وMCP التي يوفرها الخادم وعدّلها.",
+  "adminAuthActionError": "تعذّر إكمال التغيير على موفّر المصادقة.",
+  "adminAuthProviderMetadata": "{clientId} · {status}",
+  "@adminAuthProviderMetadata": {
+    "placeholders": {
+      "clientId": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "adminAuthSubtitle": "أدِر موفّري OIDC المتاحين لتسجيل الدخول إلى هذه النسخة.",
+  "adminBackToDashboard": "العودة إلى لوحة المعلومات",
+  "adminBackupActionError": "تعذّر إكمال إجراء النسخ الاحتياطي.",
+  "adminBackupFileMetadata": "{size} · {date}",
+  "@adminBackupFileMetadata": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminBackupLoadError": "تعذّر تحميل ملفات النسخ الاحتياطي.",
+  "adminBackupNoNextRun": "لا يوجد تشغيل تالٍ مجدول",
+  "adminBackupSchedulesEmptyBody": "أضف جدولاً لإنشاء النسخ الاحتياطية تلقائياً.",
+  "adminBackupSchedulesEmptyHeading": "لا توجد جداول للنسخ الاحتياطي",
+  "adminBackupSchedulesLoadError": "تعذّر تحميل جداول النسخ الاحتياطي.",
+  "adminBackupSizeMegabytes": "{value} م.ب.",
+  "@adminBackupSizeMegabytes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adminBackupSubtitle": "صدّر لقطات النسخة المحمية واستعدها وجدولها.",
+  "adminBrandingLogoReady": "سيُرفع الشعار المحدد عند الحفظ.",
+  "adminBrandingLogoSemanticLabel": "شعار النسخة الحالي",
+  "adminBrandingSaveError": "تعذّر حفظ إعدادات الهوية البصرية.",
+  "adminBrandingSubtitle": "تحكّم في الهوية العامة والروابط والشعار لهذه النسخة.",
+  "adminCollectionActionError": "تعذّر إكمال التغيير على المجموعة.",
+  "adminCollectionMetadata": "{owner} · {members}",
+  "@adminCollectionMetadata": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCollectionOwnerUnknown": "المالك غير متاح",
+  "adminCollectionsSubtitle": "راجع مجموعات النسخة وعضوياتها وعمليات حذف البيانات.",
+  "adminFileUploadUnavailable": "رفع الملفات غير متاح على هذه المنصة.",
+  "adminHelpLinksDescription": "حدّد وجهات التوثيق وبلاغات الأخطاء وطلبات الميزات.",
+  "adminInstanceFeaturesDescription": "اختر إمكانات المنتج المتاحة على مستوى النسخة.",
+  "adminInstanceLimitsDescription": "حدّد قيوداً غير سالبة للحسابات الجديدة والحالية.",
+  "adminInstanceLocalizationDescription": "حدّد العملة والمنطقة الزمنية الافتراضيتين للنسخة.",
+  "adminInstanceRegistrationDescription": "تحكّم في من يمكنه التسجيل وإجراءات حماية تسجيل الدخول المطلوبة.",
+  "adminInstanceSettingsSubtitle": "أدِر التسجيل والقيم الافتراضية والقيود وإمكانات النسخة.",
+  "adminInstanceSubscriptionsDescription": "فعّل الاشتراكات وحدّد فترة السماح للحساب.",
+  "adminLandingPageSaveError": "تعذّر حفظ الصفحة الترحيبية.",
+  "adminLandingPageSubtitle": "عدّل محتوى HTML العام الذي يظهر قبل تسجيل الدخول.",
+  "adminLinkIcon": "الأيقونة",
+  "adminMcpAccessLevelDescription": "اختر أعلى مستوى عمليات يُمنح لعملاء MCP.",
+  "adminMcpAdminOperationsDescription": "اسمح لعملاء MCP بطلب عمليات إدارة النسخة.",
+  "adminMcpConfigurationSubtitle": "تحكّم في وصول وقت التشغيل إلى خدمة MCP للنسخة.",
+  "adminMcpRuntimeDescription": "شغّل خدمة MCP للنسخة أو أوقفها.",
+  "adminMcpRuntimeSection": "خدمة MCP",
+  "adminModuleActionError": "تعذّر تغيير حالة الوحدة.",
+  "adminModulesSubtitle": "تحكّم في وحدات الخادم النشطة لهذه النسخة.",
+  "adminRemoveMemberError": "تعذّرت إزالة العضو من المجموعة.",
+  "adminRoleEditor": "محرّر",
+  "adminRoleOwner": "مالك",
+  "adminRoleViewer": "مشاهد",
+  "adminSubscriptionsSubtitle": "أدِر مستويات الاشتراك وعيّنها للمستخدمين.",
+  "adminSupportLinksDescription": "أضف وجهات الدعم العامة المعروضة في التطبيق.",
+  "adminSupportLinksEmpty": "لم تُضف أي روابط دعم.",
+  "adminSupportLinksLoadError": "تعذّر تحميل روابط الدعم.",
+  "adminSupportLinksSaveError": "تعذّر حفظ روابط الدعم.",
+  "adminSupportLinksSaved": "حُفظت روابط الدعم.",
+  "adminSupportLinksSubtitle": "أدِر وجهات المساعدة والدعم لهذه النسخة.",
+  "adminTierActionError": "تعذّر إكمال التغيير على مستوى الاشتراك.",
+  "adminTierMonthlyPrice": "{price} شهرياً",
+  "@adminTierMonthlyPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUnblockActionError": "تعذّر إكمال طلب إلغاء الحظر.",
+  "adminUnblockSubtitle": "راجع طلبات الحسابات المحظورة وسجّل قراراً.",
+  "adminUserActionError": "تعذّر إكمال التغيير على حساب المستخدم.",
+  "adminUserMetadata": "{email} · {role}",
+  "@adminUserMetadata": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUserSubscriptionActionError": "تعذّر إكمال التغيير على اشتراك المستخدم.",
+  "adminUsersSubtitle": "ابحث عن المستخدمين وأدِر وصولهم وأدوارهم في النسخة.",
+  "clearSearch": "مسح البحث",
+  "disabled": "معطّل",
+  "moreOptions": "خيارات إضافية",
+  "profileEditDescription": "حدّث اسم العرض وعنوان البريد الإلكتروني.",
+  "profileSecurityDescription": "أدِر طرق تسجيل الدخول والجلسات وأمان الحساب.",
+  "profileAccountOverviewSemantics": "حساب {name}، {email}",
+  "requiredEmailError": "أدخل عنوان بريد إلكتروني.",
+  "securityPageDescription": "أدِر طريقة تسجيل الدخول وراجع نشاط الحساب واحمِ بياناتك.",
+  "securityAuthenticationSection": "أمان تسجيل الدخول",
+  "securityActivitySection": "النشاط والحساب",
+  "securityActionError": "تعذّر على Hoomi إكمال إجراء الأمان. تحقّق من الاتصال وحاول مجددًا.",
+  "securityAuthenticatorApp": "تطبيق المصادقة",
+  "securityCopied": "تم النسخ إلى الحافظة.",
+  "securityDisableTotpTitle": "إزالة تطبيق المصادقة؟",
+  "securityDisableTotpBody": "لن تتمكن بعد ذلك من استخدام رموز المصادقة لتسجيل الدخول. تأكد من توفر طريقة تسجيل دخول أخرى.",
+  "securityDisableTotpConfirm": "إزالة تطبيق المصادقة",
+  "securityPasskeyTitle": "مفتاح المرور / WebAuthn",
+  "securityNoPasskeys": "لا توجد مفاتيح مرور مسجّلة.",
+  "securityPasskeysRegistered": "{count, plural, =0{لا توجد مفاتيح مرور مسجّلة.} =1{لديك مفتاح مرور واحد مسجّل.} =2{لديك مفتاحا مرور مسجّلان.} few{لديك {count} مفاتيح مرور مسجّلة.} many{لديك {count} مفتاح مرور مسجّلًا.} other{لديك {count} مفتاح مرور مسجّل.}}",
+  "securityPasskeyUnavailable": "إدارة مفاتيح المرور غير متاحة في هذا التطبيق حتى الآن.",
+  "securityActiveSessions": "الجلسات النشطة",
+  "securityFailedToLoadSessions": "تعذّر تحميل الجلسات",
+  "securityNoActiveSessions": "لم يتم العثور على جلسات نشطة.",
+  "securitySessionsRetry": "إعادة تحميل الجلسات",
+  "securityUnknownDevice": "جهاز غير معروف",
+  "securityThisDevice": "هذا الجهاز",
+  "securitySessionExpires": "تنتهي في {date}",
+  "securityRevoke": "إلغاء",
+  "securityRecentEvents": "أحداث الأمان الأخيرة",
+  "securityFailedToLoadEvents": "تعذّر تحميل الأحداث",
+  "securityNoRecentEvents": "لا توجد أحداث أمان حديثة.",
+  "securityEventsRetry": "إعادة تحميل الأحداث",
+  "securityEventLoginSuccess": "تسجيل دخول ناجح",
+  "securityEventUnknown": "نشاط أمني",
+  "securityDeleteAccountEmailLabel": "البريد الإلكتروني للحساب",
+  "securityDeleteAccountError": "تعذّر على Hoomi حذف حسابك. لم يتغير حسابك أو بياناتك.",
+  "securityRemoveAuthenticator": "إزالة تطبيق المصادقة",
+  "utilitiesMeterFormSectionBasicTitle": "البيانات الأساسية",
+  "utilitiesMeterFormSectionBasicDesc": "معلومات أساسية حول هذا العداد.",
+  "utilitiesMeterFormSectionIdTitle": "التعريف",
+  "utilitiesMeterFormSectionIdDesc": "تفاصيل اختيارية للتعريف بهذا العداد.",
+  "utilitiesMeterFormSectionCustomTitle": "التخصيص",
+  "utilitiesMeterFormSectionCustomDesc": "المظهر والملاحظات الشخصية."
 }

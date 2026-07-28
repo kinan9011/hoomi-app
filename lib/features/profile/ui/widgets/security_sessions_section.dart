@@ -4,8 +4,12 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/inline_error_banner.dart';
+import '../../../../core/widgets/meta_chip.dart';
+import '../../../../core/widgets/one_ui.dart';
+import '../../../../core/widgets/settings_card.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../data/security_repository.dart';
+import '../../data/security_controller.dart';
 import '../../models/security_models.dart';
 
 class SecuritySessionsSection extends ConsumerStatefulWidget {
@@ -18,16 +22,12 @@ class SecuritySessionsSection extends ConsumerStatefulWidget {
 
 class _SecuritySessionsSectionState
     extends ConsumerState<SecuritySessionsSection> {
-  bool _expanded = false;
-  Future<List<UserSession>>? _sessionsFuture;
+  bool _loaded = false;
 
   void _onExpansionChanged(bool expanded) {
-    setState(() {
-      _expanded = expanded;
-      if (expanded && _sessionsFuture == null) {
-        _sessionsFuture = ref.read(securityRepositoryProvider).fetchSessions();
-      }
-    });
+    if (!expanded || _loaded) return;
+    _loaded = true;
+    ref.read(securityControllerProvider.notifier).loadSessions();
   }
 
   Future<void> _revokeSession(UserSession session) async {
@@ -40,21 +40,21 @@ class _SecuritySessionsSectionState
         icon: Icons.logout,
         title: l10n.securityRevokeSessionTitle,
         description: l10n.securityRevokeSessionDeviceBody(
-          session.deviceLabel ?? l10n.securityUnknownDevice,
+          _deviceLabel(session, l10n),
         ),
         destructiveLabel: l10n.securityRevoke,
         keepLabel: l10n.cancel,
         onConfirm: () async {
-          await ref.read(securityRepositoryProvider).revokeSession(session.id);
+          final notifier = ref.read(securityControllerProvider.notifier);
+          await notifier.revokeSession(session.id);
           if (!mounted) return;
-          setState(() {
-            _sessionsFuture = ref
-                .read(securityRepositoryProvider)
-                .fetchSessions();
-          });
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l10n.securitySessionRevoked)));
+          final failed =
+              ref.read(securityControllerProvider).sectionError != null;
+          if (!failed) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.securitySessionRevoked)),
+            );
+          }
         },
       ),
     );
@@ -62,65 +62,68 @@ class _SecuritySessionsSectionState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    return ExpansionTile(
-      leading: const Icon(Icons.devices_outlined),
-      title: Text(
-        l10n.securityActiveSessions,
-        style: theme.textTheme.titleMedium,
-      ),
-      onExpansionChanged: _onExpansionChanged,
+    final sessions = ref.watch(
+      securityControllerProvider.select((state) => state.sessions),
+    );
+
+    return SettingsCard(
       children: [
-        if (!_expanded)
-          const SizedBox.shrink()
-        else
-          FutureBuilder<List<UserSession>>(
-            future: _sessionsFuture,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Padding(
-                  padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: Center(child: CircularProgressIndicator()),
-                );
-              }
-              if (snapshot.hasError) {
-                return Padding(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  child: Text(
-                    l10n.securityFailedToLoadSessions,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.error,
-                    ),
-                  ),
-                );
-              }
-              final sessions = snapshot.data ?? [];
-              if (sessions.isEmpty) {
-                return Padding(
-                  padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: Center(child: Text(l10n.securityNoActiveSessions)),
-                );
-              }
-              return Column(
-                children: sessions
-                    .map(
-                      (s) => _SessionTile(
-                        session: s,
-                        onRevoke: () => _revokeSession(s),
-                      ),
-                    )
-                    .toList(),
-              );
-            },
+        ExpansionTile(
+          leading: const Icon(Icons.devices_outlined),
+          title: Text(
+            l10n.securityActiveSessions,
+            style: HoomiOneUi.mainList(context)?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
+          onExpansionChanged: _onExpansionChanged,
+          children: [
+            sessions.when(
+              loading: () => const _SectionProgress(),
+              error: (_, _) => Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: HoomiInlineErrorBanner(
+                  message: l10n.securityFailedToLoadSessions,
+                  retryLabel: l10n.securitySessionsRetry,
+                  onRetry: () => ref
+                      .read(securityControllerProvider.notifier)
+                      .loadSessions(),
+                ),
+              ),
+              data: (items) {
+                if (!_loaded) return const SizedBox.shrink();
+                if (items.isEmpty) {
+                  return _SectionMessage(
+                    icon: Icons.devices_other_outlined,
+                    message: l10n.securityNoActiveSessions,
+                  );
+                }
+                return Column(
+                  children: [
+                    for (final session in items)
+                      _SessionTile(
+                        key: ValueKey(session.id),
+                        session: session,
+                        onRevoke: () => _revokeSession(session),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
       ],
     );
   }
 }
 
 class _SessionTile extends StatelessWidget {
-  const _SessionTile({required this.session, required this.onRevoke});
+  const _SessionTile({
+    super.key,
+    required this.session,
+    required this.onRevoke,
+  });
 
   final UserSession session;
   final VoidCallback onRevoke;
@@ -129,21 +132,30 @@ class _SessionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final label = session.deviceLabel ?? l10n.securityUnknownDevice;
-    final expires = session.expiresAt != null
-        ? l10n.securitySessionExpires(_formatDate(context, session.expiresAt!))
-        : session.ipAddress.isNotEmpty
-        ? session.ipAddress
-        : '';
+    final metadata = <String>[
+      if (session.ipAddress.isNotEmpty) session.ipAddress,
+      if (session.expiresAt != null)
+        l10n.securitySessionExpires(_formatDate(context, session.expiresAt!)),
+    ];
 
     return ListTile(
-      leading: const Icon(Icons.phone_android_outlined),
-      title: Text(label, style: theme.textTheme.bodyMedium),
-      subtitle: expires.isNotEmpty ? Text(expires) : null,
+      contentPadding: const EdgeInsetsDirectional.only(
+        start: HoomiSpacing.md,
+        end: HoomiSpacing.xs,
+      ),
+      leading: Icon(
+        session.isCurrent ? Icons.phone_android : Icons.devices_other,
+        color: session.isCurrent ? theme.colorScheme.primary : null,
+      ),
+      title: Text(
+        _deviceLabel(session, l10n),
+        style: theme.textTheme.bodyMedium,
+      ),
+      subtitle: metadata.isEmpty ? null : Text(metadata.join(' · ')),
       trailing: session.isCurrent
-          ? Chip(
-              label: Text(l10n.securityThisDevice),
-              visualDensity: VisualDensity.compact,
+          ? HoomiStatusPill(
+              label: l10n.securityThisDevice,
+              color: theme.colorScheme.primary,
             )
           : IconButton(
               icon: Icon(Icons.logout, color: theme.colorScheme.error),
@@ -153,7 +165,48 @@ class _SessionTile extends StatelessWidget {
     );
   }
 
-  String _formatDate(BuildContext context, DateTime dt) => DateFormat.yMMMd(
-    Localizations.localeOf(context).toLanguageTag(),
-  ).format(dt);
+  String _formatDate(BuildContext context, DateTime date) => DateFormat.yMMMd(
+        Localizations.localeOf(context).toLanguageTag(),
+      ).format(date);
+}
+
+String _deviceLabel(UserSession session, AppLocalizations l10n) {
+  final device = session.deviceLabel?.trim();
+  if (device != null && device.isNotEmpty) return device;
+  final agent = session.userAgent.trim();
+  if (agent.isNotEmpty) return agent;
+  return l10n.securityUnknownDevice;
+}
+
+class _SectionProgress extends StatelessWidget {
+  const _SectionProgress();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.all(HoomiSpacing.lg),
+      child: Center(child: CircularProgressIndicator()),
+    );
+  }
+}
+
+class _SectionMessage extends StatelessWidget {
+  const _SectionMessage({required this.icon, required this.message});
+
+  final IconData icon;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(HoomiSpacing.lg),
+      child: Column(
+        children: [
+          Icon(icon, color: Theme.of(context).colorScheme.onSurfaceVariant),
+          const SizedBox(height: HoomiSpacing.sm),
+          Text(message, textAlign: TextAlign.center),
+        ],
+      ),
+    );
+  }
 }

@@ -11,7 +11,9 @@ import '../models/expenses_models.dart';
 
 /// Form screen for per-group display format preferences.
 class ExpensesFormatPreferencesScreen extends ConsumerStatefulWidget {
-  const ExpensesFormatPreferencesScreen({super.key});
+  const ExpensesFormatPreferencesScreen({super.key, this.showAppBar = true});
+
+  final bool showAppBar;
 
   @override
   ConsumerState<ExpensesFormatPreferencesScreen> createState() =>
@@ -45,19 +47,22 @@ class _ExpensesFormatPreferencesScreenState
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.expensesFormatTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.save_outlined),
-            onPressed:
-                prefs == null || state.status == FormatPreferencesStatus.saving
-                ? null
-                : () => _save(context, controller),
-          ),
-        ],
-      ),
+      appBar: widget.showAppBar
+          ? AppBar(
+              title: Text(l10n.expensesFormatTitle),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.save_outlined),
+                  onPressed:
+                      prefs == null || state.status == FormatPreferencesStatus.saving
+                      ? null
+                      : () => _save(context, controller),
+                ),
+              ],
+            )
+          : null,
       body: SafeArea(
+        top: !widget.showAppBar,
         child: _body(context, state, prefs, colors, l10n, controller),
       ),
     );

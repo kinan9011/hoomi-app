@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/budget_form_controller.dart';
 import '../data/budget_list_controller.dart';
@@ -11,9 +11,10 @@ import '../models/expenses_models.dart';
 
 /// Budget create / edit form screen.
 class ExpensesBudgetFormScreen extends ConsumerStatefulWidget {
-  const ExpensesBudgetFormScreen({super.key, this.budgetId});
+  const ExpensesBudgetFormScreen({super.key, this.budgetId, this.showAppBar = true});
 
   final String? budgetId;
+  final bool showAppBar;
 
   @override
   ConsumerState<ExpensesBudgetFormScreen> createState() =>
@@ -155,102 +156,119 @@ class _ExpensesBudgetFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          _isEdit ? l10n.expensesBudgetEditTitle : l10n.expensesBudgetAddTitle,
-        ),
+      appBar: widget.showAppBar
+          ? AppBar(
+              title: Text(
+                _isEdit ? l10n.expensesBudgetEditTitle : l10n.expensesBudgetAddTitle,
+              ),
+            )
+          : null,
+      bottomNavigationBar: HoomiOneUiSubmitBar(
+        isSubmitting: _submitting,
+        submitLabel: l10n.expensesBudgetSave,
+        cancelLabel: l10n.expensesBudgetDeleteCancel, // using as general cancel
+        onCancel: () => context.pop(),
+        onSubmit: _submit,
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-            ).copyWith(top: HoomiSpacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                TextFormField(
-                  controller: _nameController,
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesBudgetNameLabel,
-                    errorText: _nameError,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _amountController,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesBudgetAmountLabel,
-                    errorText: _amountError,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _currencyController,
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesBudgetCurrencyLabel,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _periodStartController,
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesBudgetPeriodStartLabel,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextFormField(
-                  controller: _periodEndController,
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesBudgetPeriodEndLabel,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                DropdownButtonFormField<RepeatCycle>(
-                  initialValue: _repeatCycle,
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesBudgetRepeatCycleLabel,
-                  ),
-                  items: RepeatCycle.values
-                      .map(
-                        (c) => DropdownMenuItem<RepeatCycle>(
-                          value: c,
-                          child: Text(c.wireValue),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (v) =>
-                      setState(() => _repeatCycle = v ?? RepeatCycle.monthly),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.expensesBudgetRolloverLabel),
-                  value: _rollover,
-                  onChanged: (v) => setState(() => _rollover = v),
-                ),
-                const SizedBox(height: HoomiSpacing.xl),
-                FilledButton(
-                  onPressed: _submitting ? null : _submit,
-                  child: _submitting
-                      ? SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: colors.accentInk,
+        child: HoomiOneUiResponsiveContent(
+          maxWidth: HoomiOneUi.formMaxContentWidth,
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiSpacing.md,
+                vertical: HoomiSpacing.lg,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  HoomiOneUiFormSection(
+                    title: l10n.expensesBudgetTitle, // or 'Name & Amount' if there was a key
+                    description: '',
+                    child: Column(
+                      children: [
+                        TextFormField(
+                          controller: _nameController,
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesBudgetNameLabel,
+                            errorText: _nameError,
                           ),
-                        )
-                      : Text(l10n.expensesBudgetSave),
-                ),
-                const SizedBox(height: HoomiSpacing.xl2),
-              ],
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        TextFormField(
+                          controller: _amountController,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesBudgetAmountLabel,
+                            errorText: _amountError,
+                          ),
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        TextFormField(
+                          controller: _currencyController,
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesBudgetCurrencyLabel,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.xl),
+                  HoomiOneUiFormSection(
+                    title: l10n.expensesBudgetPeriodStartLabel, // Placeholder for period
+                    description: '',
+                    child: Column(
+                      children: [
+                        TextFormField(
+                          controller: _periodStartController,
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesBudgetPeriodStartLabel,
+                          ),
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        TextFormField(
+                          controller: _periodEndController,
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesBudgetPeriodEndLabel,
+                          ),
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        DropdownButtonFormField<RepeatCycle>(
+                          initialValue: _repeatCycle,
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesBudgetRepeatCycleLabel,
+                          ),
+                          items: RepeatCycle.values
+                              .map(
+                                (c) => DropdownMenuItem<RepeatCycle>(
+                                  value: c,
+                                  child: Text(c.wireValue),
+                                ),
+                              )
+                              .toList(),
+                          onChanged: (v) =>
+                              setState(() => _repeatCycle = v ?? RepeatCycle.monthly),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.xl),
+                  HoomiOneUiFormSection(
+                    title: 'Options', // Doesn't have translation based on previous code
+                    description: '',
+                    child: SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(l10n.expensesBudgetRolloverLabel),
+                      value: _rollover,
+                      onChanged: (v) => setState(() => _rollover = v),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -18,14 +19,22 @@ class TierListTile extends ConsumerWidget {
     final colorScheme = theme.colorScheme;
     final hoomiColors = theme.extension<HoomiColors>();
     final l10n = AppLocalizations.of(context)!;
-    final isDeleting =
-        ref.watch(subscriptionTiersControllerProvider).deletingId == tier.id;
+    final isDeleting = ref.watch(
+      subscriptionTiersControllerProvider.select(
+        (state) => state.deletingId == tier.id,
+      ),
+    );
+    final price = NumberFormat.currency(
+      locale: l10n.localeName,
+      symbol: r'$',
+      decimalDigits: 2,
+    ).format(tier.price);
 
     return ListTile(
       leading: Icon(Icons.layers_outlined, color: colorScheme.primary),
       title: Text(tier.name, style: theme.textTheme.bodyLarge),
       subtitle: Text(
-        '\$${tier.price.toStringAsFixed(2)}/mo',
+        l10n.adminTierMonthlyPrice(price),
         style: theme.textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurfaceVariant,
         ),
@@ -38,6 +47,7 @@ class TierListTile extends ConsumerWidget {
               child: CircularProgressIndicator(strokeWidth: 2),
             )
           : PopupMenuButton<String>(
+              tooltip: l10n.moreOptions,
               icon: const Icon(Icons.more_vert),
               onSelected: (value) => _onAction(
                 context,

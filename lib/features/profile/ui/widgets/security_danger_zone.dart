@@ -1,45 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/one_ui.dart';
 import '../../../../core/widgets/settings_card.dart';
 import '../../../../core/widgets/settings_tile.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/profile_controller.dart';
 import '../../data/security_controller.dart';
 
-class SecurityDangerZone extends ConsumerStatefulWidget {
+class SecurityDangerZone extends ConsumerWidget {
   const SecurityDangerZone({super.key});
 
   @override
-  ConsumerState<SecurityDangerZone> createState() => _SecurityDangerZoneState();
-}
-
-class _SecurityDangerZoneState extends ConsumerState<SecurityDangerZone> {
-  final _emailController = TextEditingController();
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final profileState = ref.watch(profileControllerProvider);
-    final securityState = ref.watch(securityControllerProvider);
-
-    final userEmail = profileState.valueOrNull?.email ?? '';
+    final userEmail = ref.watch(
+      profileControllerProvider.select(
+        (state) => state.valueOrNull?.email ?? '',
+      ),
+    );
+    final isDeleting = ref.watch(
+      securityControllerProvider.select((state) => state.isDeleting),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
           l10n.securityDangerZone,
-          style: theme.textTheme.titleMedium?.copyWith(
+          style: HoomiOneUi.title(context)?.copyWith(
             color: theme.colorScheme.error,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const SizedBox(height: HoomiSpacing.sm),
@@ -50,87 +44,200 @@ class _SecurityDangerZoneState extends ConsumerState<SecurityDangerZone> {
               title: l10n.securityDeleteAccount,
               subtitle: l10n.securityDeleteAccountBody,
               isDestructive: true,
-              onTap: securityState.isDeleting
+              onTap: isDeleting || userEmail.isEmpty
                   ? null
-                  : () => _showDeleteDialog(context, l10n, theme, userEmail),
+                  : () => showModalBottomSheet<void>(
+                        context: context,
+                        isScrollControlled: true,
+                        useSafeArea: true,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(HoomiOneUi.focusBlockRadius),
+                          ),
+                        ),
+                        builder: (_) =>
+                            _DeleteAccountSheet(userEmail: userEmail),
+                      ),
             ),
           ],
         ),
       ],
     );
   }
+}
 
-  void _showDeleteDialog(
-    BuildContext context,
-    AppLocalizations l10n,
-    ThemeData theme,
-    String userEmail,
-  ) {
-    _emailController.clear();
+class _DeleteAccountSheet extends ConsumerStatefulWidget {
+  const _DeleteAccountSheet({required this.userEmail});
 
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        return StatefulBuilder(
-          builder: (ctx, setDialogState) {
-            final securityState = ref.watch(securityControllerProvider);
-            final emailMatches = _emailController.text == userEmail;
+  final String userEmail;
 
-            return AlertDialog(
-              title: Text(l10n.securityDeleteAccountTitle),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(l10n.securityDeleteAccountBody),
-                  const SizedBox(height: HoomiSpacing.md),
-                  Text(l10n.securityDeleteAccountConfirmLabel),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  TextField(
-                    controller: _emailController,
-                    decoration: InputDecoration(
-                      hintText: l10n.securityDeleteAccountConfirmHint,
-                    ),
-                    onChanged: (_) => setDialogState(() {}),
-                  ),
-                ],
+  @override
+  ConsumerState<_DeleteAccountSheet> createState() => _DeleteAccountSheetState();
+}
+
+class _DeleteAccountSheetState extends ConsumerState<_DeleteAccountSheet> {
+  final _emailController = TextEditingController();
+  bool _showError = false;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _deleteAccount() async {
+    setState(() => _showError = false);
+    await ref.read(securityControllerProvider.notifier).deleteAccount();
+    if (!mounted) return;
+    final failed = ref.read(securityControllerProvider).sectionError != null;
+    if (failed) {
+      setState(() => _showError = true);
+    } else {
+      Navigator.of(context).pop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final isDeleting = ref.watch(
+      securityControllerProvider.select((state) => state.isDeleting),
+    );
+    final emailMatches = _emailController.text.trim() == widget.userEmail;
+
+    return Padding(
+      padding: EdgeInsets.only(
+        left: HoomiOneUi.minimumSideMargin,
+        right: HoomiOneUi.minimumSideMargin,
+        top: HoomiOneUi.sectionSpacing,
+        bottom: HoomiOneUi.sectionSpacing +
+            MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Drag handle
+          Center(
+            child: Container(
+              width: 32,
+              height: 4,
+              margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
+              decoration: BoxDecoration(
+                color: colors.outlineVariant,
+                borderRadius: BorderRadius.circular(2),
               ),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    _emailController.clear();
-                    Navigator.of(ctx).pop();
-                  },
+            ),
+          ),
+
+          // Danger icon header
+          Center(
+            child: Container(
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(
+                color: colors.danger.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Icon(Icons.delete_forever, size: 28, color: colors.danger),
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+
+          // Title
+          Text(
+            l10n.securityDeleteAccountTitle,
+            style: theme.textTheme.titleLarge?.copyWith(
+              color: colors.ink,
+              fontWeight: FontWeight.w600,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+
+          // Description
+          Text(
+            l10n.securityDeleteAccountBody,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: colors.inkSoft,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: HoomiSpacing.lg),
+
+          // Instructions
+          Text(
+            l10n.securityDeleteAccountConfirmLabel,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: colors.inkMuted,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+
+          // Email Input
+          TextField(
+            controller: _emailController,
+            enabled: !isDeleting,
+            keyboardType: TextInputType.emailAddress,
+            autofillHints: const [AutofillHints.email],
+            decoration: InputDecoration(
+              labelText: l10n.securityDeleteAccountEmailLabel,
+              hintText: l10n.securityDeleteAccountConfirmHint,
+            ),
+            onChanged: (_) => setState(() {}),
+            onSubmitted: (_) {
+              if (emailMatches && !isDeleting) _deleteAccount();
+            },
+          ),
+
+          if (_showError) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                l10n.securityDeleteAccountError,
+                style: TextStyle(color: colors.danger, fontSize: 13),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
+          const SizedBox(height: HoomiSpacing.lg),
+
+          // Bottom Sheet Actions
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: isDeleting ? null : () => Navigator.of(context).pop(),
                   child: Text(l10n.cancel),
                 ),
-                FilledButton(
+              ),
+              const SizedBox(width: HoomiSpacing.md),
+              Expanded(
+                child: FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: theme.colorScheme.error,
+                    backgroundColor: colors.danger,
+                    foregroundColor: colors.accentInk,
                   ),
-                  onPressed: (emailMatches && !securityState.isDeleting)
-                      ? () async {
-                          Navigator.of(ctx).pop();
-                          await ref
-                              .read(securityControllerProvider.notifier)
-                              .deleteAccount();
-                          // GoRouter listens to authControllerProvider;
-                          // redirect to /login fires automatically.
-                        }
-                      : null,
-                  child: securityState.isDeleting
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                  onPressed: emailMatches && !isDeleting ? _deleteAccount : null,
+                  child: isDeleting
+                      ? SizedBox.square(
+                          dimension: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: colors.accentInk,
+                          ),
                         )
                       : Text(l10n.securityDeleteAccountConfirm),
                 ),
-              ],
-            );
-          },
-        );
-      },
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/explorers_list_controller.dart';
 import '../models/expenses_models.dart';
@@ -12,9 +13,10 @@ import '../models/expenses_models.dart';
 /// Create / edit a saved explorer (analysis config).
 /// Phase 109 — UI-12.
 class ExpensesExplorerFormScreen extends ConsumerStatefulWidget {
-  const ExpensesExplorerFormScreen({super.key, this.explorerId});
+  const ExpensesExplorerFormScreen({super.key, this.explorerId, this.showAppBar = true});
 
   final String? explorerId;
+  final bool showAppBar;
 
   @override
   ConsumerState<ExpensesExplorerFormScreen> createState() =>
@@ -69,9 +71,6 @@ class _ExpensesExplorerFormScreenState
           break;
         }
       }
-      // ponytail: fall back to a state-machine load if the list doesn't have
-      // this explorer yet (e.g. opened via a deep link). Avoids a fresh
-      // fetch when the list is already in memory.
       if (found == null) {
         await ref.read(explorersListControllerProvider.notifier).load();
         found = ref
@@ -162,21 +161,45 @@ class _ExpensesExplorerFormScreenState
 
   Future<void> _delete() async {
     final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    final confirmed = await showModalBottomSheet<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.expensesExplorerDeleteConfirmTitle),
-        content: Text(l10n.expensesExplorerDeleteConfirmBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(l10n.expensesExplorerCancel),
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.lg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.expensesExplorerDeleteConfirmTitle,
+                style: Theme.of(ctx).textTheme.titleLarge,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              Text(
+                l10n.expensesExplorerDeleteConfirmBody,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: HoomiSpacing.xl),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: colors.danger,
+                  foregroundColor: colors.surface,
+                ),
+                onPressed: () => Navigator.of(ctx).pop(true),
+                child: Text(l10n.expensesExplorerDeleteCta),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              OutlinedButton(
+                onPressed: () => Navigator.of(ctx).pop(false),
+                child: Text(l10n.expensesExplorerCancel),
+              ),
+            ],
           ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(l10n.expensesExplorerDeleteCta),
-          ),
-        ],
+        ),
       ),
     );
     if (confirmed != true || !mounted) return;
@@ -240,155 +263,177 @@ class _ExpensesExplorerFormScreenState
           if (_isEdit)
             IconButton(
               tooltip: l10n.expensesExplorerDeleteCta,
-              icon: const Icon(Icons.delete_outline),
+              icon: Icon(Icons.delete_outline, color: colors.danger),
               onPressed: _deleting ? null : _delete,
             ),
         ],
       ),
+      bottomNavigationBar: HoomiOneUiSubmitBar(
+        isSubmitting: _saving,
+        submitLabel: l10n.expensesExplorerSave,
+        cancelLabel: l10n.expensesExplorerCancel,
+        onCancel: () => context.pop(),
+        onSubmit: _saving ? null : _save,
+      ),
       body: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: ListView(
-            padding: const EdgeInsets.all(HoomiSpacing.lg),
-            children: [
-              TextFormField(
-                controller: _nameController,
-                decoration: InputDecoration(
-                  labelText: l10n.expensesExplorerNameLabel,
-                  border: const OutlineInputBorder(),
-                ),
-                validator: (v) => (v == null || v.trim().isEmpty) ? '!' : null,
+        child: HoomiOneUiResponsiveContent(
+          child: Form(
+            key: _formKey,
+            child: ListView(
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiOneUi.minimumSideMargin,
+                vertical: HoomiSpacing.md,
               ),
-              const SizedBox(height: HoomiSpacing.lg),
-              DropdownButtonFormField<ExplorerChartType>(
-                initialValue: _chartType,
-                decoration: InputDecoration(
-                  labelText: l10n.expensesExplorerChartTypeLabel,
-                  border: const OutlineInputBorder(),
-                ),
-                items: [
-                  DropdownMenuItem(
-                    value: ExplorerChartType.category,
-                    child: Text(l10n.expensesExplorerChartTypeCategory),
-                  ),
-                  DropdownMenuItem(
-                    value: ExplorerChartType.trend,
-                    child: Text(l10n.expensesExplorerChartTypeTrend),
-                  ),
-                  DropdownMenuItem(
-                    value: ExplorerChartType.asset,
-                    child: Text(l10n.expensesExplorerChartTypeAsset),
-                  ),
-                  DropdownMenuItem(
-                    value: ExplorerChartType.sankey,
-                    child: Text(l10n.expensesExplorerChartTypeSankey),
-                  ),
-                  DropdownMenuItem(
-                    value: ExplorerChartType.heatmap,
-                    child: Text(l10n.expensesExplorerChartTypeHeatmap),
-                  ),
-                ],
-                onChanged: (v) => setState(() => _chartType = v ?? _chartType),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              TextFormField(
-                controller: _descriptionController,
-                decoration: InputDecoration(
-                  labelText: l10n.expensesExplorerDescriptionLabel,
-                  border: const OutlineInputBorder(),
-                ),
-                maxLines: 2,
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              TextFormField(
-                controller: _displayOrderController,
-                decoration: InputDecoration(
-                  labelText: l10n.expensesExplorerDisplayOrderLabel,
-                  border: const OutlineInputBorder(),
-                ),
-                keyboardType: TextInputType.number,
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              DropdownButtonFormField<TransactionType?>(
-                initialValue: _type,
-                decoration: InputDecoration(
-                  labelText: l10n.expensesExplorerTypeLabel,
-                  border: const OutlineInputBorder(),
-                ),
-                items: [
-                  DropdownMenuItem(
-                    value: null,
-                    child: Text(l10n.expensesStatisticsTypeAll),
-                  ),
-                  DropdownMenuItem(
-                    value: TransactionType.expense,
-                    child: Text(l10n.expensesStatisticsTypeExpense),
-                  ),
-                  DropdownMenuItem(
-                    value: TransactionType.income,
-                    child: Text(l10n.expensesStatisticsTypeIncome),
-                  ),
-                  DropdownMenuItem(
-                    value: TransactionType.transfer,
-                    child: Text(l10n.expensesStatisticsTypeTransfer),
-                  ),
-                ],
-                onChanged: (v) => setState(() => _type = v),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => _pickDate(start: true),
-                      child: Text(
-                        _startTime == null
-                            ? l10n.expensesExplorerStartTimeLabel
-                            : '${l10n.expensesExplorerStartTimeLabel}: '
-                                  '${_startTime!.year}-${_startTime!.month.toString().padLeft(2, '0')}-${_startTime!.day.toString().padLeft(2, '0')}',
-                      ),
+              children: [
+                HoomiOneUiFormSection(
+                  title: l10n.expensesExplorerFormCreateTitle,
+                  description: '', // Optional description
+                  child: HoomiOneUiInteractionBlock(
+                    child: Column(
+                      children: [
+                        TextFormField(
+                          controller: _nameController,
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesExplorerNameLabel,
+                            border: const OutlineInputBorder(),
+                          ),
+                          validator: (v) =>
+                              (v == null || v.trim().isEmpty) ? '!' : null,
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        TextFormField(
+                          controller: _descriptionController,
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesExplorerDescriptionLabel,
+                            border: const OutlineInputBorder(),
+                          ),
+                          maxLines: 2,
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        DropdownButtonFormField<ExplorerChartType>(
+                          initialValue: _chartType,
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesExplorerChartTypeLabel,
+                            border: const OutlineInputBorder(),
+                          ),
+                          items: [
+                            DropdownMenuItem(
+                              value: ExplorerChartType.category,
+                              child: Text(l10n.expensesExplorerChartTypeCategory),
+                            ),
+                            DropdownMenuItem(
+                              value: ExplorerChartType.trend,
+                              child: Text(l10n.expensesExplorerChartTypeTrend),
+                            ),
+                            DropdownMenuItem(
+                              value: ExplorerChartType.asset,
+                              child: Text(l10n.expensesExplorerChartTypeAsset),
+                            ),
+                            DropdownMenuItem(
+                              value: ExplorerChartType.sankey,
+                              child: Text(l10n.expensesExplorerChartTypeSankey),
+                            ),
+                            DropdownMenuItem(
+                              value: ExplorerChartType.heatmap,
+                              child: Text(l10n.expensesExplorerChartTypeHeatmap),
+                            ),
+                          ],
+                          onChanged: (v) => setState(() => _chartType = v ?? _chartType),
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        DropdownButtonFormField<TransactionType?>(
+                          initialValue: _type,
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesExplorerTypeLabel,
+                            border: const OutlineInputBorder(),
+                          ),
+                          items: [
+                            DropdownMenuItem(
+                              value: null,
+                              child: Text(l10n.expensesStatisticsTypeAll),
+                            ),
+                            DropdownMenuItem(
+                              value: TransactionType.expense,
+                              child: Text(l10n.expensesStatisticsTypeExpense),
+                            ),
+                            DropdownMenuItem(
+                              value: TransactionType.income,
+                              child: Text(l10n.expensesStatisticsTypeIncome),
+                            ),
+                            DropdownMenuItem(
+                              value: TransactionType.transfer,
+                              child: Text(l10n.expensesStatisticsTypeTransfer),
+                            ),
+                          ],
+                          onChanged: (v) => setState(() => _type = v),
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton(
+                                onPressed: () => _pickDate(start: true),
+                                child: Text(
+                                  _startTime == null
+                                      ? l10n.expensesExplorerStartTimeLabel
+                                      : '${l10n.expensesExplorerStartTimeLabel}: '
+                                            '${_startTime!.year}-${_startTime!.month.toString().padLeft(2, '0')}-${_startTime!.day.toString().padLeft(2, '0')}',
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: HoomiSpacing.md),
+                            Expanded(
+                              child: OutlinedButton(
+                                onPressed: () => _pickDate(start: false),
+                                child: Text(
+                                  _endTime == null
+                                      ? l10n.expensesExplorerEndTimeLabel
+                                      : '${l10n.expensesExplorerEndTimeLabel}: '
+                                            '${_endTime!.year}-${_endTime!.month.toString().padLeft(2, '0')}-${_endTime!.day.toString().padLeft(2, '0')}',
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: HoomiSpacing.md),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => _pickDate(start: false),
-                      child: Text(
-                        _endTime == null
-                            ? l10n.expensesExplorerEndTimeLabel
-                            : '${l10n.expensesExplorerEndTimeLabel}: '
-                                  '${_endTime!.year}-${_endTime!.month.toString().padLeft(2, '0')}-${_endTime!.day.toString().padLeft(2, '0')}',
-                      ),
+                ),
+                HoomiOneUiFormSection(
+                  title: 'Settings',
+                  description: '', // Optional description
+                  child: HoomiOneUiInteractionBlock(
+                    child: Column(
+                      children: [
+                        TextFormField(
+                          controller: _displayOrderController,
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesExplorerDisplayOrderLabel,
+                            border: const OutlineInputBorder(),
+                          ),
+                          keyboardType: TextInputType.number,
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        SwitchListTile(
+                          title: Text(l10n.expensesExplorerFavoriteLabel),
+                          value: _isFavorite,
+                          onChanged: (v) => setState(() => _isFavorite = v),
+                          contentPadding: EdgeInsets.zero,
+                        ),
+                        SwitchListTile(
+                          title: Text(l10n.expensesExplorerPinnedLabel),
+                          value: _isPinned,
+                          onChanged: (v) => setState(() => _isPinned = v),
+                          contentPadding: EdgeInsets.zero,
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              SwitchListTile(
-                title: Text(l10n.expensesExplorerFavoriteLabel),
-                value: _isFavorite,
-                onChanged: (v) => setState(() => _isFavorite = v),
-                contentPadding: EdgeInsets.zero,
-              ),
-              SwitchListTile(
-                title: Text(l10n.expensesExplorerPinnedLabel),
-                value: _isPinned,
-                onChanged: (v) => setState(() => _isPinned = v),
-                contentPadding: EdgeInsets.zero,
-              ),
-              const SizedBox(height: HoomiSpacing.xl),
-              FilledButton(
-                onPressed: _saving ? null : _save,
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.accent,
-                  foregroundColor: colors.accentInk,
-                  padding: const EdgeInsets.symmetric(
-                    vertical: HoomiSpacing.md,
-                  ),
                 ),
-                child: Text(l10n.expensesExplorerSave),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

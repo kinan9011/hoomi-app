@@ -4,8 +4,10 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/exchange_rate_history_controller.dart';
 import '../data/exchange_rates_list_controller.dart';
@@ -15,7 +17,9 @@ import 'expenses_exchange_rate_set_dialog.dart';
 
 /// List, refresh, and per-pair history of exchange rates. Phase 105 — UI-08.
 class ExpensesExchangeRatesScreen extends ConsumerStatefulWidget {
-  const ExpensesExchangeRatesScreen({super.key});
+  const ExpensesExchangeRatesScreen({super.key, this.showAppBar = false});
+
+  final bool showAppBar;
 
   @override
   ConsumerState<ExpensesExchangeRatesScreen> createState() =>
@@ -127,16 +131,18 @@ class _ExpensesExchangeRatesScreenState
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.expensesExchangeRatesTitle),
-        actions: [
-          IconButton(
-            tooltip: l10n.expensesExchangeRateRefreshCta,
-            icon: Icon(Icons.refresh, color: colors.accent),
-            onPressed: _onRefresh,
-          ),
-        ],
-      ),
+      appBar: widget.showAppBar
+          ? AppBar(
+              title: Text(l10n.expensesExchangeRatesTitle),
+              actions: [
+                IconButton(
+                  tooltip: l10n.expensesExchangeRateRefreshCta,
+                  icon: Icon(Icons.refresh, color: colors.accent),
+                  onPressed: _onRefresh,
+                ),
+              ],
+            )
+          : null,
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.expensesExchangeRateSetCta,
         backgroundColor: colors.accent,
@@ -155,7 +161,7 @@ class _ExpensesExchangeRatesScreenState
         },
         child: const Icon(Icons.add),
       ),
-      body: SafeArea(child: body),
+      body: SafeArea(top: !widget.showAppBar, child: body),
     );
   }
 }
@@ -168,37 +174,10 @@ class _ExchangeRatesEmptyState extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.swap_horiz, size: 64, color: colors.inkMuted),
-            const SizedBox(height: HoomiSpacing.lg),
-            Text(
-              l10n.expensesExchangeRatesEmpty,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.expensesExchangeRatesEmptyBody,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: colors.inkMuted,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
+    return EmptyStateView(
+      icon: Icons.swap_horiz,
+      title: l10n.expensesExchangeRatesEmpty,
+      subtitle: l10n.expensesExchangeRatesEmptyBody,
     );
   }
 }
@@ -336,75 +315,69 @@ class _HistoryCard extends ConsumerWidget {
     );
     final state = ref.watch(exchangeRateHistoryControllerProvider(query));
 
-    return Card(
-      margin: const EdgeInsets.all(HoomiSpacing.md),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.sm,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '${l10n.expensesExchangeRateHistoryTitle} · $from → $to',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: colors.ink,
-                    ),
+    return HoomiOneUiFocusBlock(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${l10n.expensesExchangeRateHistoryTitle} · $from → $to',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
                   ),
                 ),
-                _RangeChip(
-                  label: l10n.expensesExchangeRateRangeChip24H,
-                  selected: range == ExchangeRateHistoryRange.h24,
-                  onTap: () => onRangeChanged(ExchangeRateHistoryRange.h24),
-                ),
-                _RangeChip(
-                  label: l10n.expensesExchangeRateRangeChip7D,
-                  selected: range == ExchangeRateHistoryRange.d7,
-                  onTap: () => onRangeChanged(ExchangeRateHistoryRange.d7),
-                ),
-                _RangeChip(
-                  label: l10n.expensesExchangeRateRangeChip30D,
-                  selected: range == ExchangeRateHistoryRange.d30,
-                  onTap: () => onRangeChanged(ExchangeRateHistoryRange.d30),
-                ),
-                _RangeChip(
-                  label: l10n.expensesExchangeRateRangeChip90D,
-                  selected: range == ExchangeRateHistoryRange.d90,
-                  onTap: () => onRangeChanged(ExchangeRateHistoryRange.d90),
-                ),
-                _RangeChip(
-                  label: l10n.expensesExchangeRateRangeChip1Y,
-                  selected: range == ExchangeRateHistoryRange.y1,
-                  onTap: () => onRangeChanged(ExchangeRateHistoryRange.y1),
-                ),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            SizedBox(
-              height: 220,
-              child: switch (state.status) {
-                ExchangeRateHistoryStatus.initial ||
-                ExchangeRateHistoryStatus.loading => const LoadingView(),
-                ExchangeRateHistoryStatus.error => ErrorView(
-                  message: l10n.expensesExchangeRateLoadError,
-                  onRetry: () => ref
-                      .read(
-                        exchangeRateHistoryControllerProvider(query).notifier,
-                      )
-                      .load(),
-                ),
-                ExchangeRateHistoryStatus.loaded =>
-                  ExpensesExchangeRateHistoryChart(history: state.history),
-              },
-            ),
-          ],
-        ),
+              ),
+              _RangeChip(
+                label: l10n.expensesExchangeRateRangeChip24H,
+                selected: range == ExchangeRateHistoryRange.h24,
+                onTap: () => onRangeChanged(ExchangeRateHistoryRange.h24),
+              ),
+              _RangeChip(
+                label: l10n.expensesExchangeRateRangeChip7D,
+                selected: range == ExchangeRateHistoryRange.d7,
+                onTap: () => onRangeChanged(ExchangeRateHistoryRange.d7),
+              ),
+              _RangeChip(
+                label: l10n.expensesExchangeRateRangeChip30D,
+                selected: range == ExchangeRateHistoryRange.d30,
+                onTap: () => onRangeChanged(ExchangeRateHistoryRange.d30),
+              ),
+              _RangeChip(
+                label: l10n.expensesExchangeRateRangeChip90D,
+                selected: range == ExchangeRateHistoryRange.d90,
+                onTap: () => onRangeChanged(ExchangeRateHistoryRange.d90),
+              ),
+              _RangeChip(
+                label: l10n.expensesExchangeRateRangeChip1Y,
+                selected: range == ExchangeRateHistoryRange.y1,
+                onTap: () => onRangeChanged(ExchangeRateHistoryRange.y1),
+              ),
+            ],
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          SizedBox(
+            height: 220,
+            child: switch (state.status) {
+              ExchangeRateHistoryStatus.initial ||
+              ExchangeRateHistoryStatus.loading => const LoadingView(),
+              ExchangeRateHistoryStatus.error => ErrorView(
+                message: l10n.expensesExchangeRateLoadError,
+                onRetry: () => ref
+                    .read(
+                      exchangeRateHistoryControllerProvider(query).notifier,
+                    )
+                    .load(),
+              ),
+              ExchangeRateHistoryStatus.loaded =>
+                ExpensesExchangeRateHistoryChart(history: state.history),
+            },
+          ),
+        ],
       ),
     );
   }

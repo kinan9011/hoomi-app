@@ -20,16 +20,20 @@ class LanguageSelectorTile extends ConsumerWidget {
 
     return ListTile(
       title: Text(l10n.languageLabel),
-      subtitle: SegmentedButton<String>(
-        segments: [
-          ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
-          ButtonSegment(value: 'ar', label: Text(l10n.languageArabic)),
-        ],
-        selected: {currentCode},
-        multiSelectionEnabled: false,
-        onSelectionChanged: (selection) {
-          ref.read(localeNotifierProvider.notifier).setLocale(selection.first);
-        },
+      subtitle: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: SegmentedButton<String>(
+          segments: [
+            ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
+            ButtonSegment(value: 'de', label: Text(l10n.languageGerman)),
+            ButtonSegment(value: 'ar', label: Text(l10n.languageArabic)),
+          ],
+          selected: {currentCode},
+          multiSelectionEnabled: false,
+          onSelectionChanged: (selection) {
+            ref.read(localeNotifierProvider.notifier).setLocale(selection.first);
+          },
+        ),
       ),
     );
   }

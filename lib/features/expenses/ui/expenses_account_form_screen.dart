@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/currencies/currencies_controller.dart';
 import '../../settings/controllers/active_group_notifier.dart';
@@ -13,9 +13,14 @@ import '../models/expenses_models.dart';
 
 /// S3 — Account create / edit form.
 class ExpensesAccountFormScreen extends ConsumerStatefulWidget {
-  const ExpensesAccountFormScreen({super.key, this.accountId});
+  const ExpensesAccountFormScreen({
+    super.key,
+    this.accountId,
+    this.showAppBar = true,
+  });
 
   final String? accountId;
+  final bool showAppBar;
 
   @override
   ConsumerState<ExpensesAccountFormScreen> createState() =>
@@ -130,99 +135,102 @@ class _ExpensesAccountFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          _isEdit ? l10n.expensesEditWalletTitle : l10n.expensesAddWalletTitle,
-        ),
+      appBar: widget.showAppBar
+          ? AppBar(
+              title: Text(
+                _isEdit
+                    ? l10n.expensesEditWalletTitle
+                    : l10n.expensesAddWalletTitle,
+              ),
+            )
+          : null,
+      bottomNavigationBar: HoomiOneUiSubmitBar(
+        isSubmitting: _submitting,
+        submitLabel: _isEdit
+            ? l10n.expensesWalletSaveChanges
+            : l10n.expensesWalletSave,
+        cancelLabel: l10n.expensesArchiveWalletCancel, // Assuming we can use this or context.pop
+        onCancel: () => context.pop(),
+        onSubmit: _submitting ? null : _submit,
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-            ).copyWith(top: HoomiSpacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Name
-                TextFormField(
-                  controller: _nameController,
-                  autofocus: true,
-                  textCapitalization: TextCapitalization.words,
-                  enabled: !_submitting,
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesWalletNameLabel,
-                    hintText: l10n.expensesWalletNameHint,
-                    errorText: _nameError,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                // Currency
-                Consumer(
-                  builder: (context, ref, _) {
-                    final currencies = ref.watch(currenciesControllerProvider);
-                    return DropdownButtonFormField<String>(
-                      initialValue: currencies.any((c) => c.code == _currency)
-                          ? _currency
-                          : null,
+        child: HoomiOneUiResponsiveContent(
+          maxWidth: HoomiOneUi.formMaxContentWidth,
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiSpacing.md,
+              ).copyWith(top: HoomiSpacing.lg, bottom: HoomiSpacing.xl2),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  HoomiOneUiFormSection(
+                    title: l10n.expensesWalletNameLabel,
+                    description: l10n.expensesWalletNameHint,
+                    focus: true,
+                    child: TextFormField(
+                      controller: _nameController,
+                      autofocus: true,
+                      textCapitalization: TextCapitalization.words,
+                      enabled: !_submitting,
                       decoration: InputDecoration(
-                        labelText: l10n.expensesWalletCurrencyLabel,
+                        labelText: l10n.expensesWalletNameLabel,
+                        hintText: l10n.expensesWalletNameHint,
+                        errorText: _nameError,
                       ),
-                      items: currencies
-                          .map(
-                            (c) => DropdownMenuItem<String>(
-                              value: c.code,
-                              child: Text(
-                                '${c.code} — ${c.name} (${c.symbol})',
-                              ),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: _submitting
-                          ? null
-                          : (v) {
-                              if (v == null) return;
-                              setState(() => _currency = v);
-                            },
-                    );
-                  },
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                // Notes (optional)
-                TextFormField(
-                  controller: _notesController,
-                  maxLines: 3,
-                  enabled: !_submitting,
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesWalletNotesLabel,
-                    hintText: l10n.expensesWalletNotesHint,
-                    alignLabelWithHint: true,
+                    ),
                   ),
-                ),
-                const SizedBox(height: HoomiSpacing.xl),
-                // Save button
-                FilledButton(
-                  onPressed: _submitting ? null : _submit,
-                  child: _submitting
-                      ? SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: colors.accentInk,
+                  const SizedBox(height: HoomiSpacing.md),
+                  HoomiOneUiFormSection(
+                    title: l10n.expensesWalletCurrencyLabel,
+                    description: '', // Currency description might not be present in l10n
+                    focus: false,
+                    child: Consumer(
+                      builder: (context, ref, _) {
+                        final currencies = ref.watch(currenciesControllerProvider);
+                        return DropdownButtonFormField<String>(
+                          initialValue: currencies.any((c) => c.code == _currency)
+                              ? _currency
+                              : null,
+                          decoration: InputDecoration(
+                            labelText: l10n.expensesWalletCurrencyLabel,
                           ),
-                        )
-                      : Text(
-                          _isEdit
-                              ? l10n.expensesWalletSaveChanges
-                              : l10n.expensesWalletSave,
-                        ),
-                ),
-                const SizedBox(height: HoomiSpacing.xl2),
-              ],
+                          items: currencies
+                              .map(
+                                (c) => DropdownMenuItem<String>(
+                                  value: c.code,
+                                  child: Text(
+                                    '${c.code} — ${c.name} (${c.symbol})',
+                                  ),
+                                ),
+                              )
+                              .toList(),
+                          onChanged: _submitting
+                              ? null
+                              : (v) {
+                                  if (v == null) return;
+                                  setState(() => _currency = v);
+                                },
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  // Notes (optional)
+                  TextFormField(
+                    controller: _notesController,
+                    maxLines: 3,
+                    enabled: !_submitting,
+                    decoration: InputDecoration(
+                      labelText: l10n.expensesWalletNotesLabel,
+                      hintText: l10n.expensesWalletNotesHint,
+                      alignLabelWithHint: true,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

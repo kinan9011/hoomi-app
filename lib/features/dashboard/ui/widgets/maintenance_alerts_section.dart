@@ -4,12 +4,12 @@ import 'package:intl/intl.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
-import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/one_ui.dart';
+import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/dashboard_controller.dart';
 import '../../models/dashboard_models.dart';
-import 'dashboard_inline_error.dart';
 
 class MaintenanceAlertsSection extends StatelessWidget {
   const MaintenanceAlertsSection({
@@ -25,12 +25,12 @@ class MaintenanceAlertsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return HoomiCard(
+    return HoomiOneUiFocusBlock(
+      padding: const EdgeInsets.all(HoomiOneUi.internalPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // TODO: Replace hardcoded string with l10n.dashboardMaintenanceTitle
-          const SectionHeader(label: 'Maintenance Alerts'),
+          SectionHeader(label: l10n.dashboardMaintenanceTitle),
           if (section.status == DashboardSectionStatus.empty)
             EmptyStateView(
               icon: Icons.event_available_outlined,
@@ -38,7 +38,7 @@ class MaintenanceAlertsSection extends StatelessWidget {
               subtitle: l10n.dashboardMaintenanceEmptyBody,
             )
           else if (section.isFailure && !section.hasData)
-            DashboardInlineError(
+            HoomiInlineErrorBanner(
               message: l10n.dashboardMaintenanceError,
               retryLabel: l10n.dashboardMaintenanceRetry,
               onRetry: onRetry,
@@ -52,7 +52,7 @@ class MaintenanceAlertsSection extends StatelessWidget {
             ),
           if (section.isFailure && section.hasData) ...[
             const SizedBox(height: HoomiSpacing.md),
-            DashboardInlineError(
+            HoomiInlineErrorBanner(
               message: l10n.dashboardMaintenanceError,
               retryLabel: l10n.dashboardMaintenanceRetry,
               onRetry: onRetry,
@@ -84,6 +84,7 @@ class _MaintenanceAlertsList extends StatelessWidget {
     final dateFormat = DateFormat.yMMMd(locale);
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>() ?? HoomiColors.light;
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       children: [
@@ -103,9 +104,15 @@ class _MaintenanceAlertsList extends StatelessWidget {
                   ? colors.warningContainer
                   : theme.colorScheme.surfaceContainerHighest;
 
+              final statusStr = isOverdue
+                  ? l10n.dashboardMaintenanceStatusOverdue
+                  : l10n.dashboardMaintenanceStatusUpcoming;
+
               return Semantics(
-                label:
-                    'Maintenance alert for ${alert.itemName}. Status: ${isOverdue ? "Overdue" : "Upcoming"}.',
+                label: l10n.dashboardMaintenanceAlertSemantics(
+                  alert.itemName,
+                  statusStr,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

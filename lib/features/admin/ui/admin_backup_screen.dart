@@ -1,15 +1,17 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/backup_controller.dart';
 import '../models/admin_models.dart';
 import 'widgets/schedule_dialog.dart';
@@ -97,6 +99,10 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
                 selectedFilePath = result.files.single.path;
                 selectedFileName = result.files.single.name;
               });
+            } else if (result != null && ctx.mounted) {
+              ScaffoldMessenger.of(ctx).showSnackBar(
+                SnackBar(content: Text(l10n.adminFileUploadUnavailable)),
+              );
             }
           }
 
@@ -221,27 +227,39 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
             )
           : null,
       body: SafeArea(
-        child: Column(
-          children: [
-            if (state.sectionError != null)
-              AuthErrorBanner(message: state.sectionError!),
-            TabBar(
-              controller: _tabController,
-              tabs: [
-                Tab(text: l10n.adminBackupFilesTab),
-                Tab(text: l10n.adminBackupSchedulesTab),
-              ],
-            ),
-            Expanded(
-              child: TabBarView(
+        top: false,
+        child: HoomiOneUiResponsiveContent(
+          child: Column(
+            children: [
+              HoomiOneUiViewingHeader(
+                title: l10n.adminBackupTitle,
+                subtitle: l10n.adminBackupSubtitle,
+              ),
+              if (state.sectionError != null)
+                HoomiInlineErrorBanner(
+                  message: l10n.adminBackupActionError,
+                  retryLabel: l10n.retry,
+                  onRetry: () =>
+                      ref.read(backupControllerProvider.notifier).loadBackups(),
+                ),
+              TabBar(
                 controller: _tabController,
-                children: [
-                  _buildFilesTab(context, state),
-                  _buildSchedulesTab(context, state),
+                tabs: [
+                  Tab(text: l10n.adminBackupFilesTab),
+                  Tab(text: l10n.adminBackupSchedulesTab),
                 ],
               ),
-            ),
-          ],
+              Expanded(
+                child: TabBarView(
+                  controller: _tabController,
+                  children: [
+                    _buildFilesTab(context, state),
+                    _buildSchedulesTab(context, state),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -263,8 +281,10 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
                 horizontal: HoomiSpacing.md,
                 vertical: HoomiSpacing.sm,
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: HoomiSpacing.sm,
+                runSpacing: HoomiSpacing.sm,
                 children: [
                   FilledButton.icon(
                     icon: const Icon(Icons.upload_outlined),
@@ -286,7 +306,12 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
             Expanded(
               child: state.backups.when(
                 loading: () => const LoadingView(),
-                error: (e, _) => ErrorView(message: e.toString()),
+                error: (_, _) => ErrorView(
+                  message: l10n.adminBackupLoadError,
+                  retryLabel: l10n.retry,
+                  onRetry: () =>
+                      ref.read(backupControllerProvider.notifier).loadBackups(),
+                ),
                 data: (backups) => backups.isEmpty
                     ? EmptyStateView(
                         icon: Icons.backup_outlined,
@@ -333,33 +358,56 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
       ),
       title: Text(file.filename, style: Theme.of(context).textTheme.bodyLarge),
       subtitle: Text(
-        '${_formatBytes(file.size)}  •  ${_formatDate(file.createdAt)}',
+        l10n.adminBackupFileMetadata(
+          _formatBytes(context, file.size),
+          _formatDate(context, file.createdAt),
+        ),
         style: Theme.of(
           context,
         ).textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
       ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            icon: const Icon(Icons.share_outlined),
-            tooltip: l10n.adminBackupDownload,
-            onPressed: () => Share.shareUri(Uri.parse(file.downloadUrl)),
-          ),
-          if (state.deletingId == file.id)
-            const SizedBox(
-              width: 20,
-              height: 20,
+      trailing: state.deletingId == file.id
+          ? const SizedBox.square(
+              dimension: 24,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
-          else
-            IconButton(
-              icon: Icon(Icons.delete_outline, color: hoomiColors?.danger),
-              tooltip: l10n.adminDelete,
-              onPressed: () => _confirmDeleteBackup(context, file.id),
+          : PopupMenuButton<String>(
+              tooltip: l10n.moreOptions,
+              onSelected: (value) async {
+                if (value == 'share') {
+                  final uri = Uri.tryParse(file.downloadUrl);
+                  if (uri != null) await Share.shareUri(uri);
+                } else if (value == 'delete') {
+                  await _confirmDeleteBackup(context, file.id);
+                }
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: 'share',
+                  child: ListTile(
+                    leading: const Icon(Icons.share_outlined),
+                    title: Text(l10n.adminBackupDownload),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'delete',
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.delete_outline,
+                      color: hoomiColors?.danger ?? colorScheme.error,
+                    ),
+                    title: Text(
+                      l10n.adminDelete,
+                      style: TextStyle(
+                        color: hoomiColors?.danger ?? colorScheme.error,
+                      ),
+                    ),
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                ),
+              ],
             ),
-        ],
-      ),
     );
   }
 
@@ -375,12 +423,17 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
           ref.read(backupControllerProvider.notifier).loadSchedules(),
       child: state.schedules.when(
         loading: () => const LoadingView(),
-        error: (e, _) => ErrorView(message: e.toString()),
+        error: (_, _) => ErrorView(
+          message: l10n.adminBackupSchedulesLoadError,
+          retryLabel: l10n.retry,
+          onRetry: () =>
+              ref.read(backupControllerProvider.notifier).loadSchedules(),
+        ),
         data: (schedules) => schedules.isEmpty
             ? EmptyStateView(
                 icon: Icons.schedule_outlined,
-                title: l10n.adminBackupAddSchedule,
-                subtitle: l10n.adminBackupSchedulesTab,
+                title: l10n.adminBackupSchedulesEmptyHeading,
+                subtitle: l10n.adminBackupSchedulesEmptyBody,
               )
             : ListView.builder(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -400,7 +453,9 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
       leading: const Icon(Icons.schedule_outlined),
       title: Text(s.label),
       subtitle: Text(
-        s.nextRun != null ? _formatDate(s.nextRun!) : 'No next run',
+        s.nextRun != null
+            ? _formatDate(context, s.nextRun!)
+            : l10n.adminBackupNoNextRun,
       ),
       trailing: PopupMenuButton<String>(
         onSelected: (value) async {
@@ -461,12 +516,18 @@ class _AdminBackupScreenState extends ConsumerState<AdminBackupScreen>
   // Helpers
   // ---------------------------------------------------------------------------
 
-  String _formatBytes(int bytes) {
-    return '${(bytes / 1024 / 1024).toStringAsFixed(1)} MB';
+  String _formatBytes(BuildContext context, int bytes) {
+    final l10n = AppLocalizations.of(context)!;
+    final value = NumberFormat.decimalPatternDigits(
+      locale: l10n.localeName,
+      decimalDigits: 1,
+    ).format(bytes / 1024 / 1024);
+    return l10n.adminBackupSizeMegabytes(value);
   }
 
-  String _formatDate(DateTime dt) {
-    return dt.toString().substring(0, 16);
+  String _formatDate(BuildContext context, DateTime date) {
+    final locale = AppLocalizations.of(context)!.localeName;
+    return DateFormat.yMMMd(locale).add_Hm().format(date.toLocal());
   }
 }
 
@@ -484,29 +545,32 @@ class _ExportProgressBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Container(
-      color: colorScheme.surfaceContainerHighest,
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-        vertical: HoomiSpacing.sm,
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  progress > 0 ? '${(progress * 100).toInt()}%' : label,
-                  style: Theme.of(context).textTheme.labelLarge,
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                LinearProgressIndicator(value: progress > 0 ? progress : null),
-              ],
-            ),
-          ),
-        ],
+    final l10n = AppLocalizations.of(context)!;
+    final progressLabel = progress > 0
+        ? NumberFormat.percentPattern(
+            l10n.localeName,
+          ).format(progress.clamp(0, 1))
+        : label;
+
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: progressLabel,
+      child: Container(
+        color: colorScheme.surfaceContainerHighest,
+        padding: const EdgeInsets.symmetric(
+          horizontal: HoomiSpacing.md,
+          vertical: HoomiSpacing.sm,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(progressLabel, style: Theme.of(context).textTheme.labelLarge),
+            const SizedBox(height: HoomiSpacing.xs),
+            LinearProgressIndicator(value: progress > 0 ? progress : null),
+          ],
+        ),
       ),
     );
   }

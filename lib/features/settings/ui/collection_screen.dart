@@ -27,17 +27,17 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
   final _warrantyDaysController = TextEditingController();
   String? _selectedCurrency;
 
-  static const _currencies = [
-    ('USD', 'USD — US Dollar'),
-    ('EUR', 'EUR — Euro'),
-    ('GBP', 'GBP — British Pound'),
-    ('AED', 'AED — UAE Dirham'),
-    ('SAR', 'SAR — Saudi Riyal'),
-    ('EGP', 'EGP — Egyptian Pound'),
-    ('TRY', 'TRY — Turkish Lira'),
-    ('INR', 'INR — Indian Rupee'),
-    ('CNY', 'CNY — Chinese Yuan'),
-    ('JPY', 'JPY — Japanese Yen'),
+  static const _currencyCodes = [
+    'USD',
+    'EUR',
+    'GBP',
+    'AED',
+    'SAR',
+    'EGP',
+    'TRY',
+    'INR',
+    'CNY',
+    'JPY',
   ];
 
   @override
@@ -118,10 +118,11 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (state.sectionError != null)
-                AuthErrorBanner(message: state.sectionError!),
+                AuthErrorBanner(message: l10n.settingsActionError),
               state.groupInfo.when(
                 loading: () => const LinearProgressIndicator(),
-                error: (e, _) => AuthErrorBanner(message: e.toString()),
+                error: (_, _) =>
+                    AuthErrorBanner(message: l10n.collectionLoadError),
                 data: (_) => _buildForm(),
               ),
             ],
@@ -150,7 +151,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                   ),
                   textInputAction: TextInputAction.next,
                   validator: (v) => (v == null || v.trim().isEmpty)
-                      ? 'Name is required.'
+                      ? l10n.collectionNameRequired
                       : null,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
@@ -161,13 +162,17 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                     labelText: l10n.collectionCurrencyLabel,
                     border: const OutlineInputBorder(),
                   ),
-                  items: _currencies
+                  items: _currencyCodes
                       .map(
-                        (c) => DropdownMenuItem(value: c.$1, child: Text(c.$2)),
+                        (code) => DropdownMenuItem(
+                          value: code,
+                          child: Text(_currencyLabel(l10n, code)),
+                        ),
                       )
                       .toList(),
                   onChanged: (v) => setState(() => _selectedCurrency = v),
-                  validator: (v) => v == null ? 'Select a currency.' : null,
+                  validator: (v) =>
+                      v == null ? l10n.collectionCurrencyRequired : null,
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
@@ -183,7 +188,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                   validator: (v) {
                     final n = int.tryParse(v ?? '');
                     if (n == null || n < 1 || n > 365) {
-                      return 'Enter a value between 1 and 365.';
+                      return l10n.collectionWarrantyDaysRange;
                     }
                     return null;
                   },
@@ -206,4 +211,18 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
           warrantyAlertDays: int.parse(_warrantyDaysController.text),
         );
   }
+
+  String _currencyLabel(AppLocalizations l10n, String code) => switch (code) {
+    'USD' => l10n.currencyUsd,
+    'EUR' => l10n.currencyEur,
+    'GBP' => l10n.currencyGbp,
+    'AED' => l10n.currencyAed,
+    'SAR' => l10n.currencySar,
+    'EGP' => l10n.currencyEgp,
+    'TRY' => l10n.currencyTry,
+    'INR' => l10n.currencyInr,
+    'CNY' => l10n.currencyCny,
+    'JPY' => l10n.currencyJpy,
+    _ => code,
+  };
 }

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/budget_list_controller.dart';
 import '../data/budget_progress_controller.dart';
@@ -11,9 +12,10 @@ import '../models/expenses_models.dart';
 
 /// Budget detail screen — renders budget metadata + live progress widget.
 class ExpensesBudgetDetailScreen extends ConsumerWidget {
-  const ExpensesBudgetDetailScreen({super.key, required this.budgetId});
+  const ExpensesBudgetDetailScreen({super.key, required this.budgetId, this.showAppBar = true});
 
   final String budgetId;
+  final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -24,31 +26,34 @@ class ExpensesBudgetDetailScreen extends ConsumerWidget {
     final progress = ref.watch(budgetProgressControllerProvider(budgetId));
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(budget?.name ?? l10n.expensesBudgetEditTitle),
-        actions: [
-          if (budget != null)
-            IconButton(
-              icon: const Icon(Icons.edit_outlined),
-              onPressed: () =>
-                  context.push('/expenses/budgets/${budget.id}/edit'),
-            ),
-        ],
-      ),
+      appBar: showAppBar
+          ? AppBar(
+              title: Text(budget?.name ?? l10n.expensesBudgetEditTitle),
+              actions: [
+                if (budget != null)
+                  IconButton(
+                    icon: const Icon(Icons.edit_outlined),
+                    onPressed: () => context.push('/expenses/budgets/${budget.id}/edit'),
+                  ),
+              ],
+            )
+          : null,
       body: SafeArea(
         child: budget == null
             ? const Center(child: CircularProgressIndicator())
-            : SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                ).copyWith(top: HoomiSpacing.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _Header(budget: budget, colors: colors),
-                    const SizedBox(height: HoomiSpacing.lg),
-                    _ProgressBlock(progressState: progress, l10n: l10n),
-                  ],
+            : HoomiOneUiResponsiveContent(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                  ).copyWith(top: HoomiSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _Header(budget: budget, colors: colors),
+                      const SizedBox(height: HoomiSpacing.lg),
+                      _ProgressBlock(progressState: progress, l10n: l10n),
+                    ],
+                  ),
                 ),
               ),
       ),
@@ -64,17 +69,28 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(budget.name, style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: HoomiSpacing.xs),
-        Text(
-          '${budget.currency} ${budget.amount.toStringAsFixed(2)} · '
-          '${budget.periodStart} → ${budget.periodEnd}',
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-      ],
+    return HoomiOneUiFocusBlock(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(budget.name, style: Theme.of(context).textTheme.headlineSmall),
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(
+            '${budget.currency} ${budget.amount.toStringAsFixed(2)}',
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          Text(
+            '${budget.periodStart} → ${budget.periodEnd}',
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(
+            budget.repeatCycle.wireValue,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -85,35 +101,62 @@ class _ProgressBlock extends StatelessWidget {
   final BudgetProgressState progressState;
   final AppLocalizations l10n;
 
+  Color _progressColor(double ratio, HoomiColors colors) {
+    if (ratio >= 1.0) return colors.danger;
+    if (ratio >= 0.75) return colors.warning;
+    return colors.success;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    
     switch (progressState.status) {
       case BudgetProgressStatus.loading:
-        return const Padding(
-          padding: EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-          child: Center(child: CircularProgressIndicator()),
+        return HoomiOneUiFocusBlock(
+          child: const Center(child: CircularProgressIndicator()),
         );
       case BudgetProgressStatus.error:
-        return Text(l10n.expensesBudgetSaveError);
+        return HoomiOneUiFocusBlock(
+          child: Text(l10n.expensesBudgetSaveError, style: TextStyle(color: colors.danger)),
+        );
       case BudgetProgressStatus.loaded:
         final p = progressState.progress;
         if (p == null) {
-          return Text(l10n.expensesBudgetSaveError);
+          return HoomiOneUiFocusBlock(
+            child: Text(l10n.expensesBudgetSaveError, style: TextStyle(color: colors.danger)),
+          );
         }
+        
         final percent = (p.percent / 100).clamp(0.0, 1.0);
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              '${p.displaySpent.toStringAsFixed(0)} / '
-              '${p.displayLimit.toStringAsFixed(0)} '
-              '${p.currency}',
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            LinearProgressIndicator(value: percent),
-            const SizedBox(height: HoomiSpacing.xs),
-            Text('${p.percent.toStringAsFixed(0)}%'),
-          ],
+        final progressColor = _progressColor(percent, colors);
+        
+        return HoomiOneUiFocusBlock(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                '${p.displaySpent.toStringAsFixed(2)} / '
+                '${p.displayLimit.toStringAsFixed(2)} '
+                '${p.currency}',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              LinearProgressIndicator(
+                value: percent,
+                color: progressColor,
+                backgroundColor: colors.hairlineSoft,
+                minHeight: 8,
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+              ),
+              const SizedBox(height: HoomiSpacing.xs),
+              Text(
+                '${p.percent.toStringAsFixed(1)}%',
+                textAlign: TextAlign.end,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+              ),
+            ],
+          ),
         );
     }
   }

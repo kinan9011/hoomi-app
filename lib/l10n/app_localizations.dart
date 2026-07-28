@@ -1726,11 +1726,29 @@ abstract class AppLocalizations {
   /// **'Currency'**
   String get collectionCurrencyLabel;
 
+  /// Validation message when no collection currency is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a currency.'**
+  String get collectionCurrencyRequired;
+
+  /// Recoverable error shown when collection settings fail to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection settings could not be loaded. Pull down to retry.'**
+  String get collectionLoadError;
+
   /// No description provided for @collectionNameLabel.
   ///
   /// In en, this message translates to:
   /// **'Collection Name'**
   String get collectionNameLabel;
+
+  /// Validation message when the collection name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a collection name.'**
+  String get collectionNameRequired;
 
   /// No description provided for @collectionSaveButton.
   ///
@@ -1756,11 +1774,77 @@ abstract class AppLocalizations {
   /// **'Collection Settings'**
   String get collectionSettingsTitle;
 
+  /// Validation message for the warranty alert day range.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value from 1 to 365.'**
+  String get collectionWarrantyDaysRange;
+
   /// No description provided for @collectionsModule.
   ///
   /// In en, this message translates to:
   /// **'Collections'**
   String get collectionsModule;
+
+  /// No description provided for @currencyAed.
+  ///
+  /// In en, this message translates to:
+  /// **'AED — UAE dirham'**
+  String get currencyAed;
+
+  /// No description provided for @currencyCny.
+  ///
+  /// In en, this message translates to:
+  /// **'CNY — Chinese yuan'**
+  String get currencyCny;
+
+  /// No description provided for @currencyEgp.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP — Egyptian pound'**
+  String get currencyEgp;
+
+  /// No description provided for @currencyEur.
+  ///
+  /// In en, this message translates to:
+  /// **'EUR — Euro'**
+  String get currencyEur;
+
+  /// No description provided for @currencyGbp.
+  ///
+  /// In en, this message translates to:
+  /// **'GBP — British pound'**
+  String get currencyGbp;
+
+  /// No description provided for @currencyInr.
+  ///
+  /// In en, this message translates to:
+  /// **'INR — Indian rupee'**
+  String get currencyInr;
+
+  /// No description provided for @currencyJpy.
+  ///
+  /// In en, this message translates to:
+  /// **'JPY — Japanese yen'**
+  String get currencyJpy;
+
+  /// No description provided for @currencySar.
+  ///
+  /// In en, this message translates to:
+  /// **'SAR — Saudi riyal'**
+  String get currencySar;
+
+  /// No description provided for @currencyTry.
+  ///
+  /// In en, this message translates to:
+  /// **'TRY — Turkish lira'**
+  String get currencyTry;
+
+  /// No description provided for @currencyUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'USD — US dollar'**
+  String get currencyUsd;
 
   /// No description provided for @columns.
   ///
@@ -2098,6 +2182,12 @@ abstract class AppLocalizations {
   /// **'Dashboard'**
   String get dashboard;
 
+  /// Section header for 3D printing on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'3D Printing'**
+  String get dashboard3dPrinting;
+
   /// No description provided for @dashboardComingSoon.
   ///
   /// In en, this message translates to:
@@ -2200,6 +2290,18 @@ abstract class AppLocalizations {
   /// **'Reload Maintenance Alerts'**
   String get dashboardMaintenanceRetry;
 
+  /// Status text for overdue maintenance alerts
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get dashboardMaintenanceStatusOverdue;
+
+  /// Status text for upcoming maintenance alerts
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get dashboardMaintenanceStatusUpcoming;
+
   /// Section header for the maintenance alerts widget on the dashboard
   ///
   /// In en, this message translates to:
@@ -2223,6 +2325,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pantry Expiry'**
   String get dashboardPantryExpiryTitle;
+
+  /// Section header for pantry snapshot on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry Snapshot'**
+  String get dashboardPantrySnapshot;
 
   /// No description provided for @dashboardPlaceholderBody.
   ///
@@ -2278,6 +2386,12 @@ abstract class AppLocalizations {
   /// **'Refreshing dashboard data'**
   String get dashboardRefreshing;
 
+  /// See all link label for dashboard sections
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get dashboardSeeAll;
+
   /// No description provided for @dashboardRetry.
   ///
   /// In en, this message translates to:
@@ -2308,6 +2422,12 @@ abstract class AppLocalizations {
   /// **'Dashboard'**
   String get dashboardTitle;
 
+  /// Label for top value assets stats card on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Top Value Assets'**
+  String get dashboardTopValueAssets;
+
   /// No description provided for @dashboardTotalItems.
   ///
   /// In en, this message translates to:
@@ -2325,6 +2445,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upcoming Maintenance'**
   String get dashboardUpcomingMaintenanceLabel;
+
+  /// Label for warranty pulse stats card on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty Pulse'**
+  String get dashboardWarrantyPulse;
 
   /// No description provided for @dashboardWelcomeBack.
   ///
@@ -10901,6 +11027,12 @@ abstract class AppLocalizations {
   /// **'Invite someone using the Invitations screen.'**
   String get membersEmptyHint;
 
+  /// Recoverable error shown when the member list fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Members could not be loaded. Pull down to retry.'**
+  String get membersLoadError;
+
   /// No description provided for @membersSearchHint.
   ///
   /// In en, this message translates to:
@@ -11194,6 +11326,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap + to add a notifier.'**
   String get notifiersEmptyHint;
+
+  /// Recoverable error shown when webhook notifiers fail to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Webhook notifiers could not be loaded. Pull down to retry.'**
+  String get notifiersLoadError;
 
   /// No description provided for @notifiersTile.
   ///
@@ -16559,6 +16697,12 @@ abstract class AppLocalizations {
   /// **'No active spools.'**
   String get printingSpoolsWidgetEmpty;
 
+  /// Error banner message in PrintingSpoolsWidget
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load active spools. Tap to try again.'**
+  String get printingSpoolsWidgetError;
+
   /// Header for PrintingSpoolsWidget on dashboard
   ///
   /// In en, this message translates to:
@@ -20130,6 +20274,12 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get roleSave;
 
+  /// Validation message when a custom role name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a role name.'**
+  String get roleNameRequired;
+
   /// No description provided for @rolesEmpty.
   ///
   /// In en, this message translates to:
@@ -20141,6 +20291,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap + to create a custom role.'**
   String get rolesEmptyHint;
+
+  /// Recoverable error shown when roles fail to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles could not be loaded. Pull down to retry.'**
+  String get rolesLoadError;
+
+  /// No description provided for @rolesManagePermissionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only administrators can manage roles.'**
+  String get rolesManagePermissionHint;
+
+  /// No description provided for @rolesReadOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'System roles are read-only. Tap + to create a custom role.'**
+  String get rolesReadOnlyHint;
 
   /// No description provided for @rolesTile.
   ///
@@ -20572,7 +20740,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count} recovery codes remaining'**
-  String securityTotpRecoveryCodesRemaining(Object count);
+  String securityTotpRecoveryCodesRemaining(num count);
 
   /// No description provided for @securityTotpRecoveryCodesTitle.
   ///
@@ -20778,6 +20946,12 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings;
 
+  /// Safe generic error shown after a failed settings mutation.
+  ///
+  /// In en, this message translates to:
+  /// **'The action could not be completed. Try again.'**
+  String get settingsActionError;
+
   /// No description provided for @settingsMenuModules.
   ///
   /// In en, this message translates to:
@@ -20886,11 +21060,23 @@ abstract class AppLocalizations {
   /// **'Storage: {used} MB / {limit} MB'**
   String settingsStorageUsage(String used, String limit);
 
+  /// No description provided for @settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure your account, collection, and app preferences.'**
+  String get settingsSubtitle;
+
   /// No description provided for @settingsTitle.
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get settingsTitle;
+
+  /// No description provided for @languageGerman.
+  ///
+  /// In en, this message translates to:
+  /// **'German'**
+  String get languageGerman;
 
   /// No description provided for @settingUpHoomi.
   ///
@@ -25416,6 +25602,12 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get toolsContinue;
 
+  /// Snackbar shown after a CSV file is imported successfully from Tools.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV file imported.'**
+  String get toolsCsvImportSuccess;
+
   /// No description provided for @toolsDeselectAll.
   ///
   /// In en, this message translates to:
@@ -29903,6 +30095,528 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PayPal'**
   String get adminSupportIconPaypal;
+
+  /// No description provided for @adminAiSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI configuration could not be saved.'**
+  String get adminAiSaveError;
+
+  /// No description provided for @adminAiSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and update the server-provided AI and MCP options.'**
+  String get adminAiSubtitle;
+
+  /// No description provided for @adminAuthActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The authentication provider change could not be completed.'**
+  String get adminAuthActionError;
+
+  /// No description provided for @adminAuthProviderMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'{clientId} · {status}'**
+  String adminAuthProviderMetadata(String clientId, String status);
+
+  /// No description provided for @adminAuthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage the OIDC providers available for instance sign-in.'**
+  String get adminAuthSubtitle;
+
+  /// No description provided for @adminBackToDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to dashboard'**
+  String get adminBackToDashboard;
+
+  /// No description provided for @adminBackupActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup action could not be completed.'**
+  String get adminBackupActionError;
+
+  /// No description provided for @adminBackupFileMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · {date}'**
+  String adminBackupFileMetadata(String size, String date);
+
+  /// No description provided for @adminBackupLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup files could not be loaded.'**
+  String get adminBackupLoadError;
+
+  /// No description provided for @adminBackupNoNextRun.
+  ///
+  /// In en, this message translates to:
+  /// **'No next run scheduled'**
+  String get adminBackupNoNextRun;
+
+  /// No description provided for @adminBackupSchedulesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a schedule to create backups automatically.'**
+  String get adminBackupSchedulesEmptyBody;
+
+  /// No description provided for @adminBackupSchedulesEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup schedules'**
+  String get adminBackupSchedulesEmptyHeading;
+
+  /// No description provided for @adminBackupSchedulesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup schedules could not be loaded.'**
+  String get adminBackupSchedulesLoadError;
+
+  /// No description provided for @adminBackupSizeMegabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} MB'**
+  String adminBackupSizeMegabytes(String value);
+
+  /// No description provided for @adminBackupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export, restore, and schedule protected instance snapshots.'**
+  String get adminBackupSubtitle;
+
+  /// No description provided for @adminBrandingLogoReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected logo will be uploaded when you save.'**
+  String get adminBrandingLogoReady;
+
+  /// No description provided for @adminBrandingLogoSemanticLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current instance logo'**
+  String get adminBrandingLogoSemanticLabel;
+
+  /// No description provided for @adminBrandingSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The branding settings could not be saved.'**
+  String get adminBrandingSaveError;
+
+  /// No description provided for @adminBrandingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Control the public identity, links, and logo for this instance.'**
+  String get adminBrandingSubtitle;
+
+  /// No description provided for @adminCollectionActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The collection change could not be completed.'**
+  String get adminCollectionActionError;
+
+  /// No description provided for @adminCollectionMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner} · {members}'**
+  String adminCollectionMetadata(String owner, String members);
+
+  /// No description provided for @adminCollectionOwnerUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner unavailable'**
+  String get adminCollectionOwnerUnknown;
+
+  /// No description provided for @adminCollectionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review instance collections, membership, and data removal.'**
+  String get adminCollectionsSubtitle;
+
+  /// No description provided for @adminFileUploadUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'File upload is not available on this platform.'**
+  String get adminFileUploadUnavailable;
+
+  /// No description provided for @adminHelpLinksDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the destinations used for documentation, bug reports, and feature requests.'**
+  String get adminHelpLinksDescription;
+
+  /// No description provided for @adminInstanceFeaturesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which instance-wide product capabilities are available.'**
+  String get adminInstanceFeaturesDescription;
+
+  /// No description provided for @adminInstanceLimitsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Set non-negative limits enforced for new and existing accounts.'**
+  String get adminInstanceLimitsDescription;
+
+  /// No description provided for @adminInstanceLocalizationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the default currency and time zone used by the instance.'**
+  String get adminInstanceLocalizationDescription;
+
+  /// No description provided for @adminInstanceRegistrationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Control who can register and which sign-in safeguards are required.'**
+  String get adminInstanceRegistrationDescription;
+
+  /// No description provided for @adminInstanceSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage registration, defaults, limits, and instance-wide capabilities.'**
+  String get adminInstanceSettingsSubtitle;
+
+  /// No description provided for @adminInstanceSubscriptionsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable subscriptions and set the account grace period.'**
+  String get adminInstanceSubscriptionsDescription;
+
+  /// No description provided for @adminLandingPageSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The landing page could not be saved.'**
+  String get adminLandingPageSaveError;
+
+  /// No description provided for @adminLandingPageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the public HTML shown before users sign in.'**
+  String get adminLandingPageSubtitle;
+
+  /// No description provided for @adminLinkIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get adminLinkIcon;
+
+  /// No description provided for @adminMcpAccessLevelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the highest operation level granted to MCP clients.'**
+  String get adminMcpAccessLevelDescription;
+
+  /// No description provided for @adminMcpAdminOperationsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow MCP clients to request instance administration operations.'**
+  String get adminMcpAdminOperationsDescription;
+
+  /// No description provided for @adminMcpConfigurationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Control runtime access for the instance MCP service.'**
+  String get adminMcpConfigurationSubtitle;
+
+  /// No description provided for @adminMcpRuntimeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the instance MCP service on or off.'**
+  String get adminMcpRuntimeDescription;
+
+  /// No description provided for @adminMcpRuntimeSection.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP service'**
+  String get adminMcpRuntimeSection;
+
+  /// No description provided for @adminModuleActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The module state could not be changed.'**
+  String get adminModuleActionError;
+
+  /// No description provided for @adminModulesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Control which server modules are active for this instance.'**
+  String get adminModulesSubtitle;
+
+  /// No description provided for @adminRemoveMemberError.
+  ///
+  /// In en, this message translates to:
+  /// **'The member could not be removed from the collection.'**
+  String get adminRemoveMemberError;
+
+  /// No description provided for @adminRoleEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor'**
+  String get adminRoleEditor;
+
+  /// No description provided for @adminRoleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get adminRoleOwner;
+
+  /// No description provided for @adminRoleViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewer'**
+  String get adminRoleViewer;
+
+  /// No description provided for @adminSubscriptionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription tiers and assign them to users.'**
+  String get adminSubscriptionsSubtitle;
+
+  /// No description provided for @adminSupportLinksDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the public support destinations displayed throughout the app.'**
+  String get adminSupportLinksDescription;
+
+  /// No description provided for @adminSupportLinksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No support links have been added.'**
+  String get adminSupportLinksEmpty;
+
+  /// No description provided for @adminSupportLinksLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Support links could not be loaded.'**
+  String get adminSupportLinksLoadError;
+
+  /// No description provided for @adminSupportLinksSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The support links could not be saved.'**
+  String get adminSupportLinksSaveError;
+
+  /// No description provided for @adminSupportLinksSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Support links saved.'**
+  String get adminSupportLinksSaved;
+
+  /// No description provided for @adminSupportLinksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage help and support destinations for this instance.'**
+  String get adminSupportLinksSubtitle;
+
+  /// No description provided for @adminTierActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The subscription tier change could not be completed.'**
+  String get adminTierActionError;
+
+  /// No description provided for @adminTierMonthlyPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per month'**
+  String adminTierMonthlyPrice(String price);
+
+  /// No description provided for @adminUnblockActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The unblock request could not be completed.'**
+  String get adminUnblockActionError;
+
+  /// No description provided for @adminUnblockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review blocked-account requests and record a decision.'**
+  String get adminUnblockSubtitle;
+
+  /// No description provided for @adminUserActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The user account change could not be completed.'**
+  String get adminUserActionError;
+
+  /// No description provided for @adminUserMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'{email} · {role}'**
+  String adminUserMetadata(String email, String role);
+
+  /// No description provided for @adminUserSubscriptionActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The user subscription change could not be completed.'**
+  String get adminUserSubscriptionActionError;
+
+  /// No description provided for @adminUsersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find users and manage their access and instance role.'**
+  String get adminUsersSubtitle;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get disabled;
+
+  /// No description provided for @moreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get moreOptions;
+
+  /// No description provided for @profileEditDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your display name and email address.'**
+  String get profileEditDescription;
+
+  /// No description provided for @profileSecurityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage sign-in methods, sessions, and account security.'**
+  String get profileSecurityDescription;
+
+  /// No description provided for @profileAccountOverviewSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Account for {name}, {email}'**
+  String profileAccountOverviewSemantics(String name, String email);
+
+  /// No description provided for @securityPageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage how you sign in, review account activity, and protect your data.'**
+  String get securityPageDescription;
+
+  /// No description provided for @securityAuthenticationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in security'**
+  String get securityAuthenticationSection;
+
+  /// No description provided for @securityActivitySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity and account'**
+  String get securityActivitySection;
+
+  /// No description provided for @securityActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not complete that security action. Check the connection and try again.'**
+  String get securityActionError;
+
+  /// No description provided for @securitySessionsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload sessions'**
+  String get securitySessionsRetry;
+
+  /// No description provided for @securityEventsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload events'**
+  String get securityEventsRetry;
+
+  /// No description provided for @securityEventLoginSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Successful sign-in'**
+  String get securityEventLoginSuccess;
+
+  /// No description provided for @securityEventUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Security activity'**
+  String get securityEventUnknown;
+
+  /// No description provided for @securityPasskeyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey management is not available in this app yet.'**
+  String get securityPasskeyUnavailable;
+
+  /// No description provided for @securityDeleteAccountEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account email'**
+  String get securityDeleteAccountEmailLabel;
+
+  /// No description provided for @securityDeleteAccountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not delete your account. Your account and data were not changed.'**
+  String get securityDeleteAccountError;
+
+  /// No description provided for @securityDisableTotpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove authenticator app?'**
+  String get securityDisableTotpTitle;
+
+  /// No description provided for @securityDisableTotpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer be able to use authenticator codes to sign in. Make sure another sign-in method is available.'**
+  String get securityDisableTotpBody;
+
+  /// No description provided for @securityDisableTotpConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove authenticator'**
+  String get securityDisableTotpConfirm;
+
+  /// No description provided for @securityCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard.'**
+  String get securityCopied;
+
+  /// Form section title for basic details
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Details'**
+  String get utilitiesMeterFormSectionBasicTitle;
+
+  /// Form section description for basic details
+  ///
+  /// In en, this message translates to:
+  /// **'Core information about this meter.'**
+  String get utilitiesMeterFormSectionBasicDesc;
+
+  /// Form section title for identification
+  ///
+  /// In en, this message translates to:
+  /// **'Identification'**
+  String get utilitiesMeterFormSectionIdTitle;
+
+  /// Form section description for identification
+  ///
+  /// In en, this message translates to:
+  /// **'Optional details to identify this specific meter.'**
+  String get utilitiesMeterFormSectionIdDesc;
+
+  /// Form section title for customization
+  ///
+  /// In en, this message translates to:
+  /// **'Customization'**
+  String get utilitiesMeterFormSectionCustomTitle;
+
+  /// Form section description for customization
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance and personal notes.'**
+  String get utilitiesMeterFormSectionCustomDesc;
 }
 
 class _AppLocalizationsDelegate

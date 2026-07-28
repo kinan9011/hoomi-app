@@ -2,10 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../auth/ui/auth_error_banner.dart';
+import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/inline_error_banner.dart';
+import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/trash_controller.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
 
 class TrashScreen extends ConsumerWidget {
   const TrashScreen({
@@ -38,119 +44,95 @@ class TrashScreen extends ConsumerWidget {
               ),
         orElse: () => null,
       ),
-      body: Column(
-        children: [
-          if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async => notifier.load(),
-              child: state.data.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Center(
+      body: RefreshIndicator(
+        onRefresh: () async => notifier.load(),
+        child: state.data.when(
+          loading: () => const LoadingView(),
+          error: (e, _) => ErrorView(
+            message: l10n.trashLoadError,
+            retryLabel: l10n.trashRetry,
+            onRetry: () => notifier.load(),
+          ),
+          data: (items) {
+            if (items.isEmpty) {
+              return EmptyStateView(
+                icon: Icons.delete_outline,
+                title: l10n.trashEmpty,
+                subtitle: l10n.trashEmptyHint,
+              );
+            }
+            return CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
+                SliverToBoxAdapter(
                   child: Column(
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      AuthErrorBanner(message: e.toString()),
-                      TextButton(
-                        onPressed: () => notifier.load(),
-                        child: Text(l10n.trashRetry),
+                      // When optional app bar support is enabled, hide this page header so the
+                      // title and navigation action remain single-source.
+                      HoomiOneUiViewingHeader(
+                        title: l10n.trashTitle,
+                        subtitle: l10n.trashEmptyHint,
                       ),
+                      if (state.sectionError != null) ...[
+                        HoomiInlineErrorBanner(
+                          message: l10n.settingsActionError,
+                          retryLabel: l10n.retry,
+                          onRetry: () => notifier.load(),
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                      ],
                     ],
                   ),
                 ),
-                data: (items) => items.isEmpty
-                    ? _buildEmptyState(context, theme, colorScheme, l10n)
-                    : _buildList(
-                        context,
-                        ref,
-                        theme,
-                        colorScheme,
-                        l10n,
-                        items,
-                        state.isSubmitting,
-                      ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEmptyState(
-    BuildContext context,
-    ThemeData theme,
-    ColorScheme colorScheme,
-    AppLocalizations l10n,
-  ) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.delete_outline,
-              size: 64,
-              color: colorScheme.onSurfaceVariant,
-            ),
-            const SizedBox(height: 16),
-            Text(l10n.trashEmpty, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Text(
-              l10n.trashEmptyHint,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
+                SliverPadding(
+                  padding: const EdgeInsets.only(bottom: 80),
+                  sliver: SliverList.separated(
+                    itemCount: items.length,
+                    itemBuilder: (context, i) {
+                      final item = items[i];
+                      return ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: Icon(
+                          _iconForType(item.type),
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                        title: Text(
+                          item.name,
+                          style: HoomiOneUi.mainList(context),
+                        ),
+                        subtitle: Text(
+                          item.locationName ?? _formatDate(item.deletedAt),
+                          style: HoomiOneUi.subList(context)?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        trailing: state.isSubmitting
+                            ? const SizedBox(
+                                width: 24,
+                                height: 24,
+                                child:
+                                    CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : IconButton(
+                                icon: const Icon(Icons.restore),
+                                tooltip: l10n.trashRestore,
+                                onPressed: () =>
+                                    _onRestore(context, ref, l10n, item.id),
+                              ),
+                      );
+                    },
+                    separatorBuilder: (context, index) {
+                      final colors = Theme.of(context).extension<HoomiColors>()!;
+                      return Divider(height: 1, color: colors.hairlineSoft);
+                    },
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
-    );
-  }
-
-  Widget _buildList(
-    BuildContext context,
-    WidgetRef ref,
-    ThemeData theme,
-    ColorScheme colorScheme,
-    AppLocalizations l10n,
-    List items,
-    bool isSubmitting,
-  ) {
-    return ListView.builder(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.only(bottom: 80),
-      itemCount: items.length,
-      itemBuilder: (_, i) {
-        final item = items[i];
-        return ListTile(
-          leading: Icon(
-            _iconForType(item.type),
-            color: colorScheme.onSurfaceVariant,
-          ),
-          title: Text(item.name),
-          subtitle: Text(
-            item.locationName ?? _formatDate(item.deletedAt),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-          trailing: isSubmitting
-              ? const SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : IconButton(
-                  icon: const Icon(Icons.restore),
-                  tooltip: l10n.trashRestore,
-                  onPressed: () => _onRestore(context, ref, l10n, item.id),
-                ),
-        );
-      },
     );
   }
 

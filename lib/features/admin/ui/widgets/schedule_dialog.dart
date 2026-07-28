@@ -35,7 +35,8 @@ class _ScheduleDialogState extends ConsumerState<ScheduleDialog> {
   }
 
   Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
+    final formState = _formKey.currentState;
+    if (formState == null || !formState.validate()) return;
 
     final input = BackupScheduleInput(
       label: _labelCtrl.text.trim(),
@@ -75,6 +76,7 @@ class _ScheduleDialogState extends ConsumerState<ScheduleDialog> {
         ),
         child: Form(
           key: _formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -100,6 +102,9 @@ class _ScheduleDialogState extends ConsumerState<ScheduleDialog> {
                   validator: (v) => (v == null || v.trim().isEmpty)
                       ? l10n.requiredFieldError
                       : null,
+                  onFieldSubmitted: (_) {
+                    if (!isSubmitting) _save();
+                  },
                 ),
               ],
             ),

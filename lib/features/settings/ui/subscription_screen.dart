@@ -4,11 +4,15 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/inline_error_banner.dart';
+import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
+import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/subscription_controller.dart';
 import '../models/settings_models.dart';
-import '../../../core/widgets/responsive_scaffold.dart';
 
 class SubscriptionScreen extends ConsumerWidget {
   const SubscriptionScreen({
@@ -31,7 +35,19 @@ class SubscriptionScreen extends ConsumerWidget {
       body: Column(
         children: [
           if (state.sectionError != null)
-            AuthErrorBanner(message: state.sectionError!),
+            Padding(
+              padding: const EdgeInsets.only(
+                left: HoomiOneUi.minimumSideMargin,
+                right: HoomiOneUi.minimumSideMargin,
+                top: HoomiOneUi.internalPadding,
+              ),
+              child: HoomiInlineErrorBanner(
+                message: l10n.subscriptionLoadError,
+                retryLabel: l10n.retry,
+                onRetry: () =>
+                    ref.read(subscriptionControllerProvider.notifier).load(),
+              ),
+            ),
           Expanded(
             child: _buildBody(context, ref, state, l10n, theme, colorScheme),
           ),
@@ -54,7 +70,7 @@ class SubscriptionScreen extends ConsumerWidget {
         state.paymentsData is AsyncLoading;
 
     if (isAnyLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
 
     final subValue = state.subscriptionData.valueOrNull;
@@ -66,8 +82,14 @@ class SubscriptionScreen extends ConsumerWidget {
     }
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
       children: [
+        // Optional title area for reachability
+        HoomiOneUiViewingHeader(
+          title: l10n.subscriptionTitle,
+          subtitle: l10n.subscriptionCurrentPlan,
+        ),
+
         // Section 1: Current Plan
         _PlanCard(
           subscription: subValue,
@@ -76,11 +98,11 @@ class SubscriptionScreen extends ConsumerWidget {
           colorScheme: colorScheme,
           onUpgrade: () => context.push(Routes.billingRoot_),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: HoomiOneUi.sectionSpacing),
 
         // Section 2: Usage
-        Text(l10n.subscriptionUsageSection, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 12),
+        Text(l10n.subscriptionUsageSection, style: HoomiOneUi.title(context)),
+        const SizedBox(height: HoomiSpacing.sm),
         _UsageMeter(
           label: l10n.subscriptionUsageItems,
           used: usageValue.itemsUsed,
@@ -88,7 +110,7 @@ class SubscriptionScreen extends ConsumerWidget {
           unlimitedLabel: l10n.subscriptionUsageUnlimited,
           valueLabel: (used, max) => l10n.subscriptionUsageValue(used, max),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: HoomiSpacing.sm),
         _UsageMeter(
           label: l10n.subscriptionUsageStorage,
           used: usageValue.storageUsedMb,
@@ -96,7 +118,7 @@ class SubscriptionScreen extends ConsumerWidget {
           unlimitedLabel: l10n.subscriptionUsageUnlimited,
           valueLabel: (used, max) => l10n.subscriptionUsageValue(used, max),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: HoomiSpacing.sm),
         _UsageMeter(
           label: l10n.subscriptionUsageMembers,
           used: usageValue.membersUsed,
@@ -104,18 +126,21 @@ class SubscriptionScreen extends ConsumerWidget {
           unlimitedLabel: l10n.subscriptionUsageUnlimited,
           valueLabel: (used, max) => l10n.subscriptionUsageValue(used, max),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: HoomiOneUi.sectionSpacing),
 
         // Section 3: Billing History
         Text(
           l10n.subscriptionBillingSection,
-          style: theme.textTheme.titleMedium,
+          style: HoomiOneUi.title(context),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: HoomiSpacing.sm),
         if (paymentsValue.isEmpty)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(l10n.subscriptionBillingEmpty),
+            title: Text(
+              l10n.subscriptionBillingEmpty,
+              style: HoomiOneUi.mainList(context),
+            ),
           )
         else
           ...paymentsValue
@@ -125,7 +150,7 @@ class SubscriptionScreen extends ConsumerWidget {
           onPressed: null,
           child: Text(l10n.subscriptionBillingViewAll),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: HoomiOneUi.sectionSpacing),
 
         // Section 4: Cancel
         if (subValue.isActive && subValue.tier != 'free')
@@ -208,6 +233,7 @@ class _PlanCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hoomiColors = theme.extension<HoomiColors>()!;
     final tierLabel = switch (subscription.tier) {
       'premium' => l10n.subscriptionPlanPremium,
       'selfHost' => l10n.subscriptionPlanSelfHost,
@@ -220,71 +246,80 @@ class _PlanCard extends StatelessWidget {
       _ => null,
     };
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  l10n.subscriptionCurrentPlan,
-                  style: theme.textTheme.titleMedium,
+    return HoomiOneUiFocusBlock(
+      padding: const EdgeInsets.all(HoomiOneUi.internalPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                l10n.subscriptionCurrentPlan,
+                style: HoomiOneUi.title(context)?.copyWith(
+                  fontWeight: FontWeight.w600,
                 ),
-                Chip(label: Text(tierLabel), backgroundColor: chipColor),
-              ],
+              ),
+              Chip(
+                label: Text(tierLabel),
+                backgroundColor: chipColor,
+                side: BorderSide.none,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                    HoomiOneUi.compactThumbnailRadius,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Icon(
+                Icons.circle,
+                size: 10,
+                color: subscription.isActive
+                    ? hoomiColors.success
+                    : hoomiColors.danger,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                subscription.isActive
+                    ? l10n.subscriptionActive
+                    : l10n.subscriptionInactive,
+                style: HoomiOneUi.subList(context),
+              ),
+            ],
+          ),
+          if (subscription.expiresAt != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              '${l10n.subscriptionExpiresLabel}: ${_formatDate(subscription.expiresAt!)}',
+              style: HoomiOneUi.subList(context),
             ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Icon(
-                  Icons.circle,
-                  size: 10,
-                  color: subscription.isActive
-                      ? Colors.green
-                      : colorScheme.error,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  subscription.isActive
-                      ? l10n.subscriptionActive
-                      : l10n.subscriptionInactive,
-                  style: theme.textTheme.bodySmall,
-                ),
-              ],
-            ),
-            if (subscription.expiresAt != null) ...[
-              const SizedBox(height: 6),
-              Text(
-                '${l10n.subscriptionExpiresLabel}: ${_formatDate(subscription.expiresAt!)}',
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
-            if (subscription.renewsAt != null) ...[
-              const SizedBox(height: 6),
-              Text(
-                '${l10n.subscriptionRenewsLabel}: ${_formatDate(subscription.renewsAt!)}',
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
-            if (subscription.cancelledAt != null) ...[
-              const SizedBox(height: 6),
-              Text(
-                '${l10n.subscriptionCancelledLabel}: ${_formatDate(subscription.cancelledAt!)}',
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
-            if (subscription.tier == 'free' || !subscription.isActive) ...[
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: onUpgrade,
-                child: Text(l10n.subscriptionUpgradeCta),
-              ),
-            ],
           ],
-        ),
+          if (subscription.renewsAt != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              '${l10n.subscriptionRenewsLabel}: ${_formatDate(subscription.renewsAt!)}',
+              style: HoomiOneUi.subList(context),
+            ),
+          ],
+          if (subscription.cancelledAt != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              '${l10n.subscriptionCancelledLabel}: ${_formatDate(subscription.cancelledAt!)}',
+              style: HoomiOneUi.subList(context),
+            ),
+          ],
+          if (subscription.tier == 'free' || !subscription.isActive) ...[
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: onUpgrade,
+              child: Text(l10n.subscriptionUpgradeCta),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -312,32 +347,37 @@ class _UsageMeter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final hoomiColors = theme.extension<HoomiColors>()!;
     final isUnlimited = max == null || max! == -1;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(label, style: theme.textTheme.bodyMedium),
+              Text(label, style: HoomiOneUi.body(context)),
               Text(
                 isUnlimited ? unlimitedLabel : valueLabel('$used', '${max!}'),
-                style: theme.textTheme.bodySmall?.copyWith(
+                style: HoomiOneUi.subList(context)?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 4),
-          LinearProgressIndicator(
-            value: isUnlimited
-                ? null
-                : (used / max!.clamp(1, double.maxFinite)).clamp(0.0, 1.0),
-            minHeight: 6,
-            borderRadius: BorderRadius.circular(3),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: isUnlimited
+                  ? null
+                  : (used / max!.clamp(1, double.maxFinite)).clamp(0.0, 1.0),
+              minHeight: 6,
+              backgroundColor: hoomiColors.accentSoft,
+              color: hoomiColors.accent,
+            ),
           ),
         ],
       ),
@@ -357,19 +397,25 @@ class _PaymentTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = theme.extension<HoomiColors>()!;
+
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: Icon(
         payment.status == 'success'
             ? Icons.check_circle_outline
             : Icons.error_outline,
+        color: payment.status == 'success' ? colors.success : colors.danger,
       ),
-      title: Text(payment.description),
-      subtitle: Text(_formatDate(payment.paidAt.toIso8601String())),
+      title: Text(payment.description, style: HoomiOneUi.mainList(context)),
+      subtitle: Text(
+        _formatDate(payment.paidAt.toIso8601String()),
+        style: HoomiOneUi.subList(context),
+      ),
       trailing: payment.amount > 0
           ? Text(
               '${payment.currency.toUpperCase()} ${payment.amount.toStringAsFixed(2)}',
-              style: theme.textTheme.bodyMedium?.copyWith(
+              style: HoomiOneUi.body(context)?.copyWith(
                 fontWeight: FontWeight.w500,
               ),
             )
@@ -402,10 +448,10 @@ class _CancelSection extends StatelessWidget {
       children: [
         Text(
           l10n.subscriptionCancelTitle,
-          style: Theme.of(context).textTheme.titleMedium,
+          style: HoomiOneUi.title(context),
         ),
         const SizedBox(height: 8),
-        Text(l10n.subscriptionCancelBody),
+        Text(l10n.subscriptionCancelBody, style: HoomiOneUi.body(context)),
         const SizedBox(height: 12),
         OutlinedButton(
           onPressed: isSubmitting ? null : onCancel,

@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/explorers_list_controller.dart';
 import '../models/expenses_models.dart';
@@ -42,7 +44,6 @@ class ExpensesExplorersScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.expensesExplorersTitle)),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.expensesAddExplorerCta,
         backgroundColor: colors.accent,
@@ -50,7 +51,20 @@ class ExpensesExplorersScreen extends ConsumerWidget {
         onPressed: () => context.push(Routes.expensesExplorerCreate_),
         child: const Icon(Icons.add),
       ),
-      body: SafeArea(child: body),
+      body: SafeArea(
+        child: HoomiOneUiResponsiveContent(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              HoomiOneUiViewingHeader(
+                title: l10n.expensesExplorersTitle,
+                subtitle: '',
+              ),
+              Expanded(child: body),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -65,40 +79,14 @@ class _ExplorersEmptyState extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.insights, size: 64, color: colors.inkMuted),
-            const SizedBox(height: HoomiSpacing.lg),
-            Text(
-              l10n.expensesExplorersEmpty,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.expensesExplorersEmptyBody,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: colors.inkMuted,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.xl),
-            FilledButton(
-              onPressed: () => context.push(Routes.expensesExplorerCreate_),
-              child: Text(l10n.expensesAddExplorerCta),
-            ),
-          ],
-        ),
+    return EmptyStateView(
+      icon: Icons.insights,
+      iconColor: colors.inkMuted,
+      title: l10n.expensesExplorersEmpty,
+      subtitle: l10n.expensesExplorersEmptyBody,
+      action: FilledButton(
+        onPressed: () => context.push(Routes.expensesExplorerCreate_),
+        child: Text(l10n.expensesAddExplorerCta),
       ),
     );
   }
@@ -113,7 +101,6 @@ class _ExplorersList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     // ponytail: simple ListView — UI-12 is "list + editor + results viewer",
     // no ordering/pinning UI yet. Sort by displayOrder, then name.
     final sorted = [...explorers]
@@ -122,10 +109,12 @@ class _ExplorersList extends StatelessWidget {
         return cmp != 0 ? cmp : a.name.compareTo(b.name);
       });
     return ListView.separated(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiOneUi.minimumSideMargin,
+        vertical: HoomiSpacing.md,
+      ),
       itemCount: sorted.length,
-      separatorBuilder: (_, _) =>
-          Divider(height: 1, thickness: 1, color: colors.hairline),
+      separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.md),
       itemBuilder: (context, i) {
         final e = sorted[i];
         return _ExplorerRow(explorer: e);
@@ -148,23 +137,61 @@ class _ExplorerRow extends ConsumerWidget {
       l10n,
       explorer.decodedSettings.chartType,
     );
+    final description = explorer.decodedSettings.description;
 
-    return ListTile(
-      leading: Icon(
-        _iconFor(explorer.decodedSettings.chartType),
-        color: colors.accent,
+    return HoomiOneUiFocusBlock(
+      onTap: () => context.push(Routes.expensesExplorerEdit_(explorerId: explorer.id)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                backgroundColor: colors.surfaceAlt,
+                foregroundColor: colors.accent,
+                child: Icon(_iconFor(explorer.decodedSettings.chartType)),
+              ),
+              const SizedBox(width: HoomiSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      explorer.name,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: colors.ink,
+                      ),
+                    ),
+                    Text(
+                      chartLabel,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: colors.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: l10n.expensesExplorerResultsRerun,
+                icon: Icon(Icons.play_arrow_outlined, color: colors.accent),
+                onPressed: () => context.push(
+                  Routes.expensesExplorerResults_(explorerId: explorer.id),
+                ),
+              ),
+            ],
+          ),
+          if (description != null && description.isNotEmpty) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              description,
+              style: TextStyle(fontSize: 14, color: colors.inkMuted),
+            ),
+          ],
+        ],
       ),
-      title: Text(explorer.name),
-      subtitle: Text(chartLabel),
-      trailing: IconButton(
-        tooltip: l10n.expensesExplorerResultsRerun,
-        icon: const Icon(Icons.play_arrow_outlined),
-        onPressed: () => context.push(
-          Routes.expensesExplorerResults_(explorerId: explorer.id),
-        ),
-      ),
-      onTap: () =>
-          context.push(Routes.expensesExplorerEdit_(explorerId: explorer.id)),
     );
   }
 
