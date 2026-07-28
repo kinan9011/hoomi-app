@@ -2275,6 +2275,50 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesFormatFiscalYearLabel => 'Geschäftsjahr';
 
   @override
+  String get expensesClustersTitle => 'Händler-Cluster';
+
+  @override
+  String get expensesClustersEmpty => 'Keine Cluster zur Überprüfung.';
+
+  @override
+  String get expensesClustersStatusFilter => 'Status';
+
+  @override
+  String get expensesClusterAcceptTitle => 'Cluster annehmen';
+
+  @override
+  String get expensesClusterAcceptCanonicalNameLabel => 'Kanonischer Name';
+
+  @override
+  String get expensesClusterAcceptCanonicalNameRequired =>
+      'Kanonischer Name ist erforderlich';
+
+  @override
+  String get expensesClusterAcceptCategoryOptional => 'Kategorie-ID (optional)';
+
+  @override
+  String expensesClusterMembers(int memberCount, int transactionCount) {
+    return '$memberCount Mitglieder · $transactionCount Buchungen';
+  }
+
+  @override
+  String get expensesClusterAlreadyProcessed =>
+      'Dieser Cluster wurde bereits verarbeitet.';
+
+  @override
+  String get expensesClusterNotFound => 'Cluster nicht gefunden.';
+
+  @override
+  String get expensesNormalizationRulesTitle => 'Normalisierungsregeln';
+
+  @override
+  String get expensesNormalizationRulesEmpty =>
+      'Noch keine Normalisierungsregeln.';
+
+  @override
+  String get expensesNormalizationRulesActiveToggle => 'Aktiv';
+
+  @override
   String get expensesFormatLoadError =>
       'Formateinstellungen konnten nicht geladen werden.';
 

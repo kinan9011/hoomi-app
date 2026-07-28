@@ -2245,6 +2245,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesFormatFiscalYearLabel => 'مالي';
 
   @override
+  String get expensesClustersTitle => 'مجموعات التجار';
+
+  @override
+  String get expensesClustersEmpty => 'لا توجد مجموعات بانتظار المراجعة.';
+
+  @override
+  String get expensesClustersStatusFilter => 'الحالة';
+
+  @override
+  String get expensesClusterAcceptTitle => 'قبول المجموعة';
+
+  @override
+  String get expensesClusterAcceptCanonicalNameLabel => 'الاسم الموحّد';
+
+  @override
+  String get expensesClusterAcceptCanonicalNameRequired =>
+      'الاسم الموحّد مطلوب';
+
+  @override
+  String get expensesClusterAcceptCategoryOptional => 'معرّف التصنيف (اختياري)';
+
+  @override
+  String expensesClusterMembers(int memberCount, int transactionCount) {
+    return '$memberCount أعضاء · $transactionCount معاملة';
+  }
+
+  @override
+  String get expensesClusterAlreadyProcessed =>
+      'تمت معالجة هذه المجموعة بالفعل.';
+
+  @override
+  String get expensesClusterNotFound => 'المجموعة غير موجودة.';
+
+  @override
+  String get expensesNormalizationRulesTitle => 'قواعد التطبيع';
+
+  @override
+  String get expensesNormalizationRulesEmpty => 'لا توجد قواعد تطبيع بعد.';
+
+  @override
+  String get expensesNormalizationRulesActiveToggle => 'نشطة';
+
+  @override
   String get expensesFormatLoadError => 'تعذّر تحميل تفضيلات التنسيق.';
 
   @override

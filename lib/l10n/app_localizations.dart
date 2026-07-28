@@ -4360,6 +4360,84 @@ abstract class AppLocalizations {
   /// **'Fiscal'**
   String get expensesFormatFiscalYearLabel;
 
+  /// v8.1 Phase 23 — title for the cluster review screen
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant clusters'**
+  String get expensesClustersTitle;
+
+  /// v8.1 Phase 23 — empty state when the cluster list returns no pending items
+  ///
+  /// In en, this message translates to:
+  /// **'No clusters awaiting review.'**
+  String get expensesClustersEmpty;
+
+  /// v8.1 Phase 23 — label for the pending/accepted/rejected filter chips
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get expensesClustersStatusFilter;
+
+  /// v8.1 Phase 23 — title for the accept-cluster confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Accept cluster'**
+  String get expensesClusterAcceptTitle;
+
+  /// v8.1 Phase 23 — label for the canonical-name input on the accept dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Canonical name'**
+  String get expensesClusterAcceptCanonicalNameLabel;
+
+  /// v8.1 Phase 23 — validation error when canonical name is blank
+  ///
+  /// In en, this message translates to:
+  /// **'Canonical name is required'**
+  String get expensesClusterAcceptCanonicalNameRequired;
+
+  /// v8.1 Phase 23 — label for the optional category picker on accept
+  ///
+  /// In en, this message translates to:
+  /// **'Category id (optional)'**
+  String get expensesClusterAcceptCategoryOptional;
+
+  /// v8.1 Phase 23 — caption showing the cluster's member + transaction counts
+  ///
+  /// In en, this message translates to:
+  /// **'{memberCount} members · {transactionCount} transactions'**
+  String expensesClusterMembers(int memberCount, int transactionCount);
+
+  /// v8.1 Phase 23 — snackbar after a 409 (cluster is not pending)
+  ///
+  /// In en, this message translates to:
+  /// **'This cluster has already been processed.'**
+  String get expensesClusterAlreadyProcessed;
+
+  /// v8.1 Phase 23 — snackbar after a 404 (cross-group or unknown id)
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster not found.'**
+  String get expensesClusterNotFound;
+
+  /// v8.1 Phase 23 — title for the normalization rules browser
+  ///
+  /// In en, this message translates to:
+  /// **'Normalization rules'**
+  String get expensesNormalizationRulesTitle;
+
+  /// v8.1 Phase 23 — empty state for the rules list
+  ///
+  /// In en, this message translates to:
+  /// **'No normalization rules yet.'**
+  String get expensesNormalizationRulesEmpty;
+
+  /// v8.1 Phase 23 — label for the active-only filter toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get expensesNormalizationRulesActiveToggle;
+
   /// UI-14
   ///
   /// In en, this message translates to:

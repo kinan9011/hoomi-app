@@ -1373,7 +1373,22 @@ class ExpensesRepository {
     String? status,
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('fetchClusters — Phase 23 implementation');
+    final query = <String, dynamic>{};
+    if (status != null && status.isNotEmpty) {
+      query['status'] = status;
+    }
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.clusters,
+        queryParameters: query.isEmpty ? null : query,
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(MerchantClusterOut.fromJson)
+        .toList(growable: false);
   }
 
   /// POST `/clusters/{id}/accept` — promote a pending cluster to a rule.
@@ -1382,7 +1397,14 @@ class ExpensesRepository {
     ClusterAcceptRequest request, {
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('acceptCluster — Phase 23 implementation');
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.clusterAccept(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return MerchantClusterOut.fromJson(response.data ?? const {});
   }
 
   /// POST `/clusters/{id}/reject` — flip a pending cluster to rejected.
@@ -1390,7 +1412,13 @@ class ExpensesRepository {
     String id, {
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError('rejectCluster — Phase 23 implementation');
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.clusterReject(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return MerchantClusterOut.fromJson(response.data ?? const {});
   }
 
   /// GET `/clusters/rules?active=true|false`.
@@ -1398,9 +1426,22 @@ class ExpensesRepository {
     bool? active,
     CancelToken? cancelToken,
   }) async {
-    throw UnimplementedError(
-      'fetchNormalizationRules — Phase 23 implementation',
+    final query = <String, dynamic>{};
+    if (active != null) {
+      query['active'] = active ? 'true' : 'false';
+    }
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.clusterRules,
+        queryParameters: query.isEmpty ? null : query,
+        cancelToken: cancelToken,
+      ),
     );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(NormalizationRuleOut.fromJson)
+        .toList(growable: false);
   }
 
   // Phase 24 ────────────────────────────────────────────────────────────────

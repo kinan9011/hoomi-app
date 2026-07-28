@@ -1251,6 +1251,62 @@
   "@expensesFormatFiscalYearLabel": {
     "description": "v8.1 Phase 21 — used as a suffix on the statistics monthly chart title when a non-default fiscal year is configured."
   },
+  "expensesClustersTitle": "Merchant clusters",
+  "@expensesClustersTitle": {
+    "description": "v8.1 Phase 23 — title for the cluster review screen"
+  },
+  "expensesClustersEmpty": "No clusters awaiting review.",
+  "@expensesClustersEmpty": {
+    "description": "v8.1 Phase 23 — empty state when the cluster list returns no pending items"
+  },
+  "expensesClustersStatusFilter": "Status",
+  "@expensesClustersStatusFilter": {
+    "description": "v8.1 Phase 23 — label for the pending/accepted/rejected filter chips"
+  },
+  "expensesClusterAcceptTitle": "Accept cluster",
+  "@expensesClusterAcceptTitle": {
+    "description": "v8.1 Phase 23 — title for the accept-cluster confirmation dialog"
+  },
+  "expensesClusterAcceptCanonicalNameLabel": "Canonical name",
+  "@expensesClusterAcceptCanonicalNameLabel": {
+    "description": "v8.1 Phase 23 — label for the canonical-name input on the accept dialog"
+  },
+  "expensesClusterAcceptCanonicalNameRequired": "Canonical name is required",
+  "@expensesClusterAcceptCanonicalNameRequired": {
+    "description": "v8.1 Phase 23 — validation error when canonical name is blank"
+  },
+  "expensesClusterAcceptCategoryOptional": "Category id (optional)",
+  "@expensesClusterAcceptCategoryOptional": {
+    "description": "v8.1 Phase 23 — label for the optional category picker on accept"
+  },
+  "expensesClusterMembers": "{memberCount} members · {transactionCount} transactions",
+  "@expensesClusterMembers": {
+    "description": "v8.1 Phase 23 — caption showing the cluster's member + transaction counts",
+    "placeholders": {
+      "memberCount": { "type": "int" },
+      "transactionCount": { "type": "int" }
+    }
+  },
+  "expensesClusterAlreadyProcessed": "This cluster has already been processed.",
+  "@expensesClusterAlreadyProcessed": {
+    "description": "v8.1 Phase 23 — snackbar after a 409 (cluster is not pending)"
+  },
+  "expensesClusterNotFound": "Cluster not found.",
+  "@expensesClusterNotFound": {
+    "description": "v8.1 Phase 23 — snackbar after a 404 (cross-group or unknown id)"
+  },
+  "expensesNormalizationRulesTitle": "Normalization rules",
+  "@expensesNormalizationRulesTitle": {
+    "description": "v8.1 Phase 23 — title for the normalization rules browser"
+  },
+  "expensesNormalizationRulesEmpty": "No normalization rules yet.",
+  "@expensesNormalizationRulesEmpty": {
+    "description": "v8.1 Phase 23 — empty state for the rules list"
+  },
+  "expensesNormalizationRulesActiveToggle": "Active",
+  "@expensesNormalizationRulesActiveToggle": {
+    "description": "v8.1 Phase 23 — label for the active-only filter toggle"
+  },
   "expensesFormatLoadError": "Could not load format preferences.",
   "@expensesFormatLoadError": {
     "description": "UI-14"
