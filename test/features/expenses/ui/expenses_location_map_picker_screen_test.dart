@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/transactions_map_controller.dart';
@@ -11,6 +14,21 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockRepo extends Mock implements ExpensesRepository {}
+
+class _TestMapController extends TransactionsMapController {
+  _TestMapController({
+    required super.repository,
+    required super.cancelToken,
+  }) : super(query: const <String, dynamic>{});
+
+  void markLoaded() {
+    state = const TransactionsMapState(
+      status: TransactionsMapStatus.loaded,
+      points: <TransactionMapPoint>[],
+      error: null,
+    );
+  }
+}
 
 ThemeData _testTheme() {
   return ThemeData(
@@ -38,6 +56,8 @@ ThemeData _testTheme() {
   );
 }
 
+typedef _PickedLocation = ({double lat, double lng, String name});
+
 void main() {
   late _MockRepo repo;
 
@@ -61,7 +81,43 @@ void main() {
         )).thenAnswer((_) async => <int>[]);
   });
 
-  testWidgets('Confirm button disabled until a point is tapped', (tester) async {
+  testWidgets('tap map enables Confirm and pops with picked coords', (tester) async {
+    final pickerResult = Completer<Object?>();
+
+    final router = GoRouter(
+      initialLocation: '/',
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, state) => Scaffold(
+            body: Center(
+              child: Builder(
+                builder: (innerContext) => ElevatedButton(
+                  onPressed: () {
+                    GoRouter.of(innerContext)
+                        .push<Object?>('/picker')
+                        .then((result) {
+                      if (!pickerResult.isCompleted) {
+                        pickerResult.complete(result);
+                      }
+                    });
+                  },
+                  child: const Text('open picker'),
+                ),
+              ),
+            ),
+          ),
+        ),
+        GoRoute(
+          path: '/picker',
+          builder: (context, state) => const ExpensesLocationMapPickerScreen(
+            initialLat: 52.52,
+            initialLng: 13.405,
+          ),
+        ),
+      ],
+    );
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -69,27 +125,45 @@ void main() {
           transactionsMapControllerProvider(
             '',
           ).overrideWith((ref) {
-            return TransactionsMapController(
+            final controller = _TestMapController(
               repository: repo,
-              query: const <String, dynamic>{},
               cancelToken: CancelToken(),
             );
+            controller.markLoaded();
+            return controller;
           }),
         ],
-        child: MaterialApp(
+        child: MaterialApp.router(
           theme: _testTheme(),
+          routerConfig: router,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const ExpensesLocationMapPickerScreen(
-            initialLat: 52.52,
-            initialLng: 13.405,
-          ),
         ),
       ),
     );
+
+    await tester.tap(find.text('open picker'));
+    await tester.pumpAndSettle();
+
     final confirmFinder = find.widgetWithIcon(FilledButton, Icons.check);
     expect(confirmFinder, findsOneWidget);
-    final btn = tester.widget<FilledButton>(confirmFinder);
-    expect(btn.onPressed, isNull);
+    expect(tester.widget<FilledButton>(confirmFinder).onPressed, isNull);
+
+    await tester.tapAt(const Offset(400, 200));
+    await tester.pump();
+
+    expect(tester.widget<FilledButton>(confirmFinder).onPressed, isNotNull);
+
+    await tester.tap(confirmFinder);
+    await tester.pumpAndSettle();
+
+    expect(pickerResult.isCompleted, isTrue);
+    final result = await pickerResult.future;
+    expect(result, isNotNull);
+    final rec = result as _PickedLocation;
+    expect(rec.name, '');
+    expect(rec.lat.isFinite, isTrue);
+    expect(rec.lng.isFinite, isTrue);
+    expect(confirmFinder, findsNothing);
   });
 }
