@@ -43,6 +43,7 @@ class AccountUpdate with _$AccountUpdate {
     String? name,
     @JsonKey(name: 'category') String? category,
     @JsonKey(name: 'accountType') String? accountType,
+    @JsonKey(name: 'parentAccountId') String? parentAccountId,
     @JsonKey(name: 'currency') String? currency,
     @JsonKey(name: 'icon') String? icon,
     @JsonKey(name: 'color') String? color,

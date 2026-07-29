@@ -6138,6 +6138,18 @@ abstract class AppLocalizations {
   /// **'Wallet archived'**
   String get expensesWalletArchivedSuccess;
 
+  /// No description provided for @expensesWalletAccountTypeSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single account'**
+  String get expensesWalletAccountTypeSingle;
+
+  /// No description provided for @expensesWalletAccountTypeMulti.
+  ///
+  /// In en, this message translates to:
+  /// **'Account with sub-accounts'**
+  String get expensesWalletAccountTypeMulti;
+
   /// No description provided for @expensesWalletBalanceLabel.
   ///
   /// In en, this message translates to:
@@ -6161,6 +6173,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currency'**
   String get expensesWalletCurrencyLabel;
+
+  /// No description provided for @expensesWalletColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get expensesWalletColorLabel;
 
   /// No description provided for @expensesWalletDeletedSuccess.
   ///
@@ -6191,6 +6209,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get expensesWalletNameLabel;
+
+  /// No description provided for @expensesWalletInitialBalanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial balance'**
+  String get expensesWalletInitialBalanceLabel;
+
+  /// No description provided for @expensesWalletInitialBalanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 0.00'**
+  String get expensesWalletInitialBalanceHint;
+
+  /// No description provided for @expensesWalletParentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent wallet'**
+  String get expensesWalletParentLabel;
+
+  /// No description provided for @expensesWalletParentNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No parent'**
+  String get expensesWalletParentNone;
 
   /// No description provided for @expensesWalletNameRequired.
   ///
@@ -6281,6 +6323,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status'**
   String get expensesWalletStatusLabel;
+
+  /// No description provided for @expensesWalletStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get expensesWalletStatusActive;
+
+  /// No description provided for @expensesWalletStatusArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get expensesWalletStatusArchived;
+
+  /// No description provided for @expensesWalletStatusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get expensesWalletStatusClosed;
+
+  /// No description provided for @expensesWalletTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get expensesWalletTypeLabel;
 
   /// No description provided for @expensesWalletsTitle.
   ///

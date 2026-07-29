@@ -121,6 +121,17 @@ class CachedExpensesRepository implements ExpensesRepository {
     _trackedKeys.clear();
   }
 
+  /// Runs [operation] against the inner repo and invalidates this group's
+  /// cache on success. The list/detail controllers reload after a successful
+  /// mutation, so leaving the read cache intact makes that reload return
+  /// stale data until the screen is recreated — see shopping repo for the
+  /// same pattern.
+  Future<T> _mutate<T>(Future<T> Function() operation) async {
+    final result = await operation();
+    await invalidateAll();
+    return result;
+  }
+
   // ─── Cached reads ─────────────────────────────────────────────────────────
 
   @override
@@ -330,7 +341,9 @@ class CachedExpensesRepository implements ExpensesRepository {
     AccountCreate request, {
     CancelToken? cancelToken,
   }) =>
-      _inner.createAccount(request, cancelToken: cancelToken);
+      _mutate(
+        () => _inner.createAccount(request, cancelToken: cancelToken),
+      );
 
   @override
   Future<AccountOut> updateAccount(
@@ -338,11 +351,13 @@ class CachedExpensesRepository implements ExpensesRepository {
     AccountUpdate request, {
     CancelToken? cancelToken,
   }) =>
-      _inner.updateAccount(id, request, cancelToken: cancelToken);
+      _mutate(
+        () => _inner.updateAccount(id, request, cancelToken: cancelToken),
+      );
 
   @override
   Future<void> deleteAccount(String id, {CancelToken? cancelToken}) =>
-      _inner.deleteAccount(id, cancelToken: cancelToken);
+      _mutate(() => _inner.deleteAccount(id, cancelToken: cancelToken));
 
   @override
   Future<AccountBalanceOut> fetchAccountBalance(

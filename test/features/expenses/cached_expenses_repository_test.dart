@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
@@ -14,6 +13,7 @@ void main() {
     registerFallbackValue(
       const AccountCreate(name: 'fb', accountType: 'cash'),
     );
+    registerFallbackValue(const AccountUpdate());
   });
 
   late _MockExpensesRepository inner;
@@ -138,7 +138,29 @@ void main() {
   });
 
   group('mutations bypass cache', () {
-    test('createAccount delegates to inner', () async {
+    Future<void> primeAccountAndListCache() async {
+      when(() => inner.fetchAccounts(cancelToken: any(named: 'cancelToken')))
+          .thenAnswer((_) async => [sampleAccount()]);
+      await cache.fetchAccounts();
+      when(() => inner.fetchAccount(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          )).thenAnswer((_) async => sampleAccount());
+      await cache.fetchAccount('acc-1');
+    }
+
+    test('createAccount delegates to inner and invalidates cache', () async {
+      await primeAccountAndListCache();
+      final before = await db.select(db.cachedEntities).get();
+      expect(
+        before.where(
+          (r) =>
+              r.entityType == 'expenses_accounts' ||
+              r.entityType == 'expenses_account',
+        ),
+        isNotEmpty,
+      );
+
       when(() => inner.createAccount(
             any(),
             cancelToken: any(named: 'cancelToken'),
@@ -148,6 +170,62 @@ void main() {
         const AccountCreate(name: 'New', accountType: 'cash'),
       );
       expect(result.id, 'new');
+
+      final after = await db.select(db.cachedEntities).get();
+      expect(
+        after.where(
+          (r) =>
+              r.entityType == 'expenses_accounts' ||
+              r.entityType == 'expenses_account',
+        ),
+        isEmpty,
+      );
+    });
+
+    test('updateAccount delegates to inner and invalidates cache', () async {
+      await primeAccountAndListCache();
+
+      when(() => inner.updateAccount(
+            any(),
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          )).thenAnswer((_) async => sampleAccount());
+
+      await cache.updateAccount(
+        'acc-1',
+        const AccountUpdate(name: 'Renamed'),
+      );
+
+      final after = await db.select(db.cachedEntities).get();
+      expect(
+        after.where(
+          (r) =>
+              r.entityType == 'expenses_accounts' ||
+              r.entityType == 'expenses_account',
+        ),
+        isEmpty,
+      );
+    });
+
+    test('deleteAccount delegates to inner and invalidates cache', () async {
+      await primeAccountAndListCache();
+
+      when(() => inner.deleteAccount(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          )).thenAnswer((_) async {});
+
+      await cache.deleteAccount('acc-1');
+
+      final after = await db.select(db.cachedEntities).get();
+      expect(
+        after.where(
+          (r) =>
+              r.entityType == 'expenses_accounts' ||
+              r.entityType == 'expenses_account',
+        ),
+        isEmpty,
+      );
     });
   });
 }

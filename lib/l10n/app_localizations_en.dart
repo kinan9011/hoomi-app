@@ -3216,6 +3216,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesWalletArchivedSuccess => 'Wallet archived';
 
   @override
+  String get expensesWalletAccountTypeSingle => 'Single account';
+
+  @override
+  String get expensesWalletAccountTypeMulti => 'Account with sub-accounts';
+
+  @override
   String get expensesWalletBalanceLabel => 'Balance';
 
   @override
@@ -3227,6 +3233,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesWalletCurrencyLabel => 'Currency';
+
+  @override
+  String get expensesWalletColorLabel => 'Color';
 
   @override
   String get expensesWalletDeletedSuccess => 'Wallet deleted';
@@ -3242,6 +3251,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesWalletNameLabel => 'Name';
+
+  @override
+  String get expensesWalletInitialBalanceLabel => 'Initial balance';
+
+  @override
+  String get expensesWalletInitialBalanceHint => 'e.g. 0.00';
+
+  @override
+  String get expensesWalletParentLabel => 'Parent wallet';
+
+  @override
+  String get expensesWalletParentNone => 'No parent';
 
   @override
   String get expensesWalletNameRequired => 'Name is required';
@@ -3289,6 +3310,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesWalletStatusLabel => 'Status';
+
+  @override
+  String get expensesWalletStatusActive => 'Active';
+
+  @override
+  String get expensesWalletStatusArchived => 'Archived';
+
+  @override
+  String get expensesWalletStatusClosed => 'Closed';
+
+  @override
+  String get expensesWalletTypeLabel => 'Type';
 
   @override
   String get expensesWalletsTitle => 'Wallets';

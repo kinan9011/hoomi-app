@@ -3196,6 +3196,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesWalletArchivedSuccess => 'تمت أرشفة المحفظة';
 
   @override
+  String get expensesWalletAccountTypeSingle => 'حساب واحد';
+
+  @override
+  String get expensesWalletAccountTypeMulti => 'حساب متعدد الفروع';
+
+  @override
   String get expensesWalletBalanceLabel => 'الرصيد';
 
   @override
@@ -3206,6 +3212,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesWalletCurrencyLabel => 'العملة';
+
+  @override
+  String get expensesWalletColorLabel => 'اللون';
 
   @override
   String get expensesWalletDeletedSuccess => 'تم حذف المحفظة';
@@ -3221,6 +3230,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesWalletNameLabel => 'الاسم';
+
+  @override
+  String get expensesWalletInitialBalanceLabel => 'الرصيد الافتتاحي';
+
+  @override
+  String get expensesWalletInitialBalanceHint => 'مثال: 0.00';
+
+  @override
+  String get expensesWalletParentLabel => 'المحفظة الأب';
+
+  @override
+  String get expensesWalletParentNone => 'بدون أب';
 
   @override
   String get expensesWalletNameRequired => 'الاسم مطلوب';
@@ -3266,6 +3287,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesWalletStatusLabel => 'الحالة';
+
+  @override
+  String get expensesWalletStatusActive => 'نشطة';
+
+  @override
+  String get expensesWalletStatusArchived => 'مؤرشفة';
+
+  @override
+  String get expensesWalletStatusClosed => 'مغلقة';
+
+  @override
+  String get expensesWalletTypeLabel => 'النوع';
 
   @override
   String get expensesWalletsTitle => 'المحافظ';

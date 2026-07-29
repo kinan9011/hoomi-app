@@ -1,17 +1,56 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/hoomi_color_picker_field.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../_shared/currencies/currencies_controller.dart';
 import '../../settings/controllers/active_group_notifier.dart';
 import '../data/account_detail_controller.dart';
 import '../data/account_form_controller.dart';
+import '../data/account_list_controller.dart';
 import '../models/expenses_models.dart';
 
-/// S3 — Account create / edit form.
+const _kBackendCategories = <String>[
+  'cash',
+  'checking_account',
+  'credit_card',
+  'virtual',
+  'debt',
+  'receivables',
+  'investment',
+  'savings_account',
+  'certificate_of_deposit',
+];
+
+const _kBackendAccountTypes = <String>[
+  'single_account',
+  'multi_sub_accounts',
+];
+
+const _kDefaultColor = '#9E9E9E';
+
+String _categoryLabel(String value) => value
+    .split('_')
+    .map((w) => w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}')
+    .join(' ');
+
+String _statusLabel(AccountStatus status, AppLocalizations l10n) {
+  switch (status) {
+    case AccountStatus.active:
+      return l10n.expensesWalletStatusActive;
+    case AccountStatus.archived:
+      return l10n.expensesWalletStatusArchived;
+    case AccountStatus.closed:
+      return l10n.expensesWalletStatusClosed;
+  }
+}
+
 class ExpensesAccountFormScreen extends ConsumerStatefulWidget {
   const ExpensesAccountFormScreen({
     super.key,
@@ -31,10 +70,16 @@ class _ExpensesAccountFormScreenState
     extends ConsumerState<ExpensesAccountFormScreen> {
   final _nameController = TextEditingController();
   final _notesController = TextEditingController();
+  final _initialBalanceController = TextEditingController();
 
   bool _submitting = false;
   String? _nameError;
   String _currency = '';
+  String _category = 'cash';
+  String _accountType = 'single_account';
+  AccountStatus _status = AccountStatus.active;
+  String _color = _kDefaultColor;
+  String? _parentAccountId;
 
   bool get _isEdit => widget.accountId != null;
 
@@ -57,6 +102,15 @@ class _ExpensesAccountFormScreenState
         _nameController.text = account.name;
         _currency = account.currency;
         _notesController.text = account.comment;
+        _category = _kBackendCategories.contains(account.category)
+            ? account.category
+            : 'cash';
+        _accountType = _kBackendAccountTypes.contains(account.accountType)
+            ? account.accountType
+            : 'single_account';
+        _status = account.status;
+        _color = account.color.isEmpty ? _kDefaultColor : account.color;
+        _parentAccountId = account.parentAccountId;
       });
     });
   }
@@ -65,14 +119,15 @@ class _ExpensesAccountFormScreenState
   void dispose() {
     _nameController.dispose();
     _notesController.dispose();
+    _initialBalanceController.dispose();
     super.dispose();
   }
 
-  bool _validate() {
-    final l10n = AppLocalizations.of(context)!;
+  bool _validate(AppLocalizations l10n) {
+    final name = _nameController.text.trim();
     String? nameErr;
 
-    if (_nameController.text.trim().isEmpty) {
+    if (name.isEmpty) {
       nameErr = l10n.expensesWalletNameRequired;
     }
 
@@ -84,9 +139,9 @@ class _ExpensesAccountFormScreenState
   }
 
   Future<void> _submit() async {
-    if (!_validate()) return;
-
     final l10n = AppLocalizations.of(context)!;
+    if (!_validate(l10n)) return;
+
     setState(() {
       _submitting = true;
       _nameError = null;
@@ -101,27 +156,55 @@ class _ExpensesAccountFormScreenState
           ? _currency
           : (ref.read(activeGroupNotifierProvider)?.currency ?? 'USD');
 
+      final commonPayload = (
+        name: _nameController.text.trim(),
+        currency: effectiveCurrency,
+        comment: _notesController.text.trim(),
+        category: _category,
+        accountType: _accountType,
+        color: _color,
+        status: _status,
+        parentAccountId: _parentAccountId,
+      );
+
       if (_isEdit) {
         await controller.saveEdit(
           widget.accountId!,
           AccountUpdate(
-            name: _nameController.text.trim(),
-            currency: effectiveCurrency,
-            comment: _notesController.text.trim(),
+            name: commonPayload.name,
+            currency: commonPayload.currency,
+            comment: commonPayload.comment,
+            category: commonPayload.category,
+            accountType: commonPayload.accountType,
+            color: commonPayload.color,
+            status: commonPayload.status,
+            parentAccountId: commonPayload.parentAccountId,
           ),
         );
       } else {
         await controller.saveCreate(
           AccountCreate(
-            name: _nameController.text.trim(),
-            currency: effectiveCurrency,
-            comment: _notesController.text.trim(),
+            name: commonPayload.name,
+            currency: commonPayload.currency,
+            comment: commonPayload.comment,
+            category: commonPayload.category,
+            accountType: commonPayload.accountType,
+            color: commonPayload.color,
+            status: commonPayload.status,
+            parentAccountId: commonPayload.parentAccountId,
+            initialBalance:
+                _initialBalanceController.text.trim().isEmpty
+                    ? '0'
+                    : _initialBalanceController.text.trim(),
           ),
         );
       }
 
       if (!mounted) return;
       setState(() => _submitting = false);
+      unawaited(
+        ref.read(accountListControllerProvider.notifier).load(),
+      );
       context.pop(true);
     } catch (_) {
       if (!mounted) return;
@@ -135,6 +218,10 @@ class _ExpensesAccountFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final listState = ref.watch(accountListControllerProvider);
+    final parentCandidates = listState.accounts
+        .where((a) => a.id != widget.accountId)
+        .toList(growable: false);
 
     return Scaffold(
       appBar: widget.showAppBar
@@ -151,7 +238,7 @@ class _ExpensesAccountFormScreenState
         submitLabel: _isEdit
             ? l10n.expensesWalletSaveChanges
             : l10n.expensesWalletSave,
-        cancelLabel: l10n.expensesArchiveWalletCancel, // Assuming we can use this or context.pop
+        cancelLabel: l10n.expensesArchiveWalletCancel,
         onCancel: () => context.pop(),
         onSubmit: _submitting ? null : _submit,
       ),
@@ -184,13 +271,74 @@ class _ExpensesAccountFormScreenState
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                   HoomiOneUiFormSection(
+                    title: l10n.expensesWalletTypeLabel,
+                    description: '',
+                    child: DropdownButtonFormField<String>(
+                      key: const Key('walletCategoryDropdown'),
+                      initialValue: _category,
+                      decoration: InputDecoration(
+                        labelText: l10n.expensesWalletTypeLabel,
+                      ),
+                      items: _kBackendCategories
+                          .map(
+                            (c) => DropdownMenuItem<String>(
+                              value: c,
+                              child: Text(_categoryLabel(c)),
+                            ),
+                          )
+                          .toList(),
+                      onChanged: _submitting
+                          ? null
+                          : (v) {
+                              if (v == null) return;
+                              setState(() => _category = v);
+                            },
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  HoomiOneUiFormSection(
+                    title: l10n.expensesWalletParentLabel,
+                    description: l10n.expensesWalletParentNone,
+                    child: DropdownButtonFormField<String?>(
+                      key: const Key('walletParentDropdown'),
+                      initialValue: _parentAccountId,
+                      decoration: InputDecoration(
+                        labelText: l10n.expensesWalletParentLabel,
+                      ),
+                      items: [
+                        DropdownMenuItem<String?>(
+                          value: null,
+                          child: Text(l10n.expensesWalletParentNone),
+                        ),
+                        ...parentCandidates.map(
+                          (a) => DropdownMenuItem<String?>(
+                            value: a.id,
+                            child: Text(a.name),
+                          ),
+                        ),
+                      ],
+                      onChanged: _submitting
+                          ? null
+                          : (v) {
+                              setState(() {
+                                _parentAccountId = v;
+                                _accountType = v == null
+                                    ? 'single_account'
+                                    : 'multi_sub_accounts';
+                              });
+                            },
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  HoomiOneUiFormSection(
                     title: l10n.expensesWalletCurrencyLabel,
-                    description: '', // Currency description might not be present in l10n
+                    description: '',
                     focus: false,
                     child: Consumer(
                       builder: (context, ref, _) {
                         final currencies = ref.watch(currenciesControllerProvider);
                         return DropdownButtonFormField<String>(
+                          key: const Key('walletCurrencyDropdown'),
                           initialValue: currencies.any((c) => c.code == _currency)
                               ? _currency
                               : null,
@@ -218,7 +366,67 @@ class _ExpensesAccountFormScreenState
                     ),
                   ),
                   const SizedBox(height: HoomiSpacing.md),
-                  // Notes (optional)
+                  HoomiOneUiFormSection(
+                    title: l10n.expensesWalletColorLabel,
+                    description: '',
+                    child: HoomiColorPickerField(
+                      value: _color,
+                      onChanged: _submitting
+                          ? (_) {}
+                          : (c) => setState(() => _color = c),
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  if (!_isEdit) ...[
+                    HoomiOneUiFormSection(
+                      title: l10n.expensesWalletInitialBalanceLabel,
+                      description: l10n.expensesWalletInitialBalanceHint,
+                      child: TextFormField(
+                        key: const Key('walletInitialBalanceField'),
+                        controller: _initialBalanceController,
+                        enabled: !_submitting,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(
+                            RegExp(r'^\d*\.?\d{0,2}'),
+                          ),
+                        ],
+                        decoration: InputDecoration(
+                          labelText: l10n.expensesWalletInitialBalanceLabel,
+                          hintText: l10n.expensesWalletInitialBalanceHint,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                  ],
+                  HoomiOneUiFormSection(
+                    title: l10n.expensesWalletStatusLabel,
+                    description: '',
+                    child: DropdownButtonFormField<AccountStatus>(
+                      key: const Key('walletStatusDropdown'),
+                      initialValue: _status,
+                      decoration: InputDecoration(
+                        labelText: l10n.expensesWalletStatusLabel,
+                      ),
+                      items: AccountStatus.values
+                          .map(
+                            (s) => DropdownMenuItem<AccountStatus>(
+                              value: s,
+                              child: Text(_statusLabel(s, l10n)),
+                            ),
+                          )
+                          .toList(),
+                      onChanged: _submitting
+                          ? null
+                          : (v) {
+                              if (v == null) return;
+                              setState(() => _status = v);
+                            },
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
                   TextFormField(
                     controller: _notesController,
                     maxLines: 3,

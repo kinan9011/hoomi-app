@@ -78,82 +78,94 @@ class ExpensesAccountListScreen extends ConsumerWidget {
         }
 
         if (activeAccounts.isEmpty && archivedAccounts.isEmpty) {
-          return HoomiOneUiResponsiveContent(
-            child: CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(
-                  child: HoomiOneUiViewingHeader(
-                    title: l10n.expensesWalletsTitle,
-                    subtitle: '0.00',
+          return RefreshIndicator(
+            onRefresh: () =>
+                ref.read(accountListControllerProvider.notifier).load(),
+            child: HoomiOneUiResponsiveContent(
+              child: CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: HoomiOneUiViewingHeader(
+                      title: l10n.expensesWalletsTitle,
+                      subtitle: '0.00',
+                    ),
                   ),
-                ),
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: _AccountEmptyState(showCta: true),
-                ),
-              ],
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: _AccountEmptyState(showCta: true),
+                  ),
+                ],
+              ),
             ),
           );
         }
 
-        return HoomiOneUiResponsiveContent(
-          child: CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(
-                child: HoomiOneUiViewingHeader(
-                  title: l10n.expensesWalletsTitle,
-                  subtitle: totalBalance.toStringAsFixed(2),
-                ),
-              ),
-              if (activeAccounts.isNotEmpty) ...[
+        return RefreshIndicator(
+          onRefresh: () =>
+              ref.read(accountListControllerProvider.notifier).load(),
+          child: HoomiOneUiResponsiveContent(
+            child: CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
                 SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: HoomiSpacing.md,
-                      vertical: HoomiSpacing.sm,
-                    ),
-                    child: Text(
-                      l10n.expensesWalletsTabActive,
-                      style: HoomiOneUi.subheader(context)?.copyWith(
-                        color: colors.inkMuted,
+                  child: HoomiOneUiViewingHeader(
+                    title: l10n.expensesWalletsTitle,
+                    subtitle: totalBalance.toStringAsFixed(2),
+                  ),
+                ),
+                if (activeAccounts.isNotEmpty) ...[
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: HoomiSpacing.md,
+                        vertical: HoomiSpacing.sm,
+                      ),
+                      child: Text(
+                        l10n.expensesWalletsTabActive,
+                        style: HoomiOneUi.subheader(context)?.copyWith(
+                          color: colors.inkMuted,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (ctx, i) => _AccountCard(account: activeAccounts[i]),
-                    childCount: activeAccounts.length,
-                  ),
-                ),
-              ],
-              if (archivedAccounts.isNotEmpty) ...[
-                const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.lg)),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: HoomiSpacing.md,
-                      vertical: HoomiSpacing.sm,
+                  SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                      (ctx, i) => _AccountCard(account: activeAccounts[i]),
+                      childCount: activeAccounts.length,
                     ),
-                    child: Text(
-                      l10n.expensesWalletsTabArchived,
-                      style: HoomiOneUi.subheader(context)?.copyWith(
-                        color: colors.inkMuted,
+                  ),
+                ],
+                if (archivedAccounts.isNotEmpty) ...[
+                  const SliverToBoxAdapter(
+                    child: SizedBox(height: HoomiSpacing.lg),
+                  ),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: HoomiSpacing.md,
+                        vertical: HoomiSpacing.sm,
+                      ),
+                      child: Text(
+                        l10n.expensesWalletsTabArchived,
+                        style: HoomiOneUi.subheader(context)?.copyWith(
+                          color: colors.inkMuted,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (ctx, i) => _AccountCard(account: archivedAccounts[i]),
-                    childCount: archivedAccounts.length,
+                  SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                      (ctx, i) => _AccountCard(account: archivedAccounts[i]),
+                      childCount: archivedAccounts.length,
+                    ),
                   ),
+                ],
+                const SliverToBoxAdapter(
+                  child: SizedBox(height: HoomiSpacing.xl2 * 2), // FAB spacing
                 ),
               ],
-              const SliverToBoxAdapter(
-                child: SizedBox(height: HoomiSpacing.xl2 * 2), // FAB spacing
-              ),
-            ],
+            ),
           ),
         );
     }

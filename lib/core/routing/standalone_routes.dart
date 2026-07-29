@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/_shared/currencies/currencies_bootstrap_screen.dart';
@@ -26,8 +25,6 @@ import '../../features/auth/ui/two_factor_screen.dart';
 import '../../features/food/ui/food_barcode_scan_screen.dart';
 import '../../features/onboarding/ui/onboarding_screen.dart';
 import '../../features/onboarding/ui/splash_screen.dart';
-import '../../features/payments/data/subscription_status_notifier.dart';
-import '../../features/payments/models/subscription_models.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
 import '../../features/shared/ui/shared_item_viewer_screen.dart';
 import 'generated/manifest.dart';
@@ -78,172 +75,6 @@ final List<RouteBase> authRoutes = [
 /// without the adaptive shell so the screen owns its own chrome (AppBar,
 /// bottom-nav, etc.).
 final List<RouteBase> standaloneTopLevelRoutes = [
-  GoRoute(
-    path: Routes.expensesWallets_,
-    builder: (c, s) => screenFactories['expensesWallets']!(c, s),
-    routes: [
-      GoRoute(
-        path: 'create',
-        builder: (c, s) => screenFactories['expensesWalletCreate']!(c, s),
-      ),
-      GoRoute(
-        path: ':id',
-        builder: (c, s) => screenFactories['expensesWalletDetail']!(c, s),
-        routes: [
-          GoRoute(
-            path: 'edit',
-            builder: (c, s) => screenFactories['expensesWalletEdit']!(c, s),
-          ),
-          GoRoute(
-            path: 'transactions',
-            builder: (c, s) =>
-                screenFactories['expensesWalletTransactions']!(c, s),
-          ),
-        ],
-      ),
-    ],
-  ),
-  GoRoute(
-    path: Routes.expensesCategories_,
-    builder: (c, s) => screenFactories['expensesCategories']!(c, s),
-    routes: [
-      GoRoute(
-        path: 'create',
-        builder: (c, s) => screenFactories['expensesCategoryCreate']!(c, s),
-      ),
-      GoRoute(
-        path: ':id/edit',
-        builder: (c, s) => screenFactories['expensesCategoryEdit']!(c, s),
-      ),
-    ],
-  ),
-  GoRoute(
-    path: Routes.expensesTransactionsList_,
-    redirect: (context, state) {
-      final tier = ProviderScope.containerOf(
-        context,
-      ).read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
-      if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
-        return Routes.billingRoot_;
-      }
-      return null;
-    },
-    builder: (c, s) => screenFactories['expensesTransactionsList']!(c, s),
-    routes: [
-      GoRoute(
-        path: 'create',
-        builder: (c, s) => screenFactories['expensesTransactionCreate']!(c, s),
-      ),
-      GoRoute(
-        path: ':txId',
-        builder: (c, s) => screenFactories['expensesTransactionDetail']!(c, s),
-        routes: [
-          GoRoute(
-            path: 'edit',
-            builder: (c, s) =>
-                screenFactories['expensesTransactionEdit']!(c, s),
-          ),
-        ],
-      ),
-    ],
-  ),
-  GoRoute(
-    path: Routes.expensesBudgets_,
-    builder: (c, s) => screenFactories['expensesBudgets']!(c, s),
-    routes: [
-      GoRoute(
-        path: 'create',
-        builder: (c, s) => screenFactories['expensesBudgetCreate']!(c, s),
-      ),
-      GoRoute(
-        path: 'categories/reorder',
-        builder: (c, s) =>
-            screenFactories['expensesBudgetCategoriesReorder']!(c, s),
-      ),
-      GoRoute(
-        path: ':budgetId',
-        builder: (c, s) => screenFactories['expensesBudgetDetail']!(c, s),
-        routes: [
-          GoRoute(
-            path: 'edit',
-            builder: (c, s) => screenFactories['expensesBudgetEdit']!(c, s),
-          ),
-        ],
-      ),
-    ],
-  ),
-  GoRoute(
-    path: Routes.expensesTags_,
-    builder: (c, s) => screenFactories['expensesTags']!(c, s),
-    routes: [
-      GoRoute(
-        path: 'groups',
-        builder: (c, s) => screenFactories['expensesTagGroups']!(c, s),
-        routes: [
-          GoRoute(
-            path: ':groupId',
-            builder: (c, s) => screenFactories['expensesTagGroupDetail']!(c, s),
-          ),
-        ],
-      ),
-    ],
-  ),
-  GoRoute(
-    path: '/expenses/templates',
-    builder: (c, s) => screenFactories['expensesTemplates']!(c, s),
-    routes: [
-      GoRoute(
-        path: 'create',
-        builder: (c, s) => screenFactories['expensesTemplateCreate']!(c, s),
-      ),
-      GoRoute(
-        path: ':templateId/edit',
-        builder: (c, s) => screenFactories['expensesTemplateEdit']!(c, s),
-      ),
-    ],
-  ),
-  GoRoute(
-    path: Routes.expensesExchangeRates_,
-    builder: (c, s) => screenFactories['expensesExchangeRates']!(c, s),
-  ),
-  GoRoute(
-    path: Routes.expensesImport_,
-    builder: (c, s) => screenFactories['expensesImport']!(c, s),
-  ),
-  GoRoute(
-    path: Routes.expensesStatistics_,
-    builder: (c, s) => screenFactories['expensesStatistics']!(c, s),
-  ),
-  GoRoute(
-    path: Routes.expensesFormat_,
-    builder: (c, s) => screenFactories['expensesFormat']!(c, s),
-  ),
-  GoRoute(
-    path: Routes.expensesMcp_,
-    builder: (c, s) => screenFactories['expensesMcp']!(c, s),
-  ),
-  GoRoute(
-    path: Routes.expensesMap_,
-    builder: (c, s) => screenFactories['expensesMap']!(c, s),
-  ),
-  GoRoute(
-    path: Routes.expensesExplorers_,
-    builder: (c, s) => screenFactories['expensesExplorers']!(c, s),
-    routes: [
-      GoRoute(
-        path: 'create',
-        builder: (c, s) => screenFactories['expensesExplorerCreate']!(c, s),
-      ),
-      GoRoute(
-        path: ':explorerId/edit',
-        builder: (c, s) => screenFactories['expensesExplorerEdit']!(c, s),
-      ),
-      GoRoute(
-        path: ':explorerId/results',
-        builder: (c, s) => screenFactories['expensesExplorerResults']!(c, s),
-      ),
-    ],
-  ),
   GoRoute(
     path: Routes.billingRoot_,
     builder: (c, s) => screenFactories['billingRoot']!(c, s),
