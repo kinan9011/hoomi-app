@@ -20,6 +20,21 @@ void main() {
     expect(Routes.pantryFoodDetail_(id: 'abc'), '/pantry/food/abc');
   });
 
+  test('expensesTransactionMapPicker route generated', () {
+    expect(
+      Routes.expensesTransactionMapPicker.path,
+      '/expenses/transactions/map-picker',
+    );
+    expect(
+      Routes.expensesTransactionMapPicker_,
+      '/expenses/transactions/map-picker',
+    );
+    expect(
+      screenFactories['expensesTransactionMapPicker'],
+      isNotNull,
+    );
+  });
+
   test('routeManifest is non-empty after first scaffold', () {
     expect(routeManifest, isNotEmpty);
     expect(routeManifest.any((r) => r.id == 'pantryRoot'), isTrue);
