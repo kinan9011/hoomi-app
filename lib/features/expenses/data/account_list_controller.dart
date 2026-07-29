@@ -59,15 +59,22 @@ class AccountListState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
+// ponytail: autoDispose — list screens refetch on remount, matching the
+// pattern used by clustersListControllerProvider and envelopesListControllerProvider.
+// Without it, a stale `loaded: []` state from a previous visit (e.g. opened
+// before the account was created in another client) persists across navigation
+// and the wallets page renders the empty state until a manual pull-to-refresh.
 final accountListControllerProvider =
-    StateNotifierProvider<AccountListController, AccountListState>((ref) {
-      final cancelToken = CancelToken();
-      ref.onDispose(cancelToken.cancel);
-      return AccountListController(
-        repository: ref.read(expensesRepositoryProvider),
-        cancelToken: cancelToken,
-      )..load();
-    });
+    StateNotifierProvider.autoDispose<AccountListController, AccountListState>(
+      (ref) {
+        final cancelToken = CancelToken();
+        ref.onDispose(cancelToken.cancel);
+        return AccountListController(
+          repository: ref.read(expensesRepositoryProvider),
+          cancelToken: cancelToken,
+        )..load();
+      },
+    );
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
