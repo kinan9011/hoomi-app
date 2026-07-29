@@ -184,7 +184,7 @@ class _ExpensesTransactionFormScreenState
     if (mounted) setState(() {});
   }
 
-  void _prefill() {
+  Future<void> _prefill() async {
     final tx = ref
         .read(transactionDetailControllerProvider(widget.transactionId!))
         .valueOrNull;
@@ -204,11 +204,23 @@ class _ExpensesTransactionFormScreenState
     _geoLngController.text = tx.geoLongitude?.toStringAsFixed(6) ?? '';
     _date = tx.date;
     _tagIds = const [];
-    // Tags + pictures are loaded async by their controllers.
+    setState(() {});
+    // Pictures loaded async by their controllers.
     ref
         .read(transactionPicturesControllerProvider(widget.transactionId!).notifier)
         .load();
-    setState(() {});
+    // Load transaction tags asynchronously; safe-fail to empty.
+    try {
+      final tags = await ref
+          .read(expensesRepositoryProvider)
+          .getTransactionTags(widget.transactionId!);
+      if (!mounted) return;
+      setState(() {
+        _tagIds = tags.map((t) => t.id).toList(growable: false);
+      });
+    } catch (_) {
+      // Leave _tagIds empty; user can re-assign.
+    }
   }
 
   // ── Template prefill + autocomplete ────────────────────────────────────────
