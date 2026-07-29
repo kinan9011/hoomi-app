@@ -191,6 +191,48 @@ void main() {
       },
     );
 
+    test(
+      'fetchTransactions GETs /transactions and unpacks TransactionListOut',
+      () async {
+        adapter.onGet = (path, _) => {
+          'transactions': [
+            {
+              'id': 'tx1',
+              'type': 'expense',
+              'accountId': 'a1',
+              'amount': '100',
+              'destAmount': '100',
+              'transactionTime': '1700000000000',
+              'timezoneUtcOffset': 0,
+              'comment': 'Lunch',
+              'hideAmount': false,
+              'scheduledCreated': false,
+              'merchant': 'Acme',
+              'status': 'cleared',
+              'exchangeRate': '1',
+              'referenceId': null,
+              'tags': <Map<String, dynamic>>[],
+              'splitLines': <Map<String, dynamic>>[],
+              'createdAt': '2026-01-01T00:00:00Z',
+              'updatedAt': '2026-01-01T00:00:00Z',
+            },
+          ],
+          'totalCount': 1,
+          'page': 1,
+          'pageSize': 50,
+          'totalIncome': '0',
+          'totalExpense': '100',
+          'totalNet': '-100',
+        };
+        final txs = await repo.fetchTransactions(query: {'accountId': 'a1'});
+        expect(txs, hasLength(1));
+        expect(txs.first.id, 'tx1');
+        expect(txs.first.merchant, 'Acme');
+        expect(adapter.lastGet, '/api/v1/expenses/transactions');
+        expect(adapter.lastGetQuery, {'accountId': 'a1'});
+      },
+    );
+
     test('fetchTransactionCalendar GETs /transactions/calendar', () async {
       adapter.onGet = (path, _) => {
         'days': {

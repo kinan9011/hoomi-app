@@ -194,17 +194,18 @@ class ExpensesRepository {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(
+      () => _dio.get<Map<String, dynamic>>(
         ExpensesApiPaths.transactions,
         queryParameters: query,
         cancelToken: cancelToken,
       ),
     );
-    final data = response.data ?? const <dynamic>[];
-    return data
+    final data = response.data ?? const <String, dynamic>{};
+    final items = (data['transactions'] as List<dynamic>? ?? const <dynamic>[])
         .whereType<Map<String, dynamic>>()
         .map(TransactionOut.fromJson)
         .toList(growable: false);
+    return items;
   }
 
   Future<TransactionOut> fetchTransaction(
