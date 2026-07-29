@@ -6561,6 +6561,7 @@
   "expensesFormTagsLabel": "الوسوم",
   "expensesFormTagsAddAction": "إضافة وسم",
   "expensesFormTagsEmpty": "لا توجد وسوم",
+  "expensesFormLocationTitle": "الموقع",
   "expensesFormLocationSet": "تم تحديد الموقع",
   "expensesFormLocationLatitudeLabel": "خط العرض",
   "expensesFormLocationLongitudeLabel": "خط الطول",
@@ -6598,6 +6599,7 @@
   "expensesCategoryTypeLabel": "ينطبق على",
   "expensesFormTagsAddNew": "إضافة وسم جديد…",
   "expensesFormTagsCreateError": "تعذر إنشاء الوسم",
+  "expensesFormTagsNewTagHint": "اسم الوسم الجديد",
   "expensesFormLocationUseGps": "استخدم موقعي",
   "expensesFormLocationPickOnMap": "اختر على الخريطة",
   "expensesFormLocationPickOnMapTitle": "اضغط على الخريطة لتحديد الموقع",
@@ -6605,5 +6607,6 @@
   "expensesFormLocationPermissionDenied": "تم رفض إذن الموقع",
   "expensesFormLocationPermissionOpenSettings": "افتح الإعدادات",
   "expensesFormLocationGpsError": "تعذر الحصول على موقعك",
-  "expensesFormLocationGpsServiceOff": "شغّل خدمات الموقع"
+  "expensesFormLocationGpsServiceOff": "شغّل خدمات الموقع",
+  "expensesFormLocationNotPicked": "غير محدد"
 }

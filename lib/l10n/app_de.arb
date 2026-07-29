@@ -3952,6 +3952,7 @@
   "expensesFormTagsLabel": "Schlagwörter",
   "expensesFormTagsAddAction": "Schlagwort hinzufügen",
   "expensesFormTagsEmpty": "Keine Schlagwörter",
+  "expensesFormLocationTitle": "Standort",
   "expensesFormLocationSet": "Standort gesetzt",
   "expensesFormLocationLatitudeLabel": "Breitengrad",
   "expensesFormLocationLongitudeLabel": "Längengrad",
@@ -3989,6 +3990,7 @@
   "expensesCategoryTypeLabel": "Gilt für",
   "expensesFormTagsAddNew": "Neuen Tag hinzufügen…",
   "expensesFormTagsCreateError": "Tag konnte nicht erstellt werden",
+  "expensesFormTagsNewTagHint": "Neuer Tag-Name",
   "expensesFormLocationUseGps": "Meinen Standort verwenden",
   "expensesFormLocationPickOnMap": "Auf Karte auswählen",
   "expensesFormLocationPickOnMapTitle": "Tippe auf die Karte, um den Standort zu setzen",
@@ -3996,5 +3998,6 @@
   "expensesFormLocationPermissionDenied": "Standortberechtigung verweigert",
   "expensesFormLocationPermissionOpenSettings": "Einstellungen öffnen",
   "expensesFormLocationGpsError": "Standort konnte nicht ermittelt werden",
-  "expensesFormLocationGpsServiceOff": "Standortdienste aktivieren"
+  "expensesFormLocationGpsServiceOff": "Standortdienste aktivieren",
+  "expensesFormLocationNotPicked": "Nicht ausgewählt"
 }

@@ -3,7 +3,7 @@ import 'package:geolocator/geolocator.dart';
 
 enum LocationPermissionStatus { granted, denied, deniedForever, serviceOff }
 
-typedef _Position = ({double lat, double lng});
+typedef LocationCoords = ({double lat, double lng});
 
 class LocationService {
   const LocationService();
@@ -17,14 +17,14 @@ class LocationService {
     }
     return switch (p) {
       LocationPermission.always ||
-      LocationPermission.whileInUse =>
-        LocationPermissionStatus.granted,
-      LocationPermission.deniedForever => LocationPermissionStatus.deniedForever,
+      LocationPermission.whileInUse => LocationPermissionStatus.granted,
+      LocationPermission.deniedForever =>
+        LocationPermissionStatus.deniedForever,
       _ => LocationPermissionStatus.denied,
     };
   }
 
-  Future<_Position?> getCurrentPosition({
+  Future<LocationCoords?> getCurrentPosition({
     Duration timeout = const Duration(seconds: 8),
   }) async {
     final status = await ensurePermission();

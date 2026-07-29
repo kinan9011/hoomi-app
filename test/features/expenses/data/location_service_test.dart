@@ -4,7 +4,6 @@ import 'package:hoomi_app/features/expenses/data/location_service.dart';
 
 void main() {
   const geolocatorChannel = MethodChannel('flutter.baseflow.com/geolocator');
-  const permissionChannel = MethodChannel('flutter.baseflow.com/permissions/methods');
 
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -16,21 +15,16 @@ void main() {
       }
       return null;
     });
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(permissionChannel, (call) async => 0);
   });
 
   tearDownAll(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(geolocatorChannel, null);
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(permissionChannel, null);
   });
 
   test('ensurePermission returns serviceOff when service disabled', () async {
     final svc = LocationService();
-    expect(svc, isNotNull);
-    expect(svc.ensurePermission, isA<Future<LocationPermissionStatus> Function()>());
+    expect(await svc.ensurePermission(), LocationPermissionStatus.serviceOff);
   });
 
   test('getCurrentPosition returns null when permission is not granted', () async {

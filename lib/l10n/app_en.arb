@@ -12054,6 +12054,7 @@
   "@expensesFormTagsEmpty": {
     "description": "Placeholder shown when no tags are selected"
   },
+  "expensesFormLocationTitle": "Location",
   "expensesFormLocationSet": "Location set",
   "@expensesFormLocationSet": {
     "description": "Badge shown next to a populated lat/lng pair"
@@ -12138,6 +12139,7 @@
   "expensesCategoryTypeLabel": "Applies to",
   "expensesFormTagsAddNew": "Add new tag…",
   "expensesFormTagsCreateError": "Couldn't create tag",
+  "expensesFormTagsNewTagHint": "New tag name",
   "expensesFormLocationUseGps": "Use my location",
   "expensesFormLocationPickOnMap": "Pick on map",
   "expensesFormLocationPickOnMapTitle": "Tap the map to set location",
@@ -12145,5 +12147,6 @@
   "expensesFormLocationPermissionDenied": "Location permission denied",
   "expensesFormLocationPermissionOpenSettings": "Open settings",
   "expensesFormLocationGpsError": "Couldn't get your location",
-  "expensesFormLocationGpsServiceOff": "Turn on location services"
+  "expensesFormLocationGpsServiceOff": "Turn on location services",
+  "expensesFormLocationNotPicked": "Not picked"
 }

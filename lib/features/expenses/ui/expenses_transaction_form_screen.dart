@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'package:geolocator/geolocator.dart' as geo;
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -33,22 +33,25 @@ const _kNoTemplate = '__none__';
 const _kMaxPictures = 10;
 const _kCommentMaxLength = 1000;
 const _kMatchDebounce = Duration(milliseconds: 500);
+const _kOrphanGroupId = '__orphan__';
 
 /// Pure filter — exposed for tests.
 List<CategoryOut> filterCategoriesForType(
   List<CategoryOut> all,
   TransactionType type,
 ) {
-  return all.where((c) {
-    final t = c.categoryType;
-    if (type == TransactionType.income) {
-      return t == null || t == 'income' || t == 'both';
-    }
-    if (type == TransactionType.expense) {
-      return t == null || t == 'expense' || t == 'both';
-    }
-    return false; // transfer / modifyBalance
-  }).toList(growable: false);
+  return all
+      .where((c) {
+        final t = c.categoryType;
+        if (type == TransactionType.income) {
+          return t == null || t == 'income' || t == 'both';
+        }
+        if (type == TransactionType.expense) {
+          return t == null || t == 'expense' || t == 'both';
+        }
+        return false; // transfer / modifyBalance
+      })
+      .toList(growable: false);
 }
 
 class _SplitLine {
@@ -56,7 +59,11 @@ class _SplitLine {
   final String? categoryId;
   final String amount;
 
-  _SplitLine copyWith({String? categoryId, String? amount, bool clearCategory = false}) {
+  _SplitLine copyWith({
+    String? categoryId,
+    String? amount,
+    bool clearCategory = false,
+  }) {
     return _SplitLine(
       categoryId: clearCategory ? null : (categoryId ?? this.categoryId),
       amount: amount ?? this.amount,
@@ -124,7 +131,8 @@ class _ExpensesTransactionFormScreenState
 
   // ── Type-derived visibility (mirrors Vue showCategory / showDestAccount / showTags) ──
 
-  bool get _showCategory => _type == TransactionType.income || _type == TransactionType.expense;
+  bool get _showCategory =>
+      _type == TransactionType.income || _type == TransactionType.expense;
   bool get _showDestAccount => _type == TransactionType.transfer;
   bool get _showTags => _showCategory;
   bool get _showSplit => _showCategory;
@@ -193,10 +201,12 @@ class _ExpensesTransactionFormScreenState
         .read(transactionDetailControllerProvider(widget.transactionId!))
         .valueOrNull;
     if (tx == null || !mounted) return;
-    _amountController.text = (double.tryParse(tx.amount) ?? 0).toStringAsFixed(2);
+    _amountController.text = (double.tryParse(tx.amount) ?? 0).toStringAsFixed(
+      2,
+    );
     if (tx.destAmount != '0') {
-      _destAmountController.text =
-          (double.tryParse(tx.destAmount) ?? 0).toStringAsFixed(2);
+      _destAmountController.text = (double.tryParse(tx.destAmount) ?? 0)
+          .toStringAsFixed(2);
     }
     _type = tx.type;
     _accountId = tx.accountId;
@@ -211,7 +221,9 @@ class _ExpensesTransactionFormScreenState
     setState(() {});
     // Pictures loaded async by their controllers.
     ref
-        .read(transactionPicturesControllerProvider(widget.transactionId!).notifier)
+        .read(
+          transactionPicturesControllerProvider(widget.transactionId!).notifier,
+        )
         .load();
     // Load transaction tags asynchronously; safe-fail to empty.
     try {
@@ -232,12 +244,14 @@ class _ExpensesTransactionFormScreenState
   void _applyTemplate(TemplateOut t) {
     setState(() {
       _type = t.transactionType;
-      if (t.accountId != null && t.accountId!.isNotEmpty) _accountId = t.accountId;
+      if (t.accountId != null && t.accountId!.isNotEmpty)
+        _accountId = t.accountId;
       if (t.categoryId != null && t.categoryId!.isNotEmpty) {
         _categoryId = t.categoryId;
       }
-      _amountController.text =
-          (double.tryParse(t.amount) ?? 0).toStringAsFixed(2);
+      _amountController.text = (double.tryParse(t.amount) ?? 0).toStringAsFixed(
+        2,
+      );
       if (t.relatedAccountId != null && t.relatedAccountId!.isNotEmpty) {
         _destAccountId = t.relatedAccountId;
       }
@@ -402,7 +416,9 @@ class _ExpensesTransactionFormScreenState
     setState(() => _scanning = true);
     try {
       final result = await ref
-          .read(transactionFormControllerProvider(widget.transactionId).notifier)
+          .read(
+            transactionFormControllerProvider(widget.transactionId).notifier,
+          )
           .recognizeReceipt(xFile.path, filename: xFile.name);
       if (!mounted) return;
       setState(() {
@@ -418,22 +434,25 @@ class _ExpensesTransactionFormScreenState
         if (parsedDate != null) _date = parsedDate;
       });
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesReceiptScanned)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesReceiptScanned)));
     } catch (_) {
       if (!mounted) return;
       setState(() => _scanning = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesReceiptScanError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesReceiptScanError)));
     }
   }
 
   // ── Picture queue / pick (create mode) ─────────────────────────────────────
 
   Future<void> _pickImageForQueue(ImageSource source) async {
-    final xFile = await ImagePicker().pickImage(source: source, imageQuality: 85);
+    final xFile = await ImagePicker().pickImage(
+      source: source,
+      imageQuality: 85,
+    );
     if (xFile == null || !mounted) return;
     setState(() {
       if (_queuedPictures.length < _kMaxPictures) {
@@ -483,18 +502,21 @@ class _ExpensesTransactionFormScreenState
     );
 
     final repo = ref.read(expensesRepositoryProvider);
-    final controller =
-        ref.read(transactionFormControllerProvider(widget.transactionId).notifier);
+    final controller = ref.read(
+      transactionFormControllerProvider(widget.transactionId).notifier,
+    );
 
     try {
       TransactionOut tx;
       if (!_isEdit) {
         if (_splitEnabled && _splitLines.isNotEmpty) {
           final splits = _splitLines
-              .map((l) => TransactionSplitLine(
-                    categoryId: l.categoryId,
-                    amount: (_parseAmount(l.amount) ?? 0).toString(),
-                  ))
+              .map(
+                (l) => TransactionSplitLine(
+                  categoryId: l.categoryId,
+                  amount: (_parseAmount(l.amount) ?? 0).toString(),
+                ),
+              )
               .toList(growable: false);
           tx = await repo.createTransactionWithSplits(
             TransactionCreateWithSplits(
@@ -564,7 +586,9 @@ class _ExpensesTransactionFormScreenState
 
       if (failed > 0) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.expensesFormPicturesQueueUploadError(failed))),
+          SnackBar(
+            content: Text(l10n.expensesFormPicturesQueueUploadError(failed)),
+          ),
         );
       }
 
@@ -625,10 +649,12 @@ class _ExpensesTransactionFormScreenState
     final allAccounts = accountsState.accounts;
     final leafAccounts = _leafAccounts(allAccounts);
     final destAccounts = _destAccounts(leafAccounts);
-    final sourceAccount =
-        leafAccounts.where((a) => a.id == _accountId).firstOrNull;
-    final destAccount =
-        leafAccounts.where((a) => a.id == _destAccountId).firstOrNull;
+    final sourceAccount = leafAccounts
+        .where((a) => a.id == _accountId)
+        .firstOrNull;
+    final destAccount = leafAccounts
+        .where((a) => a.id == _destAccountId)
+        .firstOrNull;
     final filteredCategories = _filteredCategories(categoriesState.categories);
 
     return Scaffold(
@@ -639,12 +665,13 @@ class _ExpensesTransactionFormScreenState
           child: HoomiOneUiResponsiveContent(
             maxWidth: HoomiOneUi.formMaxContentWidth,
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: HoomiOneUi.minimumSideMargin,
-              ).copyWith(
-                top: widget.showAppBar ? HoomiOneUi.sectionSpacing : 0,
-                bottom: HoomiOneUi.largeSectionSpacing,
-              ),
+              padding:
+                  const EdgeInsets.symmetric(
+                    horizontal: HoomiOneUi.minimumSideMargin,
+                  ).copyWith(
+                    top: widget.showAppBar ? HoomiOneUi.sectionSpacing : 0,
+                    bottom: HoomiOneUi.largeSectionSpacing,
+                  ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -652,8 +679,7 @@ class _ExpensesTransactionFormScreenState
                     HoomiOneUiViewingHeader(title: screenTitle, subtitle: ''),
 
                   // ── Template selector (create only) ──────────────────
-                  if (!_isEdit)
-                    _templateSection(l10n, templatesState),
+                  if (!_isEdit) _templateSection(l10n, templatesState),
 
                   // ── Type toggle + Amount + Calculator + Scan ────────
                   _amountSection(l10n, colors),
@@ -672,8 +698,7 @@ class _ExpensesTransactionFormScreenState
                   _dateTimeSection(l10n),
 
                   // ── Tags (income/expense only) ────────────────────────
-                  if (_showTags)
-                    _tagsSection(l10n, tagGroupsState),
+                  if (_showTags) _tagsSection(l10n, tagGroupsState),
 
                   // ── Location ──────────────────────────────────────────
                   _locationSection(l10n),
@@ -751,9 +776,13 @@ class _ExpensesTransactionFormScreenState
                 Expanded(
                   child: TextFormField(
                     controller: _amountController,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     textAlign: TextAlign.center,
-                    style: HoomiOneUi.expandedTitle(context)?.copyWith(color: colors.ink),
+                    style: HoomiOneUi.expandedTitle(
+                      context,
+                    )?.copyWith(color: colors.ink),
                     enabled: !_submitting,
                     onChanged: (_) => _clearFieldErrors(),
                     decoration: InputDecoration(
@@ -774,7 +803,9 @@ class _ExpensesTransactionFormScreenState
           ),
           const SizedBox(height: HoomiSpacing.md),
           OutlinedButton.icon(
-            onPressed: (_submitting || _scanning) ? null : () => _scanReceipt(l10n),
+            onPressed: (_submitting || _scanning)
+                ? null
+                : () => _scanReceipt(l10n),
             icon: _scanning
                 ? const SizedBox(
                     width: 18,
@@ -783,7 +814,9 @@ class _ExpensesTransactionFormScreenState
                   )
                 : const Icon(Icons.document_scanner_outlined, size: 18),
             label: Text(
-              _scanning ? l10n.expensesReceiptScanning : l10n.expensesReceiptScan,
+              _scanning
+                  ? l10n.expensesReceiptScanning
+                  : l10n.expensesReceiptScan,
             ),
           ),
         ],
@@ -806,8 +839,8 @@ class _ExpensesTransactionFormScreenState
               Text(
                 l10n.expensesTransactionTypeLockedHint,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
-                    ),
+                  color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
+                ),
               ),
           ],
         ),
@@ -840,12 +873,12 @@ class _ExpensesTransactionFormScreenState
           onSelectionChanged: _isEdit
               ? null
               : (s) => setState(() {
-                    _type = s.first;
-                    // Drop state that's type-incompatible.
-                    if (!_showCategory) _categoryId = null;
-                    if (!_showTags) _tagIds = const [];
-                    if (!_showDestAccount) _destAccountId = null;
-                  }),
+                  _type = s.first;
+                  // Drop state that's type-incompatible.
+                  if (!_showCategory) _categoryId = null;
+                  if (!_showTags) _tagIds = const [];
+                  if (!_showDestAccount) _destAccountId = null;
+                }),
         ),
       ],
     );
@@ -867,24 +900,14 @@ class _ExpensesTransactionFormScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _accountDropdown(
-            l10n,
-            leafAccounts,
-            sourceAccount,
-            isDest: false,
-          ),
+          _accountDropdown(l10n, leafAccounts, sourceAccount, isDest: false),
           if (_showCategory) ...[
             const SizedBox(height: HoomiSpacing.md),
             _categoryDropdown(l10n, filteredCategories),
           ],
           if (_showDestAccount) ...[
             const SizedBox(height: HoomiSpacing.md),
-            _accountDropdown(
-              l10n,
-              destAccounts,
-              destAccount,
-              isDest: true,
-            ),
+            _accountDropdown(l10n, destAccounts, destAccount, isDest: true),
           ],
           if (_showDestAccount && _isCrossCurrency(leafAccounts)) ...[
             const SizedBox(height: HoomiSpacing.md),
@@ -898,9 +921,9 @@ class _ExpensesTransactionFormScreenState
   Widget _accountDropdown(
     AppLocalizations l10n,
     List<AccountOut> accounts,
-    AccountOut? selected,
-    {required bool isDest}
-  ) {
+    AccountOut? selected, {
+    required bool isDest,
+  }) {
     final labelText = isDest
         ? l10n.expensesFormDestAccountLabel
         : l10n.expensesTransactionWalletLabel;
@@ -910,9 +933,7 @@ class _ExpensesTransactionFormScreenState
         decoration: InputDecoration(
           labelText: labelText,
           border: const OutlineInputBorder(),
-          helperText: isDest
-              ? l10n.expensesFormAccountNone
-              : null,
+          helperText: isDest ? l10n.expensesFormAccountNone : null,
           errorText: errorText,
         ),
         child: Text(
@@ -931,13 +952,15 @@ class _ExpensesTransactionFormScreenState
         errorText: errorText,
       ),
       items: accounts
-          .map((a) => DropdownMenuItem(
-                value: a.id,
-                child: Text(
-                  '${a.name} (${a.currency.toUpperCase()})',
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ))
+          .map(
+            (a) => DropdownMenuItem(
+              value: a.id,
+              child: Text(
+                '${a.name} (${a.currency.toUpperCase()})',
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          )
           .toList(growable: false),
       onChanged: _submitting
           ? null
@@ -955,7 +978,10 @@ class _ExpensesTransactionFormScreenState
     );
   }
 
-  Widget _categoryDropdown(AppLocalizations l10n, List<CategoryOut> categories) {
+  Widget _categoryDropdown(
+    AppLocalizations l10n,
+    List<CategoryOut> categories,
+  ) {
     final grouped = _groupCategories(categories);
     return DropdownButtonFormField<String>(
       initialValue: _categoryId ?? _kNoCategory,
@@ -977,10 +1003,8 @@ class _ExpensesTransactionFormScreenState
               child: Text(
                 group.parent!.name,
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                      color: Theme.of(context)
-                          .extension<HoomiColors>()!
-                          .inkMuted,
-                    ),
+                  color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
+                ),
               ),
             ),
           for (final c in group.children)
@@ -998,10 +1022,11 @@ class _ExpensesTransactionFormScreenState
       onChanged: _submitting
           ? null
           : (v) => setState(() {
-                _categoryId = (v == null || v == _kNoCategory || v.startsWith('__group_'))
-                    ? null
-                    : v;
-              }),
+              _categoryId =
+                  (v == null || v == _kNoCategory || v.startsWith('__group_'))
+                  ? null
+                  : v;
+            }),
     );
   }
 
@@ -1091,8 +1116,8 @@ class _ExpensesTransactionFormScreenState
     final prefix = target == today
         ? l10n.expensesTransactionToday
         : target == yesterday
-            ? l10n.expensesTransactionYesterday
-            : datePart;
+        ? l10n.expensesTransactionYesterday
+        : datePart;
     return '$prefix  $timePart';
   }
 
@@ -1119,7 +1144,9 @@ class _ExpensesTransactionFormScreenState
             InputChip(
               label: Text(t.name),
               onDeleted: () => setState(() {
-                _tagIds = _tagIds.where((id) => id != t.id).toList(growable: false);
+                _tagIds = _tagIds
+                    .where((id) => id != t.id)
+                    .toList(growable: false);
               }),
             ),
           ActionChip(
@@ -1132,7 +1159,10 @@ class _ExpensesTransactionFormScreenState
     );
   }
 
-  Future<void> _openTagPicker(AppLocalizations l10n, TagGroupsListState state) async {
+  Future<void> _openTagPicker(
+    AppLocalizations l10n,
+    TagGroupsListState state,
+  ) async {
     final selected = await showModalBottomSheet<Set<String>>(
       context: context,
       isScrollControlled: true,
@@ -1153,7 +1183,7 @@ class _ExpensesTransactionFormScreenState
     final hasCoords =
         _geoLatController.text.isNotEmpty && _geoLngController.text.isNotEmpty;
     return HoomiOneUiFormSection(
-      title: l10n.expensesFormLocationSet,
+      title: l10n.expensesFormLocationTitle,
       description: '',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1190,9 +1220,11 @@ class _ExpensesTransactionFormScreenState
             const SizedBox(height: HoomiSpacing.sm),
             Row(
               children: [
-                Icon(Icons.location_on_outlined,
-                    size: 16,
-                    color: Theme.of(context).extension<HoomiColors>()!.accent),
+                Icon(
+                  Icons.location_on_outlined,
+                  size: 16,
+                  color: Theme.of(context).extension<HoomiColors>()!.accent,
+                ),
                 const SizedBox(width: HoomiSpacing.xs),
                 Expanded(
                   child: Text(
@@ -1207,9 +1239,9 @@ class _ExpensesTransactionFormScreenState
                   onPressed: _submitting
                       ? null
                       : () => setState(() {
-                            _geoLatController.clear();
-                            _geoLngController.clear();
-                          }),
+                          _geoLatController.clear();
+                          _geoLngController.clear();
+                        }),
                 ),
               ],
             ),
@@ -1255,7 +1287,7 @@ class _ExpensesTransactionFormScreenState
             content: Text(l10n.expensesFormLocationPermissionDenied),
             action: SnackBarAction(
               label: l10n.expensesFormLocationPermissionOpenSettings,
-              onPressed: () => openAppSettings(),
+              onPressed: () => geo.Geolocator.openLocationSettings(),
             ),
           ),
         );
@@ -1285,9 +1317,12 @@ class _ExpensesTransactionFormScreenState
     TemplatesMatchState? matchState,
   ) {
     final suggestions =
-        matchState?.matches.where((m) => m.id != _templateSelectValue).toList() ??
-            const [];
-    final showSuggestions = suggestions.isNotEmpty && _commentController.text.trim().length >= 2;
+        matchState?.matches
+            .where((m) => m.id != _templateSelectValue)
+            .toList() ??
+        const [];
+    final showSuggestions =
+        suggestions.isNotEmpty && _commentController.text.trim().length >= 2;
     return HoomiOneUiFormSection(
       title: l10n.expensesTransactionNotesLabel,
       description: '',
@@ -1327,8 +1362,7 @@ class _ExpensesTransactionFormScreenState
                   child: ListView.separated(
                     shrinkWrap: true,
                     itemCount: suggestions.length,
-                    separatorBuilder: (_, _) =>
-                        const Divider(height: 1),
+                    separatorBuilder: (_, _) => const Divider(height: 1),
                     itemBuilder: (_, i) {
                       final t = suggestions[i];
                       return ListTile(
@@ -1358,7 +1392,8 @@ class _ExpensesTransactionFormScreenState
       (acc, l) => acc + (_parseAmount(l.amount) ?? 0),
     );
     final remaining = parentAmount - sum;
-    final valid = (remaining).abs() < 0.001 || !_splitEnabled || _splitLines.isEmpty;
+    final valid =
+        (remaining).abs() < 0.001 || !_splitEnabled || _splitLines.isEmpty;
     return HoomiOneUiFormSection(
       title: l10n.expensesFormSplitToggle,
       description: '',
@@ -1371,11 +1406,11 @@ class _ExpensesTransactionFormScreenState
             onChanged: _submitting
                 ? null
                 : (v) => setState(() {
-                      _splitEnabled = v;
-                      if (v && _splitLines.isEmpty) {
-                        _splitLines = [_SplitLine()];
-                      }
-                    }),
+                    _splitEnabled = v;
+                    if (v && _splitLines.isEmpty) {
+                      _splitLines = [_SplitLine()];
+                    }
+                  }),
             title: Text(l10n.expensesFormSplitToggle),
           ),
           if (_splitEnabled) ...[
@@ -1387,7 +1422,9 @@ class _ExpensesTransactionFormScreenState
               child: TextButton.icon(
                 onPressed: _submitting
                     ? null
-                    : () => setState(() => _splitLines = [..._splitLines, _SplitLine()]),
+                    : () => setState(
+                        () => _splitLines = [..._splitLines, _SplitLine()],
+                      ),
                 icon: const Icon(Icons.add, size: 16),
                 label: Text(l10n.expensesFormSplitAddLine),
               ),
@@ -1404,8 +1441,8 @@ class _ExpensesTransactionFormScreenState
                   Text(
                     l10n.expensesFormSplitInvalidSum,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context).extension<HoomiColors>()!.danger,
-                        ),
+                      color: Theme.of(context).extension<HoomiColors>()!.danger,
+                    ),
                   ),
               ],
             ),
@@ -1415,7 +1452,11 @@ class _ExpensesTransactionFormScreenState
     );
   }
 
-  Widget _splitLineRow(AppLocalizations l10n, List<CategoryOut> categories, int i) {
+  Widget _splitLineRow(
+    AppLocalizations l10n,
+    List<CategoryOut> categories,
+    int i,
+  ) {
     final line = _splitLines[i];
     return Padding(
       padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
@@ -1440,12 +1481,12 @@ class _ExpensesTransactionFormScreenState
               onChanged: _submitting
                   ? null
                   : (v) => setState(() {
-                        _splitLines = List.of(_splitLines);
-                        _splitLines[i] = line.copyWith(
-                          categoryId: v == _kNoCategory ? null : v,
-                          clearCategory: v == _kNoCategory,
-                        );
-                      }),
+                      _splitLines = List.of(_splitLines);
+                      _splitLines[i] = line.copyWith(
+                        categoryId: v == _kNoCategory ? null : v,
+                        clearCategory: v == _kNoCategory,
+                      );
+                    }),
             ),
           ),
           const SizedBox(width: HoomiSpacing.sm),
@@ -1454,8 +1495,9 @@ class _ExpensesTransactionFormScreenState
             child: TextFormField(
               initialValue: line.amount,
               enabled: !_submitting,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               decoration: const InputDecoration(border: OutlineInputBorder()),
               onChanged: (v) => setState(() {
                 _splitLines = List.of(_splitLines);
@@ -1469,8 +1511,8 @@ class _ExpensesTransactionFormScreenState
             onPressed: _submitting
                 ? null
                 : () => setState(() {
-                      _splitLines = List.of(_splitLines)..removeAt(i);
-                    }),
+                    _splitLines = List.of(_splitLines)..removeAt(i);
+                  }),
           ),
         ],
       ),
@@ -1515,8 +1557,8 @@ class _ExpensesTransactionFormScreenState
               child: OutlinedButton.icon(
                 onPressed:
                     _submitting || _queuedPictures.length >= _kMaxPictures
-                        ? null
-                        : () => _pickImageForQueue(ImageSource.gallery),
+                    ? null
+                    : () => _pickImageForQueue(ImageSource.gallery),
                 icon: const Icon(Icons.photo_library_outlined, size: 16),
                 label: Text(l10n.expensesTransactionAttachmentPickImage),
               ),
@@ -1526,8 +1568,8 @@ class _ExpensesTransactionFormScreenState
               child: OutlinedButton.icon(
                 onPressed:
                     _submitting || _queuedPictures.length >= _kMaxPictures
-                        ? null
-                        : () => _pickImageForQueue(ImageSource.camera),
+                    ? null
+                    : () => _pickImageForQueue(ImageSource.camera),
                 icon: const Icon(Icons.camera_alt_outlined, size: 16),
                 label: Text(l10n.expensesTransactionAttachmentPickCamera),
               ),
@@ -1558,16 +1600,20 @@ class _ExpensesTransactionFormScreenState
                 const SizedBox(width: HoomiSpacing.sm),
                 Expanded(
                   child: FilledButton(
-                    onPressed: _submitting ? null : () => _submit(andAddAnother: false),
+                    onPressed: _submitting
+                        ? null
+                        : () => _submit(andAddAnother: false),
                     child: _submitting
                         ? const SizedBox(
                             width: 18,
                             height: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : Text(_isEdit
-                            ? l10n.expensesTransactionSaveChanges
-                            : l10n.expensesTransactionSave),
+                        : Text(
+                            _isEdit
+                                ? l10n.expensesTransactionSaveChanges
+                                : l10n.expensesTransactionSave,
+                          ),
                   ),
                 ),
               ],
@@ -1577,8 +1623,9 @@ class _ExpensesTransactionFormScreenState
               SizedBox(
                 width: double.infinity,
                 child: TextButton.icon(
-                  onPressed:
-                      _submitting ? null : () => _submit(andAddAnother: true),
+                  onPressed: _submitting
+                      ? null
+                      : () => _submit(andAddAnother: true),
                   icon: const Icon(Icons.add_circle_outline, size: 16),
                   label: Text(l10n.expensesFormSaveAndAddAnother),
                 ),
@@ -1622,6 +1669,8 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
   final Map<String, TextEditingController> _draftControllers = {};
   final Set<String> _creatingGroups = {};
 
+  String _draftKeyFor(String? groupId) => 'g:${groupId ?? _kOrphanGroupId}';
+
   TextEditingController _controllerFor(String key) =>
       _draftControllers.putIfAbsent(key, () => TextEditingController());
 
@@ -1634,10 +1683,10 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
   }
 
   Future<void> _createTag({String? groupId}) async {
-    final key = groupId == null ? 'g:__orphan__' : 'g:$groupId';
+    final key = _draftKeyFor(groupId);
+    final creatingKey = groupId ?? _kOrphanGroupId;
     final name = _controllerFor(key).text.trim();
     if (name.isEmpty) return;
-    setState(() => _creatingGroups.remove(groupId ?? '__orphan__'));
     try {
       await ref
           .read(tagsListControllerProvider(groupId).notifier)
@@ -1648,16 +1697,19 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
           .tags
           .where((tag) => tag.name.trim().toLowerCase() == name.toLowerCase())
           .firstOrNull;
-      if (created != null) {
-        setState(() => _selected.add(created.id));
-      }
+      setState(() {
+        _creatingGroups.remove(creatingKey);
+        if (created != null) {
+          _selected.add(created.id);
+        }
+      });
       _controllerFor(key).clear();
     } catch (_) {
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesFormTagsCreateError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesFormTagsCreateError)));
     }
   }
 
@@ -1674,7 +1726,10 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
     final filterLower = _filter.trim().toLowerCase();
     final visibleOrphan = widget.tags
         .where((t) => t.tagGroupId == null)
-        .where((t) => filterLower.isEmpty || t.name.toLowerCase().contains(filterLower))
+        .where(
+          (t) =>
+              filterLower.isEmpty || t.name.toLowerCase().contains(filterLower),
+        )
         .toList(growable: false);
     return SafeArea(
       child: Padding(
@@ -1704,15 +1759,18 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                   for (final g in widget.groups)
                     if (widget.tags
                         .where((t) => t.tagGroupId == g.id)
-                        .any((t) =>
-                            filterLower.isEmpty ||
-                            t.name.toLowerCase().contains(filterLower)))
+                        .any(
+                          (t) =>
+                              filterLower.isEmpty ||
+                              t.name.toLowerCase().contains(filterLower),
+                        ))
                       _groupSection(context, g, colors, filterLower),
                   if (visibleOrphan.isNotEmpty) ...[
                     const SizedBox(height: HoomiSpacing.sm),
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: HoomiSpacing.sm),
+                        horizontal: HoomiSpacing.sm,
+                      ),
                       child: Text(
                         l10n.expensesTagsTitle,
                         style: Theme.of(context).textTheme.labelMedium,
@@ -1731,7 +1789,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                         }),
                         title: Text(t.name),
                       ),
-                    if (_creatingGroups.contains('__orphan__'))
+                    if (_creatingGroups.contains(_kOrphanGroupId))
                       Padding(
                         padding: const EdgeInsets.symmetric(
                           horizontal: HoomiSpacing.sm,
@@ -1741,14 +1799,13 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                             Expanded(
                               child: TextField(
                                 autofocus: true,
-                                controller: _controllerFor('g:__orphan__'),
-                                decoration: const InputDecoration(
-                                  hintText: 'New tag name',
-                                  border: OutlineInputBorder(),
+                                controller: _controllerFor(_draftKeyFor(null)),
+                                decoration: InputDecoration(
+                                  hintText: l10n.expensesFormTagsNewTagHint,
+                                  border: const OutlineInputBorder(),
                                   isDense: true,
                                 ),
-                                onSubmitted: (_) =>
-                                    _createTag(groupId: null),
+                                onSubmitted: (_) => _createTag(groupId: null),
                               ),
                             ),
                             const SizedBox(width: HoomiSpacing.sm),
@@ -1768,7 +1825,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                           alignment: Alignment.centerLeft,
                           child: TextButton.icon(
                             onPressed: () => setState(
-                              () => _creatingGroups.add('__orphan__'),
+                              () => _creatingGroups.add(_kOrphanGroupId),
                             ),
                             icon: const Icon(Icons.add, size: 16),
                             label: Text(l10n.expensesFormTagsAddNew),
@@ -1802,7 +1859,10 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
     final l10n = AppLocalizations.of(context)!;
     final tags = widget.tags
         .where((t) => t.tagGroupId == group.id)
-        .where((t) => filterLower.isEmpty || t.name.toLowerCase().contains(filterLower))
+        .where(
+          (t) =>
+              filterLower.isEmpty || t.name.toLowerCase().contains(filterLower),
+        )
         .toList(growable: false);
     if (tags.isEmpty) return const SizedBox.shrink();
     return Column(
@@ -1813,9 +1873,9 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
           padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
           child: Text(
             group.name,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: colors.inkMuted,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.labelMedium?.copyWith(color: colors.inkMuted),
           ),
         ),
         for (final t in tags)
@@ -1839,10 +1899,10 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                 Expanded(
                   child: TextField(
                     autofocus: true,
-                    controller: _controllerFor('g:${group.id}'),
-                    decoration: const InputDecoration(
-                      hintText: 'New tag name',
-                      border: OutlineInputBorder(),
+                    controller: _controllerFor(_draftKeyFor(group.id)),
+                    decoration: InputDecoration(
+                      hintText: l10n.expensesFormTagsNewTagHint,
+                      border: const OutlineInputBorder(),
                       isDense: true,
                     ),
                     onSubmitted: (v) => _createTag(groupId: group.id),
@@ -1862,9 +1922,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
-                onPressed: () => setState(
-                  () => _creatingGroups.add(group.id),
-                ),
+                onPressed: () => setState(() => _creatingGroups.add(group.id)),
                 icon: const Icon(Icons.add, size: 16),
                 label: Text(l10n.expensesFormTagsAddNew),
               ),
@@ -2049,11 +2107,12 @@ class _CalculatorModalState extends State<_CalculatorModal> {
                     backgroundColor: isOperator
                         ? colors.accent.withValues(alpha: 0.15)
                         : isAction
-                            ? colors.surfaceAlt
-                            : null,
+                        ? colors.surfaceAlt
+                        : null,
                     shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(HoomiSpacing.radiusXs),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusXs,
+                      ),
                     ),
                   ),
                   child: Text(

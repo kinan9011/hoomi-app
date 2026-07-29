@@ -50,9 +50,11 @@ class _ExpensesLocationMapPickerScreenState
             child: Row(
               children: [
                 Expanded(
-                  child: Text(_picked == null
-                      ? '—'
-                      : '${_picked!.lat.toStringAsFixed(5)}, ${_picked!.lng.toStringAsFixed(5)}'),
+                  child: Text(
+                    _picked == null
+                        ? l10n.expensesFormLocationNotPicked
+                        : '${_picked!.lat.toStringAsFixed(5)}, ${_picked!.lng.toStringAsFixed(5)}',
+                  ),
                 ),
                 TextButton(
                   onPressed: () => context.pop(),

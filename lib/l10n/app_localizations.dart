@@ -31092,6 +31092,12 @@ abstract class AppLocalizations {
   /// **'No tags assigned'**
   String get expensesFormTagsEmpty;
 
+  /// No description provided for @expensesFormLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get expensesFormLocationTitle;
+
   /// Badge shown next to a populated lat/lng pair
   ///
   /// In en, this message translates to:
@@ -31230,6 +31236,12 @@ abstract class AppLocalizations {
   /// **'Couldn\'t create tag'**
   String get expensesFormTagsCreateError;
 
+  /// No description provided for @expensesFormTagsNewTagHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New tag name'**
+  String get expensesFormTagsNewTagHint;
+
   /// No description provided for @expensesFormLocationUseGps.
   ///
   /// In en, this message translates to:
@@ -31277,6 +31289,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn on location services'**
   String get expensesFormLocationGpsServiceOff;
+
+  /// No description provided for @expensesFormLocationNotPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not picked'**
+  String get expensesFormLocationNotPicked;
 }
 
 class _AppLocalizationsDelegate

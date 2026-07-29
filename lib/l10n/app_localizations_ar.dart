@@ -17546,6 +17546,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesFormTagsEmpty => 'لا توجد وسوم';
 
   @override
+  String get expensesFormLocationTitle => 'الموقع';
+
+  @override
   String get expensesFormLocationSet => 'تم تحديد الموقع';
 
   @override
@@ -17631,6 +17634,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesFormTagsCreateError => 'تعذر إنشاء الوسم';
 
   @override
+  String get expensesFormTagsNewTagHint => 'اسم الوسم الجديد';
+
+  @override
   String get expensesFormLocationUseGps => 'استخدم موقعي';
 
   @override
@@ -17654,4 +17660,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesFormLocationGpsServiceOff => 'شغّل خدمات الموقع';
+
+  @override
+  String get expensesFormLocationNotPicked => 'غير محدد';
 }

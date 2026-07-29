@@ -17665,6 +17665,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesFormTagsEmpty => 'Keine Schlagwörter';
 
   @override
+  String get expensesFormLocationTitle => 'Standort';
+
+  @override
   String get expensesFormLocationSet => 'Standort gesetzt';
 
   @override
@@ -17751,6 +17754,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesFormTagsCreateError => 'Tag konnte nicht erstellt werden';
 
   @override
+  String get expensesFormTagsNewTagHint => 'Neuer Tag-Name';
+
+  @override
   String get expensesFormLocationUseGps => 'Meinen Standort verwenden';
 
   @override
@@ -17778,4 +17784,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesFormLocationGpsServiceOff => 'Standortdienste aktivieren';
+
+  @override
+  String get expensesFormLocationNotPicked => 'Nicht ausgewählt';
 }
