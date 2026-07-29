@@ -412,6 +412,13 @@ class CachedExpensesRepository implements ExpensesRepository {
       _inner.createTransaction(request, cancelToken: cancelToken);
 
   @override
+  Future<TransactionOut> createTransactionWithSplits(
+    TransactionCreateWithSplits request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.createTransactionWithSplits(request, cancelToken: cancelToken);
+
+  @override
   Future<TransactionOut> updateTransaction(
     String id,
     TransactionUpdate request, {

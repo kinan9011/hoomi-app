@@ -6090,6 +6090,18 @@ abstract class AppLocalizations {
   /// **'Type'**
   String get expensesTransactionTypeLabel;
 
+  /// No description provided for @expensesTransactionTypeModifyBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Modify balance'**
+  String get expensesTransactionTypeModifyBalance;
+
+  /// No description provided for @expensesTransactionTypeLockedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked while editing'**
+  String get expensesTransactionTypeLockedHint;
+
   /// No description provided for @expensesTransactionTypeTransfer.
   ///
   /// In en, this message translates to:
@@ -31013,6 +31025,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appearance and personal notes.'**
   String get utilitiesMeterFormSectionCustomDesc;
+
+  /// Dropdown label for the template selector at the top of the transaction form
+  ///
+  /// In en, this message translates to:
+  /// **'Use template'**
+  String get expensesFormTemplateSelector;
+
+  /// Placeholder shown when no template is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template'**
+  String get expensesFormTemplateNone;
+
+  /// Placeholder shown when no source account is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account'**
+  String get expensesFormAccountNone;
+
+  /// Placeholder for the no-category option
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get expensesFormCategoryNone;
+
+  /// Label for the destination account dropdown on transfer transactions
+  ///
+  /// In en, this message translates to:
+  /// **'Destination account'**
+  String get expensesFormDestAccountLabel;
+
+  /// Label for the destination amount field on cross-currency transfers
+  ///
+  /// In en, this message translates to:
+  /// **'Destination amount'**
+  String get expensesFormDestAmountLabel;
+
+  /// Label for the date/time picker on the transaction form
+  ///
+  /// In en, this message translates to:
+  /// **'Date & time'**
+  String get expensesFormDateTimeLabel;
+
+  /// Label for the time picker step
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get expensesFormTimeLabel;
+
+  /// Label for the tags section
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get expensesFormTagsLabel;
+
+  /// Button to open the tag picker bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get expensesFormTagsAddAction;
+
+  /// Placeholder shown when no tags are selected
+  ///
+  /// In en, this message translates to:
+  /// **'No tags assigned'**
+  String get expensesFormTagsEmpty;
+
+  /// Badge shown next to a populated lat/lng pair
+  ///
+  /// In en, this message translates to:
+  /// **'Location set'**
+  String get expensesFormLocationSet;
+
+  /// Label for the latitude input
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get expensesFormLocationLatitudeLabel;
+
+  /// Label for the longitude input
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get expensesFormLocationLongitudeLabel;
+
+  /// Label for the location name input
+  ///
+  /// In en, this message translates to:
+  /// **'Location name'**
+  String get expensesFormLocationNameLabel;
+
+  /// Tooltip for the button that clears the lat/lng
+  ///
+  /// In en, this message translates to:
+  /// **'Clear location'**
+  String get expensesFormLocationClear;
+
+  /// Character counter for the comment field
+  ///
+  /// In en, this message translates to:
+  /// **'{count}/1000'**
+  String expensesFormCommentCounter(int count);
+
+  /// Toggle to enable split-transaction mode
+  ///
+  /// In en, this message translates to:
+  /// **'Split transaction'**
+  String get expensesFormSplitToggle;
+
+  /// Button to add a split line
+  ///
+  /// In en, this message translates to:
+  /// **'Add split'**
+  String get expensesFormSplitAddLine;
+
+  /// Button to remove a split line
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get expensesFormSplitRemove;
+
+  /// Label for the remaining-amount badge in the split editor
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get expensesFormSplitRemaining;
+
+  /// Warning when split lines do not sum to the parent amount
+  ///
+  /// In en, this message translates to:
+  /// **'Split amounts must equal the total amount'**
+  String get expensesFormSplitInvalidSum;
+
+  /// Toast after save when some queued pictures failed to upload
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No pictures uploaded.} =1{1 picture could not be uploaded.} other{{count} pictures could not be uploaded.}}'**
+  String expensesFormPicturesQueueUploadError(int count);
+
+  /// Submit-bar button that saves the current transaction and resets the form for the next entry
+  ///
+  /// In en, this message translates to:
+  /// **'Save and add another'**
+  String get expensesFormSaveAndAddAnother;
+
+  /// Validation error when the selected account is not a leaf account
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a valid transaction account.'**
+  String get expensesFormErrorAccountInvalid;
+
+  /// Validation error when source and destination accounts match
+  ///
+  /// In en, this message translates to:
+  /// **'Destination account must be different from the source account.'**
+  String get expensesFormErrorDestAccountSame;
+
+  /// Validation error when destination amount is missing or non-positive on cross-currency transfers
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the destination amount for the receiving currency.'**
+  String get expensesFormErrorDestAmountInvalid;
+
+  /// Validation error when the date/time is missing or unparseable
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a valid transaction date and time.'**
+  String get expensesFormErrorDateInvalid;
 }
 
 class _AppLocalizationsDelegate

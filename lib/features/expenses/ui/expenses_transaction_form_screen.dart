@@ -1,4 +1,5 @@
-import 'package:file_picker/file_picker.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,12 +10,45 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/account_list_controller.dart';
+import '../data/category_list_controller.dart';
+import '../data/expenses_repository.dart';
+import '../data/tag_groups_list_controller.dart';
+import '../data/templates_list_controller.dart';
+import '../data/templates_match_controller.dart';
 import '../data/transaction_detail_controller.dart';
 import '../data/transaction_form_controller.dart';
 import '../data/transaction_list_controller.dart';
+import '../data/transaction_pictures_controller.dart';
 import '../models/expenses_models.dart';
+import 'expenses_transaction_pictures.dart';
 
-/// S3 — Transaction create / edit form with calculator modal and attachment.
+const _kNoCategory = '__none__';
+const _kNoTemplate = '__none__';
+const _kMaxPictures = 10;
+const _kCommentMaxLength = 1000;
+const _kMatchDebounce = Duration(milliseconds: 500);
+
+class _SplitLine {
+  const _SplitLine({this.categoryId, this.amount = ''});
+  final String? categoryId;
+  final String amount;
+
+  _SplitLine copyWith({String? categoryId, String? amount, bool clearCategory = false}) {
+    return _SplitLine(
+      categoryId: clearCategory ? null : (categoryId ?? this.categoryId),
+      amount: amount ?? this.amount,
+    );
+  }
+}
+
+/// S3 — Transaction create / edit form (V2 — port of Vue `TransactionFormV2`).
+///
+/// Supports: 4-way type (modify balance / income / expense / transfer),
+/// leaf-account dropdown, grouped category dropdown, destination account + amount
+/// (cross-currency), datetime picker, tags (searchable), location (lat/lng/name),
+/// template prefill + autocomplete, comment, split-transaction editor,
+/// receipt scan, picture gallery (edit) + queue (create), save-and-add-another.
 class ExpensesTransactionFormScreen extends ConsumerStatefulWidget {
   const ExpensesTransactionFormScreen({
     super.key,
@@ -35,84 +69,284 @@ class ExpensesTransactionFormScreen extends ConsumerStatefulWidget {
 class _ExpensesTransactionFormScreenState
     extends ConsumerState<ExpensesTransactionFormScreen> {
   final _amountController = TextEditingController();
-  final _payeeController = TextEditingController();
-  final _notesController = TextEditingController();
+  final _destAmountController = TextEditingController();
+  final _commentController = TextEditingController();
+  final _locationNameController = TextEditingController();
+  final _geoLatController = TextEditingController();
+  final _geoLngController = TextEditingController();
+  Timer? _matchDebounce;
+  String _matchKeyword = '';
 
-  TransactionType _selectedType = TransactionType.expense;
-  String? _selectedAccountId;
-  String? _selectedCategoryId;
-  DateTime? _selectedDate;
-  XFile? _pickedXFile;
-  PlatformFile? _pickedPlatformFile;
+  TransactionType _type = TransactionType.expense;
+  String? _accountId;
+  String? _destAccountId;
+  String? _categoryId;
+  DateTime? _date;
+  List<String> _tagIds = const [];
+
+  bool _splitEnabled = false;
+  List<_SplitLine> _splitLines = const [];
+
   bool _submitting = false;
   bool _scanning = false;
+  String _templateSelectValue = _kNoTemplate;
+  final List<XFile> _queuedPictures = [];
+
   String? _amountError;
   String? _accountError;
-  bool _metaExpanded = false;
+  String? _destAccountError;
+  String? _destAmountError;
+  String? _dateError;
 
   bool get _isEdit => widget.transactionId != null;
+
+  // ── Type-derived visibility (mirrors Vue showCategory / showDestAccount / showTags) ──
+
+  bool get _showCategory => _type == TransactionType.income || _type == TransactionType.expense;
+  bool get _showDestAccount => _type == TransactionType.transfer;
+  bool get _showTags => _showCategory;
+  bool get _showSplit => _showCategory;
+
+  // ── Account / category helpers ──────────────────────────────────────────────
+
+  /// Leaf accounts only: an account that is not a parent of any other account.
+  List<AccountOut> _leafAccounts(List<AccountOut> all) {
+    final parentIds = <String>{};
+    for (final a in all) {
+      final pid = a.parentAccountId;
+      if (pid != null && pid.isNotEmpty) parentIds.add(pid);
+    }
+    return all.where((a) => !parentIds.contains(a.id)).toList(growable: false);
+  }
+
+  List<AccountOut> _destAccounts(List<AccountOut> leafs) =>
+      leafs.where((a) => a.id != _accountId).toList(growable: false);
+
+  /// Filter categories by transaction type, then group by parent.
+  List<CategoryOut> _filteredCategories(List<CategoryOut> all) {
+    return all.where((c) {
+      final t = c.name.toLowerCase();
+      // Categories in this backend carry no `categoryType` field; the Vue client
+      // mirrors by filtering on a free-form convention. Fall back to showing
+      // all non-transfer categories when the list is untyped.
+      if (_type == TransactionType.income) return t.contains('income') || t.contains('einnahme') || t.contains('دخل');
+      if (_type == TransactionType.expense) return true;
+      return false;
+    }).toList(growable: false);
+  }
+
+  // ── Lifecycle ───────────────────────────────────────────────────────────────
 
   @override
   void initState() {
     super.initState();
-    _selectedAccountId = widget.accountId;
+    _accountId = widget.accountId;
+    _commentController.addListener(_onCommentChanged);
     if (_isEdit) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _prefill());
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _seedDefaults());
     }
-  }
-
-  void _prefill() {
-    final asyncTx = ref.read(
-      transactionDetailControllerProvider(widget.transactionId!),
-    );
-    asyncTx.whenData((tx) {
-      if (!mounted) return;
-      setState(() {
-        _amountController.text = (double.tryParse(tx.amount) ?? 0)
-            .toStringAsFixed(2);
-        _selectedType = tx.type;
-        _selectedAccountId = tx.accountId;
-        _selectedCategoryId = tx.categoryId;
-        _payeeController.text = tx.merchant;
-        _notesController.text = tx.comment;
-        _selectedDate = tx.date;
-        if (tx.merchant.isNotEmpty || tx.comment.isNotEmpty) {
-          _metaExpanded = true;
-        }
-      });
-    });
   }
 
   @override
   void dispose() {
+    _matchDebounce?.cancel();
     _amountController.dispose();
-    _payeeController.dispose();
-    _notesController.dispose();
+    _destAmountController.dispose();
+    _commentController.removeListener(_onCommentChanged);
+    _commentController.dispose();
+    _locationNameController.dispose();
+    _geoLatController.dispose();
+    _geoLngController.dispose();
     super.dispose();
   }
 
-  bool _validate() {
-    final l10n = AppLocalizations.of(context)!;
+  void _seedDefaults() {
+    final accounts = ref.read(accountListControllerProvider).accounts;
+    final leafs = _leafAccounts(accounts);
+    if (leafs.isNotEmpty && (_accountId == null || _accountId!.isEmpty)) {
+      _accountId = leafs.first.id;
+    }
+    if (_type == TransactionType.transfer && _destAccountId == null) {
+      final dests = _destAccounts(leafs);
+      if (dests.length == 1) _destAccountId = dests.first.id;
+    }
+    if (mounted) setState(() {});
+  }
+
+  void _prefill() {
+    final tx = ref
+        .read(transactionDetailControllerProvider(widget.transactionId!))
+        .valueOrNull;
+    if (tx == null || !mounted) return;
+    _amountController.text = (double.tryParse(tx.amount) ?? 0).toStringAsFixed(2);
+    if (tx.destAmount != '0') {
+      _destAmountController.text =
+          (double.tryParse(tx.destAmount) ?? 0).toStringAsFixed(2);
+    }
+    _type = tx.type;
+    _accountId = tx.accountId;
+    _destAccountId = tx.destAccountId;
+    _categoryId = tx.categoryId;
+    _commentController.text = tx.comment;
+    _locationNameController.text = tx.locationName ?? '';
+    _geoLatController.text = tx.geoLatitude?.toStringAsFixed(6) ?? '';
+    _geoLngController.text = tx.geoLongitude?.toStringAsFixed(6) ?? '';
+    _date = tx.date;
+    _tagIds = const [];
+    // Tags + pictures are loaded async by their controllers.
+    ref
+        .read(transactionPicturesControllerProvider(widget.transactionId!).notifier)
+        .load();
+    setState(() {});
+  }
+
+  // ── Template prefill + autocomplete ────────────────────────────────────────
+
+  void _applyTemplate(TemplateOut t) {
+    setState(() {
+      _type = t.transactionType;
+      if (t.accountId != null && t.accountId!.isNotEmpty) _accountId = t.accountId;
+      if (t.categoryId != null && t.categoryId!.isNotEmpty) {
+        _categoryId = t.categoryId;
+      }
+      _amountController.text =
+          (double.tryParse(t.amount) ?? 0).toStringAsFixed(2);
+      if (t.relatedAccountId != null && t.relatedAccountId!.isNotEmpty) {
+        _destAccountId = t.relatedAccountId;
+      }
+      if (t.relatedAccountAmount != '0') {
+        _destAmountController.text =
+            (double.tryParse(t.relatedAccountAmount) ?? 0).toStringAsFixed(2);
+      }
+      if (t.tagIds.isNotEmpty) _tagIds = List<String>.from(t.tagIds);
+      _commentController.text = t.comment;
+      _templateSelectValue = t.id;
+    });
+    _clearFieldErrors();
+  }
+
+  void _onCommentChanged() {
+    final text = _commentController.text;
+    _matchKeyword = text;
+    _matchDebounce?.cancel();
+    if (text.trim().length < 2) return;
+    _matchDebounce = Timer(_kMatchDebounce, () {
+      if (!mounted || _matchKeyword != text) return;
+      // Side effect: triggers the family provider to fetch.
+      ref.read(templatesMatchControllerProvider(text.trim()));
+    });
+  }
+
+  void _clearFieldErrors() {
+    if (_amountError != null ||
+        _accountError != null ||
+        _destAccountError != null ||
+        _destAmountError != null ||
+        _dateError != null) {
+      setState(() {
+        _amountError = null;
+        _accountError = null;
+        _destAccountError = null;
+        _destAmountError = null;
+        _dateError = null;
+      });
+    }
+  }
+
+  // ── Validation (mirrors Vue validateForm) ──────────────────────────────────
+
+  bool _validate(AppLocalizations l10n, List<AccountOut> leafs) {
     String? amountErr;
     String? accountErr;
+    String? destAccountErr;
+    String? destAmountErr;
+    String? dateErr;
 
-    final parsed = double.tryParse(_amountController.text.trim());
-    if (parsed == null || parsed <= 0) {
+    final amountNum = _parseAmount(_amountController.text);
+    if (amountNum == null || amountNum <= 0) {
       amountErr = l10n.expensesTransactionAmountInvalid;
     }
-    if (_selectedAccountId == null || _selectedAccountId!.isEmpty) {
+    if (_accountId == null || _accountId!.isEmpty) {
       accountErr = l10n.expensesTransactionWalletRequired;
+    } else if (!leafs.any((a) => a.id == _accountId)) {
+      accountErr = l10n.expensesFormErrorAccountInvalid;
+    }
+    if (_date == null) {
+      dateErr = l10n.expensesFormErrorDateInvalid;
+    }
+
+    if (_showDestAccount) {
+      if (_destAccountId == null || _destAccountId!.isEmpty) {
+        destAccountErr = l10n.expensesTransactionDestWalletRequired;
+      } else if (_destAccountId == _accountId) {
+        destAccountErr = l10n.expensesFormErrorDestAccountSame;
+      }
+      if (_isCrossCurrency(leafs)) {
+        final d = _parseAmount(_destAmountController.text);
+        if (d == null || d <= 0) {
+          destAmountErr = l10n.expensesFormErrorDestAmountInvalid;
+        }
+      }
+    }
+
+    if (_splitEnabled) {
+      final sum = _splitLines.fold<double>(
+        0,
+        (acc, l) => acc + (_parseAmount(l.amount) ?? 0),
+      );
+      if (amountNum != null && (sum - amountNum).abs() >= 0.001) {
+        destAmountErr ??= l10n.expensesFormSplitInvalidSum;
+      }
     }
 
     setState(() {
       _amountError = amountErr;
       _accountError = accountErr;
+      _destAccountError = destAccountErr;
+      _destAmountError = destAmountErr;
+      _dateError = dateErr;
     });
 
-    return amountErr == null && accountErr == null;
+    return amountErr == null &&
+        accountErr == null &&
+        destAccountErr == null &&
+        destAmountErr == null &&
+        dateErr == null;
   }
 
-  void _openCalculator(BuildContext context) {
+  bool _isCrossCurrency(List<AccountOut> leafs) {
+    if (!_showDestAccount) return false;
+    final src = leafs.where((a) => a.id == _accountId).firstOrNull;
+    final dst = leafs.where((a) => a.id == _destAccountId).firstOrNull;
+    if (src == null || dst == null) return false;
+    return src.currency.toLowerCase() != dst.currency.toLowerCase();
+  }
+
+  /// Mirrors Vue parseAmountInput: handles comma/dot, mixed separators, whitespace.
+  static double? _parseAmount(String value) {
+    final compact = value.trim().replaceAll(RegExp(r'\s+'), '');
+    if (compact.isEmpty) return null;
+    final lastComma = compact.lastIndexOf(',');
+    final lastDot = compact.lastIndexOf('.');
+    String normalized;
+    if (lastComma >= 0 && lastDot >= 0) {
+      normalized = lastComma > lastDot
+          ? compact.replaceAll('.', '').replaceFirst(',', '.')
+          : compact.replaceAll(',', '');
+    } else if (lastComma >= 0) {
+      normalized = compact.replaceAll(',', '.');
+    } else {
+      normalized = compact;
+    }
+    final parsed = double.tryParse(normalized);
+    return parsed != null && parsed.isFinite ? parsed : null;
+  }
+
+  // ── Calculator modal (preserved from prior implementation) ────────────────
+
+  void _openCalculator() {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -122,7 +356,7 @@ class _ExpensesTransactionFormScreenState
         ),
       ),
       builder: (_) => _CalculatorModal(
-        initialValue: double.tryParse(_amountController.text) ?? 0,
+        initialValue: _parseAmount(_amountController.text) ?? 0,
         onConfirm: (result) {
           _amountController.text = result.toStringAsFixed(2);
           Navigator.pop(context);
@@ -131,36 +365,9 @@ class _ExpensesTransactionFormScreenState
     );
   }
 
-  Future<void> _pickImage(ImageSource source) async {
-    final xFile = await ImagePicker().pickImage(
-      source: source,
-      imageQuality: 85,
-    );
-    if (xFile != null && mounted) {
-      setState(() {
-        _pickedXFile = xFile;
-        _pickedPlatformFile = null;
-        _metaExpanded = true;
-      });
-    }
-  }
+  // ── Receipt scanning (preserved) ──────────────────────────────────────────
 
-  Future<void> _pickFile() async {
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png', 'doc', 'docx'],
-    );
-    if (result != null && mounted) {
-      setState(() {
-        _pickedPlatformFile = result.files.single;
-        _pickedXFile = null;
-        _metaExpanded = true;
-      });
-    }
-  }
-
-  Future<void> _scanReceipt() async {
-    final l10n = AppLocalizations.of(context)!;
+  Future<void> _scanReceipt(AppLocalizations l10n) async {
     final xFile = await ImagePicker().pickImage(
       source: ImageSource.camera,
       imageQuality: 85,
@@ -170,9 +377,7 @@ class _ExpensesTransactionFormScreenState
     setState(() => _scanning = true);
     try {
       final result = await ref
-          .read(
-            transactionFormControllerProvider(widget.transactionId).notifier,
-          )
+          .read(transactionFormControllerProvider(widget.transactionId).notifier)
           .recognizeReceipt(xFile.path, filename: xFile.name);
       if (!mounted) return;
       setState(() {
@@ -181,106 +386,199 @@ class _ExpensesTransactionFormScreenState
         if (amount != null && amount > 0) {
           _amountController.text = amount.toStringAsFixed(2);
         }
-        if (result.merchant.isNotEmpty) {
-          _payeeController.text = result.merchant;
-          _metaExpanded = true;
+        if (result.merchant.isNotEmpty && _commentController.text.isEmpty) {
+          _commentController.text = result.merchant;
         }
         final parsedDate = DateTime.tryParse(result.date);
-        if (parsedDate != null) _selectedDate = parsedDate;
+        if (parsedDate != null) _date = parsedDate;
       });
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.expensesReceiptScanned)));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.expensesReceiptScanned)),
+      );
     } catch (_) {
       if (!mounted) return;
       setState(() => _scanning = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.expensesReceiptScanError)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.expensesReceiptScanError)),
+      );
     }
   }
 
-  Future<void> _submit() async {
-    if (!_validate()) return;
+  // ── Picture queue / pick (create mode) ─────────────────────────────────────
+
+  Future<void> _pickImageForQueue(ImageSource source) async {
+    final xFile = await ImagePicker().pickImage(source: source, imageQuality: 85);
+    if (xFile == null || !mounted) return;
+    setState(() {
+      if (_queuedPictures.length < _kMaxPictures) {
+        _queuedPictures.add(xFile);
+      }
+    });
+  }
+
+  // ── Submit ────────────────────────────────────────────────────────────────
+
+  Future<void> _submit({required bool andAddAnother}) async {
+    final l10n = AppLocalizations.of(context)!;
+    final accounts = ref.read(accountListControllerProvider).accounts;
+    final leafs = _leafAccounts(accounts);
+    if (!_validate(l10n, leafs)) return;
 
     setState(() => _submitting = true);
 
+    final amount = _parseAmount(_amountController.text)!.toString();
+    final destAmount = _showDestAccount && _isCrossCurrency(leafs)
+        ? (_parseAmount(_destAmountController.text) ?? 0).toString()
+        : '0';
+    final dateMs = _date!.millisecondsSinceEpoch.toString();
+    final tz = DateTime.now().timeZoneOffset.inMinutes;
+
+    final geoLat = double.tryParse(_geoLatController.text.trim());
+    final geoLng = double.tryParse(_geoLngController.text.trim());
+
+    final sharedBody = TransactionCreate(
+      type: _type,
+      accountId: _accountId!,
+      destAccountId: _showDestAccount ? _destAccountId : null,
+      categoryId: _showCategory ? _categoryId : null,
+      amount: amount,
+      destAmount: destAmount,
+      transactionTime: dateMs,
+      timezoneUtcOffset: tz,
+      comment: _commentController.text.trim(),
+      hideAmount: false,
+      scheduledCreated: false,
+      geoLatitude: geoLat,
+      geoLongitude: geoLng,
+      locationName: _locationNameController.text.trim().isEmpty
+          ? null
+          : _locationNameController.text.trim(),
+      merchant: '',
+    );
+
+    final repo = ref.read(expensesRepositoryProvider);
+    final controller =
+        ref.read(transactionFormControllerProvider(widget.transactionId).notifier);
+
     try {
-      final controller = ref.read(
-        transactionFormControllerProvider(widget.transactionId).notifier,
-      );
-
-      final amount = _amountController.text.trim();
-      final payee = _payeeController.text.trim();
-      final notes = _notesController.text.trim();
-
       TransactionOut tx;
       if (!_isEdit) {
-        tx = await controller.saveCreate(
-          TransactionCreate(
-            type: _selectedType,
-            accountId: _selectedAccountId!,
-            amount: amount,
-            destAmount: amount,
-            transactionTime:
-                _selectedDate?.millisecondsSinceEpoch.toString() ??
-                DateTime.now().millisecondsSinceEpoch.toString(),
-            timezoneUtcOffset: DateTime.now().timeZoneOffset.inMinutes,
-            comment: notes,
-            hideAmount: false,
-            scheduledCreated: false,
-            categoryId: _selectedCategoryId,
-            merchant: payee,
-          ),
-        );
+        if (_splitEnabled && _splitLines.isNotEmpty) {
+          final splits = _splitLines
+              .map((l) => TransactionSplitLine(
+                    categoryId: l.categoryId,
+                    amount: (_parseAmount(l.amount) ?? 0).toString(),
+                  ))
+              .toList(growable: false);
+          tx = await repo.createTransactionWithSplits(
+            TransactionCreateWithSplits(
+              type: sharedBody.type,
+              accountId: sharedBody.accountId,
+              destAccountId: sharedBody.destAccountId,
+              categoryId: sharedBody.categoryId,
+              amount: sharedBody.amount,
+              destAmount: sharedBody.destAmount,
+              transactionTime: sharedBody.transactionTime,
+              timezoneUtcOffset: sharedBody.timezoneUtcOffset,
+              comment: sharedBody.comment,
+              hideAmount: sharedBody.hideAmount,
+              scheduledCreated: sharedBody.scheduledCreated,
+              geoLatitude: sharedBody.geoLatitude,
+              geoLongitude: sharedBody.geoLongitude,
+              locationName: sharedBody.locationName,
+              splits: splits,
+            ),
+          );
+        } else {
+          tx = await controller.saveCreate(sharedBody);
+        }
       } else {
         tx = await controller.saveEdit(
           widget.transactionId!,
           TransactionUpdate(
-            amount: amount,
-            categoryId: _selectedCategoryId,
-            comment: notes,
-            merchant: payee,
-            transactionTime: _selectedDate?.millisecondsSinceEpoch.toString(),
+            accountId: sharedBody.accountId,
+            destAccountId: sharedBody.destAccountId,
+            categoryId: sharedBody.categoryId,
+            amount: sharedBody.amount,
+            destAmount: sharedBody.destAmount,
+            transactionTime: sharedBody.transactionTime,
+            timezoneUtcOffset: sharedBody.timezoneUtcOffset,
+            comment: sharedBody.comment,
+            geoLatitude: sharedBody.geoLatitude,
+            geoLongitude: sharedBody.geoLongitude,
+            locationName: sharedBody.locationName,
           ),
         );
       }
 
-      // Upload attachment handled in Phase 107 (pictures CRUD).
+      // Tag assignment (income / expense only).
+      if (_showTags && _tagIds.isNotEmpty) {
+        await repo.assignTransactionTags(
+          tx.id,
+          AssignTagsRequest(tagIds: _tagIds),
+        );
+      }
+
+      // Picture uploads — create mode uploads queued files in order; edit
+      // mode would use the gallery widget's own controller.
+      int failed = 0;
+      if (!_isEdit) {
+        for (final xf in _queuedPictures) {
+          try {
+            await repo.uploadPicture(tx.id, xf.path, filename: xf.name);
+          } catch (_) {
+            failed++;
+          }
+        }
+      }
+
       if (!mounted) return;
       ref.invalidate(transactionListControllerProvider(tx.accountId));
       if (!mounted) return;
-      context.pop(true);
+
+      if (failed > 0) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.expensesFormPicturesQueueUploadError(failed))),
+        );
+      }
+
+      if (andAddAnother) {
+        _resetForNextEntry();
+      } else {
+        context.pop(true);
+      }
     } catch (_) {
       if (!mounted) return;
       setState(() => _submitting = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!.expensesTransactionSaveError,
-          ),
-        ),
+        SnackBar(content: Text(l10n.expensesTransactionSaveError)),
       );
     }
   }
 
-  String _formatSelectedDate(AppLocalizations l10n) {
-    if (_selectedDate == null) return l10n.expensesTransactionToday;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final yesterday = today.subtract(const Duration(days: 1));
-    final d = DateTime(
-      _selectedDate!.year,
-      _selectedDate!.month,
-      _selectedDate!.day,
-    );
-    if (d == today) return l10n.expensesTransactionToday;
-    if (d == yesterday) return l10n.expensesTransactionYesterday;
-    return DateFormat.yMMMd().format(_selectedDate!);
+  void _resetForNextEntry() {
+    _amountController.clear();
+    _destAmountController.clear();
+    _commentController.clear();
+    _locationNameController.clear();
+    _geoLatController.clear();
+    _geoLngController.clear();
+    _categoryId = null;
+    _destAccountId = null;
+    _tagIds = const [];
+    _splitEnabled = false;
+    _splitLines = const [];
+    _templateSelectValue = _kNoTemplate;
+    _queuedPictures.clear();
+    _clearFieldErrors();
+    setState(() {
+      _submitting = false;
+      _date = DateTime.now();
+    });
   }
 
-  String? get _pickedFileName =>
-      _pickedXFile?.name ?? _pickedPlatformFile?.name;
+  // ── Build ─────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
@@ -290,17 +588,27 @@ class _ExpensesTransactionFormScreenState
         ? l10n.expensesTransactionEditTitle
         : l10n.expensesTransactionAddTitle;
 
+    final accountsState = ref.watch(accountListControllerProvider);
+    final categoriesState = ref.watch(categoryListControllerProvider);
+    final tagGroupsState = ref.watch(tagGroupsListControllerProvider);
+    final templatesState = ref.watch(templatesListControllerProvider);
+    final matchKeyword = _commentController.text.trim();
+    final matchState = matchKeyword.length >= 2
+        ? ref.watch(templatesMatchControllerProvider(matchKeyword))
+        : null;
+
+    final allAccounts = accountsState.accounts;
+    final leafAccounts = _leafAccounts(allAccounts);
+    final destAccounts = _destAccounts(leafAccounts);
+    final sourceAccount =
+        leafAccounts.where((a) => a.id == _accountId).firstOrNull;
+    final destAccount =
+        leafAccounts.where((a) => a.id == _destAccountId).firstOrNull;
+    final filteredCategories = _filteredCategories(categoriesState.categories);
+
     return Scaffold(
       appBar: widget.showAppBar ? AppBar(title: Text(screenTitle)) : null,
-      bottomNavigationBar: HoomiOneUiSubmitBar(
-        isSubmitting: _submitting,
-        submitLabel: _isEdit
-            ? l10n.expensesTransactionSaveChanges
-            : l10n.expensesTransactionSave,
-        cancelLabel: l10n.commonCancel,
-        onCancel: () => context.pop(),
-        onSubmit: _submitting ? null : _submit,
-      ),
+      bottomNavigationBar: _buildSubmitBar(l10n),
       body: SafeArea(
         child: SingleChildScrollView(
           child: HoomiOneUiResponsiveContent(
@@ -316,279 +624,43 @@ class _ExpensesTransactionFormScreenState
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (!widget.showAppBar)
-                    HoomiOneUiViewingHeader(
-                      title: screenTitle,
-                      subtitle: '',
-                    ),
+                    HoomiOneUiViewingHeader(title: screenTitle, subtitle: ''),
 
-                  // 1. Amount Section
-                  HoomiOneUiFormSection(
-                    title: l10n.expensesTransactionAmountLabel,
-                    description: '',
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        SegmentedButton<TransactionType>(
-                          segments: [
-                            ButtonSegment(
-                              value: TransactionType.income,
-                              label: Text(l10n.expensesTransactionTypeIncome),
-                              icon: const Icon(Icons.arrow_downward),
-                            ),
-                            ButtonSegment(
-                              value: TransactionType.expense,
-                              label: Text(l10n.expensesTransactionTypeExpense),
-                              icon: const Icon(Icons.arrow_upward),
-                            ),
-                            ButtonSegment(
-                              value: TransactionType.transfer,
-                              label: Text(l10n.expensesTransactionTypeTransfer),
-                              icon: const Icon(Icons.swap_horiz),
-                            ),
-                          ],
-                          selected: {_selectedType},
-                          onSelectionChanged: (s) =>
-                              setState(() => _selectedType = s.first),
-                        ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        HoomiOneUiFocusBlock(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: HoomiSpacing.lg,
-                            horizontal: HoomiSpacing.md,
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: TextFormField(
-                                  controller: _amountController,
-                                  keyboardType:
-                                      const TextInputType.numberWithOptions(
-                                    decimal: true,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                  style: HoomiOneUi.expandedTitle(context)
-                                      ?.copyWith(color: colors.ink),
-                                  enabled: !_submitting,
-                                  decoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    errorText: _amountError,
-                                    hintText: '0.00',
-                                    contentPadding: EdgeInsets.zero,
-                                  ),
-                                ),
-                              ),
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.calculate_outlined,
-                                  size: 28,
-                                ),
-                                color: colors.accent,
-                                onPressed: _submitting
-                                    ? null
-                                    : () => _openCalculator(context),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        OutlinedButton.icon(
-                          onPressed: (_submitting || _scanning)
-                              ? null
-                              : _scanReceipt,
-                          icon: _scanning
-                              ? const SizedBox(
-                                  width: 18,
-                                  height: 18,
-                                  child: CircularProgressIndicator(
-                                      strokeWidth: 2),
-                                )
-                              : const Icon(
-                                  Icons.document_scanner_outlined,
-                                  size: 18,
-                                ),
-                          label: Text(
-                            _scanning
-                                ? l10n.expensesReceiptScanning
-                                : l10n.expensesReceiptScan,
-                          ),
-                        ),
-                      ],
-                    ),
+                  // ── Template selector (create only) ──────────────────
+                  if (!_isEdit)
+                    _templateSection(l10n, templatesState),
+
+                  // ── Type toggle + Amount + Calculator + Scan ────────
+                  _amountSection(l10n, colors),
+
+                  // ── Account + Category + Dest ─────────────────────────
+                  _detailsSection(
+                    l10n,
+                    leafAccounts,
+                    destAccounts,
+                    filteredCategories,
+                    sourceAccount,
+                    destAccount,
                   ),
 
-                  // 2. Details Section
-                  HoomiOneUiFormSection(
-                    title: 'Details',
-                    description: '',
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        TextFormField(
-                          initialValue: _selectedAccountId ?? '',
-                          enabled: !_submitting,
-                          onChanged: (v) => setState(
-                            () => _selectedAccountId =
-                                v.trim().isEmpty ? null : v.trim(),
-                          ),
-                          decoration: InputDecoration(
-                            labelText: l10n.expensesTransactionWalletLabel,
-                            errorText: _accountError,
-                          ),
-                        ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        TextFormField(
-                          initialValue: _selectedCategoryId ?? '',
-                          enabled: !_submitting,
-                          onChanged: (v) => setState(
-                            () => _selectedCategoryId =
-                                v.trim().isEmpty ? null : v.trim(),
-                          ),
-                          decoration: InputDecoration(
-                            labelText: l10n.expensesTransactionCategoryLabel,
-                            hintText: l10n.expensesTransactionCategoryOptional,
-                          ),
-                        ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: const Icon(Icons.calendar_today_outlined),
-                          title: Text(l10n.expensesTransactionDateLabel),
-                          trailing: Text(
-                            _formatSelectedDate(l10n),
-                            style: TextStyle(color: colors.accent),
-                          ),
-                          onTap: _submitting
-                              ? null
-                              : () async {
-                                  final picked = await showDatePicker(
-                                    context: context,
-                                    initialDate:
-                                        _selectedDate ?? DateTime.now(),
-                                    firstDate: DateTime(2000),
-                                    lastDate: DateTime(2100),
-                                  );
-                                  if (picked != null && mounted) {
-                                    setState(() => _selectedDate = picked);
-                                  }
-                                },
-                        ),
-                      ],
-                    ),
-                  ),
+                  // ── Date / Time ───────────────────────────────────────
+                  _dateTimeSection(l10n),
 
-                  // 3. Meta Section (collapsible)
-                  HoomiOneUiFormSection(
-                    title: 'Additional details',
-                    description: '',
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          title: Text('Show tags, notes and attachments'),
-                          trailing: Icon(
-                            _metaExpanded
-                                ? Icons.expand_less
-                                : Icons.expand_more,
-                          ),
-                          onTap: () {
-                            setState(() {
-                              _metaExpanded = !_metaExpanded;
-                            });
-                          },
-                        ),
-                        if (_metaExpanded) ...[
-                          const SizedBox(height: HoomiSpacing.sm),
-                          TextFormField(
-                            controller: _payeeController,
-                            enabled: !_submitting,
-                            decoration: InputDecoration(
-                              labelText: l10n.expensesTransactionPayeeLabel,
-                              hintText: l10n.expensesTransactionPayeeHint,
-                            ),
-                          ),
-                          const SizedBox(height: HoomiSpacing.md),
-                          TextFormField(
-                            controller: _notesController,
-                            maxLines: 3,
-                            enabled: !_submitting,
-                            decoration: InputDecoration(
-                              labelText: l10n.expensesTransactionNotesLabel,
-                              hintText: l10n.expensesTransactionNotesHint,
-                              alignLabelWithHint: true,
-                            ),
-                          ),
-                          const SizedBox(height: HoomiSpacing.md),
-                          Text(
-                            l10n.expensesTransactionAttachmentLabel,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: colors.inkMuted,
-                            ),
-                          ),
-                          const SizedBox(height: HoomiSpacing.sm),
-                          if (_pickedFileName != null)
-                            Chip(
-                              label: Text(
-                                _pickedFileName!,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              deleteIcon: const Icon(Icons.close, size: 16),
-                              onDeleted: () => setState(() {
-                                _pickedXFile = null;
-                                _pickedPlatformFile = null;
-                              }),
-                            ),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: OutlinedButton.icon(
-                                  onPressed: _submitting
-                                      ? null
-                                      : () => _pickImage(ImageSource.gallery),
-                                  icon: const Icon(
-                                    Icons.photo_library_outlined,
-                                    size: 18,
-                                  ),
-                                  label: Text(
-                                    l10n.expensesTransactionAttachmentPickImage,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: HoomiSpacing.sm),
-                              Expanded(
-                                child: OutlinedButton.icon(
-                                  onPressed: _submitting
-                                      ? null
-                                      : () => _pickImage(ImageSource.camera),
-                                  icon: const Icon(
-                                    Icons.camera_alt_outlined,
-                                    size: 18,
-                                  ),
-                                  label: Text(
-                                    l10n.expensesTransactionAttachmentPickCamera,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: HoomiSpacing.sm),
-                              Expanded(
-                                child: OutlinedButton.icon(
-                                  onPressed: _submitting ? null : _pickFile,
-                                  icon: const Icon(
-                                    Icons.attach_file_outlined,
-                                    size: 18,
-                                  ),
-                                  label: Text(
-                                    l10n.expensesTransactionAttachmentPickFile,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
+                  // ── Tags (income/expense only) ────────────────────────
+                  if (_showTags)
+                    _tagsSection(l10n, tagGroupsState),
+
+                  // ── Location ──────────────────────────────────────────
+                  _locationSection(l10n),
+
+                  // ── Comment + template autocomplete ──────────────────
+                  _commentSection(l10n, matchState),
+
+                  // ── Split (income/expense only) ───────────────────────
+                  if (_showSplit) _splitSection(l10n, filteredCategories),
+
+                  // ── Pictures ──────────────────────────────────────────
+                  _picturesSection(l10n),
                 ],
               ),
             ),
@@ -597,9 +669,1016 @@ class _ExpensesTransactionFormScreenState
       ),
     );
   }
+
+  // ── Section: Template ──────────────────────────────────────────────────────
+
+  Widget _templateSection(AppLocalizations l10n, TemplatesListState state) {
+    if (state.status == TemplatesListStatus.loaded && state.templates.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return HoomiOneUiFormSection(
+      title: l10n.expensesFormTemplateSelector,
+      description: '',
+      child: DropdownButtonFormField<String>(
+        initialValue: _templateSelectValue,
+        decoration: const InputDecoration(border: OutlineInputBorder()),
+        items: [
+          DropdownMenuItem(
+            value: _kNoTemplate,
+            child: Text(l10n.expensesFormTemplateNone),
+          ),
+          ...state.templates.map(
+            (t) => DropdownMenuItem(
+              value: t.id,
+              child: Text(t.name, overflow: TextOverflow.ellipsis),
+            ),
+          ),
+        ],
+        onChanged: state.status == TemplatesListStatus.loading
+            ? null
+            : (v) {
+                if (v == null || v == _kNoTemplate) return;
+                final t = state.templates.where((x) => x.id == v).firstOrNull;
+                if (t != null) _applyTemplate(t);
+              },
+      ),
+    );
+  }
+
+  // ── Section: Amount + Calculator + Scan ───────────────────────────────────
+
+  Widget _amountSection(AppLocalizations l10n, HoomiColors colors) {
+    return HoomiOneUiFormSection(
+      title: l10n.expensesTransactionAmountLabel,
+      description: '',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _typeToggle(l10n),
+          const SizedBox(height: HoomiSpacing.md),
+          HoomiOneUiFocusBlock(
+            padding: const EdgeInsets.symmetric(
+              vertical: HoomiSpacing.lg,
+              horizontal: HoomiSpacing.md,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextFormField(
+                    controller: _amountController,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    textAlign: TextAlign.center,
+                    style: HoomiOneUi.expandedTitle(context)?.copyWith(color: colors.ink),
+                    enabled: !_submitting,
+                    onChanged: (_) => _clearFieldErrors(),
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      errorText: _amountError,
+                      hintText: '0.00',
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.calculate_outlined, size: 28),
+                  color: colors.accent,
+                  onPressed: _submitting ? null : _openCalculator,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          OutlinedButton.icon(
+            onPressed: (_submitting || _scanning) ? null : () => _scanReceipt(l10n),
+            icon: _scanning
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.document_scanner_outlined, size: 18),
+            label: Text(
+              _scanning ? l10n.expensesReceiptScanning : l10n.expensesReceiptScan,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _typeToggle(AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              l10n.expensesTransactionTypeLabel,
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            if (_isEdit)
+              Text(
+                l10n.expensesTransactionTypeLockedHint,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
+                    ),
+              ),
+          ],
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        SegmentedButton<TransactionType>(
+          segments: [
+            ButtonSegment(
+              value: TransactionType.modifyBalance,
+              label: Text(l10n.expensesTransactionTypeModifyBalance),
+              icon: const Icon(Icons.tune),
+            ),
+            ButtonSegment(
+              value: TransactionType.income,
+              label: Text(l10n.expensesTransactionTypeIncome),
+              icon: const Icon(Icons.arrow_downward),
+            ),
+            ButtonSegment(
+              value: TransactionType.expense,
+              label: Text(l10n.expensesTransactionTypeExpense),
+              icon: const Icon(Icons.arrow_upward),
+            ),
+            ButtonSegment(
+              value: TransactionType.transfer,
+              label: Text(l10n.expensesTransactionTypeTransfer),
+              icon: const Icon(Icons.swap_horiz),
+            ),
+          ],
+          selected: {_type},
+          showSelectedIcon: false,
+          onSelectionChanged: _isEdit
+              ? null
+              : (s) => setState(() {
+                    _type = s.first;
+                    // Drop state that's type-incompatible.
+                    if (!_showCategory) _categoryId = null;
+                    if (!_showTags) _tagIds = const [];
+                    if (!_showDestAccount) _destAccountId = null;
+                  }),
+        ),
+      ],
+    );
+  }
+
+  // ── Section: Account / Category / Dest ─────────────────────────────────────
+
+  Widget _detailsSection(
+    AppLocalizations l10n,
+    List<AccountOut> leafAccounts,
+    List<AccountOut> destAccounts,
+    List<CategoryOut> filteredCategories,
+    AccountOut? sourceAccount,
+    AccountOut? destAccount,
+  ) {
+    return HoomiOneUiFormSection(
+      title: 'Details',
+      description: '',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _accountDropdown(
+            l10n,
+            leafAccounts,
+            sourceAccount,
+            isDest: false,
+          ),
+          if (_showCategory) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            _categoryDropdown(l10n, filteredCategories),
+          ],
+          if (_showDestAccount) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            _accountDropdown(
+              l10n,
+              destAccounts,
+              destAccount,
+              isDest: true,
+            ),
+          ],
+          if (_showDestAccount && _isCrossCurrency(leafAccounts)) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            _destAmountField(l10n, destAccount),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _accountDropdown(
+    AppLocalizations l10n,
+    List<AccountOut> accounts,
+    AccountOut? selected,
+    {required bool isDest}
+  ) {
+    final labelText = isDest
+        ? l10n.expensesFormDestAccountLabel
+        : l10n.expensesTransactionWalletLabel;
+    final errorText = isDest ? _destAccountError : _accountError;
+    if (accounts.isEmpty) {
+      return InputDecorator(
+        decoration: InputDecoration(
+          labelText: labelText,
+          border: const OutlineInputBorder(),
+          helperText: isDest
+              ? l10n.expensesFormAccountNone
+              : null,
+          errorText: errorText,
+        ),
+        child: Text(
+          isDest
+              ? 'No other account available for a transfer.'
+              : 'No usable accounts available.',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      );
+    }
+    return DropdownButtonFormField<String>(
+      initialValue: selected?.id,
+      decoration: InputDecoration(
+        labelText: labelText,
+        border: const OutlineInputBorder(),
+        errorText: errorText,
+      ),
+      items: accounts
+          .map((a) => DropdownMenuItem(
+                value: a.id,
+                child: Text(
+                  '${a.name} (${a.currency.toUpperCase()})',
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ))
+          .toList(growable: false),
+      onChanged: _submitting
+          ? null
+          : (v) {
+              setState(() {
+                if (isDest) {
+                  _destAccountId = (v == null || v.isEmpty) ? null : v;
+                  if (_destAccountId == _accountId) _destAccountId = null;
+                } else {
+                  _accountId = (v == null || v.isEmpty) ? null : v;
+                }
+              });
+              _clearFieldErrors();
+            },
+    );
+  }
+
+  Widget _categoryDropdown(AppLocalizations l10n, List<CategoryOut> categories) {
+    final grouped = _groupCategories(categories);
+    return DropdownButtonFormField<String>(
+      initialValue: _categoryId ?? _kNoCategory,
+      decoration: InputDecoration(
+        labelText: l10n.expensesTransactionCategoryLabel,
+        hintText: l10n.expensesTransactionCategoryOptional,
+        border: const OutlineInputBorder(),
+      ),
+      items: [
+        DropdownMenuItem(
+          value: _kNoCategory,
+          child: Text(l10n.expensesFormCategoryNone),
+        ),
+        for (final group in grouped) ...[
+          if (group.parent != null)
+            DropdownMenuItem(
+              enabled: false,
+              value: '__group_${group.parent!.id}',
+              child: Text(
+                group.parent!.name,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: Theme.of(context)
+                          .extension<HoomiColors>()!
+                          .inkMuted,
+                    ),
+              ),
+            ),
+          for (final c in group.children)
+            DropdownMenuItem(
+              value: c.id,
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: group.parent != null ? HoomiSpacing.md : 0,
+                ),
+                child: Text(c.name, overflow: TextOverflow.ellipsis),
+              ),
+            ),
+        ],
+      ],
+      onChanged: _submitting
+          ? null
+          : (v) => setState(() {
+                _categoryId = (v == null || v == _kNoCategory || v.startsWith('__group_'))
+                    ? null
+                    : v;
+              }),
+    );
+  }
+
+  List<_CategoryGroup> _groupCategories(List<CategoryOut> all) {
+    final byId = {for (final c in all) c.id: c};
+    final childrenOf = <String, List<CategoryOut>>{};
+    final roots = <CategoryOut>[];
+    for (final c in all) {
+      final pid = c.parentId;
+      if (pid != null && pid.isNotEmpty && byId.containsKey(pid)) {
+        childrenOf.putIfAbsent(pid, () => []).add(c);
+      } else {
+        roots.add(c);
+      }
+    }
+    return [
+      for (final r in roots)
+        _CategoryGroup(parent: r, children: childrenOf[r.id] ?? const []),
+    ];
+  }
+
+  Widget _destAmountField(AppLocalizations l10n, AccountOut? destAccount) {
+    return TextFormField(
+      controller: _destAmountController,
+      enabled: !_submitting,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      onChanged: (_) => _clearFieldErrors(),
+      decoration: InputDecoration(
+        labelText: l10n.expensesFormDestAmountLabel,
+        border: const OutlineInputBorder(),
+        errorText: _destAmountError,
+        suffixText: destAccount?.currency.toUpperCase(),
+      ),
+    );
+  }
+
+  // ── Section: Date/Time ────────────────────────────────────────────────────
+
+  Widget _dateTimeSection(AppLocalizations l10n) {
+    return HoomiOneUiFormSection(
+      title: l10n.expensesFormDateTimeLabel,
+      description: '',
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.event_outlined),
+        title: Text(_formatSelectedDateTime(l10n)),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: _submitting ? null : _pickDateTime,
+      ),
+    );
+  }
+
+  Future<void> _pickDateTime() async {
+    final now = DateTime.now();
+    final pickedDate = await showDatePicker(
+      context: context,
+      initialDate: _date ?? now,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+    if (pickedDate == null || !mounted) return;
+    final pickedTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(_date ?? now),
+    );
+    if (!mounted) return;
+    setState(() {
+      _date = DateTime(
+        pickedDate.year,
+        pickedDate.month,
+        pickedDate.day,
+        pickedTime?.hour ?? 12,
+        pickedTime?.minute ?? 0,
+      );
+      _dateError = null;
+    });
+  }
+
+  String _formatSelectedDateTime(AppLocalizations l10n) {
+    final d = _date ?? DateTime.now();
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final yesterday = today.subtract(const Duration(days: 1));
+    final datePart = DateFormat.yMMMd().format(d);
+    final timePart = DateFormat.Hm().format(d);
+    final target = DateTime(d.year, d.month, d.day);
+    final prefix = target == today
+        ? l10n.expensesTransactionToday
+        : target == yesterday
+            ? l10n.expensesTransactionYesterday
+            : datePart;
+    return '$prefix  $timePart';
+  }
+
+  // ── Section: Tags ──────────────────────────────────────────────────────────
+
+  Widget _tagsSection(AppLocalizations l10n, TagGroupsListState state) {
+    final selectedTags = state.tags
+        .where((t) => _tagIds.contains(t.id))
+        .toList(growable: false);
+    return HoomiOneUiFormSection(
+      title: l10n.expensesFormTagsLabel,
+      description: '',
+      child: Wrap(
+        spacing: HoomiSpacing.sm,
+        runSpacing: HoomiSpacing.sm,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          if (selectedTags.isEmpty)
+            Text(
+              l10n.expensesFormTagsEmpty,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          for (final t in selectedTags)
+            InputChip(
+              label: Text(t.name),
+              onDeleted: () => setState(() {
+                _tagIds = _tagIds.where((id) => id != t.id).toList(growable: false);
+              }),
+            ),
+          ActionChip(
+            avatar: const Icon(Icons.add, size: 18),
+            label: Text(l10n.expensesFormTagsAddAction),
+            onPressed: _submitting ? null : () => _openTagPicker(l10n, state),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _openTagPicker(AppLocalizations l10n, TagGroupsListState state) async {
+    final selected = await showModalBottomSheet<Set<String>>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => _TagPickerSheet(
+        tags: state.tags,
+        groups: state.groups,
+        initial: _tagIds.toSet(),
+      ),
+    );
+    if (selected != null && mounted) {
+      setState(() => _tagIds = selected.toList(growable: false));
+    }
+  }
+
+  // ── Section: Location ──────────────────────────────────────────────────────
+
+  Widget _locationSection(AppLocalizations l10n) {
+    final hasCoords =
+        _geoLatController.text.isNotEmpty && _geoLngController.text.isNotEmpty;
+    return HoomiOneUiFormSection(
+      title: l10n.expensesTransactionAttachmentLabel.replaceAll('Attachment', 'Location'),
+      description: '',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: TextFormField(
+                  controller: _geoLatController,
+                  enabled: !_submitting,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true, signed: true),
+                  decoration: InputDecoration(
+                    labelText: l10n.expensesFormLocationLatitudeLabel,
+                    border: const OutlineInputBorder(),
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+              ),
+              const SizedBox(width: HoomiSpacing.sm),
+              Expanded(
+                child: TextFormField(
+                  controller: _geoLngController,
+                  enabled: !_submitting,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true, signed: true),
+                  decoration: InputDecoration(
+                    labelText: l10n.expensesFormLocationLongitudeLabel,
+                    border: const OutlineInputBorder(),
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+              ),
+            ],
+          ),
+          if (hasCoords) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            Row(
+              children: [
+                Icon(Icons.location_on_outlined,
+                    size: 16,
+                    color: Theme.of(context).extension<HoomiColors>()!.accent),
+                const SizedBox(width: HoomiSpacing.xs),
+                Expanded(
+                  child: Text(
+                    '${l10n.expensesFormLocationSet}: '
+                    '${_geoLatController.text}, ${_geoLngController.text}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+                IconButton(
+                  tooltip: l10n.expensesFormLocationClear,
+                  icon: const Icon(Icons.close, size: 16),
+                  onPressed: _submitting
+                      ? null
+                      : () => setState(() {
+                            _geoLatController.clear();
+                            _geoLngController.clear();
+                          }),
+                ),
+              ],
+            ),
+          ],
+          const SizedBox(height: HoomiSpacing.md),
+          TextFormField(
+            controller: _locationNameController,
+            enabled: !_submitting,
+            decoration: InputDecoration(
+              labelText: l10n.expensesFormLocationNameLabel,
+              border: const OutlineInputBorder(),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Section: Comment + template autocomplete ──────────────────────────────
+
+  Widget _commentSection(
+    AppLocalizations l10n,
+    TemplatesMatchState? matchState,
+  ) {
+    final suggestions =
+        matchState?.matches.where((m) => m.id != _templateSelectValue).toList() ??
+            const [];
+    final showSuggestions = suggestions.isNotEmpty && _commentController.text.trim().length >= 2;
+    return HoomiOneUiFormSection(
+      title: l10n.expensesTransactionNotesLabel,
+      description: '',
+      child: Stack(
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                controller: _commentController,
+                maxLines: 3,
+                maxLength: _kCommentMaxLength,
+                enabled: !_submitting,
+                decoration: const InputDecoration(border: OutlineInputBorder()),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  l10n.expensesFormCommentCounter(
+                    _commentController.text.characters.length,
+                  ),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+          if (showSuggestions)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 56,
+              child: Material(
+                elevation: 4,
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 192),
+                  child: ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: suggestions.length,
+                    separatorBuilder: (_, _) =>
+                        const Divider(height: 1),
+                    itemBuilder: (_, i) {
+                      final t = suggestions[i];
+                      return ListTile(
+                        dense: true,
+                        title: Text(t.name, overflow: TextOverflow.ellipsis),
+                        subtitle: Text(
+                          (double.tryParse(t.amount) ?? 0).toStringAsFixed(2),
+                        ),
+                        onTap: () => _applyTemplate(t),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  // ── Section: Split ─────────────────────────────────────────────────────────
+
+  Widget _splitSection(AppLocalizations l10n, List<CategoryOut> categories) {
+    final parentAmount = _parseAmount(_amountController.text) ?? 0;
+    final sum = _splitLines.fold<double>(
+      0,
+      (acc, l) => acc + (_parseAmount(l.amount) ?? 0),
+    );
+    final remaining = parentAmount - sum;
+    final valid = (remaining).abs() < 0.001 || !_splitEnabled || _splitLines.isEmpty;
+    return HoomiOneUiFormSection(
+      title: l10n.expensesFormSplitToggle,
+      description: '',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            value: _splitEnabled,
+            onChanged: _submitting
+                ? null
+                : (v) => setState(() {
+                      _splitEnabled = v;
+                      if (v && _splitLines.isEmpty) {
+                        _splitLines = [_SplitLine()];
+                      }
+                    }),
+            title: Text(l10n.expensesFormSplitToggle),
+          ),
+          if (_splitEnabled) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            for (int i = 0; i < _splitLines.length; i++)
+              _splitLineRow(l10n, categories, i),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: _submitting
+                    ? null
+                    : () => setState(() => _splitLines = [..._splitLines, _SplitLine()]),
+                icon: const Icon(Icons.add, size: 16),
+                label: Text(l10n.expensesFormSplitAddLine),
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '${l10n.expensesFormSplitRemaining}: ${remaining.toStringAsFixed(2)}',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                if (!valid)
+                  Text(
+                    l10n.expensesFormSplitInvalidSum,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context).extension<HoomiColors>()!.danger,
+                        ),
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _splitLineRow(AppLocalizations l10n, List<CategoryOut> categories, int i) {
+    final line = _splitLines[i];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 3,
+            child: DropdownButtonFormField<String>(
+              initialValue: line.categoryId ?? _kNoCategory,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                isDense: true,
+              ),
+              items: [
+                DropdownMenuItem(
+                  value: _kNoCategory,
+                  child: Text(l10n.expensesFormCategoryNone),
+                ),
+                for (final c in categories)
+                  DropdownMenuItem(value: c.id, child: Text(c.name)),
+              ],
+              onChanged: _submitting
+                  ? null
+                  : (v) => setState(() {
+                        _splitLines = List.of(_splitLines);
+                        _splitLines[i] = line.copyWith(
+                          categoryId: v == _kNoCategory ? null : v,
+                          clearCategory: v == _kNoCategory,
+                        );
+                      }),
+            ),
+          ),
+          const SizedBox(width: HoomiSpacing.sm),
+          Expanded(
+            flex: 2,
+            child: TextFormField(
+              initialValue: line.amount,
+              enabled: !_submitting,
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
+              decoration: const InputDecoration(border: OutlineInputBorder()),
+              onChanged: (v) => setState(() {
+                _splitLines = List.of(_splitLines);
+                _splitLines[i] = line.copyWith(amount: v);
+              }),
+            ),
+          ),
+          IconButton(
+            tooltip: l10n.expensesFormSplitRemove,
+            icon: const Icon(Icons.delete_outline, size: 18),
+            onPressed: _submitting
+                ? null
+                : () => setState(() {
+                      _splitLines = List.of(_splitLines)..removeAt(i);
+                    }),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Section: Pictures ──────────────────────────────────────────────────────
+
+  Widget _picturesSection(AppLocalizations l10n) {
+    return HoomiOneUiFormSection(
+      title: l10n.expensesTransactionAttachmentLabel,
+      description: '',
+      child: _isEdit
+          ? TransactionPicturesGallery(transactionId: widget.transactionId!)
+          : _queuedPicturesView(l10n),
+    );
+  }
+
+  Widget _queuedPicturesView(AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_queuedPictures.isNotEmpty)
+          Wrap(
+            spacing: HoomiSpacing.xs,
+            runSpacing: HoomiSpacing.xs,
+            children: [
+              for (int i = 0; i < _queuedPictures.length; i++)
+                Chip(
+                  label: Text(
+                    _queuedPictures[i].name,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  deleteIcon: const Icon(Icons.close, size: 14),
+                  onDeleted: () => setState(() => _queuedPictures.removeAt(i)),
+                ),
+            ],
+          ),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed:
+                    _submitting || _queuedPictures.length >= _kMaxPictures
+                        ? null
+                        : () => _pickImageForQueue(ImageSource.gallery),
+                icon: const Icon(Icons.photo_library_outlined, size: 16),
+                label: Text(l10n.expensesTransactionAttachmentPickImage),
+              ),
+            ),
+            const SizedBox(width: HoomiSpacing.sm),
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed:
+                    _submitting || _queuedPictures.length >= _kMaxPictures
+                        ? null
+                        : () => _pickImageForQueue(ImageSource.camera),
+                icon: const Icon(Icons.camera_alt_outlined, size: 16),
+                label: Text(l10n.expensesTransactionAttachmentPickCamera),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  // ── Submit bar ─────────────────────────────────────────────────────────────
+
+  Widget _buildSubmitBar(AppLocalizations l10n) {
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: _submitting ? null : () => context.pop(),
+                    child: Text(l10n.commonCancel),
+                  ),
+                ),
+                const SizedBox(width: HoomiSpacing.sm),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: _submitting ? null : () => _submit(andAddAnother: false),
+                    child: _submitting
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Text(_isEdit
+                            ? l10n.expensesTransactionSaveChanges
+                            : l10n.expensesTransactionSave),
+                  ),
+                ),
+              ],
+            ),
+            if (!_isEdit) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              SizedBox(
+                width: double.infinity,
+                child: TextButton.icon(
+                  onPressed:
+                      _submitting ? null : () => _submit(andAddAnother: true),
+                  icon: const Icon(Icons.add_circle_outline, size: 16),
+                  label: Text(l10n.expensesFormSaveAndAddAnother),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
 }
 
-// ─── Calculator Modal ─────────────────────────────────────────────────────────
+// ─── Category Group helper ──────────────────────────────────────────────────
+
+class _CategoryGroup {
+  const _CategoryGroup({required this.parent, required this.children});
+  final CategoryOut? parent;
+  final List<CategoryOut> children;
+}
+
+// ─── Tag picker bottom sheet ────────────────────────────────────────────────
+
+class _TagPickerSheet extends StatefulWidget {
+  const _TagPickerSheet({
+    required this.tags,
+    required this.groups,
+    required this.initial,
+  });
+
+  final List<TagOut> tags;
+  final List<TagGroupOut> groups;
+  final Set<String> initial;
+
+  @override
+  State<_TagPickerSheet> createState() => _TagPickerSheetState();
+}
+
+class _TagPickerSheetState extends State<_TagPickerSheet> {
+  late Set<String> _selected;
+  String _filter = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = widget.initial.toSet();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final filterLower = _filter.trim().toLowerCase();
+    final visibleOrphan = widget.tags
+        .where((t) => t.tagGroupId == null)
+        .where((t) => filterLower.isEmpty || t.name.toLowerCase().contains(filterLower))
+        .toList(growable: false);
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              l10n.expensesFormTagsAddAction,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            TextField(
+              autofocus: true,
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                hintText: l10n.actionSearch,
+                border: const OutlineInputBorder(),
+              ),
+              onChanged: (v) => setState(() => _filter = v),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final g in widget.groups)
+                    if (widget.tags
+                        .where((t) => t.tagGroupId == g.id)
+                        .any((t) =>
+                            filterLower.isEmpty ||
+                            t.name.toLowerCase().contains(filterLower)))
+                      _groupSection(context, g, colors, filterLower),
+                  if (visibleOrphan.isNotEmpty) ...[
+                    const SizedBox(height: HoomiSpacing.sm),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: HoomiSpacing.sm),
+                      child: Text(
+                        l10n.expensesTagsTitle,
+                        style: Theme.of(context).textTheme.labelMedium,
+                      ),
+                    ),
+                    for (final t in visibleOrphan)
+                      CheckboxListTile(
+                        dense: true,
+                        value: _selected.contains(t.id),
+                        onChanged: (v) => setState(() {
+                          if (v ?? false) {
+                            _selected.add(t.id);
+                          } else {
+                            _selected.remove(t.id);
+                          }
+                        }),
+                        title: Text(t.name),
+                      ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () => Navigator.pop(context, _selected),
+                child: Text(l10n.apply),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _groupSection(
+    BuildContext context,
+    TagGroupOut group,
+    HoomiColors colors,
+    String filterLower,
+  ) {
+    final tags = widget.tags
+        .where((t) => t.tagGroupId == group.id)
+        .where((t) => filterLower.isEmpty || t.name.toLowerCase().contains(filterLower))
+        .toList(growable: false);
+    if (tags.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: HoomiSpacing.sm),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+          child: Text(
+            group.name,
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: colors.inkMuted,
+                ),
+          ),
+        ),
+        for (final t in tags)
+          CheckboxListTile(
+            dense: true,
+            value: _selected.contains(t.id),
+            onChanged: (v) => setState(() {
+              if (v ?? false) {
+                _selected.add(t.id);
+              } else {
+                _selected.remove(t.id);
+              }
+            }),
+            title: Text(t.name),
+          ),
+      ],
+    );
+  }
+}
+
+// ─── Calculator modal (preserved) ───────────────────────────────────────────
 
 class _CalculatorModal extends StatefulWidget {
   const _CalculatorModal({required this.initialValue, required this.onConfirm});
@@ -629,12 +1708,15 @@ class _CalculatorModalState extends State<_CalculatorModal> {
       switch (label) {
         case 'C':
           _expression = '';
+          break;
         case '⌫':
           if (_expression.isNotEmpty) {
             _expression = _expression.substring(0, _expression.length - 1);
           }
+          break;
         case '=':
           _expression = _evaluate().toStringAsFixed(2);
+          break;
         default:
           _expression += label;
       }
@@ -643,13 +1725,11 @@ class _CalculatorModalState extends State<_CalculatorModal> {
 
   double _evaluate() {
     if (_expression.isEmpty) return 0;
-    // Replace display operators with ASCII for parsing
     final expr = _expression
         .replaceAll('−', '-')
         .replaceAll('×', '*')
         .replaceAll('÷', '/');
 
-    // Split by operators, preserving them
     final parts = <String>[];
     final ops = <String>[];
     final buf = StringBuffer();
@@ -657,10 +1737,7 @@ class _CalculatorModalState extends State<_CalculatorModal> {
     for (int i = 0; i < expr.length; i++) {
       final ch = expr[i];
       if (ch == '+' || ch == '-' || ch == '*' || ch == '/') {
-        // Negative number at start or after operator
-        if (ch == '-' && (buf.isEmpty && ops.isEmpty)) {
-          buf.write(ch);
-        } else if (ch == '-' && buf.isEmpty) {
+        if (ch == '-' && buf.isEmpty) {
           buf.write(ch);
         } else {
           parts.add(buf.toString());
@@ -681,12 +1758,16 @@ class _CalculatorModalState extends State<_CalculatorModal> {
       switch (ops[i]) {
         case '+':
           result += operand;
+          break;
         case '-':
           result -= operand;
+          break;
         case '*':
           result *= operand;
+          break;
         case '/':
           if (operand != 0) result /= operand;
+          break;
       }
     }
 
@@ -733,7 +1814,6 @@ class _CalculatorModalState extends State<_CalculatorModal> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Display
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(
@@ -755,7 +1835,6 @@ class _CalculatorModalState extends State<_CalculatorModal> {
               ),
             ),
             const SizedBox(height: HoomiSpacing.md),
-            // Numpad
             GridView.count(
               crossAxisCount: 4,
               shrinkWrap: true,
@@ -773,12 +1852,11 @@ class _CalculatorModalState extends State<_CalculatorModal> {
                     backgroundColor: isOperator
                         ? colors.accent.withValues(alpha: 0.15)
                         : isAction
-                        ? colors.surfaceAlt
-                        : null,
+                            ? colors.surfaceAlt
+                            : null,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                        HoomiSpacing.radiusXs,
-                      ),
+                      borderRadius:
+                          BorderRadius.circular(HoomiSpacing.radiusXs),
                     ),
                   ),
                   child: Text(
@@ -793,7 +1871,6 @@ class _CalculatorModalState extends State<_CalculatorModal> {
               }).toList(),
             ),
             const SizedBox(height: HoomiSpacing.md),
-            // Confirm button
             SizedBox(
               width: double.infinity,
               child: FilledButton(

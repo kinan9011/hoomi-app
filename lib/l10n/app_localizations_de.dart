@@ -3203,13 +3203,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesTransactionTypeFxTransfer => 'FX Transfer';
 
   @override
-  String get expensesTransactionTypeIncome => 'Income';
+  String get expensesTransactionTypeIncome => 'Einnahme';
 
   @override
-  String get expensesTransactionTypeLabel => 'Type';
+  String get expensesTransactionTypeLabel => 'Typ';
 
   @override
-  String get expensesTransactionTypeTransfer => 'Transfer';
+  String get expensesTransactionTypeModifyBalance => 'Saldo anpassen';
+
+  @override
+  String get expensesTransactionTypeLockedHint => 'Beim Bearbeiten gesperrt';
+
+  @override
+  String get expensesTransactionTypeTransfer => 'Überweisung';
 
   @override
   String get expensesTransactionUpdatedSuccess => 'Changes saved';
@@ -17624,4 +17630,105 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get utilitiesMeterFormSectionCustomDesc =>
       'Aussehen und persönliche Notizen.';
+
+  @override
+  String get expensesFormTemplateSelector => 'Vorlage verwenden';
+
+  @override
+  String get expensesFormTemplateNone => 'Aus Vorlage starten';
+
+  @override
+  String get expensesFormAccountNone => 'Konto auswählen';
+
+  @override
+  String get expensesFormCategoryNone => 'Keine';
+
+  @override
+  String get expensesFormDestAccountLabel => 'Empfängerkonto';
+
+  @override
+  String get expensesFormDestAmountLabel => 'Empfangsbetrag';
+
+  @override
+  String get expensesFormDateTimeLabel => 'Datum & Uhrzeit';
+
+  @override
+  String get expensesFormTimeLabel => 'Uhrzeit';
+
+  @override
+  String get expensesFormTagsLabel => 'Schlagwörter';
+
+  @override
+  String get expensesFormTagsAddAction => 'Schlagwort hinzufügen';
+
+  @override
+  String get expensesFormTagsEmpty => 'Keine Schlagwörter';
+
+  @override
+  String get expensesFormLocationSet => 'Standort gesetzt';
+
+  @override
+  String get expensesFormLocationLatitudeLabel => 'Breitengrad';
+
+  @override
+  String get expensesFormLocationLongitudeLabel => 'Längengrad';
+
+  @override
+  String get expensesFormLocationNameLabel => 'Standortname';
+
+  @override
+  String get expensesFormLocationClear => 'Standort löschen';
+
+  @override
+  String expensesFormCommentCounter(int count) {
+    return '$count/1000';
+  }
+
+  @override
+  String get expensesFormSplitToggle => 'Transaktion aufteilen';
+
+  @override
+  String get expensesFormSplitAddLine => 'Aufteilung hinzufügen';
+
+  @override
+  String get expensesFormSplitRemove => 'Entfernen';
+
+  @override
+  String get expensesFormSplitRemaining => 'Verbleibend';
+
+  @override
+  String get expensesFormSplitInvalidSum =>
+      'Die Teilbeträge müssen dem Gesamtbetrag entsprechen';
+
+  @override
+  String expensesFormPicturesQueueUploadError(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Bilder konnten nicht hochgeladen werden.',
+      one: '1 Bild konnte nicht hochgeladen werden.',
+      zero: 'Keine Bilder hochgeladen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesFormSaveAndAddAnother =>
+      'Speichern und weitere hinzufügen';
+
+  @override
+  String get expensesFormErrorAccountInvalid =>
+      'Wählen Sie ein gültiges Transaktionskonto.';
+
+  @override
+  String get expensesFormErrorDestAccountSame =>
+      'Empfängerkonto muss sich vom Senderkonto unterscheiden.';
+
+  @override
+  String get expensesFormErrorDestAmountInvalid =>
+      'Geben Sie den Empfangsbetrag in der Empfangswährung ein.';
+
+  @override
+  String get expensesFormErrorDateInvalid =>
+      'Wählen Sie ein gültiges Transaktionsdatum und eine Uhrzeit.';
 }

@@ -235,6 +235,23 @@ class ExpensesRepository {
     return TransactionOut.fromJson(response.data ?? const {});
   }
 
+  /// Same endpoint as [createTransaction] but accepts a body that may include
+  /// `splits` (per `openapi.yaml` `TransactionCreateWithSplits`). Used by the
+  /// transaction form when the user toggles "Split transaction" on.
+  Future<TransactionOut> createTransactionWithSplits(
+    TransactionCreateWithSplits request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.transactions,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TransactionOut.fromJson(response.data ?? const {});
+  }
+
   Future<TransactionOut> updateTransaction(
     String id,
     TransactionUpdate request, {

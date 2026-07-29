@@ -3172,6 +3172,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionTypeLabel => 'النوع';
 
   @override
+  String get expensesTransactionTypeModifyBalance => 'تعديل الرصيد';
+
+  @override
+  String get expensesTransactionTypeLockedHint => 'مقفل أثناء التعديل';
+
+  @override
   String get expensesTransactionTypeTransfer => 'تحويل';
 
   @override
@@ -17505,4 +17511,104 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get utilitiesMeterFormSectionCustomDesc =>
       'المظهر والملاحظات الشخصية.';
+
+  @override
+  String get expensesFormTemplateSelector => 'استخدام قالب';
+
+  @override
+  String get expensesFormTemplateNone => 'ابدأ من قالب';
+
+  @override
+  String get expensesFormAccountNone => 'اختر محفظة';
+
+  @override
+  String get expensesFormCategoryNone => 'بدون';
+
+  @override
+  String get expensesFormDestAccountLabel => 'محفظة الوجهة';
+
+  @override
+  String get expensesFormDestAmountLabel => 'مبلغ الوجهة';
+
+  @override
+  String get expensesFormDateTimeLabel => 'التاريخ والوقت';
+
+  @override
+  String get expensesFormTimeLabel => 'الوقت';
+
+  @override
+  String get expensesFormTagsLabel => 'الوسوم';
+
+  @override
+  String get expensesFormTagsAddAction => 'إضافة وسم';
+
+  @override
+  String get expensesFormTagsEmpty => 'لا توجد وسوم';
+
+  @override
+  String get expensesFormLocationSet => 'تم تحديد الموقع';
+
+  @override
+  String get expensesFormLocationLatitudeLabel => 'خط العرض';
+
+  @override
+  String get expensesFormLocationLongitudeLabel => 'خط الطول';
+
+  @override
+  String get expensesFormLocationNameLabel => 'اسم الموقع';
+
+  @override
+  String get expensesFormLocationClear => 'مسح الموقع';
+
+  @override
+  String expensesFormCommentCounter(int count) {
+    return '$count/1000';
+  }
+
+  @override
+  String get expensesFormSplitToggle => 'تقسيم المعاملة';
+
+  @override
+  String get expensesFormSplitAddLine => 'إضافة تقسيم';
+
+  @override
+  String get expensesFormSplitRemove => 'إزالة';
+
+  @override
+  String get expensesFormSplitRemaining => 'المتبقي';
+
+  @override
+  String get expensesFormSplitInvalidSum =>
+      'يجب أن تساوي مبالغ التقسيم المبلغ الإجمالي';
+
+  @override
+  String expensesFormPicturesQueueUploadError(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعذّر رفع $count صورة.',
+      two: 'تعذّر رفع صورتين.',
+      one: 'تعذّر رفع صورة واحدة.',
+      zero: 'لم يتم رفع أي صور.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesFormSaveAndAddAnother => 'حفظ وإضافة معاملة أخرى';
+
+  @override
+  String get expensesFormErrorAccountInvalid => 'اختر محفظة صالحة للمعاملة.';
+
+  @override
+  String get expensesFormErrorDestAccountSame =>
+      'يجب أن تختلف محفظة الوجهة عن محفظة المصدر.';
+
+  @override
+  String get expensesFormErrorDestAmountInvalid =>
+      'أدخل مبلغ الوجهة بعملة الاستلام.';
+
+  @override
+  String get expensesFormErrorDateInvalid =>
+      'اختر تاريخاً ووقتاً صالحَين للمعاملة.';
 }

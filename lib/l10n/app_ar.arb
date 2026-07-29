@@ -1072,6 +1072,8 @@
   "expensesTransactionTypeFxTransfer": "تحويل عملات",
   "expensesTransactionTypeIncome": "دخل",
   "expensesTransactionTypeLabel": "النوع",
+  "expensesTransactionTypeModifyBalance": "تعديل الرصيد",
+  "expensesTransactionTypeLockedHint": "مقفل أثناء التعديل",
   "expensesTransactionTypeTransfer": "تحويل",
   "expensesTransactionUpdatedSuccess": "تم حفظ التغييرات",
   "expensesTransactionViewTransactions": "عرض المعاملات",
@@ -6547,5 +6549,47 @@
   "utilitiesMeterFormSectionIdTitle": "التعريف",
   "utilitiesMeterFormSectionIdDesc": "تفاصيل اختيارية للتعريف بهذا العداد.",
   "utilitiesMeterFormSectionCustomTitle": "التخصيص",
-  "utilitiesMeterFormSectionCustomDesc": "المظهر والملاحظات الشخصية."
+  "utilitiesMeterFormSectionCustomDesc": "المظهر والملاحظات الشخصية.",
+  "expensesFormTemplateSelector": "استخدام قالب",
+  "expensesFormTemplateNone": "ابدأ من قالب",
+  "expensesFormAccountNone": "اختر محفظة",
+  "expensesFormCategoryNone": "بدون",
+  "expensesFormDestAccountLabel": "محفظة الوجهة",
+  "expensesFormDestAmountLabel": "مبلغ الوجهة",
+  "expensesFormDateTimeLabel": "التاريخ والوقت",
+  "expensesFormTimeLabel": "الوقت",
+  "expensesFormTagsLabel": "الوسوم",
+  "expensesFormTagsAddAction": "إضافة وسم",
+  "expensesFormTagsEmpty": "لا توجد وسوم",
+  "expensesFormLocationSet": "تم تحديد الموقع",
+  "expensesFormLocationLatitudeLabel": "خط العرض",
+  "expensesFormLocationLongitudeLabel": "خط الطول",
+  "expensesFormLocationNameLabel": "اسم الموقع",
+  "expensesFormLocationClear": "مسح الموقع",
+  "expensesFormCommentCounter": "{count}/1000",
+  "@expensesFormCommentCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesFormSplitToggle": "تقسيم المعاملة",
+  "expensesFormSplitAddLine": "إضافة تقسيم",
+  "expensesFormSplitRemove": "إزالة",
+  "expensesFormSplitRemaining": "المتبقي",
+  "expensesFormSplitInvalidSum": "يجب أن تساوي مبالغ التقسيم المبلغ الإجمالي",
+  "expensesFormPicturesQueueUploadError": "{count, plural, =0{لم يتم رفع أي صور.} =1{تعذّر رفع صورة واحدة.} =2{تعذّر رفع صورتين.} other{تعذّر رفع {count} صورة.}}",
+  "@expensesFormPicturesQueueUploadError": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesFormSaveAndAddAnother": "حفظ وإضافة معاملة أخرى",
+  "expensesFormErrorAccountInvalid": "اختر محفظة صالحة للمعاملة.",
+  "expensesFormErrorDestAccountSame": "يجب أن تختلف محفظة الوجهة عن محفظة المصدر.",
+  "expensesFormErrorDestAmountInvalid": "أدخل مبلغ الوجهة بعملة الاستلام.",
+  "expensesFormErrorDateInvalid": "اختر تاريخاً ووقتاً صالحَين للمعاملة."
 }

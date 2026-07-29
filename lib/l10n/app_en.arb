@@ -2113,6 +2113,8 @@
   "expensesTransactionTypeFxTransfer": "FX Transfer",
   "expensesTransactionTypeIncome": "Income",
   "expensesTransactionTypeLabel": "Type",
+  "expensesTransactionTypeModifyBalance": "Modify balance",
+  "expensesTransactionTypeLockedHint": "Locked while editing",
   "expensesTransactionTypeTransfer": "Transfer",
   "expensesTransactionUpdatedSuccess": "Changes saved",
   "expensesTransactionViewTransactions": "View Transactions",
@@ -12007,5 +12009,127 @@
   "utilitiesMeterFormSectionCustomDesc": "Appearance and personal notes.",
   "@utilitiesMeterFormSectionCustomDesc": {
     "description": "Form section description for customization"
+  },
+  "expensesFormTemplateSelector": "Use template",
+  "@expensesFormTemplateSelector": {
+    "description": "Dropdown label for the template selector at the top of the transaction form"
+  },
+  "expensesFormTemplateNone": "Start from a template",
+  "@expensesFormTemplateNone": {
+    "description": "Placeholder shown when no template is selected"
+  },
+  "expensesFormAccountNone": "Choose an account",
+  "@expensesFormAccountNone": {
+    "description": "Placeholder shown when no source account is selected"
+  },
+  "expensesFormCategoryNone": "None",
+  "@expensesFormCategoryNone": {
+    "description": "Placeholder for the no-category option"
+  },
+  "expensesFormDestAccountLabel": "Destination account",
+  "@expensesFormDestAccountLabel": {
+    "description": "Label for the destination account dropdown on transfer transactions"
+  },
+  "expensesFormDestAmountLabel": "Destination amount",
+  "@expensesFormDestAmountLabel": {
+    "description": "Label for the destination amount field on cross-currency transfers"
+  },
+  "expensesFormDateTimeLabel": "Date & time",
+  "@expensesFormDateTimeLabel": {
+    "description": "Label for the date/time picker on the transaction form"
+  },
+  "expensesFormTimeLabel": "Time",
+  "@expensesFormTimeLabel": {
+    "description": "Label for the time picker step"
+  },
+  "expensesFormTagsLabel": "Tags",
+  "@expensesFormTagsLabel": {
+    "description": "Label for the tags section"
+  },
+  "expensesFormTagsAddAction": "Add tag",
+  "@expensesFormTagsAddAction": {
+    "description": "Button to open the tag picker bottom sheet"
+  },
+  "expensesFormTagsEmpty": "No tags assigned",
+  "@expensesFormTagsEmpty": {
+    "description": "Placeholder shown when no tags are selected"
+  },
+  "expensesFormLocationSet": "Location set",
+  "@expensesFormLocationSet": {
+    "description": "Badge shown next to a populated lat/lng pair"
+  },
+  "expensesFormLocationLatitudeLabel": "Latitude",
+  "@expensesFormLocationLatitudeLabel": {
+    "description": "Label for the latitude input"
+  },
+  "expensesFormLocationLongitudeLabel": "Longitude",
+  "@expensesFormLocationLongitudeLabel": {
+    "description": "Label for the longitude input"
+  },
+  "expensesFormLocationNameLabel": "Location name",
+  "@expensesFormLocationNameLabel": {
+    "description": "Label for the location name input"
+  },
+  "expensesFormLocationClear": "Clear location",
+  "@expensesFormLocationClear": {
+    "description": "Tooltip for the button that clears the lat/lng"
+  },
+  "expensesFormCommentCounter": "{count}/1000",
+  "@expensesFormCommentCounter": {
+    "description": "Character counter for the comment field",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesFormSplitToggle": "Split transaction",
+  "@expensesFormSplitToggle": {
+    "description": "Toggle to enable split-transaction mode"
+  },
+  "expensesFormSplitAddLine": "Add split",
+  "@expensesFormSplitAddLine": {
+    "description": "Button to add a split line"
+  },
+  "expensesFormSplitRemove": "Remove",
+  "@expensesFormSplitRemove": {
+    "description": "Button to remove a split line"
+  },
+  "expensesFormSplitRemaining": "Remaining",
+  "@expensesFormSplitRemaining": {
+    "description": "Label for the remaining-amount badge in the split editor"
+  },
+  "expensesFormSplitInvalidSum": "Split amounts must equal the total amount",
+  "@expensesFormSplitInvalidSum": {
+    "description": "Warning when split lines do not sum to the parent amount"
+  },
+  "expensesFormPicturesQueueUploadError": "{count, plural, =0{No pictures uploaded.} =1{1 picture could not be uploaded.} other{{count} pictures could not be uploaded.}}",
+  "@expensesFormPicturesQueueUploadError": {
+    "description": "Toast after save when some queued pictures failed to upload",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesFormSaveAndAddAnother": "Save and add another",
+  "@expensesFormSaveAndAddAnother": {
+    "description": "Submit-bar button that saves the current transaction and resets the form for the next entry"
+  },
+  "expensesFormErrorAccountInvalid": "Choose a valid transaction account.",
+  "@expensesFormErrorAccountInvalid": {
+    "description": "Validation error when the selected account is not a leaf account"
+  },
+  "expensesFormErrorDestAccountSame": "Destination account must be different from the source account.",
+  "@expensesFormErrorDestAccountSame": {
+    "description": "Validation error when source and destination accounts match"
+  },
+  "expensesFormErrorDestAmountInvalid": "Enter the destination amount for the receiving currency.",
+  "@expensesFormErrorDestAmountInvalid": {
+    "description": "Validation error when destination amount is missing or non-positive on cross-currency transfers"
+  },
+  "expensesFormErrorDateInvalid": "Choose a valid transaction date and time.",
+  "@expensesFormErrorDateInvalid": {
+    "description": "Validation error when the date/time is missing or unparseable"
   }
 }

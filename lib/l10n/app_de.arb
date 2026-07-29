@@ -182,6 +182,11 @@
   "expensesMcpTitle": "MCP (KI-Assistenten)",
   "expensesModule": "Ausgaben",
   "expensesTransactionsTitle": "Alle Transaktionen",
+  "expensesTransactionTypeIncome": "Einnahme",
+  "expensesTransactionTypeLabel": "Typ",
+  "expensesTransactionTypeModifyBalance": "Saldo anpassen",
+  "expensesTransactionTypeLockedHint": "Beim Bearbeiten gesperrt",
+  "expensesTransactionTypeTransfer": "Überweisung",
   "expiry": "Ablaufdatum",
   "filter": "Filter",
   "foodActiveFiltersCount": "{count} aktive Filter",
@@ -3935,5 +3940,47 @@
   "utilitiesMeterFormSectionIdTitle": "Identifikation",
   "utilitiesMeterFormSectionIdDesc": "Optionale Details zur Identifikation dieses Zählers.",
   "utilitiesMeterFormSectionCustomTitle": "Personalisierung",
-  "utilitiesMeterFormSectionCustomDesc": "Aussehen und persönliche Notizen."
+  "utilitiesMeterFormSectionCustomDesc": "Aussehen und persönliche Notizen.",
+  "expensesFormTemplateSelector": "Vorlage verwenden",
+  "expensesFormTemplateNone": "Aus Vorlage starten",
+  "expensesFormAccountNone": "Konto auswählen",
+  "expensesFormCategoryNone": "Keine",
+  "expensesFormDestAccountLabel": "Empfängerkonto",
+  "expensesFormDestAmountLabel": "Empfangsbetrag",
+  "expensesFormDateTimeLabel": "Datum & Uhrzeit",
+  "expensesFormTimeLabel": "Uhrzeit",
+  "expensesFormTagsLabel": "Schlagwörter",
+  "expensesFormTagsAddAction": "Schlagwort hinzufügen",
+  "expensesFormTagsEmpty": "Keine Schlagwörter",
+  "expensesFormLocationSet": "Standort gesetzt",
+  "expensesFormLocationLatitudeLabel": "Breitengrad",
+  "expensesFormLocationLongitudeLabel": "Längengrad",
+  "expensesFormLocationNameLabel": "Standortname",
+  "expensesFormLocationClear": "Standort löschen",
+  "expensesFormCommentCounter": "{count}/1000",
+  "@expensesFormCommentCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesFormSplitToggle": "Transaktion aufteilen",
+  "expensesFormSplitAddLine": "Aufteilung hinzufügen",
+  "expensesFormSplitRemove": "Entfernen",
+  "expensesFormSplitRemaining": "Verbleibend",
+  "expensesFormSplitInvalidSum": "Die Teilbeträge müssen dem Gesamtbetrag entsprechen",
+  "expensesFormPicturesQueueUploadError": "{count, plural, =0{Keine Bilder hochgeladen.} =1{1 Bild konnte nicht hochgeladen werden.} other{{count} Bilder konnten nicht hochgeladen werden.}}",
+  "@expensesFormPicturesQueueUploadError": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesFormSaveAndAddAnother": "Speichern und weitere hinzufügen",
+  "expensesFormErrorAccountInvalid": "Wählen Sie ein gültiges Transaktionskonto.",
+  "expensesFormErrorDestAccountSame": "Empfängerkonto muss sich vom Senderkonto unterscheiden.",
+  "expensesFormErrorDestAmountInvalid": "Geben Sie den Empfangsbetrag in der Empfangswährung ein.",
+  "expensesFormErrorDateInvalid": "Wählen Sie ein gültiges Transaktionsdatum und eine Uhrzeit."
 }

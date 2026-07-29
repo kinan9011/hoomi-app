@@ -3192,6 +3192,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesTransactionTypeLabel => 'Type';
 
   @override
+  String get expensesTransactionTypeModifyBalance => 'Modify balance';
+
+  @override
+  String get expensesTransactionTypeLockedHint => 'Locked while editing';
+
+  @override
   String get expensesTransactionTypeTransfer => 'Transfer';
 
   @override
@@ -17435,4 +17441,104 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get utilitiesMeterFormSectionCustomDesc =>
       'Appearance and personal notes.';
+
+  @override
+  String get expensesFormTemplateSelector => 'Use template';
+
+  @override
+  String get expensesFormTemplateNone => 'Start from a template';
+
+  @override
+  String get expensesFormAccountNone => 'Choose an account';
+
+  @override
+  String get expensesFormCategoryNone => 'None';
+
+  @override
+  String get expensesFormDestAccountLabel => 'Destination account';
+
+  @override
+  String get expensesFormDestAmountLabel => 'Destination amount';
+
+  @override
+  String get expensesFormDateTimeLabel => 'Date & time';
+
+  @override
+  String get expensesFormTimeLabel => 'Time';
+
+  @override
+  String get expensesFormTagsLabel => 'Tags';
+
+  @override
+  String get expensesFormTagsAddAction => 'Add tag';
+
+  @override
+  String get expensesFormTagsEmpty => 'No tags assigned';
+
+  @override
+  String get expensesFormLocationSet => 'Location set';
+
+  @override
+  String get expensesFormLocationLatitudeLabel => 'Latitude';
+
+  @override
+  String get expensesFormLocationLongitudeLabel => 'Longitude';
+
+  @override
+  String get expensesFormLocationNameLabel => 'Location name';
+
+  @override
+  String get expensesFormLocationClear => 'Clear location';
+
+  @override
+  String expensesFormCommentCounter(int count) {
+    return '$count/1000';
+  }
+
+  @override
+  String get expensesFormSplitToggle => 'Split transaction';
+
+  @override
+  String get expensesFormSplitAddLine => 'Add split';
+
+  @override
+  String get expensesFormSplitRemove => 'Remove';
+
+  @override
+  String get expensesFormSplitRemaining => 'Remaining';
+
+  @override
+  String get expensesFormSplitInvalidSum =>
+      'Split amounts must equal the total amount';
+
+  @override
+  String expensesFormPicturesQueueUploadError(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pictures could not be uploaded.',
+      one: '1 picture could not be uploaded.',
+      zero: 'No pictures uploaded.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesFormSaveAndAddAnother => 'Save and add another';
+
+  @override
+  String get expensesFormErrorAccountInvalid =>
+      'Choose a valid transaction account.';
+
+  @override
+  String get expensesFormErrorDestAccountSame =>
+      'Destination account must be different from the source account.';
+
+  @override
+  String get expensesFormErrorDestAmountInvalid =>
+      'Enter the destination amount for the receiving currency.';
+
+  @override
+  String get expensesFormErrorDateInvalid =>
+      'Choose a valid transaction date and time.';
 }
