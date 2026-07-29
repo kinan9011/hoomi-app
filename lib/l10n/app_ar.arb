@@ -6591,5 +6591,19 @@
   "expensesFormErrorAccountInvalid": "اختر محفظة صالحة للمعاملة.",
   "expensesFormErrorDestAccountSame": "يجب أن تختلف محفظة الوجهة عن محفظة المصدر.",
   "expensesFormErrorDestAmountInvalid": "أدخل مبلغ الوجهة بعملة الاستلام.",
-  "expensesFormErrorDateInvalid": "اختر تاريخاً ووقتاً صالحَين للمعاملة."
+  "expensesFormErrorDateInvalid": "اختر تاريخاً ووقتاً صالحَين للمعاملة.",
+  "expensesCategoryTypeBoth": "كلاهما",
+  "expensesCategoryTypeIncome": "دخل فقط",
+  "expensesCategoryTypeExpense": "مصروف فقط",
+  "expensesCategoryTypeLabel": "ينطبق على",
+  "expensesFormTagsAddNew": "إضافة وسم جديد…",
+  "expensesFormTagsCreateError": "تعذر إنشاء الوسم",
+  "expensesFormLocationUseGps": "استخدم موقعي",
+  "expensesFormLocationPickOnMap": "اختر على الخريطة",
+  "expensesFormLocationPickOnMapTitle": "اضغط على الخريطة لتحديد الموقع",
+  "expensesFormLocationConfirmSelection": "استخدم هذا الموقع",
+  "expensesFormLocationPermissionDenied": "تم رفض إذن الموقع",
+  "expensesFormLocationPermissionOpenSettings": "افتح الإعدادات",
+  "expensesFormLocationGpsError": "تعذر الحصول على موقعك",
+  "expensesFormLocationGpsServiceOff": "شغّل خدمات الموقع"
 }

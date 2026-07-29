@@ -17611,4 +17611,47 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get expensesFormErrorDateInvalid =>
       'اختر تاريخاً ووقتاً صالحَين للمعاملة.';
+
+  @override
+  String get expensesCategoryTypeBoth => 'كلاهما';
+
+  @override
+  String get expensesCategoryTypeIncome => 'دخل فقط';
+
+  @override
+  String get expensesCategoryTypeExpense => 'مصروف فقط';
+
+  @override
+  String get expensesCategoryTypeLabel => 'ينطبق على';
+
+  @override
+  String get expensesFormTagsAddNew => 'إضافة وسم جديد…';
+
+  @override
+  String get expensesFormTagsCreateError => 'تعذر إنشاء الوسم';
+
+  @override
+  String get expensesFormLocationUseGps => 'استخدم موقعي';
+
+  @override
+  String get expensesFormLocationPickOnMap => 'اختر على الخريطة';
+
+  @override
+  String get expensesFormLocationPickOnMapTitle =>
+      'اضغط على الخريطة لتحديد الموقع';
+
+  @override
+  String get expensesFormLocationConfirmSelection => 'استخدم هذا الموقع';
+
+  @override
+  String get expensesFormLocationPermissionDenied => 'تم رفض إذن الموقع';
+
+  @override
+  String get expensesFormLocationPermissionOpenSettings => 'افتح الإعدادات';
+
+  @override
+  String get expensesFormLocationGpsError => 'تعذر الحصول على موقعك';
+
+  @override
+  String get expensesFormLocationGpsServiceOff => 'شغّل خدمات الموقع';
 }

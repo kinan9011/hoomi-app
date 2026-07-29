@@ -3982,5 +3982,19 @@
   "expensesFormErrorAccountInvalid": "Wählen Sie ein gültiges Transaktionskonto.",
   "expensesFormErrorDestAccountSame": "Empfängerkonto muss sich vom Senderkonto unterscheiden.",
   "expensesFormErrorDestAmountInvalid": "Geben Sie den Empfangsbetrag in der Empfangswährung ein.",
-  "expensesFormErrorDateInvalid": "Wählen Sie ein gültiges Transaktionsdatum und eine Uhrzeit."
+  "expensesFormErrorDateInvalid": "Wählen Sie ein gültiges Transaktionsdatum und eine Uhrzeit.",
+  "expensesCategoryTypeBoth": "Beides",
+  "expensesCategoryTypeIncome": "Nur Einnahmen",
+  "expensesCategoryTypeExpense": "Nur Ausgaben",
+  "expensesCategoryTypeLabel": "Gilt für",
+  "expensesFormTagsAddNew": "Neuen Tag hinzufügen…",
+  "expensesFormTagsCreateError": "Tag konnte nicht erstellt werden",
+  "expensesFormLocationUseGps": "Meinen Standort verwenden",
+  "expensesFormLocationPickOnMap": "Auf Karte auswählen",
+  "expensesFormLocationPickOnMapTitle": "Tippe auf die Karte, um den Standort zu setzen",
+  "expensesFormLocationConfirmSelection": "Diesen Standort verwenden",
+  "expensesFormLocationPermissionDenied": "Standortberechtigung verweigert",
+  "expensesFormLocationPermissionOpenSettings": "Einstellungen öffnen",
+  "expensesFormLocationGpsError": "Standort konnte nicht ermittelt werden",
+  "expensesFormLocationGpsServiceOff": "Standortdienste aktivieren"
 }

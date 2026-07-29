@@ -44,6 +44,8 @@
 	<string>Authenticate to access admin settings</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Hoomi saves QR label images to your photo library.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Hoomi uses your location to tag transactions with the place you made them.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

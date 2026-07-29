@@ -31193,6 +31193,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a valid transaction date and time.'**
   String get expensesFormErrorDateInvalid;
+
+  /// No description provided for @expensesCategoryTypeBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get expensesCategoryTypeBoth;
+
+  /// No description provided for @expensesCategoryTypeIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income only'**
+  String get expensesCategoryTypeIncome;
+
+  /// No description provided for @expensesCategoryTypeExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense only'**
+  String get expensesCategoryTypeExpense;
+
+  /// No description provided for @expensesCategoryTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to'**
+  String get expensesCategoryTypeLabel;
+
+  /// No description provided for @expensesFormTagsAddNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new tag…'**
+  String get expensesFormTagsAddNew;
+
+  /// No description provided for @expensesFormTagsCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create tag'**
+  String get expensesFormTagsCreateError;
+
+  /// No description provided for @expensesFormLocationUseGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get expensesFormLocationUseGps;
+
+  /// No description provided for @expensesFormLocationPickOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick on map'**
+  String get expensesFormLocationPickOnMap;
+
+  /// No description provided for @expensesFormLocationPickOnMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to set location'**
+  String get expensesFormLocationPickOnMapTitle;
+
+  /// No description provided for @expensesFormLocationConfirmSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this location'**
+  String get expensesFormLocationConfirmSelection;
+
+  /// No description provided for @expensesFormLocationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission denied'**
+  String get expensesFormLocationPermissionDenied;
+
+  /// No description provided for @expensesFormLocationPermissionOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get expensesFormLocationPermissionOpenSettings;
+
+  /// No description provided for @expensesFormLocationGpsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location'**
+  String get expensesFormLocationGpsError;
+
+  /// No description provided for @expensesFormLocationGpsServiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location services'**
+  String get expensesFormLocationGpsServiceOff;
 }
 
 class _AppLocalizationsDelegate

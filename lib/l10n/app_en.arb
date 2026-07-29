@@ -12131,5 +12131,19 @@
   "expensesFormErrorDateInvalid": "Choose a valid transaction date and time.",
   "@expensesFormErrorDateInvalid": {
     "description": "Validation error when the date/time is missing or unparseable"
-  }
+  },
+  "expensesCategoryTypeBoth": "Both",
+  "expensesCategoryTypeIncome": "Income only",
+  "expensesCategoryTypeExpense": "Expense only",
+  "expensesCategoryTypeLabel": "Applies to",
+  "expensesFormTagsAddNew": "Add new tag…",
+  "expensesFormTagsCreateError": "Couldn't create tag",
+  "expensesFormLocationUseGps": "Use my location",
+  "expensesFormLocationPickOnMap": "Pick on map",
+  "expensesFormLocationPickOnMapTitle": "Tap the map to set location",
+  "expensesFormLocationConfirmSelection": "Use this location",
+  "expensesFormLocationPermissionDenied": "Location permission denied",
+  "expensesFormLocationPermissionOpenSettings": "Open settings",
+  "expensesFormLocationGpsError": "Couldn't get your location",
+  "expensesFormLocationGpsServiceOff": "Turn on location services"
 }

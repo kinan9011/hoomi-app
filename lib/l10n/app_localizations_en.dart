@@ -17541,4 +17541,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get expensesFormErrorDateInvalid =>
       'Choose a valid transaction date and time.';
+
+  @override
+  String get expensesCategoryTypeBoth => 'Both';
+
+  @override
+  String get expensesCategoryTypeIncome => 'Income only';
+
+  @override
+  String get expensesCategoryTypeExpense => 'Expense only';
+
+  @override
+  String get expensesCategoryTypeLabel => 'Applies to';
+
+  @override
+  String get expensesFormTagsAddNew => 'Add new tag…';
+
+  @override
+  String get expensesFormTagsCreateError => 'Couldn\'t create tag';
+
+  @override
+  String get expensesFormLocationUseGps => 'Use my location';
+
+  @override
+  String get expensesFormLocationPickOnMap => 'Pick on map';
+
+  @override
+  String get expensesFormLocationPickOnMapTitle =>
+      'Tap the map to set location';
+
+  @override
+  String get expensesFormLocationConfirmSelection => 'Use this location';
+
+  @override
+  String get expensesFormLocationPermissionDenied =>
+      'Location permission denied';
+
+  @override
+  String get expensesFormLocationPermissionOpenSettings => 'Open settings';
+
+  @override
+  String get expensesFormLocationGpsError => 'Couldn\'t get your location';
+
+  @override
+  String get expensesFormLocationGpsServiceOff => 'Turn on location services';
 }

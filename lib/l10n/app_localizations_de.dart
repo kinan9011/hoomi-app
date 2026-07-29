@@ -17731,4 +17731,51 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get expensesFormErrorDateInvalid =>
       'Wählen Sie ein gültiges Transaktionsdatum und eine Uhrzeit.';
+
+  @override
+  String get expensesCategoryTypeBoth => 'Beides';
+
+  @override
+  String get expensesCategoryTypeIncome => 'Nur Einnahmen';
+
+  @override
+  String get expensesCategoryTypeExpense => 'Nur Ausgaben';
+
+  @override
+  String get expensesCategoryTypeLabel => 'Gilt für';
+
+  @override
+  String get expensesFormTagsAddNew => 'Neuen Tag hinzufügen…';
+
+  @override
+  String get expensesFormTagsCreateError => 'Tag konnte nicht erstellt werden';
+
+  @override
+  String get expensesFormLocationUseGps => 'Meinen Standort verwenden';
+
+  @override
+  String get expensesFormLocationPickOnMap => 'Auf Karte auswählen';
+
+  @override
+  String get expensesFormLocationPickOnMapTitle =>
+      'Tippe auf die Karte, um den Standort zu setzen';
+
+  @override
+  String get expensesFormLocationConfirmSelection =>
+      'Diesen Standort verwenden';
+
+  @override
+  String get expensesFormLocationPermissionDenied =>
+      'Standortberechtigung verweigert';
+
+  @override
+  String get expensesFormLocationPermissionOpenSettings =>
+      'Einstellungen öffnen';
+
+  @override
+  String get expensesFormLocationGpsError =>
+      'Standort konnte nicht ermittelt werden';
+
+  @override
+  String get expensesFormLocationGpsServiceOff => 'Standortdienste aktivieren';
 }
