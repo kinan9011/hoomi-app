@@ -6,10 +6,8 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
-import '../data/account_detail_controller.dart';
 import '../data/account_list_controller.dart';
 import '../models/expenses_models.dart';
 
@@ -28,57 +26,63 @@ class ExpensesAccountDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final asyncAccount = ref.watch(accountDetailControllerProvider(accountId));
+    // ponytail: detail data already lives in the list cache (same AccountOut
+    // model). Skipping the redundant fetchAccount — it can fail independently
+    // of the list (network/404/parse) and leave the screen stuck on an error.
+    final listState = ref.watch(accountListControllerProvider);
+    final account = listState.accounts
+        .where((a) => a.id == accountId)
+        .firstOrNull;
 
     return Scaffold(
       appBar: showAppBar
           ? AppBar(
-              title: asyncAccount.maybeWhen(
-                data: (a) => Text(a.name),
-                orElse: () => const SizedBox.shrink(),
-              ),
-              actions: asyncAccount.maybeWhen(
-                data: (account) => [
-                  IconButton(
-                    icon: const Icon(Icons.edit_outlined),
-                    tooltip: l10n.expensesEditWalletTooltip,
-                    onPressed: () =>
-                        context.push(Routes.expensesWalletEdit_(id: accountId)),
-                  ),
-                  if (account.status == AccountStatus.archived)
-                    IconButton(
-                      icon: const Icon(Icons.unarchive_outlined),
-                      tooltip: l10n.expensesUnarchiveWalletTooltip,
-                      onPressed: () =>
-                          _showUnarchiveSheet(context, ref, l10n, colors),
-                    )
-                  else
-                    IconButton(
-                      icon: Icon(Icons.archive_outlined, color: colors.warning),
-                      tooltip: l10n.expensesArchiveWalletTooltip,
-                      onPressed: () => _showArchiveSheet(context, ref, l10n, colors),
-                    ),
-                  IconButton(
-                    icon: Icon(Icons.delete_outline, color: colors.danger),
-                    tooltip: l10n.expensesDeleteWalletTooltip,
-                    onPressed: () => _showDeleteSheet(context, ref, l10n, colors),
-                  ),
-                ],
-                orElse: () => null,
-              ),
+              title: Text(account?.name ?? ''),
+              actions: account == null
+                  ? null
+                  : [
+                      IconButton(
+                        icon: const Icon(Icons.edit_outlined),
+                        tooltip: l10n.expensesEditWalletTooltip,
+                        onPressed: () => context.push(
+                          Routes.expensesWalletEdit_(id: accountId),
+                        ),
+                      ),
+                      if (account.status == AccountStatus.archived)
+                        IconButton(
+                          icon: const Icon(Icons.unarchive_outlined),
+                          tooltip: l10n.expensesUnarchiveWalletTooltip,
+                          onPressed: () =>
+                              _showUnarchiveSheet(context, ref, l10n, colors),
+                        )
+                      else
+                        IconButton(
+                          icon: Icon(
+                            Icons.archive_outlined,
+                            color: colors.warning,
+                          ),
+                          tooltip: l10n.expensesArchiveWalletTooltip,
+                          onPressed: () =>
+                              _showArchiveSheet(context, ref, l10n, colors),
+                        ),
+                      IconButton(
+                        icon: Icon(Icons.delete_outline, color: colors.danger),
+                        tooltip: l10n.expensesDeleteWalletTooltip,
+                        onPressed: () =>
+                            _showDeleteSheet(context, ref, l10n, colors),
+                      ),
+                    ],
             )
           : null,
       body: SafeArea(
-        child: asyncAccount.when(
-          loading: () => const LoadingView(),
-          error: (e, _) => ErrorView(
-            message: l10n.expensesWalletLoadError,
-            onRetry: () => ref
-                .read(accountDetailControllerProvider(accountId).notifier)
-                .load(),
-          ),
-          data: (account) => _AccountDetailBody(account: account),
-        ),
+        child: account == null
+            ? ErrorView(
+                message: l10n.expensesWalletLoadError,
+                onRetry: () => ref
+                    .read(accountListControllerProvider.notifier)
+                    .load(),
+              )
+            : _AccountDetailBody(account: account),
       ),
     );
   }
