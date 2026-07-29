@@ -14,6 +14,7 @@ import '../data/account_list_controller.dart';
 import '../data/category_list_controller.dart';
 import '../data/expenses_repository.dart';
 import '../data/tag_groups_list_controller.dart';
+import '../data/tags_list_controller.dart';
 import '../data/templates_list_controller.dart';
 import '../data/templates_match_controller.dart';
 import '../data/transaction_detail_controller.dart';
@@ -1537,7 +1538,7 @@ class _CategoryGroup {
 
 // ─── Tag picker bottom sheet ────────────────────────────────────────────────
 
-class _TagPickerSheet extends StatefulWidget {
+class _TagPickerSheet extends ConsumerStatefulWidget {
   const _TagPickerSheet({
     required this.tags,
     required this.groups,
@@ -1549,12 +1550,47 @@ class _TagPickerSheet extends StatefulWidget {
   final Set<String> initial;
 
   @override
-  State<_TagPickerSheet> createState() => _TagPickerSheetState();
+  ConsumerState<_TagPickerSheet> createState() => _TagPickerSheetState();
 }
 
-class _TagPickerSheetState extends State<_TagPickerSheet> {
+class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
   late Set<String> _selected;
   String _filter = '';
+  final Map<String, TextEditingController> _draftControllers = {};
+  final Set<String> _creatingGroups = {};
+
+  TextEditingController _controllerFor(String key) =>
+      _draftControllers.putIfAbsent(key, () => TextEditingController());
+
+  @override
+  void dispose() {
+    for (final c in _draftControllers.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _createTag({String? groupId}) async {
+    final key = groupId == null ? 'g:__orphan__' : 'g:$groupId';
+    final name = _controllerFor(key).text.trim();
+    if (name.isEmpty) return;
+    setState(() => _creatingGroups.remove(groupId ?? '__orphan__'));
+    try {
+      final created = await ref
+          .read(tagsListControllerProvider(groupId).notifier)
+          .create(name: name, color: '#9E9E9E');
+      if (!mounted) return;
+      // ignore: use_of_void_result
+      setState(() => _selected.add(created.id));
+      _controllerFor(key).clear();
+    } catch (_) {
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.expensesFormTagsCreateError)),
+      );
+    }
+  }
 
   @override
   void initState() {
@@ -1626,6 +1662,50 @@ class _TagPickerSheetState extends State<_TagPickerSheet> {
                         }),
                         title: Text(t.name),
                       ),
+                    if (_creatingGroups.contains('__orphan__'))
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: HoomiSpacing.sm,
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                autofocus: true,
+                                controller: _controllerFor('g:__orphan__'),
+                                decoration: const InputDecoration(
+                                  hintText: 'New tag name',
+                                  border: OutlineInputBorder(),
+                                  isDense: true,
+                                ),
+                                onSubmitted: (_) =>
+                                    _createTag(groupId: null),
+                              ),
+                            ),
+                            const SizedBox(width: HoomiSpacing.sm),
+                            TextButton(
+                              onPressed: () => _createTag(groupId: null),
+                              child: Text(l10n.apply),
+                            ),
+                          ],
+                        ),
+                      )
+                    else
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: HoomiSpacing.sm,
+                        ),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton.icon(
+                            onPressed: () => setState(
+                              () => _creatingGroups.add('__orphan__'),
+                            ),
+                            icon: const Icon(Icons.add, size: 16),
+                            label: Text(l10n.expensesFormTagsAddNew),
+                          ),
+                        ),
+                      ),
                   ],
                 ],
               ),
@@ -1650,6 +1730,7 @@ class _TagPickerSheetState extends State<_TagPickerSheet> {
     HoomiColors colors,
     String filterLower,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     final tags = widget.tags
         .where((t) => t.tagGroupId == group.id)
         .where((t) => filterLower.isEmpty || t.name.toLowerCase().contains(filterLower))
@@ -1680,6 +1761,45 @@ class _TagPickerSheetState extends State<_TagPickerSheet> {
               }
             }),
             title: Text(t.name),
+          ),
+        if (_creatingGroups.contains(group.id))
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    autofocus: true,
+                    controller: _controllerFor('g:${group.id}'),
+                    decoration: const InputDecoration(
+                      hintText: 'New tag name',
+                      border: OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                    onSubmitted: (v) => _createTag(groupId: group.id),
+                  ),
+                ),
+                const SizedBox(width: HoomiSpacing.sm),
+                TextButton(
+                  onPressed: () => _createTag(groupId: group.id),
+                  child: Text(l10n.apply),
+                ),
+              ],
+            ),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => setState(
+                  () => _creatingGroups.add(group.id),
+                ),
+                icon: const Icon(Icons.add, size: 16),
+                label: Text(l10n.expensesFormTagsAddNew),
+              ),
+            ),
           ),
       ],
     );
