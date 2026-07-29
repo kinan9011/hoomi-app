@@ -17,9 +17,35 @@ import '../../../l10n/app_localizations.dart';
 import '../data/transactions_map_controller.dart';
 import '../models/expenses_models.dart';
 
+typedef MapLatLng = ({double lat, double lng});
+
 /// `dart:math` 3.11 lacks a top-level `asinh` on some Flutter SDK shims;
 /// compute via log-sqrt identity so the call site stays one line.
 double _asinh(double x) => math.log(x + math.sqrt(x * x + 1));
+
+/// `dart:math` 3.11 lacks a top-level `sinh` on some Flutter SDK shims;
+/// compute via the (e^x - e^-x)/2 identity.
+double _sinh(double x) => (math.exp(x) - math.exp(-x)) / 2.0;
+
+/// Inverse Web Mercator — y pixel → latitude. Caller passes `n = 1 << zoom`.
+double _latFromY(double y, double centreLat, double height, int n) {
+  final tileSize = height / 3.0;
+  final latRad = centreLat * math.pi / 180.0;
+  final cyt = (1.0 - _asinh(math.tan(latRad)) / math.pi) / 2.0 * n;
+  final yt = cyt + (y - height / 2) / tileSize;
+  final clampedYt = yt.clamp(0.0, n.toDouble() - 0.0001);
+  final inv = math.atan(_sinh(math.pi * (1.0 - 2.0 * clampedYt / n)));
+  return inv * 180.0 / math.pi;
+}
+
+/// Inverse Web Mercator — x pixel → longitude. Caller passes `n = 1 << zoom`.
+double _lngFromX(double x, double centreLng, double width, int n) {
+  final tileSize = width / 3.0;
+  final cxt = (centreLng + 180.0) / 360.0 * n;
+  final xt = cxt + (x - width / 2) / tileSize;
+  final clampedXt = xt.clamp(0.0, n.toDouble() - 0.0001);
+  return clampedXt / n * 360.0 - 180.0;
+}
 
 /// Display mode for [ExpensesTransactionsMapView].
 enum MapTileDisplayProvider { osm, maptiler, stamen }
@@ -38,11 +64,17 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
     this.accountId,
     this.tileProvider = MapTileDisplayProvider.osm,
     this.zoom = 13,
+    this.initialCentre,
+    this.onTapPosition,
+    this.pickMode = false,
   });
 
   final String? accountId;
   final MapTileDisplayProvider tileProvider;
   final int zoom;
+  final MapLatLng? initialCentre;
+  final void Function(MapLatLng)? onTapPosition;
+  final bool pickMode;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -79,32 +111,55 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
     HoomiColors colors,
     AppLocalizations l10n,
   ) {
+    Widget content;
     if (state.status == TransactionsMapStatus.loading && state.points.isEmpty) {
-      return const Center(child: CircularProgressIndicator());
-    }
-    if (state.status == TransactionsMapStatus.error && state.points.isEmpty) {
-      return _ErrorBlock(
+      content = const Center(child: CircularProgressIndicator());
+    } else if (state.status == TransactionsMapStatus.error && state.points.isEmpty) {
+      content = _ErrorBlock(
         message: state.error?.toString() ?? l10n.expensesMapLoadError,
         colors: colors,
       );
+    } else if (state.points.isEmpty && !pickMode) {
+      content = _EmptyBlock(colors: colors, l10n: l10n);
+    } else {
+      final centre = _centreOf(state.points);
+      content = _TilePreview(
+        centreLat: centre.$1,
+        centreLng: centre.$2,
+        zoom: zoom,
+        provider: tileProvider.wireValue,
+        controller: controller,
+        points: state.points,
+        colors: colors,
+        l10n: l10n,
+        pickMode: pickMode,
+        onTapPosition: onTapPosition,
+      );
     }
-    if (state.points.isEmpty) {
-      return _EmptyBlock(colors: colors, l10n: l10n);
-    }
-    final centre = _centreOf(state.points);
-    return _TilePreview(
-      centreLat: centre.$1,
-      centreLng: centre.$2,
-      zoom: zoom,
-      provider: tileProvider.wireValue,
-      controller: controller,
-      points: state.points,
-      colors: colors,
-      l10n: l10n,
+    if (!pickMode) return content;
+    return LayoutBuilder(
+      builder: (ctx, constraints) {
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapDown: (details) {
+            final size = constraints.biggest;
+            final centre = _centreOf(state.points);
+            final n = 1 << zoom;
+            final lat = _latFromY(details.localPosition.dy, centre.$1, size.height, n);
+            final lng = _lngFromX(details.localPosition.dx, centre.$2, size.width, n);
+            onTapPosition?.call((lat: lat, lng: lng));
+          },
+          child: content,
+        );
+      },
     );
   }
 
   (double, double) _centreOf(List<TransactionMapPoint> pts) {
+    if (initialCentre != null) {
+      return (initialCentre!.lat, initialCentre!.lng);
+    }
+    if (pts.isEmpty) return (0, 0);
     final lat =
         pts.map((p) => p.geoLatitude).reduce((a, b) => a + b) / pts.length;
     final lng =
@@ -131,6 +186,12 @@ class _TilePreview extends StatefulWidget {
     required this.points,
     required this.colors,
     required this.l10n,
+    this.pickMode = false,
+    this.onTapPosition,
+    // ponytail: pendingLatLng reserved for a future picker that re-feeds
+    // the picked location back to the preview; no caller wires it yet.
+    // ignore: unused_element_parameter
+    this.pendingLatLng,
   });
 
   final double centreLat;
@@ -141,6 +202,9 @@ class _TilePreview extends StatefulWidget {
   final List<TransactionMapPoint> points;
   final HoomiColors colors;
   final AppLocalizations l10n;
+  final bool pickMode;
+  final void Function(MapLatLng)? onTapPosition;
+  final MapLatLng? pendingLatLng;
 
   @override
   State<_TilePreview> createState() => _TilePreviewState();
@@ -254,6 +318,8 @@ class _TilePreviewState extends State<_TilePreview> {
               centreLng: widget.centreLng,
               zoom: widget.zoom,
               markerColor: widget.colors.accent,
+              pickMode: widget.pickMode,
+              pendingLatLng: widget.pendingLatLng,
             ),
           ),
         ),
@@ -269,6 +335,8 @@ class _MarkerPainter extends CustomPainter {
     required this.centreLng,
     required this.zoom,
     required this.markerColor,
+    this.pickMode = false,
+    this.pendingLatLng,
   });
 
   final List<TransactionMapPoint> points;
@@ -276,6 +344,8 @@ class _MarkerPainter extends CustomPainter {
   final double centreLng;
   final int zoom;
   final Color markerColor;
+  final bool pickMode;
+  final MapLatLng? pendingLatLng;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -319,6 +389,14 @@ class _MarkerPainter extends CustomPainter {
       canvas.drawCircle(pos, 6, paint);
       canvas.drawCircle(pos, 6, outline);
     }
+    if (pickMode && pendingLatLng != null) {
+      final p = pendingLatLng!;
+      final pos = Offset(xFor(p.lng), yFor(p.lat));
+      if (pos.dx.isFinite && pos.dy.isFinite) {
+        canvas.drawCircle(pos, 8, paint);
+        canvas.drawCircle(pos, 8, outline);
+      }
+    }
   }
 
   @override
@@ -326,7 +404,9 @@ class _MarkerPainter extends CustomPainter {
       old.points != points ||
       old.centreLat != centreLat ||
       old.centreLng != centreLng ||
-      old.zoom != zoom;
+      old.zoom != zoom ||
+      old.pickMode != pickMode ||
+      old.pendingLatLng != pendingLatLng;
 }
 
 class _PointsList extends StatelessWidget {

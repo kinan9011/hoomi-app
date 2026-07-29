@@ -29,6 +29,7 @@ import '../../features/expenses/ui/expenses_transaction_detail_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_form_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_list_screen.dart';
 import '../../features/expenses/ui/expenses_transactions_map_view.dart';
+import '../../features/expenses/ui/widgets/expenses_location_map_picker_screen.dart';
 import '../../features/food/ui/food_audit_screen.dart';
 import '../../features/food/ui/food_batches_screen.dart';
 import '../../features/food/ui/food_by_location_screen.dart';
@@ -375,6 +376,11 @@ final Map<String, ScreenFactory> screenFactories = {
         accountId: s.uri.queryParameters['accountId'],
       ),
     );
+  },
+  'expensesTransactionMapPicker': (c, s) {
+    final lat = double.tryParse(s.uri.queryParameters['lat'] ?? '');
+    final lng = double.tryParse(s.uri.queryParameters['lng'] ?? '');
+    return ExpensesLocationMapPickerScreen(initialLat: lat, initialLng: lng);
   },
 
   'expensesExplorers': (c, s) => const ExpensesExplorersScreen(),
