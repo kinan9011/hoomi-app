@@ -5,14 +5,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../core/routing/app_router.dart';
 import '../data/account_list_controller.dart';
 import '../data/category_list_controller.dart';
 import '../data/expenses_repository.dart';
+import '../data/location_service.dart';
 import '../data/tag_groups_list_controller.dart';
 import '../data/tags_list_controller.dart';
 import '../data/templates_list_controller.dart';
@@ -23,6 +26,7 @@ import '../data/transaction_list_controller.dart';
 import '../data/transaction_pictures_controller.dart';
 import '../models/expenses_models.dart';
 import 'expenses_transaction_pictures.dart';
+import 'expenses_transactions_map_view.dart';
 
 const _kNoCategory = '__none__';
 const _kNoTemplate = '__none__';
@@ -1149,38 +1153,35 @@ class _ExpensesTransactionFormScreenState
     final hasCoords =
         _geoLatController.text.isNotEmpty && _geoLngController.text.isNotEmpty;
     return HoomiOneUiFormSection(
-      title: l10n.expensesTransactionAttachmentLabel.replaceAll('Attachment', 'Location'),
+      title: l10n.expensesFormLocationSet,
       description: '',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          TextFormField(
+            controller: _locationNameController,
+            enabled: !_submitting,
+            decoration: InputDecoration(
+              labelText: l10n.expensesFormLocationNameLabel,
+              border: const OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
           Row(
             children: [
               Expanded(
-                child: TextFormField(
-                  controller: _geoLatController,
-                  enabled: !_submitting,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true, signed: true),
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesFormLocationLatitudeLabel,
-                    border: const OutlineInputBorder(),
-                  ),
-                  onChanged: (_) => setState(() {}),
+                child: OutlinedButton.icon(
+                  onPressed: _submitting ? null : _pickOnMap,
+                  icon: const Icon(Icons.map_outlined, size: 16),
+                  label: Text(l10n.expensesFormLocationPickOnMap),
                 ),
               ),
               const SizedBox(width: HoomiSpacing.sm),
               Expanded(
-                child: TextFormField(
-                  controller: _geoLngController,
-                  enabled: !_submitting,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true, signed: true),
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesFormLocationLongitudeLabel,
-                    border: const OutlineInputBorder(),
-                  ),
-                  onChanged: (_) => setState(() {}),
+                child: OutlinedButton.icon(
+                  onPressed: _submitting ? null : _useGps,
+                  icon: const Icon(Icons.my_location, size: 16),
+                  label: Text(l10n.expensesFormLocationUseGps),
                 ),
               ),
             ],
@@ -1213,18 +1214,68 @@ class _ExpensesTransactionFormScreenState
               ],
             ),
           ],
-          const SizedBox(height: HoomiSpacing.md),
-          TextFormField(
-            controller: _locationNameController,
-            enabled: !_submitting,
-            decoration: InputDecoration(
-              labelText: l10n.expensesFormLocationNameLabel,
-              border: const OutlineInputBorder(),
-            ),
-          ),
         ],
       ),
     );
+  }
+
+  Future<void> _pickOnMap() async {
+    final initialLat = double.tryParse(_geoLatController.text.trim());
+    final initialLng = double.tryParse(_geoLngController.text.trim());
+    final queryParams = <String, String>{};
+    if (initialLat != null) queryParams['lat'] = '$initialLat';
+    if (initialLng != null) queryParams['lng'] = '$initialLng';
+    final uri = Uri(
+      path: Routes.expensesTransactionMapPicker_,
+      queryParameters: queryParams.isEmpty ? null : queryParams,
+    );
+    final picked = await context.push<MapLatLng>(uri.toString());
+    if (picked == null || !mounted) return;
+    setState(() {
+      _geoLatController.text = picked.lat.toStringAsFixed(6);
+      _geoLngController.text = picked.lng.toStringAsFixed(6);
+    });
+  }
+
+  Future<void> _useGps() async {
+    final l10n = AppLocalizations.of(context)!;
+    final svc = ref.read(locationServiceProvider);
+    final status = await svc.ensurePermission();
+    if (!mounted) return;
+    switch (status) {
+      case LocationPermissionStatus.serviceOff:
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.expensesFormLocationGpsServiceOff)),
+        );
+        return;
+      case LocationPermissionStatus.denied:
+      case LocationPermissionStatus.deniedForever:
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l10n.expensesFormLocationPermissionDenied),
+            action: SnackBarAction(
+              label: l10n.expensesFormLocationPermissionOpenSettings,
+              onPressed: () => openAppSettings(),
+            ),
+          ),
+        );
+        return;
+      case LocationPermissionStatus.granted:
+        break;
+    }
+    try {
+      final pos = await svc.getCurrentPosition();
+      if (!mounted || pos == null) return;
+      setState(() {
+        _geoLatController.text = pos.lat.toStringAsFixed(6);
+        _geoLngController.text = pos.lng.toStringAsFixed(6);
+      });
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.expensesFormLocationGpsError)),
+      );
+    }
   }
 
   // ── Section: Comment + template autocomplete ──────────────────────────────
