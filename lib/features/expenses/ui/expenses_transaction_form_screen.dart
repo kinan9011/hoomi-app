@@ -162,6 +162,7 @@ class _ExpensesTransactionFormScreenState
   void initState() {
     super.initState();
     _accountId = widget.accountId;
+    _date = DateTime.now();
     _commentController.addListener(_onCommentChanged);
     if (_isEdit) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _prefill());
@@ -996,7 +997,7 @@ class _ExpensesTransactionFormScreenState
           child: Text(l10n.expensesFormCategoryNone),
         ),
         for (final group in grouped) ...[
-          if (group.parent != null)
+          if (group.parent != null && group.children.isNotEmpty)
             DropdownMenuItem(
               enabled: false,
               value: '__group_${group.parent!.id}',
@@ -1012,10 +1013,15 @@ class _ExpensesTransactionFormScreenState
               value: c.id,
               child: Padding(
                 padding: EdgeInsets.only(
-                  left: group.parent != null ? HoomiSpacing.md : 0,
+                  left: group.children.isNotEmpty ? HoomiSpacing.md : 0,
                 ),
                 child: Text(c.name, overflow: TextOverflow.ellipsis),
               ),
+            ),
+          if (group.parent != null && group.children.isEmpty)
+            DropdownMenuItem(
+              value: group.parent!.id,
+              child: Text(group.parent!.name, overflow: TextOverflow.ellipsis),
             ),
         ],
       ],
@@ -1166,11 +1172,7 @@ class _ExpensesTransactionFormScreenState
     final selected = await showModalBottomSheet<Set<String>>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _TagPickerSheet(
-        tags: state.tags,
-        groups: state.groups,
-        initial: _tagIds.toSet(),
-      ),
+      builder: (_) => _TagPickerSheet(initial: _tagIds.toSet()),
     );
     if (selected != null && mounted) {
       setState(() => _tagIds = selected.toList(growable: false));
@@ -1649,14 +1651,8 @@ class _CategoryGroup {
 // ─── Tag picker bottom sheet ────────────────────────────────────────────────
 
 class _TagPickerSheet extends ConsumerStatefulWidget {
-  const _TagPickerSheet({
-    required this.tags,
-    required this.groups,
-    required this.initial,
-  });
+  const _TagPickerSheet({required this.initial});
 
-  final List<TagOut> tags;
-  final List<TagGroupOut> groups;
   final Set<String> initial;
 
   @override
@@ -1688,22 +1684,16 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
     final name = _controllerFor(key).text.trim();
     if (name.isEmpty) return;
     try {
-      await ref
+      final created = await ref
           .read(tagsListControllerProvider(groupId).notifier)
           .create(name: name, color: '#9E9E9E');
       if (!mounted) return;
-      final created = ref
-          .read(tagsListControllerProvider(groupId))
-          .tags
-          .where((tag) => tag.name.trim().toLowerCase() == name.toLowerCase())
-          .firstOrNull;
       setState(() {
         _creatingGroups.remove(creatingKey);
-        if (created != null) {
-          _selected.add(created.id);
-        }
+        _selected.add(created.id);
       });
       _controllerFor(key).clear();
+      ref.invalidate(tagGroupsListControllerProvider);
     } catch (_) {
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
@@ -1723,8 +1713,11 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final state = ref.watch(tagGroupsListControllerProvider);
+    final tags = state.tags;
+    final groups = state.groups;
     final filterLower = _filter.trim().toLowerCase();
-    final visibleOrphan = widget.tags
+    final visibleOrphan = tags
         .where((t) => t.tagGroupId == null)
         .where(
           (t) =>
@@ -1756,83 +1749,81 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
               child: ListView(
                 shrinkWrap: true,
                 children: [
-                  for (final g in widget.groups)
-                    if (widget.tags
+                  for (final g in groups)
+                    if (tags
                         .where((t) => t.tagGroupId == g.id)
                         .any(
                           (t) =>
                               filterLower.isEmpty ||
                               t.name.toLowerCase().contains(filterLower),
                         ))
-                      _groupSection(context, g, colors, filterLower),
-                  if (visibleOrphan.isNotEmpty) ...[
-                    const SizedBox(height: HoomiSpacing.sm),
+                      _groupSection(context, g, colors, filterLower, tags),
+                  const SizedBox(height: HoomiSpacing.sm),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.sm,
+                    ),
+                    child: Text(
+                      l10n.expensesTagsTitle,
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
+                  ),
+                  for (final t in visibleOrphan)
+                    CheckboxListTile(
+                      dense: true,
+                      value: _selected.contains(t.id),
+                      onChanged: (v) => setState(() {
+                        if (v ?? false) {
+                          _selected.add(t.id);
+                        } else {
+                          _selected.remove(t.id);
+                        }
+                      }),
+                      title: Text(t.name),
+                    ),
+                  if (_creatingGroups.contains(_kOrphanGroupId))
                     Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: HoomiSpacing.sm,
                       ),
-                      child: Text(
-                        l10n.expensesTagsTitle,
-                        style: Theme.of(context).textTheme.labelMedium,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              autofocus: true,
+                              controller: _controllerFor(_draftKeyFor(null)),
+                              decoration: InputDecoration(
+                                hintText: l10n.expensesFormTagsNewTagHint,
+                                border: const OutlineInputBorder(),
+                                isDense: true,
+                              ),
+                              onSubmitted: (_) => _createTag(groupId: null),
+                            ),
+                          ),
+                          const SizedBox(width: HoomiSpacing.sm),
+                          TextButton(
+                            onPressed: () => _createTag(groupId: null),
+                            child: Text(l10n.apply),
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: HoomiSpacing.sm,
+                      ),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: () => setState(
+                            () => _creatingGroups.add(_kOrphanGroupId),
+                          ),
+                          icon: const Icon(Icons.add, size: 16),
+                          label: Text(l10n.expensesFormTagsAddNew),
+                        ),
                       ),
                     ),
-                    for (final t in visibleOrphan)
-                      CheckboxListTile(
-                        dense: true,
-                        value: _selected.contains(t.id),
-                        onChanged: (v) => setState(() {
-                          if (v ?? false) {
-                            _selected.add(t.id);
-                          } else {
-                            _selected.remove(t.id);
-                          }
-                        }),
-                        title: Text(t.name),
-                      ),
-                    if (_creatingGroups.contains(_kOrphanGroupId))
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: HoomiSpacing.sm,
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: TextField(
-                                autofocus: true,
-                                controller: _controllerFor(_draftKeyFor(null)),
-                                decoration: InputDecoration(
-                                  hintText: l10n.expensesFormTagsNewTagHint,
-                                  border: const OutlineInputBorder(),
-                                  isDense: true,
-                                ),
-                                onSubmitted: (_) => _createTag(groupId: null),
-                              ),
-                            ),
-                            const SizedBox(width: HoomiSpacing.sm),
-                            TextButton(
-                              onPressed: () => _createTag(groupId: null),
-                              child: Text(l10n.apply),
-                            ),
-                          ],
-                        ),
-                      )
-                    else
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: HoomiSpacing.sm,
-                        ),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: TextButton.icon(
-                            onPressed: () => setState(
-                              () => _creatingGroups.add(_kOrphanGroupId),
-                            ),
-                            icon: const Icon(Icons.add, size: 16),
-                            label: Text(l10n.expensesFormTagsAddNew),
-                          ),
-                        ),
-                      ),
-                  ],
                 ],
               ),
             ),
@@ -1855,9 +1846,10 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
     TagGroupOut group,
     HoomiColors colors,
     String filterLower,
+    List<TagOut> allTags,
   ) {
     final l10n = AppLocalizations.of(context)!;
-    final tags = widget.tags
+    final tags = allTags
         .where((t) => t.tagGroupId == group.id)
         .where(
           (t) =>

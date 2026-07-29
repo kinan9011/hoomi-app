@@ -1041,9 +1041,8 @@ routes:
   - id: expensesTransactionMapPicker
     path: /expenses/transactions/map-picker
     module: expenses
-    parent: expensesTransactionCreate
+    parent: expensesTransactionsList
     screen: ExpensesLocationMapPickerScreen
-    show_in_drawer: false
     show_drawer: false
     show_back_button: true
   - id: expensesBudgets

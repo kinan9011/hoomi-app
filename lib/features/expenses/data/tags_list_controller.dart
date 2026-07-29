@@ -133,7 +133,7 @@ class TagsListController extends StateNotifier<TagsListState> {
     }
   }
 
-  Future<void> create({required String name, required String color}) async {
+  Future<TagOut> create({required String name, required String color}) async {
     try {
       final created = await _repository.createTag(
         TagCreate(
@@ -144,16 +144,17 @@ class TagsListController extends StateNotifier<TagsListState> {
         ),
         cancelToken: _cancelToken,
       );
-      if (!mounted) return;
+      if (!mounted) return created;
       state = state.copyWith(tags: [...state.tags, created]);
+      return created;
     } on DioException catch (error) {
-      if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (!mounted) rethrow;
       printError(error, null, '[TagsListController] create failed');
       state = state.copyWith(error: error);
       rethrow;
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted) rethrow;
       printError(error, null, '[TagsListController] create failed');
       state = state.copyWith(error: error);
       rethrow;
