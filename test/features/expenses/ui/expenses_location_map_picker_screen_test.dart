@@ -9,6 +9,7 @@ import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/transactions_map_controller.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
+import 'package:hoomi_app/features/expenses/ui/expenses_transactions_map_view.dart';
 import 'package:hoomi_app/features/expenses/ui/widgets/expenses_location_map_picker_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
@@ -55,8 +56,6 @@ ThemeData _testTheme() {
     ],
   );
 }
-
-typedef _PickedLocation = ({double lat, double lng, String name});
 
 void main() {
   late _MockRepo repo;
@@ -160,8 +159,7 @@ void main() {
     expect(pickerResult.isCompleted, isTrue);
     final result = await pickerResult.future;
     expect(result, isNotNull);
-    final rec = result as _PickedLocation;
-    expect(rec.name, '');
+    final rec = result as MapLatLng;
     expect(rec.lat.isFinite, isTrue);
     expect(rec.lng.isFinite, isTrue);
     expect(confirmFinder, findsNothing);

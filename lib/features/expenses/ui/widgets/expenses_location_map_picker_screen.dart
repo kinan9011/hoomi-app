@@ -63,9 +63,7 @@ class _ExpensesLocationMapPickerScreenState
                   icon: const Icon(Icons.check),
                   onPressed: _picked == null
                       ? null
-                      : () => context.pop(
-                            (lat: _picked!.lat, lng: _picked!.lng, name: ''),
-                          ),
+                      : () => context.pop(_picked!),
                   label: Text(l10n.expensesFormLocationConfirmSelection),
                 ),
               ],
