@@ -78,6 +78,7 @@ class ExpensesCategoryListScreen extends ConsumerWidget {
       case CategoryListStatus.error:
         body = ErrorView(
           message: l10n.expensesCategoriesLoadError,
+          retryLabel: l10n.commonRetry,
           onRetry: () =>
               ref.read(categoryListControllerProvider.notifier).load(),
         );

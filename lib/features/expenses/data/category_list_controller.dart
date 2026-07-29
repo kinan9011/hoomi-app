@@ -43,15 +43,21 @@ class CategoryListState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
+// ponytail: autoDispose — refetches on screen entry so a transient load
+// failure (offline, server hiccup) doesn't pin the error state forever,
+// matching accountListControllerProvider / clustersListControllerProvider /
+// envelopesListControllerProvider.
 final categoryListControllerProvider =
-    StateNotifierProvider<CategoryListController, CategoryListState>((ref) {
-      final cancelToken = CancelToken();
-      ref.onDispose(cancelToken.cancel);
-      return CategoryListController(
-        repository: ref.read(expensesRepositoryProvider),
-        cancelToken: cancelToken,
-      )..load();
-    });
+    StateNotifierProvider.autoDispose<CategoryListController, CategoryListState>(
+      (ref) {
+        final cancelToken = CancelToken();
+        ref.onDispose(cancelToken.cancel);
+        return CategoryListController(
+          repository: ref.read(expensesRepositoryProvider),
+          cancelToken: cancelToken,
+        )..load();
+      },
+    );
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

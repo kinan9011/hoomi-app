@@ -198,12 +198,16 @@ class CachedExpensesRepository implements ExpensesRepository {
     if (hit != null) {
       final items = hit['items'];
       if (items is List) {
-        return items
-            .whereType<Map<String, dynamic>>()
-            .map(CategoryOut.fromJson)
-            .toList(growable: false);
+        try {
+          return items
+              .whereType<Map<String, dynamic>>()
+              .map(CategoryOut.fromJson)
+              .toList(growable: false);
+        } catch (e) {
+          // ponytail: corrupt cache row — fall through to network and overwrite.
+          printLog('[CachedExpensesRepository] cached categories parse failed: $e');
+        }
       }
-      return const <CategoryOut>[];
     }
     final fresh = await _inner.fetchCategories(cancelToken: cancelToken);
     await _write(
