@@ -1592,6 +1592,14 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
           .read(tagsListControllerProvider(groupId).notifier)
           .create(name: name, color: '#9E9E9E');
       if (!mounted) return;
+      final created = ref
+          .read(tagsListControllerProvider(groupId))
+          .tags
+          .where((tag) => tag.name.trim().toLowerCase() == name.toLowerCase())
+          .firstOrNull;
+      if (created != null) {
+        setState(() => _selected.add(created.id));
+      }
       _controllerFor(key).clear();
     } catch (_) {
       if (!mounted) return;

@@ -40,6 +40,7 @@ class _ExpensesLocationMapPickerScreenState
             child: ExpensesTransactionsMapView(
               initialCentre: initial,
               pickMode: true,
+              pendingLatLng: _picked,
               onTapPosition: (p) => setState(() => _picked = p),
             ),
           ),

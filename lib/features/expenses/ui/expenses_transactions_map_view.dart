@@ -66,6 +66,7 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
     this.zoom = 13,
     this.initialCentre,
     this.onTapPosition,
+    this.pendingLatLng,
     this.pickMode = false,
   });
 
@@ -74,6 +75,7 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
   final int zoom;
   final MapLatLng? initialCentre;
   final void Function(MapLatLng)? onTapPosition;
+  final MapLatLng? pendingLatLng;
   final bool pickMode;
 
   @override
@@ -134,6 +136,7 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
         l10n: l10n,
         pickMode: pickMode,
         onTapPosition: onTapPosition,
+        pendingLatLng: pendingLatLng,
       );
     }
     if (!pickMode) return content;
