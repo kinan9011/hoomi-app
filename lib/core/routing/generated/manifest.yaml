@@ -193,6 +193,14 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: pantryLocations
+    path: /pantry/food/locations
+    module: pantry
+    parent: pantryFood
+    screen: FoodByLocationScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
   - id: pantryFoodBatches
     path: /pantry/food/:id/batches
     module: pantry
@@ -1027,6 +1035,14 @@ routes:
     screen: ExpensesTransactionFormScreen
     params:
       txId: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: expensesTransactionMapPicker
+    path: /expenses/transactions/map-picker
+    module: expenses
+    parent: expensesTransactionCreate
+    screen: ExpensesLocationMapPickerScreen
     show_in_drawer: false
     show_drawer: false
     show_back_button: true

@@ -1588,12 +1588,10 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
     if (name.isEmpty) return;
     setState(() => _creatingGroups.remove(groupId ?? '__orphan__'));
     try {
-      final created = await ref
+      await ref
           .read(tagsListControllerProvider(groupId).notifier)
           .create(name: name, color: '#9E9E9E');
       if (!mounted) return;
-      // ignore: use_of_void_result
-      setState(() => _selected.add(created.id));
       _controllerFor(key).clear();
     } catch (_) {
       if (!mounted) return;
