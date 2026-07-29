@@ -981,8 +981,10 @@ typedef MapLatLng = ({double lat, double lng});
           behavior: HitTestBehavior.opaque,
           onTapDown: (details) {
             final size = constraints.biggest;
-            final lat = _latFromY(details.localPosition.dy, centreLatFromState(state, initialCentre), size.height);
-            final lng = _lngFromX(details.localPosition.dx, centreLngFromState(state, initialCentre), size.width);
+            final centre = _centreOf(state.points);
+            final n = 1 << zoom;
+            final lat = _latFromY(details.localPosition.dy, centre.$1, size.height, n);
+            final lng = _lngFromX(details.localPosition.dx, centre.$2, size.width, n);
             onTapPosition?.call((lat: lat, lng: lng));
           },
           child: content,
@@ -992,51 +994,25 @@ typedef MapLatLng = ({double lat, double lng});
   }
 ```
 
-5. Add two top-level helpers (above the class definition, below the existing helpers like `_asinh`):
+5. Add two private top-level helpers (above the class definition, below the existing helpers like `_asinh`). Both take the precomputed `n = 1 << zoom` so the widget's `zoom` param is respected:
 
 ```dart
-double centreLatFromState(
-  TransactionsMapState state,
-  MapLatLng? initial,
-) {
-  if (initial != null) return initial.lat;
-  if (state.points.isEmpty) return 0;
-  return state.points.map((p) => p.geoLatitude).reduce((a, b) => a + b) /
-      state.points.length;
-}
-
-double centreLngFromState(
-  TransactionsMapState state,
-  MapLatLng? initial,
-) {
-  if (initial != null) return initial.lng;
-  if (state.points.isEmpty) return 0;
-  return state.points.map((p) => p.geoLongitude).reduce((a, b) => a + b) /
-      state.points.length;
-}
-
-double _latFromY(double y, double centreLat, double height) {
-  final n = 1 << 13; // match default zoom 13
+double _latFromY(double y, double centreLat, double height, int n) {
   final tileSize = height / 3.0;
-  final cyt = (1.0 - _asinh(_tan(centreLat * math.pi / 180.0)) / math.pi) / 2.0 * n;
+  final latRad = centreLat * math.pi / 180.0;
+  final cyt = (1.0 - _asinh(math.tan(latRad)) / math.pi) / 2.0 * n;
   final yt = cyt + (y - height / 2) / tileSize;
   final clampedYt = yt.clamp(0.0, n.toDouble() - 0.0001);
-  final latRad = math.atan(math.sinh(math.pi * (1.0 - 2.0 * clampedYt / n)));
-  return latRad * 180.0 / math.pi;
+  final inv = math.atan(math.sinh(math.pi * (1.0 - 2.0 * clampedYt / n)));
+  return inv * 180.0 / math.pi;
 }
 
-double _lngFromX(double x, double centreLng, double width) {
-  final n = 1 << 13;
+double _lngFromX(double x, double centreLng, double width, int n) {
   final tileSize = width / 3.0;
   final cxt = (centreLng + 180.0) / 360.0 * n;
   final xt = cxt + (x - width / 2) / tileSize;
   final clampedXt = xt.clamp(0.0, n.toDouble() - 0.0001);
   return clampedXt / n * 360.0 - 180.0;
-}
-
-double _tan(double x) {
-  // Use identity tan(x) = sin(x)/cos(x) to avoid importing dart:math tan on shims.
-  return math.sin(x) / math.cos(x);
 }
 ```
 
