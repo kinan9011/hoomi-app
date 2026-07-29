@@ -177,6 +177,7 @@ _$CategoryCreateImpl _$$CategoryCreateImplFromJson(Map<String, dynamic> json) =>
       parentId: json['parent_id'] as String?,
       color: json['color'] as String? ?? '#F44336',
       icon: json['icon'] as String? ?? 'category_outlined',
+      categoryType: json['category_type'] as String?,
     );
 
 Map<String, dynamic> _$$CategoryCreateImplToJson(
@@ -186,6 +187,7 @@ Map<String, dynamic> _$$CategoryCreateImplToJson(
   'parent_id': instance.parentId,
   'color': instance.color,
   'icon': instance.icon,
+  'category_type': instance.categoryType,
 };
 
 _$CategoryUpdateImpl _$$CategoryUpdateImplFromJson(Map<String, dynamic> json) =>
@@ -194,6 +196,7 @@ _$CategoryUpdateImpl _$$CategoryUpdateImplFromJson(Map<String, dynamic> json) =>
       parentId: json['parent_id'] as String?,
       color: json['color'] as String?,
       icon: json['icon'] as String?,
+      categoryType: json['category_type'] as String?,
     );
 
 Map<String, dynamic> _$$CategoryUpdateImplToJson(
@@ -203,6 +206,7 @@ Map<String, dynamic> _$$CategoryUpdateImplToJson(
   'parent_id': instance.parentId,
   'color': instance.color,
   'icon': instance.icon,
+  'category_type': instance.categoryType,
 };
 
 _$CategoryOutImpl _$$CategoryOutImplFromJson(Map<String, dynamic> json) =>
@@ -213,6 +217,7 @@ _$CategoryOutImpl _$$CategoryOutImplFromJson(Map<String, dynamic> json) =>
       color: json['color'] as String? ?? '#F44336',
       icon: json['icon'] as String? ?? 'category_outlined',
       transactionCount: (json['transaction_count'] as num?)?.toInt() ?? 0,
+      categoryType: json['category_type'] as String?,
       createdAt: _nullableDateTimeFromJson(json['createdAt']),
       updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
     );
@@ -225,6 +230,7 @@ Map<String, dynamic> _$$CategoryOutImplToJson(_$CategoryOutImpl instance) =>
       'color': instance.color,
       'icon': instance.icon,
       'transaction_count': instance.transactionCount,
+      'category_type': instance.categoryType,
       'createdAt': apiDateTimeOrNull(instance.createdAt),
       'updatedAt': apiDateTimeOrNull(instance.updatedAt),
     };

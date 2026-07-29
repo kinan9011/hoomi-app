@@ -131,6 +131,7 @@ class _ExpensesCategoryFormScreenState
   String? _parentId;
   String _color = kCategoryColors[0];
   String _icon = 'category_outlined';
+  String? _categoryType; // null = both
   bool _submitting = false;
   String? _nameError;
 
@@ -140,6 +141,9 @@ class _ExpensesCategoryFormScreenState
   void initState() {
     super.initState();
     _nameController = TextEditingController();
+    if (_isEdit) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _loadExistingCategory());
+    }
   }
 
   @override
@@ -156,6 +160,19 @@ class _ExpensesCategoryFormScreenState
     }
     setState(() => _nameError = null);
     return true;
+  }
+
+  Future<void> _loadExistingCategory() async {
+    if (!_isEdit) return;
+    final listState = ref.read(categoryListControllerProvider);
+    final c = listState.categories
+        .where((c) => c.id == widget.categoryId)
+        .firstOrNull;
+    if (c != null && mounted) {
+      setState(() {
+        _categoryType = c.categoryType;
+      });
+    }
   }
 
   Future<void> _submit(AppLocalizations l10n) async {
@@ -176,6 +193,7 @@ class _ExpensesCategoryFormScreenState
                 parentId: _parentId,
                 color: _color,
                 icon: _icon,
+                categoryType: _categoryType,
               ),
             );
       } else {
@@ -187,6 +205,7 @@ class _ExpensesCategoryFormScreenState
                 parentId: _parentId,
                 color: _color,
                 icon: _icon,
+                categoryType: _categoryType,
               ),
             );
       }
@@ -258,6 +277,22 @@ class _ExpensesCategoryFormScreenState
                       hintText: l10n.expensesCategoryNameHint,
                       errorText: _nameError,
                     ),
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.lg),
+                InputDecorator(
+                  decoration: InputDecoration(
+                    labelText: l10n.expensesCategoryTypeLabel,
+                    border: const OutlineInputBorder(),
+                  ),
+                  child: SegmentedButton<String?>(
+                    segments: [
+                      ButtonSegment(value: null, label: Text(l10n.expensesCategoryTypeBoth)),
+                      ButtonSegment(value: 'income', label: Text(l10n.expensesCategoryTypeIncome)),
+                      ButtonSegment(value: 'expense', label: Text(l10n.expensesCategoryTypeExpense)),
+                    ],
+                    selected: {_categoryType},
+                    onSelectionChanged: (s) => setState(() => _categoryType = s.first),
                   ),
                 ),
                 const SizedBox(height: HoomiOneUi.sectionSpacing),

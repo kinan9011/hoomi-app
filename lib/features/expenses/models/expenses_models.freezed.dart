@@ -2184,6 +2184,8 @@ mixin _$CategoryCreate {
   String? get parentId => throw _privateConstructorUsedError;
   String get color => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
+  @JsonKey(name: 'category_type')
+  String? get categoryType => throw _privateConstructorUsedError;
 
   /// Serializes this CategoryCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2207,6 +2209,7 @@ abstract class $CategoryCreateCopyWith<$Res> {
     @JsonKey(name: 'parent_id') String? parentId,
     String color,
     String icon,
+    @JsonKey(name: 'category_type') String? categoryType,
   });
 }
 
@@ -2229,6 +2232,7 @@ class _$CategoryCreateCopyWithImpl<$Res, $Val extends CategoryCreate>
     Object? parentId = freezed,
     Object? color = null,
     Object? icon = null,
+    Object? categoryType = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2248,6 +2252,10 @@ class _$CategoryCreateCopyWithImpl<$Res, $Val extends CategoryCreate>
                 ? _value.icon
                 : icon // ignore: cast_nullable_to_non_nullable
                       as String,
+            categoryType: freezed == categoryType
+                ? _value.categoryType
+                : categoryType // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -2268,6 +2276,7 @@ abstract class _$$CategoryCreateImplCopyWith<$Res>
     @JsonKey(name: 'parent_id') String? parentId,
     String color,
     String icon,
+    @JsonKey(name: 'category_type') String? categoryType,
   });
 }
 
@@ -2289,6 +2298,7 @@ class __$$CategoryCreateImplCopyWithImpl<$Res>
     Object? parentId = freezed,
     Object? color = null,
     Object? icon = null,
+    Object? categoryType = freezed,
   }) {
     return _then(
       _$CategoryCreateImpl(
@@ -2308,6 +2318,10 @@ class __$$CategoryCreateImplCopyWithImpl<$Res>
             ? _value.icon
             : icon // ignore: cast_nullable_to_non_nullable
                   as String,
+        categoryType: freezed == categoryType
+            ? _value.categoryType
+            : categoryType // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -2321,6 +2335,7 @@ class _$CategoryCreateImpl implements _CategoryCreate {
     @JsonKey(name: 'parent_id') this.parentId,
     this.color = '#F44336',
     this.icon = 'category_outlined',
+    @JsonKey(name: 'category_type') this.categoryType,
   });
 
   factory _$CategoryCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -2337,10 +2352,13 @@ class _$CategoryCreateImpl implements _CategoryCreate {
   @override
   @JsonKey()
   final String icon;
+  @override
+  @JsonKey(name: 'category_type')
+  final String? categoryType;
 
   @override
   String toString() {
-    return 'CategoryCreate(name: $name, parentId: $parentId, color: $color, icon: $icon)';
+    return 'CategoryCreate(name: $name, parentId: $parentId, color: $color, icon: $icon, categoryType: $categoryType)';
   }
 
   @override
@@ -2352,12 +2370,15 @@ class _$CategoryCreateImpl implements _CategoryCreate {
             (identical(other.parentId, parentId) ||
                 other.parentId == parentId) &&
             (identical(other.color, color) || other.color == color) &&
-            (identical(other.icon, icon) || other.icon == icon));
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.categoryType, categoryType) ||
+                other.categoryType == categoryType));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, parentId, color, icon);
+  int get hashCode =>
+      Object.hash(runtimeType, name, parentId, color, icon, categoryType);
 
   /// Create a copy of CategoryCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -2382,6 +2403,7 @@ abstract class _CategoryCreate implements CategoryCreate {
     @JsonKey(name: 'parent_id') final String? parentId,
     final String color,
     final String icon,
+    @JsonKey(name: 'category_type') final String? categoryType,
   }) = _$CategoryCreateImpl;
 
   factory _CategoryCreate.fromJson(Map<String, dynamic> json) =
@@ -2396,6 +2418,9 @@ abstract class _CategoryCreate implements CategoryCreate {
   String get color;
   @override
   String get icon;
+  @override
+  @JsonKey(name: 'category_type')
+  String? get categoryType;
 
   /// Create a copy of CategoryCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -2416,6 +2441,8 @@ mixin _$CategoryUpdate {
   String? get parentId => throw _privateConstructorUsedError;
   String? get color => throw _privateConstructorUsedError;
   String? get icon => throw _privateConstructorUsedError;
+  @JsonKey(name: 'category_type')
+  String? get categoryType => throw _privateConstructorUsedError;
 
   /// Serializes this CategoryUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2439,6 +2466,7 @@ abstract class $CategoryUpdateCopyWith<$Res> {
     @JsonKey(name: 'parent_id') String? parentId,
     String? color,
     String? icon,
+    @JsonKey(name: 'category_type') String? categoryType,
   });
 }
 
@@ -2461,6 +2489,7 @@ class _$CategoryUpdateCopyWithImpl<$Res, $Val extends CategoryUpdate>
     Object? parentId = freezed,
     Object? color = freezed,
     Object? icon = freezed,
+    Object? categoryType = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2479,6 +2508,10 @@ class _$CategoryUpdateCopyWithImpl<$Res, $Val extends CategoryUpdate>
             icon: freezed == icon
                 ? _value.icon
                 : icon // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            categoryType: freezed == categoryType
+                ? _value.categoryType
+                : categoryType // ignore: cast_nullable_to_non_nullable
                       as String?,
           )
           as $Val,
@@ -2500,6 +2533,7 @@ abstract class _$$CategoryUpdateImplCopyWith<$Res>
     @JsonKey(name: 'parent_id') String? parentId,
     String? color,
     String? icon,
+    @JsonKey(name: 'category_type') String? categoryType,
   });
 }
 
@@ -2521,6 +2555,7 @@ class __$$CategoryUpdateImplCopyWithImpl<$Res>
     Object? parentId = freezed,
     Object? color = freezed,
     Object? icon = freezed,
+    Object? categoryType = freezed,
   }) {
     return _then(
       _$CategoryUpdateImpl(
@@ -2540,6 +2575,10 @@ class __$$CategoryUpdateImplCopyWithImpl<$Res>
             ? _value.icon
             : icon // ignore: cast_nullable_to_non_nullable
                   as String?,
+        categoryType: freezed == categoryType
+            ? _value.categoryType
+            : categoryType // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -2553,6 +2592,7 @@ class _$CategoryUpdateImpl implements _CategoryUpdate {
     @JsonKey(name: 'parent_id') this.parentId,
     this.color,
     this.icon,
+    @JsonKey(name: 'category_type') this.categoryType,
   });
 
   factory _$CategoryUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -2567,10 +2607,13 @@ class _$CategoryUpdateImpl implements _CategoryUpdate {
   final String? color;
   @override
   final String? icon;
+  @override
+  @JsonKey(name: 'category_type')
+  final String? categoryType;
 
   @override
   String toString() {
-    return 'CategoryUpdate(name: $name, parentId: $parentId, color: $color, icon: $icon)';
+    return 'CategoryUpdate(name: $name, parentId: $parentId, color: $color, icon: $icon, categoryType: $categoryType)';
   }
 
   @override
@@ -2582,12 +2625,15 @@ class _$CategoryUpdateImpl implements _CategoryUpdate {
             (identical(other.parentId, parentId) ||
                 other.parentId == parentId) &&
             (identical(other.color, color) || other.color == color) &&
-            (identical(other.icon, icon) || other.icon == icon));
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.categoryType, categoryType) ||
+                other.categoryType == categoryType));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, parentId, color, icon);
+  int get hashCode =>
+      Object.hash(runtimeType, name, parentId, color, icon, categoryType);
 
   /// Create a copy of CategoryUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -2612,6 +2658,7 @@ abstract class _CategoryUpdate implements CategoryUpdate {
     @JsonKey(name: 'parent_id') final String? parentId,
     final String? color,
     final String? icon,
+    @JsonKey(name: 'category_type') final String? categoryType,
   }) = _$CategoryUpdateImpl;
 
   factory _CategoryUpdate.fromJson(Map<String, dynamic> json) =
@@ -2626,6 +2673,9 @@ abstract class _CategoryUpdate implements CategoryUpdate {
   String? get color;
   @override
   String? get icon;
+  @override
+  @JsonKey(name: 'category_type')
+  String? get categoryType;
 
   /// Create a copy of CategoryUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -2649,6 +2699,8 @@ mixin _$CategoryOut {
   String get icon => throw _privateConstructorUsedError;
   @JsonKey(name: 'transaction_count')
   int get transactionCount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'category_type')
+  String? get categoryType => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2678,6 +2730,7 @@ abstract class $CategoryOutCopyWith<$Res> {
     String color,
     String icon,
     @JsonKey(name: 'transaction_count') int transactionCount,
+    @JsonKey(name: 'category_type') String? categoryType,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2706,6 +2759,7 @@ class _$CategoryOutCopyWithImpl<$Res, $Val extends CategoryOut>
     Object? color = null,
     Object? icon = null,
     Object? transactionCount = null,
+    Object? categoryType = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -2735,6 +2789,10 @@ class _$CategoryOutCopyWithImpl<$Res, $Val extends CategoryOut>
                 ? _value.transactionCount
                 : transactionCount // ignore: cast_nullable_to_non_nullable
                       as int,
+            categoryType: freezed == categoryType
+                ? _value.categoryType
+                : categoryType // ignore: cast_nullable_to_non_nullable
+                      as String?,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -2765,6 +2823,7 @@ abstract class _$$CategoryOutImplCopyWith<$Res>
     String color,
     String icon,
     @JsonKey(name: 'transaction_count') int transactionCount,
+    @JsonKey(name: 'category_type') String? categoryType,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2792,6 +2851,7 @@ class __$$CategoryOutImplCopyWithImpl<$Res>
     Object? color = null,
     Object? icon = null,
     Object? transactionCount = null,
+    Object? categoryType = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -2821,6 +2881,10 @@ class __$$CategoryOutImplCopyWithImpl<$Res>
             ? _value.transactionCount
             : transactionCount // ignore: cast_nullable_to_non_nullable
                   as int,
+        categoryType: freezed == categoryType
+            ? _value.categoryType
+            : categoryType // ignore: cast_nullable_to_non_nullable
+                  as String?,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -2844,6 +2908,7 @@ class _$CategoryOutImpl implements _CategoryOut {
     this.color = '#F44336',
     this.icon = 'category_outlined',
     @JsonKey(name: 'transaction_count') this.transactionCount = 0,
+    @JsonKey(name: 'category_type') this.categoryType,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     this.createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2870,6 +2935,9 @@ class _$CategoryOutImpl implements _CategoryOut {
   @JsonKey(name: 'transaction_count')
   final int transactionCount;
   @override
+  @JsonKey(name: 'category_type')
+  final String? categoryType;
+  @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   final DateTime? createdAt;
   @override
@@ -2878,7 +2946,7 @@ class _$CategoryOutImpl implements _CategoryOut {
 
   @override
   String toString() {
-    return 'CategoryOut(id: $id, name: $name, parentId: $parentId, color: $color, icon: $icon, transactionCount: $transactionCount, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'CategoryOut(id: $id, name: $name, parentId: $parentId, color: $color, icon: $icon, transactionCount: $transactionCount, categoryType: $categoryType, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -2894,6 +2962,8 @@ class _$CategoryOutImpl implements _CategoryOut {
             (identical(other.icon, icon) || other.icon == icon) &&
             (identical(other.transactionCount, transactionCount) ||
                 other.transactionCount == transactionCount) &&
+            (identical(other.categoryType, categoryType) ||
+                other.categoryType == categoryType) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -2910,6 +2980,7 @@ class _$CategoryOutImpl implements _CategoryOut {
     color,
     icon,
     transactionCount,
+    categoryType,
     createdAt,
     updatedAt,
   );
@@ -2936,6 +3007,7 @@ abstract class _CategoryOut implements CategoryOut {
     final String color,
     final String icon,
     @JsonKey(name: 'transaction_count') final int transactionCount,
+    @JsonKey(name: 'category_type') final String? categoryType,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     final DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -2959,6 +3031,9 @@ abstract class _CategoryOut implements CategoryOut {
   @override
   @JsonKey(name: 'transaction_count')
   int get transactionCount;
+  @override
+  @JsonKey(name: 'category_type')
+  String? get categoryType;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
   DateTime? get createdAt;

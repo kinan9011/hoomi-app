@@ -161,6 +161,7 @@ class CategoryCreate with _$CategoryCreate {
     @JsonKey(name: 'parent_id') String? parentId,
     @Default('#F44336') String color,
     @Default('category_outlined') String icon,
+    @JsonKey(name: 'category_type') String? categoryType,
   }) = _CategoryCreate;
 
   factory CategoryCreate.fromJson(Map<String, dynamic> json) =>
@@ -174,6 +175,7 @@ class CategoryUpdate with _$CategoryUpdate {
     @JsonKey(name: 'parent_id') String? parentId,
     String? color,
     String? icon,
+    @JsonKey(name: 'category_type') String? categoryType,
   }) = _CategoryUpdate;
 
   factory CategoryUpdate.fromJson(Map<String, dynamic> json) =>
@@ -189,6 +191,7 @@ class CategoryOut with _$CategoryOut {
     @Default('#F44336') String color,
     @Default('category_outlined') String icon,
     @JsonKey(name: 'transaction_count') @Default(0) int transactionCount,
+    @JsonKey(name: 'category_type') String? categoryType,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? createdAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)

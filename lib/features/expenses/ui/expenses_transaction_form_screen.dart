@@ -29,6 +29,23 @@ const _kMaxPictures = 10;
 const _kCommentMaxLength = 1000;
 const _kMatchDebounce = Duration(milliseconds: 500);
 
+/// Pure filter — exposed for tests.
+List<CategoryOut> filterCategoriesForType(
+  List<CategoryOut> all,
+  TransactionType type,
+) {
+  return all.where((c) {
+    final t = c.categoryType;
+    if (type == TransactionType.income) {
+      return t == null || t == 'income' || t == 'both';
+    }
+    if (type == TransactionType.expense) {
+      return t == null || t == 'expense' || t == 'both';
+    }
+    return false; // transfer / modifyBalance
+  }).toList(growable: false);
+}
+
 class _SplitLine {
   const _SplitLine({this.categoryId, this.amount = ''});
   final String? categoryId;
@@ -123,17 +140,8 @@ class _ExpensesTransactionFormScreenState
       leafs.where((a) => a.id != _accountId).toList(growable: false);
 
   /// Filter categories by transaction type, then group by parent.
-  List<CategoryOut> _filteredCategories(List<CategoryOut> all) {
-    return all.where((c) {
-      final t = c.name.toLowerCase();
-      // Categories in this backend carry no `categoryType` field; the Vue client
-      // mirrors by filtering on a free-form convention. Fall back to showing
-      // all non-transfer categories when the list is untyped.
-      if (_type == TransactionType.income) return t.contains('income') || t.contains('einnahme') || t.contains('دخل');
-      if (_type == TransactionType.expense) return true;
-      return false;
-    }).toList(growable: false);
-  }
+  List<CategoryOut> _filteredCategories(List<CategoryOut> all) =>
+      filterCategoriesForType(all, _type);
 
   // ── Lifecycle ───────────────────────────────────────────────────────────────
 
