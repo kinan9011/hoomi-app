@@ -6,6 +6,8 @@ import '../../../core/api/dio_provider.dart';
 import '../../../core/api/expenses_api_paths.dart';
 import '../models/expenses_models.dart';
 import '../models/expenses_v23_models.dart';
+import '../models/transaction_list_out.dart';
+import '../models/transaction_query.dart';
 
 final expensesRepositoryProvider = Provider<ExpensesRepository>((ref) {
   return ExpensesRepository(ref.watch(dioProvider));
@@ -189,23 +191,20 @@ class ExpensesRepository {
 
   // ─── Transactions (basic CRUD; expanded in Phase 102) ─────────────────────
 
-  Future<List<TransactionOut>> fetchTransactions({
-    Map<String, dynamic>? query,
+  Future<TransactionListOut> fetchTransactions(
+    TransactionQuery query, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         ExpensesApiPaths.transactions,
-        queryParameters: query,
+        queryParameters: query.toApiJson(),
         cancelToken: cancelToken,
       ),
     );
-    final data = response.data ?? const <String, dynamic>{};
-    final items = (data['transactions'] as List<dynamic>? ?? const <dynamic>[])
-        .whereType<Map<String, dynamic>>()
-        .map(TransactionOut.fromJson)
-        .toList(growable: false);
-    return items;
+    return TransactionListOut.fromJson(
+      response.data ?? const <String, dynamic>{},
+    );
   }
 
   Future<TransactionOut> fetchTransaction(

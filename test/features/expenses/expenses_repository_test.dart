@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
+import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
 
 /// Repository unit tests using a mocked Dio adapter. Asserts each method
 /// hits the correct backend path + serializes the correct request shape.
@@ -192,7 +193,7 @@ void main() {
     );
 
     test(
-      'fetchTransactions GETs /transactions and unpacks TransactionListOut',
+      'fetchTransactions GETs /transactions with TransactionQuery and parses TransactionListOut',
       () async {
         adapter.onGet = (path, _) => {
           'transactions': [
@@ -219,17 +220,24 @@ void main() {
           ],
           'totalCount': 1,
           'page': 1,
-          'pageSize': 50,
+          'pageSize': 25,
           'totalIncome': '0',
           'totalExpense': '100',
           'totalNet': '-100',
         };
-        final txs = await repo.fetchTransactions(query: {'accountId': 'a1'});
-        expect(txs, hasLength(1));
-        expect(txs.first.id, 'tx1');
-        expect(txs.first.merchant, 'Acme');
+        final out = await repo.fetchTransactions(
+          TransactionQuery.empty().copyWith(accountId: 'a1'),
+        );
+        expect(out.transactions, hasLength(1));
+        expect(out.transactions.first.id, 'tx1');
+        expect(out.totalExpense, '100');
         expect(adapter.lastGet, '/api/v1/expenses/transactions');
-        expect(adapter.lastGetQuery, {'accountId': 'a1'});
+        expect(adapter.lastGetQuery, {
+          'accountId': 'a1',
+          'sortDir': 'asc',
+          'page': 1,
+          'pageSize': 25,
+        });
       },
     );
 
