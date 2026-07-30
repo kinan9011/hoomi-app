@@ -364,6 +364,13 @@ class _ExpensesTransactionFormScreenState
     return src.currency.toLowerCase() != dst.currency.toLowerCase();
   }
 
+  /// Convert a major-unit decimal (e.g. `10.0`) to integer minor units (e.g.
+  /// `1000`) as a digit string. Backend's `TransactionCreateV2.Amount` is
+  /// `int64` with `,string` JSON tag — `strconv.ParseInt("10.0")` fails, so we
+  /// must send cents.
+  static String _toMinorUnits(double major) =>
+      (major * 100).round().toString();
+
   /// Mirrors Vue parseAmountInput: handles comma/dot, mixed separators, whitespace.
   static double? _parseAmount(String value) {
     final compact = value.trim().replaceAll(RegExp(r'\s+'), '');
@@ -472,9 +479,12 @@ class _ExpensesTransactionFormScreenState
 
     setState(() => _submitting = true);
 
-    final amount = _parseAmount(_amountController.text)!.toString();
+    // Backend expects integer minor units (cents) as a digit string
+    // (`TransactionCreateV2.Amount int64` with `,string` JSON tag). The form
+    // shows the major-unit decimal; convert before sending.
+    final amount = _toMinorUnits(_parseAmount(_amountController.text)!);
     final destAmount = _showDestAccount && _isCrossCurrency(leafs)
-        ? (_parseAmount(_destAmountController.text) ?? 0).toString()
+        ? _toMinorUnits(_parseAmount(_destAmountController.text) ?? 0)
         : '0';
     final dateMs = _date!.millisecondsSinceEpoch.toString();
     final tz = DateTime.now().timeZoneOffset.inMinutes;
@@ -515,7 +525,7 @@ class _ExpensesTransactionFormScreenState
               .map(
                 (l) => TransactionSplitLine(
                   categoryId: l.categoryId,
-                  amount: (_parseAmount(l.amount) ?? 0).toString(),
+                  amount: _toMinorUnits(_parseAmount(l.amount) ?? 0),
                 ),
               )
               .toList(growable: false);

@@ -116,12 +116,16 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
     Widget content;
     if (state.status == TransactionsMapStatus.loading && state.points.isEmpty) {
       content = const Center(child: CircularProgressIndicator());
-    } else if (state.status == TransactionsMapStatus.error && state.points.isEmpty) {
+    } else if (state.points.isEmpty &&
+        state.status == TransactionsMapStatus.error &&
+        !pickMode) {
       content = _ErrorBlock(
         message: state.error?.toString() ?? l10n.expensesMapLoadError,
         colors: colors,
       );
-    } else if (state.points.isEmpty && !pickMode) {
+    } else if (state.points.isEmpty &&
+        state.status == TransactionsMapStatus.loaded &&
+        !pickMode) {
       content = _EmptyBlock(colors: colors, l10n: l10n);
     } else {
       final centre = _centreOf(state.points);
