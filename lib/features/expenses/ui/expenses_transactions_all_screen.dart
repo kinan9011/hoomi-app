@@ -375,6 +375,7 @@ class _ExpensesTransactionsAllScreenState
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final yesterday = today.subtract(const Duration(days: 1));
+    final l10n = AppLocalizations.of(context)!;
     final Map<String, List<TransactionOut>> map = {};
     for (final tx in txs) {
       final d = tx.date;
@@ -384,9 +385,9 @@ class _ExpensesTransactionsAllScreenState
       } else {
         final dd = DateTime(d.year, d.month, d.day);
         if (dd == today) {
-          key = 'Today';
+          key = l10n.expensesTransactionToday;
         } else if (dd == yesterday) {
-          key = 'Yesterday';
+          key = l10n.expensesTransactionYesterday;
         } else {
           key = DateFormat.yMMMd().format(d);
         }

@@ -177,4 +177,44 @@ void main() {
     await tester.pumpAndSettle();
     expect(pushedPaths, contains('/expenses/transactions/tx1'));
   });
+
+  testWidgets('day-grouping header is localized, not hardcoded English',
+      (tester) async {
+    final nowMs = DateTime.now().millisecondsSinceEpoch.toString();
+    when(() => repo.fetchTransactions(any(),
+        cancelToken: any(named: 'cancelToken'))).thenAnswer(
+      (_) async => TransactionListOut(
+        transactions: [
+          TransactionOut(
+            id: 'tx1',
+            type: TransactionType.expense,
+            accountId: 'a1',
+            amount: '50',
+            merchant: 'Acme',
+            transactionTime: nowMs,
+          ),
+        ],
+        totalCount: 1,
+        totalIncome: '0',
+        totalExpense: '50',
+        totalNet: '-50',
+      ),
+    );
+    _useViewport(tester, logicalSize: const Size(400, 800));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [expensesRepositoryProvider.overrideWithValue(repo)],
+        child: MaterialApp(
+          theme: ThemeData(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('ar'),
+          home: const ExpensesTransactionsAllScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('اليوم'), findsOneWidget);
+    expect(find.text('Today'), findsNothing);
+  });
 }
