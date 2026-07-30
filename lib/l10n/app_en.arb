@@ -1491,6 +1491,38 @@
   "@expensesFormatTitle": {
     "description": "UI-14 — screen title"
   },
+  "expensesSettingsTitle": "Settings",
+  "@expensesSettingsTitle": {
+    "description": "UI-15 — settings hub screen title"
+  },
+  "expensesSettingsTabTags": "Tags",
+  "@expensesSettingsTabTags": {
+    "description": "UI-15 — settings > tags tab label"
+  },
+  "expensesSettingsTabTemplates": "Templates",
+  "@expensesSettingsTabTemplates": {
+    "description": "UI-15 — settings > templates tab label"
+  },
+  "expensesSettingsTabExchangeRates": "Exchange rates",
+  "@expensesSettingsTabExchangeRates": {
+    "description": "UI-15 — settings > exchange rates tab label"
+  },
+  "expensesSettingsTabExplorer": "Explorer",
+  "@expensesSettingsTabExplorer": {
+    "description": "UI-15 — settings > explorer tab label"
+  },
+  "expensesSettingsTabImport": "Import",
+  "@expensesSettingsTabImport": {
+    "description": "UI-15 — settings > import tab label"
+  },
+  "expensesSettingsTabPreferences": "Preferences",
+  "@expensesSettingsTabPreferences": {
+    "description": "UI-15 — settings > preferences tab label"
+  },
+  "expensesSettingsSaveCta": "Save",
+  "@expensesSettingsSaveCta": {
+    "description": "UI-15 — save button label when embedded in the settings tab"
+  },
   "expensesImportAccountIdLabel": "Account id",
   "@expensesImportAccountIdLabel": {
     "description": "Account id text-field label"

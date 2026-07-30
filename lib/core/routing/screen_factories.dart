@@ -19,6 +19,7 @@ import '../../features/expenses/ui/expenses_explorer_results_screen.dart';
 import '../../features/expenses/ui/expenses_explorers_screen.dart';
 import '../../features/expenses/ui/expenses_format_preferences_screen.dart';
 import '../../features/expenses/ui/expenses_import_screen.dart';
+import '../../features/expenses/ui/expenses_settings_screen.dart';
 import '../../features/expenses/ui/expenses_mcp_info_screen.dart';
 import '../../features/expenses/ui/expenses_statistics_screen.dart';
 import '../../features/expenses/ui/expenses_tag_groups_screen.dart';
@@ -362,6 +363,14 @@ final Map<String, ScreenFactory> screenFactories = {
   'expensesImport': (c, s) => const ExpensesImportScreen(),
   'expensesStatistics': (c, s) => const ExpensesStatisticsScreen(),
   'expensesFormat': (c, s) => const ExpensesFormatPreferencesScreen(),
+  'expensesSettings': (c, s) {
+    final tabKey = s.uri.queryParameters['tab'];
+    final index = SettingsTab.values
+        .indexWhere((t) => t.urlKey == tabKey);
+    return ExpensesSettingsScreen(
+      initialTabIndex: index >= 0 ? index : 0,
+    );
+  },
   'expensesMcp': (c, s) => const ExpensesMcpInfoScreen(),
   'expensesMap': (c, s) {
     final l10n = AppLocalizations.of(c);

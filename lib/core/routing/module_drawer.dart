@@ -444,6 +444,8 @@ IconData _drawerIcon(String id) {
       return Icons.description_outlined;
     case 'expensesFormat':
       return Icons.tune_outlined;
+    case 'expensesSettings':
+      return Icons.settings_outlined;
     case 'settings':
       return Icons.settings_outlined;
     case _signOutRouteId:
@@ -487,6 +489,8 @@ String _drawerLabel(String id, AppLocalizations l10n) {
       return l10n.drawerSubTemplates;
     case 'expensesFormat':
       return l10n.drawerSubFormat;
+    case 'expensesSettings':
+      return l10n.expensesSettingsTitle;
     default:
       return id;
   }

@@ -2428,6 +2428,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesFormatTitle => 'تفضيلات التنسيق';
 
   @override
+  String get expensesSettingsTitle => 'الإعدادات';
+
+  @override
+  String get expensesSettingsTabTags => 'الوسوم';
+
+  @override
+  String get expensesSettingsTabTemplates => 'القوالب';
+
+  @override
+  String get expensesSettingsTabExchangeRates => 'أسعار الصرف';
+
+  @override
+  String get expensesSettingsTabExplorer => 'المستكشفات';
+
+  @override
+  String get expensesSettingsTabImport => 'الاستيراد';
+
+  @override
+  String get expensesSettingsTabPreferences => 'التفضيلات';
+
+  @override
+  String get expensesSettingsSaveCta => 'حفظ';
+
+  @override
   String get expensesImportAccountIdLabel => 'معرّف الحساب';
 
   @override

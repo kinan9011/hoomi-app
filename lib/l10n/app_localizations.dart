@@ -4714,6 +4714,54 @@ abstract class AppLocalizations {
   /// **'Format preferences'**
   String get expensesFormatTitle;
 
+  /// UI-15 — settings hub screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get expensesSettingsTitle;
+
+  /// UI-15 — settings > tags tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get expensesSettingsTabTags;
+
+  /// UI-15 — settings > templates tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get expensesSettingsTabTemplates;
+
+  /// UI-15 — settings > exchange rates tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rates'**
+  String get expensesSettingsTabExchangeRates;
+
+  /// UI-15 — settings > explorer tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Explorer'**
+  String get expensesSettingsTabExplorer;
+
+  /// UI-15 — settings > import tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get expensesSettingsTabImport;
+
+  /// UI-15 — settings > preferences tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get expensesSettingsTabPreferences;
+
+  /// UI-15 — save button label when embedded in the settings tab
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get expensesSettingsSaveCta;
+
   /// Account id text-field label
   ///
   /// In en, this message translates to:

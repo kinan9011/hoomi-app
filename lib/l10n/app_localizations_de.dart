@@ -2461,6 +2461,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesFormatTitle => 'Formateinstellungen';
 
   @override
+  String get expensesSettingsTitle => 'Einstellungen';
+
+  @override
+  String get expensesSettingsTabTags => 'Tags';
+
+  @override
+  String get expensesSettingsTabTemplates => 'Vorlagen';
+
+  @override
+  String get expensesSettingsTabExchangeRates => 'Wechselkurse';
+
+  @override
+  String get expensesSettingsTabExplorer => 'Explorer';
+
+  @override
+  String get expensesSettingsTabImport => 'Import';
+
+  @override
+  String get expensesSettingsTabPreferences => 'Einstellungen';
+
+  @override
+  String get expensesSettingsSaveCta => 'Speichern';
+
+  @override
   String get expensesImportAccountIdLabel => 'Account id';
 
   @override

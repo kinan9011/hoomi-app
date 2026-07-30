@@ -279,6 +279,8 @@ class Routes {
   static const String expensesStatistics_ = '/expenses/statistics';
   static const expensesFormat = RouteRef('/expenses/format', []);
   static const String expensesFormat_ = '/expenses/format';
+  static const expensesSettings = RouteRef('/expenses/settings', []);
+  static const String expensesSettings_ = '/expenses/settings';
   static const expensesMcp = RouteRef('/expenses/mcp', []);
   static const String expensesMcp_ = '/expenses/mcp';
   static const expensesMap = RouteRef('/expenses/map', []);
@@ -519,6 +521,7 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'expensesImport', path: '/expenses/import', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesImport']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'expensesStatistics', path: '/expenses/statistics', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesStatistics']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'expensesFormat', path: '/expenses/format', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesFormat']!(c, s), showInDrawer: true, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: 'expensesRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'expensesSettings', path: '/expenses/settings', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesSettings']!(c, s), showInDrawer: true, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: 'expensesRoot', params: [], redirectTo: null),
   RouteSpec(id: 'expensesMcp', path: '/expenses/mcp', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesMcp']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'expensesMap', path: '/expenses/map', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesMap']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'expensesExplorers', path: '/expenses/explorers', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesExplorers']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),

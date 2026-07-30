@@ -210,14 +210,23 @@ class _ExpensesFormatPreferencesScreenState
           onChanged: (v) =>
               controller.updateDraft(prefs.copyWith(fiscalYearStart: v)),
         ),
+        if (!widget.showAppBar) ...[
+          const SizedBox(height: HoomiSpacing.lg),
+          FilledButton.icon(
+            onPressed: () => _save(context, controller, popOnSuccess: false),
+            icon: const Icon(Icons.save_outlined),
+            label: Text(l10n.expensesSettingsSaveCta),
+          ),
+        ],
       ],
     );
   }
 
   Future<void> _save(
     BuildContext context,
-    FormatPreferencesController controller,
-  ) async {
+    FormatPreferencesController controller, {
+    bool popOnSuccess = true,
+  }) async {
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
@@ -232,7 +241,7 @@ class _ExpensesFormatPreferencesScreenState
         ),
       ),
     );
-    if (ok) {
+    if (ok && popOnSuccess) {
       navigator.maybePop();
     }
   }
