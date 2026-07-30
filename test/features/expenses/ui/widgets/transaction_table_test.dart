@@ -13,7 +13,7 @@ void main() {
         home: Scaffold(body: child),
       );
 
-  testWidgets('renders 9 columns including checkbox, actions, and amount', (tester) async {
+  testWidgets('renders 8 columns with row-level selection via onSelectChanged', (tester) async {
     final tx = TransactionOut(
       id: 'tx1',
       type: TransactionType.expense,
@@ -41,6 +41,6 @@ void main() {
     expect(find.text('Account'), findsOneWidget);
     expect(find.text('Tags'), findsOneWidget);
     expect(find.text('Amount'), findsOneWidget);
-    expect(find.byType(Checkbox), findsOneWidget);
+    expect(find.byType(Checkbox), findsNothing);
   });
 }

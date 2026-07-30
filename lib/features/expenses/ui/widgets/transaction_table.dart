@@ -38,7 +38,6 @@ class TransactionTable extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: DataTable(
         columns: const [
-          DataColumn(label: Text('')),
           DataColumn(label: Text('Date')),
           DataColumn(label: Text('Type')),
           DataColumn(label: Text('Comment')),
@@ -55,11 +54,6 @@ class TransactionTable extends StatelessWidget {
             selected: selectedIds.contains(t.id),
             onSelectChanged: (_) => onToggleRow(t.id),
             cells: [
-              DataCell(Checkbox(
-                value: selectedIds.contains(t.id),
-                tristate: true,
-                onChanged: (_) => onToggleRow(t.id),
-              )),
               DataCell(Text(t.date == null
                   ? '-'
                   : DateFormat.yMd().format(t.date!))),
