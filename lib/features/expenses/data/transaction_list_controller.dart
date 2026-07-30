@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/analytics/analytics_service.dart';
 import '../../../core/logging/logs.dart';
 import '../models/expenses_models.dart';
 import '../models/transaction_list_out.dart';
@@ -243,11 +244,20 @@ class TransactionListController
     final ready = state;
     if (ready is! TransactionListReady || ready.selectedIds.isEmpty) return;
     final ids = ready.selectedIds.toList();
-    await _repository.batchDeleteTransactions(
-      BatchDeleteRequest(ids: ids),
-      cancelToken: _cancelToken,
+    AnalyticsService.instance.logEvent(
+      'expenses_transactions_bulk_delete',
+      parameters: {'count': ids.length},
     );
-    await refresh();
+    try {
+      await _repository.batchDeleteTransactions(
+        BatchDeleteRequest(ids: ids),
+        cancelToken: _cancelToken,
+      );
+      await refresh();
+    } catch (error) {
+      printError(error, null, '[TransactionListController] deleteSelected failed');
+      rethrow;
+    }
   }
 
   @override

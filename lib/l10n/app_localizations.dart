@@ -31295,6 +31295,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not picked'**
   String get expensesFormLocationNotPicked;
+
+  /// No description provided for @expensesTransactionsAllApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get expensesTransactionsAllApply;
+
+  /// No description provided for @expensesTransactionsAllCalendarView.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get expensesTransactionsAllCalendarView;
+
+  /// No description provided for @expensesTransactionsAllClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get expensesTransactionsAllClear;
+
+  /// No description provided for @expensesTransactionsAllDateRangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'End date must be after start date. Date filter is not applied until fixed.'**
+  String get expensesTransactionsAllDateRangeError;
+
+  /// No description provided for @expensesTransactionsAllDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete the selected transactions?'**
+  String get expensesTransactionsAllDeleteBody;
+
+  /// No description provided for @expensesTransactionsAllDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete. Try again.'**
+  String get expensesTransactionsAllDeleteError;
+
+  /// No description provided for @expensesTransactionsAllDeleteSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete ({count})'**
+  String expensesTransactionsAllDeleteSelected(int count);
+
+  /// No description provided for @expensesTransactionsAllDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete transactions'**
+  String get expensesTransactionsAllDeleteTitle;
+
+  /// No description provided for @expensesTransactionsAllEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions match'**
+  String get expensesTransactionsAllEmptyHeading;
+
+  /// No description provided for @expensesTransactionsAllExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get expensesTransactionsAllExport;
+
+  /// No description provided for @expensesTransactionsAllFilteredNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Filtered net'**
+  String get expensesTransactionsAllFilteredNet;
+
+  /// No description provided for @expensesTransactionsAllFiltersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get expensesTransactionsAllFiltersTitle;
+
+  /// No description provided for @expensesTransactionsAllListView.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get expensesTransactionsAllListView;
+
+  /// No description provided for @expensesTransactionsAllPageSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / page'**
+  String expensesTransactionsAllPageSize(int count);
+
+  /// No description provided for @expensesTransactionsAllReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get expensesTransactionsAllReset;
+
+  /// No description provided for @expensesTransactionsAllSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search transactions'**
+  String get expensesTransactionsAllSearch;
+
+  /// No description provided for @expensesTransactionsAllSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String expensesTransactionsAllSelected(int count);
+
+  /// No description provided for @expensesTransactionsAllSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get expensesTransactionsAllSelectedCount;
+
+  /// No description provided for @expensesTransactionsAllShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {start}-{end} of {total}'**
+  String expensesTransactionsAllShowing(int start, int end, int total);
+
+  /// No description provided for @expensesTransactionsAllSortAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get expensesTransactionsAllSortAmount;
+
+  /// No description provided for @expensesTransactionsAllSortAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get expensesTransactionsAllSortAsc;
+
+  /// No description provided for @expensesTransactionsAllSortDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get expensesTransactionsAllSortDate;
+
+  /// No description provided for @expensesTransactionsAllSortDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Descending'**
+  String get expensesTransactionsAllSortDesc;
+
+  /// No description provided for @expensesTransactionsAllSortType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get expensesTransactionsAllSortType;
+
+  /// No description provided for @expensesTransactionsAllTagExcludeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude all selected tags'**
+  String get expensesTransactionsAllTagExcludeAll;
+
+  /// No description provided for @expensesTransactionsAllTagExcludeAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude matching tags'**
+  String get expensesTransactionsAllTagExcludeAny;
+
+  /// No description provided for @expensesTransactionsAllTagMatchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Match all tags'**
+  String get expensesTransactionsAllTagMatchAll;
+
+  /// No description provided for @expensesTransactionsAllTagMatchAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Match any tag'**
+  String get expensesTransactionsAllTagMatchAny;
+
+  /// No description provided for @expensesTransactionsAllViewMode.
+  ///
+  /// In en, this message translates to:
+  /// **'View mode'**
+  String get expensesTransactionsAllViewMode;
 }
 
 class _AppLocalizationsDelegate

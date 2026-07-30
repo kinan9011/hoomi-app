@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../models/transaction_query.dart';
 
 class TransactionPagination extends StatelessWidget {
@@ -29,18 +30,21 @@ class TransactionPagination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
-            Text('Showing $_start-$_end of $totalCount'),
+            Text(l10n.expensesTransactionsAllShowing(_start, _end, totalCount)),
             const SizedBox(width: 16),
             DropdownButton<int>(
               value: query.pageSize,
               items: kTransactionPageSizeOptions
-                  .map((s) => DropdownMenuItem(value: s, child: Text('$s / page')))
+                  .map((s) => DropdownMenuItem(
+                      value: s,
+                      child: Text(l10n.expensesTransactionsAllPageSize(s))))
                   .toList(),
               onChanged: (v) {
                 if (v != null) onPageSizeChanged(v);

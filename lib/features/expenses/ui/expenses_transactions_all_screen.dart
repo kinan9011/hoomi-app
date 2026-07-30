@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/analytics/analytics_service.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -145,11 +146,16 @@ class _ExpensesTransactionsAllScreenState
                 ),
                 IconButton(
                   icon: const Icon(Icons.download),
-                  onPressed: () => showExportDialog(
-                    context,
-                    filters: queryState.query,
-                    selectedIds: ready?.selectedIds.toList(),
-                  ),
+                  onPressed: () {
+                    AnalyticsService.instance.logEvent(
+                      'expenses_transactions_export',
+                    );
+                    showExportDialog(
+                      context,
+                      filters: queryState.query,
+                      selectedIds: ready?.selectedIds.toList(),
+                    );
+                  },
                 ),
               ],
             )
@@ -318,7 +324,16 @@ class _ExpensesTransactionsAllScreenState
             selectedCount: selected.length,
             onClear: listController.clearSelection,
             onDelete: () async {
-              await listController.deleteSelected();
+              final confirmed = await _confirmBulkDelete(context, l10n);
+              if (confirmed != true) return;
+              try {
+                await listController.deleteSelected();
+              } catch (_) {
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.expensesTransactionsAllDeleteError)),
+                );
+              }
             },
           );
 
@@ -396,6 +411,26 @@ class _ExpensesTransactionsAllScreenState
     }
     return map;
   }
+}
+
+Future<bool?> _confirmBulkDelete(BuildContext context, AppLocalizations l10n) {
+  return showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l10n.expensesTransactionsAllDeleteTitle),
+      content: Text(l10n.expensesTransactionsAllDeleteBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(false),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(ctx).pop(true),
+          child: Text(l10n.expensesTransactionDeleteConfirm),
+        ),
+      ],
+    ),
+  );
 }
 
 class _TitleHeader extends StatelessWidget {

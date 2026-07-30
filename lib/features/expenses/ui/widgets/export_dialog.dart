@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hoomi_app/core/logging/logs.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 
 Future<void> showExportDialog(
   BuildContext context, {
@@ -14,8 +15,9 @@ Future<void> showExportDialog(
     context: context,
     builder: (ctx) => Consumer(
       builder: (context, ref, _) {
+        final l10n = AppLocalizations.of(ctx)!;
         return AlertDialog(
-          title: const Text('Export transactions'),
+          title: Text(l10n.expensesTransactionsAllExport),
           content: Text(
             selectedIds == null || selectedIds.isEmpty
                 ? 'Export all matching transactions to CSV?'
@@ -24,7 +26,7 @@ Future<void> showExportDialog(
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('Cancel'),
+              child: Text(l10n.commonCancel),
             ),
             FilledButton(
               onPressed: () async {
@@ -40,7 +42,7 @@ Future<void> showExportDialog(
                 }
                 if (ctx.mounted) Navigator.of(ctx).pop();
               },
-              child: const Text('Export'),
+              child: Text(l10n.expensesTransactionsAllExport),
             ),
           ],
         );

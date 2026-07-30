@@ -12148,5 +12148,68 @@
   "expensesFormLocationPermissionOpenSettings": "Open settings",
   "expensesFormLocationGpsError": "Couldn't get your location",
   "expensesFormLocationGpsServiceOff": "Turn on location services",
-  "expensesFormLocationNotPicked": "Not picked"
+  "expensesFormLocationNotPicked": "Not picked",
+  "expensesTransactionsAllApply": "Apply",
+  "expensesTransactionsAllCalendarView": "Calendar",
+  "expensesTransactionsAllClear": "Clear",
+  "expensesTransactionsAllDateRangeError": "End date must be after start date. Date filter is not applied until fixed.",
+  "expensesTransactionsAllDeleteBody": "Are you sure you want to delete the selected transactions?",
+  "expensesTransactionsAllDeleteError": "Could not delete. Try again.",
+  "expensesTransactionsAllDeleteSelected": "Delete ({count})",
+  "@expensesTransactionsAllDeleteSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesTransactionsAllDeleteTitle": "Delete transactions",
+  "expensesTransactionsAllEmptyHeading": "No transactions match",
+  "expensesTransactionsAllExport": "Export",
+  "expensesTransactionsAllFilteredNet": "Filtered net",
+  "expensesTransactionsAllFiltersTitle": "Filters",
+  "expensesTransactionsAllListView": "List",
+  "expensesTransactionsAllPageSize": "{count} / page",
+  "@expensesTransactionsAllPageSize": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesTransactionsAllReset": "Reset filters",
+  "expensesTransactionsAllSearch": "Search transactions",
+  "expensesTransactionsAllSelected": "{count} selected",
+  "@expensesTransactionsAllSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesTransactionsAllSelectedCount": "Selected",
+  "expensesTransactionsAllShowing": "Showing {start}-{end} of {total}",
+  "@expensesTransactionsAllShowing": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesTransactionsAllSortAmount": "Amount",
+  "expensesTransactionsAllSortAsc": "Ascending",
+  "expensesTransactionsAllSortDate": "Date",
+  "expensesTransactionsAllSortDesc": "Descending",
+  "expensesTransactionsAllSortType": "Type",
+  "expensesTransactionsAllTagExcludeAll": "Exclude all selected tags",
+  "expensesTransactionsAllTagExcludeAny": "Exclude matching tags",
+  "expensesTransactionsAllTagMatchAll": "Match all tags",
+  "expensesTransactionsAllTagMatchAny": "Match any tag",
+  "expensesTransactionsAllViewMode": "View mode"
 }

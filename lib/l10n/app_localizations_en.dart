@@ -17594,4 +17594,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesFormLocationNotPicked => 'Not picked';
+
+  @override
+  String get expensesTransactionsAllApply => 'Apply';
+
+  @override
+  String get expensesTransactionsAllCalendarView => 'Calendar';
+
+  @override
+  String get expensesTransactionsAllClear => 'Clear';
+
+  @override
+  String get expensesTransactionsAllDateRangeError =>
+      'End date must be after start date. Date filter is not applied until fixed.';
+
+  @override
+  String get expensesTransactionsAllDeleteBody =>
+      'Are you sure you want to delete the selected transactions?';
+
+  @override
+  String get expensesTransactionsAllDeleteError =>
+      'Could not delete. Try again.';
+
+  @override
+  String expensesTransactionsAllDeleteSelected(int count) {
+    return 'Delete ($count)';
+  }
+
+  @override
+  String get expensesTransactionsAllDeleteTitle => 'Delete transactions';
+
+  @override
+  String get expensesTransactionsAllEmptyHeading => 'No transactions match';
+
+  @override
+  String get expensesTransactionsAllExport => 'Export';
+
+  @override
+  String get expensesTransactionsAllFilteredNet => 'Filtered net';
+
+  @override
+  String get expensesTransactionsAllFiltersTitle => 'Filters';
+
+  @override
+  String get expensesTransactionsAllListView => 'List';
+
+  @override
+  String expensesTransactionsAllPageSize(int count) {
+    return '$count / page';
+  }
+
+  @override
+  String get expensesTransactionsAllReset => 'Reset filters';
+
+  @override
+  String get expensesTransactionsAllSearch => 'Search transactions';
+
+  @override
+  String expensesTransactionsAllSelected(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get expensesTransactionsAllSelectedCount => 'Selected';
+
+  @override
+  String expensesTransactionsAllShowing(int start, int end, int total) {
+    return 'Showing $start-$end of $total';
+  }
+
+  @override
+  String get expensesTransactionsAllSortAmount => 'Amount';
+
+  @override
+  String get expensesTransactionsAllSortAsc => 'Ascending';
+
+  @override
+  String get expensesTransactionsAllSortDate => 'Date';
+
+  @override
+  String get expensesTransactionsAllSortDesc => 'Descending';
+
+  @override
+  String get expensesTransactionsAllSortType => 'Type';
+
+  @override
+  String get expensesTransactionsAllTagExcludeAll =>
+      'Exclude all selected tags';
+
+  @override
+  String get expensesTransactionsAllTagExcludeAny => 'Exclude matching tags';
+
+  @override
+  String get expensesTransactionsAllTagMatchAll => 'Match all tags';
+
+  @override
+  String get expensesTransactionsAllTagMatchAny => 'Match any tag';
+
+  @override
+  String get expensesTransactionsAllViewMode => 'View mode';
 }

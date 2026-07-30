@@ -17663,4 +17663,102 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesFormLocationNotPicked => 'غير محدد';
+
+  @override
+  String get expensesTransactionsAllApply => 'تطبيق';
+
+  @override
+  String get expensesTransactionsAllCalendarView => 'تقويم';
+
+  @override
+  String get expensesTransactionsAllClear => 'مسح';
+
+  @override
+  String get expensesTransactionsAllDateRangeError =>
+      'يجب أن يكون تاريخ النهاية بعد تاريخ البداية. لن يتم تطبيق فلتر التاريخ حتى يتم إصلاحه.';
+
+  @override
+  String get expensesTransactionsAllDeleteBody =>
+      'هل أنت متأكد من حذف المعاملات المحددة؟';
+
+  @override
+  String get expensesTransactionsAllDeleteError => 'تعذر الحذف. حاول مرة أخرى.';
+
+  @override
+  String expensesTransactionsAllDeleteSelected(int count) {
+    return 'حذف ($count)';
+  }
+
+  @override
+  String get expensesTransactionsAllDeleteTitle => 'حذف المعاملات';
+
+  @override
+  String get expensesTransactionsAllEmptyHeading => 'لا توجد معاملات مطابقة';
+
+  @override
+  String get expensesTransactionsAllExport => 'تصدير';
+
+  @override
+  String get expensesTransactionsAllFilteredNet => 'الصافي المفلتر';
+
+  @override
+  String get expensesTransactionsAllFiltersTitle => 'المرشحات';
+
+  @override
+  String get expensesTransactionsAllListView => 'قائمة';
+
+  @override
+  String expensesTransactionsAllPageSize(int count) {
+    return '$count / صفحة';
+  }
+
+  @override
+  String get expensesTransactionsAllReset => 'إعادة تعيين المرشحات';
+
+  @override
+  String get expensesTransactionsAllSearch => 'البحث في المعاملات';
+
+  @override
+  String expensesTransactionsAllSelected(int count) {
+    return '$count محددة';
+  }
+
+  @override
+  String get expensesTransactionsAllSelectedCount => 'المحددة';
+
+  @override
+  String expensesTransactionsAllShowing(int start, int end, int total) {
+    return 'عرض $start-$end من $total';
+  }
+
+  @override
+  String get expensesTransactionsAllSortAmount => 'المبلغ';
+
+  @override
+  String get expensesTransactionsAllSortAsc => 'تصاعدي';
+
+  @override
+  String get expensesTransactionsAllSortDate => 'التاريخ';
+
+  @override
+  String get expensesTransactionsAllSortDesc => 'تنازلي';
+
+  @override
+  String get expensesTransactionsAllSortType => 'النوع';
+
+  @override
+  String get expensesTransactionsAllTagExcludeAll =>
+      'استبعاد كل الوسوم المحددة';
+
+  @override
+  String get expensesTransactionsAllTagExcludeAny => 'استبعاد الوسوم المطابقة';
+
+  @override
+  String get expensesTransactionsAllTagMatchAll => 'مطابقة كل الوسوم';
+
+  @override
+  String get expensesTransactionsAllTagMatchAny => 'مطابقة أي وسم';
+
+  @override
+  String get expensesTransactionsAllViewMode => 'وضع العرض';
 }

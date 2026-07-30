@@ -42,7 +42,12 @@ void main() {
     ));
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Export'));
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(AlertDialog)),
+    )!;
+    await tester.tap(
+      find.widgetWithText(FilledButton, l10n.expensesTransactionsAllExport),
+    );
     await tester.pumpAndSettle();
     verify(() => repo.exportTransactionsCsv(
           query: any(named: 'query'),

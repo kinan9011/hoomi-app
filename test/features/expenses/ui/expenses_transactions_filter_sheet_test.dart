@@ -53,6 +53,7 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(find.byType(TransactionFilterBar), findsOneWidget);
-    expect(find.text('Reset'), findsOneWidget);
+    final l10n = AppLocalizations.of(tester.element(find.text('open')))!;
+    expect(find.text(l10n.expensesTransactionsAllReset), findsOneWidget);
   });
 }

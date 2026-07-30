@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../models/expenses_models.dart';
 import '../../models/transaction_list_out.dart';
 
@@ -34,18 +35,19 @@ class TransactionTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: DataTable(
-        columns: const [
-          DataColumn(label: Text('Date')),
-          DataColumn(label: Text('Type')),
-          DataColumn(label: Text('Comment')),
-          DataColumn(label: Text('Category')),
-          DataColumn(label: Text('Account')),
-          DataColumn(label: Text('Tags')),
-          DataColumn(label: Text('Amount'), numeric: true),
-          DataColumn(label: Text('')),
+        columns: [
+          DataColumn(label: Text(l10n.expensesTransactionsAllSortDate)),
+          DataColumn(label: Text(l10n.expensesTransactionsAllSortType)),
+          const DataColumn(label: Text('Comment')),
+          DataColumn(label: Text(l10n.expensesTransactionCategoryLabel)),
+          const DataColumn(label: Text('Account')),
+          DataColumn(label: Text(l10n.expensesTagsTitle)),
+          DataColumn(label: Text(l10n.expensesTransactionsAllSortAmount), numeric: true),
+          const DataColumn(label: Text('')),
         ],
         rows: data.transactions.map((t) {
           final acc = accountsById[t.accountId];

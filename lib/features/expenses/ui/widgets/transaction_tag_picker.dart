@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../models/expenses_models.dart';
 import '../../models/transaction_query.dart';
 
@@ -34,15 +35,16 @@ class TransactionTagPicker extends StatelessWidget {
     }
   }
 
-  String _modeLabel(TagFilterMode m) => switch (m) {
-        TagFilterMode.anyOf => 'Match any tag',
-        TagFilterMode.allOf => 'Match all tags',
-        TagFilterMode.excludeAny => 'Exclude matching tags',
-        TagFilterMode.excludeAll => 'Exclude all selected tags',
+  String _modeLabel(TagFilterMode m, AppLocalizations l10n) => switch (m) {
+        TagFilterMode.anyOf => l10n.expensesTransactionsAllTagMatchAny,
+        TagFilterMode.allOf => l10n.expensesTransactionsAllTagMatchAll,
+        TagFilterMode.excludeAny => l10n.expensesTransactionsAllTagExcludeAny,
+        TagFilterMode.excludeAll => l10n.expensesTransactionsAllTagExcludeAll,
       };
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final visible = tags.take(maxVisibleChips).toList();
     final overflow =
         (selectedIds.length - visible.length).clamp(0, selectedIds.length);
@@ -71,7 +73,8 @@ class TransactionTagPicker extends StatelessWidget {
             items: TagFilterMode.values
                 .map((m) => DropdownMenuItem(
                       value: m,
-                      child: Text(_modeLabel(m), overflow: TextOverflow.ellipsis),
+                      child:
+                          Text(_modeLabel(m, l10n), overflow: TextOverflow.ellipsis),
                     ))
                 .toList(),
           ),

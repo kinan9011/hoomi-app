@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/analytics/analytics_service.dart';
 import '../models/expenses_models.dart';
 import '../models/transaction_query.dart';
 import 'transaction_list_controller.dart';
@@ -49,6 +50,13 @@ class TransactionsQueryController
     listController.setQuery(q, isKeyword: isKeyword);
   }
 
+  void _logFilterChanged(String key, {required bool hasValue}) {
+    AnalyticsService.instance.logEvent(
+      'expenses_transactions_filter_changed',
+      parameters: {'key': key, 'hasValue': hasValue},
+    );
+  }
+
   void updateKeyword(String? keyword) {
     state = state.copyWith(
       query: state.query.copyWith(
@@ -58,6 +66,8 @@ class TransactionsQueryController
       ),
     );
     _pushToList(isKeyword: true);
+    _logFilterChanged('keyword',
+        hasValue: keyword != null && keyword.isNotEmpty);
   }
 
   void updateAccount(String? id) {
@@ -69,6 +79,7 @@ class TransactionsQueryController
       ),
     );
     _pushToList();
+    _logFilterChanged('account', hasValue: id != null);
   }
 
   void updateCategory(String? id) {
@@ -80,6 +91,7 @@ class TransactionsQueryController
       ),
     );
     _pushToList();
+    _logFilterChanged('category', hasValue: id != null);
   }
 
   void updateType(TransactionType? type) {
@@ -91,6 +103,7 @@ class TransactionsQueryController
       ),
     );
     _pushToList();
+    _logFilterChanged('type', hasValue: type != null);
   }
 
   void updateDates({DateTime? start, DateTime? end}) {
@@ -104,6 +117,7 @@ class TransactionsQueryController
       ),
     );
     _pushToList();
+    _logFilterChanged('dates', hasValue: start != null || end != null);
   }
 
   void updateTags(List<String> ids, TagFilterMode mode) {
@@ -115,6 +129,7 @@ class TransactionsQueryController
       ),
     );
     _pushToList();
+    _logFilterChanged('tags', hasValue: ids.isNotEmpty);
   }
 
   void updateTagMode(TagFilterMode mode) {
@@ -145,11 +160,16 @@ class TransactionsQueryController
 
   void setView(TransactionView view) {
     state = state.copyWith(view: view);
+    AnalyticsService.instance.logEvent(
+      'expenses_transactions_view_mode',
+      parameters: {'mode': view.name},
+    );
   }
 
   void resetFilters() {
     state = TransactionsQueryState.initial(_initialAccountId);
     _pushToList();
+    _logFilterChanged('reset', hasValue: false);
   }
 }
 

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../models/expenses_models.dart';
 import '../../models/transaction_query.dart';
 import '../../data/transactions_query_controller.dart';
@@ -68,6 +69,7 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
   @override
   Widget build(BuildContext context) {
     final q = widget.state.query;
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(12),
       child: Column(
@@ -77,10 +79,10 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
             Expanded(
               child: TextField(
                 controller: _keyword,
-                decoration: const InputDecoration(
-                  prefixIcon: Icon(Icons.search),
-                  hintText: 'Search',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search),
+                  hintText: l10n.expensesTransactionsAllSearch,
+                  border: const OutlineInputBorder(),
                 ),
                 onChanged: _onKeywordChanged,
               ),
@@ -175,16 +177,25 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
               value: q.sort,
               onChanged: (v) =>
                   widget.controller.updateSort(v ?? TransactionSort.date, q.sortDir),
-              items: const [
-                DropdownMenuItem(value: TransactionSort.date, child: Text('Date')),
-                DropdownMenuItem(value: TransactionSort.amount, child: Text('Amount')),
-                DropdownMenuItem(value: TransactionSort.type, child: Text('Type')),
+              items: [
+                DropdownMenuItem(
+                    value: TransactionSort.date,
+                    child: Text(l10n.expensesTransactionsAllSortDate)),
+                DropdownMenuItem(
+                    value: TransactionSort.amount,
+                    child: Text(l10n.expensesTransactionsAllSortAmount)),
+                DropdownMenuItem(
+                    value: TransactionSort.type,
+                    child: Text(l10n.expensesTransactionsAllSortType)),
               ],
             ),
             IconButton(
               icon: Icon(q.sortDir == TransactionSortDir.asc
                   ? Icons.arrow_upward
                   : Icons.arrow_downward),
+              tooltip: q.sortDir == TransactionSortDir.asc
+                  ? l10n.expensesTransactionsAllSortAsc
+                  : l10n.expensesTransactionsAllSortDesc,
               onPressed: () => widget.controller.updateSort(
                   q.sort,
                   q.sortDir == TransactionSortDir.asc
@@ -193,7 +204,7 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
             ),
             const Spacer(),
             IconButton(
-              tooltip: 'Reset filters',
+              tooltip: l10n.expensesTransactionsAllReset,
               icon: const Icon(Icons.filter_alt_off),
               onPressed: widget.state.hasActiveFilters
                   ? widget.controller.resetFilters

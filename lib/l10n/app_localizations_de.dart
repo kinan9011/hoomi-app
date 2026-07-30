@@ -17787,4 +17787,106 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesFormLocationNotPicked => 'Nicht ausgewählt';
+
+  @override
+  String get expensesTransactionsAllApply => 'Anwenden';
+
+  @override
+  String get expensesTransactionsAllCalendarView => 'Kalender';
+
+  @override
+  String get expensesTransactionsAllClear => 'Löschen';
+
+  @override
+  String get expensesTransactionsAllDateRangeError =>
+      'Das Enddatum muss nach dem Startdatum liegen. Der Datumsfilter wird erst nach der Korrektur angewendet.';
+
+  @override
+  String get expensesTransactionsAllDeleteBody =>
+      'Möchten Sie die ausgewählten Transaktionen wirklich löschen?';
+
+  @override
+  String get expensesTransactionsAllDeleteError =>
+      'Löschen fehlgeschlagen. Bitte erneut versuchen.';
+
+  @override
+  String expensesTransactionsAllDeleteSelected(int count) {
+    return 'Löschen ($count)';
+  }
+
+  @override
+  String get expensesTransactionsAllDeleteTitle => 'Transaktionen löschen';
+
+  @override
+  String get expensesTransactionsAllEmptyHeading =>
+      'Keine passenden Transaktionen';
+
+  @override
+  String get expensesTransactionsAllExport => 'Exportieren';
+
+  @override
+  String get expensesTransactionsAllFilteredNet => 'Gefilterter Saldo';
+
+  @override
+  String get expensesTransactionsAllFiltersTitle => 'Filter';
+
+  @override
+  String get expensesTransactionsAllListView => 'Liste';
+
+  @override
+  String expensesTransactionsAllPageSize(int count) {
+    return '$count / Seite';
+  }
+
+  @override
+  String get expensesTransactionsAllReset => 'Filter zurücksetzen';
+
+  @override
+  String get expensesTransactionsAllSearch => 'Transaktionen suchen';
+
+  @override
+  String expensesTransactionsAllSelected(int count) {
+    return '$count ausgewählt';
+  }
+
+  @override
+  String get expensesTransactionsAllSelectedCount => 'Ausgewählt';
+
+  @override
+  String expensesTransactionsAllShowing(int start, int end, int total) {
+    return 'Zeige $start-$end von $total';
+  }
+
+  @override
+  String get expensesTransactionsAllSortAmount => 'Betrag';
+
+  @override
+  String get expensesTransactionsAllSortAsc => 'Aufsteigend';
+
+  @override
+  String get expensesTransactionsAllSortDate => 'Datum';
+
+  @override
+  String get expensesTransactionsAllSortDesc => 'Absteigend';
+
+  @override
+  String get expensesTransactionsAllSortType => 'Typ';
+
+  @override
+  String get expensesTransactionsAllTagExcludeAll =>
+      'Alle ausgewählten Tags ausschließen';
+
+  @override
+  String get expensesTransactionsAllTagExcludeAny =>
+      'Übereinstimmende Tags ausschließen';
+
+  @override
+  String get expensesTransactionsAllTagMatchAll =>
+      'Alle Tags müssen übereinstimmen';
+
+  @override
+  String get expensesTransactionsAllTagMatchAny => 'Ein beliebiges Tag';
+
+  @override
+  String get expensesTransactionsAllViewMode => 'Ansichtsmodus';
 }

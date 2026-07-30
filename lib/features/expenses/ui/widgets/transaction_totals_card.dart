@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../models/transaction_list_out.dart';
 import '../../models/transaction_query.dart';
 
@@ -19,6 +20,7 @@ class TransactionTotalsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       margin: const EdgeInsets.all(12),
       child: Padding(
@@ -27,18 +29,27 @@ class TransactionTotalsCard extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              _Stat(label: 'Selected', value: '$selectedCount'),
+              _Stat(
+                  label: l10n.expensesTransactionsAllSelectedCount,
+                  value: '$selectedCount'),
               _Stat(label: 'Income', value: data.totalIncome),
               _Stat(label: 'Expense', value: data.totalExpense),
               _Stat(label: 'Net', value: data.totalNet),
               const SizedBox(width: 12),
-              SegmentedButton<TransactionView>(
-                segments: const [
-                  ButtonSegment(value: TransactionView.list, label: Text('List')),
-                  ButtonSegment(value: TransactionView.calendar, label: Text('Calendar')),
-                ],
-                selected: {view},
-                onSelectionChanged: (s) => onViewChanged(s.first),
+              Semantics(
+                label: l10n.expensesTransactionsAllViewMode,
+                child: SegmentedButton<TransactionView>(
+                  segments: [
+                    ButtonSegment(
+                        value: TransactionView.list,
+                        label: Text(l10n.expensesTransactionsAllListView)),
+                    ButtonSegment(
+                        value: TransactionView.calendar,
+                        label: Text(l10n.expensesTransactionsAllCalendarView)),
+                  ],
+                  selected: {view},
+                  onSelectionChanged: (s) => onViewChanged(s.first),
+                ),
               ),
             ],
           ),
