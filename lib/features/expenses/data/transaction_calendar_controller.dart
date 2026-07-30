@@ -84,9 +84,11 @@ class TransactionCalendarController
         );
         days[d] = list;
       });
+      if (!mounted) return;
       state = state.copyWith(days: days, loading: false);
     } catch (error, st) {
       printError(error, st, '[TransactionCalendarController] loadMonth failed');
+      if (!mounted) return;
       state = state.copyWith(loading: false, error: error);
     }
   }

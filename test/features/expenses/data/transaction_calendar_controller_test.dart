@@ -43,10 +43,19 @@ void main() {
   });
 
   test('error path keeps previous days and sets error', () async {
+    var callCount = 0;
     when(() => repo.fetchTransactionCalendar(
           query: any(named: 'query'),
           cancelToken: any(named: 'cancelToken'),
-        )).thenThrow(Exception('boom'));
+        )).thenAnswer((_) async {
+      callCount += 1;
+      if (callCount == 1) {
+        return CalendarOut(days: {
+          '2026-01-15': [_tx('tx1')],
+        });
+      }
+      throw Exception('boom');
+    });
     final container = ProviderContainer(overrides: [
       expensesRepositoryProvider.overrideWithValue(repo),
     ]);
@@ -54,8 +63,12 @@ void main() {
     final notifier =
         container.read(transactionCalendarControllerProvider(null).notifier);
     await notifier.loadMonth(2026, 1);
+    final beforeError = container.read(transactionCalendarControllerProvider(null));
+    expect(beforeError.days[DateTime(2026, 1, 15)], hasLength(1));
+    await notifier.loadMonth(2026, 2);
     final state = container.read(transactionCalendarControllerProvider(null));
     expect(state.error, isNotNull);
-    expect(state.days, isEmpty);
+    expect(state.days[DateTime(2026, 1, 15)], hasLength(1),
+        reason: 'previous days preserved across error');
   });
 }
