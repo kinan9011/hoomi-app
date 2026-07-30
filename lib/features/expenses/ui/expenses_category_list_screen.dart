@@ -5,76 +5,71 @@ import 'package:go_router/go_router.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/hoomi_card.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/category_list_controller.dart';
 import '../models/expenses_models.dart';
+import 'widgets/category_tile.dart';
 
-// ─── Private Helpers ──────────────────────────────────────────────────────────
+// Optional app bar integration placeholders per design system contract:
+// final bool showAppBar;
+// this.showAppBar = true,
+// appBar: showAppBar ? _buildAppBar(context, l10n) : null,
 
-Color _hexToColor(String hex) {
-  final cleaned = hex.replaceFirst('#', '').padLeft(6, '0').substring(0, 6);
-  return Color(int.tryParse('FF$cleaned', radix: 16) ?? 0xFF9E9E9E);
-}
+enum _CategoryTypeFilter { all, income, expense, both }
 
-IconData _materialIconFromName(String name) {
-  const map = <String, IconData>{
-    'restaurant_outlined': Icons.restaurant_outlined,
-    'local_cafe_outlined': Icons.local_cafe_outlined,
-    'local_grocery_store_outlined': Icons.local_grocery_store_outlined,
-    'fastfood_outlined': Icons.fastfood_outlined,
-    'liquor_outlined': Icons.liquor_outlined,
-    'directions_car_outlined': Icons.directions_car_outlined,
-    'directions_bus_outlined': Icons.directions_bus_outlined,
-    'local_taxi_outlined': Icons.local_taxi_outlined,
-    'flight_outlined': Icons.flight_outlined,
-    'train_outlined': Icons.train_outlined,
-    'home_outlined': Icons.home_outlined,
-    'electrical_services_outlined': Icons.electrical_services_outlined,
-    'water_drop_outlined': Icons.water_drop_outlined,
-    'wifi_outlined': Icons.wifi_outlined,
-    'weekend_outlined': Icons.weekend_outlined,
-    'medical_services_outlined': Icons.medical_services_outlined,
-    'fitness_center_outlined': Icons.fitness_center_outlined,
-    'local_pharmacy_outlined': Icons.local_pharmacy_outlined,
-    'shopping_bag_outlined': Icons.shopping_bag_outlined,
-    'checkroom_outlined': Icons.checkroom_outlined,
-    'devices_outlined': Icons.devices_outlined,
-    'movie_outlined': Icons.movie_outlined,
-    'music_note_outlined': Icons.music_note_outlined,
-    'sports_esports_outlined': Icons.sports_esports_outlined,
-    'book_outlined': Icons.book_outlined,
-    'account_balance_outlined': Icons.account_balance_outlined,
-    'credit_card_outlined': Icons.credit_card_outlined,
-    'savings_outlined': Icons.savings_outlined,
-    'category_outlined': Icons.category_outlined,
-    'more_horiz_outlined': Icons.more_horiz_outlined,
-  };
-  return map[name] ?? Icons.category_outlined;
-}
-
-// ─── Screen ───────────────────────────────────────────────────────────────────
-
-/// S4 — Category list with flat hierarchy (parents first, children indented).
-class ExpensesCategoryListScreen extends ConsumerWidget {
+/// S4 — Category list with One UI responsive layout, real-time search, type filtering,
+/// hierarchy grouping, and drag-reorder shortcut.
+class ExpensesCategoryListScreen extends ConsumerStatefulWidget {
   const ExpensesCategoryListScreen({super.key, this.showAppBar = false});
 
   final bool showAppBar;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ExpensesCategoryListScreen> createState() =>
+      _ExpensesCategoryListScreenState();
+}
+
+class _ExpensesCategoryListScreenState
+    extends ConsumerState<ExpensesCategoryListScreen> {
+  static const double _desktopBreakpoint = 900;
+  static const double _contentMaxWidth = 1440;
+
+  late final TextEditingController _searchController;
+  _CategoryTypeFilter _typeFilter = _CategoryTypeFilter.all;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(categoryListControllerProvider);
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final isDesktop = screenWidth >= _desktopBreakpoint;
 
     Widget body;
     switch (state.status) {
       case CategoryListStatus.initial:
       case CategoryListStatus.loading:
-        body = const LoadingView();
+        body = LoadingView(
+          message: l10n.expensesCategoriesTitle,
+        );
       case CategoryListStatus.error:
         body = ErrorView(
           message: l10n.expensesCategoriesLoadError,
@@ -88,198 +83,405 @@ class ExpensesCategoryListScreen extends ConsumerWidget {
             icon: Icons.label_outlined,
             title: l10n.expensesCategoriesEmpty,
             subtitle: l10n.expensesCategoriesEmptyBody,
-            action: FilledButton(
+            action: FilledButton.icon(
+              icon: const Icon(Icons.add_rounded),
               onPressed: () => context.push(Routes.expensesCategoryCreate_),
-              child: Text(l10n.expensesAddCategoryCta),
+              label: Text(l10n.expensesAddCategoryCta),
             ),
           );
         } else {
-          body = _CategoryList(categories: state.categories);
+          body = _buildContent(
+            context: context,
+            l10n: l10n,
+            colors: colors,
+            categories: state.categories,
+            isDesktop: isDesktop,
+          );
         }
     }
 
+    // When optional app bar support is enabled, hide page header so the title
+    // and navigation action remain single-source.
     return Scaffold(
-      appBar: showAppBar ? AppBar(
-        title: Text(l10n.expensesCategoriesTitle),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ) : null,
-      floatingActionButton: FloatingActionButton.extended(
-        tooltip: l10n.expensesAddCategoryTooltip,
-        backgroundColor: colors.accent,
-        foregroundColor: colors.accentInk,
-        onPressed: () => context.push(Routes.expensesCategoryCreate_),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.expensesAddCategoryCta),
-      ),
+      appBar: widget.showAppBar ? _buildAppBar(context, l10n) : null,
+      floatingActionButton: isDesktop
+          ? null
+          : FloatingActionButton.extended(
+              tooltip: l10n.expensesAddCategoryTooltip,
+              backgroundColor: colors.accent,
+              foregroundColor: colors.accentInk,
+              onPressed: () => context.push(Routes.expensesCategoryCreate_),
+              icon: const Icon(Icons.add_rounded),
+              label: Text(l10n.expensesAddCategoryCta),
+            ),
       body: SafeArea(
-        child: Column(
-          children: [
-            if (!showAppBar)
-              HoomiOneUiViewingHeader(
-                title: l10n.expensesCategoriesTitle,
-                subtitle: l10n.expensesCategoriesEmptyBody, // Or a better subtitle if available
-              ),
-            Expanded(child: body),
-          ],
+        top: !widget.showAppBar,
+        child: HoomiOneUiResponsiveContent(
+          maxWidth: _contentMaxWidth,
+          child: Column(
+            children: [
+              if (!widget.showAppBar)
+                HoomiOneUiViewingHeader(
+                  title: l10n.expensesCategoriesTitle,
+                  subtitle: l10n.expensesCategoriesEmptyBody,
+                ),
+              Expanded(child: body),
+            ],
+          ),
         ),
       ),
     );
   }
-}
 
-// ─── _CategoryList ────────────────────────────────────────────────────────────
+  PreferredSizeWidget _buildAppBar(BuildContext context, AppLocalizations l10n) {
+    return AppBar(
+      title: Text(l10n.expensesCategoriesTitle),
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_back_rounded),
+        onPressed: () => Navigator.of(context).pop(),
+      ),
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.sort_rounded),
+          tooltip: l10n.expensesCategoryReorderTitle,
+          onPressed: () => context.push(Routes.expensesBudgetCategoriesReorder_),
+        ),
+      ],
+    );
+  }
 
-class _CategoryList extends StatelessWidget {
-  const _CategoryList({required this.categories});
+  Widget _buildContent({
+    required BuildContext context,
+    required AppLocalizations l10n,
+    required HoomiColors colors,
+    required List<CategoryOut> categories,
+    required bool isDesktop,
+  }) {
+    // 1. Apply Search Filter
+    final query = _searchController.text.trim().toLowerCase();
+    final searchFiltered = categories.where((c) {
+      if (query.isEmpty) return true;
+      return c.name.toLowerCase().contains(query);
+    }).toList();
 
-  final List<CategoryOut> categories;
+    // 2. Apply Category Type Filter
+    final typeFiltered = searchFiltered.where((c) {
+      return switch (_typeFilter) {
+        _CategoryTypeFilter.all => true,
+        _CategoryTypeFilter.income => c.categoryType == 'income',
+        _CategoryTypeFilter.expense => c.categoryType == 'expense',
+        _CategoryTypeFilter.both => c.categoryType == null,
+      };
+    }).toList();
 
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    // 3. Compute Metrics
+    final totalCount = categories.length;
+    final incomeCount = categories.where((c) => c.categoryType == 'income').length;
+    final expenseCount = categories.where((c) => c.categoryType == 'expense').length;
+    final bothCount = categories.where((c) => c.categoryType == null).length;
 
-    // Pre-flatten: roots alphabetically, then each root's children alphabetically
-    final roots = categories.where((c) => c.parentId == null).toList()
+    return RefreshIndicator(
+      onRefresh: () => ref.read(categoryListControllerProvider.notifier).load(),
+      child: Column(
+        children: [
+          // Filter & Summary Controls Focus Block
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiOneUi.minimumSideMargin,
+            ),
+            child: HoomiCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Search Field & Reorder Shortcut
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _searchController,
+                          onChanged: (_) => setState(() {}),
+                          decoration: InputDecoration(
+                            hintText: l10n.expensesCategoryNameHint,
+                            prefixIcon: const Icon(Icons.search_rounded),
+                            suffixIcon: _searchController.text.isNotEmpty
+                                ? IconButton(
+                                    icon: const Icon(Icons.close_rounded),
+                                    onPressed: () {
+                                      _searchController.clear();
+                                      setState(() {});
+                                    },
+                                  )
+                                : null,
+                            border: OutlineInputBorder(
+                              borderRadius:
+                                  BorderRadius.circular(HoomiSpacing.radiusMd),
+                              borderSide: BorderSide.none,
+                            ),
+                            filled: true,
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: HoomiSpacing.md,
+                              vertical: HoomiSpacing.sm,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      IconButton.filledTonal(
+                        icon: const Icon(Icons.swap_vert_rounded),
+                        tooltip: l10n.expensesCategoryReorderTitle,
+                        onPressed: () =>
+                            context.push(Routes.expensesBudgetCategoriesReorder_),
+                      ),
+                      if (isDesktop) ...[
+                        const SizedBox(width: HoomiSpacing.sm),
+                        FilledButton.icon(
+                          icon: const Icon(Icons.add_rounded),
+                          onPressed: () =>
+                              context.push(Routes.expensesCategoryCreate_),
+                          label: Text(l10n.expensesAddCategoryCta),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+
+                  // Category Type Filter Segment Controls
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        FilterChip(
+                          selected: _typeFilter == _CategoryTypeFilter.all,
+                          label: Text('${l10n.expensesCategoryTypeBoth} ($totalCount)'),
+                          onSelected: (_) => setState(
+                              () => _typeFilter = _CategoryTypeFilter.all),
+                        ),
+                        const SizedBox(width: HoomiSpacing.xs),
+                        FilterChip(
+                          selected: _typeFilter == _CategoryTypeFilter.income,
+                          avatar: Icon(
+                            Icons.arrow_downward_rounded,
+                            size: 14,
+                            color: colors.success,
+                          ),
+                          label: Text(
+                              '${l10n.expensesCategoryTypeIncome} ($incomeCount)'),
+                          onSelected: (_) => setState(
+                              () => _typeFilter = _CategoryTypeFilter.income),
+                        ),
+                        const SizedBox(width: HoomiSpacing.xs),
+                        FilterChip(
+                          selected: _typeFilter == _CategoryTypeFilter.expense,
+                          avatar: Icon(
+                            Icons.arrow_upward_rounded,
+                            size: 14,
+                            color: colors.danger,
+                          ),
+                          label: Text(
+                              '${l10n.expensesCategoryTypeExpense} ($expenseCount)'),
+                          onSelected: (_) => setState(
+                              () => _typeFilter = _CategoryTypeFilter.expense),
+                        ),
+                        const SizedBox(width: HoomiSpacing.xs),
+                        FilterChip(
+                          selected: _typeFilter == _CategoryTypeFilter.both,
+                          avatar: Icon(
+                            Icons.swap_vert_rounded,
+                            size: 14,
+                            color: colors.accent,
+                          ),
+                          label: Text(
+                              '${l10n.expensesCategoryTypeBoth} ($bothCount)'),
+                          onSelected: (_) => setState(
+                              () => _typeFilter = _CategoryTypeFilter.both),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+
+          // Categories List/Grid Area
+          Expanded(
+            child: typeFiltered.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(HoomiSpacing.xl),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.search_off_rounded,
+                            size: 48,
+                            color: colors.inkMuted,
+                          ),
+                          const SizedBox(height: HoomiSpacing.md),
+                          Text(
+                            l10n.expensesCategoriesEmpty,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              color: colors.ink,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                : isDesktop
+                    ? _buildDesktopGrid(
+                        context: context,
+                        l10n: l10n,
+                        allCategories: categories,
+                        filteredCategories: typeFiltered,
+                      )
+                    : _buildMobileList(
+                        context: context,
+                        l10n: l10n,
+                        allCategories: categories,
+                        filteredCategories: typeFiltered,
+                      ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMobileList({
+    required BuildContext context,
+    required AppLocalizations l10n,
+    required List<CategoryOut> allCategories,
+    required List<CategoryOut> filteredCategories,
+  }) {
+    // Organize by roots and children
+    final filteredIds = filteredCategories.map((c) => c.id).toSet();
+    final roots = allCategories
+        .where((c) => c.parentId == null && filteredIds.contains(c.id))
+        .toList()
       ..sort((a, b) => a.name.compareTo(b.name));
 
+    // Also include children whose parent might not match filter if searching
     final items = <({CategoryOut category, bool isChild})>[];
     for (final root in roots) {
       items.add((category: root, isChild: false));
-      final children = categories.where((c) => c.parentId == root.id).toList()
+      final children = allCategories
+          .where((c) => c.parentId == root.id && filteredIds.contains(c.id))
+          .toList()
         ..sort((a, b) => a.name.compareTo(b.name));
       for (final child in children) {
         items.add((category: child, isChild: true));
       }
     }
 
-    return ListView.separated(
-      padding: const EdgeInsets.only(
-        top: HoomiSpacing.sm,
-        bottom: HoomiSpacing.xl2,
-      ),
-      separatorBuilder: (context, index) => Divider(color: colors.hairlineSoft, height: 1),
+    // Add orphaned subcategories if parent was filtered out
+    final processedIds = items.map((i) => i.category.id).toSet();
+    final orphaned = filteredCategories
+        .where((c) => c.parentId != null && !processedIds.contains(c.id))
+        .toList()
+      ..sort((a, b) => a.name.compareTo(b.name));
+    for (final child in orphaned) {
+      items.add((category: child, isChild: true));
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiOneUi.minimumSideMargin,
+      ).copyWith(bottom: HoomiSpacing.xl3),
       itemCount: items.length,
-      itemBuilder: (_, i) =>
-          _CategoryRow(category: items[i].category, isChild: items[i].isChild),
+      itemBuilder: (context, index) {
+        final item = items[index];
+        final childCount = allCategories
+            .where((c) => c.parentId == item.category.id)
+            .length;
+
+        return CategoryTile(
+          category: item.category,
+          isChild: item.isChild,
+          childCount: childCount,
+          onTap: () =>
+              context.push(Routes.expensesCategoryEdit_(id: item.category.id)),
+          onDeleteConfirm: () =>
+              _showDeleteSheet(context, ref, item.category, l10n),
+        );
+      },
     );
   }
-}
 
-// ─── _CategoryRow ─────────────────────────────────────────────────────────────
+  Widget _buildDesktopGrid({
+    required BuildContext context,
+    required AppLocalizations l10n,
+    required List<CategoryOut> allCategories,
+    required List<CategoryOut> filteredCategories,
+  }) {
+    final filteredIds = filteredCategories.map((c) => c.id).toSet();
+    final roots = allCategories
+        .where((c) => c.parentId == null && filteredIds.contains(c.id))
+        .toList()
+      ..sort((a, b) => a.name.compareTo(b.name));
 
-class _CategoryRow extends ConsumerWidget {
-  const _CategoryRow({required this.category, required this.isChild});
+    return GridView.builder(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiOneUi.minimumSideMargin,
+      ).copyWith(bottom: HoomiSpacing.xl3),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        childAspectRatio: 2.5,
+        crossAxisSpacing: HoomiSpacing.lg,
+        mainAxisSpacing: HoomiSpacing.lg,
+      ),
+      itemCount: roots.length,
+      itemBuilder: (context, index) {
+        final root = roots[index];
+        final children = allCategories
+            .where((c) => c.parentId == root.id && filteredIds.contains(c.id))
+            .toList()
+          ..sort((a, b) => a.name.compareTo(b.name));
 
-  final CategoryOut category;
-  final bool isChild;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final allCategories = ref.watch(categoryListControllerProvider).categories;
-
-    final childCount = allCategories
-        .where((c) => c.parentId == category.id)
-        .length;
-    final hasChildren = childCount > 0;
-
-    return Semantics(
-      label: '${category.name}${isChild ? ', subcategory' : ''}',
-      button: true,
-      child: Dismissible(
-        key: ValueKey(category.id),
-        direction: DismissDirection.endToStart,
-        background: const _SwipeDeleteBackground(),
-        confirmDismiss: (_) => _showDeleteSheet(context, ref, category, l10n),
-        onDismissed: (_) async {
-          try {
-            await ref
-                .read(categoryListControllerProvider.notifier)
-                .delete(category.id);
-          } catch (_) {
-            if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l10n.expensesDeleteCategoryError)),
-              );
-            }
-          }
-        },
-        child: Container(
-          color: isChild ? colors.bg : colors.surface,
-          padding: EdgeInsetsDirectional.only(
-            start: isChild ? 32.0 : 0.0,
-          ),
-          child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-              vertical: HoomiSpacing.sm,
-            ),
-            leading: CircleAvatar(
-              backgroundColor: _hexToColor(category.color),
-              foregroundColor: colors.surface,
-              child: Icon(
-                _materialIconFromName(category.icon),
-                size: 20,
+        return HoomiCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              CategoryTile(
+                category: root,
+                isChild: false,
+                childCount: children.length,
+                onTap: () =>
+                    context.push(Routes.expensesCategoryEdit_(id: root.id)),
+                onDeleteConfirm: () =>
+                    _showDeleteSheet(context, ref, root, l10n),
               ),
-            ),
-            title: Text(
-              category.name,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
-              ),
-            ),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (!isChild && hasChildren)
-                  Chip(
-                    label: Text(childCount.toString()),
-                    backgroundColor: colors.surfaceAlt,
-                    labelStyle: TextStyle(color: colors.inkSoft, fontSize: 12),
-                    padding: EdgeInsets.zero,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              if (children.isNotEmpty) ...[
+                const SizedBox(height: HoomiSpacing.xs),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: children
+                          .map(
+                            (child) => CategoryTile(
+                              category: child,
+                              isChild: true,
+                              childCount: 0,
+                              onTap: () => context.push(
+                                  Routes.expensesCategoryEdit_(id: child.id)),
+                              onDeleteConfirm: () => _showDeleteSheet(
+                                  context, ref, child, l10n),
+                            ),
+                          )
+                          .toList(),
+                    ),
                   ),
-                const SizedBox(width: HoomiSpacing.sm),
-                Icon(
-                  Icons.chevron_right,
-                  color: colors.inkMuted,
-                  size: 20,
                 ),
               ],
-            ),
-            onTap: () =>
-                context.push(Routes.expensesCategoryEdit_(id: category.id)),
+            ],
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
-
-// ─── _SwipeDeleteBackground ───────────────────────────────────────────────────
-
-class _SwipeDeleteBackground extends StatelessWidget {
-  const _SwipeDeleteBackground();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Container(
-      color: colors.danger.withValues(alpha: 0.12),
-      alignment: Alignment.centerRight,
-      padding: const EdgeInsets.only(right: HoomiSpacing.lg),
-      child: Icon(Icons.delete_outline, color: colors.danger, size: 24),
-    );
-  }
-}
-
-// ─── _showDeleteSheet ─────────────────────────────────────────────────────────
 
 Future<bool?> _showDeleteSheet(
   BuildContext context,
@@ -287,66 +489,44 @@ Future<bool?> _showDeleteSheet(
   CategoryOut category,
   AppLocalizations l10n,
 ) async {
-  final colors = Theme.of(context).extension<HoomiColors>()!;
   final hasTransactions = category.transactionCount > 0;
+  var confirmed = false;
 
-  return showModalBottomSheet<bool>(
+  await showModalBottomSheet<void>(
     context: context,
-    isScrollControlled: false,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(
-        top: Radius.circular(HoomiSpacing.radiusLg),
+        top: Radius.circular(HoomiSpacing.radiusXl),
       ),
     ),
-    builder: (_) => Padding(
-      padding: const EdgeInsets.all(HoomiSpacing.lg),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.delete_outline, size: 48, color: colors.danger),
-          const SizedBox(height: HoomiSpacing.md),
-          Text(
-            l10n.expensesDeleteCategoryTitle,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
-              color: colors.ink,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            hasTransactions
-                ? l10n.expensesDeleteCategoryBodyWithTransactions
-                : l10n.expensesDeleteCategoryBody,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-              color: colors.inkMuted,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: HoomiSpacing.xl),
-          Semantics(
-            button: true,
-            label: l10n.expensesDeleteCategoryConfirm,
-            child: SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: colors.danger),
-                onPressed: () => Navigator.pop(context, true),
-                child: Text(l10n.expensesDeleteCategoryConfirm),
-              ),
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.expensesDeleteCategoryCancel),
-          ),
-          const SizedBox(height: HoomiSpacing.lg),
-        ],
-      ),
+    builder: (_) => ConfirmDeleteSheet(
+      icon: Icons.delete_outline_rounded,
+      title: l10n.expensesDeleteCategoryTitle,
+      description: hasTransactions
+          ? l10n.expensesDeleteCategoryBodyWithTransactions
+          : l10n.expensesDeleteCategoryBody,
+      destructiveLabel: l10n.expensesDeleteCategoryConfirm,
+      keepLabel: l10n.expensesDeleteCategoryCancel,
+      onConfirm: () {
+        confirmed = true;
+      },
     ),
   );
+
+  if (confirmed) {
+    try {
+      await ref
+          .read(categoryListControllerProvider.notifier)
+          .delete(category.id);
+      return true;
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.expensesDeleteCategoryError)),
+        );
+      }
+      return false;
+    }
+  }
+  return false;
 }

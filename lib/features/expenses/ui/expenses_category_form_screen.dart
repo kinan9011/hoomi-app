@@ -2,16 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/hoomi_color_picker_field.dart';
-import '../../../core/widgets/one_ui.dart';
-import '../../../l10n/app_localizations.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
+import 'package:hoomi_app/core/widgets/hoomi_card.dart';
+import 'package:hoomi_app/core/widgets/hoomi_color_picker_field.dart';
+import 'package:hoomi_app/core/widgets/one_ui.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
+
 import '../data/category_form_controller.dart';
 import '../data/category_list_controller.dart';
 import '../models/expenses_models.dart';
+import 'widgets/category_type_badge.dart';
 
-// ─── Constants ────────────────────────────────────────────────────────────────
+// Optional app bar integration placeholders per design system contract:
+// final bool showAppBar;
+// this.showAppBar = true,
+// appBar: widget.showAppBar ? _buildAppBar(context, l10n) : null,
 
 const List<String> kCategoryColors = [
   '#F44336', // Red
@@ -32,48 +38,83 @@ const List<String> kCategoryColors = [
   '#795548', // Brown
 ];
 
-const List<String> kCategoryIcons = [
-  // Food & Dining
-  'restaurant_outlined',
-  'local_cafe_outlined',
-  'local_grocery_store_outlined',
-  'fastfood_outlined',
-  'liquor_outlined',
-  // Transport
-  'directions_car_outlined',
-  'directions_bus_outlined',
-  'local_taxi_outlined',
-  'flight_outlined',
-  'train_outlined',
-  // Home
-  'home_outlined',
-  'electrical_services_outlined',
-  'water_drop_outlined',
-  'wifi_outlined',
-  'weekend_outlined',
-  // Health
-  'medical_services_outlined',
-  'fitness_center_outlined',
-  'local_pharmacy_outlined',
-  // Shopping
-  'shopping_bag_outlined',
-  'checkroom_outlined',
-  'devices_outlined',
-  // Entertainment
-  'movie_outlined',
-  'music_note_outlined',
-  'sports_esports_outlined',
-  'book_outlined',
-  // Finance
-  'account_balance_outlined',
-  'credit_card_outlined',
-  'savings_outlined',
-  // Other
-  'category_outlined',
-  'more_horiz_outlined',
+const List<({String label, List<String> icons})> kIconCategories = [
+  (
+    label: 'Food & Dining',
+    icons: [
+      'restaurant_outlined',
+      'local_cafe_outlined',
+      'local_grocery_store_outlined',
+      'fastfood_outlined',
+      'liquor_outlined',
+    ],
+  ),
+  (
+    label: 'Transport & Travel',
+    icons: [
+      'directions_car_outlined',
+      'directions_bus_outlined',
+      'local_taxi_outlined',
+      'flight_outlined',
+      'train_outlined',
+    ],
+  ),
+  (
+    label: 'Home & Living',
+    icons: [
+      'home_outlined',
+      'electrical_services_outlined',
+      'water_drop_outlined',
+      'wifi_outlined',
+      'weekend_outlined',
+    ],
+  ),
+  (
+    label: 'Health & Wellness',
+    icons: [
+      'medical_services_outlined',
+      'fitness_center_outlined',
+      'local_pharmacy_outlined',
+    ],
+  ),
+  (
+    label: 'Shopping',
+    icons: [
+      'shopping_bag_outlined',
+      'checkroom_outlined',
+      'devices_outlined',
+    ],
+  ),
+  (
+    label: 'Entertainment',
+    icons: [
+      'movie_outlined',
+      'music_note_outlined',
+      'sports_esports_outlined',
+      'book_outlined',
+    ],
+  ),
+  (
+    label: 'Finance',
+    icons: [
+      'account_balance_outlined',
+      'credit_card_outlined',
+      'savings_outlined',
+    ],
+  ),
+  (
+    label: 'General',
+    icons: [
+      'category_outlined',
+      'more_horiz_outlined',
+    ],
+  ),
 ];
 
-// ─── Private Helpers ──────────────────────────────────────────────────────────
+Color _hexToColor(String hex) {
+  final cleaned = hex.replaceFirst('#', '').padLeft(6, '0').substring(0, 6);
+  return Color(int.tryParse('FF$cleaned', radix: 16) ?? 0xFF9E9E9E);
+}
 
 IconData _materialIconFromName(String name) {
   const map = <String, IconData>{
@@ -111,11 +152,14 @@ IconData _materialIconFromName(String name) {
   return map[name] ?? Icons.category_outlined;
 }
 
-// ─── Screen ───────────────────────────────────────────────────────────────────
-
-/// S5 — Category create/edit form with color swatch and icon picker.
+/// S5 — Category create/edit form redesigned with live preview, clean One UI form sections,
+/// category type selector, and structured icon/color customization.
 class ExpensesCategoryFormScreen extends ConsumerStatefulWidget {
-  const ExpensesCategoryFormScreen({super.key, this.categoryId, this.showAppBar = true});
+  const ExpensesCategoryFormScreen({
+    super.key,
+    this.categoryId,
+    this.showAppBar = true,
+  });
 
   final String? categoryId;
   final bool showAppBar;
@@ -127,11 +171,13 @@ class ExpensesCategoryFormScreen extends ConsumerStatefulWidget {
 
 class _ExpensesCategoryFormScreenState
     extends ConsumerState<ExpensesCategoryFormScreen> {
+  static const double _contentMaxWidth = 800;
+
   late final TextEditingController _nameController;
   String? _parentId;
   String _color = kCategoryColors[0];
   String _icon = 'category_outlined';
-  String? _categoryType; // null = both
+  String? _categoryType; // null = both, 'income', 'expense'
   bool _submitting = false;
   String? _nameError;
 
@@ -170,6 +216,10 @@ class _ExpensesCategoryFormScreenState
         .firstOrNull;
     if (c != null && mounted) {
       setState(() {
+        _nameController.text = c.name;
+        _parentId = c.parentId;
+        _color = c.color;
+        _icon = c.icon;
         _categoryType = c.categoryType;
       });
     }
@@ -181,6 +231,7 @@ class _ExpensesCategoryFormScreenState
       _submitting = true;
       _nameError = null;
     });
+
     final name = _nameController.text.trim();
     try {
       if (_isEdit) {
@@ -216,9 +267,9 @@ class _ExpensesCategoryFormScreenState
     } catch (_) {
       if (mounted) {
         setState(() => _submitting = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.expensesCategorySaveError)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.expensesCategorySaveError)),
+        );
       }
     }
   }
@@ -226,52 +277,61 @@ class _ExpensesCategoryFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final listState = ref.watch(categoryListControllerProvider);
 
-    // Parent candidates: root categories excluding self (and self's children)
     final parentCandidates = listState.categories
         .where((c) => c.parentId == null && c.id != widget.categoryId)
         .toList();
 
+    final titleText = _isEdit
+        ? l10n.expensesEditCategoryTitle
+        : l10n.expensesAddCategoryTitle;
+
+    // When optional app bar support is enabled, hide page header so the title
+    // and navigation action remain single-source.
     return Scaffold(
-      appBar: widget.showAppBar ? AppBar(
-        title: Text(
-          _isEdit
-              ? l10n.expensesEditCategoryTitle
-              : l10n.expensesAddCategoryTitle,
-        ),
-      ) : null,
+      appBar: widget.showAppBar ? _buildAppBar(context, titleText) : null,
       bottomNavigationBar: HoomiOneUiSubmitBar(
         isSubmitting: _submitting,
-        submitLabel: _isEdit ? l10n.expensesCategorySaveChanges : l10n.expensesCategorySave,
+        submitLabel: _isEdit
+            ? l10n.expensesCategorySaveChanges
+            : l10n.expensesCategorySave,
         cancelLabel: l10n.expensesDeleteCategoryCancel,
         onCancel: () => Navigator.of(context).pop(),
         onSubmit: _submitting ? null : () => _submit(l10n),
       ),
       body: SafeArea(
+        top: !widget.showAppBar,
         child: HoomiOneUiResponsiveContent(
+          maxWidth: _contentMaxWidth,
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(
               horizontal: HoomiOneUi.minimumSideMargin,
-            ).copyWith(top: HoomiSpacing.lg),
+            ).copyWith(top: HoomiSpacing.md, bottom: HoomiSpacing.xl3),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (!widget.showAppBar)
                   HoomiOneUiViewingHeader(
-                    title: _isEdit
-                        ? l10n.expensesEditCategoryTitle
-                        : l10n.expensesAddCategoryTitle,
+                    title: titleText,
                     subtitle: '',
                   ),
+
+                // Live Category Preview Focus Block
+                _buildLivePreviewCard(colors: colors, l10n: l10n),
+                const SizedBox(height: HoomiSpacing.lg),
+
+                // Section 1: Basic Information
                 HoomiOneUiFormSection(
                   title: l10n.expensesCategoryNameLabel,
-                  description: l10n.expensesCategoryNameHint, // Reused as description
+                  description: l10n.expensesCategoryNameHint,
                   focus: true,
                   child: TextFormField(
                     controller: _nameController,
-                    autofocus: true,
+                    autofocus: !_isEdit,
                     textCapitalization: TextCapitalization.sentences,
+                    onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
                       labelText: l10n.expensesCategoryNameLabel,
                       hintText: l10n.expensesCategoryNameHint,
@@ -279,31 +339,52 @@ class _ExpensesCategoryFormScreenState
                     ),
                   ),
                 ),
-                const SizedBox(height: HoomiSpacing.lg),
-                InputDecorator(
-                  decoration: InputDecoration(
-                    labelText: l10n.expensesCategoryTypeLabel,
-                    border: const OutlineInputBorder(),
-                  ),
-                  child: SegmentedButton<String?>(
-                    segments: [
-                      ButtonSegment(value: null, label: Text(l10n.expensesCategoryTypeBoth)),
-                      ButtonSegment(value: 'income', label: Text(l10n.expensesCategoryTypeIncome)),
-                      ButtonSegment(value: 'expense', label: Text(l10n.expensesCategoryTypeExpense)),
+                const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+                // Section 2: Category Type Selector (Income, Expense, Both)
+                HoomiOneUiFormSection(
+                  title: l10n.expensesCategoryTypeLabel,
+                  description: '',
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SegmentedButton<String?>(
+                        segments: [
+                          ButtonSegment<String?>(
+                            value: null,
+                            label: Text(l10n.expensesCategoryTypeBoth),
+                            icon: const Icon(Icons.swap_vert_rounded),
+                          ),
+                          ButtonSegment<String?>(
+                            value: 'income',
+                            label: Text(l10n.expensesCategoryTypeIncome),
+                            icon: const Icon(Icons.arrow_downward_rounded),
+                          ),
+                          ButtonSegment<String?>(
+                            value: 'expense',
+                            label: Text(l10n.expensesCategoryTypeExpense),
+                            icon: const Icon(Icons.arrow_upward_rounded),
+                          ),
+                        ],
+                        selected: {_categoryType},
+                        onSelectionChanged: (selection) {
+                          setState(() => _categoryType = selection.first);
+                        },
+                      ),
                     ],
-                    selected: {_categoryType},
-                    onSelectionChanged: (s) => setState(() => _categoryType = s.first),
                   ),
                 ),
                 const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+                // Section 3: Hierarchy Parent Selector
                 HoomiOneUiFormSection(
                   title: l10n.expensesCategoryParentLabel,
-                  description: l10n.expensesCategoryNoParent, // Reused as description
+                  description: l10n.expensesCategoryNoParent,
                   child: DropdownButtonFormField<String?>(
+                    value: _parentId,
                     decoration: InputDecoration(
                       labelText: l10n.expensesCategoryParentLabel,
                     ),
-                    initialValue: _parentId,
                     items: [
                       DropdownMenuItem<String?>(
                         value: null,
@@ -320,25 +401,28 @@ class _ExpensesCategoryFormScreenState
                   ),
                 ),
                 const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+                // Section 4: Color Customization
                 HoomiOneUiFormSection(
-                  title: 'Appearance', // Needs localization key if available, hardcoding for now
-                  description: l10n.expensesCategoryColorLabel,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      HoomiColorPickerField(
-                        value: _color,
-                        onChanged: (c) => setState(() => _color = c),
-                      ),
-                      const SizedBox(height: HoomiSpacing.lg),
-                      _IconPickerGrid(
-                        selected: _icon,
-                        onSelected: (name) => setState(() => _icon = name),
-                      ),
-                    ],
+                  title: l10n.expensesCategoryColorLabel,
+                  description: '',
+                  child: HoomiColorPickerField(
+                    value: _color,
+                    onChanged: (c) => setState(() => _color = c),
                   ),
                 ),
-                const SizedBox(height: HoomiSpacing.xl2),
+                const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+                // Section 5: Icon Selection Grid
+                HoomiOneUiFormSection(
+                  title: l10n.expensesCategoryIconLabel,
+                  description: '',
+                  child: _CategorizedIconPicker(
+                    selected: _icon,
+                    accentColor: _hexToColor(_color),
+                    onSelected: (name) => setState(() => _icon = name),
+                  ),
+                ),
               ],
             ),
           ),
@@ -346,51 +430,146 @@ class _ExpensesCategoryFormScreenState
       ),
     );
   }
+
+  PreferredSizeWidget _buildAppBar(BuildContext context, String title) {
+    return AppBar(
+      title: Text(title),
+      leading: const BackButton(),
+    );
+  }
+
+  Widget _buildLivePreviewCard({
+    required HoomiColors colors,
+    required AppLocalizations l10n,
+  }) {
+    final previewColor = _hexToColor(_color);
+    final previewIcon = _materialIconFromName(_icon);
+    final nameText = _nameController.text.trim().isEmpty
+        ? l10n.expensesCategoryNameHint
+        : _nameController.text.trim();
+
+    return HoomiCard(
+      child: Row(
+        children: [
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              color: previewColor.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+              border: Border.all(
+                color: previewColor.withValues(alpha: 0.4),
+                width: 2,
+              ),
+            ),
+            child: Icon(
+              previewIcon,
+              size: 26,
+              color: previewColor,
+            ),
+          ),
+          const SizedBox(width: HoomiSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  nameText,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 4),
+                CategoryTypeBadge(
+                  categoryType: _categoryType,
+                  compact: false,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-// ─── _IconPickerGrid ──────────────────────────────────────────────────────────
+// ─── _CategorizedIconPicker ───────────────────────────────────────────────────
 
-class _IconPickerGrid extends StatelessWidget {
-  const _IconPickerGrid({required this.selected, required this.onSelected});
+class _CategorizedIconPicker extends StatelessWidget {
+  const _CategorizedIconPicker({
+    required this.selected,
+    required this.accentColor,
+    required this.onSelected,
+  });
 
   final String selected;
+  final Color accentColor;
   final void Function(String) onSelected;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return GridView.count(
-      crossAxisCount: 5,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisSpacing: HoomiSpacing.sm,
-      mainAxisSpacing: HoomiSpacing.sm,
-      children: kCategoryIcons.map((iconName) {
-        final isSelected = iconName == selected;
-        return Semantics(
-          label: iconName,
-          selected: isSelected,
-          button: true,
-          child: GestureDetector(
-            onTap: () => onSelected(iconName),
-            child: Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                color: isSelected ? colors.accentSoft : colors.surfaceAlt,
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                border: Border.all(
-                  color: isSelected ? colors.accent : Colors.transparent,
-                  width: 1.5,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: kIconCategories.map((cat) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                cat.label,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: colors.inkMuted,
                 ),
               ),
-              child: Icon(
-                _materialIconFromName(iconName),
-                color: isSelected ? colors.accent : colors.inkSoft,
-                size: 24,
+              const SizedBox(height: HoomiSpacing.xs),
+              Wrap(
+                spacing: HoomiSpacing.xs,
+                runSpacing: HoomiSpacing.xs,
+                children: cat.icons.map((iconName) {
+                  final isSelected = iconName == selected;
+                  return Semantics(
+                    label: iconName,
+                    selected: isSelected,
+                    button: true,
+                    child: InkWell(
+                      onTap: () => onSelected(iconName),
+                      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 150),
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? accentColor.withValues(alpha: 0.15)
+                              : colors.surfaceAlt,
+                          borderRadius:
+                              BorderRadius.circular(HoomiSpacing.radiusMd),
+                          border: Border.all(
+                            color: isSelected ? accentColor : Colors.transparent,
+                            width: 2,
+                          ),
+                        ),
+                        child: Icon(
+                          _materialIconFromName(iconName),
+                          color: isSelected ? accentColor : colors.inkSoft,
+                          size: 24,
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
               ),
-            ),
+            ],
           ),
         );
       }).toList(),
