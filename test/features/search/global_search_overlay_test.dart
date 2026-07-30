@@ -45,9 +45,7 @@ class _StubItemsRepository extends ItemsRepository {
 class _StubSuppliesRepository extends SuppliesRepository {
   _StubSuppliesRepository() : super(Dio());
 
-  // ponytail: dart fix --apply removed ctor param that initialized this final
-  // field. Default null keeps compile + tests working.
-  final List<SupplyItemOut> items = const [];
+  final List<SupplyItemOut> items;
   int fetchCallCount = 0;
 
   @override
@@ -106,9 +104,7 @@ class _StubShoppingRepository extends ShoppingRepository {
 
 class _StubRecipesRepository extends RecipesRepository {
   _StubRecipesRepository() : super(Dio());
-  // ponytail: dart fix --apply removed ctor param that initialized this final
-  // field. Default null keeps compile + tests working.
-  final List<RecipeOutSummary> recipes = const [];
+  final List<RecipeOutSummary> recipes;
   int fetchCallCount = 0;
 
   @override
@@ -123,9 +119,7 @@ class _StubRecipesRepository extends RecipesRepository {
 
 class _StubFoodRepository extends FoodRepository {
   _StubFoodRepository() : super(Dio());
-  // ponytail: dart fix --apply removed ctor param that initialized this final
-  // field. Default null keeps compile + tests working.
-  final List<FoodItemOut> items = const [];
+  final List<FoodItemOut> items;
   int fetchCallCount = 0;
 
   @override

@@ -1266,9 +1266,7 @@ class _AnalyticsCard extends StatelessWidget {
   });
 
   final String? title;
-  // ponytail: supportingText was removed from constructor by dart fix but field
-  // left dangling. Initialized to null to keep field; UI never sets it today.
-  final String? supportingText = null;
+  final String? supportingText;
   final Widget child;
 
   @override
