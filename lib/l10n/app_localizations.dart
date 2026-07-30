@@ -6366,6 +6366,54 @@ abstract class AppLocalizations {
   /// **'Wallets'**
   String get expensesWalletsTitle;
 
+  /// No description provided for @expensesWalletsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get expensesWalletsFilterAll;
+
+  /// No description provided for @expensesWalletsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search wallets…'**
+  String get expensesWalletsSearchHint;
+
+  /// No description provided for @expensesWalletsSearchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search wallets'**
+  String get expensesWalletsSearchTooltip;
+
+  /// No description provided for @expensesWalletsSummaryTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Balance'**
+  String get expensesWalletsSummaryTotal;
+
+  /// Pluralized count of active wallets
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Active Wallet} other{{count} Active Wallets}}'**
+  String expensesWalletsSummaryActiveCount(int count);
+
+  /// No description provided for @expensesWalletDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet Details'**
+  String get expensesWalletDetailsSection;
+
+  /// No description provided for @expensesWalletQuickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get expensesWalletQuickActions;
+
+  /// No description provided for @expensesWalletNoSearchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No wallets match your search'**
+  String get expensesWalletNoSearchResults;
+
   /// No description provided for @expensesWalletUnarchivedSuccess.
   ///
   /// In en, this message translates to:

@@ -3333,6 +3333,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesWalletsTitle => 'Wallets';
 
   @override
+  String get expensesWalletsFilterAll => 'All';
+
+  @override
+  String get expensesWalletsSearchHint => 'Search wallets…';
+
+  @override
+  String get expensesWalletsSearchTooltip => 'Search wallets';
+
+  @override
+  String get expensesWalletsSummaryTotal => 'Total Balance';
+
+  @override
+  String expensesWalletsSummaryActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Active Wallets',
+      one: '1 Active Wallet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesWalletDetailsSection => 'Wallet Details';
+
+  @override
+  String get expensesWalletQuickActions => 'Quick Actions';
+
+  @override
+  String get expensesWalletNoSearchResults => 'No wallets match your search';
+
+  @override
   String get expensesWalletUnarchivedSuccess => 'Wallet unarchived';
 
   @override

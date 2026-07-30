@@ -3347,7 +3347,40 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesWalletTypeLabel => 'Type';
 
   @override
-  String get expensesWalletsTitle => 'Wallets';
+  String get expensesWalletsTitle => 'Geldbörsen';
+
+  @override
+  String get expensesWalletsFilterAll => 'Alle';
+
+  @override
+  String get expensesWalletsSearchHint => 'Geldbörsen suchen…';
+
+  @override
+  String get expensesWalletsSearchTooltip => 'Geldbörsen suchen';
+
+  @override
+  String get expensesWalletsSummaryTotal => 'Gesamtguthaben';
+
+  @override
+  String expensesWalletsSummaryActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Aktive Geldbörsen',
+      one: '1 Aktive Geldbörse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesWalletDetailsSection => 'Geldbörsendetails';
+
+  @override
+  String get expensesWalletQuickActions => 'Schnellaktionen';
+
+  @override
+  String get expensesWalletNoSearchResults =>
+      'Keine Geldbörsen entsprechen der Suche';
 
   @override
   String get expensesWalletUnarchivedSuccess => 'Wallet unarchived';

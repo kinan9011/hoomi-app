@@ -2159,6 +2159,22 @@
   "expensesWalletStatusClosed": "Closed",
   "expensesWalletTypeLabel": "Type",
   "expensesWalletsTitle": "Wallets",
+  "expensesWalletsFilterAll": "All",
+  "expensesWalletsSearchHint": "Search wallets…",
+  "expensesWalletsSearchTooltip": "Search wallets",
+  "expensesWalletsSummaryTotal": "Total Balance",
+  "expensesWalletsSummaryActiveCount": "{count, plural, =1{1 Active Wallet} other{{count} Active Wallets}}",
+  "@expensesWalletsSummaryActiveCount": {
+    "description": "Pluralized count of active wallets",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesWalletDetailsSection": "Wallet Details",
+  "expensesWalletQuickActions": "Quick Actions",
+  "expensesWalletNoSearchResults": "No wallets match your search",
   "expensesWalletUnarchivedSuccess": "Wallet unarchived",
   "expensesWalletUpdatedSuccess": "Changes saved",
   "expiry": "Expiry",

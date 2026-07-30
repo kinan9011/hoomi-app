@@ -3310,6 +3310,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesWalletsTitle => 'المحافظ';
 
   @override
+  String get expensesWalletsFilterAll => 'الكل';
+
+  @override
+  String get expensesWalletsSearchHint => 'البحث في المحافظ…';
+
+  @override
+  String get expensesWalletsSearchTooltip => 'البحث في المحافظ';
+
+  @override
+  String get expensesWalletsSummaryTotal => 'إجمالي الرصيد';
+
+  @override
+  String expensesWalletsSummaryActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count محفظة نشطة',
+      many: '$count محفظة نشطة',
+      few: '$count محافظ نشطة',
+      two: 'محفظتان نشطتان',
+      one: 'محفظة نشطة واحدة',
+      zero: 'لا يوجد محافظ نشطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expensesWalletDetailsSection => 'تفاصيل المحفظة';
+
+  @override
+  String get expensesWalletQuickActions => 'إجراءات سريعة';
+
+  @override
+  String get expensesWalletNoSearchResults => 'لا توجد محافظ تطابق بحثك';
+
+  @override
   String get expensesWalletUnarchivedSuccess => 'تم إلغاء أرشفة المحفظة';
 
   @override
