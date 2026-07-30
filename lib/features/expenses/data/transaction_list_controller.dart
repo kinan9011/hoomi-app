@@ -1,124 +1,258 @@
+// Phase 113 — All-transactions list controller (sealed state + debouncing).
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
 import '../models/expenses_models.dart';
+import '../models/transaction_list_out.dart';
+import '../models/transaction_query.dart';
 import 'expenses_repository.dart';
-
-// ─── Enums ────────────────────────────────────────────────────────────────────
-
-enum TransactionListStatus { initial, loading, loaded, error }
 
 // ─── State ────────────────────────────────────────────────────────────────────
 
-class TransactionListState {
-  const TransactionListState({
-    required this.status,
-    required this.transactions,
-    this.error,
+sealed class TransactionListState {
+  const TransactionListState({required this.activeQuery});
+  final TransactionQuery activeQuery;
+}
+
+class TransactionListInitial extends TransactionListState {
+  const TransactionListInitial({required super.activeQuery});
+}
+
+class TransactionListLoading extends TransactionListState {
+  const TransactionListLoading({required super.activeQuery});
+}
+
+class TransactionListReady extends TransactionListState {
+  const TransactionListReady({
+    required super.activeQuery,
+    required this.data,
+    required this.selectedIds,
   });
 
-  const TransactionListState.initial()
-    : status = TransactionListStatus.initial,
-      transactions = const <TransactionOut>[],
-      error = null;
+  final TransactionListOut data;
+  final Set<String> selectedIds;
+}
 
-  final TransactionListStatus status;
-  final List<TransactionOut> transactions;
-  final Object? error;
+class TransactionListError extends TransactionListState {
+  const TransactionListError({
+    required super.activeQuery,
+    required this.message,
+    this.stale,
+  });
 
-  TransactionListState copyWith({
-    TransactionListStatus? status,
-    List<TransactionOut>? transactions,
-    Object? error,
-    bool clearError = false,
-  }) {
-    return TransactionListState(
-      status: status ?? this.status,
-      transactions: transactions ?? this.transactions,
-      error: clearError ? null : (error ?? this.error),
-    );
-  }
+  final String message;
+  final TransactionListOut? stale;
 }
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final transactionListControllerProvider =
-    StateNotifierProvider.family<
-      TransactionListController,
-      TransactionListState,
-      String
-    >((ref, accountId) {
-      final cancelToken = CancelToken();
-      ref.onDispose(cancelToken.cancel);
-      return TransactionListController(
-        repository: ref.read(expensesRepositoryProvider),
-        accountId: accountId,
-        cancelToken: cancelToken,
-      )..load();
-    });
+final transactionListControllerProvider = StateNotifierProvider.autoDispose
+    .family<TransactionListController, TransactionListState, String?>(
+  (ref, accountId) {
+    final cancelToken = CancelToken();
+    ref.onDispose(cancelToken.cancel);
+    final controller = TransactionListController(
+      repository: ref.read(expensesRepositoryProvider),
+      initialAccountId: accountId,
+      cancelToken: cancelToken,
+    );
+    controller.load();
+    return controller;
+  },
+);
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
-class TransactionListController extends StateNotifier<TransactionListState> {
+class TransactionListController
+    extends StateNotifier<TransactionListState> {
   TransactionListController({
     required ExpensesRepository repository,
-    required String accountId,
+    required String? initialAccountId,
     required CancelToken cancelToken,
-  }) : _repository = repository,
-       _accountId = accountId,
-       _cancelToken = cancelToken,
-       super(const TransactionListState.initial());
+    Duration keywordDebounce = const Duration(milliseconds: 300),
+    Duration fieldDebounce = const Duration(milliseconds: 120),
+  })  : _repository = repository,
+        _initialAccountId = initialAccountId,
+        _cancelToken = cancelToken,
+        _keywordDebounce = keywordDebounce,
+        _fieldDebounce = fieldDebounce,
+        super(TransactionListInitial(
+          activeQuery:
+              TransactionQuery.empty().copyWith(accountId: initialAccountId),
+        ));
 
   final ExpensesRepository _repository;
-  final String _accountId;
+  final String? _initialAccountId;
   final CancelToken _cancelToken;
+  final Duration _keywordDebounce;
+  final Duration _fieldDebounce;
 
-  Future<void> load() async {
-    state = state.copyWith(
-      status: TransactionListStatus.loading,
-      clearError: true,
-    );
-    try {
-      final transactions = await _repository.fetchTransactions(
-        query: {'accountId': _accountId},
-        cancelToken: _cancelToken,
+  Timer? _debounce;
+  int _requestId = 0;
+
+  void _scheduleFetch(TransactionQuery query, {bool isKeyword = false}) {
+    _debounce?.cancel();
+    final delay = isKeyword ? _keywordDebounce : _fieldDebounce;
+    _debounce = Timer(delay, () => _runFetch(query));
+  }
+
+  void _updateActiveQuery(TransactionQuery query) {
+    final current = state;
+    if (current is TransactionListReady) {
+      state = TransactionListReady(
+        activeQuery: query,
+        data: current.data,
+        selectedIds: const <String>{},
       );
-      if (!mounted) return;
-      state = state.copyWith(
-        status: TransactionListStatus.loaded,
-        transactions: transactions,
-        clearError: true,
+    } else if (current is TransactionListLoading) {
+      state = TransactionListLoading(activeQuery: query);
+    } else if (current is TransactionListError) {
+      state = TransactionListError(
+        activeQuery: query,
+        message: current.message,
+        stale: current.stale,
       );
-    } on DioException catch (error) {
-      if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
-      printError(error, null, '[TransactionListController] load failed');
-      state = state.copyWith(status: TransactionListStatus.error, error: error);
-    } catch (error) {
-      if (!mounted) return;
-      printError(error, null, '[TransactionListController] load failed');
-      state = state.copyWith(status: TransactionListStatus.error, error: error);
+    } else {
+      state = TransactionListInitial(activeQuery: query);
     }
   }
 
-  Future<void> delete(String id) async {
+  Future<void> _runFetch(TransactionQuery query) async {
+    final id = ++_requestId;
+    try {
+      final data = await _repository.fetchTransactions(
+        query,
+        cancelToken: _cancelToken,
+      );
+      if (id != _requestId || !mounted) return;
+      final existingSelection = state is TransactionListReady
+          ? (state as TransactionListReady).selectedIds
+              .where((id) => data.transactions.any((t) => t.id == id))
+              .toSet()
+          : <String>{};
+      state = TransactionListReady(
+        activeQuery: state.activeQuery,
+        data: data,
+        selectedIds: existingSelection,
+      );
+    } catch (error) {
+      if (id != _requestId || !mounted) return;
+      printError(error, null, '[TransactionListController] fetch failed');
+      final stale = state is TransactionListReady
+          ? (state as TransactionListReady).data
+          : null;
+      state = TransactionListError(
+        activeQuery: state.activeQuery,
+        message: error.toString(),
+        stale: stale,
+      );
+    }
+  }
+
+  Future<void> load() async {
+    final q = state.activeQuery;
+    _debounce?.cancel();
+    await _runFetch(q);
+  }
+
+  Future<void> refresh() => load();
+
+  void setQuery(
+    TransactionQuery next, {
+    bool resetPage = true,
+    bool isKeyword = false,
+  }) {
+    final merged = resetPage && next.page != 1 && next.page == state.activeQuery.page
+        ? next.copyWith(page: 1)
+        : next;
+    final query = merged.copyWith(accountId: _initialAccountId).copyWith(
+      clearAccountId: _initialAccountId == null,
+    );
+    _updateActiveQuery(query);
+    _scheduleFetch(query, isKeyword: isKeyword);
+  }
+
+  Future<void> nextPage() async {
+    final ready = state;
+    if (ready is! TransactionListReady) return;
+    final totalPages =
+        (ready.data.totalCount / ready.activeQuery.pageSize).ceil().clamp(1, 9999);
+    if (ready.activeQuery.page >= totalPages) return;
+    setQuery(ready.activeQuery.copyWith(page: ready.activeQuery.page + 1),
+        resetPage: false);
+  }
+
+  Future<void> prevPage() async {
+    final ready = state;
+    if (ready is! TransactionListReady) return;
+    if (ready.activeQuery.page <= 1) return;
+    setQuery(ready.activeQuery.copyWith(page: ready.activeQuery.page - 1),
+        resetPage: false);
+  }
+
+  void toggleSelection(String id) {
+    final ready = state;
+    if (ready is! TransactionListReady) return;
+    final next = Set<String>.from(ready.selectedIds);
+    if (!next.add(id)) next.remove(id);
+    state = TransactionListReady(
+      activeQuery: ready.activeQuery,
+      data: ready.data,
+      selectedIds: next,
+    );
+  }
+
+  void toggleSelectAll() {
+    final ready = state;
+    if (ready is! TransactionListReady) return;
+    final ids = ready.data.transactions.map((t) => t.id).toSet();
+    final next = ready.selectedIds.containsAll(ids) && ids.isNotEmpty
+        ? <String>{}
+        : ids;
+    state = TransactionListReady(
+      activeQuery: ready.activeQuery,
+      data: ready.data,
+      selectedIds: next,
+    );
+  }
+
+  void clearSelection() {
+    final ready = state;
+    if (ready is! TransactionListReady) return;
+    state = TransactionListReady(
+      activeQuery: ready.activeQuery,
+      data: ready.data,
+      selectedIds: const <String>{},
+    );
+  }
+
+  Future<void> deleteOne(String id) async {
     try {
       await _repository.deleteTransaction(id, cancelToken: _cancelToken);
-      if (!mounted) return;
-      final updated = state.transactions
-          .where((t) => t.id != id)
-          .toList(growable: false);
-      state = state.copyWith(transactions: updated);
-    } on DioException catch (error) {
-      if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
-      printError(error, null, '[TransactionListController] delete failed');
-      state = state.copyWith(error: error);
+      await refresh();
     } catch (error) {
-      if (!mounted) return;
-      printError(error, null, '[TransactionListController] delete failed');
-      state = state.copyWith(error: error);
+      printError(error, null, '[TransactionListController] deleteOne failed');
+      rethrow;
     }
+  }
+
+  Future<void> deleteSelected() async {
+    final ready = state;
+    if (ready is! TransactionListReady || ready.selectedIds.isEmpty) return;
+    final ids = ready.selectedIds.toList();
+    await _repository.batchDeleteTransactions(
+      BatchDeleteRequest(ids: ids),
+      cancelToken: _cancelToken,
+    );
+    await refresh();
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
   }
 }
