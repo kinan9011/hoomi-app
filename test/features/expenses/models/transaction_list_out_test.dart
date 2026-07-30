@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
 
 Map<String, dynamic> _txJson(String id) => <String, dynamic>{
