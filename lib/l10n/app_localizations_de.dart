@@ -17858,6 +17858,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesTransactionsAllExport => 'Exportieren';
 
   @override
+  String get expensesExportConfirmBody =>
+      'Alle passenden Transaktionen als CSV exportieren?';
+
+  @override
+  String expensesExportConfirmSelectedBody(int count) {
+    return '$count ausgewählte Transaktionen als CSV exportieren?';
+  }
+
+  @override
+  String expensesTagPickerMore(int count) {
+    return '+$count weitere';
+  }
+
+  @override
   String get expensesTransactionsAllFilteredNet => 'Gefilterter Saldo';
 
   @override
@@ -17922,4 +17936,52 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesTransactionsAllViewMode => 'Ansichtsmodus';
+
+  @override
+  String get expensesFilterAccountLabel => 'Konto';
+
+  @override
+  String get expensesFilterAccountAll => 'Alle Konten';
+
+  @override
+  String get expensesFilterCategoryLabel => 'Kategorie';
+
+  @override
+  String get expensesFilterCategoryAll => 'Alle Kategorien';
+
+  @override
+  String get expensesFilterTypeLabel => 'Typ';
+
+  @override
+  String get expensesFilterTypeAll => 'Alle Typen';
+
+  @override
+  String get expensesFilterDateAll => 'Alle Daten';
+
+  @override
+  String get expensesTotalsIncome => 'Einnahmen';
+
+  @override
+  String get expensesTotalsExpense => 'Ausgaben';
+
+  @override
+  String get expensesTotalsNet => 'Netto';
+
+  @override
+  String get expensesTableCommentColumn => 'Kommentar';
+
+  @override
+  String get expensesTableAccountColumn => 'Konto';
+
+  @override
+  String get expensesTableActionsColumn => 'Aktionen';
+
+  @override
+  String get expensesPaginationPrevious => 'Vorherige Seite';
+
+  @override
+  String get expensesPaginationNext => 'Nächste Seite';
+
+  @override
+  String get expensesFormDetailsSection => 'Details';
 }

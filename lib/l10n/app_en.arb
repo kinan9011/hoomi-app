@@ -12182,6 +12182,23 @@
   "expensesTransactionsAllDeleteTitle": "Delete transactions",
   "expensesTransactionsAllEmptyHeading": "No transactions match",
   "expensesTransactionsAllExport": "Export",
+  "expensesExportConfirmBody": "Export all matching transactions to CSV?",
+  "expensesExportConfirmSelectedBody": "Export {count} selected transactions to CSV?",
+  "@expensesExportConfirmSelectedBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesTagPickerMore": "+{count} more",
+  "@expensesTagPickerMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "expensesTransactionsAllFilteredNet": "Filtered net",
   "expensesTransactionsAllFiltersTitle": "Filters",
   "expensesTransactionsAllListView": "List",
@@ -12227,5 +12244,21 @@
   "expensesTransactionsAllTagExcludeAny": "Exclude matching tags",
   "expensesTransactionsAllTagMatchAll": "Match all tags",
   "expensesTransactionsAllTagMatchAny": "Match any tag",
-  "expensesTransactionsAllViewMode": "View mode"
+  "expensesTransactionsAllViewMode": "View mode",
+  "expensesFilterAccountLabel": "Account",
+  "expensesFilterAccountAll": "All accounts",
+  "expensesFilterCategoryLabel": "Category",
+  "expensesFilterCategoryAll": "All categories",
+  "expensesFilterTypeLabel": "Type",
+  "expensesFilterTypeAll": "All types",
+  "expensesFilterDateAll": "All dates",
+  "expensesTotalsIncome": "Income",
+  "expensesTotalsExpense": "Expense",
+  "expensesTotalsNet": "Net",
+  "expensesTableCommentColumn": "Comment",
+  "expensesTableAccountColumn": "Account",
+  "expensesTableActionsColumn": "Actions",
+  "expensesPaginationPrevious": "Previous page",
+  "expensesPaginationNext": "Next page",
+  "expensesFormDetailsSection": "Details"
 }

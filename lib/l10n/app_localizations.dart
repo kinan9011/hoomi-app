@@ -31404,6 +31404,24 @@ abstract class AppLocalizations {
   /// **'Export'**
   String get expensesTransactionsAllExport;
 
+  /// No description provided for @expensesExportConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Export all matching transactions to CSV?'**
+  String get expensesExportConfirmBody;
+
+  /// No description provided for @expensesExportConfirmSelectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Export {count} selected transactions to CSV?'**
+  String expensesExportConfirmSelectedBody(int count);
+
+  /// No description provided for @expensesTagPickerMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String expensesTagPickerMore(int count);
+
   /// No description provided for @expensesTransactionsAllFilteredNet.
   ///
   /// In en, this message translates to:
@@ -31517,6 +31535,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View mode'**
   String get expensesTransactionsAllViewMode;
+
+  /// No description provided for @expensesFilterAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get expensesFilterAccountLabel;
+
+  /// No description provided for @expensesFilterAccountAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All accounts'**
+  String get expensesFilterAccountAll;
+
+  /// No description provided for @expensesFilterCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get expensesFilterCategoryLabel;
+
+  /// No description provided for @expensesFilterCategoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get expensesFilterCategoryAll;
+
+  /// No description provided for @expensesFilterTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get expensesFilterTypeLabel;
+
+  /// No description provided for @expensesFilterTypeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get expensesFilterTypeAll;
+
+  /// No description provided for @expensesFilterDateAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All dates'**
+  String get expensesFilterDateAll;
+
+  /// No description provided for @expensesTotalsIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get expensesTotalsIncome;
+
+  /// No description provided for @expensesTotalsExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get expensesTotalsExpense;
+
+  /// No description provided for @expensesTotalsNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get expensesTotalsNet;
+
+  /// No description provided for @expensesTableCommentColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get expensesTableCommentColumn;
+
+  /// No description provided for @expensesTableAccountColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get expensesTableAccountColumn;
+
+  /// No description provided for @expensesTableActionsColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get expensesTableActionsColumn;
+
+  /// No description provided for @expensesPaginationPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get expensesPaginationPrevious;
+
+  /// No description provided for @expensesPaginationNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get expensesPaginationNext;
+
+  /// No description provided for @expensesFormDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get expensesFormDetailsSection;
 }
 
 class _AppLocalizationsDelegate

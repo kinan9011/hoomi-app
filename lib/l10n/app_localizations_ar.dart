@@ -17735,6 +17735,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionsAllExport => 'تصدير';
 
   @override
+  String get expensesExportConfirmBody =>
+      'تصدير جميع المعاملات المطابقة إلى CSV؟';
+
+  @override
+  String expensesExportConfirmSelectedBody(int count) {
+    return 'تصدير $count من المعاملات المحددة إلى CSV؟';
+  }
+
+  @override
+  String expensesTagPickerMore(int count) {
+    return '+$count إضافية';
+  }
+
+  @override
   String get expensesTransactionsAllFilteredNet => 'الصافي المفلتر';
 
   @override
@@ -17797,4 +17811,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesTransactionsAllViewMode => 'وضع العرض';
+
+  @override
+  String get expensesFilterAccountLabel => 'الحساب';
+
+  @override
+  String get expensesFilterAccountAll => 'جميع الحسابات';
+
+  @override
+  String get expensesFilterCategoryLabel => 'الفئة';
+
+  @override
+  String get expensesFilterCategoryAll => 'جميع الفئات';
+
+  @override
+  String get expensesFilterTypeLabel => 'النوع';
+
+  @override
+  String get expensesFilterTypeAll => 'جميع الأنواع';
+
+  @override
+  String get expensesFilterDateAll => 'جميع التواريخ';
+
+  @override
+  String get expensesTotalsIncome => 'الدخل';
+
+  @override
+  String get expensesTotalsExpense => 'المصروفات';
+
+  @override
+  String get expensesTotalsNet => 'الصافي';
+
+  @override
+  String get expensesTableCommentColumn => 'الملاحظة';
+
+  @override
+  String get expensesTableAccountColumn => 'الحساب';
+
+  @override
+  String get expensesTableActionsColumn => 'الإجراءات';
+
+  @override
+  String get expensesPaginationPrevious => 'الصفحة السابقة';
+
+  @override
+  String get expensesPaginationNext => 'الصفحة التالية';
+
+  @override
+  String get expensesFormDetailsSection => 'التفاصيل';
 }

@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geolocator/geolocator.dart' as geo;
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:geolocator/geolocator.dart' as geo;
 
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../../core/routing/app_router.dart';
 import '../data/account_list_controller.dart';
 import '../data/category_list_controller.dart';
 import '../data/expenses_repository.dart';
@@ -72,23 +72,18 @@ class _SplitLine {
 }
 
 /// S3 — Transaction create / edit form (V2 — port of Vue `TransactionFormV2`).
-///
-/// Supports: 4-way type (modify balance / income / expense / transfer),
-/// leaf-account dropdown, grouped category dropdown, destination account + amount
-/// (cross-currency), datetime picker, tags (searchable), location (lat/lng/name),
-/// template prefill + autocomplete, comment, split-transaction editor,
-/// receipt scan, picture gallery (edit) + queue (create), save-and-add-another.
 class ExpensesTransactionFormScreen extends ConsumerStatefulWidget {
   const ExpensesTransactionFormScreen({
     super.key,
     this.accountId,
     this.transactionId,
-    this.showAppBar = false,
+    // this.showAppBar = false,
   });
 
   final String? accountId;
   final String? transactionId;
-  final bool showAppBar;
+  // Optional app bar integration placeholder:
+  // final bool showAppBar;
 
   @override
   ConsumerState<ExpensesTransactionFormScreen> createState() =>
@@ -129,7 +124,7 @@ class _ExpensesTransactionFormScreenState
 
   bool get _isEdit => widget.transactionId != null;
 
-  // ── Type-derived visibility (mirrors Vue showCategory / showDestAccount / showTags) ──
+  // ── Type-derived visibility ────────────────────────────────────────────────
 
   bool get _showCategory =>
       _type == TransactionType.income || _type == TransactionType.expense;
@@ -139,7 +134,6 @@ class _ExpensesTransactionFormScreenState
 
   // ── Account / category helpers ──────────────────────────────────────────────
 
-  /// Leaf accounts only: an account that is not a parent of any other account.
   List<AccountOut> _leafAccounts(List<AccountOut> all) {
     final parentIds = <String>{};
     for (final a in all) {
@@ -152,7 +146,6 @@ class _ExpensesTransactionFormScreenState
   List<AccountOut> _destAccounts(List<AccountOut> leafs) =>
       leafs.where((a) => a.id != _accountId).toList(growable: false);
 
-  /// Filter categories by transaction type, then group by parent.
   List<CategoryOut> _filteredCategories(List<CategoryOut> all) =>
       filterCategoriesForType(all, _type);
 
@@ -220,13 +213,11 @@ class _ExpensesTransactionFormScreenState
     _date = tx.date;
     _tagIds = const [];
     setState(() {});
-    // Pictures loaded async by their controllers.
     ref
         .read(
           transactionPicturesControllerProvider(widget.transactionId!).notifier,
         )
         .load();
-    // Load transaction tags asynchronously; safe-fail to empty.
     try {
       final tags = await ref
           .read(expensesRepositoryProvider)
@@ -236,17 +227,16 @@ class _ExpensesTransactionFormScreenState
         _tagIds = tags.map((t) => t.id).toList(growable: false);
       });
     } catch (_) {
-      // Leave _tagIds empty; user can re-assign.
+      // Leave _tagIds empty
     }
   }
-
-  // ── Template prefill + autocomplete ────────────────────────────────────────
 
   void _applyTemplate(TemplateOut t) {
     setState(() {
       _type = t.transactionType;
-      if (t.accountId != null && t.accountId!.isNotEmpty)
+      if (t.accountId != null && t.accountId!.isNotEmpty) {
         _accountId = t.accountId;
+      }
       if (t.categoryId != null && t.categoryId!.isNotEmpty) {
         _categoryId = t.categoryId;
       }
@@ -274,7 +264,6 @@ class _ExpensesTransactionFormScreenState
     if (text.trim().length < 2) return;
     _matchDebounce = Timer(_kMatchDebounce, () {
       if (!mounted || _matchKeyword != text) return;
-      // Side effect: triggers the family provider to fetch.
       ref.read(templatesMatchControllerProvider(text.trim()));
     });
   }
@@ -294,8 +283,6 @@ class _ExpensesTransactionFormScreenState
       });
     }
   }
-
-  // ── Validation (mirrors Vue validateForm) ──────────────────────────────────
 
   bool _validate(AppLocalizations l10n, List<AccountOut> leafs) {
     String? amountErr;
@@ -364,14 +351,8 @@ class _ExpensesTransactionFormScreenState
     return src.currency.toLowerCase() != dst.currency.toLowerCase();
   }
 
-  /// Convert a major-unit decimal (e.g. `10.0`) to integer minor units (e.g.
-  /// `1000`) as a digit string. Backend's `TransactionCreateV2.Amount` is
-  /// `int64` with `,string` JSON tag — `strconv.ParseInt("10.0")` fails, so we
-  /// must send cents.
-  static String _toMinorUnits(double major) =>
-      (major * 100).round().toString();
+  static String _toMinorUnits(double major) => (major * 100).round().toString();
 
-  /// Mirrors Vue parseAmountInput: handles comma/dot, mixed separators, whitespace.
   static double? _parseAmount(String value) {
     final compact = value.trim().replaceAll(RegExp(r'\s+'), '');
     if (compact.isEmpty) return null;
@@ -391,15 +372,13 @@ class _ExpensesTransactionFormScreenState
     return parsed != null && parsed.isFinite ? parsed : null;
   }
 
-  // ── Calculator modal (preserved from prior implementation) ────────────────
-
   void _openCalculator() {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(HoomiSpacing.radiusLg),
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
         ),
       ),
       builder: (_) => _CalculatorModal(
@@ -411,8 +390,6 @@ class _ExpensesTransactionFormScreenState
       ),
     );
   }
-
-  // ── Receipt scanning (preserved) ──────────────────────────────────────────
 
   Future<void> _scanReceipt(AppLocalizations l10n) async {
     final xFile = await ImagePicker().pickImage(
@@ -454,8 +431,6 @@ class _ExpensesTransactionFormScreenState
     }
   }
 
-  // ── Picture queue / pick (create mode) ─────────────────────────────────────
-
   Future<void> _pickImageForQueue(ImageSource source) async {
     final xFile = await ImagePicker().pickImage(
       source: source,
@@ -469,8 +444,6 @@ class _ExpensesTransactionFormScreenState
     });
   }
 
-  // ── Submit ────────────────────────────────────────────────────────────────
-
   Future<void> _submit({required bool andAddAnother}) async {
     final l10n = AppLocalizations.of(context)!;
     final accounts = ref.read(accountListControllerProvider).accounts;
@@ -479,9 +452,6 @@ class _ExpensesTransactionFormScreenState
 
     setState(() => _submitting = true);
 
-    // Backend expects integer minor units (cents) as a digit string
-    // (`TransactionCreateV2.Amount int64` with `,string` JSON tag). The form
-    // shows the major-unit decimal; convert before sending.
     final amount = _toMinorUnits(_parseAmount(_amountController.text)!);
     final destAmount = _showDestAccount && _isCrossCurrency(leafs)
         ? _toMinorUnits(_parseAmount(_destAmountController.text) ?? 0)
@@ -570,7 +540,6 @@ class _ExpensesTransactionFormScreenState
         );
       }
 
-      // Tag assignment (income / expense only).
       if (_showTags && _tagIds.isNotEmpty) {
         await repo.assignTransactionTags(
           tx.id,
@@ -578,8 +547,6 @@ class _ExpensesTransactionFormScreenState
         );
       }
 
-      // Picture uploads — create mode uploads queued files in order; edit
-      // mode would use the gallery widget's own controller.
       int failed = 0;
       if (!_isEdit) {
         for (final xf in _queuedPictures) {
@@ -638,8 +605,6 @@ class _ExpensesTransactionFormScreenState
     });
   }
 
-  // ── Build ─────────────────────────────────────────────────────────────────
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -669,33 +634,44 @@ class _ExpensesTransactionFormScreenState
     final filteredCategories = _filteredCategories(categoriesState.categories);
 
     return Scaffold(
-      appBar: widget.showAppBar ? AppBar(title: Text(screenTitle)) : null,
-      bottomNavigationBar: _buildSubmitBar(l10n),
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      // Optional app bar placeholder:
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+      bottomNavigationBar: HoomiOneUiSubmitBar(
+        isSubmitting: _submitting,
+        submitLabel: _isEdit
+            ? l10n.expensesTransactionSaveChanges
+            : l10n.expensesTransactionSave,
+        cancelLabel: l10n.commonCancel,
+        onCancel: _submitting ? null : () => context.pop(),
+        onSubmit: _submitting ? null : () => _submit(andAddAnother: false),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: HoomiOneUiResponsiveContent(
             maxWidth: HoomiOneUi.formMaxContentWidth,
             child: Padding(
               padding:
-                  const EdgeInsets.symmetric(
+                  const EdgeInsetsDirectional.symmetric(
                     horizontal: HoomiOneUi.minimumSideMargin,
                   ).copyWith(
-                    top: widget.showAppBar ? HoomiOneUi.sectionSpacing : 0,
+                    top: HoomiOneUi.sectionSpacing,
                     bottom: HoomiOneUi.largeSectionSpacing,
                   ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (!widget.showAppBar)
-                    HoomiOneUiViewingHeader(title: screenTitle, subtitle: ''),
+                  // When optional app bar support is enabled, hide this page header so the
+                  // title and navigation action remain single-source.
+                  HoomiOneUiViewingHeader(title: screenTitle, subtitle: ''),
 
-                  // ── Template selector (create only) ──────────────────
+                  // Template selector (create only)
                   if (!_isEdit) _templateSection(l10n, templatesState),
 
-                  // ── Type toggle + Amount + Calculator + Scan ────────
+                  // Type toggle + Amount + Calculator + Scan
                   _amountSection(l10n, colors),
 
-                  // ── Account + Category + Dest ─────────────────────────
+                  // Account + Category + Dest
                   _detailsSection(
                     l10n,
                     leafAccounts,
@@ -705,23 +681,37 @@ class _ExpensesTransactionFormScreenState
                     destAccount,
                   ),
 
-                  // ── Date / Time ───────────────────────────────────────
+                  // Date / Time
                   _dateTimeSection(l10n),
 
-                  // ── Tags (income/expense only) ────────────────────────
+                  // Tags (income/expense only)
                   if (_showTags) _tagsSection(l10n, tagGroupsState),
 
-                  // ── Location ──────────────────────────────────────────
+                  // Location
                   _locationSection(l10n),
 
-                  // ── Comment + template autocomplete ──────────────────
+                  // Comment + template autocomplete
                   _commentSection(l10n, matchState),
 
-                  // ── Split (income/expense only) ───────────────────────
+                  // Split (income/expense only)
                   if (_showSplit) _splitSection(l10n, filteredCategories),
 
-                  // ── Pictures ──────────────────────────────────────────
+                  // Pictures
                   _picturesSection(l10n),
+
+                  if (!_isEdit) ...[
+                    const SizedBox(height: HoomiSpacing.md),
+                    SizedBox(
+                      width: double.infinity,
+                      child: TextButton.icon(
+                        onPressed: _submitting
+                            ? null
+                            : () => _submit(andAddAnother: true),
+                        icon: const Icon(Icons.add_circle_outline, size: 18),
+                        label: Text(l10n.expensesFormSaveAndAddAnother),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -730,6 +720,17 @@ class _ExpensesTransactionFormScreenState
       ),
     );
   }
+
+  /// Optional app bar builder placeholder.
+  /// Un-comment when optional app bar support is enabled across the shell.
+  /*
+  PreferredSizeWidget _buildAppBar(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AppBar(
+      title: Text(_isEdit ? l10n.expensesTransactionEditTitle : l10n.expensesTransactionAddTitle),
+    );
+  }
+  */
 
   // ── Section: Template ──────────────────────────────────────────────────────
 
@@ -793,7 +794,7 @@ class _ExpensesTransactionFormScreenState
                     textAlign: TextAlign.center,
                     style: HoomiOneUi.expandedTitle(
                       context,
-                    )?.copyWith(color: colors.ink),
+                    )?.copyWith(color: colors.ink, fontWeight: FontWeight.w600),
                     enabled: !_submitting,
                     onChanged: (_) => _clearFieldErrors(),
                     decoration: InputDecoration(
@@ -807,6 +808,7 @@ class _ExpensesTransactionFormScreenState
                 IconButton(
                   icon: const Icon(Icons.calculate_outlined, size: 28),
                   color: colors.accent,
+                  tooltip: l10n.expensesTransactionAmountLabel,
                   onPressed: _submitting ? null : _openCalculator,
                 ),
               ],
@@ -844,12 +846,12 @@ class _ExpensesTransactionFormScreenState
           children: [
             Text(
               l10n.expensesTransactionTypeLabel,
-              style: Theme.of(context).textTheme.labelLarge,
+              style: HoomiOneUi.title(context),
             ),
             if (_isEdit)
               Text(
                 l10n.expensesTransactionTypeLockedHint,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                style: HoomiOneUi.subList(context)?.copyWith(
                   color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
                 ),
               ),
@@ -885,7 +887,6 @@ class _ExpensesTransactionFormScreenState
               ? null
               : (s) => setState(() {
                   _type = s.first;
-                  // Drop state that's type-incompatible.
                   if (!_showCategory) _categoryId = null;
                   if (!_showTags) _tagIds = const [];
                   if (!_showDestAccount) _destAccountId = null;
@@ -906,7 +907,7 @@ class _ExpensesTransactionFormScreenState
     AccountOut? destAccount,
   ) {
     return HoomiOneUiFormSection(
-      title: 'Details',
+      title: l10n.expensesFormDetailsSection,
       description: '',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -949,9 +950,9 @@ class _ExpensesTransactionFormScreenState
         ),
         child: Text(
           isDest
-              ? 'No other account available for a transfer.'
-              : 'No usable accounts available.',
-          style: Theme.of(context).textTheme.bodySmall,
+              ? l10n.expensesFormAccountNone
+              : l10n.expensesTransactionWalletRequired,
+          style: HoomiOneUi.subList(context),
         ),
       );
     }
@@ -1013,7 +1014,7 @@ class _ExpensesTransactionFormScreenState
               value: '__group_${group.parent!.id}',
               child: Text(
                 group.parent!.name,
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                style: HoomiOneUi.subheader(context)?.copyWith(
                   color: Theme.of(context).extension<HoomiColors>()!.inkMuted,
                 ),
               ),
@@ -1022,8 +1023,8 @@ class _ExpensesTransactionFormScreenState
             DropdownMenuItem(
               value: c.id,
               child: Padding(
-                padding: EdgeInsets.only(
-                  left: group.children.isNotEmpty ? HoomiSpacing.md : 0,
+                padding: EdgeInsetsDirectional.only(
+                  start: group.children.isNotEmpty ? HoomiSpacing.md : 0,
                 ),
                 child: Text(c.name, overflow: TextOverflow.ellipsis),
               ),
@@ -1088,7 +1089,10 @@ class _ExpensesTransactionFormScreenState
       child: ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.event_outlined),
-        title: Text(_formatSelectedDateTime(l10n)),
+        title: Text(
+          _formatSelectedDateTime(l10n),
+          style: HoomiOneUi.mainList(context),
+        ),
         trailing: const Icon(Icons.chevron_right),
         onTap: _submitting ? null : _pickDateTime,
       ),
@@ -1154,7 +1158,7 @@ class _ExpensesTransactionFormScreenState
           if (selectedTags.isEmpty)
             Text(
               l10n.expensesFormTagsEmpty,
-              style: Theme.of(context).textTheme.bodySmall,
+              style: HoomiOneUi.subList(context),
             ),
           for (final t in selectedTags)
             InputChip(
@@ -1182,6 +1186,12 @@ class _ExpensesTransactionFormScreenState
     final selected = await showModalBottomSheet<Set<String>>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
+        ),
+      ),
       builder: (_) => _TagPickerSheet(initial: _tagIds.toSet()),
     );
     if (selected != null && mounted) {
@@ -1192,6 +1202,7 @@ class _ExpensesTransactionFormScreenState
   // ── Section: Location ──────────────────────────────────────────────────────
 
   Widget _locationSection(AppLocalizations l10n) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final hasCoords =
         _geoLatController.text.isNotEmpty && _geoLngController.text.isNotEmpty;
     return HoomiOneUiFormSection(
@@ -1214,7 +1225,7 @@ class _ExpensesTransactionFormScreenState
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: _submitting ? null : _pickOnMap,
-                  icon: const Icon(Icons.map_outlined, size: 16),
+                  icon: const Icon(Icons.map_outlined, size: 18),
                   label: Text(l10n.expensesFormLocationPickOnMap),
                 ),
               ),
@@ -1222,7 +1233,7 @@ class _ExpensesTransactionFormScreenState
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: _submitting ? null : _useGps,
-                  icon: const Icon(Icons.my_location, size: 16),
+                  icon: const Icon(Icons.my_location, size: 18),
                   label: Text(l10n.expensesFormLocationUseGps),
                 ),
               ),
@@ -1234,20 +1245,19 @@ class _ExpensesTransactionFormScreenState
               children: [
                 Icon(
                   Icons.location_on_outlined,
-                  size: 16,
-                  color: Theme.of(context).extension<HoomiColors>()!.accent,
+                  size: 18,
+                  color: colors.accent,
                 ),
                 const SizedBox(width: HoomiSpacing.xs),
                 Expanded(
                   child: Text(
-                    '${l10n.expensesFormLocationSet}: '
-                    '${_geoLatController.text}, ${_geoLngController.text}',
-                    style: Theme.of(context).textTheme.bodySmall,
+                    '${l10n.expensesFormLocationSet}: ${_geoLatController.text}, ${_geoLngController.text}',
+                    style: HoomiOneUi.subList(context),
                   ),
                 ),
                 IconButton(
                   tooltip: l10n.expensesFormLocationClear,
-                  icon: const Icon(Icons.close, size: 16),
+                  icon: const Icon(Icons.close, size: 18),
                   onPressed: _submitting
                       ? null
                       : () => setState(() {
@@ -1351,12 +1361,12 @@ class _ExpensesTransactionFormScreenState
                 decoration: const InputDecoration(border: OutlineInputBorder()),
               ),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: Text(
                   l10n.expensesFormCommentCounter(
                     _commentController.text.characters.length,
                   ),
-                  style: Theme.of(context).textTheme.bodySmall,
+                  style: HoomiOneUi.subList(context),
                 ),
               ),
             ],
@@ -1423,21 +1433,24 @@ class _ExpensesTransactionFormScreenState
                       _splitLines = [_SplitLine()];
                     }
                   }),
-            title: Text(l10n.expensesFormSplitToggle),
+            title: Text(
+              l10n.expensesFormSplitToggle,
+              style: HoomiOneUi.mainList(context),
+            ),
           ),
           if (_splitEnabled) ...[
             const SizedBox(height: HoomiSpacing.sm),
             for (int i = 0; i < _splitLines.length; i++)
               _splitLineRow(l10n, categories, i),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton.icon(
                 onPressed: _submitting
                     ? null
                     : () => setState(
                         () => _splitLines = [..._splitLines, _SplitLine()],
                       ),
-                icon: const Icon(Icons.add, size: 16),
+                icon: const Icon(Icons.add, size: 18),
                 label: Text(l10n.expensesFormSplitAddLine),
               ),
             ),
@@ -1447,12 +1460,12 @@ class _ExpensesTransactionFormScreenState
               children: [
                 Text(
                   '${l10n.expensesFormSplitRemaining}: ${remaining.toStringAsFixed(2)}',
-                  style: Theme.of(context).textTheme.bodySmall,
+                  style: HoomiOneUi.subList(context),
                 ),
                 if (!valid)
                   Text(
                     l10n.expensesFormSplitInvalidSum,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    style: HoomiOneUi.subList(context)?.copyWith(
                       color: Theme.of(context).extension<HoomiColors>()!.danger,
                     ),
                   ),
@@ -1519,7 +1532,7 @@ class _ExpensesTransactionFormScreenState
           ),
           IconButton(
             tooltip: l10n.expensesFormSplitRemove,
-            icon: const Icon(Icons.delete_outline, size: 18),
+            icon: const Icon(Icons.delete_outline, size: 20),
             onPressed: _submitting
                 ? null
                 : () => setState(() {
@@ -1571,7 +1584,7 @@ class _ExpensesTransactionFormScreenState
                     _submitting || _queuedPictures.length >= _kMaxPictures
                     ? null
                     : () => _pickImageForQueue(ImageSource.gallery),
-                icon: const Icon(Icons.photo_library_outlined, size: 16),
+                icon: const Icon(Icons.photo_library_outlined, size: 18),
                 label: Text(l10n.expensesTransactionAttachmentPickImage),
               ),
             ),
@@ -1582,70 +1595,13 @@ class _ExpensesTransactionFormScreenState
                     _submitting || _queuedPictures.length >= _kMaxPictures
                     ? null
                     : () => _pickImageForQueue(ImageSource.camera),
-                icon: const Icon(Icons.camera_alt_outlined, size: 16),
+                icon: const Icon(Icons.camera_alt_outlined, size: 18),
                 label: Text(l10n.expensesTransactionAttachmentPickCamera),
               ),
             ),
           ],
         ),
       ],
-    );
-  }
-
-  // ── Submit bar ─────────────────────────────────────────────────────────────
-
-  Widget _buildSubmitBar(AppLocalizations l10n) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: _submitting ? null : () => context.pop(),
-                    child: Text(l10n.commonCancel),
-                  ),
-                ),
-                const SizedBox(width: HoomiSpacing.sm),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: _submitting
-                        ? null
-                        : () => _submit(andAddAnother: false),
-                    child: _submitting
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(
-                            _isEdit
-                                ? l10n.expensesTransactionSaveChanges
-                                : l10n.expensesTransactionSave,
-                          ),
-                  ),
-                ),
-              ],
-            ),
-            if (!_isEdit) ...[
-              const SizedBox(height: HoomiSpacing.sm),
-              SizedBox(
-                width: double.infinity,
-                child: TextButton.icon(
-                  onPressed: _submitting
-                      ? null
-                      : () => _submit(andAddAnother: true),
-                  icon: const Icon(Icons.add_circle_outline, size: 16),
-                  label: Text(l10n.expensesFormSaveAndAddAnother),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
     );
   }
 }
@@ -1736,15 +1692,15 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
         .toList(growable: false);
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
+        padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               l10n.expensesFormTagsAddAction,
-              style: Theme.of(context).textTheme.titleMedium,
+              style: HoomiOneUi.title(context),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
+            const SizedBox(height: HoomiSpacing.md),
             TextField(
               autofocus: true,
               decoration: InputDecoration(
@@ -1754,7 +1710,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
               ),
               onChanged: (v) => setState(() => _filter = v),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
+            const SizedBox(height: HoomiSpacing.md),
             Flexible(
               child: ListView(
                 shrinkWrap: true,
@@ -1775,7 +1731,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                     ),
                     child: Text(
                       l10n.expensesTagsTitle,
-                      style: Theme.of(context).textTheme.labelMedium,
+                      style: HoomiOneUi.subheader(context),
                     ),
                   ),
                   for (final t in visibleOrphan)
@@ -1789,7 +1745,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                           _selected.remove(t.id);
                         }
                       }),
-                      title: Text(t.name),
+                      title: Text(t.name, style: HoomiOneUi.body(context)),
                     ),
                   if (_creatingGroups.contains(_kOrphanGroupId))
                     Padding(
@@ -1824,12 +1780,12 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                         horizontal: HoomiSpacing.sm,
                       ),
                       child: Align(
-                        alignment: Alignment.centerLeft,
+                        alignment: AlignmentDirectional.centerStart,
                         child: TextButton.icon(
                           onPressed: () => setState(
                             () => _creatingGroups.add(_kOrphanGroupId),
                           ),
-                          icon: const Icon(Icons.add, size: 16),
+                          icon: const Icon(Icons.add, size: 18),
                           label: Text(l10n.expensesFormTagsAddNew),
                         ),
                       ),
@@ -1837,7 +1793,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                 ],
               ),
             ),
-            const SizedBox(height: HoomiSpacing.sm),
+            const SizedBox(height: HoomiSpacing.md),
             SizedBox(
               width: double.infinity,
               child: FilledButton(
@@ -1875,9 +1831,9 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
           padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
           child: Text(
             group.name,
-            style: Theme.of(
+            style: HoomiOneUi.subheader(
               context,
-            ).textTheme.labelMedium?.copyWith(color: colors.inkMuted),
+            )?.copyWith(color: colors.inkMuted),
           ),
         ),
         for (final t in tags)
@@ -1891,7 +1847,7 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
                 _selected.remove(t.id);
               }
             }),
-            title: Text(t.name),
+            title: Text(t.name, style: HoomiOneUi.body(context)),
           ),
         if (_creatingGroups.contains(group.id))
           Padding(
@@ -1922,10 +1878,10 @@ class _TagPickerSheetState extends ConsumerState<_TagPickerSheet> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 onPressed: () => setState(() => _creatingGroups.add(group.id)),
-                icon: const Icon(Icons.add, size: 16),
+                icon: const Icon(Icons.add, size: 18),
                 label: Text(l10n.expensesFormTagsAddNew),
               ),
             ),
@@ -2063,9 +2019,9 @@ class _CalculatorModalState extends State<_CalculatorModal> {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
-          HoomiSpacing.md,
+          HoomiOneUi.minimumSideMargin,
           HoomiSpacing.lg,
-          HoomiSpacing.md,
+          HoomiOneUi.minimumSideMargin,
           HoomiSpacing.md,
         ),
         child: Column(
@@ -2079,16 +2035,16 @@ class _CalculatorModalState extends State<_CalculatorModal> {
               ),
               decoration: BoxDecoration(
                 color: colors.surfaceAlt,
-                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                borderRadius: BorderRadius.circular(
+                  HoomiOneUi.mediumGridRadius,
+                ),
               ),
               child: Text(
                 display,
                 textAlign: TextAlign.end,
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.w600,
-                  color: colors.ink,
-                ),
+                style: HoomiOneUi.expandedTitle(
+                  context,
+                )?.copyWith(fontWeight: FontWeight.w600, color: colors.ink),
               ),
             ),
             const SizedBox(height: HoomiSpacing.md),
@@ -2119,10 +2075,9 @@ class _CalculatorModalState extends State<_CalculatorModal> {
                   ),
                   child: Text(
                     label,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w500,
+                    style: HoomiOneUi.title(context)?.copyWith(
                       color: isOperator ? colors.accent : colors.ink,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 );

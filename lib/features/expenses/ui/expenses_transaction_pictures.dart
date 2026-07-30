@@ -4,16 +4,13 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/transaction_pictures_controller.dart';
 import '../models/expenses_models.dart';
 
 /// Pictures gallery for a transaction (Phase 107 — UI-10). Lists uploaded
 /// pictures, supports add (gallery/camera) and delete-with-confirm.
-///
-/// Note: `storagePath` is server-relative and must NOT be requested directly
-/// from mobile, so each picture is rendered as a metadata card (filename /
-/// mime), not a fetched remote image.
 class TransactionPicturesGallery extends ConsumerWidget {
   const TransactionPicturesGallery({super.key, required this.transactionId});
 
@@ -35,11 +32,7 @@ class TransactionPicturesGallery extends ConsumerWidget {
           children: [
             Text(
               l10n.expensesPicturesTitle,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: colors.ink,
-              ),
+              style: HoomiOneUi.title(context)?.copyWith(color: colors.ink),
             ),
             Row(
               children: [
@@ -98,7 +91,7 @@ class TransactionPicturesGallery extends ConsumerWidget {
           ...state.pictures.map(
             (pic) => _PictureCard(
               picture: pic,
-              onDelete: () => _confirmDelete(context, ref, l10n, pic),
+              onDelete: () => _confirmDeleteSheet(context, ref, l10n, pic),
             ),
           ),
       ],
@@ -128,32 +121,49 @@ class TransactionPicturesGallery extends ConsumerWidget {
     }
   }
 
-  Future<void> _confirmDelete(
+  Future<void> _confirmDeleteSheet(
     BuildContext context,
     WidgetRef ref,
     AppLocalizations l10n,
     PictureOut pic,
   ) async {
-    final confirmed = await showDialog<bool>(
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final confirmed = await showModalBottomSheet<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.expensesPictureDeleteTitle),
-        content: Text(l10n.expensesPictureDeleteBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l10n.expensesPictureDeleteCancel),
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.expensesPictureDeleteTitle,
+                style: HoomiOneUi.title(ctx),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              Text(
+                l10n.expensesPictureDeleteBody,
+                style: HoomiOneUi.body(ctx),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: HoomiSpacing.xl),
+              FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: colors.danger),
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(l10n.expensesPictureDeleteConfirm),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              FilledButton.tonal(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: Text(l10n.expensesPictureDeleteCancel),
+              ),
+            ],
           ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(
-                context,
-              ).extension<HoomiColors>()!.danger,
-            ),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l10n.expensesPictureDeleteConfirm),
-          ),
-        ],
+        ),
       ),
     );
     if (confirmed != true) return;
@@ -179,44 +189,53 @@ class _PictureCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Container(
-      margin: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-      padding: const EdgeInsets.all(HoomiSpacing.sm),
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.receipt_long_outlined, color: colors.inkSoft),
-          const SizedBox(width: HoomiSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  picture.originalFilename.isEmpty
-                      ? picture.id
-                      : picture.originalFilename,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                    color: colors.ink,
-                  ),
-                ),
-                Text(
-                  picture.mimeType,
-                  style: TextStyle(fontSize: 12, color: colors.inkMuted),
-                ),
-              ],
+    final filename = picture.originalFilename.isEmpty
+        ? picture.id
+        : picture.originalFilename;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+      child: HoomiOneUiInteractionBlock(
+        padding: const EdgeInsets.all(HoomiSpacing.sm),
+        child: Row(
+          children: [
+            CircleAvatar(
+              backgroundColor: colors.surfaceAlt,
+              foregroundColor: colors.inkSoft,
+              radius: 20,
+              child: const Icon(Icons.receipt_long_outlined, size: 20),
             ),
-          ),
-          IconButton(
-            icon: Icon(Icons.delete_outline, color: colors.danger),
-            onPressed: onDelete,
-          ),
-        ],
+            const SizedBox(width: HoomiSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    filename,
+                    overflow: TextOverflow.ellipsis,
+                    style: HoomiOneUi.mainList(
+                      context,
+                    )?.copyWith(color: colors.ink, fontWeight: FontWeight.w500),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    picture.mimeType,
+                    style: HoomiOneUi.subList(
+                      context,
+                    )?.copyWith(color: colors.inkMuted),
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              icon: Icon(Icons.delete_outline, color: colors.danger, size: 20),
+              tooltip:
+                  AppLocalizations.of(context)?.expensesPictureDeleteConfirm ??
+                  'Delete',
+              onPressed: onDelete,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -238,7 +257,10 @@ class _EmptyOrError extends StatelessWidget {
           children: [
             Icon(icon, size: 40, color: colors.inkMuted),
             const SizedBox(height: HoomiSpacing.sm),
-            Text(message, style: TextStyle(color: colors.inkMuted)),
+            Text(
+              message,
+              style: HoomiOneUi.body(context)?.copyWith(color: colors.inkMuted),
+            ),
           ],
         ),
       ),

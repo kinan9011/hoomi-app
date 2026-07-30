@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/one_ui.dart';
+
+/// One UI compliant day cell widget for calendar view.
 class TransactionCalendarDay extends StatelessWidget {
   const TransactionCalendarDay({
     super.key,
@@ -8,6 +14,8 @@ class TransactionCalendarDay extends StatelessWidget {
     required this.income,
     required this.expense,
     required this.onTap,
+    this.isSelected = false,
+    this.isToday = false,
   });
 
   final DateTime day;
@@ -15,51 +23,102 @@ class TransactionCalendarDay extends StatelessWidget {
   final double income;
   final double expense;
   final VoidCallback onTap;
+  final bool isSelected;
+  final bool isToday;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey.shade300),
-        ),
-        padding: const EdgeInsets.all(4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('${day.day}',
-                style: Theme.of(context).textTheme.bodyMedium),
-            if (count > 0)
-              Container(
-                margin: const EdgeInsets.only(top: 4),
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                decoration: BoxDecoration(
-                  color: Colors.blue.shade100,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text('$count', style: const TextStyle(fontSize: 10)),
+    final colors =
+        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+
+    return Material(
+      color: isSelected
+          ? colors.accent.withValues(alpha: 0.12)
+          : Theme.of(context).colorScheme.surface,
+      borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: isToday
+                  ? colors.accent
+                  : Theme.of(
+                      context,
+                    ).colorScheme.outlineVariant.withValues(alpha: 0.5),
+              width: isToday ? 1.5 : 0.5,
+            ),
+            borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
+          ),
+          padding: const EdgeInsets.all(HoomiSpacing.xs),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    '${day.day}',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: isToday || count > 0
+                          ? FontWeight.bold
+                          : FontWeight.normal,
+                      color: isToday ? colors.accent : colors.ink,
+                    ),
+                  ),
+                  if (count > 0)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.accent.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        '$count',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: colors.accent,
+                        ),
+                      ),
+                    ),
+                ],
               ),
-            if (income > 0)
-              Container(
-                width: 6,
-                height: 6,
-                decoration: const BoxDecoration(
-                  color: Colors.green,
-                  shape: BoxShape.circle,
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (income > 0)
+                    Text(
+                      '+${NumberFormat.compact().format(income)}',
+                      style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w600,
+                        color: colors.success,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  if (expense > 0)
+                    Text(
+                      '-${NumberFormat.compact().format(expense)}',
+                      style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w600,
+                        color: colors.danger,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                ],
               ),
-            if (expense > 0)
-              Container(
-                width: 6,
-                height: 6,
-                margin: const EdgeInsets.only(top: 2),
-                decoration: const BoxDecoration(
-                  color: Colors.red,
-                  shape: BoxShape.circle,
-                ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

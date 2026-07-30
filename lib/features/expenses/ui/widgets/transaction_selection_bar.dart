@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 
+/// One UI compliant bottom action bar for multi-selection mode.
 class TransactionSelectionBar extends StatelessWidget {
   const TransactionSelectionBar({
     super.key,
@@ -18,22 +22,39 @@ class TransactionSelectionBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasSelection = selectedCount > 0;
     final l10n = AppLocalizations.of(context)!;
-    return Material(
-      elevation: 2,
+    final colors =
+        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+
+    return HoomiOneUiBottomActionBar(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(
+          horizontal: HoomiOneUi.minimumSideMargin,
+          vertical: HoomiSpacing.xs,
+        ),
         child: Row(
           children: [
-            Text(l10n.expensesTransactionsAllSelected(selectedCount)),
-            const Spacer(),
             IconButton(
               icon: const Icon(Icons.close),
               tooltip: l10n.expensesTransactionsAllClear,
               onPressed: onClear,
             ),
-            IconButton(
-              icon: const Icon(Icons.delete),
-              tooltip: l10n.expensesTransactionsAllDeleteSelected(selectedCount),
+            const SizedBox(width: HoomiSpacing.xs),
+            Text(
+              l10n.expensesTransactionsAllSelected(selectedCount),
+              style: HoomiOneUi.mainList(
+                context,
+              )?.copyWith(fontWeight: FontWeight.w700, color: colors.ink),
+            ),
+            const Spacer(),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: colors.danger,
+                foregroundColor: colors.accentInk,
+              ),
+              icon: const Icon(Icons.delete_outline, size: 18),
+              label: Text(
+                l10n.expensesTransactionsAllDeleteSelected(selectedCount),
+              ),
               onPressed: hasSelection ? onDelete : null,
             ),
           ],

@@ -13,6 +13,10 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/transactions_map_controller.dart';
 import '../models/expenses_models.dart';
@@ -115,18 +119,20 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
   ) {
     Widget content;
     if (state.status == TransactionsMapStatus.loading && state.points.isEmpty) {
-      content = const Center(child: CircularProgressIndicator());
+      content = const LoadingView();
     } else if (state.points.isEmpty &&
         state.status == TransactionsMapStatus.error &&
         !pickMode) {
-      content = _ErrorBlock(
+      content = ErrorView(
         message: state.error?.toString() ?? l10n.expensesMapLoadError,
-        colors: colors,
       );
     } else if (state.points.isEmpty &&
         state.status == TransactionsMapStatus.loaded &&
         !pickMode) {
-      content = _EmptyBlock(colors: colors, l10n: l10n);
+      content = EmptyStateView(
+        icon: Icons.map_outlined,
+        title: l10n.expensesMapPointsEmpty,
+      );
     } else {
       final centre = _centreOf(state.points);
       content = _TilePreview(
@@ -152,8 +158,18 @@ class ExpensesTransactionsMapView extends ConsumerWidget {
             final size = constraints.biggest;
             final centre = _centreOf(state.points);
             final n = 1 << zoom;
-            final lat = _latFromY(details.localPosition.dy, centre.$1, size.height, n);
-            final lng = _lngFromX(details.localPosition.dx, centre.$2, size.width, n);
+            final lat = _latFromY(
+              details.localPosition.dy,
+              centre.$1,
+              size.height,
+              n,
+            );
+            final lng = _lngFromX(
+              details.localPosition.dx,
+              centre.$2,
+              size.width,
+              n,
+            );
             onTapPosition?.call((lat: lat, lng: lng));
           },
           child: content,
@@ -195,9 +211,6 @@ class _TilePreview extends StatefulWidget {
     required this.l10n,
     this.pickMode = false,
     this.onTapPosition,
-    // ponytail: pendingLatLng reserved for a future picker that re-feeds
-    // the picked location back to the preview; no caller wires it yet.
-    // ignore: unused_element_parameter
     this.pendingLatLng,
   });
 
@@ -269,8 +282,6 @@ class _TilePreviewState extends State<_TilePreview> {
             y,
           );
           if (!mounted) {
-            // Bail out of the whole grid load — caller will re-trigger on
-            // the next build via didUpdateWidget.
             return <List<ImageProvider?>>[];
           }
           row.add(
@@ -287,15 +298,16 @@ class _TilePreviewState extends State<_TilePreview> {
 
   @override
   Widget build(BuildContext context) {
+    final surfaceColor = Theme.of(context).colorScheme.surfaceContainerHighest;
     return Stack(
       children: [
-        Positioned.fill(child: Container(color: Colors.grey.shade300)),
+        Positioned.fill(child: Container(color: surfaceColor)),
         Positioned.fill(
           child: FutureBuilder<List<List<ImageProvider?>>>(
             future: _tilesFuture,
             builder: (context, snap) {
               if (!snap.hasData) {
-                return const Center(child: CircularProgressIndicator());
+                return const LoadingView();
               }
               final grid = snap.data!;
               return Column(
@@ -306,7 +318,7 @@ class _TilePreviewState extends State<_TilePreview> {
                         final img = grid[i][j];
                         return Expanded(
                           child: img == null
-                              ? Container(color: Colors.grey.shade400)
+                              ? Container(color: surfaceColor)
                               : Image(image: img, fit: BoxFit.cover),
                         );
                       }),
@@ -357,15 +369,6 @@ class _MarkerPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final n = 1 << zoom;
-    int tileX(double lng) =>
-        ((lng + 180.0) / 360.0 * n).floor().clamp(0, n - 1);
-    int tileY(double lat) {
-      final latRad = lat * math.pi / 180.0;
-      return ((1.0 - _asinh(math.tan(latRad)) / math.pi) / 2.0 * n)
-          .floor()
-          .clamp(0, n - 1);
-    }
-
     double xFor(double lng) {
       final xt = (lng + 180.0) / 360.0 * n;
       final cxt = (centreLng + 180.0) / 360.0 * n;
@@ -388,20 +391,17 @@ class _MarkerPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
     for (final p in points) {
-      // Suppress unused-helper warnings while keeping projection helpers local.
-      tileX(p.geoLongitude);
-      tileY(p.geoLatitude);
       final pos = Offset(xFor(p.geoLongitude), yFor(p.geoLatitude));
       if (!pos.dx.isFinite || !pos.dy.isFinite) continue;
-      canvas.drawCircle(pos, 6, paint);
-      canvas.drawCircle(pos, 6, outline);
+      canvas.drawCircle(pos, 8, paint);
+      canvas.drawCircle(pos, 8, outline);
     }
     if (pickMode && pendingLatLng != null) {
       final p = pendingLatLng!;
       final pos = Offset(xFor(p.lng), yFor(p.lat));
       if (pos.dx.isFinite && pos.dy.isFinite) {
-        canvas.drawCircle(pos, 8, paint);
-        canvas.drawCircle(pos, 8, outline);
+        canvas.drawCircle(pos, 10, paint);
+        canvas.drawCircle(pos, 10, outline);
       }
     }
   }
@@ -434,26 +434,35 @@ class _PointsList extends StatelessWidget {
     if (state.points.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Text(l10n.expensesMapPointsEmpty),
+        child: Text(
+          l10n.expensesMapPointsEmpty,
+          style: HoomiOneUi.subList(context)?.copyWith(color: colors.inkMuted),
+        ),
       );
     }
     return ConstrainedBox(
-      constraints: const BoxConstraints(maxHeight: 180),
+      constraints: const BoxConstraints(maxHeight: 200),
       child: ListView.builder(
         itemCount: state.points.length,
         itemBuilder: (context, index) {
           final p = state.points[index];
+          final title = p.locationName.isEmpty ? p.id : p.locationName;
           return ListTile(
-            dense: true,
-            leading: const Icon(Icons.place_outlined),
+            contentPadding: const EdgeInsetsDirectional.symmetric(
+              horizontal: HoomiOneUi.minimumSideMargin,
+            ),
+            leading: CircleAvatar(
+              backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+              foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
+              child: const Icon(Icons.place_outlined),
+            ),
             title: Text(
-              '${p.locationName.isEmpty ? p.id : p.locationName} '
-              '· ${p.amount} ${p.categoryName}',
+              '$title · ${p.amount} ${p.categoryName}',
+              style: HoomiOneUi.mainList(context),
             ),
             subtitle: Text(
-              '${p.geoLatitude.toStringAsFixed(5)}, '
-              '${p.geoLongitude.toStringAsFixed(5)}',
-              style: const TextStyle(fontFamily: 'monospace'),
+              '${p.geoLatitude.toStringAsFixed(5)}, ${p.geoLongitude.toStringAsFixed(5)}',
+              style: HoomiOneUi.subList(context),
             ),
             trailing: IconButton(
               icon: const Icon(Icons.open_in_new),
@@ -462,46 +471,6 @@ class _PointsList extends StatelessWidget {
             ),
           );
         },
-      ),
-    );
-  }
-}
-
-class _EmptyBlock extends StatelessWidget {
-  const _EmptyBlock({required this.colors, required this.l10n});
-
-  final HoomiColors colors;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.map_outlined, size: 48, color: colors.inkSoft),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(l10n.expensesMapPointsEmpty),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ErrorBlock extends StatelessWidget {
-  const _ErrorBlock({required this.message, required this.colors});
-  final String message;
-  final HoomiColors colors;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Text(message, textAlign: TextAlign.center),
       ),
     );
   }

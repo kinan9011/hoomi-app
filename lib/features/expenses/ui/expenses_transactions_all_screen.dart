@@ -24,7 +24,6 @@ import '../models/transaction_query.dart';
 import 'expenses_transactions_filter_sheet.dart';
 import 'widgets/export_dialog.dart';
 import 'widgets/transaction_calendar_view.dart';
-import 'widgets/transaction_filter_bar.dart';
 import 'widgets/transaction_list_row.dart';
 import 'widgets/transaction_pagination.dart';
 import 'widgets/transaction_selection_bar.dart';
@@ -35,18 +34,16 @@ import 'widgets/transaction_totals_card.dart';
 ///
 /// Same widget powers both `/expenses/transactions` (no scope) and
 /// `/expenses/wallets/:id/transactions` (account scope via [initialAccountId]).
-///
-/// When [showAppBar] is `false` (the route-factory default), the screen owns
-/// the title strip + FAB so it can be embedded inside any shell.
 class ExpensesTransactionsAllScreen extends ConsumerStatefulWidget {
   const ExpensesTransactionsAllScreen({
     super.key,
     this.initialAccountId,
-    this.showAppBar = false,
+    // this.showAppBar = true,
   });
 
   final String? initialAccountId;
-  final bool showAppBar;
+  // Optional app bar integration placeholder:
+  // final bool showAppBar;
 
   @override
   ConsumerState<ExpensesTransactionsAllScreen> createState() =>
@@ -57,11 +54,12 @@ class _ExpensesTransactionsAllScreenState
     extends ConsumerState<ExpensesTransactionsAllScreen> {
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final colors =
+        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
     final l10n = AppLocalizations.of(context)!;
-    final width = MediaQuery.of(context).size.width;
-    final isWide = width >= 1024;
-    final isTablet = width >= 600 && width < 1024;
+    final size = MediaQuery.sizeOf(context);
+    final isWide = size.width >= 1024;
+    final isTablet = size.width >= 600 && size.width < 1024;
 
     final listState = ref.watch(
       transactionListControllerProvider(widget.initialAccountId),
@@ -80,7 +78,8 @@ class _ExpensesTransactionsAllScreenState
     final categories = ref.watch(categoryListControllerProvider).categories;
     final tagsState = ref.watch(tagsListControllerProvider(null));
     final groupsState = ref.watch(tagGroupsListControllerProvider);
-    final referenceLoading = tagsState.status == TagsListStatus.loading ||
+    final referenceLoading =
+        tagsState.status == TagsListStatus.loading ||
         groupsState.status == TagGroupsListStatus.loading;
 
     final accountsById = {for (final a in accounts) a.id: a};
@@ -110,7 +109,7 @@ class _ExpensesTransactionsAllScreenState
         body = const LoadingView();
       }
     } else {
-      body = RefreshIndicator(
+      body = RefreshIndicator.adaptive(
         onRefresh: listController.refresh,
         child: _buildContent(
           context,
@@ -133,50 +132,49 @@ class _ExpensesTransactionsAllScreenState
     }
 
     return Scaffold(
-      backgroundColor: colors.bg,
-      appBar: widget.showAppBar
-          ? AppBar(
-              title: Text(l10n.expensesTransactionsTitle),
-              actions: [
-                IconButton(
-                  icon: const Icon(Icons.add),
-                  onPressed: () => context.push(
-                    '${Routes.expensesTransactionCreate_}?accountId=${widget.initialAccountId ?? ''}',
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.download),
-                  onPressed: () {
-                    AnalyticsService.instance.logEvent(
-                      'expenses_transactions_export',
-                    );
-                    showExportDialog(
-                      context,
-                      filters: queryState.query,
-                      selectedIds: ready?.selectedIds.toList(),
-                    );
-                  },
-                ),
-              ],
-            )
-          : null,
-      floatingActionButton: widget.showAppBar
-          ? null
-          : FloatingActionButton.extended(
-              backgroundColor: colors.accent,
-              foregroundColor: colors.accentInk,
-              onPressed: () => context.push(
-                '${Routes.expensesTransactionCreate_}?accountId=${widget.initialAccountId ?? ''}',
-              ),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.expensesTransactionAddTitle),
-            ),
-      body: SafeArea(
-        top: !widget.showAppBar,
-        child: HoomiOneUiResponsiveContent(child: body),
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      // Optional app bar placeholder:
+      // appBar: widget.showAppBar ? _buildAppBar(context) : null,
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: colors.accent,
+        foregroundColor: colors.accentInk,
+        onPressed: () => context.push(
+          '${Routes.expensesTransactionCreate_}?accountId=${widget.initialAccountId ?? ''}',
+        ),
+        icon: const Icon(Icons.add),
+        label: Text(l10n.expensesTransactionAddTitle),
       ),
+      body: SafeArea(child: HoomiOneUiResponsiveContent(child: body)),
     );
   }
+
+  /// Optional app bar builder placeholder.
+  /// Un-comment when optional app bar support is enabled across the shell.
+  /*
+  PreferredSizeWidget _buildAppBar(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AppBar(
+      title: Text(l10n.expensesTransactionsTitle),
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.add),
+          tooltip: l10n.expensesTransactionAddTitle,
+          onPressed: () => context.push(
+            '${Routes.expensesTransactionCreate_}?accountId=${widget.initialAccountId ?? ''}',
+          ),
+        ),
+        IconButton(
+          icon: const Icon(Icons.download_outlined),
+          tooltip: l10n.expensesTransactionsAllExport,
+          onPressed: () {
+            AnalyticsService.instance.logEvent('expenses_transactions_export');
+            showExportDialog(context, filters: TransactionQuery.empty());
+          },
+        ),
+      ],
+    );
+  }
+  */
 
   Widget _buildContent(
     BuildContext context,
@@ -210,23 +208,16 @@ class _ExpensesTransactionsAllScreenState
       onViewChanged: queryController.setView,
     );
 
-    final filterBar = TransactionFilterBar(
-      state: queryState,
-      accounts: accounts,
-      categories: categories,
-      tags: tags,
-      tagGroups: tagGroups,
-      referenceLoading: referenceLoading,
-      controller: queryController,
-    );
-
     Widget listArea;
     if (view == TransactionView.list) {
       if (empty) {
-        listArea = EmptyStateView(
-          icon: Icons.receipt_long_outlined,
-          title: l10n.expensesTransactionListEmpty,
-          subtitle: l10n.expensesTransactionListEmptyBody,
+        listArea = SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: EmptyStateView(
+            icon: Icons.receipt_long_outlined,
+            title: l10n.expensesTransactionListEmpty,
+            subtitle: l10n.expensesTransactionListEmptyBody,
+          ),
         );
       } else if (isWide || isTablet) {
         listArea = TransactionTable(
@@ -243,9 +234,8 @@ class _ExpensesTransactionsAllScreenState
           onDelete: (id) async {
             await listController.deleteOne(id);
           },
-          onTap: (id) => context.push(
-            Routes.expensesTransactionDetail_(txId: id),
-          ),
+          onTap: (id) =>
+              context.push(Routes.expensesTransactionDetail_(txId: id)),
         );
       } else {
         final grouped = _groupByDate(data.transactions);
@@ -257,11 +247,17 @@ class _ExpensesTransactionsAllScreenState
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Container(
-                  color: colors.surface,
-                  padding: const EdgeInsets.all(HoomiSpacing.sm),
+                  color: Theme.of(context).colorScheme.surfaceContainerLow,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiOneUi.minimumSideMargin,
+                    vertical: HoomiSpacing.xs,
+                  ),
                   child: Text(
                     entry.key,
-                    style: Theme.of(context).textTheme.titleSmall,
+                    style: HoomiOneUi.subheader(context)?.copyWith(
+                      color: colors.inkMuted,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 ...entry.value.map(
@@ -269,6 +265,9 @@ class _ExpensesTransactionsAllScreenState
                     tx: tx,
                     account: accountsById[tx.accountId],
                     category: categoriesById[tx.categoryId ?? ''],
+                    isSelected: selected.contains(tx.id),
+                    onSelectToggle: (v) =>
+                        listController.toggleSelection(tx.id),
                     onTap: () => context.push(
                       Routes.expensesTransactionDetail_(txId: tx.id),
                     ),
@@ -324,61 +323,69 @@ class _ExpensesTransactionsAllScreenState
             selectedCount: selected.length,
             onClear: listController.clearSelection,
             onDelete: () async {
-              final confirmed = await _confirmBulkDelete(context, l10n);
+              final confirmed = await _confirmBulkDeleteSheet(context, l10n);
               if (confirmed != true) return;
               try {
                 await listController.deleteSelected();
               } catch (_) {
                 if (!context.mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.expensesTransactionsAllDeleteError)),
+                  SnackBar(
+                    content: Text(l10n.expensesTransactionsAllDeleteError),
+                  ),
                 );
               }
             },
           );
 
-    if (isWide) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(width: 320, child: filterBar),
-          const VerticalDivider(width: 1),
-          Expanded(
-            child: Column(
-              children: [
-                if (!widget.showAppBar) _TitleHeader(l10n: l10n),
-                Padding(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  child: totalsCard,
-                ),
-                ?selectionBar,
-                Expanded(child: listArea),
-                pagination,
-              ],
-            ),
-          ),
-        ],
-      );
-    }
     return Column(
       children: [
-        if (!widget.showAppBar) _TitleHeader(l10n: l10n),
+        // When optional app bar support is enabled, hide this page header so the
+        // title and navigation action remain single-source.
+        _TitleHeader(l10n: l10n, ready: ready, queryState: queryState),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+          child: totalsCard,
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
           child: Row(
             children: [
-              Expanded(child: totalsCard),
-              IconButton(
-                icon: const Icon(Icons.filter_alt),
-                onPressed: () => showTransactionsFilterSheet(
-                  context,
-                  ref,
-                  initialAccountId: widget.initialAccountId,
+              Expanded(
+                child: SearchBar(
+                  hintText: l10n.expensesTransactionsAllSearch,
+                  leading: const Icon(Icons.search, size: 20),
+                  elevation: WidgetStateProperty.all(0),
+                  backgroundColor: WidgetStateProperty.all(
+                    Theme.of(context).colorScheme.surfaceContainerLow,
+                  ),
+                  onSubmitted: queryController.updateKeyword,
+                  onChanged: queryController.updateKeyword,
+                ),
+              ),
+              const SizedBox(width: HoomiSpacing.xs),
+              Badge(
+                isLabelVisible: queryState.hasActiveFilters,
+                child: IconButton.filledTonal(
+                  icon: const Icon(Icons.filter_alt_outlined),
+                  tooltip: l10n.expensesTransactionsAllFiltersTitle,
+                  onPressed: () => showTransactionsFilterSheet(
+                    context,
+                    ref,
+                    initialAccountId: widget.initialAccountId,
+                    accounts: accounts,
+                    categories: categories,
+                    tags: tags,
+                    tagGroups: tagGroups,
+                    referenceLoading: referenceLoading,
+                  ),
                 ),
               ),
             ],
           ),
         ),
+        const SizedBox(height: HoomiSpacing.xs),
         ?selectionBar,
         Expanded(child: listArea),
         pagination,
@@ -413,47 +420,107 @@ class _ExpensesTransactionsAllScreenState
   }
 }
 
-Future<bool?> _confirmBulkDelete(BuildContext context, AppLocalizations l10n) {
-  return showDialog<bool>(
+/// One UI compliant bottom sheet for delete confirmation.
+Future<bool?> _confirmBulkDeleteSheet(
+  BuildContext context,
+  AppLocalizations l10n,
+) {
+  final colors =
+      Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+  return showModalBottomSheet<bool>(
     context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(l10n.expensesTransactionsAllDeleteTitle),
-      content: Text(l10n.expensesTransactionsAllDeleteBody),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop(false),
-          child: Text(l10n.commonCancel),
+    isScrollControlled: true,
+    useSafeArea: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(HoomiOneUi.focusBlockRadius),
+      ),
+    ),
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                width: 36,
+                height: 4,
+                margin: const EdgeInsets.only(bottom: HoomiSpacing.md),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.outlineVariant,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            Text(
+              l10n.expensesTransactionsAllDeleteTitle,
+              style: HoomiOneUi.title(ctx),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              l10n.expensesTransactionsAllDeleteBody,
+              style: HoomiOneUi.body(ctx)?.copyWith(color: colors.inkMuted),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: HoomiSpacing.xl),
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: colors.danger),
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(l10n.expensesTransactionDeleteConfirm),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            OutlinedButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(l10n.commonCancel),
+            ),
+          ],
         ),
-        FilledButton(
-          onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text(l10n.expensesTransactionDeleteConfirm),
-        ),
-      ],
+      ),
     ),
   );
 }
 
 class _TitleHeader extends StatelessWidget {
-  const _TitleHeader({required this.l10n});
+  const _TitleHeader({
+    required this.l10n,
+    this.ready,
+    required this.queryState,
+  });
 
   final AppLocalizations l10n;
+  final TransactionListReady? ready;
+  final TransactionsQueryState queryState;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        HoomiSpacing.md,
-        HoomiSpacing.lg,
-        HoomiSpacing.md,
-        HoomiSpacing.sm,
-      ),
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Text(
-          l10n.expensesTransactionsTitle,
-          style: HoomiOneUi.title(context)?.copyWith(color: colors.ink),
-        ),
+      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+      child: Row(
+        children: [
+          Expanded(
+            child: HoomiOneUiViewingHeader(
+              title: l10n.expensesTransactionsTitle,
+              subtitle: ready == null ? '' : '${ready!.data.totalCount} items',
+            ),
+          ),
+          IconButton.filledTonal(
+            icon: const Icon(Icons.download_outlined),
+            tooltip: l10n.expensesTransactionsAllExport,
+            onPressed: () {
+              AnalyticsService.instance.logEvent(
+                'expenses_transactions_export',
+              );
+              showExportDialog(
+                context,
+                filters: ready?.activeQuery ?? queryState.query,
+                selectedIds: ready?.selectedIds.toList(),
+              );
+            },
+          ),
+        ],
       ),
     );
   }
