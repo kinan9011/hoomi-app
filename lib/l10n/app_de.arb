@@ -4002,7 +4002,7 @@
   "expensesFormLocationNotPicked": "Nicht ausgewählt",
   "expensesTransactionsAllApply": "Anwenden",
   "expensesTransactionsAllCalendarView": "Kalender",
-  "expensesTransactionsAllClear": "Löschen",
+  "expensesTransactionsAllClear": "Auswahl aufheben",
   "expensesTransactionsAllDateRangeError": "Das Enddatum muss nach dem Startdatum liegen. Der Datumsfilter wird erst nach der Korrektur angewendet.",
   "expensesTransactionsAllDeleteBody": "Möchten Sie die ausgewählten Transaktionen wirklich löschen?",
   "expensesTransactionsAllDeleteError": "Löschen fehlgeschlagen. Bitte erneut versuchen.",

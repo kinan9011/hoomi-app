@@ -17795,7 +17795,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesTransactionsAllCalendarView => 'Kalender';
 
   @override
-  String get expensesTransactionsAllClear => 'Löschen';
+  String get expensesTransactionsAllClear => 'Auswahl aufheben';
 
   @override
   String get expensesTransactionsAllDateRangeError =>
