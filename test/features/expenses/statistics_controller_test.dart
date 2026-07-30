@@ -159,7 +159,9 @@ class _FakeRepo extends ExpensesRepository {
   final List<AmountsQueryRow> amounts;
   final Object? error;
   final List<AmountsQueryRow> Function(StatsQuery, AmountsGroupBy)?
-  amountsBuilder;
+  // ponytail: dart fix --apply removed constructor param that initialized this
+  // final field, leaving it uninitialized. Default null keeps compile + tests.
+  amountsBuilder = null;
 
   int amountsCalls = 0;
   AmountsGroupBy lastGroupBy = AmountsGroupBy.category;
