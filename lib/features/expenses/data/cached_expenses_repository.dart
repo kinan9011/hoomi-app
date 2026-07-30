@@ -7,6 +7,8 @@ import '../../../core/logging/logs.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../models/expenses_models.dart';
 import '../models/expenses_v23_models.dart';
+import '../models/transaction_list_out.dart';
+import '../models/transaction_query.dart';
 import 'expenses_repository.dart';
 
 /// Cache-aware decorator for [ExpensesRepository].
@@ -237,38 +239,31 @@ class CachedExpensesRepository implements ExpensesRepository {
   }
 
   @override
-  Future<List<TransactionOut>> fetchTransactions({
-    Map<String, dynamic>? query,
+  Future<TransactionListOut> fetchTransactions(
+    TransactionQuery query, {
     CancelToken? cancelToken,
   }) async {
     final g = _gid();
     if (g == null) {
-      return _inner.fetchTransactions(query: query, cancelToken: cancelToken);
+      return _inner.fetchTransactions(query, cancelToken: cancelToken);
     }
-    final h = _hashParams({...?query, 'cancel': cancelToken?.hashCode});
-    final id = 'list:$h';
-    final hit = await _read(g, _transactionsType, id);
+    final cacheKey = _transactionsCacheKey(query);
+    final hit = await _read(g, _transactionsType, cacheKey);
     if (hit != null) {
-      final items = hit['items'];
-      if (items is List) {
-        return items
-            .whereType<Map<String, dynamic>>()
-            .map(TransactionOut.fromJson)
-            .toList(growable: false);
-      }
-      return const <TransactionOut>[];
+      return TransactionListOut.fromJson(hit);
     }
     final fresh = await _inner.fetchTransactions(
-      query: query,
+      query,
       cancelToken: cancelToken,
     );
-    await _write(
-      g,
-      _transactionsType,
-      id,
-      {'items': fresh.map((t) => t.toJson()).toList(growable: false)},
-    );
+    await _write(g, _transactionsType, cacheKey, fresh.toJson());
     return fresh;
+  }
+
+  String _transactionsCacheKey(TransactionQuery query) {
+    final j = query.toApiJson()..remove('page');
+    final sorted = j.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+    return sorted.map((e) => '${e.key}=${e.value}').join('&');
   }
 
   @override

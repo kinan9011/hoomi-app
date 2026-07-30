@@ -1,9 +1,12 @@
+import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/features/expenses/data/cached_expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
+import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
+import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockExpensesRepository extends Mock implements ExpensesRepository {}
@@ -123,17 +126,48 @@ void main() {
   });
 
   group('fetchTransactions', () {
+    setUp(() {
+      registerFallbackValue(TransactionQuery.empty());
+    });
+
     test('cache miss falls through to network and writes list cache', () async {
       when(() => inner.fetchTransactions(
-            query: any(named: 'query'),
+            any(),
             cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => [sampleTransaction()]);
-
-      final result = await cache.fetchTransactions();
-      expect(result, hasLength(1));
+          )).thenAnswer((_) async => TransactionListOut(transactions: [sampleTransaction()]));
+      final result = await cache.fetchTransactions(TransactionQuery.empty());
+      expect(result.transactions, hasLength(1));
       final rows = await db.select(db.cachedEntities).get();
       expect(rows.where((r) => r.entityType == 'expenses_transactions'),
           isNotEmpty);
+    });
+
+    test('same logical query reuses cache across page changes', () async {
+      when(() => inner.fetchTransactions(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          )).thenAnswer((_) async => TransactionListOut(transactions: [sampleTransaction()]));
+      await cache.fetchTransactions(TransactionQuery.empty().copyWith(page: 1));
+      await cache.fetchTransactions(TransactionQuery.empty().copyWith(page: 2));
+      verify(() => inner.fetchTransactions(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          )).called(1);
+    });
+
+    test('cache key does not include cancel token hash', () async {
+      when(() => inner.fetchTransactions(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          )).thenAnswer((_) async => TransactionListOut(transactions: [sampleTransaction()]));
+      final a = CancelToken();
+      final b = CancelToken();
+      await cache.fetchTransactions(TransactionQuery.empty(), cancelToken: a);
+      await cache.fetchTransactions(TransactionQuery.empty(), cancelToken: b);
+      verify(() => inner.fetchTransactions(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          )).called(1);
     });
   });
 
