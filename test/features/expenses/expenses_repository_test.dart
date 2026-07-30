@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
@@ -820,7 +821,7 @@ void main() {
   });
 
   group('Exchange Rates (Phase 105 — API-08)', () {
-    test('fetchExchangeRates GETs /exchange-rates', () async {
+    test('fetchExchangeRates bypasses stale cached responses', () async {
       adapter.onGet = (_) => [
         {
           'from_currency': 'EUR',
@@ -832,10 +833,14 @@ void main() {
         },
       ];
       final rates = await repo.fetchExchangeRates();
+      final cacheOptions =
+          adapter.lastGetExtra?['@cache_options@'] as CacheOptions?;
       expect(rates, hasLength(1));
       expect(rates.first.fromCurrency, 'EUR');
       expect(rates.first.toCurrency, 'USD');
+      expect(rates.first.fetchedAtMs, 1700000000000);
       expect(rates.first.isCustom, false);
+      expect(cacheOptions?.policy, CachePolicy.noCache);
       expect(adapter.lastGet, '/api/v1/expenses/exchange-rates');
     });
 
@@ -1318,6 +1323,7 @@ class MockAdapter implements HttpClientAdapter {
   String? lastPut;
   String? lastDelete;
   Map<String, dynamic>? lastGetQuery;
+  Map<String, dynamic>? lastGetExtra;
   Map<String, dynamic>? lastPostBody;
   Map<String, dynamic>? lastPutBody;
   bool lastPostWasMultipart = false;
@@ -1346,6 +1352,7 @@ class MockAdapter implements HttpClientAdapter {
       case 'GET':
         lastGet = path;
         lastGetQuery = query;
+        lastGetExtra = Map<String, dynamic>.from(options.extra);
         // Try 2-arg call first; fall back to 1-arg for tests that register
         // a 1-arg onGet. Using try/catch avoids Dart's strict arity check.
         try {

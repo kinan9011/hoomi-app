@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
@@ -833,6 +834,10 @@ class ExpensesRepository {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         ExpensesApiPaths.exchangeRates,
+        options: const CacheOptions(
+          store: null,
+          policy: CachePolicy.noCache,
+        ).toOptions(),
         cancelToken: cancelToken,
       ),
     );
