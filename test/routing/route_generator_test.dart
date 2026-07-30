@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/routing/generated/manifest.dart';
 import 'package:hoomi_app/core/routing/screen_factories.dart';
 import 'package:hoomi_app/core/routing/shell_factory.dart';
+import 'package:hoomi_app/features/expenses/ui/expenses_transactions_all_screen.dart';
 import 'package:hoomi_app/features/food/ui/food_dashboard_screen.dart';
 import 'package:hoomi_app/features/food/ui/food_item_detail_screen.dart';
 import 'package:hoomi_app/features/settings/ui/modules_screen.dart';
@@ -82,6 +83,36 @@ void main() {
     expect(
       screenFactories['settingsModules']!(ctx, MockGoRouterState()),
       isA<ModulesScreen>(),
+    );
+  });
+
+  testWidgets(
+      'expensesTransactionsList renders ExpensesTransactionsAllScreen', (
+    tester,
+  ) async {
+    final ctx = await _pumpContext(tester);
+    final factory = screenFactories['expensesTransactionsList'];
+    expect(factory, isNotNull);
+    expect(
+      factory!(ctx, MockGoRouterState()),
+      isA<ExpensesTransactionsAllScreen>(),
+    );
+  });
+
+  testWidgets(
+      'expensesWalletTransactions routes wallet id into the screen', (
+    tester,
+  ) async {
+    final ctx = await _pumpContext(tester);
+    final factory = screenFactories['expensesWalletTransactions'];
+    expect(factory, isNotNull);
+    final state = MockGoRouterState();
+    when(() => state.pathParameters).thenReturn({'id': 'wallet-7'});
+    final widget = factory!(ctx, state);
+    expect(widget, isA<ExpensesTransactionsAllScreen>());
+    expect(
+      (widget as ExpensesTransactionsAllScreen).initialAccountId,
+      'wallet-7',
     );
   });
 

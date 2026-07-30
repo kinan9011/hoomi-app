@@ -31,31 +31,34 @@ class TransactionPagination extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      child: Row(
-        children: [
-          Text('Showing $_start-$_end of $totalCount'),
-          const SizedBox(width: 16),
-          DropdownButton<int>(
-            value: query.pageSize,
-            items: kTransactionPageSizeOptions
-                .map((s) => DropdownMenuItem(value: s, child: Text('$s / page')))
-                .toList(),
-            onChanged: (v) {
-              if (v != null) onPageSizeChanged(v);
-            },
-          ),
-          const Spacer(),
-          IconButton(
-            icon: const Icon(Icons.chevron_left),
-            tooltip: 'Previous',
-            onPressed: _isFirstPage ? null : onPrev,
-          ),
-          IconButton(
-            icon: const Icon(Icons.chevron_right),
-            tooltip: 'Next',
-            onPressed: _isLastPage ? null : onNext,
-          ),
-        ],
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            Text('Showing $_start-$_end of $totalCount'),
+            const SizedBox(width: 16),
+            DropdownButton<int>(
+              value: query.pageSize,
+              items: kTransactionPageSizeOptions
+                  .map((s) => DropdownMenuItem(value: s, child: Text('$s / page')))
+                  .toList(),
+              onChanged: (v) {
+                if (v != null) onPageSizeChanged(v);
+              },
+            ),
+            const SizedBox(width: 16),
+            IconButton(
+              icon: const Icon(Icons.chevron_left),
+              tooltip: 'Previous',
+              onPressed: _isFirstPage ? null : onPrev,
+            ),
+            IconButton(
+              icon: const Icon(Icons.chevron_right),
+              tooltip: 'Next',
+              onPressed: _isLastPage ? null : onNext,
+            ),
+          ],
+        ),
       ),
     );
   }

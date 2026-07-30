@@ -27,7 +27,7 @@ import '../../features/expenses/ui/expenses_template_form_screen.dart';
 import '../../features/expenses/ui/expenses_templates_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_detail_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_form_screen.dart';
-import '../../features/expenses/ui/expenses_transaction_list_screen.dart';
+import '../../features/expenses/ui/expenses_transactions_all_screen.dart';
 import '../../features/expenses/ui/expenses_transactions_map_view.dart';
 import '../../features/expenses/ui/widgets/expenses_location_map_picker_screen.dart';
 import '../../features/food/ui/food_audit_screen.dart';
@@ -318,22 +318,17 @@ final Map<String, ScreenFactory> screenFactories = {
   'expensesWalletEdit': (c, s) =>
       ExpensesAccountFormScreen(accountId: s.pathParameters['id']!),
   'expensesWalletTransactions': (c, s) =>
-      ExpensesTransactionListScreen(accountId: s.pathParameters['id']!),
+      ExpensesTransactionsAllScreen(
+        initialAccountId: s.pathParameters['id']!,
+      ),
 
   'expensesCategories': (c, s) => const ExpensesCategoryListScreen(),
   'expensesCategoryCreate': (c, s) => const ExpensesCategoryFormScreen(),
   'expensesCategoryEdit': (c, s) =>
       ExpensesCategoryFormScreen(categoryId: s.pathParameters['id']!),
 
-  'expensesTransactionsList': (c, s) {
-    final l10n = AppLocalizations.of(c)!;
-    return FeaturePlaceholderView(
-      icon: Icons.swap_horiz_outlined,
-      title: l10n.featureComingNext,
-      body: l10n.modulePlaceholderBody,
-      actionLabel: l10n.comingSoon,
-    );
-  },
+  'expensesTransactionsList': (c, s) =>
+      const ExpensesTransactionsAllScreen(),
   'expensesTransactionCreate': (c, s) => ExpensesTransactionFormScreen(
     accountId: s.uri.queryParameters['accountId'],
   ),

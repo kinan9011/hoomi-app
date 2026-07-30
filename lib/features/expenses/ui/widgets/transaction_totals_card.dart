@@ -23,22 +23,25 @@ class TransactionTotalsCard extends StatelessWidget {
       margin: const EdgeInsets.all(12),
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            _Stat(label: 'Selected', value: '$selectedCount'),
-            _Stat(label: 'Income', value: data.totalIncome),
-            _Stat(label: 'Expense', value: data.totalExpense),
-            _Stat(label: 'Net', value: data.totalNet),
-            const Spacer(),
-            SegmentedButton<TransactionView>(
-              segments: const [
-                ButtonSegment(value: TransactionView.list, label: Text('List')),
-                ButtonSegment(value: TransactionView.calendar, label: Text('Calendar')),
-              ],
-              selected: {view},
-              onSelectionChanged: (s) => onViewChanged(s.first),
-            ),
-          ],
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              _Stat(label: 'Selected', value: '$selectedCount'),
+              _Stat(label: 'Income', value: data.totalIncome),
+              _Stat(label: 'Expense', value: data.totalExpense),
+              _Stat(label: 'Net', value: data.totalNet),
+              const SizedBox(width: 12),
+              SegmentedButton<TransactionView>(
+                segments: const [
+                  ButtonSegment(value: TransactionView.list, label: Text('List')),
+                  ButtonSegment(value: TransactionView.calendar, label: Text('Calendar')),
+                ],
+                selected: {view},
+                onSelectionChanged: (s) => onViewChanged(s.first),
+              ),
+            ],
+          ),
         ),
       ),
     );

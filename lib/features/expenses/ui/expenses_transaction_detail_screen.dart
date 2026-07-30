@@ -144,7 +144,7 @@ class ExpensesTransactionDetailScreen extends ConsumerWidget {
     try {
       await ref
           .read(transactionListControllerProvider(tx.accountId).notifier)
-          .delete(transactionId);
+          .deleteOne(transactionId);
       if (!context.mounted) return;
       context.pop();
       ScaffoldMessenger.of(context).showSnackBar(
@@ -233,7 +233,9 @@ class _TransactionDetailBody extends StatelessWidget {
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 Text(
-                  NumberFormat('#,##0.00').format(transaction.amount),
+                  NumberFormat('#,##0.00').format(
+                    double.tryParse(transaction.amount) ?? 0,
+                  ),
                   style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.w600,
