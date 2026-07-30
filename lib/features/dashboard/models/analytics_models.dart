@@ -15,8 +15,9 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
         trimmed == '0001-01-01T00:00:00.000Z' ||
         trimmed == '0001-01-01T00:00:00+00:00' ||
         trimmed == '0001-01-01T00:00:00.000+00:00' ||
-        trimmed == '0001-01-01')
+        trimmed == '0001-01-01') {
       return null;
+    }
     return DateTime.parse(trimmed);
   }
   return null;

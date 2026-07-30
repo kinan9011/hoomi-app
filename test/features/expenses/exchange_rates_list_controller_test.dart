@@ -5,7 +5,7 @@ import 'package:hoomi_app/features/expenses/data/exchange_rates_list_controller.
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 
 void main() {
-  ExchangeRateOut _rate({
+  ExchangeRateOut rate({
     required String from,
     required String to,
     String rate = '10800000000',
@@ -51,8 +51,8 @@ void main() {
   group('ExchangeRatesListController.setCustom delegates to repository', () {
     test('returns + replaces matching pair in state', () async {
       final seed = <ExchangeRateOut>[
-        _rate(from: 'EUR', to: 'USD'),
-        _rate(from: 'GBP', to: 'USD'),
+        rate(from: 'EUR', to: 'USD'),
+        rate(from: 'GBP', to: 'USD'),
       ];
       final repo = _FakeRepo(seedRates: seed);
       final controller = ExchangeRatesListController(

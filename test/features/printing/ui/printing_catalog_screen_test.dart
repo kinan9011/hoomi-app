@@ -54,7 +54,6 @@ Widget _app(
   ],
   child: MaterialApp(
     theme: ThemeData.light().copyWith(
-      useMaterial3: false,
       splashFactory: NoSplash.splashFactory,
       extensions: [HoomiColors.light],
     ),

@@ -1,0 +1,228 @@
+# Review package: 0bc6baf7..7eb72ee2
+
+## Commits
+7eb72ee2 feat(expenses): calendar view + day widgets
+
+## Files changed
+ .../ui/widgets/transaction_calendar_day.dart       | 67 +++++++++++++++++
+ .../ui/widgets/transaction_calendar_view.dart      | 87 ++++++++++++++++++++++
+ .../ui/widgets/transaction_calendar_view_test.dart | 41 ++++++++++
+ 3 files changed, 195 insertions(+)
+
+## Diff
+diff --git a/lib/features/expenses/ui/widgets/transaction_calendar_day.dart b/lib/features/expenses/ui/widgets/transaction_calendar_day.dart
+new file mode 100644
+index 00000000..a6d4771d
+--- /dev/null
++++ b/lib/features/expenses/ui/widgets/transaction_calendar_day.dart
+@@ -0,0 +1,67 @@
++import 'package:flutter/material.dart';
++
++class TransactionCalendarDay extends StatelessWidget {
++  const TransactionCalendarDay({
++    super.key,
++    required this.day,
++    required this.count,
++    required this.income,
++    required this.expense,
++    required this.onTap,
++  });
++
++  final DateTime day;
++  final int count;
++  final double income;
++  final double expense;
++  final VoidCallback onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    return InkWell(
++      onTap: onTap,
++      child: Container(
++        decoration: BoxDecoration(
++          border: Border.all(color: Colors.grey.shade300),
++        ),
++        padding: const EdgeInsets.all(4),
++        child: Column(
++          crossAxisAlignment: CrossAxisAlignment.start,
++          children: [
++            Text('${day.day}',
++                style: Theme.of(context).textTheme.bodyMedium),
++            if (count > 0)
++              Container(
++                margin: const EdgeInsets.only(top: 4),
++                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
++                decoration: BoxDecoration(
++                  color: Colors.blue.shade100,
++                  borderRadius: BorderRadius.circular(8),
++                ),
++                child: Text('$count', style: const TextStyle(fontSize: 10)),
++              ),
++            if (income > 0)
++              Container(
++                width: 6,
++                height: 6,
++                decoration: const BoxDecoration(
++                  color: Colors.green,
++                  shape: BoxShape.circle,
++                ),
++              ),
++            if (expense > 0)
++              Container(
++                width: 6,
++                height: 6,
++                margin: const EdgeInsets.only(top: 2),
++                decoration: const BoxDecoration(
++                  color: Colors.red,
++                  shape: BoxShape.circle,
++                ),
++              ),
++          ],
++        ),
++      ),
++    );
++  }
++}
+\ No newline at end of file
+diff --git a/lib/features/expenses/ui/widgets/transaction_calendar_view.dart b/lib/features/expenses/ui/widgets/transaction_calendar_view.dart
+new file mode 100644
+index 00000000..e9e59359
+--- /dev/null
++++ b/lib/features/expenses/ui/widgets/transaction_calendar_view.dart
+@@ -0,0 +1,87 @@
++import 'package:flutter/material.dart';
++import 'package:intl/intl.dart';
++
++import '../../data/transaction_calendar_controller.dart';
++import '../../models/expenses_models.dart';
++import 'transaction_calendar_day.dart';
++
++class TransactionCalendarView extends StatelessWidget {
++  const TransactionCalendarView({
++    super.key,
++    required this.state,
++    required this.onDayTap,
++    required this.onMonthChange,
++  });
++
++  final TransactionCalendarState state;
++  final void Function(DateTime day) onDayTap;
++  final void Function(int year, int month) onMonthChange;
++
++  @override
++  Widget build(BuildContext context) {
++    final first = DateTime(state.year, state.month, 1);
++    final daysInMonth = DateTime(state.year, state.month + 1, 0).day;
++    final leadingBlanks = first.weekday % 7;
++    return SingleChildScrollView(
++      child: Column(
++      children: [
++        Row(
++          children: [
++            IconButton(
++              icon: const Icon(Icons.chevron_left),
++              onPressed: () {
++                final prev = state.month == 1
++                    ? DateTime(state.year - 1, 12, 1)
++                    : DateTime(state.year, state.month - 1, 1);
++                onMonthChange(prev.year, prev.month);
++              },
++            ),
++            Expanded(
++              child: Center(
++                child: Text(DateFormat.yMMMM().format(first)),
++              ),
++            ),
++            IconButton(
++              icon: const Icon(Icons.chevron_right),
++              onPressed: () {
++                final next = state.month == 12
++                    ? DateTime(state.year + 1, 1, 1)
++                    : DateTime(state.year, state.month + 1, 1);
++                onMonthChange(next.year, next.month);
++              },
++            ),
++          ],
++        ),
++        if (state.loading) const LinearProgressIndicator(),
++        GridView.builder(
++          shrinkWrap: true,
++          physics: const NeverScrollableScrollPhysics(),
++          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
++            crossAxisCount: 7,
++            childAspectRatio: 0.9,
++          ),
++          itemCount: leadingBlanks + daysInMonth,
++          itemBuilder: (context, i) {
++            if (i < leadingBlanks) return const SizedBox.shrink();
++            final day = DateTime(state.year, state.month, i - leadingBlanks + 1);
++            final list = state.days[day] ?? const <TransactionOut>[];
++            final income = list
++                .where((t) => t.type == TransactionType.income)
++                .fold<double>(0, (s, t) => s + (double.tryParse(t.amount) ?? 0));
++            final expense = list
++                .where((t) => t.type == TransactionType.expense)
++                .fold<double>(0, (s, t) => s + (double.tryParse(t.amount) ?? 0));
++            return TransactionCalendarDay(
++              day: day,
++              count: list.length,
++              income: income,
++              expense: expense,
++              onTap: () => onDayTap(day),
++            );
++          },
++        ),
++      ],
++      ),
++    );
++  }
++}
+\ No newline at end of file
+diff --git a/test/features/expenses/ui/widgets/transaction_calendar_view_test.dart b/test/features/expenses/ui/widgets/transaction_calendar_view_test.dart
+new file mode 100644
+index 00000000..9f3b0f0e
+--- /dev/null
++++ b/test/features/expenses/ui/widgets/transaction_calendar_view_test.dart
+@@ -0,0 +1,41 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:hoomi_app/features/expenses/data/transaction_calendar_controller.dart';
++import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
++import 'package:hoomi_app/features/expenses/ui/widgets/transaction_calendar_view.dart';
++import 'package:hoomi_app/l10n/app_localizations.dart';
++
++void main() {
++  testWidgets('renders 7-column grid and month header', (tester) async {
++    final state = TransactionCalendarState.initial().copyWith(
++      year: 2026,
++      month: 1,
++      days: {
++        DateTime(2026, 1, 15): [
++          TransactionOut(
++            id: 'tx1',
++            type: TransactionType.expense,
++            accountId: 'a1',
++            amount: '10',
++          ),
++        ],
++      },
++    );
++    DateTime? tapped;
++    await tester.pumpWidget(MaterialApp(
++      localizationsDelegates: AppLocalizations.localizationsDelegates,
++      supportedLocales: AppLocalizations.supportedLocales,
++      locale: const Locale('en'),
++      home: Scaffold(
++        body: TransactionCalendarView(
++          state: state,
++          onDayTap: (d) => tapped = d,
++          onMonthChange: (_, _) {},
++        ),
++      ),
++    ));
++    expect(find.text('15'), findsOneWidget);
++    await tester.tap(find.text('15'));
++    expect(tapped, DateTime(2026, 1, 15));
++  });
++}
+\ No newline at end of file

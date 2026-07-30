@@ -1,0 +1,1704 @@
+# Review package: 1733f293..c93f4f5d
+
+## Commits
+c93f4f5d feat(expenses): ARB keys + analytics for transactions page
+
+## Files changed
+ .../expenses/data/transaction_list_controller.dart |  18 ++-
+ .../data/transactions_query_controller.dart        |  20 +++
+ .../ui/expenses_transactions_all_screen.dart       |  47 +++++-
+ .../ui/expenses_transactions_filter_sheet.dart     |   6 +-
+ .../expenses/ui/widgets/export_dialog.dart         |   8 +-
+ .../ui/widgets/transaction_filter_bar.dart         |  29 ++--
+ .../ui/widgets/transaction_pagination.dart         |   8 +-
+ .../ui/widgets/transaction_selection_bar.dart      |   9 +-
+ .../expenses/ui/widgets/transaction_table.dart     |  20 +--
+ .../ui/widgets/transaction_tag_picker.dart         |  15 +-
+ .../ui/widgets/transaction_totals_card.dart        |  27 +++-
+ lib/l10n/app_ar.arb                                |  31 +++-
+ lib/l10n/app_de.arb                                |  31 +++-
+ lib/l10n/app_en.arb                                |  65 +++++++-
+ lib/l10n/app_localizations.dart                    | 174 +++++++++++++++++++++
+ lib/l10n/app_localizations_ar.dart                 |  98 ++++++++++++
+ lib/l10n/app_localizations_de.dart                 | 102 ++++++++++++
+ lib/l10n/app_localizations_en.dart                 |  99 ++++++++++++
+ .../expenses_transactions_filter_sheet_test.dart   |   3 +-
+ .../expenses/ui/widgets/export_dialog_test.dart    |   7 +-
+ 20 files changed, 760 insertions(+), 57 deletions(-)
+
+## Diff
+diff --git a/lib/features/expenses/data/transaction_list_controller.dart b/lib/features/expenses/data/transaction_list_controller.dart
+index ef9e85e1..3911167a 100644
+--- a/lib/features/expenses/data/transaction_list_controller.dart
++++ b/lib/features/expenses/data/transaction_list_controller.dart
+@@ -1,16 +1,17 @@
+ // Phase 113 — All-transactions list controller (sealed state + debouncing).
+ import 'dart:async';
+ 
+ import 'package:dio/dio.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
++import '../../../core/analytics/analytics_service.dart';
+ import '../../../core/logging/logs.dart';
+ import '../models/expenses_models.dart';
+ import '../models/transaction_list_out.dart';
+ import '../models/transaction_query.dart';
+ import 'expenses_repository.dart';
+ 
+ // ─── State ────────────────────────────────────────────────────────────────────
+ 
+ sealed class TransactionListState {
+   const TransactionListState({required this.activeQuery});
+@@ -236,23 +237,32 @@ class TransactionListController
+     } catch (error) {
+       printError(error, null, '[TransactionListController] deleteOne failed');
+       rethrow;
+     }
+   }
+ 
+   Future<void> deleteSelected() async {
+     final ready = state;
+     if (ready is! TransactionListReady || ready.selectedIds.isEmpty) return;
+     final ids = ready.selectedIds.toList();
+-    await _repository.batchDeleteTransactions(
+-      BatchDeleteRequest(ids: ids),
+-      cancelToken: _cancelToken,
++    AnalyticsService.instance.logEvent(
++      'expenses_transactions_bulk_delete',
++      parameters: {'count': ids.length},
+     );
+-    await refresh();
++    try {
++      await _repository.batchDeleteTransactions(
++        BatchDeleteRequest(ids: ids),
++        cancelToken: _cancelToken,
++      );
++      await refresh();
++    } catch (error) {
++      printError(error, null, '[TransactionListController] deleteSelected failed');
++      rethrow;
++    }
+   }
+ 
+   @override
+   void dispose() {
+     _debounce?.cancel();
+     super.dispose();
+   }
+ }
+diff --git a/lib/features/expenses/data/transactions_query_controller.dart b/lib/features/expenses/data/transactions_query_controller.dart
+index 2f4d13f1..d4801399 100644
+--- a/lib/features/expenses/data/transactions_query_controller.dart
++++ b/lib/features/expenses/data/transactions_query_controller.dart
+@@ -1,12 +1,13 @@
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
++import '../../../core/analytics/analytics_service.dart';
+ import '../models/expenses_models.dart';
+ import '../models/transaction_query.dart';
+ import 'transaction_list_controller.dart';
+ 
+ class TransactionsQueryState {
+   const TransactionsQueryState({
+     required this.query,
+     required this.view,
+   });
+ 
+@@ -42,86 +43,100 @@ class TransactionsQueryController
+   final String? _initialAccountId;
+   final TransactionListController listController;
+ 
+   void _pushToList({bool isKeyword = false}) {
+     final q = state.query.copyWith(accountId: _initialAccountId).copyWith(
+       clearAccountId: _initialAccountId == null,
+     );
+     listController.setQuery(q, isKeyword: isKeyword);
+   }
+ 
++  void _logFilterChanged(String key, {required bool hasValue}) {
++    AnalyticsService.instance.logEvent(
++      'expenses_transactions_filter_changed',
++      parameters: {'key': key, 'hasValue': hasValue},
++    );
++  }
++
+   void updateKeyword(String? keyword) {
+     state = state.copyWith(
+       query: state.query.copyWith(
+         keyword: keyword,
+         clearKeyword: keyword == null || keyword.isEmpty,
+         page: 1,
+       ),
+     );
+     _pushToList(isKeyword: true);
++    _logFilterChanged('keyword',
++        hasValue: keyword != null && keyword.isNotEmpty);
+   }
+ 
+   void updateAccount(String? id) {
+     state = state.copyWith(
+       query: state.query.copyWith(
+         accountId: id,
+         clearAccountId: id == null,
+         page: 1,
+       ),
+     );
+     _pushToList();
++    _logFilterChanged('account', hasValue: id != null);
+   }
+ 
+   void updateCategory(String? id) {
+     state = state.copyWith(
+       query: state.query.copyWith(
+         categoryId: id,
+         clearCategoryId: id == null,
+         page: 1,
+       ),
+     );
+     _pushToList();
++    _logFilterChanged('category', hasValue: id != null);
+   }
+ 
+   void updateType(TransactionType? type) {
+     state = state.copyWith(
+       query: state.query.copyWith(
+         type: type,
+         clearType: type == null,
+         page: 1,
+       ),
+     );
+     _pushToList();
++    _logFilterChanged('type', hasValue: type != null);
+   }
+ 
+   void updateDates({DateTime? start, DateTime? end}) {
+     state = state.copyWith(
+       query: state.query.copyWith(
+         startTime: start,
+         endTime: end,
+         clearStartTime: start == null,
+         clearEndTime: end == null,
+         page: 1,
+       ),
+     );
+     _pushToList();
++    _logFilterChanged('dates', hasValue: start != null || end != null);
+   }
+ 
+   void updateTags(List<String> ids, TagFilterMode mode) {
+     state = state.copyWith(
+       query: state.query.copyWith(
+         tagIds: ids,
+         tagFilterMode: mode,
+         page: 1,
+       ),
+     );
+     _pushToList();
++    _logFilterChanged('tags', hasValue: ids.isNotEmpty);
+   }
+ 
+   void updateTagMode(TagFilterMode mode) {
+     state = state.copyWith(
+       query: state.query.copyWith(tagFilterMode: mode, page: 1),
+     );
+     _pushToList();
+   }
+ 
+   void updateSort(TransactionSort sort, TransactionSortDir dir) {
+@@ -138,25 +153,30 @@ class TransactionsQueryController
+     _pushToList();
+   }
+ 
+   void updatePage(int page) {
+     state = state.copyWith(query: state.query.copyWith(page: page));
+     _pushToList();
+   }
+ 
+   void setView(TransactionView view) {
+     state = state.copyWith(view: view);
++    AnalyticsService.instance.logEvent(
++      'expenses_transactions_view_mode',
++      parameters: {'mode': view.name},
++    );
+   }
+ 
+   void resetFilters() {
+     state = TransactionsQueryState.initial(_initialAccountId);
+     _pushToList();
++    _logFilterChanged('reset', hasValue: false);
+   }
+ }
+ 
+ final transactionsQueryControllerProvider = StateNotifierProvider.autoDispose
+     .family<TransactionsQueryController, TransactionsQueryState, String?>(
+   (ref, initialAccountId) {
+     final list = ref.read(
+       transactionListControllerProvider(initialAccountId).notifier,
+     );
+     return TransactionsQueryController(
+diff --git a/lib/features/expenses/ui/expenses_transactions_all_screen.dart b/lib/features/expenses/ui/expenses_transactions_all_screen.dart
+index f3fcad85..086ce7a0 100644
+--- a/lib/features/expenses/ui/expenses_transactions_all_screen.dart
++++ b/lib/features/expenses/ui/expenses_transactions_all_screen.dart
+@@ -1,15 +1,16 @@
+ import 'package:flutter/material.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ import 'package:go_router/go_router.dart';
+ import 'package:intl/intl.dart';
+ 
++import '../../../core/analytics/analytics_service.dart';
+ import '../../../core/routing/app_router.dart';
+ import '../../../core/theme/hoomi_colors.dart';
+ import '../../../core/theme/hoomi_spacing.dart';
+ import '../../../core/widgets/empty_state_view.dart';
+ import '../../../core/widgets/error_view.dart';
+ import '../../../core/widgets/loading_view.dart';
+ import '../../../core/widgets/one_ui.dart';
+ import '../../../l10n/app_localizations.dart';
+ import '../data/account_list_controller.dart';
+ import '../data/category_list_controller.dart';
+@@ -138,25 +139,30 @@ class _ExpensesTransactionsAllScreenState
+               title: Text(l10n.expensesTransactionsTitle),
+               actions: [
+                 IconButton(
+                   icon: const Icon(Icons.add),
+                   onPressed: () => context.push(
+                     '${Routes.expensesTransactionCreate_}?accountId=${widget.initialAccountId ?? ''}',
+                   ),
+                 ),
+                 IconButton(
+                   icon: const Icon(Icons.download),
+-                  onPressed: () => showExportDialog(
+-                    context,
+-                    filters: queryState.query,
+-                    selectedIds: ready?.selectedIds.toList(),
+-                  ),
++                  onPressed: () {
++                    AnalyticsService.instance.logEvent(
++                      'expenses_transactions_export',
++                    );
++                    showExportDialog(
++                      context,
++                      filters: queryState.query,
++                      selectedIds: ready?.selectedIds.toList(),
++                    );
++                  },
+                 ),
+               ],
+             )
+           : null,
+       floatingActionButton: widget.showAppBar
+           ? null
+           : FloatingActionButton.extended(
+               backgroundColor: colors.accent,
+               foregroundColor: colors.accentInk,
+               onPressed: () => context.push(
+@@ -311,21 +317,30 @@ class _ExpensesTransactionsAllScreenState
+       onPrev: listController.prevPage,
+       onNext: listController.nextPage,
+     );
+ 
+     final selectionBar = selected.isEmpty
+         ? null
+         : TransactionSelectionBar(
+             selectedCount: selected.length,
+             onClear: listController.clearSelection,
+             onDelete: () async {
+-              await listController.deleteSelected();
++              final confirmed = await _confirmBulkDelete(context, l10n);
++              if (confirmed != true) return;
++              try {
++                await listController.deleteSelected();
++              } catch (_) {
++                if (!context.mounted) return;
++                ScaffoldMessenger.of(context).showSnackBar(
++                  SnackBar(content: Text(l10n.expensesTransactionsAllDeleteError)),
++                );
++              }
+             },
+           );
+ 
+     if (isWide) {
+       return Row(
+         crossAxisAlignment: CrossAxisAlignment.start,
+         children: [
+           SizedBox(width: 320, child: filterBar),
+           const VerticalDivider(width: 1),
+           Expanded(
+@@ -391,20 +406,40 @@ class _ExpensesTransactionsAllScreenState
+         } else {
+           key = DateFormat.yMMMd().format(d);
+         }
+       }
+       map.putIfAbsent(key, () => []).add(tx);
+     }
+     return map;
+   }
+ }
+ 
++Future<bool?> _confirmBulkDelete(BuildContext context, AppLocalizations l10n) {
++  return showDialog<bool>(
++    context: context,
++    builder: (ctx) => AlertDialog(
++      title: Text(l10n.expensesTransactionsAllDeleteTitle),
++      content: Text(l10n.expensesTransactionsAllDeleteBody),
++      actions: [
++        TextButton(
++          onPressed: () => Navigator.of(ctx).pop(false),
++          child: Text(l10n.commonCancel),
++        ),
++        FilledButton(
++          onPressed: () => Navigator.of(ctx).pop(true),
++          child: Text(l10n.expensesTransactionDeleteConfirm),
++        ),
++      ],
++    ),
++  );
++}
++
+ class _TitleHeader extends StatelessWidget {
+   const _TitleHeader({required this.l10n});
+ 
+   final AppLocalizations l10n;
+ 
+   @override
+   Widget build(BuildContext context) {
+     final colors = Theme.of(context).extension<HoomiColors>()!;
+     return Padding(
+       padding: const EdgeInsets.fromLTRB(
+diff --git a/lib/features/expenses/ui/expenses_transactions_filter_sheet.dart b/lib/features/expenses/ui/expenses_transactions_filter_sheet.dart
+index fda9fd07..8b55e4d7 100644
+--- a/lib/features/expenses/ui/expenses_transactions_filter_sheet.dart
++++ b/lib/features/expenses/ui/expenses_transactions_filter_sheet.dart
+@@ -1,31 +1,33 @@
+ import 'package:flutter/material.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
++import '../../../l10n/app_localizations.dart';
+ import '../data/transactions_query_controller.dart';
+ import '../models/expenses_models.dart';
+ import 'widgets/transaction_filter_bar.dart';
+ 
+ Future<void> showTransactionsFilterSheet(
+   BuildContext context,
+   WidgetRef ref, {
+   String? initialAccountId,
+   List<AccountOut> accounts = const [],
+   List<CategoryOut> categories = const [],
+   List<TagOut> tags = const [],
+   List<TagGroupOut> tagGroups = const [],
+   bool referenceLoading = false,
+ }) {
+   return showModalBottomSheet(
+     context: context,
+     isScrollControlled: true,
+     builder: (ctx) {
++      final l10n = AppLocalizations.of(ctx)!;
+       final state =
+           ref.watch(transactionsQueryControllerProvider(initialAccountId));
+       final controller = ref.read(
+         transactionsQueryControllerProvider(initialAccountId).notifier,
+       );
+       return SafeArea(
+         child: SingleChildScrollView(
+           scrollDirection: Axis.horizontal,
+           child: IntrinsicWidth(
+             child: Column(
+@@ -43,25 +45,25 @@ Future<void> showTransactionsFilterSheet(
+                 ),
+                 Padding(
+                   padding: const EdgeInsets.all(12),
+                   child: Row(
+                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                     children: [
+                       TextButton(
+                         onPressed: state.hasActiveFilters
+                             ? controller.resetFilters
+                             : null,
+-                        child: const Text('Reset'),
++                        child: Text(l10n.expensesTransactionsAllReset),
+                       ),
+                       FilledButton(
+                         onPressed: () => Navigator.of(ctx).pop(),
+-                        child: const Text('Apply'),
++                        child: Text(l10n.expensesTransactionsAllApply),
+                       ),
+                     ],
+                   ),
+                 ),
+               ],
+             ),
+           ),
+         ),
+       );
+     },
+diff --git a/lib/features/expenses/ui/widgets/export_dialog.dart b/lib/features/expenses/ui/widgets/export_dialog.dart
+index ddaada9a..060b4aab 100644
+--- a/lib/features/expenses/ui/widgets/export_dialog.dart
++++ b/lib/features/expenses/ui/widgets/export_dialog.dart
+@@ -1,50 +1,52 @@
+ import 'package:flutter/material.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
+ import 'package:hoomi_app/core/logging/logs.dart';
+ import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
+ import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
++import 'package:hoomi_app/l10n/app_localizations.dart';
+ 
+ Future<void> showExportDialog(
+   BuildContext context, {
+   required TransactionQuery filters,
+   List<String>? selectedIds,
+ }) async {
+   await showDialog<void>(
+     context: context,
+     builder: (ctx) => Consumer(
+       builder: (context, ref, _) {
++        final l10n = AppLocalizations.of(ctx)!;
+         return AlertDialog(
+-          title: const Text('Export transactions'),
++          title: Text(l10n.expensesTransactionsAllExport),
+           content: Text(
+             selectedIds == null || selectedIds.isEmpty
+                 ? 'Export all matching transactions to CSV?'
+                 : 'Export ${selectedIds.length} selected transactions to CSV?',
+           ),
+           actions: [
+             TextButton(
+               onPressed: () => Navigator.of(ctx).pop(),
+-              child: const Text('Cancel'),
++              child: Text(l10n.commonCancel),
+             ),
+             FilledButton(
+               onPressed: () async {
+                 final query = selectedIds == null || selectedIds.isEmpty
+                     ? filters.toApiJson()
+                     : {...filters.toApiJson(), 'ids': selectedIds};
+                 try {
+                   await ref
+                       .read(expensesRepositoryProvider)
+                       .exportTransactionsCsv(query: query);
+                 } catch (error, st) {
+                   printError(error, st, '[ExportDialog] export failed');
+                 }
+                 if (ctx.mounted) Navigator.of(ctx).pop();
+               },
+-              child: const Text('Export'),
++              child: Text(l10n.expensesTransactionsAllExport),
+             ),
+           ],
+         );
+       },
+     ),
+   );
+ }
+diff --git a/lib/features/expenses/ui/widgets/transaction_filter_bar.dart b/lib/features/expenses/ui/widgets/transaction_filter_bar.dart
+index 2eaf0a85..20eec59d 100644
+--- a/lib/features/expenses/ui/widgets/transaction_filter_bar.dart
++++ b/lib/features/expenses/ui/widgets/transaction_filter_bar.dart
+@@ -1,15 +1,16 @@
+ import 'dart:async';
+ 
+ import 'package:flutter/material.dart';
+ import 'package:intl/intl.dart';
+ 
++import '../../../../l10n/app_localizations.dart';
+ import '../../models/expenses_models.dart';
+ import '../../models/transaction_query.dart';
+ import '../../data/transactions_query_controller.dart';
+ import 'transaction_tag_picker.dart';
+ 
+ class TransactionFilterBar extends StatefulWidget {
+   const TransactionFilterBar({
+     super.key,
+     required this.state,
+     required this.accounts,
+@@ -61,33 +62,34 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
+   void _onKeywordChanged(String value) {
+     _keywordDebounce?.cancel();
+     _keywordDebounce = Timer(const Duration(milliseconds: 300), () {
+       widget.controller.updateKeyword(value);
+     });
+   }
+ 
+   @override
+   Widget build(BuildContext context) {
+     final q = widget.state.query;
++    final l10n = AppLocalizations.of(context)!;
+     return Padding(
+       padding: const EdgeInsets.all(12),
+       child: Column(
+         crossAxisAlignment: CrossAxisAlignment.stretch,
+         children: [
+           Row(children: [
+             Expanded(
+               child: TextField(
+                 controller: _keyword,
+-                decoration: const InputDecoration(
+-                  prefixIcon: Icon(Icons.search),
+-                  hintText: 'Search',
+-                  border: OutlineInputBorder(),
++                decoration: InputDecoration(
++                  prefixIcon: const Icon(Icons.search),
++                  hintText: l10n.expensesTransactionsAllSearch,
++                  border: const OutlineInputBorder(),
+                 ),
+                 onChanged: _onKeywordChanged,
+               ),
+             ),
+             const SizedBox(width: 8),
+             DropdownButton<String?>(
+               value: q.accountId,
+               hint: const Text('Account'),
+               onChanged: widget.referenceLoading
+                   ? null
+@@ -168,39 +170,48 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
+                 disabled: widget.referenceLoading,
+               ),
+             ),
+           ]),
+           const SizedBox(height: 8),
+           Row(children: [
+             DropdownButton<TransactionSort>(
+               value: q.sort,
+               onChanged: (v) =>
+                   widget.controller.updateSort(v ?? TransactionSort.date, q.sortDir),
+-              items: const [
+-                DropdownMenuItem(value: TransactionSort.date, child: Text('Date')),
+-                DropdownMenuItem(value: TransactionSort.amount, child: Text('Amount')),
+-                DropdownMenuItem(value: TransactionSort.type, child: Text('Type')),
++              items: [
++                DropdownMenuItem(
++                    value: TransactionSort.date,
++                    child: Text(l10n.expensesTransactionsAllSortDate)),
++                DropdownMenuItem(
++                    value: TransactionSort.amount,
++                    child: Text(l10n.expensesTransactionsAllSortAmount)),
++                DropdownMenuItem(
++                    value: TransactionSort.type,
++                    child: Text(l10n.expensesTransactionsAllSortType)),
+               ],
+             ),
+             IconButton(
+               icon: Icon(q.sortDir == TransactionSortDir.asc
+                   ? Icons.arrow_upward
+                   : Icons.arrow_downward),
++              tooltip: q.sortDir == TransactionSortDir.asc
++                  ? l10n.expensesTransactionsAllSortAsc
++                  : l10n.expensesTransactionsAllSortDesc,
+               onPressed: () => widget.controller.updateSort(
+                   q.sort,
+                   q.sortDir == TransactionSortDir.asc
+                       ? TransactionSortDir.desc
+                       : TransactionSortDir.asc),
+             ),
+             const Spacer(),
+             IconButton(
+-              tooltip: 'Reset filters',
++              tooltip: l10n.expensesTransactionsAllReset,
+               icon: const Icon(Icons.filter_alt_off),
+               onPressed: widget.state.hasActiveFilters
+                   ? widget.controller.resetFilters
+                   : null,
+             ),
+           ]),
+         ],
+       ),
+     );
+   }
+diff --git a/lib/features/expenses/ui/widgets/transaction_pagination.dart b/lib/features/expenses/ui/widgets/transaction_pagination.dart
+index 900db16f..518c66d1 100644
+--- a/lib/features/expenses/ui/widgets/transaction_pagination.dart
++++ b/lib/features/expenses/ui/widgets/transaction_pagination.dart
+@@ -1,12 +1,13 @@
+ import 'package:flutter/material.dart';
+ 
++import '../../../../l10n/app_localizations.dart';
+ import '../../models/transaction_query.dart';
+ 
+ class TransactionPagination extends StatelessWidget {
+   const TransactionPagination({
+     super.key,
+     required this.query,
+     required this.totalCount,
+     required this.onPageSizeChanged,
+     required this.onPrev,
+     required this.onNext,
+@@ -22,32 +23,35 @@ class TransactionPagination extends StatelessWidget {
+   int get _end {
+     final e = query.page * query.pageSize;
+     return e > totalCount ? totalCount : e;
+   }
+ 
+   bool get _isLastPage => query.page * query.pageSize >= totalCount;
+   bool get _isFirstPage => query.page <= 1;
+ 
+   @override
+   Widget build(BuildContext context) {
++    final l10n = AppLocalizations.of(context)!;
+     return Padding(
+       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+       child: SingleChildScrollView(
+         scrollDirection: Axis.horizontal,
+         child: Row(
+           children: [
+-            Text('Showing $_start-$_end of $totalCount'),
++            Text(l10n.expensesTransactionsAllShowing(_start, _end, totalCount)),
+             const SizedBox(width: 16),
+             DropdownButton<int>(
+               value: query.pageSize,
+               items: kTransactionPageSizeOptions
+-                  .map((s) => DropdownMenuItem(value: s, child: Text('$s / page')))
++                  .map((s) => DropdownMenuItem(
++                      value: s,
++                      child: Text(l10n.expensesTransactionsAllPageSize(s))))
+                   .toList(),
+               onChanged: (v) {
+                 if (v != null) onPageSizeChanged(v);
+               },
+             ),
+             const SizedBox(width: 16),
+             IconButton(
+               icon: const Icon(Icons.chevron_left),
+               tooltip: 'Previous',
+               onPressed: _isFirstPage ? null : onPrev,
+diff --git a/lib/features/expenses/ui/widgets/transaction_selection_bar.dart b/lib/features/expenses/ui/widgets/transaction_selection_bar.dart
+index 09329197..17820457 100644
+--- a/lib/features/expenses/ui/widgets/transaction_selection_bar.dart
++++ b/lib/features/expenses/ui/widgets/transaction_selection_bar.dart
+@@ -1,41 +1,44 @@
+ import 'package:flutter/material.dart';
+ 
++import '../../../../l10n/app_localizations.dart';
++
+ class TransactionSelectionBar extends StatelessWidget {
+   const TransactionSelectionBar({
+     super.key,
+     required this.selectedCount,
+     required this.onClear,
+     required this.onDelete,
+   });
+ 
+   final int selectedCount;
+   final VoidCallback onClear;
+   final VoidCallback onDelete;
+ 
+   @override
+   Widget build(BuildContext context) {
+     final hasSelection = selectedCount > 0;
++    final l10n = AppLocalizations.of(context)!;
+     return Material(
+       elevation: 2,
+       child: Padding(
+         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+         child: Row(
+           children: [
+-            Text('$selectedCount selected'),
++            Text(l10n.expensesTransactionsAllSelected(selectedCount)),
+             const Spacer(),
+             IconButton(
+               icon: const Icon(Icons.close),
+-              tooltip: 'Clear',
++              tooltip: l10n.expensesTransactionsAllClear,
+               onPressed: onClear,
+             ),
+             IconButton(
+               icon: const Icon(Icons.delete),
+-              tooltip: 'Delete',
++              tooltip: l10n.expensesTransactionsAllDeleteSelected(selectedCount),
+               onPressed: hasSelection ? onDelete : null,
+             ),
+           ],
+         ),
+       ),
+     );
+   }
+ }
+\ No newline at end of file
+diff --git a/lib/features/expenses/ui/widgets/transaction_table.dart b/lib/features/expenses/ui/widgets/transaction_table.dart
+index e78938a5..c6178e29 100644
+--- a/lib/features/expenses/ui/widgets/transaction_table.dart
++++ b/lib/features/expenses/ui/widgets/transaction_table.dart
+@@ -1,13 +1,14 @@
+ import 'package:flutter/material.dart';
+ import 'package:intl/intl.dart';
+ 
++import '../../../../l10n/app_localizations.dart';
+ import '../../models/expenses_models.dart';
+ import '../../models/transaction_list_out.dart';
+ 
+ class TransactionTable extends StatelessWidget {
+   const TransactionTable({
+     super.key,
+     required this.data,
+     required this.accountsById,
+     required this.categoriesById,
+     required this.selectedIds,
+@@ -27,32 +28,33 @@ class TransactionTable extends StatelessWidget {
+   final void Function(String) onTap;
+ 
+   String _sign(TransactionType t) => switch (t) {
+         TransactionType.income => '+',
+         TransactionType.expense => '-',
+         _ => '',
+       };
+ 
+   @override
+   Widget build(BuildContext context) {
++    final l10n = AppLocalizations.of(context)!;
+     return SingleChildScrollView(
+       scrollDirection: Axis.horizontal,
+       child: DataTable(
+-        columns: const [
+-          DataColumn(label: Text('Date')),
+-          DataColumn(label: Text('Type')),
+-          DataColumn(label: Text('Comment')),
+-          DataColumn(label: Text('Category')),
+-          DataColumn(label: Text('Account')),
+-          DataColumn(label: Text('Tags')),
+-          DataColumn(label: Text('Amount'), numeric: true),
+-          DataColumn(label: Text('')),
++        columns: [
++          DataColumn(label: Text(l10n.expensesTransactionsAllSortDate)),
++          DataColumn(label: Text(l10n.expensesTransactionsAllSortType)),
++          const DataColumn(label: Text('Comment')),
++          DataColumn(label: Text(l10n.expensesTransactionCategoryLabel)),
++          const DataColumn(label: Text('Account')),
++          DataColumn(label: Text(l10n.expensesTagsTitle)),
++          DataColumn(label: Text(l10n.expensesTransactionsAllSortAmount), numeric: true),
++          const DataColumn(label: Text('')),
+         ],
+         rows: data.transactions.map((t) {
+           final acc = accountsById[t.accountId];
+           final cat = categoriesById[t.categoryId ?? ''];
+           return DataRow(
+             selected: selectedIds.contains(t.id),
+             onSelectChanged: (_) => onToggleRow(t.id),
+             cells: [
+               DataCell(Text(t.date == null
+                   ? '-'
+diff --git a/lib/features/expenses/ui/widgets/transaction_tag_picker.dart b/lib/features/expenses/ui/widgets/transaction_tag_picker.dart
+index 9371d823..b9f70439 100644
+--- a/lib/features/expenses/ui/widgets/transaction_tag_picker.dart
++++ b/lib/features/expenses/ui/widgets/transaction_tag_picker.dart
+@@ -1,12 +1,13 @@
+ import 'package:flutter/material.dart';
+ 
++import '../../../../l10n/app_localizations.dart';
+ import '../../models/expenses_models.dart';
+ import '../../models/transaction_query.dart';
+ 
+ class TransactionTagPicker extends StatelessWidget {
+   const TransactionTagPicker({
+     super.key,
+     required this.tags,
+     required this.tagGroups,
+     required this.selectedIds,
+     required this.mode,
+@@ -27,29 +28,30 @@ class TransactionTagPicker extends StatelessWidget {
+ 
+   void _toggle(String id) {
+     final next = List<String>.from(selectedIds);
+     if (next.remove(id)) {
+       onTagsChanged(next);
+     } else {
+       onTagsChanged([...next, id]);
+     }
+   }
+ 
+-  String _modeLabel(TagFilterMode m) => switch (m) {
+-        TagFilterMode.anyOf => 'Match any tag',
+-        TagFilterMode.allOf => 'Match all tags',
+-        TagFilterMode.excludeAny => 'Exclude matching tags',
+-        TagFilterMode.excludeAll => 'Exclude all selected tags',
++  String _modeLabel(TagFilterMode m, AppLocalizations l10n) => switch (m) {
++        TagFilterMode.anyOf => l10n.expensesTransactionsAllTagMatchAny,
++        TagFilterMode.allOf => l10n.expensesTransactionsAllTagMatchAll,
++        TagFilterMode.excludeAny => l10n.expensesTransactionsAllTagExcludeAny,
++        TagFilterMode.excludeAll => l10n.expensesTransactionsAllTagExcludeAll,
+       };
+ 
+   @override
+   Widget build(BuildContext context) {
++    final l10n = AppLocalizations.of(context)!;
+     final visible = tags.take(maxVisibleChips).toList();
+     final overflow =
+         (selectedIds.length - visible.length).clamp(0, selectedIds.length);
+     return Wrap(
+       spacing: 6,
+       runSpacing: 6,
+       crossAxisAlignment: WrapCrossAlignment.center,
+       children: [
+         ...visible.map((t) => FilterChip(
+               label: Text(t.name),
+@@ -64,19 +66,20 @@ class TransactionTagPicker extends StatelessWidget {
+             value: mode,
+             isExpanded: true,
+             onChanged: selectedIds.isEmpty || disabled
+                 ? null
+                 : (m) {
+                     if (m != null) onModeChanged(m);
+                   },
+             items: TagFilterMode.values
+                 .map((m) => DropdownMenuItem(
+                       value: m,
+-                      child: Text(_modeLabel(m), overflow: TextOverflow.ellipsis),
++                      child:
++                          Text(_modeLabel(m, l10n), overflow: TextOverflow.ellipsis),
+                     ))
+                 .toList(),
+           ),
+         ),
+       ],
+     );
+   }
+ }
+\ No newline at end of file
+diff --git a/lib/features/expenses/ui/widgets/transaction_totals_card.dart b/lib/features/expenses/ui/widgets/transaction_totals_card.dart
+index 767f4617..1416f06d 100644
+--- a/lib/features/expenses/ui/widgets/transaction_totals_card.dart
++++ b/lib/features/expenses/ui/widgets/transaction_totals_card.dart
+@@ -1,51 +1,62 @@
+ import 'package:flutter/material.dart';
+ 
++import '../../../../l10n/app_localizations.dart';
+ import '../../models/transaction_list_out.dart';
+ import '../../models/transaction_query.dart';
+ 
+ class TransactionTotalsCard extends StatelessWidget {
+   const TransactionTotalsCard({
+     super.key,
+     required this.data,
+     required this.selectedCount,
+     required this.view,
+     required this.onViewChanged,
+   });
+ 
+   final TransactionListOut data;
+   final int selectedCount;
+   final TransactionView view;
+   final ValueChanged<TransactionView> onViewChanged;
+ 
+   @override
+   Widget build(BuildContext context) {
++    final l10n = AppLocalizations.of(context)!;
+     return Card(
+       margin: const EdgeInsets.all(12),
+       child: Padding(
+         padding: const EdgeInsets.all(12),
+         child: SingleChildScrollView(
+           scrollDirection: Axis.horizontal,
+           child: Row(
+             children: [
+-              _Stat(label: 'Selected', value: '$selectedCount'),
++              _Stat(
++                  label: l10n.expensesTransactionsAllSelectedCount,
++                  value: '$selectedCount'),
+               _Stat(label: 'Income', value: data.totalIncome),
+               _Stat(label: 'Expense', value: data.totalExpense),
+               _Stat(label: 'Net', value: data.totalNet),
+               const SizedBox(width: 12),
+-              SegmentedButton<TransactionView>(
+-                segments: const [
+-                  ButtonSegment(value: TransactionView.list, label: Text('List')),
+-                  ButtonSegment(value: TransactionView.calendar, label: Text('Calendar')),
+-                ],
+-                selected: {view},
+-                onSelectionChanged: (s) => onViewChanged(s.first),
++              Semantics(
++                label: l10n.expensesTransactionsAllViewMode,
++                child: SegmentedButton<TransactionView>(
++                  segments: [
++                    ButtonSegment(
++                        value: TransactionView.list,
++                        label: Text(l10n.expensesTransactionsAllListView)),
++                    ButtonSegment(
++                        value: TransactionView.calendar,
++                        label: Text(l10n.expensesTransactionsAllCalendarView)),
++                  ],
++                  selected: {view},
++                  onSelectionChanged: (s) => onViewChanged(s.first),
++                ),
+               ),
+             ],
+           ),
+         ),
+       ),
+     );
+   }
+ }
+ 
+ class _Stat extends StatelessWidget {
+diff --git a/lib/l10n/app_ar.arb b/lib/l10n/app_ar.arb
+index 16a9bc27..d50c2c1d 100644
+--- a/lib/l10n/app_ar.arb
++++ b/lib/l10n/app_ar.arb
+@@ -6601,12 +6601,41 @@
+   "expensesFormTagsCreateError": "تعذر إنشاء الوسم",
+   "expensesFormTagsNewTagHint": "اسم الوسم الجديد",
+   "expensesFormLocationUseGps": "استخدم موقعي",
+   "expensesFormLocationPickOnMap": "اختر على الخريطة",
+   "expensesFormLocationPickOnMapTitle": "اضغط على الخريطة لتحديد الموقع",
+   "expensesFormLocationConfirmSelection": "استخدم هذا الموقع",
+   "expensesFormLocationPermissionDenied": "تم رفض إذن الموقع",
+   "expensesFormLocationPermissionOpenSettings": "افتح الإعدادات",
+   "expensesFormLocationGpsError": "تعذر الحصول على موقعك",
+   "expensesFormLocationGpsServiceOff": "شغّل خدمات الموقع",
+-  "expensesFormLocationNotPicked": "غير محدد"
++  "expensesFormLocationNotPicked": "غير محدد",
++  "expensesTransactionsAllApply": "تطبيق",
++  "expensesTransactionsAllCalendarView": "تقويم",
++  "expensesTransactionsAllClear": "مسح",
++  "expensesTransactionsAllDateRangeError": "يجب أن يكون تاريخ النهاية بعد تاريخ البداية. لن يتم تطبيق فلتر التاريخ حتى يتم إصلاحه.",
++  "expensesTransactionsAllDeleteBody": "هل أنت متأكد من حذف المعاملات المحددة؟",
++  "expensesTransactionsAllDeleteError": "تعذر الحذف. حاول مرة أخرى.",
++  "expensesTransactionsAllDeleteSelected": "حذف ({count})",
++  "expensesTransactionsAllDeleteTitle": "حذف المعاملات",
++  "expensesTransactionsAllEmptyHeading": "لا توجد معاملات مطابقة",
++  "expensesTransactionsAllExport": "تصدير",
++  "expensesTransactionsAllFilteredNet": "الصافي المفلتر",
++  "expensesTransactionsAllFiltersTitle": "المرشحات",
++  "expensesTransactionsAllListView": "قائمة",
++  "expensesTransactionsAllPageSize": "{count} / صفحة",
++  "expensesTransactionsAllReset": "إعادة تعيين المرشحات",
++  "expensesTransactionsAllSearch": "البحث في المعاملات",
++  "expensesTransactionsAllSelected": "{count} محددة",
++  "expensesTransactionsAllSelectedCount": "المحددة",
++  "expensesTransactionsAllShowing": "عرض {start}-{end} من {total}",
++  "expensesTransactionsAllSortAmount": "المبلغ",
++  "expensesTransactionsAllSortAsc": "تصاعدي",
++  "expensesTransactionsAllSortDate": "التاريخ",
++  "expensesTransactionsAllSortDesc": "تنازلي",
++  "expensesTransactionsAllSortType": "النوع",
++  "expensesTransactionsAllTagExcludeAll": "استبعاد كل الوسوم المحددة",
++  "expensesTransactionsAllTagExcludeAny": "استبعاد الوسوم المطابقة",
++  "expensesTransactionsAllTagMatchAll": "مطابقة كل الوسوم",
++  "expensesTransactionsAllTagMatchAny": "مطابقة أي وسم",
++  "expensesTransactionsAllViewMode": "وضع العرض"
+ }
+\ No newline at end of file
+diff --git a/lib/l10n/app_de.arb b/lib/l10n/app_de.arb
+index d9bc50cb..4e214190 100644
+--- a/lib/l10n/app_de.arb
++++ b/lib/l10n/app_de.arb
+@@ -3992,12 +3992,41 @@
+   "expensesFormTagsCreateError": "Tag konnte nicht erstellt werden",
+   "expensesFormTagsNewTagHint": "Neuer Tag-Name",
+   "expensesFormLocationUseGps": "Meinen Standort verwenden",
+   "expensesFormLocationPickOnMap": "Auf Karte auswählen",
+   "expensesFormLocationPickOnMapTitle": "Tippe auf die Karte, um den Standort zu setzen",
+   "expensesFormLocationConfirmSelection": "Diesen Standort verwenden",
+   "expensesFormLocationPermissionDenied": "Standortberechtigung verweigert",
+   "expensesFormLocationPermissionOpenSettings": "Einstellungen öffnen",
+   "expensesFormLocationGpsError": "Standort konnte nicht ermittelt werden",
+   "expensesFormLocationGpsServiceOff": "Standortdienste aktivieren",
+-  "expensesFormLocationNotPicked": "Nicht ausgewählt"
++  "expensesFormLocationNotPicked": "Nicht ausgewählt",
++  "expensesTransactionsAllApply": "Anwenden",
++  "expensesTransactionsAllCalendarView": "Kalender",
++  "expensesTransactionsAllClear": "Löschen",
++  "expensesTransactionsAllDateRangeError": "Das Enddatum muss nach dem Startdatum liegen. Der Datumsfilter wird erst nach der Korrektur angewendet.",
++  "expensesTransactionsAllDeleteBody": "Möchten Sie die ausgewählten Transaktionen wirklich löschen?",
++  "expensesTransactionsAllDeleteError": "Löschen fehlgeschlagen. Bitte erneut versuchen.",
++  "expensesTransactionsAllDeleteSelected": "Löschen ({count})",
++  "expensesTransactionsAllDeleteTitle": "Transaktionen löschen",
++  "expensesTransactionsAllEmptyHeading": "Keine passenden Transaktionen",
++  "expensesTransactionsAllExport": "Exportieren",
++  "expensesTransactionsAllFilteredNet": "Gefilterter Saldo",
++  "expensesTransactionsAllFiltersTitle": "Filter",
++  "expensesTransactionsAllListView": "Liste",
++  "expensesTransactionsAllPageSize": "{count} / Seite",
++  "expensesTransactionsAllReset": "Filter zurücksetzen",
++  "expensesTransactionsAllSearch": "Transaktionen suchen",
++  "expensesTransactionsAllSelected": "{count} ausgewählt",
++  "expensesTransactionsAllSelectedCount": "Ausgewählt",
++  "expensesTransactionsAllShowing": "Zeige {start}-{end} von {total}",
++  "expensesTransactionsAllSortAmount": "Betrag",
++  "expensesTransactionsAllSortAsc": "Aufsteigend",
++  "expensesTransactionsAllSortDate": "Datum",
++  "expensesTransactionsAllSortDesc": "Absteigend",
++  "expensesTransactionsAllSortType": "Typ",
++  "expensesTransactionsAllTagExcludeAll": "Alle ausgewählten Tags ausschließen",
++  "expensesTransactionsAllTagExcludeAny": "Übereinstimmende Tags ausschließen",
++  "expensesTransactionsAllTagMatchAll": "Alle Tags müssen übereinstimmen",
++  "expensesTransactionsAllTagMatchAny": "Ein beliebiges Tag",
++  "expensesTransactionsAllViewMode": "Ansichtsmodus"
+ }
+\ No newline at end of file
+diff --git a/lib/l10n/app_en.arb b/lib/l10n/app_en.arb
+index cf3a44d3..f38ba2ec 100644
+--- a/lib/l10n/app_en.arb
++++ b/lib/l10n/app_en.arb
+@@ -12141,12 +12141,75 @@
+   "expensesFormTagsCreateError": "Couldn't create tag",
+   "expensesFormTagsNewTagHint": "New tag name",
+   "expensesFormLocationUseGps": "Use my location",
+   "expensesFormLocationPickOnMap": "Pick on map",
+   "expensesFormLocationPickOnMapTitle": "Tap the map to set location",
+   "expensesFormLocationConfirmSelection": "Use this location",
+   "expensesFormLocationPermissionDenied": "Location permission denied",
+   "expensesFormLocationPermissionOpenSettings": "Open settings",
+   "expensesFormLocationGpsError": "Couldn't get your location",
+   "expensesFormLocationGpsServiceOff": "Turn on location services",
+-  "expensesFormLocationNotPicked": "Not picked"
++  "expensesFormLocationNotPicked": "Not picked",
++  "expensesTransactionsAllApply": "Apply",
++  "expensesTransactionsAllCalendarView": "Calendar",
++  "expensesTransactionsAllClear": "Clear",
++  "expensesTransactionsAllDateRangeError": "End date must be after start date. Date filter is not applied until fixed.",
++  "expensesTransactionsAllDeleteBody": "Are you sure you want to delete the selected transactions?",
++  "expensesTransactionsAllDeleteError": "Could not delete. Try again.",
++  "expensesTransactionsAllDeleteSelected": "Delete ({count})",
++  "@expensesTransactionsAllDeleteSelected": {
++    "placeholders": {
++      "count": {
++        "type": "int"
++      }
++    }
++  },
++  "expensesTransactionsAllDeleteTitle": "Delete transactions",
++  "expensesTransactionsAllEmptyHeading": "No transactions match",
++  "expensesTransactionsAllExport": "Export",
++  "expensesTransactionsAllFilteredNet": "Filtered net",
++  "expensesTransactionsAllFiltersTitle": "Filters",
++  "expensesTransactionsAllListView": "List",
++  "expensesTransactionsAllPageSize": "{count} / page",
++  "@expensesTransactionsAllPageSize": {
++    "placeholders": {
++      "count": {
++        "type": "int"
++      }
++    }
++  },
++  "expensesTransactionsAllReset": "Reset filters",
++  "expensesTransactionsAllSearch": "Search transactions",
++  "expensesTransactionsAllSelected": "{count} selected",
++  "@expensesTransactionsAllSelected": {
++    "placeholders": {
++      "count": {
++        "type": "int"
++      }
++    }
++  },
++  "expensesTransactionsAllSelectedCount": "Selected",
++  "expensesTransactionsAllShowing": "Showing {start}-{end} of {total}",
++  "@expensesTransactionsAllShowing": {
++    "placeholders": {
++      "start": {
++        "type": "int"
++      },
++      "end": {
++        "type": "int"
++      },
++      "total": {
++        "type": "int"
++      }
++    }
++  },
++  "expensesTransactionsAllSortAmount": "Amount",
++  "expensesTransactionsAllSortAsc": "Ascending",
++  "expensesTransactionsAllSortDate": "Date",
++  "expensesTransactionsAllSortDesc": "Descending",
++  "expensesTransactionsAllSortType": "Type",
++  "expensesTransactionsAllTagExcludeAll": "Exclude all selected tags",
++  "expensesTransactionsAllTagExcludeAny": "Exclude matching tags",
++  "expensesTransactionsAllTagMatchAll": "Match all tags",
++  "expensesTransactionsAllTagMatchAny": "Match any tag",
++  "expensesTransactionsAllViewMode": "View mode"
+ }
+\ No newline at end of file
+diff --git a/lib/l10n/app_localizations.dart b/lib/l10n/app_localizations.dart
+index 6e74bd85..f4ce806b 100644
+--- a/lib/l10n/app_localizations.dart
++++ b/lib/l10n/app_localizations.dart
+@@ -31288,20 +31288,194 @@ abstract class AppLocalizations {
+   ///
+   /// In en, this message translates to:
+   /// **'Turn on location services'**
+   String get expensesFormLocationGpsServiceOff;
+ 
+   /// No description provided for @expensesFormLocationNotPicked.
+   ///
+   /// In en, this message translates to:
+   /// **'Not picked'**
+   String get expensesFormLocationNotPicked;
++
++  /// No description provided for @expensesTransactionsAllApply.
++  ///
++  /// In en, this message translates to:
++  /// **'Apply'**
++  String get expensesTransactionsAllApply;
++
++  /// No description provided for @expensesTransactionsAllCalendarView.
++  ///
++  /// In en, this message translates to:
++  /// **'Calendar'**
++  String get expensesTransactionsAllCalendarView;
++
++  /// No description provided for @expensesTransactionsAllClear.
++  ///
++  /// In en, this message translates to:
++  /// **'Clear'**
++  String get expensesTransactionsAllClear;
++
++  /// No description provided for @expensesTransactionsAllDateRangeError.
++  ///
++  /// In en, this message translates to:
++  /// **'End date must be after start date. Date filter is not applied until fixed.'**
++  String get expensesTransactionsAllDateRangeError;
++
++  /// No description provided for @expensesTransactionsAllDeleteBody.
++  ///
++  /// In en, this message translates to:
++  /// **'Are you sure you want to delete the selected transactions?'**
++  String get expensesTransactionsAllDeleteBody;
++
++  /// No description provided for @expensesTransactionsAllDeleteError.
++  ///
++  /// In en, this message translates to:
++  /// **'Could not delete. Try again.'**
++  String get expensesTransactionsAllDeleteError;
++
++  /// No description provided for @expensesTransactionsAllDeleteSelected.
++  ///
++  /// In en, this message translates to:
++  /// **'Delete ({count})'**
++  String expensesTransactionsAllDeleteSelected(int count);
++
++  /// No description provided for @expensesTransactionsAllDeleteTitle.
++  ///
++  /// In en, this message translates to:
++  /// **'Delete transactions'**
++  String get expensesTransactionsAllDeleteTitle;
++
++  /// No description provided for @expensesTransactionsAllEmptyHeading.
++  ///
++  /// In en, this message translates to:
++  /// **'No transactions match'**
++  String get expensesTransactionsAllEmptyHeading;
++
++  /// No description provided for @expensesTransactionsAllExport.
++  ///
++  /// In en, this message translates to:
++  /// **'Export'**
++  String get expensesTransactionsAllExport;
++
++  /// No description provided for @expensesTransactionsAllFilteredNet.
++  ///
++  /// In en, this message translates to:
++  /// **'Filtered net'**
++  String get expensesTransactionsAllFilteredNet;
++
++  /// No description provided for @expensesTransactionsAllFiltersTitle.
++  ///
++  /// In en, this message translates to:
++  /// **'Filters'**
++  String get expensesTransactionsAllFiltersTitle;
++
++  /// No description provided for @expensesTransactionsAllListView.
++  ///
++  /// In en, this message translates to:
++  /// **'List'**
++  String get expensesTransactionsAllListView;
++
++  /// No description provided for @expensesTransactionsAllPageSize.
++  ///
++  /// In en, this message translates to:
++  /// **'{count} / page'**
++  String expensesTransactionsAllPageSize(int count);
++
++  /// No description provided for @expensesTransactionsAllReset.
++  ///
++  /// In en, this message translates to:
++  /// **'Reset filters'**
++  String get expensesTransactionsAllReset;
++
++  /// No description provided for @expensesTransactionsAllSearch.
++  ///
++  /// In en, this message translates to:
++  /// **'Search transactions'**
++  String get expensesTransactionsAllSearch;
++
++  /// No description provided for @expensesTransactionsAllSelected.
++  ///
++  /// In en, this message translates to:
++  /// **'{count} selected'**
++  String expensesTransactionsAllSelected(int count);
++
++  /// No description provided for @expensesTransactionsAllSelectedCount.
++  ///
++  /// In en, this message translates to:
++  /// **'Selected'**
++  String get expensesTransactionsAllSelectedCount;
++
++  /// No description provided for @expensesTransactionsAllShowing.
++  ///
++  /// In en, this message translates to:
++  /// **'Showing {start}-{end} of {total}'**
++  String expensesTransactionsAllShowing(int start, int end, int total);
++
++  /// No description provided for @expensesTransactionsAllSortAmount.
++  ///
++  /// In en, this message translates to:
++  /// **'Amount'**
++  String get expensesTransactionsAllSortAmount;
++
++  /// No description provided for @expensesTransactionsAllSortAsc.
++  ///
++  /// In en, this message translates to:
++  /// **'Ascending'**
++  String get expensesTransactionsAllSortAsc;
++
++  /// No description provided for @expensesTransactionsAllSortDate.
++  ///
++  /// In en, this message translates to:
++  /// **'Date'**
++  String get expensesTransactionsAllSortDate;
++
++  /// No description provided for @expensesTransactionsAllSortDesc.
++  ///
++  /// In en, this message translates to:
++  /// **'Descending'**
++  String get expensesTransactionsAllSortDesc;
++
++  /// No description provided for @expensesTransactionsAllSortType.
++  ///
++  /// In en, this message translates to:
++  /// **'Type'**
++  String get expensesTransactionsAllSortType;
++
++  /// No description provided for @expensesTransactionsAllTagExcludeAll.
++  ///
++  /// In en, this message translates to:
++  /// **'Exclude all selected tags'**
++  String get expensesTransactionsAllTagExcludeAll;
++
++  /// No description provided for @expensesTransactionsAllTagExcludeAny.
++  ///
++  /// In en, this message translates to:
++  /// **'Exclude matching tags'**
++  String get expensesTransactionsAllTagExcludeAny;
++
++  /// No description provided for @expensesTransactionsAllTagMatchAll.
++  ///
++  /// In en, this message translates to:
++  /// **'Match all tags'**
++  String get expensesTransactionsAllTagMatchAll;
++
++  /// No description provided for @expensesTransactionsAllTagMatchAny.
++  ///
++  /// In en, this message translates to:
++  /// **'Match any tag'**
++  String get expensesTransactionsAllTagMatchAny;
++
++  /// No description provided for @expensesTransactionsAllViewMode.
++  ///
++  /// In en, this message translates to:
++  /// **'View mode'**
++  String get expensesTransactionsAllViewMode;
+ }
+ 
+ class _AppLocalizationsDelegate
+     extends LocalizationsDelegate<AppLocalizations> {
+   const _AppLocalizationsDelegate();
+ 
+   @override
+   Future<AppLocalizations> load(Locale locale) {
+     return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+   }
+diff --git a/lib/l10n/app_localizations_ar.dart b/lib/l10n/app_localizations_ar.dart
+index 77e3bac6..3dfb5a9c 100644
+--- a/lib/l10n/app_localizations_ar.dart
++++ b/lib/l10n/app_localizations_ar.dart
+@@ -17656,11 +17656,109 @@ class AppLocalizationsAr extends AppLocalizations {
+   String get expensesFormLocationPermissionOpenSettings => 'افتح الإعدادات';
+ 
+   @override
+   String get expensesFormLocationGpsError => 'تعذر الحصول على موقعك';
+ 
+   @override
+   String get expensesFormLocationGpsServiceOff => 'شغّل خدمات الموقع';
+ 
+   @override
+   String get expensesFormLocationNotPicked => 'غير محدد';
++
++  @override
++  String get expensesTransactionsAllApply => 'تطبيق';
++
++  @override
++  String get expensesTransactionsAllCalendarView => 'تقويم';
++
++  @override
++  String get expensesTransactionsAllClear => 'مسح';
++
++  @override
++  String get expensesTransactionsAllDateRangeError =>
++      'يجب أن يكون تاريخ النهاية بعد تاريخ البداية. لن يتم تطبيق فلتر التاريخ حتى يتم إصلاحه.';
++
++  @override
++  String get expensesTransactionsAllDeleteBody =>
++      'هل أنت متأكد من حذف المعاملات المحددة؟';
++
++  @override
++  String get expensesTransactionsAllDeleteError => 'تعذر الحذف. حاول مرة أخرى.';
++
++  @override
++  String expensesTransactionsAllDeleteSelected(int count) {
++    return 'حذف ($count)';
++  }
++
++  @override
++  String get expensesTransactionsAllDeleteTitle => 'حذف المعاملات';
++
++  @override
++  String get expensesTransactionsAllEmptyHeading => 'لا توجد معاملات مطابقة';
++
++  @override
++  String get expensesTransactionsAllExport => 'تصدير';
++
++  @override
++  String get expensesTransactionsAllFilteredNet => 'الصافي المفلتر';
++
++  @override
++  String get expensesTransactionsAllFiltersTitle => 'المرشحات';
++
++  @override
++  String get expensesTransactionsAllListView => 'قائمة';
++
++  @override
++  String expensesTransactionsAllPageSize(int count) {
++    return '$count / صفحة';
++  }
++
++  @override
++  String get expensesTransactionsAllReset => 'إعادة تعيين المرشحات';
++
++  @override
++  String get expensesTransactionsAllSearch => 'البحث في المعاملات';
++
++  @override
++  String expensesTransactionsAllSelected(int count) {
++    return '$count محددة';
++  }
++
++  @override
++  String get expensesTransactionsAllSelectedCount => 'المحددة';
++
++  @override
++  String expensesTransactionsAllShowing(int start, int end, int total) {
++    return 'عرض $start-$end من $total';
++  }
++
++  @override
++  String get expensesTransactionsAllSortAmount => 'المبلغ';
++
++  @override
++  String get expensesTransactionsAllSortAsc => 'تصاعدي';
++
++  @override
++  String get expensesTransactionsAllSortDate => 'التاريخ';
++
++  @override
++  String get expensesTransactionsAllSortDesc => 'تنازلي';
++
++  @override
++  String get expensesTransactionsAllSortType => 'النوع';
++
++  @override
++  String get expensesTransactionsAllTagExcludeAll =>
++      'استبعاد كل الوسوم المحددة';
++
++  @override
++  String get expensesTransactionsAllTagExcludeAny => 'استبعاد الوسوم المطابقة';
++
++  @override
++  String get expensesTransactionsAllTagMatchAll => 'مطابقة كل الوسوم';
++
++  @override
++  String get expensesTransactionsAllTagMatchAny => 'مطابقة أي وسم';
++
++  @override
++  String get expensesTransactionsAllViewMode => 'وضع العرض';
+ }
+diff --git a/lib/l10n/app_localizations_de.dart b/lib/l10n/app_localizations_de.dart
+index 8f27bf82..08d39dfb 100644
+--- a/lib/l10n/app_localizations_de.dart
++++ b/lib/l10n/app_localizations_de.dart
+@@ -17780,11 +17780,113 @@ class AppLocalizationsDe extends AppLocalizations {
+ 
+   @override
+   String get expensesFormLocationGpsError =>
+       'Standort konnte nicht ermittelt werden';
+ 
+   @override
+   String get expensesFormLocationGpsServiceOff => 'Standortdienste aktivieren';
+ 
+   @override
+   String get expensesFormLocationNotPicked => 'Nicht ausgewählt';
++
++  @override
++  String get expensesTransactionsAllApply => 'Anwenden';
++
++  @override
++  String get expensesTransactionsAllCalendarView => 'Kalender';
++
++  @override
++  String get expensesTransactionsAllClear => 'Löschen';
++
++  @override
++  String get expensesTransactionsAllDateRangeError =>
++      'Das Enddatum muss nach dem Startdatum liegen. Der Datumsfilter wird erst nach der Korrektur angewendet.';
++
++  @override
++  String get expensesTransactionsAllDeleteBody =>
++      'Möchten Sie die ausgewählten Transaktionen wirklich löschen?';
++
++  @override
++  String get expensesTransactionsAllDeleteError =>
++      'Löschen fehlgeschlagen. Bitte erneut versuchen.';
++
++  @override
++  String expensesTransactionsAllDeleteSelected(int count) {
++    return 'Löschen ($count)';
++  }
++
++  @override
++  String get expensesTransactionsAllDeleteTitle => 'Transaktionen löschen';
++
++  @override
++  String get expensesTransactionsAllEmptyHeading =>
++      'Keine passenden Transaktionen';
++
++  @override
++  String get expensesTransactionsAllExport => 'Exportieren';
++
++  @override
++  String get expensesTransactionsAllFilteredNet => 'Gefilterter Saldo';
++
++  @override
++  String get expensesTransactionsAllFiltersTitle => 'Filter';
++
++  @override
++  String get expensesTransactionsAllListView => 'Liste';
++
++  @override
++  String expensesTransactionsAllPageSize(int count) {
++    return '$count / Seite';
++  }
++
++  @override
++  String get expensesTransactionsAllReset => 'Filter zurücksetzen';
++
++  @override
++  String get expensesTransactionsAllSearch => 'Transaktionen suchen';
++
++  @override
++  String expensesTransactionsAllSelected(int count) {
++    return '$count ausgewählt';
++  }
++
++  @override
++  String get expensesTransactionsAllSelectedCount => 'Ausgewählt';
++
++  @override
++  String expensesTransactionsAllShowing(int start, int end, int total) {
++    return 'Zeige $start-$end von $total';
++  }
++
++  @override
++  String get expensesTransactionsAllSortAmount => 'Betrag';
++
++  @override
++  String get expensesTransactionsAllSortAsc => 'Aufsteigend';
++
++  @override
++  String get expensesTransactionsAllSortDate => 'Datum';
++
++  @override
++  String get expensesTransactionsAllSortDesc => 'Absteigend';
++
++  @override
++  String get expensesTransactionsAllSortType => 'Typ';
++
++  @override
++  String get expensesTransactionsAllTagExcludeAll =>
++      'Alle ausgewählten Tags ausschließen';
++
++  @override
++  String get expensesTransactionsAllTagExcludeAny =>
++      'Übereinstimmende Tags ausschließen';
++
++  @override
++  String get expensesTransactionsAllTagMatchAll =>
++      'Alle Tags müssen übereinstimmen';
++
++  @override
++  String get expensesTransactionsAllTagMatchAny => 'Ein beliebiges Tag';
++
++  @override
++  String get expensesTransactionsAllViewMode => 'Ansichtsmodus';
+ }
+diff --git a/lib/l10n/app_localizations_en.dart b/lib/l10n/app_localizations_en.dart
+index 36a238ac..46a7168a 100644
+--- a/lib/l10n/app_localizations_en.dart
++++ b/lib/l10n/app_localizations_en.dart
+@@ -17587,11 +17587,110 @@ class AppLocalizationsEn extends AppLocalizations {
+   String get expensesFormLocationPermissionOpenSettings => 'Open settings';
+ 
+   @override
+   String get expensesFormLocationGpsError => 'Couldn\'t get your location';
+ 
+   @override
+   String get expensesFormLocationGpsServiceOff => 'Turn on location services';
+ 
+   @override
+   String get expensesFormLocationNotPicked => 'Not picked';
++
++  @override
++  String get expensesTransactionsAllApply => 'Apply';
++
++  @override
++  String get expensesTransactionsAllCalendarView => 'Calendar';
++
++  @override
++  String get expensesTransactionsAllClear => 'Clear';
++
++  @override
++  String get expensesTransactionsAllDateRangeError =>
++      'End date must be after start date. Date filter is not applied until fixed.';
++
++  @override
++  String get expensesTransactionsAllDeleteBody =>
++      'Are you sure you want to delete the selected transactions?';
++
++  @override
++  String get expensesTransactionsAllDeleteError =>
++      'Could not delete. Try again.';
++
++  @override
++  String expensesTransactionsAllDeleteSelected(int count) {
++    return 'Delete ($count)';
++  }
++
++  @override
++  String get expensesTransactionsAllDeleteTitle => 'Delete transactions';
++
++  @override
++  String get expensesTransactionsAllEmptyHeading => 'No transactions match';
++
++  @override
++  String get expensesTransactionsAllExport => 'Export';
++
++  @override
++  String get expensesTransactionsAllFilteredNet => 'Filtered net';
++
++  @override
++  String get expensesTransactionsAllFiltersTitle => 'Filters';
++
++  @override
++  String get expensesTransactionsAllListView => 'List';
++
++  @override
++  String expensesTransactionsAllPageSize(int count) {
++    return '$count / page';
++  }
++
++  @override
++  String get expensesTransactionsAllReset => 'Reset filters';
++
++  @override
++  String get expensesTransactionsAllSearch => 'Search transactions';
++
++  @override
++  String expensesTransactionsAllSelected(int count) {
++    return '$count selected';
++  }
++
++  @override
++  String get expensesTransactionsAllSelectedCount => 'Selected';
++
++  @override
++  String expensesTransactionsAllShowing(int start, int end, int total) {
++    return 'Showing $start-$end of $total';
++  }
++
++  @override
++  String get expensesTransactionsAllSortAmount => 'Amount';
++
++  @override
++  String get expensesTransactionsAllSortAsc => 'Ascending';
++
++  @override
++  String get expensesTransactionsAllSortDate => 'Date';
++
++  @override
++  String get expensesTransactionsAllSortDesc => 'Descending';
++
++  @override
++  String get expensesTransactionsAllSortType => 'Type';
++
++  @override
++  String get expensesTransactionsAllTagExcludeAll =>
++      'Exclude all selected tags';
++
++  @override
++  String get expensesTransactionsAllTagExcludeAny => 'Exclude matching tags';
++
++  @override
++  String get expensesTransactionsAllTagMatchAll => 'Match all tags';
++
++  @override
++  String get expensesTransactionsAllTagMatchAny => 'Match any tag';
++
++  @override
++  String get expensesTransactionsAllViewMode => 'View mode';
+ }
+diff --git a/test/features/expenses/ui/expenses_transactions_filter_sheet_test.dart b/test/features/expenses/ui/expenses_transactions_filter_sheet_test.dart
+index de117ad9..ffe0926a 100644
+--- a/test/features/expenses/ui/expenses_transactions_filter_sheet_test.dart
++++ b/test/features/expenses/ui/expenses_transactions_filter_sheet_test.dart
+@@ -46,13 +46,14 @@ void main() {
+               ),
+               child: const Text('open'),
+             ),
+           ),
+         ),
+       ),
+     ));
+     await tester.tap(find.text('open'));
+     await tester.pumpAndSettle();
+     expect(find.byType(TransactionFilterBar), findsOneWidget);
+-    expect(find.text('Reset'), findsOneWidget);
++    final l10n = AppLocalizations.of(tester.element(find.text('open')))!;
++    expect(find.text(l10n.expensesTransactionsAllReset), findsOneWidget);
+   });
+ }
+diff --git a/test/features/expenses/ui/widgets/export_dialog_test.dart b/test/features/expenses/ui/widgets/export_dialog_test.dart
+index e0ae30e1..c8275497 100644
+--- a/test/features/expenses/ui/widgets/export_dialog_test.dart
++++ b/test/features/expenses/ui/widgets/export_dialog_test.dart
+@@ -35,18 +35,23 @@ void main() {
+               ctx,
+               filters: TransactionQuery.empty().copyWith(accountId: 'a1'),
+             ),
+             child: const Text('open'),
+           ),
+         ),
+       ),
+     ));
+     await tester.tap(find.text('open'));
+     await tester.pumpAndSettle();
+-    await tester.tap(find.text('Export'));
++    final l10n = AppLocalizations.of(
++      tester.element(find.byType(AlertDialog)),
++    )!;
++    await tester.tap(
++      find.widgetWithText(FilledButton, l10n.expensesTransactionsAllExport),
++    );
+     await tester.pumpAndSettle();
+     verify(() => repo.exportTransactionsCsv(
+           query: any(named: 'query'),
+           cancelToken: any(named: 'cancelToken'),
+         )).called(1);
+   });
+ }

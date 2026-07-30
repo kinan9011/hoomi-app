@@ -100,7 +100,7 @@ void main() {
     testWidgets('all 3 checkboxes default to checked on open', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: Scaffold(body: DuplicateItemDialog(onConfirm: (_, __, ___) {})),
+          home: Scaffold(body: DuplicateItemDialog(onConfirm: (_, _, _) {})),
         ),
       );
 
@@ -144,7 +144,7 @@ void main() {
                 onPressed: () => showDialog<void>(
                   context: context,
                   builder: (_) => DuplicateItemDialog(
-                    onConfirm: (_, __, ___) {
+                    onConfirm: (_, _, _) {
                       confirmCalled = true;
                     },
                   ),
@@ -183,7 +183,7 @@ void main() {
             home: Scaffold(
               body: DuplicateItemDialog(
                 isSubmitting: true,
-                onConfirm: (_, __, ___) {},
+                onConfirm: (_, _, _) {},
               ),
             ),
           ),
@@ -208,7 +208,7 @@ void main() {
           home: Scaffold(
             body: DuplicateItemDialog(
               isSubmitting: false,
-              onConfirm: (_, __, ___) {},
+              onConfirm: (_, _, _) {},
             ),
           ),
         ),

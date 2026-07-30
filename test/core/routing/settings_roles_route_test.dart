@@ -14,7 +14,6 @@ import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
 import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
 import 'package:hoomi_app/features/items/data/items_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
-import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';

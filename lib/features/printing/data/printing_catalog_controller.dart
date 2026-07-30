@@ -340,8 +340,9 @@ class PrintingCatalogController extends StateNotifier<PrintingCatalogState> {
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel ||
           !mounted ||
-          requestGeneration != _generation)
+          requestGeneration != _generation) {
         return;
+      }
       state = state.copyWith(
         status: state.items.isEmpty
             ? PrintingCatalogStatus.failure

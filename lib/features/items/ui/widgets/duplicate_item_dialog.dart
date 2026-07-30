@@ -120,7 +120,7 @@ class _DuplicateItemDialogState extends ConsumerState<DuplicateItemDialog> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
             child: DropdownButtonFormField<String>(
-              value: _quantityBehavior,
+              initialValue: _quantityBehavior,
               decoration: InputDecoration(
                 labelText: l10n.duplicateItemQuantityBehavior,
               ),

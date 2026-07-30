@@ -149,7 +149,6 @@ class _FakeRepo extends ExpensesRepository {
     this.heatmap = const [],
     this.amounts = const [],
     this.error,
-    this.amountsBuilder,
   }) : super(Dio());
 
   final List<CategoryStatRow> categories;

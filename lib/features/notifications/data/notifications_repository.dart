@@ -184,9 +184,9 @@ class NotificationsRepository {
       () => _dio.get<List<int>>(
         NotificationsApiPaths.logExport,
         queryParameters: {
-          if (topic != null) 'topic': topic,
-          if (status != null) 'status': status,
-          if (limit != null) 'limit': limit,
+          'topic': ?topic,
+          'status': ?status,
+          'limit': ?limit,
         },
         options: Options(responseType: ResponseType.bytes),
       ),

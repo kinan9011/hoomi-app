@@ -1038,7 +1038,7 @@ class _FilterAndSortControls extends StatelessWidget {
         SizedBox(
           width: fieldWidth,
           child: DropdownButtonFormField<String>(
-            value: selectedCategory ?? '',
+            initialValue: selectedCategory ?? '',
             isExpanded: true,
             decoration: InputDecoration(
               labelText: l10n.foodFilterCategory,
@@ -1067,7 +1067,7 @@ class _FilterAndSortControls extends StatelessWidget {
         SizedBox(
           width: fieldWidth,
           child: DropdownButtonFormField<String>(
-            value: selectedLocation ?? '',
+            initialValue: selectedLocation ?? '',
             isExpanded: true,
             decoration: InputDecoration(
               labelText: l10n.foodFilterLocation,
@@ -1096,7 +1096,7 @@ class _FilterAndSortControls extends StatelessWidget {
         SizedBox(
           width: fieldWidth,
           child: DropdownButtonFormField<_InventoryStatusFilter>(
-            value: statusFilter,
+            initialValue: statusFilter,
             isExpanded: true,
             decoration: InputDecoration(
               labelText: l10n.foodFilterStatus,
@@ -1117,7 +1117,7 @@ class _FilterAndSortControls extends StatelessWidget {
         SizedBox(
           width: fieldWidth,
           child: DropdownButtonFormField<FoodSortKey>(
-            value: sortKey,
+            initialValue: sortKey,
             isExpanded: true,
             decoration: InputDecoration(
               labelText: l10n.foodSortBy,

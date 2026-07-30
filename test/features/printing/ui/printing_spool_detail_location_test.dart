@@ -3,14 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hoomi_app/core/routing/generated/manifest.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/printing/data/printing_locations_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/data/printing_spool_detail_controller.dart';
-import 'package:hoomi_app/features/printing/data/printing_spools_controller.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
 import 'package:hoomi_app/features/printing/ui/printing_spool_detail_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -22,11 +20,10 @@ class _MockLocationsRepo extends Mock implements LocationsRepository {}
 
 class _StubSpoolDetail extends PrintingSpoolDetailController {
   _StubSpoolDetail({
-    required PrintingRepository repository,
+    required super.repository,
     required SpoolOut spool,
   }) : super(
          spoolId: spool.id,
-         repository: repository,
          cancelToken: CancelToken(),
        ) {
     state = PrintingSpoolDetailState(

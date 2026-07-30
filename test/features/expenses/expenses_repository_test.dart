@@ -96,7 +96,7 @@ void main() {
     });
 
     test('updateAccount PATCHes /accounts/{id}', () async {
-      adapter.onPatch = (_, __) => {
+      adapter.onPatch = (_, _) => {
         'id': 'a1',
         'name': 'Renamed',
         'category': '',
@@ -360,7 +360,7 @@ void main() {
     });
 
     test('getTransactionTags GETs /transactions/{id}/tags', () async {
-      adapter.onGet = (_, __) => [
+      adapter.onGet = (_, _) => [
         {
           'id': 't1',
           'name': 'Groceries',
@@ -381,7 +381,7 @@ void main() {
 
   group('Picture sub-resources (Phase 102 — API-04)', () {
     test('fetchPictures GETs /transactions/{id}/pictures', () async {
-      adapter.onGet = (_, __) => [
+      adapter.onGet = (_, _) => [
         {
           'id': 'pic1',
           'transactionId': 'tx1',
@@ -511,7 +511,7 @@ void main() {
     });
 
     test('updateTagGroup PUTs /tag-groups/{id}', () async {
-      adapter.onPut = (_, __) => {
+      adapter.onPut = (_, _) => {
         'id': 'g1',
         'name': 'Renamed',
         'displayOrder': 0,
@@ -559,7 +559,7 @@ void main() {
 
   group('Tags (Phase 103 — API-06)', () {
     test('fetchTags GETs /tags', () async {
-      adapter.onGet = (_, __) => [
+      adapter.onGet = (_, _) => [
         {
           'id': 't1',
           'name': 'Groceries',
@@ -578,7 +578,7 @@ void main() {
     });
 
     test('fetchTags with tagGroupId sends ?tagGroupId query', () async {
-      adapter.onGet = (_, __) => [];
+      adapter.onGet = (_, _) => [];
       await repo.fetchTags(tagGroupId: 'g1');
       expect(adapter.lastGet, '/api/v1/expenses/tags');
       expect(adapter.lastGetQuery, {'tagGroupId': 'g1'});
@@ -614,7 +614,7 @@ void main() {
     });
 
     test('updateTag PUTs /tags/{id}', () async {
-      adapter.onPut = (_, __) => {
+      adapter.onPut = (_, _) => {
         'id': 't1',
         'name': 'NewName',
         'color': '#000000',
@@ -691,7 +691,7 @@ void main() {
     };
 
     test('fetchTemplates GETs /templates with optional templateType', () async {
-      adapter.onGet = (_, __) => [templateJson('tpl1')];
+      adapter.onGet = (_, _) => [templateJson('tpl1')];
       final tpls = await repo.fetchTemplates(templateType: 'recurring');
       expect(tpls, hasLength(1));
       expect(tpls.first.name, 'Salary');
@@ -747,7 +747,7 @@ void main() {
     });
 
     test('matchTemplates GETs /templates/match with ?keyword', () async {
-      adapter.onGet = (_, __) => [templateJson('tpl1')];
+      adapter.onGet = (_, _) => [templateJson('tpl1')];
       final tpls = await repo.matchTemplates(keyword: 'Salary');
       expect(tpls, hasLength(1));
       expect(adapter.lastGet, '/api/v1/expenses/templates/match');
@@ -840,7 +840,7 @@ void main() {
     });
 
     test('refreshExchangeRates POSTs /exchange-rates/refresh', () async {
-      adapter.onPost = (_, __) => [
+      adapter.onPost = (_, _) => [
         {'source': 'ECB', 'count': 5},
         {'source': 'CBR', 'count': 0, 'error': '503 upstream'},
       ];
@@ -961,7 +961,7 @@ void main() {
     });
 
     test('createImportRule POSTs /import/rules', () async {
-      adapter.onPost = (_, __) => {'id': 'r-new'};
+      adapter.onPost = (_, _) => {'id': 'r-new'};
       final out = await repo.createImportRule(
         const ImportRuleCreate(
           payeePattern: '*netflix*',
@@ -974,7 +974,7 @@ void main() {
     });
 
     test('updateImportRule PUTs /import/rules/{id}', () async {
-      adapter.onPut = (_, __) => {'id': 'r1'};
+      adapter.onPut = (_, _) => {'id': 'r1'};
       final out = await repo.updateImportRule(
         'r1',
         const ImportRuleCreate(
@@ -1189,7 +1189,7 @@ void main() {
     });
 
     test('updateExplorer PUTs /analysis-configs/{id}', () async {
-      adapter.onPut = (_, __) => {
+      adapter.onPut = (_, _) => {
         'id': 'exp4',
         'name': 'Renamed',
         'settingsJson': '{}',
@@ -1303,10 +1303,10 @@ void main() {
 /// Minimal mock adapter that records the last request and returns canned data.
 class MockAdapter implements HttpClientAdapter {
   // Use Function type to allow flexible return shapes from tests.
-  Function onGet = (_, [__]) => null;
-  Function onPost = (_, __) => null;
-  Function onPatch = (_, __) => null;
-  Function onPut = (_, __) => null;
+  Function onGet = (_, [_]) => null;
+  Function onPost = (_, _) => null;
+  Function onPatch = (_, _) => null;
+  Function onPut = (_, _) => null;
   void Function(String path)? onDelete;
   Function onDeleteJson = (_) => <String, dynamic>{};
   Function onGetRaw = (_) => null;

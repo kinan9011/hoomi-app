@@ -3,11 +3,8 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:drift/drift.dart' show Value;
 
 import '../../../core/logging/logs.dart';
-import '../../../core/offline/hoomi_offline_database.dart';
-import '../../items/models/item_models.dart';
 import '../../maintenance/data/cached_maintenance_repository.dart';
 import '../../subscription_tracker/data/subscription_tracker_repository.dart';
 import '../models/calendar_event.dart';

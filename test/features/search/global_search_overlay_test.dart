@@ -26,7 +26,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 /// Stub repository that never contacts the network. Returns configurable
 /// results for [fetchItems].
 class _StubItemsRepository extends ItemsRepository {
-  _StubItemsRepository({this.fetchResult}) : super(Dio());
+  _StubItemsRepository() : super(Dio());
 
   ItemsPage? fetchResult;
   int fetchCallCount = 0;
@@ -43,7 +43,7 @@ class _StubItemsRepository extends ItemsRepository {
 }
 
 class _StubSuppliesRepository extends SuppliesRepository {
-  _StubSuppliesRepository({this.items = const []}) : super(Dio());
+  _StubSuppliesRepository() : super(Dio());
 
   final List<SupplyItemOut> items;
   int fetchCallCount = 0;
@@ -103,7 +103,7 @@ class _StubShoppingRepository extends ShoppingRepository {
 }
 
 class _StubRecipesRepository extends RecipesRepository {
-  _StubRecipesRepository({this.recipes = const []}) : super(Dio());
+  _StubRecipesRepository() : super(Dio());
   final List<RecipeOutSummary> recipes;
   int fetchCallCount = 0;
 
@@ -118,7 +118,7 @@ class _StubRecipesRepository extends RecipesRepository {
 }
 
 class _StubFoodRepository extends FoodRepository {
-  _StubFoodRepository({this.items = const []}) : super(Dio());
+  _StubFoodRepository() : super(Dio());
   final List<FoodItemOut> items;
   int fetchCallCount = 0;
 

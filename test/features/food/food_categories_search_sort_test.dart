@@ -24,7 +24,7 @@ ProviderContainer _container(FoodRepository repo) {
   final c = ProviderContainer(
     overrides: [foodRepositoryProvider.overrideWithValue(repo)],
   );
-  c.listen(foodCategoriesControllerProvider, (_, __) {});
+  c.listen(foodCategoriesControllerProvider, (_, _) {});
   return c;
 }
 

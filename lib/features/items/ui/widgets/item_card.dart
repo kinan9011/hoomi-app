@@ -140,7 +140,7 @@ class ItemCard extends ConsumerWidget {
             const SizedBox(width: HoomiSpacing.sm),
             selectionIcon,
           ],
-          if (popupMenu != null) popupMenu,
+          ?popupMenu,
         ],
       );
     } else {

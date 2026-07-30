@@ -372,8 +372,7 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                                         alignment: Alignment.topCenter,
                                         children: <Widget>[
                                           ...previousChildren,
-                                          if (currentChild != null)
-                                            currentChild,
+                                          ?currentChild,
                                         ],
                                       ),
                                   child: _buildMainContent(

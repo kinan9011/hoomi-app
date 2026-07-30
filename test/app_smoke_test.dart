@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
-import 'package:hoomi_app/core/api/server_url.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
@@ -26,10 +25,6 @@ import 'package:hoomi_app/features/settings/models/settings_models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
-import 'package:hoomi_app/core/api/server_config_provider.dart'
-    as server_config;
-import 'package:hoomi_app/core/api/server_config_provider.dart'
-    show sharedPreferencesProvider;
 import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
 import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
@@ -40,8 +35,8 @@ import 'package:hoomi_app/features/preferences/models/user_preferences.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _StubCurrenciesController extends CurrenciesController {
-  _StubCurrenciesController({required SharedPreferences prefs})
-    : super(repository: _FakeSettingsRepository(), prefs: prefs) {
+  _StubCurrenciesController({required super.prefs})
+    : super(repository: _FakeSettingsRepository()) {
     state = const [CurrencyDto(code: 'USD', name: 'US Dollar', symbol: r'$')];
   }
 }

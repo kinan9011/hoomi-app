@@ -81,8 +81,9 @@ class RolesController extends StateNotifier<RolesState> {
         permissions: results[1] as List<RolePermissionCategory>,
       );
     } catch (error, stack) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, stack, '[RolesController] load failed');
       state = state.copyWith(roles: AsyncError(error, stack));
     }
@@ -107,8 +108,9 @@ class RolesController extends StateNotifier<RolesState> {
         isSubmitting: false,
       );
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, null, '[RolesController] createRole failed');
       state = state.copyWith(
         isSubmitting: false,
@@ -146,8 +148,9 @@ class RolesController extends StateNotifier<RolesState> {
           .toList();
       state = state.copyWith(roles: AsyncData(updated), isSubmitting: false);
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, null, '[RolesController] updateRole failed');
       state = state.copyWith(
         isSubmitting: false,
@@ -166,8 +169,9 @@ class RolesController extends StateNotifier<RolesState> {
         clearDeletingId: true,
       );
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel)
+      if (error is DioException && error.type == DioExceptionType.cancel) {
         return;
+      }
       printError(error, null, '[RolesController] deleteRole failed');
       state = state.copyWith(
         clearDeletingId: true,

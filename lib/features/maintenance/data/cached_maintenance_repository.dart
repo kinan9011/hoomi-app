@@ -7,7 +7,6 @@ import 'package:dio/dio.dart';
 
 import '../../../core/events/local_mutation_event.dart';
 import '../../../core/logging/logs.dart';
-import '../../../core/offline/client_id_generator.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../../../core/offline/outbox_controller.dart';
 import '../../../core/offline/outbox_operation.dart';

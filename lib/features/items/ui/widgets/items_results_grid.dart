@@ -40,7 +40,7 @@ class ItemsResultsGrid extends ConsumerWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: items.length,
-            separatorBuilder: (_, __) =>
+            separatorBuilder: (_, _) =>
                 const SizedBox(height: HoomiSpacing.md),
             itemBuilder: (_, i) =>
                 _buildCard(context, ref, items[i], isGrid: false),

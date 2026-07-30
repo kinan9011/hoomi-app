@@ -23,8 +23,9 @@ class ReportsRepository {
     CancelToken? cancelToken,
   }) async {
     final queryParameters = <String, dynamic>{};
-    if (locationIds.isNotEmpty)
+    if (locationIds.isNotEmpty) {
       queryParameters['location_id'] = locationIds.join(',');
+    }
     if (tagIds.isNotEmpty) queryParameters['tag_id'] = tagIds.join(',');
     if (insuredOnly) queryParameters['insured_only'] = 'true';
 

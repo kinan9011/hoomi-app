@@ -469,7 +469,7 @@ class _InlineMessage extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(color: color),
           ),
         ),
-        if (action != null) action!,
+        ?action,
       ],
     );
   }

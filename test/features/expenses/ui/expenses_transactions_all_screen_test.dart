@@ -30,7 +30,7 @@ GoRouter _routerWithPushCapture(
     routes: [
       GoRoute(
         path: '/expenses/transactions',
-        builder: (_, __) => ExpensesTransactionsAllScreen(
+        builder: (_, _) => ExpensesTransactionsAllScreen(
           initialAccountId: initialAccountId,
         ),
         routes: [
@@ -42,7 +42,7 @@ GoRouter _routerWithPushCapture(
           ),
           GoRoute(
             path: 'create',
-            builder: (_, __) => const Scaffold(body: Text('create')),
+            builder: (_, _) => const Scaffold(body: Text('create')),
           ),
         ],
       ),

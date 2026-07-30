@@ -878,7 +878,7 @@ class _RuleRow extends StatelessWidget {
         ),
         Switch(
           value: true, // Dummy toggle per UI specs
-          activeColor: colors.success,
+          activeThumbColor: colors.success,
           onChanged: (val) {},
         ),
         IconButton(

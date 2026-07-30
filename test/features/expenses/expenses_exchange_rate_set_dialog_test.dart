@@ -6,7 +6,7 @@ import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
-  Widget _wrap(Widget child) {
+  Widget wrap(Widget child) {
     return MaterialApp(
       theme: ThemeData(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -30,7 +30,7 @@ void main() {
   }
 
   testWidgets('opens and shows from/to/rate fields', (tester) async {
-    await tester.pumpWidget(_wrap(const SizedBox.shrink()));
+    await tester.pumpWidget(wrap(const SizedBox.shrink()));
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(find.text('Set custom rate'), findsOneWidget);

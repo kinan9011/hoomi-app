@@ -1,0 +1,649 @@
+# Review package: 1be0532b..c1311f54
+
+## Commits
+c1311f54 feat(expenses): list row, table, totals, selection bar, pagination
+
+## Files changed
+ .../expenses/ui/widgets/transaction_list_row.dart  | 87 ++++++++++++++++++++
+ .../ui/widgets/transaction_pagination.dart         | 62 ++++++++++++++
+ .../ui/widgets/transaction_selection_bar.dart      | 41 ++++++++++
+ .../expenses/ui/widgets/transaction_table.dart     | 94 ++++++++++++++++++++++
+ .../ui/widgets/transaction_totals_card.dart        | 68 ++++++++++++++++
+ .../ui/widgets/transaction_list_row_test.dart      | 44 ++++++++++
+ .../ui/widgets/transaction_pagination_test.dart    | 43 ++++++++++
+ .../ui/widgets/transaction_selection_bar_test.dart | 43 ++++++++++
+ .../ui/widgets/transaction_table_test.dart         | 46 +++++++++++
+ .../ui/widgets/transaction_totals_card_test.dart   | 32 ++++++++
+ 10 files changed, 560 insertions(+)
+
+## Diff
+diff --git a/lib/features/expenses/ui/widgets/transaction_list_row.dart b/lib/features/expenses/ui/widgets/transaction_list_row.dart
+new file mode 100644
+index 00000000..de8032e5
+--- /dev/null
++++ b/lib/features/expenses/ui/widgets/transaction_list_row.dart
+@@ -0,0 +1,87 @@
++import 'package:flutter/material.dart';
++import 'package:intl/intl.dart';
++
++import '../../models/expenses_models.dart';
++
++class TransactionListRow extends StatelessWidget {
++  const TransactionListRow({
++    super.key,
++    required this.tx,
++    required this.account,
++    required this.category,
++    required this.onTap,
++    required this.onEdit,
++    required this.onDelete,
++  });
++
++  final TransactionOut tx;
++  final AccountOut? account;
++  final CategoryOut? category;
++  final VoidCallback onTap;
++  final VoidCallback onEdit;
++  final VoidCallback onDelete;
++
++  Color _amountColor(BuildContext context) {
++    switch (tx.type) {
++      case TransactionType.income:
++        return Colors.green.shade700;
++      case TransactionType.expense:
++        return Theme.of(context).colorScheme.error;
++      default:
++        return Theme.of(context).colorScheme.onSurfaceVariant;
++    }
++  }
++
++  String _sign() => switch (tx.type) {
++        TransactionType.income => '+',
++        TransactionType.expense => '-',
++        _ => '',
++      };
++
++  @override
++  Widget build(BuildContext context) {
++    final title = tx.merchant.isNotEmpty
++        ? tx.merchant
++        : (category?.name ?? account?.name ?? '');
++    final ts = tx.date;
++    final time = ts == null ? '' : DateFormat.Hm().format(ts);
++    return InkWell(
++      onTap: onTap,
++      child: Padding(
++        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
++        child: Row(
++          children: [
++            Expanded(
++              child: Column(
++                crossAxisAlignment: CrossAxisAlignment.start,
++                children: [
++                  Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
++                  if (tx.comment.isNotEmpty)
++                    Text(tx.comment, maxLines: 1, overflow: TextOverflow.ellipsis),
++                  Text(time, style: Theme.of(context).textTheme.bodySmall),
++                ],
++              ),
++            ),
++            Column(
++              crossAxisAlignment: CrossAxisAlignment.end,
++              children: [
++                Text(
++                  '${_sign()}${tx.amount}',
++                  style: TextStyle(
++                    color: _amountColor(context),
++                    fontWeight: FontWeight.w600,
++                  ),
++                ),
++                if (account != null)
++                  Text(
++                    account!.currency.toUpperCase(),
++                    style: Theme.of(context).textTheme.bodySmall,
++                  ),
++              ],
++            ),
++          ],
++        ),
++      ),
++    );
++  }
++}
+\ No newline at end of file
+diff --git a/lib/features/expenses/ui/widgets/transaction_pagination.dart b/lib/features/expenses/ui/widgets/transaction_pagination.dart
+new file mode 100644
+index 00000000..34d91e74
+--- /dev/null
++++ b/lib/features/expenses/ui/widgets/transaction_pagination.dart
+@@ -0,0 +1,62 @@
++import 'package:flutter/material.dart';
++
++import '../../models/transaction_query.dart';
++
++class TransactionPagination extends StatelessWidget {
++  const TransactionPagination({
++    super.key,
++    required this.query,
++    required this.totalCount,
++    required this.onPageSizeChanged,
++    required this.onPrev,
++    required this.onNext,
++  });
++
++  final TransactionQuery query;
++  final int totalCount;
++  final ValueChanged<int> onPageSizeChanged;
++  final VoidCallback onPrev;
++  final VoidCallback onNext;
++
++  int get _start => totalCount == 0 ? 0 : (query.page - 1) * query.pageSize + 1;
++  int get _end {
++    final e = query.page * query.pageSize;
++    return e > totalCount ? totalCount : e;
++  }
++
++  bool get _isLastPage => query.page * query.pageSize >= totalCount;
++  bool get _isFirstPage => query.page <= 1;
++
++  @override
++  Widget build(BuildContext context) {
++    return Padding(
++      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
++      child: Row(
++        children: [
++          Text('Showing $_start-$_end of $totalCount'),
++          const SizedBox(width: 16),
++          DropdownButton<int>(
++            value: query.pageSize,
++            items: kTransactionPageSizeOptions
++                .map((s) => DropdownMenuItem(value: s, child: Text('$s / page')))
++                .toList(),
++            onChanged: (v) {
++              if (v != null) onPageSizeChanged(v);
++            },
++          ),
++          const Spacer(),
++          IconButton(
++            icon: const Icon(Icons.chevron_left),
++            tooltip: 'Previous',
++            onPressed: _isFirstPage ? null : onPrev,
++          ),
++          IconButton(
++            icon: const Icon(Icons.chevron_right),
++            tooltip: 'Next',
++            onPressed: _isLastPage ? null : onNext,
++          ),
++        ],
++      ),
++    );
++  }
++}
+\ No newline at end of file
+diff --git a/lib/features/expenses/ui/widgets/transaction_selection_bar.dart b/lib/features/expenses/ui/widgets/transaction_selection_bar.dart
+new file mode 100644
+index 00000000..09329197
+--- /dev/null
++++ b/lib/features/expenses/ui/widgets/transaction_selection_bar.dart
+@@ -0,0 +1,41 @@
++import 'package:flutter/material.dart';
++
++class TransactionSelectionBar extends StatelessWidget {
++  const TransactionSelectionBar({
++    super.key,
++    required this.selectedCount,
++    required this.onClear,
++    required this.onDelete,
++  });
++
++  final int selectedCount;
++  final VoidCallback onClear;
++  final VoidCallback onDelete;
++
++  @override
++  Widget build(BuildContext context) {
++    final hasSelection = selectedCount > 0;
++    return Material(
++      elevation: 2,
++      child: Padding(
++        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
++        child: Row(
++          children: [
++            Text('$selectedCount selected'),
++            const Spacer(),
++            IconButton(
++              icon: const Icon(Icons.close),
++              tooltip: 'Clear',
++              onPressed: onClear,
++            ),
++            IconButton(
++              icon: const Icon(Icons.delete),
++              tooltip: 'Delete',
++              onPressed: hasSelection ? onDelete : null,
++            ),
++          ],
++        ),
++      ),
++    );
++  }
++}
+\ No newline at end of file
+diff --git a/lib/features/expenses/ui/widgets/transaction_table.dart b/lib/features/expenses/ui/widgets/transaction_table.dart
+new file mode 100644
+index 00000000..b8b51de1
+--- /dev/null
++++ b/lib/features/expenses/ui/widgets/transaction_table.dart
+@@ -0,0 +1,94 @@
++import 'package:flutter/material.dart';
++import 'package:intl/intl.dart';
++
++import '../../models/expenses_models.dart';
++import '../../models/transaction_list_out.dart';
++
++class TransactionTable extends StatelessWidget {
++  const TransactionTable({
++    super.key,
++    required this.data,
++    required this.accountsById,
++    required this.categoriesById,
++    required this.selectedIds,
++    required this.onToggleRow,
++    required this.onEdit,
++    required this.onDelete,
++    required this.onTap,
++  });
++
++  final TransactionListOut data;
++  final Map<String, AccountOut> accountsById;
++  final Map<String, CategoryOut> categoriesById;
++  final Set<String> selectedIds;
++  final ValueChanged<String?> onToggleRow;
++  final void Function(String) onEdit;
++  final void Function(String) onDelete;
++  final void Function(String) onTap;
++
++  String _sign(TransactionType t) => switch (t) {
++        TransactionType.income => '+',
++        TransactionType.expense => '-',
++        _ => '',
++      };
++
++  @override
++  Widget build(BuildContext context) {
++    return SingleChildScrollView(
++      scrollDirection: Axis.horizontal,
++      child: DataTable(
++        columns: const [
++          DataColumn(label: Text('')),
++          DataColumn(label: Text('Date')),
++          DataColumn(label: Text('Type')),
++          DataColumn(label: Text('Comment')),
++          DataColumn(label: Text('Category')),
++          DataColumn(label: Text('Account')),
++          DataColumn(label: Text('Tags')),
++          DataColumn(label: Text('Amount'), numeric: true),
++          DataColumn(label: Text('')),
++        ],
++        rows: data.transactions.map((t) {
++          final acc = accountsById[t.accountId];
++          final cat = categoriesById[t.categoryId ?? ''];
++          return DataRow(
++            selected: selectedIds.contains(t.id),
++            onSelectChanged: (_) => onToggleRow(t.id),
++            cells: [
++              DataCell(Checkbox(
++                value: selectedIds.contains(t.id),
++                tristate: true,
++                onChanged: (_) => onToggleRow(t.id),
++              )),
++              DataCell(Text(t.date == null
++                  ? '-'
++                  : DateFormat.yMd().format(t.date!))),
++              DataCell(Text(t.type.name)),
++              DataCell(Text(t.comment.isEmpty ? '-' : t.comment,
++                  maxLines: 1, overflow: TextOverflow.ellipsis)),
++              DataCell(Text(cat?.name ?? '-')),
++              DataCell(Text(acc?.name ?? '-')),
++              DataCell(Text(
++                t.tags.isEmpty
++                    ? '-'
++                    : t.tags.take(3).map((x) => x.name).join(', ') +
++                        (t.tags.length > 3 ? ' +${t.tags.length - 3}' : ''),
++              )),
++              DataCell(Text(
++                  '${_sign(t.type)}${t.amount} ${acc?.currency.toUpperCase() ?? ''}')),
++              DataCell(Row(mainAxisSize: MainAxisSize.min, children: [
++                IconButton(icon: const Icon(Icons.edit), onPressed: () => onEdit(t.id)),
++                IconButton(
++                    icon: const Icon(Icons.delete),
++                    onPressed: () => onDelete(t.id)),
++              ])),
++            ],
++          );
++        }).toList(),
++        headingRowColor: WidgetStateProperty.all(Colors.grey.shade100),
++        sortColumnIndex: null,
++        showCheckboxColumn: false,
++      ),
++    );
++  }
++}
+\ No newline at end of file
+diff --git a/lib/features/expenses/ui/widgets/transaction_totals_card.dart b/lib/features/expenses/ui/widgets/transaction_totals_card.dart
+new file mode 100644
+index 00000000..b7d72adb
+--- /dev/null
++++ b/lib/features/expenses/ui/widgets/transaction_totals_card.dart
+@@ -0,0 +1,68 @@
++import 'package:flutter/material.dart';
++
++import '../../models/transaction_list_out.dart';
++import '../../models/transaction_query.dart';
++
++class TransactionTotalsCard extends StatelessWidget {
++  const TransactionTotalsCard({
++    super.key,
++    required this.data,
++    required this.selectedCount,
++    required this.view,
++    required this.onViewChanged,
++  });
++
++  final TransactionListOut data;
++  final int selectedCount;
++  final TransactionView view;
++  final ValueChanged<TransactionView> onViewChanged;
++
++  @override
++  Widget build(BuildContext context) {
++    return Card(
++      margin: const EdgeInsets.all(12),
++      child: Padding(
++        padding: const EdgeInsets.all(12),
++        child: Row(
++          children: [
++            _Stat(label: 'Selected', value: '$selectedCount'),
++            _Stat(label: 'Income', value: data.totalIncome),
++            _Stat(label: 'Expense', value: data.totalExpense),
++            _Stat(label: 'Net', value: data.totalNet),
++            const Spacer(),
++            SegmentedButton<TransactionView>(
++              segments: const [
++                ButtonSegment(value: TransactionView.list, label: Text('List')),
++                ButtonSegment(value: TransactionView.calendar, label: Text('Calendar')),
++              ],
++              selected: {view},
++              onSelectionChanged: (s) => onViewChanged(s.first),
++            ),
++            const SizedBox.shrink(),
++          ].whereType<Widget>().toList(),
++        ),
++      ),
++    );
++  }
++}
++
++class _Stat extends StatelessWidget {
++  const _Stat({required this.label, required this.value});
++  final String label;
++  final String value;
++
++  @override
++  Widget build(BuildContext context) {
++    final theme = Theme.of(context);
++    return Padding(
++      padding: const EdgeInsets.symmetric(horizontal: 12),
++      child: Column(
++        crossAxisAlignment: CrossAxisAlignment.start,
++        children: [
++          Text(label, style: theme.textTheme.bodySmall),
++          Text(value, style: theme.textTheme.titleMedium),
++        ],
++      ),
++    );
++  }
++}
+\ No newline at end of file
+diff --git a/test/features/expenses/ui/widgets/transaction_list_row_test.dart b/test/features/expenses/ui/widgets/transaction_list_row_test.dart
+new file mode 100644
+index 00000000..77d81e96
+--- /dev/null
++++ b/test/features/expenses/ui/widgets/transaction_list_row_test.dart
+@@ -0,0 +1,44 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
++import 'package:hoomi_app/features/expenses/ui/widgets/transaction_list_row.dart';
++import 'package:hoomi_app/l10n/app_localizations.dart';
++
++void main() {
++  Widget wrap(Widget child) => MaterialApp(
++        localizationsDelegates: AppLocalizations.localizationsDelegates,
++        supportedLocales: AppLocalizations.supportedLocales,
++        locale: const Locale('en'),
++        home: Scaffold(body: child),
++      );
++
++  testWidgets('renders merchant, amount, and currency badge', (tester) async {
++    final tx = TransactionOut(
++      id: 'tx1',
++      type: TransactionType.expense,
++      accountId: 'a1',
++      amount: '123.45',
++      merchant: 'Acme',
++      transactionTime: '1700000000000',
++    );
++    final account = AccountOut(
++      id: 'a1',
++      name: 'Main',
++      currency: 'usd',
++      accountType: 'cash',
++      status: AccountStatus.active,
++      balance: '0',
++    );
++    await tester.pumpWidget(wrap(TransactionListRow(
++      tx: tx,
++      account: account,
++      category: null,
++      onTap: () {},
++      onEdit: () {},
++      onDelete: () {},
++    )));
++    expect(find.text('Acme'), findsOneWidget);
++    expect(find.text('USD'), findsOneWidget);
++    expect(find.text('-123.45'), findsOneWidget);
++  });
++}
+\ No newline at end of file
+diff --git a/test/features/expenses/ui/widgets/transaction_pagination_test.dart b/test/features/expenses/ui/widgets/transaction_pagination_test.dart
+new file mode 100644
+index 00000000..ec198630
+--- /dev/null
++++ b/test/features/expenses/ui/widgets/transaction_pagination_test.dart
+@@ -0,0 +1,43 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
++import 'package:hoomi_app/features/expenses/ui/widgets/transaction_pagination.dart';
++import 'package:hoomi_app/l10n/app_localizations.dart';
++
++void main() {
++  Widget wrap(Widget child) => MaterialApp(
++        localizationsDelegates: AppLocalizations.localizationsDelegates,
++        supportedLocales: AppLocalizations.supportedLocales,
++        locale: const Locale('en'),
++        home: Scaffold(body: child),
++      );
++
++  testWidgets('Next is disabled at last page', (tester) async {
++    const query = TransactionQuery(page: 4, pageSize: 25);
++    await tester.pumpWidget(wrap(TransactionPagination(
++      query: query,
++      totalCount: 100,
++      onPageSizeChanged: (_) {},
++      onPrev: () {},
++      onNext: () {},
++    )));
++    final nextBtn = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.chevron_right));
++    expect(nextBtn.onPressed, isNull);
++
++    final prevBtn = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.chevron_left));
++    expect(prevBtn.onPressed, isNotNull);
++  });
++
++  testWidgets('Prev is disabled on first page', (tester) async {
++    const query = TransactionQuery(page: 1, pageSize: 25);
++    await tester.pumpWidget(wrap(TransactionPagination(
++      query: query,
++      totalCount: 100,
++      onPageSizeChanged: (_) {},
++      onPrev: () {},
++      onNext: () {},
++    )));
++    final prevBtn = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.chevron_left));
++    expect(prevBtn.onPressed, isNull);
++  });
++}
+\ No newline at end of file
+diff --git a/test/features/expenses/ui/widgets/transaction_selection_bar_test.dart b/test/features/expenses/ui/widgets/transaction_selection_bar_test.dart
+new file mode 100644
+index 00000000..0265ff73
+--- /dev/null
++++ b/test/features/expenses/ui/widgets/transaction_selection_bar_test.dart
+@@ -0,0 +1,43 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:hoomi_app/features/expenses/ui/widgets/transaction_selection_bar.dart';
++import 'package:hoomi_app/l10n/app_localizations.dart';
++
++void main() {
++  Widget wrap(Widget child) => MaterialApp(
++        localizationsDelegates: AppLocalizations.localizationsDelegates,
++        supportedLocales: AppLocalizations.supportedLocales,
++        locale: const Locale('en'),
++        home: Scaffold(body: child),
++      );
++
++  testWidgets('Delete is enabled when count > 0', (tester) async {
++    var cleared = 0;
++    var deleted = 0;
++    await tester.pumpWidget(wrap(TransactionSelectionBar(
++      selectedCount: 3,
++      onClear: () => cleared++,
++      onDelete: () => deleted++,
++    )));
++    final deleteBtn = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.delete));
++    expect(deleteBtn.onPressed, isNotNull);
++
++    await tester.tap(find.widgetWithIcon(IconButton, Icons.delete));
++    await tester.pump();
++    expect(deleted, 1);
++
++    await tester.tap(find.widgetWithIcon(IconButton, Icons.close));
++    await tester.pump();
++    expect(cleared, 1);
++  });
++
++  testWidgets('Delete is disabled when count is 0', (tester) async {
++    await tester.pumpWidget(wrap(TransactionSelectionBar(
++      selectedCount: 0,
++      onClear: () {},
++      onDelete: () {},
++    )));
++    final deleteBtn = tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.delete));
++    expect(deleteBtn.onPressed, isNull);
++  });
++}
+\ No newline at end of file
+diff --git a/test/features/expenses/ui/widgets/transaction_table_test.dart b/test/features/expenses/ui/widgets/transaction_table_test.dart
+new file mode 100644
+index 00000000..36856204
+--- /dev/null
++++ b/test/features/expenses/ui/widgets/transaction_table_test.dart
+@@ -0,0 +1,46 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
++import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
++import 'package:hoomi_app/features/expenses/ui/widgets/transaction_table.dart';
++import 'package:hoomi_app/l10n/app_localizations.dart';
++
++void main() {
++  Widget wrap(Widget child) => MaterialApp(
++        localizationsDelegates: AppLocalizations.localizationsDelegates,
++        supportedLocales: AppLocalizations.supportedLocales,
++        locale: const Locale('en'),
++        home: Scaffold(body: child),
++      );
++
++  testWidgets('renders 9 columns including checkbox, actions, and amount', (tester) async {
++    final tx = TransactionOut(
++      id: 'tx1',
++      type: TransactionType.expense,
++      accountId: 'a1',
++      amount: '50.00',
++      merchant: 'Cafe',
++      transactionTime: '1700000000000',
++    );
++    final data = TransactionListOut(transactions: [tx]);
++    await tester.pumpWidget(wrap(TransactionTable(
++      data: data,
++      accountsById: const {},
++      categoriesById: const {},
++      selectedIds: const <String>{},
++      onToggleRow: (_) {},
++      onEdit: (_) {},
++      onDelete: (_) {},
++      onTap: (_) {},
++    )));
++    expect(find.byType(DataTable), findsOneWidget);
++    expect(find.text('Date'), findsOneWidget);
++    expect(find.text('Type'), findsOneWidget);
++    expect(find.text('Comment'), findsOneWidget);
++    expect(find.text('Category'), findsOneWidget);
++    expect(find.text('Account'), findsOneWidget);
++    expect(find.text('Tags'), findsOneWidget);
++    expect(find.text('Amount'), findsOneWidget);
++    expect(find.byType(Checkbox), findsOneWidget);
++  });
++}
+\ No newline at end of file
+diff --git a/test/features/expenses/ui/widgets/transaction_totals_card_test.dart b/test/features/expenses/ui/widgets/transaction_totals_card_test.dart
+new file mode 100644
+index 00000000..9fa470f2
+--- /dev/null
++++ b/test/features/expenses/ui/widgets/transaction_totals_card_test.dart
+@@ -0,0 +1,32 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
++import 'package:hoomi_app/features/expenses/models/transaction_query.dart';
++import 'package:hoomi_app/features/expenses/ui/widgets/transaction_totals_card.dart';
++import 'package:hoomi_app/l10n/app_localizations.dart';
++
++void main() {
++  Widget wrap(Widget child) => MaterialApp(
++        localizationsDelegates: AppLocalizations.localizationsDelegates,
++        supportedLocales: AppLocalizations.supportedLocales,
++        locale: const Locale('en'),
++        home: Scaffold(body: child),
++      );
++
++  testWidgets('renders income, expense, and net totals', (tester) async {
++    const data = TransactionListOut(
++      totalIncome: '1000',
++      totalExpense: '400',
++      totalNet: '600',
++    );
++    await tester.pumpWidget(wrap(TransactionTotalsCard(
++      data: data,
++      selectedCount: 0,
++      view: TransactionView.list,
++      onViewChanged: (_) {},
++    )));
++    expect(find.text('1000'), findsOneWidget);
++    expect(find.text('400'), findsOneWidget);
++    expect(find.text('600'), findsOneWidget);
++  });
++}
+\ No newline at end of file

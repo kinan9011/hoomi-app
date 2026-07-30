@@ -193,8 +193,9 @@ void main() {
       () => itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async {
       calls++;
-      if (calls == 1)
+      if (calls == 1) {
         throw DioException(requestOptions: RequestOptions(path: '/'));
+      }
     });
     await controller.bulkDelete();
     expect(calls, 2);

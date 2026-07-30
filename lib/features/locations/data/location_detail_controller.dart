@@ -230,15 +230,18 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
         );
       }
     } on NotFoundException {
-      if (mounted)
+      if (mounted) {
         state = state.copyWith(status: LocationDetailStatus.notFound);
+      }
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      if (mounted)
+      if (mounted) {
         state = state.copyWith(status: LocationDetailStatus.failure, error: e);
+      }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         state = state.copyWith(status: LocationDetailStatus.failure, error: e);
+      }
     }
   }
 

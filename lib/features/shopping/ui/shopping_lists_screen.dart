@@ -450,7 +450,7 @@ class _ListsTab extends ConsumerWidget {
                       height: cardHeight,
                       child: _buildCard(context, items[index]),
                     ),
-                    separatorBuilder: (_, __) => SizedBox(height: density.gap),
+                    separatorBuilder: (_, _) => SizedBox(height: density.gap),
                   )
                 : SliverGrid.builder(
                     itemCount: items.length,

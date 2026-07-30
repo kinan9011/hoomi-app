@@ -820,7 +820,7 @@ class _InfoMessage extends StatelessWidget {
             Icon(icon, color: color),
             const SizedBox(width: HoomiSpacing.sm),
             Expanded(child: Text(message)),
-            if (action != null) action!,
+            ?action,
           ],
         ),
       ),

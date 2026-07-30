@@ -13,7 +13,7 @@ ProviderContainer _makeContainer(FoodRepository repo) {
     overrides: [foodRepositoryProvider.overrideWithValue(repo)],
   );
   // Keep the autoDispose provider alive for the duration of the test.
-  container.listen(foodAuditControllerProvider, (_, __) {});
+  container.listen(foodAuditControllerProvider, (_, _) {});
   return container;
 }
 

@@ -383,7 +383,7 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
   }) async {
     final formData = FormData.fromMap({
       'file': MultipartFile.fromBytes(bytes, filename: filename),
-      if (caption != null) 'caption': caption,
+      'caption': ?caption,
     });
     await uploadPhoto(formData);
     if (state.photoStatus != RecipeMutationStatus.success) {

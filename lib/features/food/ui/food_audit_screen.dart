@@ -731,7 +731,7 @@ class _AuditFilters extends StatelessWidget {
                 SizedBox(
                   width: 260,
                   child: DropdownButtonFormField<_AuditPeriod>(
-                    value: period,
+                    initialValue: period,
                     decoration: InputDecoration(
                       labelText: l10n.foodAuditFilterPeriod,
                       prefixIcon: const Icon(Icons.date_range_outlined),

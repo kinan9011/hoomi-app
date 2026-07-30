@@ -373,7 +373,7 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
                       );
                     },
                     loading: () => const LinearProgressIndicator(),
-                    error: (_, __) => Row(
+                    error: (_, _) => Row(
                       children: [
                         Expanded(
                           child: Text(l10n.shoppingStoresLoadFailure),

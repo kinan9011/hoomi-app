@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
 import 'package:hoomi_app/features/_shared/module_definitions.dart';
-import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _DelayedStore extends EnabledModulesStore {

@@ -245,8 +245,9 @@ class _ExpensesTransactionFormScreenState
   void _applyTemplate(TemplateOut t) {
     setState(() {
       _type = t.transactionType;
-      if (t.accountId != null && t.accountId!.isNotEmpty)
+      if (t.accountId != null && t.accountId!.isNotEmpty) {
         _accountId = t.accountId;
+      }
       if (t.categoryId != null && t.categoryId!.isNotEmpty) {
         _categoryId = t.categoryId;
       }

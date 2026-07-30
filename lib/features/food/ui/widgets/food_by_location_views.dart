@@ -21,7 +21,7 @@ class _LocationListView extends StatelessWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(HoomiSpacing.md),
         itemCount: buckets.length,
-        separatorBuilder: (_, __) => const SizedBox(height: HoomiSpacing.sm),
+        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
         itemBuilder: (context, index) => Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1000),

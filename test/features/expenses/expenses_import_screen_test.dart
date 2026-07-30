@@ -11,7 +11,7 @@ import 'package:hoomi_app/features/expenses/ui/expenses_import_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
-  Widget _wrap(Widget child, List<Override> overrides) {
+  Widget wrap(Widget child, List<Override> overrides) {
     return ProviderScope(
       overrides: overrides,
       child: MaterialApp(
@@ -27,7 +27,7 @@ void main() {
   group('ExpensesImportScreen', () {
     testWidgets('renders wizard title + tabs', (tester) async {
       await tester.pumpWidget(
-        _wrap(const ExpensesImportScreen(), [
+        wrap(const ExpensesImportScreen(), [
           importBatchesListControllerProvider.overrideWith(
             (ref) => _FakeBatchesController(
               const ImportBatchesListState(
@@ -59,7 +59,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        _wrap(const ExpensesImportScreen(), [
+        wrap(const ExpensesImportScreen(), [
           importBatchesListControllerProvider.overrideWith(
             (ref) => _FakeBatchesController(
               const ImportBatchesListState(
@@ -86,7 +86,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        _wrap(const ExpensesImportScreen(), [
+        wrap(const ExpensesImportScreen(), [
           importBatchesListControllerProvider.overrideWith(
             (ref) => _FakeBatchesController(
               const ImportBatchesListState(

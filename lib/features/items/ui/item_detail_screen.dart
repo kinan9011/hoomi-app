@@ -34,7 +34,7 @@ class ItemDetailScreen extends ConsumerWidget {
 
   Future<void> _copyLink(BuildContext context, AppLocalizations l10n) async {
     final messenger = ScaffoldMessenger.of(context);
-    final path = Uri.parse('/items/${itemId}').toString();
+    final path = Uri.parse('/items/$itemId').toString();
     await Clipboard.setData(ClipboardData(text: path));
     messenger.showSnackBar(SnackBar(content: Text(l10n.shareLinkCopied)));
   }

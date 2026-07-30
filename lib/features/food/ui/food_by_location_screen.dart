@@ -121,7 +121,7 @@ class _FoodByLocationScreenState
           title: l10n.foodByLocationLoading,
           loading: true,
         ),
-        error: (_, __) => _ScreenState(
+        error: (_, _) => _ScreenState(
           icon: Icons.cloud_off_outlined,
           title: l10n.foodByLocationError,
           actionLabel: l10n.foodByLocationRetry,

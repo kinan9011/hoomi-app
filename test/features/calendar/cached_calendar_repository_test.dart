@@ -1,4 +1,3 @@
-import 'dart:async';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,7 +5,6 @@ import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
 import 'package:hoomi_app/core/offline/pending_sync_registry.dart';
 import 'package:hoomi_app/features/calendar/data/cached_calendar_repository.dart';
-import 'package:hoomi_app/features/calendar/data/recurrence_expander.dart';
 import 'package:hoomi_app/features/calendar/models/calendar_event.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/maintenance/data/cached_maintenance_repository.dart';

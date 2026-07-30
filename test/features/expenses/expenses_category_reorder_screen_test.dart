@@ -68,6 +68,7 @@ class _StubReorderController extends CategoryReorderController {
   _StubReorderController()
     : super(repository: _UnusedRepo(), cancelToken: CancelToken());
 
+  @override
   void seedFrom(List<CategoryOut> cats) {
     state = state.copyWith(
       status: CategoryReorderStatus.loaded,

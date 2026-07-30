@@ -69,7 +69,7 @@ class AnalyticsSectionShell<T> extends StatelessWidget {
               ],
             ),
           ),
-          if (headerExtra != null) headerExtra!,
+          ?headerExtra,
           if (section.status == DashboardSectionStatus.empty)
             _SectionEmpty(message: emptyMessage)
           else if (section.isFailure && !section.hasData)

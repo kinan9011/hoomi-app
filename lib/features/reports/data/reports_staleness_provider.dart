@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'cached_reports_repository.dart';
 import 'cached_reports_repository_provider.dart';
-import 'reports_repository.dart';
 
 /// Resolves the most-recently-cached report timestamp for the staleness pill.
 ///

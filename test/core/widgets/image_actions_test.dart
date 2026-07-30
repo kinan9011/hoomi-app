@@ -3,7 +3,6 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/widgets/image_viewer/image_actions.dart';
-import 'package:hoomi_app/core/widgets/image_viewer/viewer_image.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
