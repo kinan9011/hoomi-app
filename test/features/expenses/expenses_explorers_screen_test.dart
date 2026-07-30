@@ -25,7 +25,7 @@ void main() {
     );
   }
 
-  Widget wrap(Widget child, List<Override> overrides) {
+  Widget _wrap(Widget child, List<Override> overrides) {
     return ProviderScope(
       overrides: overrides,
       child: MaterialApp(
@@ -48,7 +48,7 @@ void main() {
         ],
       );
       await tester.pumpWidget(
-        wrap(const ExpensesExplorersScreen(), [
+        _wrap(const ExpensesExplorersScreen(), [
           explorersListControllerProvider.overrideWith(
             (ref) => _FakeExplorersController(state),
           ),
@@ -65,7 +65,7 @@ void main() {
         explorers: [],
       );
       await tester.pumpWidget(
-        wrap(const ExpensesExplorersScreen(), [
+        _wrap(const ExpensesExplorersScreen(), [
           explorersListControllerProvider.overrideWith(
             (ref) => _FakeExplorersController(state),
           ),
@@ -83,7 +83,7 @@ void main() {
         error: 'boom',
       );
       await tester.pumpWidget(
-        wrap(const ExpensesExplorersScreen(), [
+        _wrap(const ExpensesExplorersScreen(), [
           explorersListControllerProvider.overrideWith(
             (ref) => _FakeExplorersController(state),
           ),
@@ -110,7 +110,7 @@ void main() {
         ],
       );
       await tester.pumpWidget(
-        wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
+        _wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
           explorerResultsControllerProvider(
             'e1',
           ).overrideWith((ref) => _FakeResultsController(state)),
@@ -134,7 +134,7 @@ void main() {
         rows: [],
       );
       await tester.pumpWidget(
-        wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
+        _wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
           explorerResultsControllerProvider(
             'e1',
           ).overrideWith((ref) => _FakeResultsController(state)),

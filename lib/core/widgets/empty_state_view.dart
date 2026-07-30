@@ -91,7 +91,7 @@ class EmptyStateView extends StatelessWidget {
                 if (hasSubtitle) ...[
                   const SizedBox(height: HoomiSpacing.sm),
                   Text(
-                    trimmedSubtitle,
+                    trimmedSubtitle!,
                     style:
                         subtitleStyle ??
                         theme.textTheme.bodyMedium?.copyWith(

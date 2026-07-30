@@ -13,7 +13,7 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 /// Fake controller: state is set in the constructor; all mutations are no-ops.
 class FakeTemplatesController extends StateNotifier<TemplatesState>
     implements TemplatesController {
-  FakeTemplatesController(super.initialState);
+  FakeTemplatesController(TemplatesState initialState) : super(initialState);
 
   @override
   Future<void> load() async {}

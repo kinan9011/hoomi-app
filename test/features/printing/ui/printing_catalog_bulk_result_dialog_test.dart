@@ -9,6 +9,7 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpWidget(
     MaterialApp(
       theme: ThemeData.light().copyWith(
+        useMaterial3: false,
         splashFactory: NoSplash.splashFactory,
         extensions: [HoomiColors.light],
       ),

@@ -15,8 +15,8 @@ class _MockCalendarRepository extends Mock implements CalendarRepository {}
 class _StubCalendarController extends CalendarController {
   _StubCalendarController({
     required CalendarState initialState,
-    required super.repository,
-  }) : super(cancelToken: CancelToken()) {
+    required CalendarRepository repository,
+  }) : super(repository: repository, cancelToken: CancelToken()) {
     state = initialState;
   }
 

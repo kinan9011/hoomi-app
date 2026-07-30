@@ -95,7 +95,7 @@ class _ShoppingCompleteSheetState extends ConsumerState<ShoppingCompleteSheet> {
                     height: listHeight,
                     child: ListView.separated(
                       itemCount: widget.uncheckedItems.length,
-                      separatorBuilder: (_, _) => const Divider(height: 1),
+                      separatorBuilder: (_, __) => const Divider(height: 1),
                       itemBuilder: (context, index) {
                         final item = widget.uncheckedItems[index];
                         return ListTile(

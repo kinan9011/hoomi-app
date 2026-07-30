@@ -388,7 +388,7 @@ class _ShoppingListDetailScreenState
   }
 
   String _escapeCsv(String value) {
-    final escaped = value.replaceAll('"', '""');
+    final escaped = value.replaceAll('\"', '\"\"');
     return '"$escaped"';
   }
 
@@ -1020,7 +1020,7 @@ class _ShoppingListDetailScreenState
         ),
         sliver: SliverList.separated(
           itemCount: visibleItems.length,
-          separatorBuilder: (_, _) => const Divider(height: 1),
+          separatorBuilder: (_, __) => const Divider(height: 1),
           itemBuilder: (context, index) {
             final item = visibleItems[index];
             return _ShoppingItemTile(
@@ -1412,7 +1412,7 @@ class _ItemsPane extends StatelessWidget {
 
     return ListView.separated(
       itemCount: visibleItems.length,
-      separatorBuilder: (_, _) => const Divider(height: 1),
+      separatorBuilder: (_, __) => const Divider(height: 1),
       itemBuilder: (context, index) {
         final item = visibleItems[index];
         return _ShoppingItemTile(

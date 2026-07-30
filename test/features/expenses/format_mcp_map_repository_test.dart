@@ -94,7 +94,7 @@ void main() {
     });
 
     test('callMcp surfaces JSON-RPC error', () async {
-      adapter.onPost = (_, _) => {
+      adapter.onPost = (_, __) => {
         'jsonrpc': '2.0',
         'id': '2',
         'error': <String, dynamic>{'code': -32601, 'message': 'nope'},
@@ -145,8 +145,8 @@ void main() {
 class Phase111Adapter implements HttpClientAdapter {
   // JSON-shaped handlers (reused from main test, kept here for isolation).
   Function onGet = (_) => null;
-  Function onPost = (_, _) => null;
-  Function onPut = (_, _) => null;
+  Function onPost = (_, __) => null;
+  Function onPut = (_, __) => null;
   Function onDelete = (_) => null;
   Function onGetBytes = (_) => Uint8List(0);
 

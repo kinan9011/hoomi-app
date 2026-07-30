@@ -33,12 +33,12 @@ class SubscriptionGuard extends ConsumerWidget {
     return statusAsync.when(
       // Keep the child's footprint during loading to prevent layout shifts
       loading: () => useOverlay
-          ? _BlurOverlay(isLoading: true, child: child)
+          ? _BlurOverlay(child: child, isLoading: true)
           : const Center(child: CircularProgressIndicator()),
 
       // SECURITY FIX: Fail-closed. Do not return `child` on error.
       error: (error, stackTrace) => useOverlay
-          ? _BlurOverlay(isError: true, child: child)
+          ? _BlurOverlay(child: child, isError: true)
           : _InlineError(featureName: featureName),
 
       data: (status) {
@@ -48,9 +48,9 @@ class SubscriptionGuard extends ConsumerWidget {
 
         return useOverlay
             ? _BlurOverlay(
+                child: child,
                 locked: true,
                 onTap: () => context.push(Routes.billingRoot_),
-                child: child,
               )
             : _UpgradePrompt(
                 requiredTier: requiredTier,

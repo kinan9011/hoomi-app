@@ -72,10 +72,10 @@ class _StubSpoolController extends PrintingSpoolDetailController {
 
 class _StubPrintersController extends PrintingPrintersController {
   _StubPrintersController({
-    required super.repository,
-    required super.cancelToken,
+    required PrintingRepository repository,
+    required CancelToken cancelToken,
     List<PrinterOut> printers = const [],
-  }) {
+  }) : super(repository: repository, cancelToken: cancelToken) {
     state = PrintingPrintersState(
       status: PrintingPrintersStatus.loaded,
       printers: printers,

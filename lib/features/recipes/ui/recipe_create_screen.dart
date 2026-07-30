@@ -454,7 +454,7 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen>
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: detail.ingredients.length,
-              separatorBuilder: (_, _) =>
+              separatorBuilder: (_, __) =>
                   Divider(color: colors.hairlineSoft, height: 1),
               itemBuilder: (context, index) {
                 final ingredient = detail.ingredients[index];

@@ -7,6 +7,7 @@ import '../../maintenance/data/maintenance_repository.dart';
 import '../../subscription_tracker/data/subscription_tracker_repository.dart';
 import 'cached_calendar_repository.dart';
 import 'calendar_repository.dart';
+import 'recurrence_expander.dart';
 
 /// Riverpod adapter for [OnlineStatusSnapshot]. Production code wires
 /// this to the actual online status provider; tests can override it

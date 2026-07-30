@@ -53,6 +53,7 @@ Widget _app(PrintingSettingsController controller, PrintingRepository repo) =>
       // Disable Material 3 ripples so the test harness never tries to load
       // shaders/ink_sparkle.frag (asset bundling is off in tests).
       theme: ThemeData.light().copyWith(
+        useMaterial3: false,
         splashFactory: NoSplash.splashFactory,
         extensions: [HoomiColors.light],
       ),

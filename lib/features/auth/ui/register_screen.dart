@@ -170,9 +170,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       if (trimmed.isEmpty) return l10n.registerEmailRequired;
                       if (!RegExp(
                         r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                      ).hasMatch(trimmed)) {
+                      ).hasMatch(trimmed))
                         return l10n.emailInvalidFormat;
-                      }
                       return null;
                     },
                   ),
@@ -237,9 +236,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     onFieldSubmitted: (_) =>
                         _confirmPasswordFocus.requestFocus(),
                     validator: (value) {
-                      if (value == null || value.isEmpty) {
+                      if (value == null || value.isEmpty)
                         return l10n.registerPasswordRequired;
-                      }
                       if (value.length < 8) return l10n.passwordTooShort;
                       return null;
                     },

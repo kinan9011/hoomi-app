@@ -10,10 +10,12 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/websocket/websocket_event.dart';
+import 'package:hoomi_app/core/websocket/websocket_provider.dart';
 import 'package:hoomi_app/core/websocket/websocket_service.dart';
 import 'package:hoomi_app/features/printing/data/printing_filaments_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/data/printing_spool_event_listener.dart';
+import 'package:hoomi_app/features/printing/models/printing_models.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockRepo extends Mock implements PrintingRepository {}
@@ -35,8 +37,8 @@ class _FakeWebSocketService extends WebSocketService {
 }
 
 class _CountingFilamentsController extends PrintingFilamentsController {
-  _CountingFilamentsController({required super.repository})
-    : super(cancelToken: CancelToken());
+  _CountingFilamentsController({required PrintingRepository repository})
+    : super(repository: repository, cancelToken: CancelToken());
 
   static int loadCalls = 0;
 
@@ -75,7 +77,7 @@ void main() {
       expect(_CountingFilamentsController.loadCalls, 1);
 
       // Start the listener.
-      container.listen(printingSpoolEventListenerProvider, (_, _) {});
+      container.listen(printingSpoolEventListenerProvider, (_, __) {});
       container.read(printingSpoolEventListenerProvider);
     });
 

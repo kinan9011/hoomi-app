@@ -13,6 +13,7 @@ import '../../data/item_detail_controller.dart';
 import '../../data/items_repository.dart';
 import '../../models/item_models.dart';
 import 'item_attachment_row.dart';
+import 'photo_card_with_star.dart';
 
 final itemSubItemsProvider = FutureProvider.autoDispose
     .family<List<ItemSummary>, String>((ref, itemId) async {

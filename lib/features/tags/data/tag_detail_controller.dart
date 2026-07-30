@@ -167,14 +167,12 @@ class TagDetailController extends StateNotifier<TagDetailState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TagDetailController] deleteTag failed');
-      if (mounted) {
+      if (mounted)
         state = state.copyWith(status: TagDetailStatus.failure, error: e);
-      }
     } catch (error) {
       printError(error, null, '[TagDetailController] deleteTag failed');
-      if (mounted) {
+      if (mounted)
         state = state.copyWith(status: TagDetailStatus.failure, error: error);
-      }
     }
   }
 

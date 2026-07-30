@@ -1262,6 +1262,7 @@ class _SeasonalItemCard extends StatelessWidget {
 class _AnalyticsCard extends StatelessWidget {
   const _AnalyticsCard({
     this.title,
+    this.supportingText,
     required this.child,
   });
 

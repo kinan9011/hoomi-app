@@ -11,7 +11,7 @@ import 'package:hoomi_app/features/expenses/ui/expenses_exchange_rates_screen.da
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
-  ExchangeRateOut rate({
+  ExchangeRateOut _rate({
     required String from,
     required String to,
     String rate = '10800000000',
@@ -28,7 +28,7 @@ void main() {
     );
   }
 
-  Widget wrap(Widget child, List<Override> overrides) {
+  Widget _wrap(Widget child, List<Override> overrides) {
     return ProviderScope(
       overrides: overrides,
       child: MaterialApp(
@@ -46,13 +46,13 @@ void main() {
       final state = ExchangeRatesListState(
         status: ExchangeRatesListStatus.loaded,
         rates: [
-          rate(from: 'EUR', to: 'USD'),
-          rate(from: 'GBP', to: 'USD', isCustom: true, source: 'manual'),
+          _rate(from: 'EUR', to: 'USD'),
+          _rate(from: 'GBP', to: 'USD', isCustom: true, source: 'manual'),
         ],
         refreshResults: const [],
       );
       await tester.pumpWidget(
-        wrap(const ExpensesExchangeRatesScreen(), [
+        _wrap(const ExpensesExchangeRatesScreen(), [
           exchangeRatesListControllerProvider.overrideWith(
             (ref) => _FakeRatesController(state),
           ),
@@ -73,7 +73,7 @@ void main() {
         refreshResults: [],
       );
       await tester.pumpWidget(
-        wrap(const ExpensesExchangeRatesScreen(), [
+        _wrap(const ExpensesExchangeRatesScreen(), [
           exchangeRatesListControllerProvider.overrideWith(
             (ref) => _FakeRatesController(state),
           ),

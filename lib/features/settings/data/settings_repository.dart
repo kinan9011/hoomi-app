@@ -705,9 +705,9 @@ class SettingsRepository {
       () => _dio.get<dynamic>(
         NotificationsApiPaths.log,
         queryParameters: {
-          'topic': ?topic,
-          'status': ?status,
-          'limit': ?limit,
+          if (topic != null) 'topic': topic,
+          if (status != null) 'status': status,
+          if (limit != null) 'limit': limit,
         },
         cancelToken: cancelToken,
       ),

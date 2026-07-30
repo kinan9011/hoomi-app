@@ -15,7 +15,7 @@ void main() {
         home: Scaffold(
           body: SafeAsyncBoundary<String>(
             snapshot: snapshot,
-            builder: (_, _) => const Text('DATA'),
+            builder: (_, __) => const Text('DATA'),
           ),
         ),
       ),
@@ -33,7 +33,7 @@ void main() {
         home: Scaffold(
           body: SafeAsyncBoundary<int>(
             snapshot: snapshot,
-            builder: (_, _) => const Text('42'),
+            builder: (_, __) => const Text('42'),
           ),
         ),
       ),
@@ -95,7 +95,7 @@ void main() {
         home: Scaffold(
           body: SafeAsyncBoundary<String>(
             snapshot: snapshot,
-            builder: (_, _) => const Text('DATA'),
+            builder: (_, __) => const Text('DATA'),
             onError: (e, s) {
               captured = e;
             },

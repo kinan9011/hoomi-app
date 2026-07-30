@@ -358,9 +358,8 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
                           state.leftMarginMm.toString(),
                           (v) {
                             final parsed = double.tryParse(v);
-                            if (parsed != null) {
+                            if (parsed != null)
                               notifier.setLeftMarginMm(parsed);
-                            }
                           },
                         ),
                       ),
@@ -388,9 +387,8 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
                           state.startPosition.toString(),
                           (v) {
                             final parsed = int.tryParse(v);
-                            if (parsed != null) {
+                            if (parsed != null)
                               notifier.setStartPosition(parsed);
-                            }
                           },
                         ),
                       ),

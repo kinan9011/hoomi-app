@@ -44,7 +44,7 @@ void main() {
     );
   }
 
-  Widget wrapRouter(GoRouter router, List<Override> overrides) {
+  Widget _wrapRouter(GoRouter router, List<Override> overrides) {
     return ProviderScope(
       overrides: overrides,
       child: MaterialApp.router(
@@ -57,7 +57,7 @@ void main() {
     );
   }
 
-  Widget wrap(Widget child, List<Override> overrides) {
+  Widget _wrap(Widget child, List<Override> overrides) {
     return ProviderScope(
       overrides: overrides,
       child: MaterialApp(
@@ -70,7 +70,7 @@ void main() {
     );
   }
 
-  GoRouter stubRouter({required Widget home, String drilldownPath = '/x'}) {
+  GoRouter _stubRouter({required Widget home, String drilldownPath = '/x'}) {
     return GoRouter(
       initialLocation: '/',
       routes: [
@@ -100,7 +100,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        wrapRouter(stubRouter(home: const ExpensesTagGroupsScreen()), [
+        _wrapRouter(_stubRouter(home: const ExpensesTagGroupsScreen()), [
           tagGroupsListControllerProvider.overrideWith(
             (ref) => _FakeTagGroupsController(state),
           ),
@@ -124,7 +124,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        wrapRouter(stubRouter(home: const ExpensesTagGroupsScreen()), [
+        _wrapRouter(_stubRouter(home: const ExpensesTagGroupsScreen()), [
           tagGroupsListControllerProvider.overrideWith(
             (ref) => _FakeTagGroupsController(state),
           ),
@@ -149,7 +149,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        wrap(const ExpensesTagsScreen(groupId: 'g1'), [
+        _wrap(const ExpensesTagsScreen(groupId: 'g1'), [
           tagsListControllerProvider(
             'g1',
           ).overrideWith((ref) => _FakeTagsController(state)),
@@ -170,7 +170,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        wrap(const ExpensesTagsScreen(groupId: 'g1'), [
+        _wrap(const ExpensesTagsScreen(groupId: 'g1'), [
           tagsListControllerProvider(
             'g1',
           ).overrideWith((ref) => _FakeTagsController(state)),

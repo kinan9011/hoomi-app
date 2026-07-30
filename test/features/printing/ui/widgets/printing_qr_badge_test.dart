@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
 import 'package:hoomi_app/features/printing/ui/widgets/printing_qr_badge.dart';
@@ -6,7 +7,7 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 void main() {
-  Widget wrap(Widget child) {
+  Widget _wrap(Widget child) {
     return MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -16,7 +17,7 @@ void main() {
 
   testWidgets('renders a single QrImageView for webscheme mode', (tester) async {
     await tester.pumpWidget(
-      wrap(
+      _wrap(
         const PrintingQrBadge(
           mode: QRDisplayMode.webscheme,
           spoolId: 'abc-123',
@@ -30,7 +31,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      wrap(
+      _wrap(
         const PrintingQrBadge(
           mode: QRDisplayMode.both,
           spoolId: 'abc-123',
@@ -44,7 +45,7 @@ void main() {
   testWidgets('renders the inline fallback message when baseUrl is null and mode is url',
       (tester) async {
     await tester.pumpWidget(
-      wrap(
+      _wrap(
         const PrintingQrBadge(
           mode: QRDisplayMode.url,
           spoolId: 'abc-123',
@@ -59,7 +60,7 @@ void main() {
 
   testWidgets('renders nothing meaningful for none mode', (tester) async {
     await tester.pumpWidget(
-      wrap(
+      _wrap(
         const PrintingQrBadge(
           mode: QRDisplayMode.none,
           spoolId: 'abc-123',

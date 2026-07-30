@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:hoomi_app/features/items/models/item_models.dart'
+    show ItemsViewMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

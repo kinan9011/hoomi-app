@@ -17,7 +17,7 @@ import 'package:hoomi_app/features/expenses/ui/expenses_statistics_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 void main() {
-  Widget wrap(Widget child, List<Override> overrides) {
+  Widget _wrap(Widget child, List<Override> overrides) {
     return ProviderScope(
       overrides: overrides,
       child: MaterialApp(
@@ -33,7 +33,7 @@ void main() {
   group('Statistics chart widgets', () {
     testWidgets('categories pie chart renders rows + legend', (tester) async {
       await tester.pumpWidget(
-        wrap(
+        _wrap(
           Scaffold(
             body: ExpensesCategoriesPieChart(
               rows: const [
@@ -65,7 +65,7 @@ void main() {
 
     testWidgets('categories pie chart empty state', (tester) async {
       await tester.pumpWidget(
-        wrap(
+        _wrap(
           const Scaffold(body: ExpensesCategoriesPieChart(rows: [])),
           const [],
         ),
@@ -76,7 +76,7 @@ void main() {
 
     testWidgets('monthly bar chart renders + empty state', (tester) async {
       await tester.pumpWidget(
-        wrap(
+        _wrap(
           Scaffold(
             body: ExpensesMonthlyBarChart(
               rows: const [
@@ -104,7 +104,7 @@ void main() {
 
     testWidgets('asset-trends line chart renders', (tester) async {
       await tester.pumpWidget(
-        wrap(
+        _wrap(
           Scaffold(
             body: ExpensesAssetTrendsLineChart(
               rows: const [
@@ -130,7 +130,7 @@ void main() {
 
     testWidgets('asset-trends empty state', (tester) async {
       await tester.pumpWidget(
-        wrap(
+        _wrap(
           const Scaffold(body: ExpensesAssetTrendsLineChart(rows: [])),
           const [],
         ),
@@ -140,7 +140,7 @@ void main() {
 
     testWidgets('sankey stacked-bar approximation renders', (tester) async {
       await tester.pumpWidget(
-        wrap(
+        _wrap(
           Scaffold(
             body: ExpensesSankeyChart(
               rows: const [
@@ -160,14 +160,14 @@ void main() {
 
     testWidgets('sankey empty state', (tester) async {
       await tester.pumpWidget(
-        wrap(const Scaffold(body: ExpensesSankeyChart(rows: [])), const []),
+        _wrap(const Scaffold(body: ExpensesSankeyChart(rows: [])), const []),
       );
       expect(find.text('No flow data for this filter.'), findsOneWidget);
     });
 
     testWidgets('heatmap renders + empty state', (tester) async {
       await tester.pumpWidget(
-        wrap(
+        _wrap(
           Scaffold(
             body: ExpensesHeatmapChart(
               rows: const [
@@ -186,7 +186,7 @@ void main() {
 
     testWidgets('amounts chart renders rows', (tester) async {
       await tester.pumpWidget(
-        wrap(
+        _wrap(
           Scaffold(
             body: ExpensesAmountsChart(
               rows: const [
@@ -254,7 +254,7 @@ void main() {
         ],
       );
       await tester.pumpWidget(
-        wrap(const ExpensesStatisticsScreen(), [
+        _wrap(const ExpensesStatisticsScreen(), [
           statisticsControllerProvider.overrideWith(
             (ref) => _FakeStatisticsController(state),
           ),
@@ -282,7 +282,7 @@ void main() {
         amounts: [],
       ).copyWith(error: 'boom');
       await tester.pumpWidget(
-        wrap(const ExpensesStatisticsScreen(), [
+        _wrap(const ExpensesStatisticsScreen(), [
           statisticsControllerProvider.overrideWith(
             (ref) => _FakeStatisticsController(state),
           ),

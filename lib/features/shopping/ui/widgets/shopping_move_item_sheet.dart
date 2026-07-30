@@ -179,7 +179,7 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
     return ListView.separated(
       shrinkWrap: true,
       itemCount: filtered.length,
-      separatorBuilder: (_, _) => const Divider(height: 1),
+      separatorBuilder: (_, __) => const Divider(height: 1),
       itemBuilder: (context, index) {
         final list = filtered[index];
         final moving = _movingToListId == list.id;

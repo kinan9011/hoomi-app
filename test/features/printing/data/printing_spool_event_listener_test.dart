@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/websocket/websocket_event.dart';
+import 'package:hoomi_app/core/websocket/websocket_provider.dart';
 import 'package:hoomi_app/core/websocket/websocket_service.dart';
 import 'package:hoomi_app/features/printing/data/printing_filaments_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_label_presets_controller.dart';
@@ -14,6 +15,7 @@ import 'package:hoomi_app/features/printing/data/printing_settings_controller.da
 import 'package:hoomi_app/features/printing/data/printing_spool_detail_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_spool_event_listener.dart';
 import 'package:hoomi_app/features/printing/data/printing_spools_controller.dart';
+import 'package:hoomi_app/features/printing/models/printing_models.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockRepo extends Mock implements PrintingRepository {}
@@ -37,8 +39,8 @@ class _FakeWebSocketService extends WebSocketService {
 }
 
 class _TrackingFilamentsController extends PrintingFilamentsController {
-  _TrackingFilamentsController({required super.repository})
-    : super(cancelToken: CancelToken());
+  _TrackingFilamentsController({required PrintingRepository repository})
+    : super(repository: repository, cancelToken: CancelToken());
 
   static int instances = 0;
   final int id = instances++;
@@ -48,8 +50,8 @@ class _TrackingFilamentsController extends PrintingFilamentsController {
 }
 
 class _TrackingManufacturersController extends PrintingManufacturersController {
-  _TrackingManufacturersController({required super.repository})
-    : super(cancelToken: CancelToken());
+  _TrackingManufacturersController({required PrintingRepository repository})
+    : super(repository: repository, cancelToken: CancelToken());
 
   static int instances = 0;
   final int id = instances++;
@@ -59,8 +61,8 @@ class _TrackingManufacturersController extends PrintingManufacturersController {
 }
 
 class _TrackingSpoolsController extends PrintingSpoolsController {
-  _TrackingSpoolsController({required super.repository})
-    : super(cancelToken: CancelToken());
+  _TrackingSpoolsController({required PrintingRepository repository})
+    : super(repository: repository, cancelToken: CancelToken());
 
   static int instances = 0;
   final int id = instances++;
@@ -70,8 +72,8 @@ class _TrackingSpoolsController extends PrintingSpoolsController {
 }
 
 class _TrackingPrintersController extends PrintingPrintersController {
-  _TrackingPrintersController({required super.repository})
-    : super(cancelToken: CancelToken());
+  _TrackingPrintersController({required PrintingRepository repository})
+    : super(repository: repository, cancelToken: CancelToken());
 
   static int instances = 0;
   final int id = instances++;
@@ -81,8 +83,8 @@ class _TrackingPrintersController extends PrintingPrintersController {
 }
 
 class _TrackingSettingsController extends PrintingSettingsController {
-  _TrackingSettingsController({required super.repository})
-    : super(cancelToken: CancelToken());
+  _TrackingSettingsController({required PrintingRepository repository})
+    : super(repository: repository, cancelToken: CancelToken());
 
   static int instances = 0;
   final int id = instances++;
@@ -103,9 +105,11 @@ class _TrackingLabelPresetsController extends PrintingLabelPresetsController {
 
 class _TrackingSpoolDetailController extends PrintingSpoolDetailController {
   _TrackingSpoolDetailController.forSpool({
-    required super.repository,
-    required super.spoolId,
+    required PrintingRepository repository,
+    required String spoolId,
   }) : super(
+         spoolId: spoolId,
+         repository: repository,
          cancelToken: CancelToken(),
        );
 
@@ -177,7 +181,7 @@ void main() {
       container.read(printingLabelPresetsControllerProvider);
       container.read(printingSpoolDetailControllerProvider('seed'));
       // Start the listener.
-      container.listen(printingSpoolEventListenerProvider, (_, _) {});
+      container.listen(printingSpoolEventListenerProvider, (_, __) {});
       container.read(printingSpoolEventListenerProvider);
     });
 

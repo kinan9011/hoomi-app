@@ -101,21 +101,18 @@ class TemplateDetailController extends StateNotifier<TemplateDetailState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TemplateDetailController] load failed');
-      if (mounted) {
+      if (mounted)
         state = state.copyWith(status: TemplateDetailStatus.failure, error: e);
-      }
     } on NotFoundException {
-      if (mounted) {
+      if (mounted)
         state = state.copyWith(status: TemplateDetailStatus.notFound);
-      }
     } catch (error) {
       printError(error, null, '[TemplateDetailController] load failed');
-      if (mounted) {
+      if (mounted)
         state = state.copyWith(
           status: TemplateDetailStatus.failure,
           error: error,
         );
-      }
     }
   }
 
@@ -129,21 +126,19 @@ class TemplateDetailController extends StateNotifier<TemplateDetailState> {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TemplateDetailController] deleteTemplate failed');
-      if (mounted) {
+      if (mounted)
         state = state.copyWith(status: TemplateDetailStatus.failure, error: e);
-      }
     } catch (error) {
       printError(
         error,
         null,
         '[TemplateDetailController] deleteTemplate failed',
       );
-      if (mounted) {
+      if (mounted)
         state = state.copyWith(
           status: TemplateDetailStatus.failure,
           error: error,
         );
-      }
     }
   }
 

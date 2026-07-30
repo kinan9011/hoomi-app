@@ -269,7 +269,7 @@ class _ShoppingItemLinkSheetState extends ConsumerState<ShoppingItemLinkSheet> {
       children: [
         ListView.separated(
           itemCount: _results.length,
-          separatorBuilder: (_, _) => const Divider(height: 1),
+          separatorBuilder: (_, __) => const Divider(height: 1),
           itemBuilder: (context, index) {
             final item = _results[index];
             return ListTile(

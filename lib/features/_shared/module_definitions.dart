@@ -32,7 +32,7 @@ enum HoomiModule {
     HoomiModule.scanner,
   }.contains(this);
 
-  String get labelKey => 'module.$name';
+  String get labelKey => 'module.${name}';
 
   IconData get icon => switch (this) {
     HoomiModule.inventory => Icons.inventory_2_outlined,

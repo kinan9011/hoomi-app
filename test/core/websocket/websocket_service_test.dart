@@ -149,7 +149,7 @@ void main() {
         final service = WebSocketService(
           baseUrl: 'http://localhost:7745',
           token: 'test-token',
-          channelFactory: (_, _) => _FakeChannel(streamController.stream),
+          channelFactory: (_, __) => _FakeChannel(streamController.stream),
         );
 
         service.connect();

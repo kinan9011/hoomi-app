@@ -270,7 +270,7 @@ class _ShoppingCreateListSheetState
                             : null,
                       ),
                       loading: () => const LinearProgressIndicator(),
-                      error: (_, _) => _TemplatesError(
+                      error: (_, __) => _TemplatesError(
                         onRetry: () => ref.invalidate(
                           _shoppingTemplatesProvider,
                         ),

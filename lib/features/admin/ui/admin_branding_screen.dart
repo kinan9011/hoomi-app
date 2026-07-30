@@ -216,7 +216,7 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
               loading: () => const [
                 SliverFillRemaining(hasScrollBody: false, child: LoadingView()),
               ],
-              error: (_, _) => [
+              error: (_, __) => [
                 SliverFillRemaining(
                   hasScrollBody: false,
                   child: ErrorView(
@@ -375,7 +375,7 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen>
                       ? Image.network(
                           settings.logoUrl!,
                           fit: BoxFit.contain,
-                          errorBuilder: (_, _, _) => Icon(
+                          errorBuilder: (_, __, ___) => Icon(
                             Icons.broken_image_outlined,
                             color: colorScheme.onSurfaceVariant,
                           ),

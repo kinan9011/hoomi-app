@@ -107,11 +107,10 @@ void main() {
         ),
       ).thenAnswer((invocation) async {
         final arg = invocation.positionalArguments[0] as DateTime;
-        if (arg.month == 5) {
+        if (arg.month == 5)
           return {
             mayDay: [entryMay],
           };
-        }
         return {
           juneDay: [entryJune],
         };

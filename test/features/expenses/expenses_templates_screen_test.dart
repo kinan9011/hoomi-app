@@ -35,7 +35,7 @@ void main() {
     );
   }
 
-  Widget wrap(Widget child, List<Override> overrides) {
+  Widget _wrap(Widget child, List<Override> overrides) {
     return ProviderScope(
       overrides: overrides,
       child: MaterialApp(
@@ -58,7 +58,7 @@ void main() {
         ],
       );
       await tester.pumpWidget(
-        wrap(const ExpensesTemplatesScreen(), [
+        _wrap(const ExpensesTemplatesScreen(), [
           templatesListControllerProvider.overrideWith(
             (ref) => _FakeTemplatesController(state),
           ),
@@ -75,7 +75,7 @@ void main() {
         templates: [],
       );
       await tester.pumpWidget(
-        wrap(const ExpensesTemplatesScreen(), [
+        _wrap(const ExpensesTemplatesScreen(), [
           templatesListControllerProvider.overrideWith(
             (ref) => _FakeTemplatesController(state),
           ),

@@ -287,9 +287,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     if (trimmed.isEmpty) return l10n.loginEmailRequired;
                     if (!RegExp(
                       r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                    ).hasMatch(trimmed)) {
+                    ).hasMatch(trimmed))
                       return l10n.emailInvalidFormat;
-                    }
                     return null;
                   },
                 ),

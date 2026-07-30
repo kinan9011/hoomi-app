@@ -93,9 +93,8 @@ class MembersController extends StateNotifier<MembersState> {
       final data = await _repository.fetchMembers(cancelToken: _cancelToken);
       state = state.copyWith(members: AsyncData(data));
     } catch (error, stack) {
-      if (error is DioException && error.type == DioExceptionType.cancel) {
+      if (error is DioException && error.type == DioExceptionType.cancel)
         return;
-      }
       printError(error, stack, '[MembersController] load failed');
       state = state.copyWith(members: AsyncError(error, stack));
     }
@@ -117,9 +116,8 @@ class MembersController extends StateNotifier<MembersState> {
       }
       state = state.copyWith(isRemoving: false, clearRemovingId: true);
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel) {
+      if (error is DioException && error.type == DioExceptionType.cancel)
         return;
-      }
       printError(error, null, '[MembersController] removeMember failed');
       state = state.copyWith(
         isRemoving: false,
@@ -139,9 +137,8 @@ class MembersController extends StateNotifier<MembersState> {
       );
       await load();
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel) {
+      if (error is DioException && error.type == DioExceptionType.cancel)
         return;
-      }
       printError(error, null, '[MembersController] updateMemberRole failed');
       state = state.copyWith(sectionError: error.toString());
     }

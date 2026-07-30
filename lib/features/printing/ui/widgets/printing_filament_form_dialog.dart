@@ -606,7 +606,7 @@ class _PrintingFilamentFormDialogState
                   decoration: InputDecoration(
                     labelText: l10n.printingTranslucent,
                   ),
-                  initialValue: _translucent,
+                  value: _translucent,
                   items: [
                     DropdownMenuItem<bool?>(
                       value: null,
@@ -629,7 +629,7 @@ class _PrintingFilamentFormDialogState
                 // glow (tri-state dropdown)
                 DropdownButtonFormField<bool?>(
                   decoration: InputDecoration(labelText: l10n.printingGlow),
-                  initialValue: _glow,
+                  value: _glow,
                   items: [
                     DropdownMenuItem<bool?>(
                       value: null,

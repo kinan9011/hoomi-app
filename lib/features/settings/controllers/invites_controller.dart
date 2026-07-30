@@ -72,9 +72,8 @@ class InvitesController extends StateNotifier<InvitesState> {
       );
       state = state.copyWith(invitations: AsyncData(data));
     } catch (error, stack) {
-      if (error is DioException && error.type == DioExceptionType.cancel) {
+      if (error is DioException && error.type == DioExceptionType.cancel)
         return;
-      }
       printError(error, stack, '[InvitesController] load failed');
       state = state.copyWith(invitations: AsyncError(error, stack));
     }
@@ -93,9 +92,8 @@ class InvitesController extends StateNotifier<InvitesState> {
         isCreating: false,
       );
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel) {
+      if (error is DioException && error.type == DioExceptionType.cancel)
         return;
-      }
       printError(error, null, '[InvitesController] createInvitation failed');
       state = state.copyWith(isCreating: false, sectionError: error.toString());
     }
@@ -119,9 +117,8 @@ class InvitesController extends StateNotifier<InvitesState> {
         );
       }
     } catch (error) {
-      if (error is DioException && error.type == DioExceptionType.cancel) {
+      if (error is DioException && error.type == DioExceptionType.cancel)
         return;
-      }
       printError(error, null, '[InvitesController] deleteInvitation failed');
       state = state.copyWith(
         clearDeletingId: true,

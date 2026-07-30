@@ -207,7 +207,7 @@ class _AdminAiScreenState extends ConsumerState<AdminAiScreen>
               loading: () => const [
                 SliverFillRemaining(hasScrollBody: false, child: LoadingView()),
               ],
-              error: (_, _) => [
+              error: (_, __) => [
                 SliverFillRemaining(
                   hasScrollBody: false,
                   child: ErrorView(
