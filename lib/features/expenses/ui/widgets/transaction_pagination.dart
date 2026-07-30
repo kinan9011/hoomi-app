@@ -1,0 +1,62 @@
+import 'package:flutter/material.dart';
+
+import '../../models/transaction_query.dart';
+
+class TransactionPagination extends StatelessWidget {
+  const TransactionPagination({
+    super.key,
+    required this.query,
+    required this.totalCount,
+    required this.onPageSizeChanged,
+    required this.onPrev,
+    required this.onNext,
+  });
+
+  final TransactionQuery query;
+  final int totalCount;
+  final ValueChanged<int> onPageSizeChanged;
+  final VoidCallback onPrev;
+  final VoidCallback onNext;
+
+  int get _start => totalCount == 0 ? 0 : (query.page - 1) * query.pageSize + 1;
+  int get _end {
+    final e = query.page * query.pageSize;
+    return e > totalCount ? totalCount : e;
+  }
+
+  bool get _isLastPage => query.page * query.pageSize >= totalCount;
+  bool get _isFirstPage => query.page <= 1;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: Row(
+        children: [
+          Text('Showing $_start-$_end of $totalCount'),
+          const SizedBox(width: 16),
+          DropdownButton<int>(
+            value: query.pageSize,
+            items: kTransactionPageSizeOptions
+                .map((s) => DropdownMenuItem(value: s, child: Text('$s / page')))
+                .toList(),
+            onChanged: (v) {
+              if (v != null) onPageSizeChanged(v);
+            },
+          ),
+          const Spacer(),
+          IconButton(
+            icon: const Icon(Icons.chevron_left),
+            tooltip: 'Previous',
+            onPressed: _isFirstPage ? null : onPrev,
+          ),
+          IconButton(
+            icon: const Icon(Icons.chevron_right),
+            tooltip: 'Next',
+            onPressed: _isLastPage ? null : onNext,
+          ),
+        ],
+      ),
+    );
+  }
+}
