@@ -46,6 +46,7 @@ class _TransactionFilterBarState extends State<TransactionFilterBar> {
   void didUpdateWidget(covariant TransactionFilterBar old) {
     super.didUpdateWidget(old);
     if (widget.state.query.keyword != _keyword.text) {
+      _keywordDebounce?.cancel();
       _keyword.text = widget.state.query.keyword ?? '';
     }
   }

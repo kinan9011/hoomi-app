@@ -58,6 +58,37 @@ void main() {
     expect(state.query.keyword, 'lunch');
   });
 
+  testWidgets('reset filters cancels pending debounced keyword', (tester) async {
+    await tester.pumpWidget(wrap(Consumer(builder: (context, ref, _) {
+      ref.watch(transactionListControllerProvider(null));
+      return TransactionFilterBar(
+        state: ref.watch(transactionsQueryControllerProvider(null)),
+        accounts: const [],
+        categories: const [],
+        tags: const [],
+        tagGroups: const [],
+        referenceLoading: false,
+        controller: ref.read(transactionsQueryControllerProvider(null).notifier),
+      );
+    })));
+    await tester.pump();
+
+    final controller = ProviderScope.containerOf(
+      tester.element(find.byType(TransactionFilterBar)),
+    ).read(transactionsQueryControllerProvider(null).notifier);
+
+    await tester.enterText(find.byType(TextField), 'abc');
+    await tester.pump();
+    controller.resetFilters();
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    final state = ProviderScope.containerOf(
+      tester.element(find.byType(TransactionFilterBar)),
+    ).read(transactionsQueryControllerProvider(null));
+    expect(state.query.keyword, isNull);
+  });
+
   testWidgets('type dropdown toggles filter', (tester) async {
     await tester.pumpWidget(wrap(Consumer(builder: (context, ref, _) {
       ref.watch(transactionListControllerProvider(null));
