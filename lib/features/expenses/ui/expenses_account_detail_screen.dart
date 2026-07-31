@@ -102,6 +102,7 @@ class ExpensesAccountDetailScreen extends ConsumerWidget {
               )
             : _AccountDetailBody(
                 account: account,
+                balance: listState.balanceOf(account),
                 accountId: accountId,
                 onEdit: () =>
                     context.push(Routes.expensesWalletEdit_(id: accountId)),
@@ -320,6 +321,7 @@ class ExpensesAccountDetailScreen extends ConsumerWidget {
 class _AccountDetailBody extends StatelessWidget {
   const _AccountDetailBody({
     required this.account,
+    required this.balance,
     required this.accountId,
     required this.onEdit,
     required this.onArchive,
@@ -328,6 +330,7 @@ class _AccountDetailBody extends StatelessWidget {
   });
 
   final AccountOut account;
+  final double balance;
   final String accountId;
   final VoidCallback onEdit;
   final VoidCallback onArchive;
@@ -376,7 +379,6 @@ class _AccountDetailBody extends StatelessWidget {
     final parsedColor = _parseAccountColor(account.color, colors.accent);
     final iconColor = isArchived ? colors.warning : parsedColor;
     final iconBg = iconColor.withValues(alpha: 0.12);
-    final parsedBalance = double.tryParse(account.balance) ?? 0.0;
 
     return SingleChildScrollView(
       child: HoomiOneUiResponsiveContent(
@@ -461,7 +463,7 @@ class _AccountDetailBody extends StatelessWidget {
                           ),
                           const SizedBox(height: HoomiSpacing.xs),
                           Text(
-                            '${parsedBalance.toStringAsFixed(2)} ${account.currency.toUpperCase()}',
+                            '${balance.toStringAsFixed(2)} ${account.currency.toUpperCase()}',
                             style: HoomiOneUi.expandedTitle(context)?.copyWith(
                               color: colors.ink,
                               fontWeight: FontWeight.w600,

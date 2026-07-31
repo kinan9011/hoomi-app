@@ -236,7 +236,7 @@ class _ExpensesAccountListScreenState
 
     double totalBalance = 0.0;
     for (final account in active) {
-      totalBalance += (double.tryParse(account.balance) ?? 0.0);
+      totalBalance += state.balanceOf(account);
     }
 
     final hasNoAccounts = active.isEmpty && archived.isEmpty;
@@ -413,6 +413,7 @@ class _ExpensesAccountListScreenState
                   child: _AccountCard(
                     key: ValueKey(filteredActive[i].id),
                     account: filteredActive[i],
+                    balance: state.balanceOf(filteredActive[i]),
                   ),
                 ),
               ),
@@ -451,6 +452,7 @@ class _ExpensesAccountListScreenState
                   child: _AccountCard(
                     key: ValueKey(filteredArchived[i].id),
                     account: filteredArchived[i],
+                    balance: state.balanceOf(filteredArchived[i]),
                   ),
                 ),
               ),
@@ -614,9 +616,10 @@ class _AccountToolbar extends StatelessWidget {
 // ─── Account Card ─────────────────────────────────────────────────────────────
 
 class _AccountCard extends StatelessWidget {
-  const _AccountCard({super.key, required this.account});
+  const _AccountCard({super.key, required this.account, required this.balance});
 
   final AccountOut account;
+  final double balance;
 
   Color _parseAccountColor(String hexColor, Color fallback) {
     try {
@@ -659,11 +662,10 @@ class _AccountCard extends StatelessWidget {
     final parsedColor = _parseAccountColor(account.color, colors.accent);
     final iconColor = isArchived ? colors.warning : parsedColor;
     final iconBg = iconColor.withValues(alpha: 0.12);
-    final parsedBalance = double.tryParse(account.balance) ?? 0.0;
 
     return Semantics(
       label:
-          '${account.name}, ${account.currency}, ${parsedBalance.toStringAsFixed(2)}'
+          '${account.name}, ${account.currency}, ${balance.toStringAsFixed(2)}'
           '${isArchived ? ', archived' : ''}',
       button: true,
       child: Material(
@@ -712,7 +714,7 @@ class _AccountCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                parsedBalance.toStringAsFixed(2),
+                balance.toStringAsFixed(2),
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,

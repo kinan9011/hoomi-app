@@ -1353,6 +1353,8 @@ AccountBalanceOut _$AccountBalanceOutFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$AccountBalanceOut {
+  // ponytail: live-balance endpoint returns only {"balance": "..."}.
+  // The caller already knows the id from the URL path, so it's optional.
   @JsonKey(name: 'accountId')
   String get accountId => throw _privateConstructorUsedError;
   @JsonKey(name: 'balance')
@@ -1460,13 +1462,15 @@ class __$$AccountBalanceOutImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$AccountBalanceOutImpl implements _AccountBalanceOut {
   const _$AccountBalanceOutImpl({
-    @JsonKey(name: 'accountId') required this.accountId,
+    @JsonKey(name: 'accountId') this.accountId = '',
     @JsonKey(name: 'balance') this.balance = '0',
   });
 
   factory _$AccountBalanceOutImpl.fromJson(Map<String, dynamic> json) =>
       _$$AccountBalanceOutImplFromJson(json);
 
+  // ponytail: live-balance endpoint returns only {"balance": "..."}.
+  // The caller already knows the id from the URL path, so it's optional.
   @override
   @JsonKey(name: 'accountId')
   final String accountId;
@@ -1512,13 +1516,15 @@ class _$AccountBalanceOutImpl implements _AccountBalanceOut {
 
 abstract class _AccountBalanceOut implements AccountBalanceOut {
   const factory _AccountBalanceOut({
-    @JsonKey(name: 'accountId') required final String accountId,
+    @JsonKey(name: 'accountId') final String accountId,
     @JsonKey(name: 'balance') final String balance,
   }) = _$AccountBalanceOutImpl;
 
   factory _AccountBalanceOut.fromJson(Map<String, dynamic> json) =
       _$AccountBalanceOutImpl.fromJson;
 
+  // ponytail: live-balance endpoint returns only {"balance": "..."}.
+  // The caller already knows the id from the URL path, so it's optional.
   @override
   @JsonKey(name: 'accountId')
   String get accountId;

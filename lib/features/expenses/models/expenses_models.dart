@@ -86,15 +86,38 @@ class AccountOut with _$AccountOut {
       _$AccountOutFromJson(json);
 }
 
+extension AccountOutDisplay on AccountOut {
+  /// Balance in major units (e.g. dollars). Wire value is Int64String cents.
+  /// Returns 0 on parse errors.
+  double get displayBalance {
+    final n = double.tryParse(balance);
+    if (n == null) return 0;
+    return n / 100;
+  }
+}
+
 @freezed
 class AccountBalanceOut with _$AccountBalanceOut {
   const factory AccountBalanceOut({
-    @JsonKey(name: 'accountId') required String accountId,
+    // ponytail: live-balance endpoint returns only {"balance": "..."}.
+    // The caller already knows the id from the URL path, so it's optional.
+    @JsonKey(name: 'accountId') @Default('') String accountId,
     @JsonKey(name: 'balance') @Default('0') String balance,
   }) = _AccountBalanceOut;
 
   factory AccountBalanceOut.fromJson(Map<String, dynamic> json) =>
       _$AccountBalanceOutFromJson(json);
+}
+
+extension AccountBalanceOutDisplay on AccountBalanceOut {
+  /// Balance in major units (e.g. dollars). Wire value is Int64String cents
+  /// (same wire shape as [AccountOut.balance]).
+  /// Returns 0 on parse errors.
+  double get displayBalance {
+    final n = double.tryParse(balance);
+    if (n == null) return 0;
+    return n / 100;
+  }
 }
 
 @freezed

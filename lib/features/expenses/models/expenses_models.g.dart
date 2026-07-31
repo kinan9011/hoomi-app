@@ -115,7 +115,7 @@ Map<String, dynamic> _$$AccountOutImplToJson(_$AccountOutImpl instance) =>
 _$AccountBalanceOutImpl _$$AccountBalanceOutImplFromJson(
   Map<String, dynamic> json,
 ) => _$AccountBalanceOutImpl(
-  accountId: json['accountId'] as String,
+  accountId: json['accountId'] as String? ?? '',
   balance: json['balance'] as String? ?? '0',
 );
 

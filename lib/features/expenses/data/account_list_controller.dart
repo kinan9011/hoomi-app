@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,16 +18,23 @@ class AccountListState {
     required this.status,
     required this.accounts,
     this.error,
+    this.liveBalances = const <String, AccountBalanceOut>{},
   });
 
   const AccountListState.initial()
     : status = AccountListStatus.initial,
       accounts = const <AccountOut>[],
-      error = null;
+      error = null,
+      liveBalances = const <String, AccountBalanceOut>{};
 
   final AccountListStatus status;
   final List<AccountOut> accounts;
   final Object? error;
+
+  /// Live balances keyed by account id, fetched from `/accounts/{id}/balance`.
+  /// Stored separately from [AccountOut.balance] because the live endpoint
+  /// returns major-unit strings while the list endpoint ships Int64String cents.
+  final Map<String, AccountBalanceOut> liveBalances;
 
   List<AccountOut> get activeAccounts => accounts
       .where(
@@ -43,16 +52,26 @@ class AccountListState {
       )
       .toList(growable: false);
 
+  /// Effective balance in major units: live balance when available, else the
+  /// per-account cents value from the list endpoint.
+  double balanceOf(AccountOut account) {
+    final live = liveBalances[account.id];
+    if (live != null) return live.displayBalance;
+    return account.displayBalance;
+  }
+
   AccountListState copyWith({
     AccountListStatus? status,
     List<AccountOut>? accounts,
     Object? error,
     bool clearError = false,
+    Map<String, AccountBalanceOut>? liveBalances,
   }) {
     return AccountListState(
       status: status ?? this.status,
       accounts: accounts ?? this.accounts,
       error: clearError ? null : (error ?? this.error),
+      liveBalances: liveBalances ?? this.liveBalances,
     );
   }
 }
@@ -101,6 +120,11 @@ class AccountListController extends StateNotifier<AccountListState> {
         accounts: accounts,
         clearError: true,
       );
+      // ponytail: list endpoint returns balance=0 — fan out to the live
+      // /accounts/{id}/balance endpoint so both list and detail screens show
+      // the aggregated balance. Fire-and-forget keeps load() fast; failures
+      // leave the previous (or default) balance untouched.
+      unawaited(_refreshBalances(accounts));
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -111,6 +135,37 @@ class AccountListController extends StateNotifier<AccountListState> {
       printError(error, null, '[AccountListController] load failed');
       state = state.copyWith(status: AccountListStatus.error, error: error);
     }
+  }
+
+  Future<void> _refreshBalances(List<AccountOut> accounts) async {
+    if (accounts.isEmpty) return;
+    final results = await Future.wait(
+      accounts.map((a) async {
+        try {
+          final r = await _repository.fetchAccountBalance(
+            a.id,
+            cancelToken: _cancelToken,
+          );
+          // ponytail: live endpoint returns only {"balance":"..."}; stamp the
+          // accountId from the URL path so the cached value is self-describing.
+          return MapEntry<String, AccountBalanceOut?>(
+            a.id,
+            r.copyWith(accountId: a.id),
+          );
+        } catch (_) {
+          // ponytail: keep prior live balance on per-account failure —
+          // the list endpoint already has a fallback (account.displayBalance).
+          return MapEntry<String, AccountBalanceOut?>(a.id, null);
+        }
+      }),
+    );
+    if (!mounted) return;
+    final next = Map<String, AccountBalanceOut>.from(state.liveBalances);
+    for (final e in results) {
+      final v = e.value;
+      if (v != null) next[e.key] = v;
+    }
+    state = state.copyWith(liveBalances: next);
   }
 
   Future<void> archive(String id) async {
