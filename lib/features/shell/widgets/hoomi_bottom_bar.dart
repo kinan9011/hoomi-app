@@ -163,19 +163,16 @@ class HoomiBottomBar extends StatelessWidget {
 
 /// Internal shell that paints the notched bar, destinations, and scanner FAB.
 /// Shared by [HoomiBottomBarStyle.notched] and (with a lens wrap)
-/// [HoomiBottomBarStyle.liquidGlass].
-class _NotchedShell extends StatelessWidget {
+/// [HoomiBottomBarStyle.liquidGlass]. Extends [HoomiBottomBar] to inherit
+/// `_buildTab` and the destination-related fields; only the notched layout,
+/// painter, and arch spacer live here.
+class _NotchedShell extends HoomiBottomBar {
   const _NotchedShell({
-    required this.selectedIndex,
-    required this.onBranchSelected,
-    required this.hoomiColors,
-    required this.l10n,
-  });
-
-  final int selectedIndex;
-  final ValueChanged<int> onBranchSelected;
-  final HoomiColors hoomiColors;
-  final AppLocalizations l10n;
+    required super.selectedIndex,
+    required super.onBranchSelected,
+    required super.hoomiColors,
+    required super.l10n,
+  }) : super(style: HoomiBottomBarStyle.notched);
 
   static const double _barHeight = 68.0;
   static const double _buttonSize = 50.0;
@@ -269,45 +266,6 @@ class _NotchedShell extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildTab(BuildContext context, int index, ColorScheme colorScheme) {
-    final dest = bottomNavDestinations[index];
-    final isSelected = selectedIndex == index;
-    final color = isSelected
-        ? hoomiColors.accent
-        : colorScheme.onSurfaceVariant;
-
-    return Expanded(
-      child: Semantics(
-        selected: isSelected,
-        label: dest.label(l10n),
-        child: InkWell(
-          onTap: () => onBranchSelected(index),
-          // Keeps ink splash strictly inside the bounds of the tab
-          customBorder: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                child: Icon(dest.icon, color: color, size: 24),
-              ),
-              const SizedBox(height: 2),
-              AnimatedDefaultTextStyle(
-                duration: const Duration(milliseconds: 200),
-                style: Theme.of(
-                  context,
-                ).textTheme.labelSmall!.copyWith(color: color),
-                child: Text(dest.label(l10n), overflow: TextOverflow.ellipsis),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
