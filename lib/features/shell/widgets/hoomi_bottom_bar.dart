@@ -49,8 +49,110 @@ class HoomiBottomBar extends StatelessWidget {
       );
 
   Widget _buildFlat(BuildContext context) {
-    // ponytail: defer to notched until Task 5 implements flat.
-    return _buildNotched(context);
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return SizedBox(
+      height: _NotchedShell._barHeight + bottomPadding,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(child: Container(color: hoomiColors.bgRaised)),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: bottomPadding,
+            child: Material(
+              type: MaterialType.transparency,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (int i = 0; i < bottomNavDestinations.length; i++)
+                    _buildTab(context, i, colorScheme),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            top: -2,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: Semantics(
+                button: true,
+                label: 'Scan QR Code',
+                child: GestureDetector(
+                  onTap: () => context.push(Routes.scan_),
+                  child: Container(
+                    width: _NotchedShell._buttonSize,
+                    height: _NotchedShell._buttonSize,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [hoomiColors.accent, hoomiColors.accentDeep],
+                      ),
+                      border: Border.all(color: hoomiColors.bg, width: 3),
+                      boxShadow: [
+                        BoxShadow(
+                          color: hoomiColors.accent.withValues(alpha: 0.5),
+                          blurRadius: 18,
+                        ),
+                      ],
+                    ),
+                    child: Icon(
+                      Icons.qr_code_scanner_outlined,
+                      color: hoomiColors.accentInk,
+                      size: 24,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTab(BuildContext context, int index, ColorScheme colorScheme) {
+    final dest = bottomNavDestinations[index];
+    final isSelected = selectedIndex == index;
+    final color = isSelected
+        ? hoomiColors.accent
+        : colorScheme.onSurfaceVariant;
+
+    return Expanded(
+      child: Semantics(
+        selected: isSelected,
+        label: dest.label(l10n),
+        child: InkWell(
+          onTap: () => onBranchSelected(index),
+          customBorder: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                child: Icon(dest.icon, color: color, size: 24),
+              ),
+              const SizedBox(height: 2),
+              AnimatedDefaultTextStyle(
+                duration: const Duration(milliseconds: 200),
+                style: Theme.of(
+                  context,
+                ).textTheme.labelSmall!.copyWith(color: color),
+                child: Text(dest.label(l10n), overflow: TextOverflow.ellipsis),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildLiquidGlass(BuildContext context) {
