@@ -76,10 +76,7 @@ class ExpensesTagsScreen extends ConsumerWidget {
             slivers: [
               if (!showAppBar)
                 SliverToBoxAdapter(
-                  child: HoomiOneUiViewingHeader(
-                    title: title,
-                    subtitle: '',
-                  ),
+                  child: HoomiOneUiViewingHeader(title: title, subtitle: ''),
                 ),
               sliverBody,
             ],
@@ -134,7 +131,9 @@ class _TagsList extends ConsumerWidget {
           child: Wrap(
             spacing: HoomiSpacing.sm,
             runSpacing: HoomiSpacing.sm,
-            children: tags.map((tag) => _TagChip(tag: tag, groupId: groupId)).toList(),
+            children: tags
+                .map((tag) => _TagChip(tag: tag, groupId: groupId))
+                .toList(),
           ),
         ),
       ),
@@ -145,10 +144,7 @@ class _TagsList extends ConsumerWidget {
 // ─── Tag Chip ─────────────────────────────────────────────────────────────────
 
 class _TagChip extends ConsumerWidget {
-  const _TagChip({
-    required this.tag,
-    required this.groupId,
-  });
+  const _TagChip({required this.tag, required this.groupId});
 
   final TagOut tag;
   final String? groupId;
@@ -259,14 +255,8 @@ Future<void> _showCreateTagSheet(
   BuildContext context,
   WidgetRef ref, {
   required String? groupId,
-}) async {
-  final l10n = AppLocalizations.of(context)!;
-  final controller = TextEditingController();
-  final formKey = GlobalKey<FormState>();
-  final colors = Theme.of(context).extension<HoomiColors>()!;
-  var selectedColor = _kPalette.first;
-
-  await showModalBottomSheet<void>(
+}) {
+  return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(
@@ -274,16 +264,70 @@ Future<void> _showCreateTagSheet(
         top: Radius.circular(HoomiSpacing.radiusLg),
       ),
     ),
-    builder: (sheetCtx) => StatefulBuilder(
-      builder: (sheetCtx, setSheetState) => Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(sheetCtx).viewInsets.bottom,
-          left: HoomiSpacing.lg,
-          right: HoomiSpacing.lg,
-          top: HoomiSpacing.lg,
-        ),
-        child: Form(
-          key: formKey,
+    builder: (_) => _CreateTagSheet(groupId: groupId),
+  );
+}
+
+class _CreateTagSheet extends ConsumerStatefulWidget {
+  const _CreateTagSheet({required this.groupId});
+
+  final String? groupId;
+
+  @override
+  ConsumerState<_CreateTagSheet> createState() => _CreateTagSheetState();
+}
+
+class _CreateTagSheetState extends ConsumerState<_CreateTagSheet> {
+  final _controller = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  var _selectedColor = _kPalette.first;
+  var _saving = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context)!;
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+    try {
+      await ref
+          .read(tagsListControllerProvider(widget.groupId).notifier)
+          .create(name: _controller.text.trim(), color: _selectedColor);
+      if (mounted) Navigator.pop(context);
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.expensesTagSaved)));
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _saving = false);
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.expensesTagSaveError)));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+        left: HoomiSpacing.lg,
+        right: HoomiSpacing.lg,
+        top: HoomiSpacing.lg,
+      ),
+      child: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -301,7 +345,7 @@ Future<void> _showCreateTagSheet(
               ),
               const SizedBox(height: HoomiSpacing.lg),
               TextFormField(
-                controller: controller,
+                controller: _controller,
                 autofocus: true,
                 decoration: InputDecoration(
                   labelText: l10n.expensesTagNameLabel,
@@ -324,49 +368,26 @@ Future<void> _showCreateTagSheet(
               ),
               const SizedBox(height: HoomiSpacing.sm),
               HoomiColorPickerField(
-                value: selectedColor,
-                onChanged: (v) => setSheetState(() {
-                  selectedColor = v;
-                }),
+                value: _selectedColor,
+                onChanged: (v) => setState(() => _selectedColor = v),
               ),
               const SizedBox(height: HoomiSpacing.lg),
               FilledButton(
-                onPressed: () async {
-                  if (!formKey.currentState!.validate()) return;
-                  try {
-                    await ref
-                        .read(tagsListControllerProvider(groupId).notifier)
-                        .create(
-                          name: controller.text.trim(),
-                          color: selectedColor,
-                        );
-                    if (sheetCtx.mounted) Navigator.pop(sheetCtx);
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.expensesTagSaved)),
-                      );
-                    }
-                  } catch (_) {
-                    if (sheetCtx.mounted) {
-                      ScaffoldMessenger.of(sheetCtx).showSnackBar(
-                        SnackBar(content: Text(l10n.expensesTagSaveError)),
-                      );
-                    }
-                  }
-                },
+                onPressed: _saving ? null : _submit,
                 child: Text(l10n.expensesAddTagCta),
               ),
               const SizedBox(height: HoomiSpacing.sm),
               TextButton(
-                onPressed: () => Navigator.pop(sheetCtx),
-                child: Text(l10n.expensesDeleteTagCancel), // using delete cancel l10n just as a cancel
+                onPressed: _saving ? null : () => Navigator.pop(context),
+                child: Text(
+                  l10n.expensesDeleteTagCancel,
+                ), // using delete cancel l10n just as a cancel
               ),
               const SizedBox(height: HoomiSpacing.lg),
             ],
           ),
         ),
       ),
-    ),
-  );
-  controller.dispose();
+    );
+  }
 }
