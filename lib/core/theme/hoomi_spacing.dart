@@ -46,6 +46,8 @@ enum HoomiDensity { compact, comfortable, cozy }
 /// without a circular dependency on hoomi_card.dart.
 enum HoomiCardStyle { flat, outlined, elevated }
 
+enum HoomiBottomBarStyle { notched, flat, liquidGlass }
+
 extension HoomiDensityTokens on HoomiDensity {
   double get rowPad => switch (this) {
     HoomiDensity.compact => 10.0,

@@ -118,6 +118,9 @@ abstract final class Env {
   /// Values: 'flat', 'outlined', 'elevated'
   static const String defaultCardStyle = 'elevated';
 
+  /// Values: 'notched', 'flat', 'liquidGlass'
+  static const String defaultBottomBarStyle = 'notched';
+
   /// null = device default. Values: 'en', 'ar'
   static const String? defaultLocale = null;
 
@@ -179,6 +182,7 @@ abstract final class Env {
   static const String keySuppliesViewMode = 'supplies_view_mode';
   static const String keySuppliesVisibleColumns = 'supplies_visible_columns';
   static const String keyShowItems = 'locations_show_items';
+  static const String keyBottomBarStyle = 'bottom_bar_style';
   static const String keyRecentSearches = 'recent_searches';
   static const String keyOnboardingComplete = 'onboarding_complete';
   static const String keyOnboardingDraft = 'onboarding_prefs_draft';
