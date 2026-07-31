@@ -33,7 +33,9 @@ void main() {
       // ponytail: a corrupt row should not pin the error state — re-fetch
       // from the network and overwrite. Regression: previously a parse
       // error bubbled up and the screen showed "cannot load categories".
-      await db.into(db.cachedEntities).insert(
+      await db
+          .into(db.cachedEntities)
+          .insert(
             CachedEntitiesCompanion.insert(
               id: '1:expenses_categories:all',
               groupId: 1,
@@ -43,11 +45,14 @@ void main() {
               updatedAt: 1700000000000,
             ),
           );
-      when(() => inner.fetchCategories(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [
-                const CategoryOut(id: 'c1', name: 'Food'),
-                const CategoryOut(id: 'c2', name: 'Travel'),
-              ]);
+      when(
+        () => inner.fetchCategories(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => [
+          const CategoryOut(id: 'c1', name: 'Food'),
+          const CategoryOut(id: 'c2', name: 'Travel'),
+        ],
+      );
 
       final result = await cache.fetchCategories();
       expect(result, hasLength(2));

@@ -27,10 +27,8 @@ class TransactionQuery {
     this.sortDir = TransactionSortDir.asc,
   });
 
-  factory TransactionQuery.empty() => TransactionQuery(
-        page: 1,
-        pageSize: kTransactionDefaultPageSize,
-      );
+  factory TransactionQuery.empty() =>
+      TransactionQuery(page: 1, pageSize: kTransactionDefaultPageSize);
 
   final int page;
   final int pageSize;
@@ -91,20 +89,19 @@ class TransactionQuery {
   }
 
   Map<String, dynamic> toApiJson() => <String, dynamic>{
-        if (accountId != null) 'accountId': accountId,
-        if (categoryId != null) 'categoryId': categoryId,
-        if (type != null) 'type': type!.name,
-        if (startTime != null)
-          'startTime': startTime!.millisecondsSinceEpoch.toString(),
-        if (endTime != null)
-          'endTime': endTime!.millisecondsSinceEpoch.toString(),
-        if (keyword != null && keyword!.trim().isNotEmpty)
-          'keyword': keyword!.trim(),
-        if (tagIds.isNotEmpty) 'tagIds': tagIds,
-        if (tagIds.isNotEmpty) 'tagFilterMode': tagFilterMode.name,
-        if (sort != TransactionSort.date) 'sort': sort.name,
-        'sortDir': sortDir.name,
-        'page': page,
-        'pageSize': pageSize,
-      };
+    if (accountId != null) 'accountId': accountId,
+    if (categoryId != null) 'categoryId': categoryId,
+    if (type != null) 'type': type!.name,
+    if (startTime != null)
+      'startTime': startTime!.millisecondsSinceEpoch.toString(),
+    if (endTime != null) 'endTime': endTime!.millisecondsSinceEpoch.toString(),
+    if (keyword != null && keyword!.trim().isNotEmpty)
+      'keyword': keyword!.trim(),
+    if (tagIds.isNotEmpty) 'tagIds': tagIds,
+    if (tagIds.isNotEmpty) 'tagFilterMode': tagFilterMode.name,
+    if (sort != TransactionSort.date) 'sort': sort.name,
+    'sortDir': sortDir.name,
+    'page': page,
+    'pageSize': pageSize,
+  };
 }

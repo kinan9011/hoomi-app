@@ -14366,6 +14366,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagsNewTag => 'New tag';
 
   @override
+  String get templatesBadgeAuto => 'Auto';
+
+  @override
+  String get templatesBadgePaused => 'Paused';
+
+  @override
+  String templatesCardAccount(String name) {
+    return '$name';
+  }
+
+  @override
+  String templatesCardCategory(String name) {
+    return '$name';
+  }
+
+  @override
+  String templatesCardComment(String comment) {
+    return '$comment';
+  }
+
+  @override
+  String templatesCardRelated(String name) {
+    return '→ $name';
+  }
+
+  @override
+  String get templatesCardScheduleDaily => 'Every day';
+
+  @override
+  String templatesCardScheduleEveryN(int n) {
+    return 'Every $n days';
+  }
+
+  @override
+  String get templatesCardScheduleMonthly => 'Monthly';
+
+  @override
+  String templatesCardScheduleNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get templatesCardScheduleWeekly => 'Weekly';
+
+  @override
+  String get templatesCardScheduleYearly => 'Yearly';
+
+  @override
+  String get templatesCardTagsEmpty => 'No tags';
+
+  @override
+  String get templatesClearFilters => 'Clear filters';
+
+  @override
   String get templatesCreateAction => 'Create template';
 
   @override
@@ -14431,6 +14485,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get templatesEmptyTitle => 'No templates';
 
   @override
+  String get templatesExportAction => 'Export';
+
+  @override
+  String templatesExportSnackbar(int count) {
+    return 'Exported $count templates';
+  }
+
+  @override
   String get templatesFieldDescription => 'Description';
 
   @override
@@ -14438,6 +14500,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get templatesFieldNameRequired => 'Template name is required.';
+
+  @override
+  String get templatesFilterAll => 'All';
+
+  @override
+  String get templatesFilterExpense => 'Expense';
+
+  @override
+  String get templatesFilterIncome => 'Income';
+
+  @override
+  String get templatesFilterLabel => 'Filter';
+
+  @override
+  String get templatesFilterModifyBalance => 'Adjust balance';
+
+  @override
+  String get templatesFilterTransferIn => 'Transfer in';
+
+  @override
+  String get templatesFilterTransferOut => 'Transfer out';
+
+  @override
+  String get templatesImportAction => 'Import';
+
+  @override
+  String get templatesImportFailed => 'Import failed. Check the JSON format.';
+
+  @override
+  String get templatesImportInvalidJson => 'Invalid JSON file.';
+
+  @override
+  String templatesImportSuccess(int imported, int failed) {
+    return 'Imported $imported templates, $failed failed.';
+  }
 
   @override
   String templatesItemCount(int count) {
@@ -14471,13 +14568,217 @@ class AppLocalizationsEn extends AppLocalizations {
   String get templatesModule => 'Templates';
 
   @override
+  String get templatesNoMatchBody =>
+      'Adjust your search or filters to see more templates.';
+
+  @override
+  String get templatesNoMatchTitle => 'No templates match';
+
+  @override
   String get templatesSaveAction => 'Save template';
+
+  @override
+  String get templatesSearchHint => 'Search templates';
+
+  @override
+  String get templatesSortAmount => 'Amount';
+
+  @override
+  String get templatesSortAsc => 'Ascending';
+
+  @override
+  String get templatesSortDesc => 'Descending';
+
+  @override
+  String get templatesSortLabel => 'Sort';
+
+  @override
+  String get templatesSortName => 'Name';
+
+  @override
+  String get templatesSortNextRun => 'Next run';
+
+  @override
+  String get templatesSortTransactionType => 'Type';
+
+  @override
+  String get templatesStatAutoExecute => 'Auto-execute';
+
+  @override
+  String get templatesStatNormal => 'Normal';
+
+  @override
+  String get templatesStatPaused => 'Paused';
+
+  @override
+  String get templatesStatScheduled => 'Scheduled';
+
+  @override
+  String get templatesStatTotal => 'Total';
+
+  @override
+  String get templatesTabNormal => 'Normal';
+
+  @override
+  String get templatesTabScheduled => 'Scheduled';
 
   @override
   String get templatesUpdatedSnackbar => 'Template updated';
 
   @override
   String get templatesUpdateError => 'Could not update template. Try again.';
+
+  @override
+  String get templatesFieldComment => 'Comment';
+
+  @override
+  String get templatesFieldTransactionType => 'Type';
+
+  @override
+  String get templatesFieldAmount => 'Amount';
+
+  @override
+  String get templatesFieldAmountRequired => 'Amount is required';
+
+  @override
+  String get templatesFieldAccount => 'Account';
+
+  @override
+  String get templatesFieldCategory => 'Category';
+
+  @override
+  String get templatesFieldRelatedAccount => 'Destination account';
+
+  @override
+  String get templatesFieldAutoExecute => 'Auto-execute';
+
+  @override
+  String get templatesFieldIsActive => 'Active';
+
+  @override
+  String get templatesFieldIsScheduled => 'Scheduled';
+
+  @override
+  String get templatesFieldScheduleType => 'Schedule type';
+
+  @override
+  String get templatesFieldInterval => 'Interval';
+
+  @override
+  String get templatesFieldEveryNHelper => 'Repeat every N days';
+
+  @override
+  String get templatesFieldDaysOfWeek => 'Days of week';
+
+  @override
+  String get templatesFieldDayOfMonth => 'Day of month';
+
+  @override
+  String get templatesFieldMonthAnchor => 'Month anchor';
+
+  @override
+  String get templatesFieldDayAnchor => 'Day anchor';
+
+  @override
+  String get templatesFieldTimezone => 'Timezone';
+
+  @override
+  String get templatesFieldStartDate => 'Start date (epoch ms)';
+
+  @override
+  String get templatesFieldEndDate => 'End date (epoch ms)';
+
+  @override
+  String get templatesFieldOccurrenceCount => 'Occurrence count';
+
+  @override
+  String get templatesFieldNextTime => 'Next run (epoch ms)';
+
+  @override
+  String get templatesFieldNextTimeRequired => 'Next run date is required';
+
+  @override
+  String get templatesFieldTagsTitle => 'Tags';
+
+  @override
+  String get templatesFieldTypeIncome => 'Income';
+
+  @override
+  String get templatesFieldTypeExpense => 'Expense';
+
+  @override
+  String get templatesFieldTypeTransfer => 'Transfer';
+
+  @override
+  String get templatesFieldTypeModifyBalance => 'Adjust balance';
+
+  @override
+  String get templatesFieldTypeDaily => 'Every day';
+
+  @override
+  String get templatesFieldTypeWeekly => 'Weekly';
+
+  @override
+  String get templatesFieldTypeMonthly => 'Monthly';
+
+  @override
+  String get templatesFieldTypeYearly => 'Yearly';
+
+  @override
+  String templatesFieldTypeEveryN(int n) {
+    return 'Every $n days';
+  }
+
+  @override
+  String get templatesErrorAmountMissing => 'Amount is required';
+
+  @override
+  String get templatesErrorAmountNumeric => 'Amount must be a number';
+
+  @override
+  String get templatesErrorAmountNegative => 'Amount cannot be negative';
+
+  @override
+  String get templatesErrorTransferDest => 'Destination account is required';
+
+  @override
+  String get templatesErrorTransferSame =>
+      'Source and destination must be different';
+
+  @override
+  String get templatesErrorInterval => 'Interval must be a positive number';
+
+  @override
+  String get templatesFormPreview => 'Schedule preview';
+
+  @override
+  String get templatesWeekdayMon => 'Mon';
+
+  @override
+  String get templatesWeekdayTue => 'Tue';
+
+  @override
+  String get templatesWeekdayWed => 'Wed';
+
+  @override
+  String get templatesWeekdayThu => 'Thu';
+
+  @override
+  String get templatesWeekdayFri => 'Fri';
+
+  @override
+  String get templatesWeekdaySat => 'Sat';
+
+  @override
+  String get templatesWeekdaySun => 'Sun';
+
+  @override
+  String get templatesTagsUngrouped => 'Other';
+
+  @override
+  String templatesTagsSelectedCount(int n) {
+    return '$n selected';
+  }
 
   @override
   String get termsOfServiceLabel => 'Terms of Service';
@@ -17811,4 +18112,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesFormDetailsSection => 'Details';
+
+  @override
+  String get templatesToolsImportTitle => 'Import templates';
+
+  @override
+  String get templatesToolsExportTitle => 'Export templates';
+
+  @override
+  String get templatesToolsPickFile => 'Pick JSON file';
+
+  @override
+  String get templatesToolsNoFileSelected => 'No file selected.';
+
+  @override
+  String get templatesToolsExportShared => 'Export ready to share';
+
+  @override
+  String get templatesToolsRuleBuilderTitle => 'Import rules';
+
+  @override
+  String get templatesToolsRulePatternLabel => 'Payee pattern';
+
+  @override
+  String get templatesToolsRulePatternHint => 'e.g. *amazon*';
+
+  @override
+  String get templatesToolsRulePatternRequired => 'Payee pattern is required.';
+
+  @override
+  String get templatesToolsRuleCategoryLabel => 'Category (optional)';
+
+  @override
+  String get templatesToolsRulePriorityLabel => 'Priority';
+
+  @override
+  String get templatesToolsRuleAdd => 'Add rule';
+
+  @override
+  String get templatesToolsRuleEmpty => 'No rules yet.';
+
+  @override
+  String get templatesToolsRuleDelete => 'Delete rule';
+
+  @override
+  String get templatesToolsPresetTitle => 'Tag presets';
+
+  @override
+  String get templatesToolsPresetSubtitle =>
+      'Create suggested tags for a category';
+
+  @override
+  String get templatesToolsPresetFood => 'Food';
+
+  @override
+  String get templatesToolsPresetTransportation => 'Transportation';
+
+  @override
+  String get templatesToolsPresetHealth => 'Health';
+
+  @override
+  String get templatesToolsPresetEntertainment => 'Entertainment';
+
+  @override
+  String get templatesToolsPresetHome => 'Home';
+
+  @override
+  String get templatesToolsPresetCreate => 'Create preset';
+
+  @override
+  String templatesToolsPresetCreated(int n) {
+    return '$n tags created';
+  }
+
+  @override
+  String get templatesToolsPresetAlreadyExists =>
+      'All tags already exist for this preset.';
+
+  @override
+  String get templatesToolsPresetGroupLabel => 'Target tag group';
+
+  @override
+  String get templatesToolsPresetGroupRequired => 'Pick a tag group first.';
+
+  @override
+  String get templatesToolsClose => 'Close';
 }

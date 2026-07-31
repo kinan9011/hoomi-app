@@ -382,7 +382,7 @@ _$TemplateCreateImpl _$$TemplateCreateImplFromJson(
   Map<String, dynamic> json,
 ) => _$TemplateCreateImpl(
   name: json['name'] as String,
-  templateType: json['templateType'] as String? ?? '',
+  templateType: json['templateType'] as String? ?? 'scheduled',
   transactionType:
       $enumDecodeNullable(_$TransactionTypeEnumMap, json['transactionType']) ??
       TransactionType.expense,
@@ -402,8 +402,8 @@ _$TemplateCreateImpl _$$TemplateCreateImplFromJson(
   scheduleMonthAnchor: (json['scheduleMonthAnchor'] as num?)?.toInt(),
   scheduleDayAnchor: (json['scheduleDayAnchor'] as num?)?.toInt(),
   scheduleTimezone: json['scheduleTimezone'] as String? ?? '',
-  scheduleStartDate: json['scheduleStartDate'] as String? ?? '0',
-  scheduleEndDate: json['scheduleEndDate'] as String? ?? '0',
+  scheduleStartDate: (json['scheduleStartDate'] as num?)?.toInt() ?? 0,
+  scheduleEndDate: (json['scheduleEndDate'] as num?)?.toInt() ?? 0,
   scheduleOccurrenceCount: (json['scheduleOccurrenceCount'] as num?)?.toInt(),
 );
 
@@ -459,6 +459,8 @@ _$TemplateUpdateImpl _$$TemplateUpdateImplFromJson(Map<String, dynamic> json) =>
       accountId: json['accountId'] as String?,
       categoryId: json['categoryId'] as String?,
       amount: json['amount'] as String?,
+      relatedAccountId: json['relatedAccountId'] as String?,
+      relatedAccountAmount: json['relatedAccountAmount'] as String?,
       comment: json['comment'] as String?,
       scheduleType: $enumDecodeNullable(
         _$ScheduleTypeEnumMap,
@@ -473,8 +475,8 @@ _$TemplateUpdateImpl _$$TemplateUpdateImplFromJson(Map<String, dynamic> json) =>
       scheduleMonthAnchor: (json['scheduleMonthAnchor'] as num?)?.toInt(),
       scheduleDayAnchor: (json['scheduleDayAnchor'] as num?)?.toInt(),
       scheduleTimezone: json['scheduleTimezone'] as String?,
-      scheduleStartDate: json['scheduleStartDate'] as String?,
-      scheduleEndDate: json['scheduleEndDate'] as String?,
+      scheduleStartDate: (json['scheduleStartDate'] as num?)?.toInt(),
+      scheduleEndDate: (json['scheduleEndDate'] as num?)?.toInt(),
       scheduleOccurrenceCount: (json['scheduleOccurrenceCount'] as num?)
           ?.toInt(),
     );
@@ -487,6 +489,8 @@ Map<String, dynamic> _$$TemplateUpdateImplToJson(
   'accountId': instance.accountId,
   'categoryId': instance.categoryId,
   'amount': instance.amount,
+  'relatedAccountId': instance.relatedAccountId,
+  'relatedAccountAmount': instance.relatedAccountAmount,
   'comment': instance.comment,
   'scheduleType': _$ScheduleTypeEnumMap[instance.scheduleType],
   'scheduleInterval': instance.scheduleInterval,
@@ -530,8 +534,8 @@ _$TemplateOutImpl _$$TemplateOutImplFromJson(
   scheduleMonthAnchor: (json['scheduleMonthAnchor'] as num?)?.toInt() ?? 0,
   scheduleDayAnchor: (json['scheduleDayAnchor'] as num?)?.toInt() ?? 0,
   scheduleTimezone: json['scheduleTimezone'] as String? ?? '',
-  scheduleStartDate: json['scheduleStartDate'] as String? ?? '0',
-  scheduleEndDate: json['scheduleEndDate'] as String? ?? '0',
+  scheduleStartDate: (json['scheduleStartDate'] as num?)?.toInt() ?? 0,
+  scheduleEndDate: (json['scheduleEndDate'] as num?)?.toInt() ?? 0,
   scheduleOccurrenceCount:
       (json['scheduleOccurrenceCount'] as num?)?.toInt() ?? 0,
   tagIds:

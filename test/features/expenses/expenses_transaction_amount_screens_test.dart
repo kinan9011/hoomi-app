@@ -34,12 +34,12 @@ void main() {
   testWidgets('transaction detail formats a string amount', (tester) async {
     await tester.pumpWidget(
       _wrap(const ExpensesTransactionDetailScreen(transactionId: 'tx1'), [
-        transactionDetailControllerProvider('tx1').overrideWith(
-          (ref) => _StubTransactionDetailController(_transaction),
-        ),
-        transactionPicturesControllerProvider('tx1').overrideWith(
-          (ref) => _StubTransactionPicturesController(),
-        ),
+        transactionDetailControllerProvider(
+          'tx1',
+        ).overrideWith((ref) => _StubTransactionDetailController(_transaction)),
+        transactionPicturesControllerProvider(
+          'tx1',
+        ).overrideWith((ref) => _StubTransactionPicturesController()),
       ]),
     );
     await tester.pump();
@@ -60,8 +60,7 @@ class _StubTransactionDetailController extends TransactionDetailController {
   }
 }
 
-class _StubTransactionPicturesController
-    extends TransactionPicturesController {
+class _StubTransactionPicturesController extends TransactionPicturesController {
   _StubTransactionPicturesController()
     : super(
         repository: _UnusedRepo(),

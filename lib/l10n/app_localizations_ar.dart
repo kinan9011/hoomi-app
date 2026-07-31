@@ -14426,6 +14426,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tagsNewTag => 'علامة جديدة';
 
   @override
+  String get templatesBadgeAuto => 'تلقائي';
+
+  @override
+  String get templatesBadgePaused => 'متوقّف';
+
+  @override
+  String templatesCardAccount(String name) {
+    return '$name';
+  }
+
+  @override
+  String templatesCardCategory(String name) {
+    return '$name';
+  }
+
+  @override
+  String templatesCardComment(String comment) {
+    return '$comment';
+  }
+
+  @override
+  String templatesCardRelated(String name) {
+    return '→ $name';
+  }
+
+  @override
+  String get templatesCardScheduleDaily => 'يوميًا';
+
+  @override
+  String templatesCardScheduleEveryN(int n) {
+    return 'كل $n أيام';
+  }
+
+  @override
+  String get templatesCardScheduleMonthly => 'شهريًا';
+
+  @override
+  String templatesCardScheduleNext(String date) {
+    return 'التالي: $date';
+  }
+
+  @override
+  String get templatesCardScheduleWeekly => 'أسبوعيًا';
+
+  @override
+  String get templatesCardScheduleYearly => 'سنويًا';
+
+  @override
+  String get templatesCardTagsEmpty => 'لا توجد وسوم';
+
+  @override
+  String get templatesClearFilters => 'مسح الفلاتر';
+
+  @override
   String get templatesCreateAction => 'إنشاء قالب';
 
   @override
@@ -14490,6 +14544,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get templatesEmptyTitle => 'لا توجد قوالب';
 
   @override
+  String get templatesExportAction => 'تصدير';
+
+  @override
+  String templatesExportSnackbar(int count) {
+    return 'تم تصدير $count قالبًا';
+  }
+
+  @override
   String get templatesFieldDescription => 'الوصف';
 
   @override
@@ -14497,6 +14559,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get templatesFieldNameRequired => 'اسم القالب مطلوب.';
+
+  @override
+  String get templatesFilterAll => 'الكل';
+
+  @override
+  String get templatesFilterExpense => 'مصروف';
+
+  @override
+  String get templatesFilterIncome => 'دخل';
+
+  @override
+  String get templatesFilterLabel => 'تصفية';
+
+  @override
+  String get templatesFilterModifyBalance => 'تعديل الرصيد';
+
+  @override
+  String get templatesFilterTransferIn => 'تحويل وارد';
+
+  @override
+  String get templatesFilterTransferOut => 'تحويل صادر';
+
+  @override
+  String get templatesImportAction => 'استيراد';
+
+  @override
+  String get templatesImportFailed => 'فشل الاستيراد. تحقق من تنسيق JSON.';
+
+  @override
+  String get templatesImportInvalidJson => 'ملف JSON غير صالح.';
+
+  @override
+  String templatesImportSuccess(int imported, int failed) {
+    return 'تم استيراد $imported قالبًا، وفشل $failed.';
+  }
 
   @override
   String templatesItemCount(int count) {
@@ -14534,13 +14631,217 @@ class AppLocalizationsAr extends AppLocalizations {
   String get templatesModule => 'القوالب';
 
   @override
+  String get templatesNoMatchBody =>
+      'عدّل البحث أو الفلاتر لرؤية مزيد من القوالب.';
+
+  @override
+  String get templatesNoMatchTitle => 'لا توجد قوالب مطابقة';
+
+  @override
   String get templatesSaveAction => 'حفظ القالب';
+
+  @override
+  String get templatesSearchHint => 'بحث في القوالب';
+
+  @override
+  String get templatesSortAmount => 'المبلغ';
+
+  @override
+  String get templatesSortAsc => 'تصاعدي';
+
+  @override
+  String get templatesSortDesc => 'تنازلي';
+
+  @override
+  String get templatesSortLabel => 'ترتيب';
+
+  @override
+  String get templatesSortName => 'الاسم';
+
+  @override
+  String get templatesSortNextRun => 'التشغيل التالي';
+
+  @override
+  String get templatesSortTransactionType => 'النوع';
+
+  @override
+  String get templatesStatAutoExecute => 'تنفيذ تلقائي';
+
+  @override
+  String get templatesStatNormal => 'عادي';
+
+  @override
+  String get templatesStatPaused => 'متوقّف';
+
+  @override
+  String get templatesStatScheduled => 'مجدول';
+
+  @override
+  String get templatesStatTotal => 'الإجمالي';
+
+  @override
+  String get templatesTabNormal => 'عادي';
+
+  @override
+  String get templatesTabScheduled => 'مجدول';
 
   @override
   String get templatesUpdatedSnackbar => 'تم تحديث القالب';
 
   @override
   String get templatesUpdateError => 'تعذّر تحديث القالب. أعد المحاولة.';
+
+  @override
+  String get templatesFieldComment => 'تعليق';
+
+  @override
+  String get templatesFieldTransactionType => 'النوع';
+
+  @override
+  String get templatesFieldAmount => 'المبلغ';
+
+  @override
+  String get templatesFieldAmountRequired => 'المبلغ مطلوب';
+
+  @override
+  String get templatesFieldAccount => 'الحساب';
+
+  @override
+  String get templatesFieldCategory => 'الفئة';
+
+  @override
+  String get templatesFieldRelatedAccount => 'الحساب الوجهة';
+
+  @override
+  String get templatesFieldAutoExecute => 'تنفيذ تلقائي';
+
+  @override
+  String get templatesFieldIsActive => 'نشط';
+
+  @override
+  String get templatesFieldIsScheduled => 'مجدول';
+
+  @override
+  String get templatesFieldScheduleType => 'نوع الجدولة';
+
+  @override
+  String get templatesFieldInterval => 'الفاصل';
+
+  @override
+  String get templatesFieldEveryNHelper => 'تكرار كل N يوم';
+
+  @override
+  String get templatesFieldDaysOfWeek => 'أيام الأسبوع';
+
+  @override
+  String get templatesFieldDayOfMonth => 'يوم الشهر';
+
+  @override
+  String get templatesFieldMonthAnchor => 'مرساة الشهر';
+
+  @override
+  String get templatesFieldDayAnchor => 'مرساة اليوم';
+
+  @override
+  String get templatesFieldTimezone => 'المنطقة الزمنية';
+
+  @override
+  String get templatesFieldStartDate => 'تاريخ البدء (epoch ms)';
+
+  @override
+  String get templatesFieldEndDate => 'تاريخ الانتهاء (epoch ms)';
+
+  @override
+  String get templatesFieldOccurrenceCount => 'عدد مرات التكرار';
+
+  @override
+  String get templatesFieldNextTime => 'التشغيل التالي (epoch ms)';
+
+  @override
+  String get templatesFieldNextTimeRequired => 'تاريخ التشغيل التالي مطلوب';
+
+  @override
+  String get templatesFieldTagsTitle => 'الوسوم';
+
+  @override
+  String get templatesFieldTypeIncome => 'دخل';
+
+  @override
+  String get templatesFieldTypeExpense => 'مصروف';
+
+  @override
+  String get templatesFieldTypeTransfer => 'تحويل';
+
+  @override
+  String get templatesFieldTypeModifyBalance => 'تعديل الرصيد';
+
+  @override
+  String get templatesFieldTypeDaily => 'يومياً';
+
+  @override
+  String get templatesFieldTypeWeekly => 'أسبوعياً';
+
+  @override
+  String get templatesFieldTypeMonthly => 'شهرياً';
+
+  @override
+  String get templatesFieldTypeYearly => 'سنوياً';
+
+  @override
+  String templatesFieldTypeEveryN(int n) {
+    return 'كل $n أيام';
+  }
+
+  @override
+  String get templatesErrorAmountMissing => 'المبلغ مطلوب';
+
+  @override
+  String get templatesErrorAmountNumeric => 'يجب أن يكون المبلغ رقماً';
+
+  @override
+  String get templatesErrorAmountNegative => 'لا يمكن أن يكون المبلغ سالباً';
+
+  @override
+  String get templatesErrorTransferDest => 'الحساب الوجهة مطلوب';
+
+  @override
+  String get templatesErrorTransferSame =>
+      'يجب أن يكون حساب المصدر مختلفاً عن الوجهة';
+
+  @override
+  String get templatesErrorInterval => 'يجب أن يكون الفاصل رقماً موجباً';
+
+  @override
+  String get templatesFormPreview => 'معاينة الجدولة';
+
+  @override
+  String get templatesWeekdayMon => 'الإثنين';
+
+  @override
+  String get templatesWeekdayTue => 'الثلاثاء';
+
+  @override
+  String get templatesWeekdayWed => 'الأربعاء';
+
+  @override
+  String get templatesWeekdayThu => 'الخميس';
+
+  @override
+  String get templatesWeekdayFri => 'الجمعة';
+
+  @override
+  String get templatesWeekdaySat => 'السبت';
+
+  @override
+  String get templatesWeekdaySun => 'الأحد';
+
+  @override
+  String get templatesTagsUngrouped => 'أخرى';
+
+  @override
+  String templatesTagsSelectedCount(int n) {
+    return '$n مختار';
+  }
 
   @override
   String get termsOfServiceLabel => 'شروط الخدمة';
@@ -17883,4 +18184,88 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesFormDetailsSection => 'التفاصيل';
+
+  @override
+  String get templatesToolsImportTitle => 'استيراد القوالب';
+
+  @override
+  String get templatesToolsExportTitle => 'تصدير القوالب';
+
+  @override
+  String get templatesToolsPickFile => 'اختر ملف JSON';
+
+  @override
+  String get templatesToolsNoFileSelected => 'لم يتم اختيار ملف.';
+
+  @override
+  String get templatesToolsExportShared => 'التصدير جاهز للمشاركة';
+
+  @override
+  String get templatesToolsRuleBuilderTitle => 'قواعد الاستيراد';
+
+  @override
+  String get templatesToolsRulePatternLabel => 'نمط المستفيد';
+
+  @override
+  String get templatesToolsRulePatternHint => 'مثال: *amazon*';
+
+  @override
+  String get templatesToolsRulePatternRequired => 'نمط المستفيد مطلوب.';
+
+  @override
+  String get templatesToolsRuleCategoryLabel => 'الفئة (اختياري)';
+
+  @override
+  String get templatesToolsRulePriorityLabel => 'الأولوية';
+
+  @override
+  String get templatesToolsRuleAdd => 'إضافة قاعدة';
+
+  @override
+  String get templatesToolsRuleEmpty => 'لا توجد قواعد بعد.';
+
+  @override
+  String get templatesToolsRuleDelete => 'حذف القاعدة';
+
+  @override
+  String get templatesToolsPresetTitle => 'قوالب الوسوم';
+
+  @override
+  String get templatesToolsPresetSubtitle => 'إنشاء وسوم مقترحة لفئة';
+
+  @override
+  String get templatesToolsPresetFood => 'طعام';
+
+  @override
+  String get templatesToolsPresetTransportation => 'مواصلات';
+
+  @override
+  String get templatesToolsPresetHealth => 'صحة';
+
+  @override
+  String get templatesToolsPresetEntertainment => 'ترفيه';
+
+  @override
+  String get templatesToolsPresetHome => 'منزل';
+
+  @override
+  String get templatesToolsPresetCreate => 'إنشاء قالب';
+
+  @override
+  String templatesToolsPresetCreated(int n) {
+    return 'تم إنشاء $n وسم';
+  }
+
+  @override
+  String get templatesToolsPresetAlreadyExists =>
+      'كل الوسوم موجودة مسبقًا لهذا القالب.';
+
+  @override
+  String get templatesToolsPresetGroupLabel => 'مجموعة الوسوم المستهدفة';
+
+  @override
+  String get templatesToolsPresetGroupRequired => 'اختر مجموعة وسوم أولًا.';
+
+  @override
+  String get templatesToolsClose => 'إغلاق';
 }

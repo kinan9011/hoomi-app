@@ -5103,10 +5103,10 @@ mixin _$TemplateCreate {
   TransactionType get transactionType => throw _privateConstructorUsedError;
   @JsonKey(name: 'accountId')
   String? get accountId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'categoryId')
+  @JsonKey(name: 'categoryId', includeIfNull: false)
   String? get categoryId => throw _privateConstructorUsedError;
   String get amount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'relatedAccountId')
+  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
   String? get relatedAccountId => throw _privateConstructorUsedError;
   @JsonKey(name: 'relatedAccountAmount')
   String get relatedAccountAmount => throw _privateConstructorUsedError;
@@ -5130,9 +5130,9 @@ mixin _$TemplateCreate {
   @JsonKey(name: 'scheduleTimezone')
   String get scheduleTimezone => throw _privateConstructorUsedError;
   @JsonKey(name: 'scheduleStartDate')
-  String get scheduleStartDate => throw _privateConstructorUsedError;
+  int get scheduleStartDate => throw _privateConstructorUsedError;
   @JsonKey(name: 'scheduleEndDate')
-  String get scheduleEndDate => throw _privateConstructorUsedError;
+  int get scheduleEndDate => throw _privateConstructorUsedError;
   @JsonKey(name: 'scheduleOccurrenceCount')
   int? get scheduleOccurrenceCount => throw _privateConstructorUsedError;
 
@@ -5158,9 +5158,10 @@ abstract class $TemplateCreateCopyWith<$Res> {
     String templateType,
     TransactionType transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
     String amount,
-    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
     String comment,
     ScheduleType scheduleType,
@@ -5173,8 +5174,8 @@ abstract class $TemplateCreateCopyWith<$Res> {
     @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') String scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') String scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') String scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') int scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') int scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
   });
 }
@@ -5298,11 +5299,11 @@ class _$TemplateCreateCopyWithImpl<$Res, $Val extends TemplateCreate>
             scheduleStartDate: null == scheduleStartDate
                 ? _value.scheduleStartDate
                 : scheduleStartDate // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as int,
             scheduleEndDate: null == scheduleEndDate
                 ? _value.scheduleEndDate
                 : scheduleEndDate // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as int,
             scheduleOccurrenceCount: freezed == scheduleOccurrenceCount
                 ? _value.scheduleOccurrenceCount
                 : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
@@ -5327,9 +5328,10 @@ abstract class _$$TemplateCreateImplCopyWith<$Res>
     String templateType,
     TransactionType transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
     String amount,
-    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
     String comment,
     ScheduleType scheduleType,
@@ -5342,8 +5344,8 @@ abstract class _$$TemplateCreateImplCopyWith<$Res>
     @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') String scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') String scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') String scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') int scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') int scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
   });
 }
@@ -5466,11 +5468,11 @@ class __$$TemplateCreateImplCopyWithImpl<$Res>
         scheduleStartDate: null == scheduleStartDate
             ? _value.scheduleStartDate
             : scheduleStartDate // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as int,
         scheduleEndDate: null == scheduleEndDate
             ? _value.scheduleEndDate
             : scheduleEndDate // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as int,
         scheduleOccurrenceCount: freezed == scheduleOccurrenceCount
             ? _value.scheduleOccurrenceCount
             : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
@@ -5485,12 +5487,13 @@ class __$$TemplateCreateImplCopyWithImpl<$Res>
 class _$TemplateCreateImpl implements _TemplateCreate {
   const _$TemplateCreateImpl({
     required this.name,
-    this.templateType = '',
+    this.templateType = 'scheduled',
     this.transactionType = TransactionType.expense,
     @JsonKey(name: 'accountId') this.accountId,
-    @JsonKey(name: 'categoryId') this.categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) this.categoryId,
     this.amount = '0',
-    @JsonKey(name: 'relatedAccountId') this.relatedAccountId,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    this.relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') this.relatedAccountAmount = '0',
     this.comment = '',
     required this.scheduleType,
@@ -5503,8 +5506,8 @@ class _$TemplateCreateImpl implements _TemplateCreate {
     @JsonKey(name: 'scheduleMonthAnchor') this.scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') this.scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') this.scheduleTimezone = '',
-    @JsonKey(name: 'scheduleStartDate') this.scheduleStartDate = '0',
-    @JsonKey(name: 'scheduleEndDate') this.scheduleEndDate = '0',
+    @JsonKey(name: 'scheduleStartDate') this.scheduleStartDate = 0,
+    @JsonKey(name: 'scheduleEndDate') this.scheduleEndDate = 0,
     @JsonKey(name: 'scheduleOccurrenceCount') this.scheduleOccurrenceCount,
   });
 
@@ -5523,13 +5526,13 @@ class _$TemplateCreateImpl implements _TemplateCreate {
   @JsonKey(name: 'accountId')
   final String? accountId;
   @override
-  @JsonKey(name: 'categoryId')
+  @JsonKey(name: 'categoryId', includeIfNull: false)
   final String? categoryId;
   @override
   @JsonKey()
   final String amount;
   @override
-  @JsonKey(name: 'relatedAccountId')
+  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
   final String? relatedAccountId;
   @override
   @JsonKey(name: 'relatedAccountAmount')
@@ -5567,10 +5570,10 @@ class _$TemplateCreateImpl implements _TemplateCreate {
   final String scheduleTimezone;
   @override
   @JsonKey(name: 'scheduleStartDate')
-  final String scheduleStartDate;
+  final int scheduleStartDate;
   @override
   @JsonKey(name: 'scheduleEndDate')
-  final String scheduleEndDate;
+  final int scheduleEndDate;
   @override
   @JsonKey(name: 'scheduleOccurrenceCount')
   final int? scheduleOccurrenceCount;
@@ -5682,9 +5685,10 @@ abstract class _TemplateCreate implements TemplateCreate {
     final String templateType,
     final TransactionType transactionType,
     @JsonKey(name: 'accountId') final String? accountId,
-    @JsonKey(name: 'categoryId') final String? categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) final String? categoryId,
     final String amount,
-    @JsonKey(name: 'relatedAccountId') final String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    final String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') final String relatedAccountAmount,
     final String comment,
     required final ScheduleType scheduleType,
@@ -5697,8 +5701,8 @@ abstract class _TemplateCreate implements TemplateCreate {
     @JsonKey(name: 'scheduleMonthAnchor') final int? scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') final int? scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') final String scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') final String scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') final String scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') final int scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') final int scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount')
     final int? scheduleOccurrenceCount,
   }) = _$TemplateCreateImpl;
@@ -5716,12 +5720,12 @@ abstract class _TemplateCreate implements TemplateCreate {
   @JsonKey(name: 'accountId')
   String? get accountId;
   @override
-  @JsonKey(name: 'categoryId')
+  @JsonKey(name: 'categoryId', includeIfNull: false)
   String? get categoryId;
   @override
   String get amount;
   @override
-  @JsonKey(name: 'relatedAccountId')
+  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
   String? get relatedAccountId;
   @override
   @JsonKey(name: 'relatedAccountAmount')
@@ -5758,10 +5762,10 @@ abstract class _TemplateCreate implements TemplateCreate {
   String get scheduleTimezone;
   @override
   @JsonKey(name: 'scheduleStartDate')
-  String get scheduleStartDate;
+  int get scheduleStartDate;
   @override
   @JsonKey(name: 'scheduleEndDate')
-  String get scheduleEndDate;
+  int get scheduleEndDate;
   @override
   @JsonKey(name: 'scheduleOccurrenceCount')
   int? get scheduleOccurrenceCount;
@@ -5784,9 +5788,13 @@ mixin _$TemplateUpdate {
   TransactionType? get transactionType => throw _privateConstructorUsedError;
   @JsonKey(name: 'accountId')
   String? get accountId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'categoryId')
+  @JsonKey(name: 'categoryId', includeIfNull: false)
   String? get categoryId => throw _privateConstructorUsedError;
   String? get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  String? get relatedAccountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
+  String? get relatedAccountAmount => throw _privateConstructorUsedError;
   String? get comment => throw _privateConstructorUsedError;
   ScheduleType? get scheduleType => throw _privateConstructorUsedError;
   int? get scheduleInterval => throw _privateConstructorUsedError;
@@ -5807,9 +5815,9 @@ mixin _$TemplateUpdate {
   @JsonKey(name: 'scheduleTimezone')
   String? get scheduleTimezone => throw _privateConstructorUsedError;
   @JsonKey(name: 'scheduleStartDate')
-  String? get scheduleStartDate => throw _privateConstructorUsedError;
+  int? get scheduleStartDate => throw _privateConstructorUsedError;
   @JsonKey(name: 'scheduleEndDate')
-  String? get scheduleEndDate => throw _privateConstructorUsedError;
+  int? get scheduleEndDate => throw _privateConstructorUsedError;
   @JsonKey(name: 'scheduleOccurrenceCount')
   int? get scheduleOccurrenceCount => throw _privateConstructorUsedError;
 
@@ -5834,8 +5842,12 @@ abstract class $TemplateUpdateCopyWith<$Res> {
     String? name,
     TransactionType? transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
     String? amount,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
+    String? relatedAccountAmount,
     String? comment,
     ScheduleType? scheduleType,
     int? scheduleInterval,
@@ -5847,8 +5859,8 @@ abstract class $TemplateUpdateCopyWith<$Res> {
     @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') String? scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') String? scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') String? scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') int? scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') int? scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
   });
 }
@@ -5873,6 +5885,8 @@ class _$TemplateUpdateCopyWithImpl<$Res, $Val extends TemplateUpdate>
     Object? accountId = freezed,
     Object? categoryId = freezed,
     Object? amount = freezed,
+    Object? relatedAccountId = freezed,
+    Object? relatedAccountAmount = freezed,
     Object? comment = freezed,
     Object? scheduleType = freezed,
     Object? scheduleInterval = freezed,
@@ -5909,6 +5923,14 @@ class _$TemplateUpdateCopyWithImpl<$Res, $Val extends TemplateUpdate>
             amount: freezed == amount
                 ? _value.amount
                 : amount // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            relatedAccountId: freezed == relatedAccountId
+                ? _value.relatedAccountId
+                : relatedAccountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            relatedAccountAmount: freezed == relatedAccountAmount
+                ? _value.relatedAccountAmount
+                : relatedAccountAmount // ignore: cast_nullable_to_non_nullable
                       as String?,
             comment: freezed == comment
                 ? _value.comment
@@ -5957,11 +5979,11 @@ class _$TemplateUpdateCopyWithImpl<$Res, $Val extends TemplateUpdate>
             scheduleStartDate: freezed == scheduleStartDate
                 ? _value.scheduleStartDate
                 : scheduleStartDate // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as int?,
             scheduleEndDate: freezed == scheduleEndDate
                 ? _value.scheduleEndDate
                 : scheduleEndDate // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as int?,
             scheduleOccurrenceCount: freezed == scheduleOccurrenceCount
                 ? _value.scheduleOccurrenceCount
                 : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
@@ -5985,8 +6007,12 @@ abstract class _$$TemplateUpdateImplCopyWith<$Res>
     String? name,
     TransactionType? transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
     String? amount,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
+    String? relatedAccountAmount,
     String? comment,
     ScheduleType? scheduleType,
     int? scheduleInterval,
@@ -5998,8 +6024,8 @@ abstract class _$$TemplateUpdateImplCopyWith<$Res>
     @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') String? scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') String? scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') String? scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') int? scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') int? scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
   });
 }
@@ -6023,6 +6049,8 @@ class __$$TemplateUpdateImplCopyWithImpl<$Res>
     Object? accountId = freezed,
     Object? categoryId = freezed,
     Object? amount = freezed,
+    Object? relatedAccountId = freezed,
+    Object? relatedAccountAmount = freezed,
     Object? comment = freezed,
     Object? scheduleType = freezed,
     Object? scheduleInterval = freezed,
@@ -6059,6 +6087,14 @@ class __$$TemplateUpdateImplCopyWithImpl<$Res>
         amount: freezed == amount
             ? _value.amount
             : amount // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        relatedAccountId: freezed == relatedAccountId
+            ? _value.relatedAccountId
+            : relatedAccountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        relatedAccountAmount: freezed == relatedAccountAmount
+            ? _value.relatedAccountAmount
+            : relatedAccountAmount // ignore: cast_nullable_to_non_nullable
                   as String?,
         comment: freezed == comment
             ? _value.comment
@@ -6107,11 +6143,11 @@ class __$$TemplateUpdateImplCopyWithImpl<$Res>
         scheduleStartDate: freezed == scheduleStartDate
             ? _value.scheduleStartDate
             : scheduleStartDate // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as int?,
         scheduleEndDate: freezed == scheduleEndDate
             ? _value.scheduleEndDate
             : scheduleEndDate // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as int?,
         scheduleOccurrenceCount: freezed == scheduleOccurrenceCount
             ? _value.scheduleOccurrenceCount
             : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
@@ -6128,8 +6164,12 @@ class _$TemplateUpdateImpl implements _TemplateUpdate {
     this.name,
     this.transactionType,
     @JsonKey(name: 'accountId') this.accountId,
-    @JsonKey(name: 'categoryId') this.categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) this.categoryId,
     this.amount,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    this.relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
+    this.relatedAccountAmount,
     this.comment,
     this.scheduleType,
     this.scheduleInterval,
@@ -6157,10 +6197,16 @@ class _$TemplateUpdateImpl implements _TemplateUpdate {
   @JsonKey(name: 'accountId')
   final String? accountId;
   @override
-  @JsonKey(name: 'categoryId')
+  @JsonKey(name: 'categoryId', includeIfNull: false)
   final String? categoryId;
   @override
   final String? amount;
+  @override
+  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  final String? relatedAccountId;
+  @override
+  @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
+  final String? relatedAccountAmount;
   @override
   final String? comment;
   @override
@@ -6193,17 +6239,17 @@ class _$TemplateUpdateImpl implements _TemplateUpdate {
   final String? scheduleTimezone;
   @override
   @JsonKey(name: 'scheduleStartDate')
-  final String? scheduleStartDate;
+  final int? scheduleStartDate;
   @override
   @JsonKey(name: 'scheduleEndDate')
-  final String? scheduleEndDate;
+  final int? scheduleEndDate;
   @override
   @JsonKey(name: 'scheduleOccurrenceCount')
   final int? scheduleOccurrenceCount;
 
   @override
   String toString() {
-    return 'TemplateUpdate(name: $name, transactionType: $transactionType, accountId: $accountId, categoryId: $categoryId, amount: $amount, comment: $comment, scheduleType: $scheduleType, scheduleInterval: $scheduleInterval, scheduleNextTime: $scheduleNextTime, autoExecute: $autoExecute, isActive: $isActive, scheduleDaysOfWeek: $scheduleDaysOfWeek, scheduleDayOfMonth: $scheduleDayOfMonth, scheduleMonthAnchor: $scheduleMonthAnchor, scheduleDayAnchor: $scheduleDayAnchor, scheduleTimezone: $scheduleTimezone, scheduleStartDate: $scheduleStartDate, scheduleEndDate: $scheduleEndDate, scheduleOccurrenceCount: $scheduleOccurrenceCount)';
+    return 'TemplateUpdate(name: $name, transactionType: $transactionType, accountId: $accountId, categoryId: $categoryId, amount: $amount, relatedAccountId: $relatedAccountId, relatedAccountAmount: $relatedAccountAmount, comment: $comment, scheduleType: $scheduleType, scheduleInterval: $scheduleInterval, scheduleNextTime: $scheduleNextTime, autoExecute: $autoExecute, isActive: $isActive, scheduleDaysOfWeek: $scheduleDaysOfWeek, scheduleDayOfMonth: $scheduleDayOfMonth, scheduleMonthAnchor: $scheduleMonthAnchor, scheduleDayAnchor: $scheduleDayAnchor, scheduleTimezone: $scheduleTimezone, scheduleStartDate: $scheduleStartDate, scheduleEndDate: $scheduleEndDate, scheduleOccurrenceCount: $scheduleOccurrenceCount)';
   }
 
   @override
@@ -6219,6 +6265,10 @@ class _$TemplateUpdateImpl implements _TemplateUpdate {
             (identical(other.categoryId, categoryId) ||
                 other.categoryId == categoryId) &&
             (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.relatedAccountId, relatedAccountId) ||
+                other.relatedAccountId == relatedAccountId) &&
+            (identical(other.relatedAccountAmount, relatedAccountAmount) ||
+                other.relatedAccountAmount == relatedAccountAmount) &&
             (identical(other.comment, comment) || other.comment == comment) &&
             (identical(other.scheduleType, scheduleType) ||
                 other.scheduleType == scheduleType) &&
@@ -6260,6 +6310,8 @@ class _$TemplateUpdateImpl implements _TemplateUpdate {
     accountId,
     categoryId,
     amount,
+    relatedAccountId,
+    relatedAccountAmount,
     comment,
     scheduleType,
     scheduleInterval,
@@ -6298,8 +6350,12 @@ abstract class _TemplateUpdate implements TemplateUpdate {
     final String? name,
     final TransactionType? transactionType,
     @JsonKey(name: 'accountId') final String? accountId,
-    @JsonKey(name: 'categoryId') final String? categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) final String? categoryId,
     final String? amount,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    final String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
+    final String? relatedAccountAmount,
     final String? comment,
     final ScheduleType? scheduleType,
     final int? scheduleInterval,
@@ -6311,8 +6367,8 @@ abstract class _TemplateUpdate implements TemplateUpdate {
     @JsonKey(name: 'scheduleMonthAnchor') final int? scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') final int? scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') final String? scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') final String? scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') final String? scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') final int? scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') final int? scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount')
     final int? scheduleOccurrenceCount,
   }) = _$TemplateUpdateImpl;
@@ -6328,10 +6384,16 @@ abstract class _TemplateUpdate implements TemplateUpdate {
   @JsonKey(name: 'accountId')
   String? get accountId;
   @override
-  @JsonKey(name: 'categoryId')
+  @JsonKey(name: 'categoryId', includeIfNull: false)
   String? get categoryId;
   @override
   String? get amount;
+  @override
+  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  String? get relatedAccountId;
+  @override
+  @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
+  String? get relatedAccountAmount;
   @override
   String? get comment;
   @override
@@ -6364,10 +6426,10 @@ abstract class _TemplateUpdate implements TemplateUpdate {
   String? get scheduleTimezone;
   @override
   @JsonKey(name: 'scheduleStartDate')
-  String? get scheduleStartDate;
+  int? get scheduleStartDate;
   @override
   @JsonKey(name: 'scheduleEndDate')
-  String? get scheduleEndDate;
+  int? get scheduleEndDate;
   @override
   @JsonKey(name: 'scheduleOccurrenceCount')
   int? get scheduleOccurrenceCount;
@@ -6394,10 +6456,10 @@ mixin _$TemplateOut {
   TransactionType get transactionType => throw _privateConstructorUsedError;
   @JsonKey(name: 'accountId')
   String? get accountId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'categoryId')
+  @JsonKey(name: 'categoryId', includeIfNull: false)
   String? get categoryId => throw _privateConstructorUsedError;
   String get amount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'relatedAccountId')
+  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
   String? get relatedAccountId => throw _privateConstructorUsedError;
   @JsonKey(name: 'relatedAccountAmount')
   String get relatedAccountAmount => throw _privateConstructorUsedError;
@@ -6423,9 +6485,9 @@ mixin _$TemplateOut {
   @JsonKey(name: 'scheduleTimezone')
   String get scheduleTimezone => throw _privateConstructorUsedError;
   @JsonKey(name: 'scheduleStartDate')
-  String get scheduleStartDate => throw _privateConstructorUsedError;
+  int get scheduleStartDate => throw _privateConstructorUsedError;
   @JsonKey(name: 'scheduleEndDate')
-  String get scheduleEndDate => throw _privateConstructorUsedError;
+  int get scheduleEndDate => throw _privateConstructorUsedError;
   @JsonKey(name: 'scheduleOccurrenceCount')
   int get scheduleOccurrenceCount => throw _privateConstructorUsedError;
   @JsonKey(name: 'tagIds')
@@ -6459,9 +6521,10 @@ abstract class $TemplateOutCopyWith<$Res> {
     String name,
     TransactionType transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
     String amount,
-    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
     String comment,
     ScheduleType scheduleType,
@@ -6475,8 +6538,8 @@ abstract class $TemplateOutCopyWith<$Res> {
     @JsonKey(name: 'scheduleMonthAnchor') int scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') int scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') String scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') String scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') String scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') int scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') int scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') int scheduleOccurrenceCount,
     @JsonKey(name: 'tagIds') List<String> tagIds,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -6623,11 +6686,11 @@ class _$TemplateOutCopyWithImpl<$Res, $Val extends TemplateOut>
             scheduleStartDate: null == scheduleStartDate
                 ? _value.scheduleStartDate
                 : scheduleStartDate // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as int,
             scheduleEndDate: null == scheduleEndDate
                 ? _value.scheduleEndDate
                 : scheduleEndDate // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as int,
             scheduleOccurrenceCount: null == scheduleOccurrenceCount
                 ? _value.scheduleOccurrenceCount
                 : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
@@ -6666,9 +6729,10 @@ abstract class _$$TemplateOutImplCopyWith<$Res>
     String name,
     TransactionType transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
     String amount,
-    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
     String comment,
     ScheduleType scheduleType,
@@ -6682,8 +6746,8 @@ abstract class _$$TemplateOutImplCopyWith<$Res>
     @JsonKey(name: 'scheduleMonthAnchor') int scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') int scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') String scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') String scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') String scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') int scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') int scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') int scheduleOccurrenceCount,
     @JsonKey(name: 'tagIds') List<String> tagIds,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -6829,11 +6893,11 @@ class __$$TemplateOutImplCopyWithImpl<$Res>
         scheduleStartDate: null == scheduleStartDate
             ? _value.scheduleStartDate
             : scheduleStartDate // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as int,
         scheduleEndDate: null == scheduleEndDate
             ? _value.scheduleEndDate
             : scheduleEndDate // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as int,
         scheduleOccurrenceCount: null == scheduleOccurrenceCount
             ? _value.scheduleOccurrenceCount
             : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
@@ -6865,9 +6929,10 @@ class _$TemplateOutImpl implements _TemplateOut {
     required this.name,
     this.transactionType = TransactionType.expense,
     @JsonKey(name: 'accountId') this.accountId,
-    @JsonKey(name: 'categoryId') this.categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) this.categoryId,
     this.amount = '0',
-    @JsonKey(name: 'relatedAccountId') this.relatedAccountId,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    this.relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') this.relatedAccountAmount = '0',
     this.comment = '',
     required this.scheduleType,
@@ -6881,8 +6946,8 @@ class _$TemplateOutImpl implements _TemplateOut {
     @JsonKey(name: 'scheduleMonthAnchor') this.scheduleMonthAnchor = 0,
     @JsonKey(name: 'scheduleDayAnchor') this.scheduleDayAnchor = 0,
     @JsonKey(name: 'scheduleTimezone') this.scheduleTimezone = '',
-    @JsonKey(name: 'scheduleStartDate') this.scheduleStartDate = '0',
-    @JsonKey(name: 'scheduleEndDate') this.scheduleEndDate = '0',
+    @JsonKey(name: 'scheduleStartDate') this.scheduleStartDate = 0,
+    @JsonKey(name: 'scheduleEndDate') this.scheduleEndDate = 0,
     @JsonKey(name: 'scheduleOccurrenceCount') this.scheduleOccurrenceCount = 0,
     @JsonKey(name: 'tagIds') final List<String> tagIds = const <String>[],
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -6911,13 +6976,13 @@ class _$TemplateOutImpl implements _TemplateOut {
   @JsonKey(name: 'accountId')
   final String? accountId;
   @override
-  @JsonKey(name: 'categoryId')
+  @JsonKey(name: 'categoryId', includeIfNull: false)
   final String? categoryId;
   @override
   @JsonKey()
   final String amount;
   @override
-  @JsonKey(name: 'relatedAccountId')
+  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
   final String? relatedAccountId;
   @override
   @JsonKey(name: 'relatedAccountAmount')
@@ -6958,10 +7023,10 @@ class _$TemplateOutImpl implements _TemplateOut {
   final String scheduleTimezone;
   @override
   @JsonKey(name: 'scheduleStartDate')
-  final String scheduleStartDate;
+  final int scheduleStartDate;
   @override
   @JsonKey(name: 'scheduleEndDate')
-  final String scheduleEndDate;
+  final int scheduleEndDate;
   @override
   @JsonKey(name: 'scheduleOccurrenceCount')
   final int scheduleOccurrenceCount;
@@ -7102,9 +7167,10 @@ abstract class _TemplateOut implements TemplateOut {
     required final String name,
     final TransactionType transactionType,
     @JsonKey(name: 'accountId') final String? accountId,
-    @JsonKey(name: 'categoryId') final String? categoryId,
+    @JsonKey(name: 'categoryId', includeIfNull: false) final String? categoryId,
     final String amount,
-    @JsonKey(name: 'relatedAccountId') final String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+    final String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') final String relatedAccountAmount,
     final String comment,
     required final ScheduleType scheduleType,
@@ -7118,8 +7184,8 @@ abstract class _TemplateOut implements TemplateOut {
     @JsonKey(name: 'scheduleMonthAnchor') final int scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') final int scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') final String scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') final String scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') final String scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') final int scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') final int scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') final int scheduleOccurrenceCount,
     @JsonKey(name: 'tagIds') final List<String> tagIds,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
@@ -7146,12 +7212,12 @@ abstract class _TemplateOut implements TemplateOut {
   @JsonKey(name: 'accountId')
   String? get accountId;
   @override
-  @JsonKey(name: 'categoryId')
+  @JsonKey(name: 'categoryId', includeIfNull: false)
   String? get categoryId;
   @override
   String get amount;
   @override
-  @JsonKey(name: 'relatedAccountId')
+  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
   String? get relatedAccountId;
   @override
   @JsonKey(name: 'relatedAccountAmount')
@@ -7191,10 +7257,10 @@ abstract class _TemplateOut implements TemplateOut {
   String get scheduleTimezone;
   @override
   @JsonKey(name: 'scheduleStartDate')
-  String get scheduleStartDate;
+  int get scheduleStartDate;
   @override
   @JsonKey(name: 'scheduleEndDate')
-  String get scheduleEndDate;
+  int get scheduleEndDate;
   @override
   @JsonKey(name: 'scheduleOccurrenceCount')
   int get scheduleOccurrenceCount;

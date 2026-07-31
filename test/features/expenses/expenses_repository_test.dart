@@ -683,8 +683,8 @@ void main() {
       'scheduleMonthAnchor': 0,
       'scheduleDayAnchor': 0,
       'scheduleTimezone': '',
-      'scheduleStartDate': '0',
-      'scheduleEndDate': '0',
+      'scheduleStartDate': 0,
+      'scheduleEndDate': 0,
       'scheduleOccurrenceCount': 0,
       'tagIds': <String>[],
       'createdAt': '2026-01-01T00:00:00Z',
@@ -723,7 +723,7 @@ void main() {
       expect(adapter.lastPost, '/api/v1/expenses/templates');
       expect(adapter.lastPostBody, {
         'name': 'Rent',
-        'templateType': '',
+        'templateType': 'scheduled',
         'transactionType': 'expense',
         'accountId': null,
         'categoryId': null,
@@ -741,8 +741,8 @@ void main() {
         'scheduleMonthAnchor': null,
         'scheduleDayAnchor': null,
         'scheduleTimezone': '',
-        'scheduleStartDate': '0',
-        'scheduleEndDate': '0',
+        'scheduleStartDate': 0,
+        'scheduleEndDate': 0,
         'scheduleOccurrenceCount': null,
       });
     });
@@ -796,6 +796,53 @@ void main() {
       });
     });
 
+    test(
+      'updateTemplate sends relatedAccountId and relatedAccountAmount when set',
+      () async {
+        adapter.onPut = (_, body) {
+          adapter.lastPutBody = body;
+          return {...templateJson('tpl1'), 'name': 'Renamed'};
+        };
+        await repo.updateTemplate(
+          'tpl1',
+          const TemplateUpdate(
+            name: 'Renamed',
+            relatedAccountId: 'account-2',
+            relatedAccountAmount: '900',
+          ),
+        );
+        expect(adapter.lastPutBody, isNotNull);
+        expect(
+          adapter.lastPutBody,
+          containsPair('relatedAccountId', 'account-2'),
+        );
+        expect(
+          adapter.lastPutBody,
+          containsPair('relatedAccountAmount', '900'),
+        );
+      },
+    );
+
+    test(
+      'updateTemplate omits relatedAccountId and relatedAccountAmount when null',
+      () async {
+        adapter.onPut = (_, body) {
+          adapter.lastPutBody = body;
+          return {...templateJson('tpl1'), 'name': 'Renamed'};
+        };
+        await repo.updateTemplate(
+          'tpl1',
+          const TemplateUpdate(name: 'Renamed'),
+        );
+        expect(adapter.lastPutBody, isNotNull);
+        expect(adapter.lastPutBody!.containsKey('relatedAccountId'), isFalse);
+        expect(
+          adapter.lastPutBody!.containsKey('relatedAccountAmount'),
+          isFalse,
+        );
+      },
+    );
+
     test('deleteTemplate DELETEs /templates/{id}', () async {
       await repo.deleteTemplate('tpl1');
       expect(adapter.lastDelete, '/api/v1/expenses/templates/tpl1');
@@ -809,6 +856,24 @@ void main() {
           return null;
         };
         await repo.assignTemplateTags(
+          'tpl1',
+          const AssignTagsRequest(tagIds: ['t1', 't2']),
+        );
+        expect(adapter.lastPost, '/api/v1/expenses/templates/tpl1/tags');
+        expect(adapter.lastPostBody, {
+          'tagIds': ['t1', 't2'],
+        });
+      },
+    );
+
+    test(
+      'setTemplateTags POSTs /templates/{id}/tags with AssignTagsRequest',
+      () async {
+        adapter.onPost = (_, body) {
+          adapter.lastPostBody = body;
+          return null;
+        };
+        await repo.setTemplateTags(
           'tpl1',
           const AssignTagsRequest(tagIds: ['t1', 't2']),
         );
@@ -1029,7 +1094,6 @@ void main() {
         expect(adapter.lastPostWasMultipart, isTrue);
       },
     );
-
   });
 
   group('Statistics (Phase 108 — API-11)', () {

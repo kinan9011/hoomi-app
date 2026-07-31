@@ -25764,6 +25764,90 @@ abstract class AppLocalizations {
   /// **'New tag'**
   String get tagsNewTag;
 
+  /// No description provided for @templatesBadgeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get templatesBadgeAuto;
+
+  /// No description provided for @templatesBadgePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get templatesBadgePaused;
+
+  /// Account name shown on a template card
+  ///
+  /// In en, this message translates to:
+  /// **'{name}'**
+  String templatesCardAccount(String name);
+
+  /// Category name shown on a template card
+  ///
+  /// In en, this message translates to:
+  /// **'{name}'**
+  String templatesCardCategory(String name);
+
+  /// Comment text shown on a template card
+  ///
+  /// In en, this message translates to:
+  /// **'{comment}'**
+  String templatesCardComment(String comment);
+
+  /// Related/destination account for a transfer card
+  ///
+  /// In en, this message translates to:
+  /// **'→ {name}'**
+  String templatesCardRelated(String name);
+
+  /// No description provided for @templatesCardScheduleDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get templatesCardScheduleDaily;
+
+  /// No description provided for @templatesCardScheduleEveryN.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {n} days'**
+  String templatesCardScheduleEveryN(int n);
+
+  /// No description provided for @templatesCardScheduleMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get templatesCardScheduleMonthly;
+
+  /// No description provided for @templatesCardScheduleNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String templatesCardScheduleNext(String date);
+
+  /// No description provided for @templatesCardScheduleWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get templatesCardScheduleWeekly;
+
+  /// No description provided for @templatesCardScheduleYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get templatesCardScheduleYearly;
+
+  /// No description provided for @templatesCardTagsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags'**
+  String get templatesCardTagsEmpty;
+
+  /// No description provided for @templatesClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get templatesClearFilters;
+
   /// No description provided for @templatesCreateAction.
   ///
   /// In en, this message translates to:
@@ -25884,6 +25968,18 @@ abstract class AppLocalizations {
   /// **'No templates'**
   String get templatesEmptyTitle;
 
+  /// No description provided for @templatesExportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get templatesExportAction;
+
+  /// No description provided for @templatesExportSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {count} templates'**
+  String templatesExportSnackbar(int count);
+
   /// No description provided for @templatesFieldDescription.
   ///
   /// In en, this message translates to:
@@ -25901,6 +25997,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Template name is required.'**
   String get templatesFieldNameRequired;
+
+  /// No description provided for @templatesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get templatesFilterAll;
+
+  /// No description provided for @templatesFilterExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get templatesFilterExpense;
+
+  /// No description provided for @templatesFilterIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get templatesFilterIncome;
+
+  /// No description provided for @templatesFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get templatesFilterLabel;
+
+  /// No description provided for @templatesFilterModifyBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust balance'**
+  String get templatesFilterModifyBalance;
+
+  /// No description provided for @templatesFilterTransferIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer in'**
+  String get templatesFilterTransferIn;
+
+  /// No description provided for @templatesFilterTransferOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer out'**
+  String get templatesFilterTransferOut;
+
+  /// No description provided for @templatesImportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get templatesImportAction;
+
+  /// No description provided for @templatesImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed. Check the JSON format.'**
+  String get templatesImportFailed;
+
+  /// No description provided for @templatesImportInvalidJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid JSON file.'**
+  String get templatesImportInvalidJson;
+
+  /// No description provided for @templatesImportSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {imported} templates, {failed} failed.'**
+  String templatesImportSuccess(int imported, int failed);
 
   /// No description provided for @templatesItemCount.
   ///
@@ -25944,11 +26106,113 @@ abstract class AppLocalizations {
   /// **'Templates'**
   String get templatesModule;
 
+  /// No description provided for @templatesNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust your search or filters to see more templates.'**
+  String get templatesNoMatchBody;
+
+  /// No description provided for @templatesNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No templates match'**
+  String get templatesNoMatchTitle;
+
   /// No description provided for @templatesSaveAction.
   ///
   /// In en, this message translates to:
   /// **'Save template'**
   String get templatesSaveAction;
+
+  /// No description provided for @templatesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search templates'**
+  String get templatesSearchHint;
+
+  /// No description provided for @templatesSortAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get templatesSortAmount;
+
+  /// No description provided for @templatesSortAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get templatesSortAsc;
+
+  /// No description provided for @templatesSortDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Descending'**
+  String get templatesSortDesc;
+
+  /// No description provided for @templatesSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get templatesSortLabel;
+
+  /// No description provided for @templatesSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get templatesSortName;
+
+  /// No description provided for @templatesSortNextRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Next run'**
+  String get templatesSortNextRun;
+
+  /// No description provided for @templatesSortTransactionType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get templatesSortTransactionType;
+
+  /// No description provided for @templatesStatAutoExecute.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-execute'**
+  String get templatesStatAutoExecute;
+
+  /// No description provided for @templatesStatNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get templatesStatNormal;
+
+  /// No description provided for @templatesStatPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get templatesStatPaused;
+
+  /// No description provided for @templatesStatScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get templatesStatScheduled;
+
+  /// No description provided for @templatesStatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get templatesStatTotal;
+
+  /// No description provided for @templatesTabNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get templatesTabNormal;
+
+  /// No description provided for @templatesTabScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get templatesTabScheduled;
 
   /// No description provided for @templatesUpdatedSnackbar.
   ///
@@ -25961,6 +26225,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not update template. Try again.'**
   String get templatesUpdateError;
+
+  /// No description provided for @templatesFieldComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get templatesFieldComment;
+
+  /// No description provided for @templatesFieldTransactionType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get templatesFieldTransactionType;
+
+  /// No description provided for @templatesFieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get templatesFieldAmount;
+
+  /// No description provided for @templatesFieldAmountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount is required'**
+  String get templatesFieldAmountRequired;
+
+  /// No description provided for @templatesFieldAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get templatesFieldAccount;
+
+  /// No description provided for @templatesFieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get templatesFieldCategory;
+
+  /// No description provided for @templatesFieldRelatedAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination account'**
+  String get templatesFieldRelatedAccount;
+
+  /// No description provided for @templatesFieldAutoExecute.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-execute'**
+  String get templatesFieldAutoExecute;
+
+  /// No description provided for @templatesFieldIsActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get templatesFieldIsActive;
+
+  /// No description provided for @templatesFieldIsScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get templatesFieldIsScheduled;
+
+  /// No description provided for @templatesFieldScheduleType.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule type'**
+  String get templatesFieldScheduleType;
+
+  /// No description provided for @templatesFieldInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval'**
+  String get templatesFieldInterval;
+
+  /// No description provided for @templatesFieldEveryNHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every N days'**
+  String get templatesFieldEveryNHelper;
+
+  /// No description provided for @templatesFieldDaysOfWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of week'**
+  String get templatesFieldDaysOfWeek;
+
+  /// No description provided for @templatesFieldDayOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of month'**
+  String get templatesFieldDayOfMonth;
+
+  /// No description provided for @templatesFieldMonthAnchor.
+  ///
+  /// In en, this message translates to:
+  /// **'Month anchor'**
+  String get templatesFieldMonthAnchor;
+
+  /// No description provided for @templatesFieldDayAnchor.
+  ///
+  /// In en, this message translates to:
+  /// **'Day anchor'**
+  String get templatesFieldDayAnchor;
+
+  /// No description provided for @templatesFieldTimezone.
+  ///
+  /// In en, this message translates to:
+  /// **'Timezone'**
+  String get templatesFieldTimezone;
+
+  /// No description provided for @templatesFieldStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date (epoch ms)'**
+  String get templatesFieldStartDate;
+
+  /// No description provided for @templatesFieldEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End date (epoch ms)'**
+  String get templatesFieldEndDate;
+
+  /// No description provided for @templatesFieldOccurrenceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Occurrence count'**
+  String get templatesFieldOccurrenceCount;
+
+  /// No description provided for @templatesFieldNextTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Next run (epoch ms)'**
+  String get templatesFieldNextTime;
+
+  /// No description provided for @templatesFieldNextTimeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Next run date is required'**
+  String get templatesFieldNextTimeRequired;
+
+  /// No description provided for @templatesFieldTagsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get templatesFieldTagsTitle;
+
+  /// No description provided for @templatesFieldTypeIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get templatesFieldTypeIncome;
+
+  /// No description provided for @templatesFieldTypeExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get templatesFieldTypeExpense;
+
+  /// No description provided for @templatesFieldTypeTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get templatesFieldTypeTransfer;
+
+  /// No description provided for @templatesFieldTypeModifyBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust balance'**
+  String get templatesFieldTypeModifyBalance;
+
+  /// No description provided for @templatesFieldTypeDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get templatesFieldTypeDaily;
+
+  /// No description provided for @templatesFieldTypeWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get templatesFieldTypeWeekly;
+
+  /// No description provided for @templatesFieldTypeMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get templatesFieldTypeMonthly;
+
+  /// No description provided for @templatesFieldTypeYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get templatesFieldTypeYearly;
+
+  /// No description provided for @templatesFieldTypeEveryN.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {n} days'**
+  String templatesFieldTypeEveryN(int n);
+
+  /// No description provided for @templatesErrorAmountMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount is required'**
+  String get templatesErrorAmountMissing;
+
+  /// No description provided for @templatesErrorAmountNumeric.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount must be a number'**
+  String get templatesErrorAmountNumeric;
+
+  /// No description provided for @templatesErrorAmountNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount cannot be negative'**
+  String get templatesErrorAmountNegative;
+
+  /// No description provided for @templatesErrorTransferDest.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination account is required'**
+  String get templatesErrorTransferDest;
+
+  /// No description provided for @templatesErrorTransferSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Source and destination must be different'**
+  String get templatesErrorTransferSame;
+
+  /// No description provided for @templatesErrorInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval must be a positive number'**
+  String get templatesErrorInterval;
+
+  /// No description provided for @templatesFormPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule preview'**
+  String get templatesFormPreview;
+
+  /// No description provided for @templatesWeekdayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get templatesWeekdayMon;
+
+  /// No description provided for @templatesWeekdayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get templatesWeekdayTue;
+
+  /// No description provided for @templatesWeekdayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get templatesWeekdayWed;
+
+  /// No description provided for @templatesWeekdayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get templatesWeekdayThu;
+
+  /// No description provided for @templatesWeekdayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get templatesWeekdayFri;
+
+  /// No description provided for @templatesWeekdaySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get templatesWeekdaySat;
+
+  /// No description provided for @templatesWeekdaySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get templatesWeekdaySun;
+
+  /// No description provided for @templatesTagsUngrouped.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get templatesTagsUngrouped;
+
+  /// No description provided for @templatesTagsSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} selected'**
+  String templatesTagsSelectedCount(int n);
 
   /// No description provided for @termsOfServiceLabel.
   ///
@@ -31679,6 +32237,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Details'**
   String get expensesFormDetailsSection;
+
+  /// No description provided for @templatesToolsImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import templates'**
+  String get templatesToolsImportTitle;
+
+  /// No description provided for @templatesToolsExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export templates'**
+  String get templatesToolsExportTitle;
+
+  /// No description provided for @templatesToolsPickFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick JSON file'**
+  String get templatesToolsPickFile;
+
+  /// No description provided for @templatesToolsNoFileSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No file selected.'**
+  String get templatesToolsNoFileSelected;
+
+  /// No description provided for @templatesToolsExportShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Export ready to share'**
+  String get templatesToolsExportShared;
+
+  /// No description provided for @templatesToolsRuleBuilderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import rules'**
+  String get templatesToolsRuleBuilderTitle;
+
+  /// No description provided for @templatesToolsRulePatternLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payee pattern'**
+  String get templatesToolsRulePatternLabel;
+
+  /// No description provided for @templatesToolsRulePatternHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. *amazon*'**
+  String get templatesToolsRulePatternHint;
+
+  /// No description provided for @templatesToolsRulePatternRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Payee pattern is required.'**
+  String get templatesToolsRulePatternRequired;
+
+  /// No description provided for @templatesToolsRuleCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category (optional)'**
+  String get templatesToolsRuleCategoryLabel;
+
+  /// No description provided for @templatesToolsRulePriorityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get templatesToolsRulePriorityLabel;
+
+  /// No description provided for @templatesToolsRuleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add rule'**
+  String get templatesToolsRuleAdd;
+
+  /// No description provided for @templatesToolsRuleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No rules yet.'**
+  String get templatesToolsRuleEmpty;
+
+  /// No description provided for @templatesToolsRuleDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete rule'**
+  String get templatesToolsRuleDelete;
+
+  /// No description provided for @templatesToolsPresetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag presets'**
+  String get templatesToolsPresetTitle;
+
+  /// No description provided for @templatesToolsPresetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create suggested tags for a category'**
+  String get templatesToolsPresetSubtitle;
+
+  /// No description provided for @templatesToolsPresetFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get templatesToolsPresetFood;
+
+  /// No description provided for @templatesToolsPresetTransportation.
+  ///
+  /// In en, this message translates to:
+  /// **'Transportation'**
+  String get templatesToolsPresetTransportation;
+
+  /// No description provided for @templatesToolsPresetHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get templatesToolsPresetHealth;
+
+  /// No description provided for @templatesToolsPresetEntertainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get templatesToolsPresetEntertainment;
+
+  /// No description provided for @templatesToolsPresetHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get templatesToolsPresetHome;
+
+  /// No description provided for @templatesToolsPresetCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create preset'**
+  String get templatesToolsPresetCreate;
+
+  /// No description provided for @templatesToolsPresetCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} tags created'**
+  String templatesToolsPresetCreated(int n);
+
+  /// No description provided for @templatesToolsPresetAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'All tags already exist for this preset.'**
+  String get templatesToolsPresetAlreadyExists;
+
+  /// No description provided for @templatesToolsPresetGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target tag group'**
+  String get templatesToolsPresetGroupLabel;
+
+  /// No description provided for @templatesToolsPresetGroupRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a tag group first.'**
+  String get templatesToolsPresetGroupRequired;
+
+  /// No description provided for @templatesToolsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get templatesToolsClose;
 }
 
 class _AppLocalizationsDelegate

@@ -9588,6 +9588,66 @@
   "@tagsNewTag": {
     "description": "Label for the new-tag FAB on the tags list"
   },
+  "templatesBadgeAuto": "Auto",
+  "templatesBadgePaused": "Paused",
+  "templatesCardAccount": "{name}",
+  "@templatesCardAccount": {
+    "description": "Account name shown on a template card",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templatesCardCategory": "{name}",
+  "@templatesCardCategory": {
+    "description": "Category name shown on a template card",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templatesCardComment": "{comment}",
+  "@templatesCardComment": {
+    "description": "Comment text shown on a template card",
+    "placeholders": {
+      "comment": {
+        "type": "String"
+      }
+    }
+  },
+  "templatesCardRelated": "→ {name}",
+  "@templatesCardRelated": {
+    "description": "Related/destination account for a transfer card",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templatesCardScheduleDaily": "Every day",
+  "templatesCardScheduleEveryN": "Every {n} days",
+  "@templatesCardScheduleEveryN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "templatesCardScheduleMonthly": "Monthly",
+  "templatesCardScheduleNext": "Next: {date}",
+  "@templatesCardScheduleNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "templatesCardScheduleWeekly": "Weekly",
+  "templatesCardScheduleYearly": "Yearly",
+  "templatesCardTagsEmpty": "No tags",
+  "templatesClearFilters": "Clear filters",
   "templatesCreateAction": "Create template",
   "templatesCreatedSnackbar": "Template created",
   "templatesCreateError": "Could not create template. Try again.",
@@ -9615,9 +9675,39 @@
   "templatesEditTitle": "Edit template",
   "templatesEmptyBody": "Templates appear here. Create one to reuse item configurations.",
   "templatesEmptyTitle": "No templates",
+  "templatesExportAction": "Export",
+  "templatesExportSnackbar": "Exported {count} templates",
+  "@templatesExportSnackbar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "templatesFieldDescription": "Description",
   "templatesFieldName": "Template name",
   "templatesFieldNameRequired": "Template name is required.",
+  "templatesFilterAll": "All",
+  "templatesFilterExpense": "Expense",
+  "templatesFilterIncome": "Income",
+  "templatesFilterLabel": "Filter",
+  "templatesFilterModifyBalance": "Adjust balance",
+  "templatesFilterTransferIn": "Transfer in",
+  "templatesFilterTransferOut": "Transfer out",
+  "templatesImportAction": "Import",
+  "templatesImportFailed": "Import failed. Check the JSON format.",
+  "templatesImportInvalidJson": "Invalid JSON file.",
+  "templatesImportSuccess": "Imported {imported} templates, {failed} failed.",
+  "@templatesImportSuccess": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "templatesItemCount": "{count, plural, =1{1 item} other{{count} items}}",
   "@templatesItemCount": {
     "placeholders": {
@@ -9632,9 +9722,90 @@
   "templatesLocationPickerSkip": "Skip, no location",
   "templatesLocationPickerTitle": "Choose a location",
   "templatesModule": "Templates",
+  "templatesNoMatchBody": "Adjust your search or filters to see more templates.",
+  "templatesNoMatchTitle": "No templates match",
   "templatesSaveAction": "Save template",
+  "templatesSearchHint": "Search templates",
+  "templatesSortAmount": "Amount",
+  "templatesSortAsc": "Ascending",
+  "templatesSortDesc": "Descending",
+  "templatesSortLabel": "Sort",
+  "templatesSortName": "Name",
+  "templatesSortNextRun": "Next run",
+  "templatesSortTransactionType": "Type",
+  "templatesStatAutoExecute": "Auto-execute",
+  "templatesStatNormal": "Normal",
+  "templatesStatPaused": "Paused",
+  "templatesStatScheduled": "Scheduled",
+  "templatesStatTotal": "Total",
+  "templatesTabNormal": "Normal",
+  "templatesTabScheduled": "Scheduled",
   "templatesUpdatedSnackbar": "Template updated",
   "templatesUpdateError": "Could not update template. Try again.",
+  "templatesFieldComment": "Comment",
+  "templatesFieldTransactionType": "Type",
+  "templatesFieldAmount": "Amount",
+  "templatesFieldAmountRequired": "Amount is required",
+  "templatesFieldAccount": "Account",
+  "templatesFieldCategory": "Category",
+  "templatesFieldRelatedAccount": "Destination account",
+  "templatesFieldAutoExecute": "Auto-execute",
+  "templatesFieldIsActive": "Active",
+  "templatesFieldIsScheduled": "Scheduled",
+  "templatesFieldScheduleType": "Schedule type",
+  "templatesFieldInterval": "Interval",
+  "templatesFieldEveryNHelper": "Repeat every N days",
+  "templatesFieldDaysOfWeek": "Days of week",
+  "templatesFieldDayOfMonth": "Day of month",
+  "templatesFieldMonthAnchor": "Month anchor",
+  "templatesFieldDayAnchor": "Day anchor",
+  "templatesFieldTimezone": "Timezone",
+  "templatesFieldStartDate": "Start date (epoch ms)",
+  "templatesFieldEndDate": "End date (epoch ms)",
+  "templatesFieldOccurrenceCount": "Occurrence count",
+  "templatesFieldNextTime": "Next run (epoch ms)",
+  "templatesFieldNextTimeRequired": "Next run date is required",
+  "templatesFieldTagsTitle": "Tags",
+  "templatesFieldTypeIncome": "Income",
+  "templatesFieldTypeExpense": "Expense",
+  "templatesFieldTypeTransfer": "Transfer",
+  "templatesFieldTypeModifyBalance": "Adjust balance",
+  "templatesFieldTypeDaily": "Every day",
+  "templatesFieldTypeWeekly": "Weekly",
+  "templatesFieldTypeMonthly": "Monthly",
+  "templatesFieldTypeYearly": "Yearly",
+  "templatesFieldTypeEveryN": "Every {n} days",
+  "templatesErrorAmountMissing": "Amount is required",
+  "templatesErrorAmountNumeric": "Amount must be a number",
+  "templatesErrorAmountNegative": "Amount cannot be negative",
+  "templatesErrorTransferDest": "Destination account is required",
+  "templatesErrorTransferSame": "Source and destination must be different",
+  "templatesErrorInterval": "Interval must be a positive number",
+  "templatesFormPreview": "Schedule preview",
+  "templatesWeekdayMon": "Mon",
+  "templatesWeekdayTue": "Tue",
+  "templatesWeekdayWed": "Wed",
+  "templatesWeekdayThu": "Thu",
+  "templatesWeekdayFri": "Fri",
+  "templatesWeekdaySat": "Sat",
+  "templatesWeekdaySun": "Sun",
+  "templatesTagsUngrouped": "Other",
+  "templatesTagsSelectedCount": "{n} selected",
+  "@templatesTagsSelectedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "templatesFieldTypeEveryN": "Every {n} days",
+  "@templatesFieldTypeEveryN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "termsOfServiceLabel": "Terms of Service",
   "themeDark": "Dark",
   "themeLabel": "Theme",
@@ -12292,5 +12463,39 @@
   "expensesTableActionsColumn": "Actions",
   "expensesPaginationPrevious": "Previous page",
   "expensesPaginationNext": "Next page",
-  "expensesFormDetailsSection": "Details"
+  "expensesFormDetailsSection": "Details",
+  "templatesToolsImportTitle": "Import templates",
+  "templatesToolsExportTitle": "Export templates",
+  "templatesToolsPickFile": "Pick JSON file",
+  "templatesToolsNoFileSelected": "No file selected.",
+  "templatesToolsExportShared": "Export ready to share",
+  "templatesToolsRuleBuilderTitle": "Import rules",
+  "templatesToolsRulePatternLabel": "Payee pattern",
+  "templatesToolsRulePatternHint": "e.g. *amazon*",
+  "templatesToolsRulePatternRequired": "Payee pattern is required.",
+  "templatesToolsRuleCategoryLabel": "Category (optional)",
+  "templatesToolsRulePriorityLabel": "Priority",
+  "templatesToolsRuleAdd": "Add rule",
+  "templatesToolsRuleEmpty": "No rules yet.",
+  "templatesToolsRuleDelete": "Delete rule",
+  "templatesToolsPresetTitle": "Tag presets",
+  "templatesToolsPresetSubtitle": "Create suggested tags for a category",
+  "templatesToolsPresetFood": "Food",
+  "templatesToolsPresetTransportation": "Transportation",
+  "templatesToolsPresetHealth": "Health",
+  "templatesToolsPresetEntertainment": "Entertainment",
+  "templatesToolsPresetHome": "Home",
+  "templatesToolsPresetCreate": "Create preset",
+  "templatesToolsPresetCreated": "{n} tags created",
+  "@templatesToolsPresetCreated": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "templatesToolsPresetAlreadyExists": "All tags already exist for this preset.",
+  "templatesToolsPresetGroupLabel": "Target tag group",
+  "templatesToolsPresetGroupRequired": "Pick a tag group first.",
+  "templatesToolsClose": "Close"
 }

@@ -10,19 +10,6 @@ import '../theme/hoomi_spacing.dart';
 import 'generated/manifest.dart';
 
 const String _signOutRouteId = 'signOut';
-const String _signOutPath = 'sign-out';
-
-final RouteSpec _signOutDestination = RouteSpec(
-  id: _signOutRouteId,
-  path: _signOutPath,
-  module: 'footer',
-  screenFactory: (_, _) => const SizedBox.shrink(),
-  showInDrawer: false,
-  showDrawer: false,
-  showBackButton: false,
-  primary: false,
-  premium: false,
-);
 
 /// Drawer entries — sourced from the manifest, filtering on [showInDrawer].
 ///

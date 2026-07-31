@@ -17,7 +17,10 @@ void main() {
     test('fromUrlKey maps known keys', () {
       expect(SettingsTab.fromUrlKey('tags'), SettingsTab.tags);
       expect(SettingsTab.fromUrlKey('templates'), SettingsTab.templates);
-      expect(SettingsTab.fromUrlKey('exchange-rates'), SettingsTab.exchangeRates);
+      expect(
+        SettingsTab.fromUrlKey('exchange-rates'),
+        SettingsTab.exchangeRates,
+      );
       expect(SettingsTab.fromUrlKey('explorer'), SettingsTab.explorer);
       expect(SettingsTab.fromUrlKey('import'), SettingsTab.import);
       expect(SettingsTab.fromUrlKey('preferences'), SettingsTab.preferences);

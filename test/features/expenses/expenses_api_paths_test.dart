@@ -191,10 +191,7 @@ void main() {
         ExpensesApiPaths.envelopeFundingEvents('e1'),
         '/api/v1/expenses/envelopes/e1/funding-events',
       );
-      expect(
-        ExpensesApiPaths.envelope('e1'),
-        '/api/v1/expenses/envelopes/e1',
-      );
+      expect(ExpensesApiPaths.envelope('e1'), '/api/v1/expenses/envelopes/e1');
     });
 
     test('invented endpoints removed (Phase 101)', () {

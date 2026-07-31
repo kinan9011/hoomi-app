@@ -327,7 +327,7 @@ class ReorderRequest with _$ReorderRequest {
 class TemplateCreate with _$TemplateCreate {
   const factory TemplateCreate({
     required String name,
-    @Default('') String templateType,
+    @Default('scheduled') String templateType,
     @Default(TransactionType.expense) TransactionType transactionType,
     @JsonKey(name: 'accountId') String? accountId,
     @JsonKey(name: 'categoryId') String? categoryId,
@@ -347,8 +347,8 @@ class TemplateCreate with _$TemplateCreate {
     @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') @Default('') String scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') @Default('0') String scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') @Default('0') String scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') @Default(0) int scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') @Default(0) int scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
   }) = _TemplateCreate;
 
@@ -364,6 +364,8 @@ class TemplateUpdate with _$TemplateUpdate {
     @JsonKey(name: 'accountId') String? accountId,
     @JsonKey(name: 'categoryId') String? categoryId,
     String? amount,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') String? relatedAccountAmount,
     String? comment,
     ScheduleType? scheduleType,
     int? scheduleInterval,
@@ -375,8 +377,8 @@ class TemplateUpdate with _$TemplateUpdate {
     @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') String? scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') String? scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') String? scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') int? scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') int? scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
   }) = _TemplateUpdate;
 
@@ -411,8 +413,8 @@ class TemplateOut with _$TemplateOut {
     @JsonKey(name: 'scheduleMonthAnchor') @Default(0) int scheduleMonthAnchor,
     @JsonKey(name: 'scheduleDayAnchor') @Default(0) int scheduleDayAnchor,
     @JsonKey(name: 'scheduleTimezone') @Default('') String scheduleTimezone,
-    @JsonKey(name: 'scheduleStartDate') @Default('0') String scheduleStartDate,
-    @JsonKey(name: 'scheduleEndDate') @Default('0') String scheduleEndDate,
+    @JsonKey(name: 'scheduleStartDate') @Default(0) int scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') @Default(0) int scheduleEndDate,
     @JsonKey(name: 'scheduleOccurrenceCount')
     @Default(0)
     int scheduleOccurrenceCount,

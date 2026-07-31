@@ -13,9 +13,7 @@ class _MockExpensesRepository extends Mock implements ExpensesRepository {}
 
 void main() {
   setUpAll(() {
-    registerFallbackValue(
-      const AccountCreate(name: 'fb', accountType: 'cash'),
-    );
+    registerFallbackValue(const AccountCreate(name: 'fb', accountType: 'cash'));
     registerFallbackValue(const AccountUpdate());
   });
 
@@ -59,21 +57,21 @@ void main() {
 
   group('fetchAccount', () {
     test('cache miss falls through to network and writes cache', () async {
-      when(() => inner.fetchAccount(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleAccount());
+      when(
+        () => inner.fetchAccount(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleAccount());
 
       final result = await cache.fetchAccount('acc-1');
       expect(result.id, 'acc-1');
-      verify(() => inner.fetchAccount(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () => inner.fetchAccount(any(), cancelToken: any(named: 'cancelToken')),
+      ).called(1);
 
       final rows = await db.select(db.cachedEntities).get();
-      expect(rows.where((r) => r.entityType == 'expenses_account'),
-          hasLength(1));
+      expect(
+        rows.where((r) => r.entityType == 'expenses_account'),
+        hasLength(1),
+      );
     });
 
     test('cache hit returns cached value without network round-trip', () async {
@@ -83,14 +81,14 @@ void main() {
               groupId: 1,
               entityType: 'expenses_account',
               entityId: 'acc-1',
-              payloadJson: '{"id":"acc-1","name":"Cached","accountType":"bank"}',
+              payloadJson:
+                  '{"id":"acc-1","name":"Cached","accountType":"bank"}',
               updatedAt: 1700000000000,
             ),
           );
-      when(() => inner.fetchAccount(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleAccount());
+      when(
+        () => inner.fetchAccount(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleAccount());
 
       final result = await cache.fetchAccount('acc-1');
       expect(result.name, 'Cached');
@@ -101,27 +99,33 @@ void main() {
 
   group('fetchAccounts', () {
     test('cache miss falls through to network and writes list cache', () async {
-      when(() => inner.fetchAccounts(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [sampleAccount()]);
+      when(
+        () => inner.fetchAccounts(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [sampleAccount()]);
 
       final result = await cache.fetchAccounts();
       expect(result, hasLength(1));
       final rows = await db.select(db.cachedEntities).get();
-      expect(rows.where((r) => r.entityType == 'expenses_accounts'),
-          isNotEmpty);
+      expect(
+        rows.where((r) => r.entityType == 'expenses_accounts'),
+        isNotEmpty,
+      );
     });
   });
 
   group('fetchCategories', () {
     test('cache miss falls through to network and writes cache', () async {
-      when(() => inner.fetchCategories(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [sampleCategory()]);
+      when(
+        () => inner.fetchCategories(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [sampleCategory()]);
 
       final result = await cache.fetchCategories();
       expect(result, hasLength(1));
       final rows = await db.select(db.cachedEntities).get();
-      expect(rows.where((r) => r.entityType == 'expenses_categories'),
-          isNotEmpty);
+      expect(
+        rows.where((r) => r.entityType == 'expenses_categories'),
+        isNotEmpty,
+      );
     });
   });
 
@@ -131,55 +135,73 @@ void main() {
     });
 
     test('cache miss falls through to network and writes list cache', () async {
-      when(() => inner.fetchTransactions(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => TransactionListOut(transactions: [sampleTransaction()]));
+      when(
+        () => inner.fetchTransactions(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => TransactionListOut(transactions: [sampleTransaction()]),
+      );
       final result = await cache.fetchTransactions(TransactionQuery.empty());
       expect(result.transactions, hasLength(1));
       final rows = await db.select(db.cachedEntities).get();
-      expect(rows.where((r) => r.entityType == 'expenses_transactions'),
-          isNotEmpty);
+      expect(
+        rows.where((r) => r.entityType == 'expenses_transactions'),
+        isNotEmpty,
+      );
     });
 
     test('same logical query reuses cache across page changes', () async {
-      when(() => inner.fetchTransactions(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => TransactionListOut(transactions: [sampleTransaction()]));
+      when(
+        () => inner.fetchTransactions(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => TransactionListOut(transactions: [sampleTransaction()]),
+      );
       await cache.fetchTransactions(TransactionQuery.empty().copyWith(page: 1));
       await cache.fetchTransactions(TransactionQuery.empty().copyWith(page: 2));
-      verify(() => inner.fetchTransactions(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () => inner.fetchTransactions(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
     });
 
     test('cache key does not include cancel token hash', () async {
-      when(() => inner.fetchTransactions(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => TransactionListOut(transactions: [sampleTransaction()]));
+      when(
+        () => inner.fetchTransactions(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => TransactionListOut(transactions: [sampleTransaction()]),
+      );
       final a = CancelToken();
       final b = CancelToken();
       await cache.fetchTransactions(TransactionQuery.empty(), cancelToken: a);
       await cache.fetchTransactions(TransactionQuery.empty(), cancelToken: b);
-      verify(() => inner.fetchTransactions(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () => inner.fetchTransactions(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
     });
   });
 
   group('mutations bypass cache', () {
     Future<void> primeAccountAndListCache() async {
-      when(() => inner.fetchAccounts(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [sampleAccount()]);
+      when(
+        () => inner.fetchAccounts(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [sampleAccount()]);
       await cache.fetchAccounts();
-      when(() => inner.fetchAccount(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleAccount());
+      when(
+        () => inner.fetchAccount(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleAccount());
       await cache.fetchAccount('acc-1');
     }
 
@@ -195,10 +217,10 @@ void main() {
         isNotEmpty,
       );
 
-      when(() => inner.createAccount(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleAccount(id: 'new'));
+      when(
+        () =>
+            inner.createAccount(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleAccount(id: 'new'));
 
       final result = await cache.createAccount(
         const AccountCreate(name: 'New', accountType: 'cash'),
@@ -219,16 +241,15 @@ void main() {
     test('updateAccount delegates to inner and invalidates cache', () async {
       await primeAccountAndListCache();
 
-      when(() => inner.updateAccount(
-            any(),
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleAccount());
+      when(
+        () => inner.updateAccount(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => sampleAccount());
 
-      await cache.updateAccount(
-        'acc-1',
-        const AccountUpdate(name: 'Renamed'),
-      );
+      await cache.updateAccount('acc-1', const AccountUpdate(name: 'Renamed'));
 
       final after = await db.select(db.cachedEntities).get();
       expect(
@@ -241,13 +262,39 @@ void main() {
       );
     });
 
+    test('setTemplateTags delegates to inner repository', () async {
+      const request = AssignTagsRequest(tagIds: ['tag-1']);
+      final cancelToken = CancelToken();
+      when(
+        () => inner.setTemplateTags(
+          'template-1',
+          request,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
+
+      await cache.setTemplateTags(
+        'template-1',
+        request,
+        cancelToken: cancelToken,
+      );
+
+      verify(
+        () => inner.setTemplateTags(
+          'template-1',
+          request,
+          cancelToken: cancelToken,
+        ),
+      ).called(1);
+    });
+
     test('deleteAccount delegates to inner and invalidates cache', () async {
       await primeAccountAndListCache();
 
-      when(() => inner.deleteAccount(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async {});
+      when(
+        () =>
+            inner.deleteAccount(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async {});
 
       await cache.deleteAccount('acc-1');
 

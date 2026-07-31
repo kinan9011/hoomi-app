@@ -681,10 +681,16 @@ class ExpensesRepository {
     TemplateUpdate request, {
     CancelToken? cancelToken,
   }) async {
+    final data = request.toJson()
+      ..removeWhere(
+        (key, value) =>
+            (key == 'relatedAccountId' || key == 'relatedAccountAmount') &&
+            value == null,
+      );
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         ExpensesApiPaths.template(id),
-        data: request.toJson(),
+        data: data,
         cancelToken: cancelToken,
       ),
     );
@@ -701,6 +707,12 @@ class ExpensesRepository {
   }
 
   Future<void> assignTemplateTags(
+    String id,
+    AssignTagsRequest request, {
+    CancelToken? cancelToken,
+  }) => setTemplateTags(id, request, cancelToken: cancelToken);
+
+  Future<void> setTemplateTags(
     String id,
     AssignTagsRequest request, {
     CancelToken? cancelToken,

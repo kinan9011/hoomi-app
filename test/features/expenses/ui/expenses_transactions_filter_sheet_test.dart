@@ -18,38 +18,40 @@ void main() {
   setUp(() {
     repo = _MockRepo();
     registerFallbackValue(TransactionQuery.empty());
-    when(() => repo.fetchTransactions(any(),
-        cancelToken: any(named: 'cancelToken'))).thenAnswer(
-      (_) async => const TransactionListOut(),
-    );
+    when(
+      () =>
+          repo.fetchTransactions(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => const TransactionListOut());
   });
 
   testWidgets('sheet opens with filter bar inside', (tester) async {
-    await tester.pumpWidget(ProviderScope(
-      overrides: [expensesRepositoryProvider.overrideWithValue(repo)],
-      child: MaterialApp(
-        theme: ThemeData(extensions: [HoomiColors.light]),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('en'),
-        home: Builder(
-          builder: (ctx) => Consumer(
-            builder: (context, ref, _) => ElevatedButton(
-              onPressed: () => showTransactionsFilterSheet(
-                ctx,
-                ref,
-                accounts: const [],
-                categories: const [],
-                tags: const [],
-                tagGroups: const [],
-                referenceLoading: false,
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [expensesRepositoryProvider.overrideWithValue(repo)],
+        child: MaterialApp(
+          theme: ThemeData(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
+          home: Builder(
+            builder: (ctx) => Consumer(
+              builder: (context, ref, _) => ElevatedButton(
+                onPressed: () => showTransactionsFilterSheet(
+                  ctx,
+                  ref,
+                  accounts: const [],
+                  categories: const [],
+                  tags: const [],
+                  tagGroups: const [],
+                  referenceLoading: false,
+                ),
+                child: const Text('open'),
               ),
-              child: const Text('open'),
             ),
           ),
         ),
       ),
-    ));
+    );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(find.byType(TransactionFilterBar), findsOneWidget);

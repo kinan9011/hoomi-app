@@ -1006,4 +1006,12 @@ class CachedExpensesRepository implements ExpensesRepository {
     CancelToken? cancelToken,
   }) =>
       _inner.fetchFundingEvents(id, cancelToken: cancelToken);
+
+  @override
+  Future<void> setTemplateTags(
+    String id,
+    AssignTagsRequest request, {
+    CancelToken? cancelToken,
+  }) =>
+      _inner.setTemplateTags(id, request, cancelToken: cancelToken);
 }
