@@ -20,7 +20,7 @@ Widget _wrap(Widget child, {List<Override> overrides = const []}) {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.buildTheme(
-        state: const AppearanceState(),
+        state: AppearanceState(),
         brightness: Brightness.light,
       ),
       home: Scaffold(body: child),

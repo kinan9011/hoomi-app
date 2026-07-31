@@ -18,19 +18,19 @@ void main() {
   });
 
   test('default state has no custom accent hex', () {
-    const state = AppearanceState();
+    final state = AppearanceState();
     expect(state.customAccentHex, isNull);
     expect(state.hasCustomAccent, isFalse);
   });
 
   test('copyWith stores custom accent hex', () {
-    const state = AppearanceState(customAccentHex: '#1E88E5');
+    final state = AppearanceState(customAccentHex: '#1E88E5');
     expect(state.customAccentHex, '#1E88E5');
     expect(state.hasCustomAccent, isTrue);
   });
 
   test('clearCustomAccentHex removes the override', () {
-    const state = AppearanceState(customAccentHex: '#1E88E5');
+    final state = AppearanceState(customAccentHex: '#1E88E5');
     final cleared = state.copyWith(clearCustomAccentHex: true);
     expect(cleared.customAccentHex, isNull);
     expect(cleared.hasCustomAccent, isFalse);
@@ -38,11 +38,11 @@ void main() {
 
   test('buildTheme falls back to palette when no custom hex', () {
     final light = AppTheme.buildTheme(
-      state: const AppearanceState(accentPalette: HoomiAccentPalette.forest),
+      state: AppearanceState(accentPalette: HoomiAccentPalette.forest),
       brightness: Brightness.light,
     );
     final dark = AppTheme.buildTheme(
-      state: const AppearanceState(accentPalette: HoomiAccentPalette.forest),
+      state: AppearanceState(accentPalette: HoomiAccentPalette.forest),
       brightness: Brightness.dark,
     );
     // Surface tone flips between modes even when the accent hue is the same.
@@ -55,14 +55,14 @@ void main() {
   test('buildTheme seeds custom hex into both light and dark palettes', () {
     const hex = '#E91E63';
     final light = AppTheme.buildTheme(
-      state: const AppearanceState(
+      state: AppearanceState(
         accentPalette: HoomiAccentPalette.terracotta,
         customAccentHex: hex,
       ),
       brightness: Brightness.light,
     );
     final dark = AppTheme.buildTheme(
-      state: const AppearanceState(
+      state: AppearanceState(
         accentPalette: HoomiAccentPalette.terracotta,
         customAccentHex: hex,
       ),

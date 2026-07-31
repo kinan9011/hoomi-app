@@ -39,7 +39,7 @@ void main() {
   setUp(() => disableGoogleFontsInTests());
 
   testWidgets('flat style does not paint the notched arch', (tester) async {
-    const state = AppearanceState(bottomBarStyle: HoomiBottomBarStyle.flat);
+    final state = AppearanceState(bottomBarStyle: HoomiBottomBarStyle.flat);
     final theme = AppTheme.buildTheme(
       state: state,
       brightness: Brightness.light,
@@ -75,7 +75,7 @@ void main() {
   testWidgets(
     'liquidGlass style wraps the bar and the active tab in LiquidGlassLens',
     (tester) async {
-      const state = AppearanceState(
+      final state = AppearanceState(
         bottomBarStyle: HoomiBottomBarStyle.liquidGlass,
       );
       final theme = AppTheme.buildTheme(

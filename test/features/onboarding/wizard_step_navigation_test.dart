@@ -25,7 +25,7 @@ class _StubRepo extends PreferencesRepository {
 Widget _wrap(Widget child) {
   return MaterialApp(
     theme: AppTheme.buildTheme(
-      state: const AppearanceState(),
+      state: AppearanceState(),
       brightness: Brightness.light,
     ),
     localizationsDelegates: AppLocalizations.localizationsDelegates,

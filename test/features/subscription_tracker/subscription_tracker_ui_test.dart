@@ -17,7 +17,7 @@ Widget _host(
   return MaterialApp(
     locale: locale,
     theme: AppTheme.buildTheme(
-      state: const AppearanceState(),
+      state: AppearanceState(),
       brightness: Brightness.light,
     ),
     localizationsDelegates: AppLocalizations.localizationsDelegates,

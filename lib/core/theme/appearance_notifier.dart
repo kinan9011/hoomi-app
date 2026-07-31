@@ -21,17 +21,29 @@ final appPreferencesStoreProvider = Provider<ServerPreferencesStore>((ref) {
   }
 });
 
+/// Resolves [Env.defaultBottomBarStyle] once at class-load time so the
+/// default constructor value stays in sync with env config. Const-evaluated
+/// via switch over the env string literal — required because [AppearanceState]
+/// keeps its `const` constructor.
+HoomiBottomBarStyle _resolveDefaultBottomBarStyle() {
+  const name = Env.defaultBottomBarStyle;
+  for (final value in HoomiBottomBarStyle.values) {
+    if (value.name == name) return value;
+  }
+  return HoomiBottomBarStyle.notched;
+}
+
 /// Immutable value class holding all appearance preferences.
 @immutable
 class AppearanceState {
-  const AppearanceState({
+  AppearanceState({
     this.accentPalette = HoomiAccentPalette.terracotta,
     this.density = HoomiDensity.comfortable,
     this.cardStyle = HoomiCardStyle.elevated,
-    this.bottomBarStyle = HoomiBottomBarStyle.notched,
+    HoomiBottomBarStyle? bottomBarStyle,
     this.themeMode = ThemeMode.system,
     this.customAccentHex,
-  });
+  }) : bottomBarStyle = bottomBarStyle ?? _resolveDefaultBottomBarStyle();
 
   final HoomiAccentPalette accentPalette;
   final HoomiDensity density;
@@ -71,7 +83,7 @@ class AppearanceState {
 /// Mirrors the ThemeModeNotifier pattern but manages 4 fields.
 /// Default state is [AppearanceState()] which falls back to safe defaults.
 class AppearanceNotifier extends StateNotifier<AppearanceState> {
-  AppearanceNotifier(this._prefs) : super(const AppearanceState());
+  AppearanceNotifier(this._prefs) : super(AppearanceState());
 
   final ServerPreferencesStore _prefs;
 

@@ -31,8 +31,9 @@ class HoomiBottomBar extends StatelessWidget {
   final AppLocalizations l10n;
   final HoomiBottomBarStyle style;
 
-  /// Internal: when true, the active tab item is wrapped in a per-item
-  /// glass lens. Used only by the `liquidGlass` style; defaults to false.
+  /// Internal — only used by `HoomiBottomBar`. Do not pass from application
+  /// code. When true, the active tab item is wrapped in a per-item glass lens
+  /// (used by the `liquidGlass` style).
   final bool wrapActiveTabInGlass;
 
   @override
@@ -80,45 +81,44 @@ class HoomiBottomBar extends StatelessWidget {
               ),
             ),
           ),
-          Positioned(
-            top: -2,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Semantics(
-                button: true,
-                label: 'Scan QR Code',
-                child: GestureDetector(
-                  onTap: () => context.push(Routes.scan_),
-                  child: Container(
-                    width: _NotchedShell._buttonSize,
-                    height: _NotchedShell._buttonSize,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [hoomiColors.accent, hoomiColors.accentDeep],
-                      ),
-                      border: Border.all(color: hoomiColors.bg, width: 3),
-                      boxShadow: [
-                        BoxShadow(
-                          color: hoomiColors.accent.withValues(alpha: 0.5),
-                          blurRadius: 18,
-                        ),
-                      ],
-                    ),
-                    child: Icon(
-                      Icons.qr_code_scanner_outlined,
-                      color: hoomiColors.accentInk,
-                      size: 24,
-                    ),
-                  ),
-                ),
+          Positioned(top: -2, left: 0, right: 0, child: _buildScannerFab(context)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildScannerFab(BuildContext context) {
+    return Center(
+      child: Semantics(
+        button: true,
+        label: 'Scan QR Code',
+        child: GestureDetector(
+          onTap: () => context.push(Routes.scan_),
+          child: Container(
+            width: _NotchedShell._buttonSize,
+            height: _NotchedShell._buttonSize,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [hoomiColors.accent, hoomiColors.accentDeep],
               ),
+              border: Border.all(color: hoomiColors.bg, width: 3),
+              boxShadow: [
+                BoxShadow(
+                  color: hoomiColors.accent.withValues(alpha: 0.5),
+                  blurRadius: 18,
+                ),
+              ],
+            ),
+            child: Icon(
+              Icons.qr_code_scanner_outlined,
+              color: hoomiColors.accentInk,
+              size: 24,
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -199,13 +199,31 @@ class HoomiBottomBar extends StatelessWidget {
   }
 
   Widget _buildLiquidGlass(BuildContext context) {
-    return _wrapBarInGlass(
-      child: _NotchedShell(
-        selectedIndex: selectedIndex,
-        onBranchSelected: onBranchSelected,
-        hoomiColors: hoomiColors,
-        l10n: l10n,
-        wrapActiveTabInGlass: true,
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
+
+    return SizedBox(
+      height: _NotchedShell._barHeight + bottomPadding,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          _wrapBarInGlass(
+            child: _NotchedShell(
+              selectedIndex: selectedIndex,
+              onBranchSelected: onBranchSelected,
+              hoomiColors: hoomiColors,
+              l10n: l10n,
+              wrapActiveTabInGlass: true,
+              filled: false,
+              includeScannerFab: false,
+            ),
+          ),
+          Positioned(
+            top: -2,
+            left: 0,
+            right: 0,
+            child: _buildScannerFab(context),
+          ),
+        ],
       ),
     );
   }
@@ -257,11 +275,21 @@ class _NotchedShell extends HoomiBottomBar {
     required super.hoomiColors,
     required super.l10n,
     super.wrapActiveTabInGlass,
+    this.filled = true,
+    this.includeScannerFab = true,
   }) : super(style: HoomiBottomBarStyle.notched);
 
   static const double _barHeight = 68.0;
   static const double _buttonSize = 50.0;
   static const double _archWidth = 80.0;
+
+  /// When false, the bar shape is rendered without an opaque fill so a glass
+  /// lens wrap can show through. Used by [HoomiBottomBarStyle.liquidGlass].
+  final bool filled;
+
+  /// When false, the scanner FAB is omitted from the shell so callers can
+  /// position it as a sibling outside an enclosing glass lens.
+  final bool includeScannerFab;
 
   @override
   Widget build(BuildContext context) {
@@ -282,76 +310,45 @@ class _NotchedShell extends HoomiBottomBar {
       }
     }
 
+    final children = <Widget>[
+      Positioned.fill(
+        child: CustomPaint(
+          painter: _HoomiBarPainter(
+            barColor: hoomiColors.bgRaised,
+            borderColor: hoomiColors.hairlineSoft,
+            filled: filled,
+          ),
+        ),
+      ),
+      Positioned(
+        left: 0,
+        right: 0,
+        top: 0,
+        bottom: bottomPadding,
+        child: Material(
+          type: MaterialType.transparency,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ...leftTabs,
+              _buildArchSpacer(context),
+              ...rightTabs,
+            ],
+          ),
+        ),
+      ),
+      if (includeScannerFab)
+        Positioned(
+          top: -2,
+          left: 0,
+          right: 0,
+          child: _buildScannerFab(context),
+        ),
+    ];
+
     return SizedBox(
       height: _barHeight + bottomPadding,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned.fill(
-            child: CustomPaint(
-              painter: _HoomiBarPainter(
-                barColor: hoomiColors.bgRaised,
-                borderColor: hoomiColors.hairlineSoft,
-              ),
-            ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            bottom: bottomPadding,
-            child: Material(
-              type: MaterialType.transparency,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ...leftTabs,
-                  _buildArchSpacer(context),
-                  ...rightTabs,
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            top: -2,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Semantics(
-                button: true,
-                label: 'Scan QR Code', // You can localize this string if needed
-                child: GestureDetector(
-                  onTap: () => context.push(Routes.scan_),
-                  child: Container(
-                    width: _buttonSize,
-                    height: _buttonSize,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [hoomiColors.accent, hoomiColors.accentDeep],
-                      ),
-                      border: Border.all(color: hoomiColors.bg, width: 3),
-                      boxShadow: [
-                        BoxShadow(
-                          color: hoomiColors.accent.withValues(alpha: 0.5),
-                          blurRadius: 18,
-                        ),
-                      ],
-                    ),
-                    child: Icon(
-                      Icons.qr_code_scanner_outlined,
-                      color: hoomiColors.accentInk,
-                      size: 24,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      child: Stack(clipBehavior: Clip.none, children: children),
     );
   }
 
@@ -375,15 +372,19 @@ class _NotchedShell extends HoomiBottomBar {
 }
 
 class _HoomiBarPainter extends CustomPainter {
-  _HoomiBarPainter({required this.barColor, required this.borderColor})
-    : _fillPaint = Paint()..color = barColor,
-      _borderPaint = Paint()
-        ..color = borderColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.5;
+  _HoomiBarPainter({
+    required this.barColor,
+    required this.borderColor,
+    this.filled = true,
+  }) : _fillPaint = Paint()..color = barColor,
+       _borderPaint = Paint()
+         ..color = borderColor
+         ..style = PaintingStyle.stroke
+         ..strokeWidth = 0.5;
 
   final Color barColor;
   final Color borderColor;
+  final bool filled;
 
   // Cache Paint objects to avoid garbage collection overhead in the paint cycle
   final Paint _fillPaint;
@@ -398,7 +399,7 @@ class _HoomiBarPainter extends CustomPainter {
     const hw = _archHalfWidth;
     const depth = _archDepth;
 
-    final fillPath = Path()
+    final shapePath = Path()
       ..moveTo(0, 0)
       ..lineTo(cx - hw, 0)
       ..cubicTo(cx - hw + 16, 0, cx - 4, depth, cx, depth)
@@ -408,7 +409,7 @@ class _HoomiBarPainter extends CustomPainter {
       ..lineTo(0, size.height)
       ..close();
 
-    canvas.drawPath(fillPath, _fillPaint);
+    if (filled) canvas.drawPath(shapePath, _fillPaint);
 
     final borderPath = Path()
       ..moveTo(0, 0)
@@ -422,5 +423,7 @@ class _HoomiBarPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_HoomiBarPainter old) =>
-      old.barColor != barColor || old.borderColor != borderColor;
+      old.barColor != barColor ||
+      old.borderColor != borderColor ||
+      old.filled != filled;
 }

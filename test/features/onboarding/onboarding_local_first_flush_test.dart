@@ -35,7 +35,7 @@ class _RecordingRepo implements PreferencesRepository {
 
 Widget _wrap(Widget child) => MaterialApp(
   theme: AppTheme.buildTheme(
-    state: const AppearanceState(),
+    state: AppearanceState(),
     brightness: Brightness.light,
   ),
   localizationsDelegates: AppLocalizations.localizationsDelegates,
