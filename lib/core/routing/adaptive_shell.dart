@@ -10,11 +10,13 @@ import '../../features/notifications/controllers/notifications_controller.dart';
 import '../../features/printing/data/printing_spool_event_listener.dart';
 import '../../features/search/ui/global_search_overlay.dart';
 import '../../features/shell/widgets/collection_switcher.dart';
+import '../../features/shell/widgets/hoomi_bottom_bar.dart';
 import '../../features/shell/widgets/keyboard_shortcuts_dialog.dart';
 import '../../features/shell/widgets/notification_bell.dart';
 import '../../features/shell/widgets/quick_create_fab.dart';
 import '../../l10n/app_localizations.dart';
 import '../offline/sync_engine_provider.dart';
+import '../theme/appearance_notifier.dart';
 import '../theme/breakpoints.dart';
 import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_spacing.dart';
@@ -158,11 +160,12 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
           ],
         ),
         bottomNavigationBar: isOnPrimaryDestination
-            ? _NotchedBottomBar(
+            ? HoomiBottomBar(
                 selectedIndex: widget.navigationShell.currentIndex,
                 onBranchSelected: _goToBranch,
                 hoomiColors: hoomiColors,
                 l10n: l10n,
+                style: ref.watch(appearanceNotifierProvider).bottomBarStyle,
               )
             : null,
       ),
@@ -522,222 +525,4 @@ class _OpenSearchIntent extends Intent {
 
 class _ShowShortcutsIntent extends Intent {
   const _ShowShortcutsIntent();
-}
-
-class _NotchedBottomBar extends StatelessWidget {
-  const _NotchedBottomBar({
-    required this.selectedIndex,
-    required this.onBranchSelected,
-    required this.hoomiColors,
-    required this.l10n,
-  });
-
-  final int selectedIndex;
-  final ValueChanged<int> onBranchSelected;
-  final HoomiColors hoomiColors;
-  final AppLocalizations l10n;
-
-  static const double _barHeight = 68.0;
-  static const double _buttonSize = 50.0;
-  static const double _archWidth = 80.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final bottomPadding = MediaQuery.paddingOf(context).bottom;
-    final colorScheme = Theme.of(context).colorScheme;
-
-    // Dynamically split tabs to prevent RangeErrors if bottomNavDestinations changes
-    final half = bottomNavDestinations.length ~/ 2;
-    final leftTabs = <Widget>[];
-    final rightTabs = <Widget>[];
-
-    for (int i = 0; i < bottomNavDestinations.length; i++) {
-      final tabWidget = _buildTab(context, i, colorScheme);
-      if (i < half) {
-        leftTabs.add(tabWidget);
-      } else {
-        rightTabs.add(tabWidget);
-      }
-    }
-
-    return SizedBox(
-      height: _barHeight + bottomPadding,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned.fill(
-            child: CustomPaint(
-              painter: _NotchedBarPainter(
-                barColor: hoomiColors.bgRaised,
-                borderColor: hoomiColors.hairlineSoft,
-              ),
-            ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            bottom: bottomPadding,
-            child: Material(
-              type: MaterialType.transparency,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ...leftTabs,
-                  _buildArchSpacer(context),
-                  ...rightTabs,
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            top: -2,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Semantics(
-                button: true,
-                label: 'Scan QR Code', // You can localize this string if needed
-                child: GestureDetector(
-                  onTap: () => context.push(Routes.scan_),
-                  child: Container(
-                    width: _buttonSize,
-                    height: _buttonSize,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [hoomiColors.accent, hoomiColors.accentDeep],
-                      ),
-                      border: Border.all(color: hoomiColors.bg, width: 3),
-                      boxShadow: [
-                        BoxShadow(
-                          color: hoomiColors.accent.withValues(alpha: 0.5),
-                          blurRadius: 18,
-                        ),
-                      ],
-                    ),
-                    child: Icon(
-                      Icons.qr_code_scanner_outlined,
-                      color: hoomiColors.accentInk,
-                      size: 24,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTab(BuildContext context, int index, ColorScheme colorScheme) {
-    final dest = bottomNavDestinations[index];
-    final isSelected = selectedIndex == index;
-    final color = isSelected
-        ? hoomiColors.accent
-        : colorScheme.onSurfaceVariant;
-
-    return Expanded(
-      child: Semantics(
-        selected: isSelected,
-        label: dest.label(l10n),
-        child: InkWell(
-          onTap: () => onBranchSelected(index),
-          // Keeps ink splash strictly inside the bounds of the tab
-          customBorder: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                child: Icon(dest.icon, color: color, size: 24),
-              ),
-              const SizedBox(height: 2),
-              AnimatedDefaultTextStyle(
-                duration: const Duration(milliseconds: 200),
-                style: Theme.of(
-                  context,
-                ).textTheme.labelSmall!.copyWith(color: color),
-                child: Text(dest.label(l10n), overflow: TextOverflow.ellipsis),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildArchSpacer(BuildContext context) {
-    return SizedBox(
-      width: _archWidth,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Text(
-            'Scan', // You can localize this string if needed
-            style: Theme.of(
-              context,
-            ).textTheme.labelSmall?.copyWith(color: hoomiColors.accent),
-          ),
-          const SizedBox(height: 8),
-        ],
-      ),
-    );
-  }
-}
-
-class _NotchedBarPainter extends CustomPainter {
-  _NotchedBarPainter({required this.barColor, required this.borderColor})
-    : _fillPaint = Paint()..color = barColor,
-      _borderPaint = Paint()
-        ..color = borderColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.5;
-
-  final Color barColor;
-  final Color borderColor;
-
-  // Cache Paint objects to avoid garbage collection overhead in the paint cycle
-  final Paint _fillPaint;
-  final Paint _borderPaint;
-
-  static const double _archHalfWidth = 40.0;
-  static const double _archDepth = 30.0;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    const hw = _archHalfWidth;
-    const depth = _archDepth;
-
-    final fillPath = Path()
-      ..moveTo(0, 0)
-      ..lineTo(cx - hw, 0)
-      ..cubicTo(cx - hw + 16, 0, cx - 4, depth, cx, depth)
-      ..cubicTo(cx + 4, depth, cx + hw - 16, 0, cx + hw, 0)
-      ..lineTo(size.width, 0)
-      ..lineTo(size.width, size.height)
-      ..lineTo(0, size.height)
-      ..close();
-
-    canvas.drawPath(fillPath, _fillPaint);
-
-    final borderPath = Path()
-      ..moveTo(0, 0)
-      ..lineTo(cx - hw, 0)
-      ..cubicTo(cx - hw + 16, 0, cx - 4, depth, cx, depth)
-      ..cubicTo(cx + 4, depth, cx + hw - 16, 0, cx + hw, 0)
-      ..lineTo(size.width, 0);
-
-    canvas.drawPath(borderPath, _borderPaint);
-  }
-
-  @override
-  bool shouldRepaint(_NotchedBarPainter old) =>
-      old.barColor != barColor || old.borderColor != borderColor;
 }
