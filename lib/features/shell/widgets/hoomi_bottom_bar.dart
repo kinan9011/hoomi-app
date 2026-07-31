@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 
 import '../../../core/routing/bottom_nav_destinations.dart';
 import '../../../core/routing/app_router.dart' show Routes;
@@ -21,6 +22,7 @@ class HoomiBottomBar extends StatelessWidget {
     required this.hoomiColors,
     required this.l10n,
     required this.style,
+    this.wrapActiveTabInGlass = false,
   });
 
   final int selectedIndex;
@@ -28,6 +30,10 @@ class HoomiBottomBar extends StatelessWidget {
   final HoomiColors hoomiColors;
   final AppLocalizations l10n;
   final HoomiBottomBarStyle style;
+
+  /// Internal: when true, the active tab item is wrapped in a per-item
+  /// glass lens. Used only by the `liquidGlass` style; defaults to false.
+  final bool wrapActiveTabInGlass;
 
   @override
   Widget build(BuildContext context) {
@@ -124,40 +130,118 @@ class HoomiBottomBar extends StatelessWidget {
         ? hoomiColors.accent
         : colorScheme.onSurfaceVariant;
 
-    return Expanded(
-      child: Semantics(
-        selected: isSelected,
-        label: dest.label(l10n),
-        child: InkWell(
-          onTap: () => onBranchSelected(index),
-          customBorder: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                child: Icon(dest.icon, color: color, size: 24),
-              ),
-              const SizedBox(height: 2),
-              AnimatedDefaultTextStyle(
-                duration: const Duration(milliseconds: 200),
-                style: Theme.of(
-                  context,
-                ).textTheme.labelSmall!.copyWith(color: color),
-                child: Text(dest.label(l10n), overflow: TextOverflow.ellipsis),
-              ),
-            ],
-          ),
+    final content = Semantics(
+      selected: isSelected,
+      label: dest.label(l10n),
+      child: InkWell(
+        onTap: () => onBranchSelected(index),
+        customBorder: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              child: Icon(dest.icon, color: color, size: 24),
+            ),
+            const SizedBox(height: 2),
+            AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 200),
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall!.copyWith(color: color),
+              child: Text(dest.label(l10n), overflow: TextOverflow.ellipsis),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    final tab = wrapActiveTabInGlass && isSelected
+        ? LiquidGlassLens(
+            style: LiquidGlassStyle(
+              shape: LiquidGlassShape.continuousRoundedRectangle(
+                cornerRadius: 50.0,
+                clipQuality: LiquidGlassClipQuality.roundedRectangle,
+                borderColor: null,
+                borderType: const OpticalBorder(),
+                borderWidth: 1.0,
+                lightColor: const Color(0xB2FFFFFF),
+                lightDirection: 0.0,
+                lightIntensity: 1.0,
+                lightMode: LiquidGlassLightMode.edge,
+              ),
+              appearance: const LiquidGlassAppearance(
+                color: Colors.transparent,
+                blur: LiquidGlassBlur(),
+                enableInnerRadiusTransparent: false,
+                saturation: 1.0,
+              ),
+              refraction: const LiquidGlassRefraction(
+                distortion: 0.25,
+                chromaticAberration: 0.003,
+                diagonalFlip: 0,
+                distortionWidth: 30,
+                magnification: 1,
+                refractionMode: LiquidGlassRefractionMode.shapeRefraction,
+                refractionType: null,
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: content,
+            ),
+          )
+        : content;
+
+    return Expanded(child: tab);
+  }
+
+  Widget _buildLiquidGlass(BuildContext context) {
+    return _wrapBarInGlass(
+      child: _NotchedShell(
+        selectedIndex: selectedIndex,
+        onBranchSelected: onBranchSelected,
+        hoomiColors: hoomiColors,
+        l10n: l10n,
+        wrapActiveTabInGlass: true,
       ),
     );
   }
 
-  Widget _buildLiquidGlass(BuildContext context) {
-    // ponytail: defer to notched until Task 6 wraps the shell in a lens.
-    return _buildNotched(context);
+  Widget _wrapBarInGlass({required Widget child}) {
+    return LiquidGlassLens(
+      style: LiquidGlassStyle(
+        shape: LiquidGlassShape.continuousRoundedRectangle(
+          cornerRadius: 50.0,
+          clipQuality: LiquidGlassClipQuality.roundedRectangle,
+          borderColor: null,
+          borderType: const ClassicBorder(),
+          borderWidth: 1.0,
+          lightColor: const Color(0xB2FFFFFF),
+          lightDirection: 0.0,
+          lightIntensity: 1.0,
+          lightMode: LiquidGlassLightMode.edge,
+        ),
+        appearance: const LiquidGlassAppearance(
+          color: Colors.transparent,
+          blur: LiquidGlassBlur(sigmaX: 4, sigmaY: 4),
+          enableInnerRadiusTransparent: false,
+          saturation: 1.0,
+        ),
+        refraction: const LiquidGlassRefraction(
+          distortion: 0.25,
+          chromaticAberration: 0.003,
+          diagonalFlip: 0,
+          distortionWidth: 30,
+          magnification: 1,
+          refractionMode: LiquidGlassRefractionMode.shapeRefraction,
+          refractionType: null,
+        ),
+      ),
+      child: child,
+    );
   }
 }
 
@@ -172,6 +256,7 @@ class _NotchedShell extends HoomiBottomBar {
     required super.onBranchSelected,
     required super.hoomiColors,
     required super.l10n,
+    super.wrapActiveTabInGlass,
   }) : super(style: HoomiBottomBarStyle.notched);
 
   static const double _barHeight = 68.0;
