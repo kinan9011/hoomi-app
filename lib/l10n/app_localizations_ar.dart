@@ -571,6 +571,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearanceCardStyle => 'نمط البطاقة';
 
   @override
+  String get appearanceBottomBarStyle => 'نمط الشريط السفلي';
+
+  @override
+  String get appearanceBottomBarNotched => 'مُقطّب';
+
+  @override
+  String get appearanceBottomBarFlat => 'مسطّح';
+
+  @override
+  String get appearanceBottomBarLiquidGlass => 'زجاج سائل';
+
+  @override
   String get appearanceCustomAccentDefault => 'Default palette';
 
   @override

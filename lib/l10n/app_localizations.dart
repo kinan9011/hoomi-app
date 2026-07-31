@@ -1186,6 +1186,30 @@ abstract class AppLocalizations {
   /// **'Card Style'**
   String get appearanceCardStyle;
 
+  /// No description provided for @appearanceBottomBarStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom Bar Style'**
+  String get appearanceBottomBarStyle;
+
+  /// No description provided for @appearanceBottomBarNotched.
+  ///
+  /// In en, this message translates to:
+  /// **'Notched'**
+  String get appearanceBottomBarNotched;
+
+  /// No description provided for @appearanceBottomBarFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat'**
+  String get appearanceBottomBarFlat;
+
+  /// No description provided for @appearanceBottomBarLiquidGlass.
+  ///
+  /// In en, this message translates to:
+  /// **'Liquid Glass'**
+  String get appearanceBottomBarLiquidGlass;
+
   /// No description provided for @appearanceCustomAccentDefault.
   ///
   /// In en, this message translates to:

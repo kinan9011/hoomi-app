@@ -126,6 +126,41 @@ class AppearanceScreen extends ConsumerWidget {
               ),
             ],
           ),
+
+          // ── Bottom Bar Style ──────────────────────────────────────
+          sectionHeader(l10n.appearanceBottomBarStyle),
+          SettingsCard(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<HoomiBottomBarStyle>(
+                    segments: [
+                      ButtonSegment(
+                        value: HoomiBottomBarStyle.notched,
+                        label: Text(l10n.appearanceBottomBarNotched),
+                      ),
+                      ButtonSegment(
+                        value: HoomiBottomBarStyle.flat,
+                        label: Text(l10n.appearanceBottomBarFlat),
+                      ),
+                      ButtonSegment(
+                        value: HoomiBottomBarStyle.liquidGlass,
+                        label: Text(l10n.appearanceBottomBarLiquidGlass),
+                      ),
+                    ],
+                    selected: {
+                      ref.watch(appearanceNotifierProvider).bottomBarStyle,
+                    },
+                    onSelectionChanged: (s) => ref
+                        .read(appearanceNotifierProvider.notifier)
+                        .setBottomBarStyle(s.first),
+                  ),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: HoomiSpacing.xl),
         ],
       ),

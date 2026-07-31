@@ -572,6 +572,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceCardStyle => 'Card Style';
 
   @override
+  String get appearanceBottomBarStyle => 'Bottom Bar Style';
+
+  @override
+  String get appearanceBottomBarNotched => 'Notched';
+
+  @override
+  String get appearanceBottomBarFlat => 'Flat';
+
+  @override
+  String get appearanceBottomBarLiquidGlass => 'Liquid Glass';
+
+  @override
   String get appearanceCustomAccentDefault => 'Default palette';
 
   @override
