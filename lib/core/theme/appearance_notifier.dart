@@ -28,6 +28,7 @@ class AppearanceState {
     this.accentPalette = HoomiAccentPalette.terracotta,
     this.density = HoomiDensity.comfortable,
     this.cardStyle = HoomiCardStyle.elevated,
+    this.bottomBarStyle = HoomiBottomBarStyle.notched,
     this.themeMode = ThemeMode.system,
     this.customAccentHex,
   });
@@ -35,6 +36,7 @@ class AppearanceState {
   final HoomiAccentPalette accentPalette;
   final HoomiDensity density;
   final HoomiCardStyle cardStyle;
+  final HoomiBottomBarStyle bottomBarStyle;
   final ThemeMode themeMode;
 
   /// User-selected opaque `#RRGGBB` accent override. When non-null this is
@@ -49,6 +51,7 @@ class AppearanceState {
     HoomiAccentPalette? accentPalette,
     HoomiDensity? density,
     HoomiCardStyle? cardStyle,
+    HoomiBottomBarStyle? bottomBarStyle,
     ThemeMode? themeMode,
     String? customAccentHex,
     bool clearCustomAccentHex = false,
@@ -56,6 +59,7 @@ class AppearanceState {
     accentPalette: accentPalette ?? this.accentPalette,
     density: density ?? this.density,
     cardStyle: cardStyle ?? this.cardStyle,
+    bottomBarStyle: bottomBarStyle ?? this.bottomBarStyle,
     themeMode: themeMode ?? this.themeMode,
     customAccentHex: clearCustomAccentHex
         ? null
@@ -78,12 +82,14 @@ class AppearanceNotifier extends StateNotifier<AppearanceState> {
       final palette = await _prefs.getString(Env.keyAccentPalette);
       final density = await _prefs.getString(Env.keyDensity);
       final cardStyle = await _prefs.getString(Env.keyCardStyle);
+      final bottomBarStyle = await _prefs.getString(Env.keyBottomBarStyle);
       final themeMode = await _prefs.getString(Env.keyThemeMode);
       final customHex = await _prefs.getString(Env.keyCustomAccentHex);
       state = AppearanceState(
         accentPalette: _parsePalette(palette),
         density: _parseDensity(density),
         cardStyle: _parseCardStyle(cardStyle),
+        bottomBarStyle: _parseBottomBarStyle(bottomBarStyle),
         themeMode: _parseThemeMode(themeMode),
         customAccentHex: customHex,
       );
@@ -123,6 +129,12 @@ class AppearanceNotifier extends StateNotifier<AppearanceState> {
     state = state.copyWith(cardStyle: s);
   }
 
+  /// Persists the bottom bar style selection and updates state immediately.
+  Future<void> setBottomBarStyle(HoomiBottomBarStyle s) async {
+    await _prefs.setString(Env.keyBottomBarStyle, s.name);
+    state = state.copyWith(bottomBarStyle: s);
+  }
+
   /// Persists the theme mode selection and updates state immediately.
   Future<void> setThemeMode(ThemeMode m) async {
     await _prefs.setString(Env.keyThemeMode, _serializeThemeMode(m));
@@ -144,6 +156,17 @@ class AppearanceNotifier extends StateNotifier<AppearanceState> {
     (e) => e.name == v,
     orElse: () => HoomiCardStyle.elevated,
   );
+
+  HoomiBottomBarStyle _parseBottomBarStyle(String? v) {
+    HoomiBottomBarStyle fromName(String? name) =>
+        HoomiBottomBarStyle.values.firstWhere(
+          (e) => e.name == name,
+          orElse: () => HoomiBottomBarStyle.notched,
+        );
+    final parsed = fromName(v);
+    if (parsed.name == v) return parsed;
+    return fromName(Env.defaultBottomBarStyle);
+  }
 
   ThemeMode _parseThemeMode(String? v) => switch (v) {
     'light' => ThemeMode.light,
