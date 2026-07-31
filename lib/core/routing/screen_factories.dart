@@ -386,7 +386,7 @@ final Map<String, ScreenFactory> screenFactories = {
   },
 
   'expensesExplorers': (c, s) => const ExpensesExplorersScreen(),
-  'expensesExplorerCreate': (c, s) => const ExpensesExplorerFormScreen(),
+  'expensesExplorerCreate': (c, s) => const ExpensesExplorerFormScreen(showAppBar: true),
   'expensesExplorerEdit': (c, s) =>
       ExpensesExplorerFormScreen(explorerId: s.pathParameters['explorerId']!),
   'expensesExplorerResults': (c, s) => ExpensesExplorerResultsScreen(

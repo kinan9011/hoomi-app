@@ -5103,10 +5103,10 @@ mixin _$TemplateCreate {
   TransactionType get transactionType => throw _privateConstructorUsedError;
   @JsonKey(name: 'accountId')
   String? get accountId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'categoryId', includeIfNull: false)
+  @JsonKey(name: 'categoryId')
   String? get categoryId => throw _privateConstructorUsedError;
   String get amount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountId')
   String? get relatedAccountId => throw _privateConstructorUsedError;
   @JsonKey(name: 'relatedAccountAmount')
   String get relatedAccountAmount => throw _privateConstructorUsedError;
@@ -5158,10 +5158,9 @@ abstract class $TemplateCreateCopyWith<$Res> {
     String templateType,
     TransactionType transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String amount,
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
     String comment,
     ScheduleType scheduleType,
@@ -5328,10 +5327,9 @@ abstract class _$$TemplateCreateImplCopyWith<$Res>
     String templateType,
     TransactionType transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String amount,
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
     String comment,
     ScheduleType scheduleType,
@@ -5490,10 +5488,9 @@ class _$TemplateCreateImpl implements _TemplateCreate {
     this.templateType = 'scheduled',
     this.transactionType = TransactionType.expense,
     @JsonKey(name: 'accountId') this.accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) this.categoryId,
+    @JsonKey(name: 'categoryId') this.categoryId,
     this.amount = '0',
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    this.relatedAccountId,
+    @JsonKey(name: 'relatedAccountId') this.relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') this.relatedAccountAmount = '0',
     this.comment = '',
     required this.scheduleType,
@@ -5526,13 +5523,13 @@ class _$TemplateCreateImpl implements _TemplateCreate {
   @JsonKey(name: 'accountId')
   final String? accountId;
   @override
-  @JsonKey(name: 'categoryId', includeIfNull: false)
+  @JsonKey(name: 'categoryId')
   final String? categoryId;
   @override
   @JsonKey()
   final String amount;
   @override
-  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountId')
   final String? relatedAccountId;
   @override
   @JsonKey(name: 'relatedAccountAmount')
@@ -5685,10 +5682,9 @@ abstract class _TemplateCreate implements TemplateCreate {
     final String templateType,
     final TransactionType transactionType,
     @JsonKey(name: 'accountId') final String? accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) final String? categoryId,
+    @JsonKey(name: 'categoryId') final String? categoryId,
     final String amount,
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    final String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId') final String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') final String relatedAccountAmount,
     final String comment,
     required final ScheduleType scheduleType,
@@ -5720,12 +5716,12 @@ abstract class _TemplateCreate implements TemplateCreate {
   @JsonKey(name: 'accountId')
   String? get accountId;
   @override
-  @JsonKey(name: 'categoryId', includeIfNull: false)
+  @JsonKey(name: 'categoryId')
   String? get categoryId;
   @override
   String get amount;
   @override
-  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountId')
   String? get relatedAccountId;
   @override
   @JsonKey(name: 'relatedAccountAmount')
@@ -5788,12 +5784,12 @@ mixin _$TemplateUpdate {
   TransactionType? get transactionType => throw _privateConstructorUsedError;
   @JsonKey(name: 'accountId')
   String? get accountId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'categoryId', includeIfNull: false)
+  @JsonKey(name: 'categoryId')
   String? get categoryId => throw _privateConstructorUsedError;
   String? get amount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountId')
   String? get relatedAccountId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountAmount')
   String? get relatedAccountAmount => throw _privateConstructorUsedError;
   String? get comment => throw _privateConstructorUsedError;
   ScheduleType? get scheduleType => throw _privateConstructorUsedError;
@@ -5842,12 +5838,10 @@ abstract class $TemplateUpdateCopyWith<$Res> {
     String? name,
     TransactionType? transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String? amount,
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    String? relatedAccountId,
-    @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
-    String? relatedAccountAmount,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') String? relatedAccountAmount,
     String? comment,
     ScheduleType? scheduleType,
     int? scheduleInterval,
@@ -6007,12 +6001,10 @@ abstract class _$$TemplateUpdateImplCopyWith<$Res>
     String? name,
     TransactionType? transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String? amount,
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    String? relatedAccountId,
-    @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
-    String? relatedAccountAmount,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') String? relatedAccountAmount,
     String? comment,
     ScheduleType? scheduleType,
     int? scheduleInterval,
@@ -6164,12 +6156,10 @@ class _$TemplateUpdateImpl implements _TemplateUpdate {
     this.name,
     this.transactionType,
     @JsonKey(name: 'accountId') this.accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) this.categoryId,
+    @JsonKey(name: 'categoryId') this.categoryId,
     this.amount,
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    this.relatedAccountId,
-    @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
-    this.relatedAccountAmount,
+    @JsonKey(name: 'relatedAccountId') this.relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') this.relatedAccountAmount,
     this.comment,
     this.scheduleType,
     this.scheduleInterval,
@@ -6197,15 +6187,15 @@ class _$TemplateUpdateImpl implements _TemplateUpdate {
   @JsonKey(name: 'accountId')
   final String? accountId;
   @override
-  @JsonKey(name: 'categoryId', includeIfNull: false)
+  @JsonKey(name: 'categoryId')
   final String? categoryId;
   @override
   final String? amount;
   @override
-  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountId')
   final String? relatedAccountId;
   @override
-  @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountAmount')
   final String? relatedAccountAmount;
   @override
   final String? comment;
@@ -6350,12 +6340,10 @@ abstract class _TemplateUpdate implements TemplateUpdate {
     final String? name,
     final TransactionType? transactionType,
     @JsonKey(name: 'accountId') final String? accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) final String? categoryId,
+    @JsonKey(name: 'categoryId') final String? categoryId,
     final String? amount,
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    final String? relatedAccountId,
-    @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
-    final String? relatedAccountAmount,
+    @JsonKey(name: 'relatedAccountId') final String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') final String? relatedAccountAmount,
     final String? comment,
     final ScheduleType? scheduleType,
     final int? scheduleInterval,
@@ -6384,15 +6372,15 @@ abstract class _TemplateUpdate implements TemplateUpdate {
   @JsonKey(name: 'accountId')
   String? get accountId;
   @override
-  @JsonKey(name: 'categoryId', includeIfNull: false)
+  @JsonKey(name: 'categoryId')
   String? get categoryId;
   @override
   String? get amount;
   @override
-  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountId')
   String? get relatedAccountId;
   @override
-  @JsonKey(name: 'relatedAccountAmount', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountAmount')
   String? get relatedAccountAmount;
   @override
   String? get comment;
@@ -6456,10 +6444,10 @@ mixin _$TemplateOut {
   TransactionType get transactionType => throw _privateConstructorUsedError;
   @JsonKey(name: 'accountId')
   String? get accountId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'categoryId', includeIfNull: false)
+  @JsonKey(name: 'categoryId')
   String? get categoryId => throw _privateConstructorUsedError;
   String get amount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountId')
   String? get relatedAccountId => throw _privateConstructorUsedError;
   @JsonKey(name: 'relatedAccountAmount')
   String get relatedAccountAmount => throw _privateConstructorUsedError;
@@ -6521,10 +6509,9 @@ abstract class $TemplateOutCopyWith<$Res> {
     String name,
     TransactionType transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String amount,
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
     String comment,
     ScheduleType scheduleType,
@@ -6729,10 +6716,9 @@ abstract class _$$TemplateOutImplCopyWith<$Res>
     String name,
     TransactionType transactionType,
     @JsonKey(name: 'accountId') String? accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String amount,
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
     String comment,
     ScheduleType scheduleType,
@@ -6929,10 +6915,9 @@ class _$TemplateOutImpl implements _TemplateOut {
     required this.name,
     this.transactionType = TransactionType.expense,
     @JsonKey(name: 'accountId') this.accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) this.categoryId,
+    @JsonKey(name: 'categoryId') this.categoryId,
     this.amount = '0',
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    this.relatedAccountId,
+    @JsonKey(name: 'relatedAccountId') this.relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') this.relatedAccountAmount = '0',
     this.comment = '',
     required this.scheduleType,
@@ -6976,13 +6961,13 @@ class _$TemplateOutImpl implements _TemplateOut {
   @JsonKey(name: 'accountId')
   final String? accountId;
   @override
-  @JsonKey(name: 'categoryId', includeIfNull: false)
+  @JsonKey(name: 'categoryId')
   final String? categoryId;
   @override
   @JsonKey()
   final String amount;
   @override
-  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountId')
   final String? relatedAccountId;
   @override
   @JsonKey(name: 'relatedAccountAmount')
@@ -7167,10 +7152,9 @@ abstract class _TemplateOut implements TemplateOut {
     required final String name,
     final TransactionType transactionType,
     @JsonKey(name: 'accountId') final String? accountId,
-    @JsonKey(name: 'categoryId', includeIfNull: false) final String? categoryId,
+    @JsonKey(name: 'categoryId') final String? categoryId,
     final String amount,
-    @JsonKey(name: 'relatedAccountId', includeIfNull: false)
-    final String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountId') final String? relatedAccountId,
     @JsonKey(name: 'relatedAccountAmount') final String relatedAccountAmount,
     final String comment,
     required final ScheduleType scheduleType,
@@ -7212,12 +7196,12 @@ abstract class _TemplateOut implements TemplateOut {
   @JsonKey(name: 'accountId')
   String? get accountId;
   @override
-  @JsonKey(name: 'categoryId', includeIfNull: false)
+  @JsonKey(name: 'categoryId')
   String? get categoryId;
   @override
   String get amount;
   @override
-  @JsonKey(name: 'relatedAccountId', includeIfNull: false)
+  @JsonKey(name: 'relatedAccountId')
   String? get relatedAccountId;
   @override
   @JsonKey(name: 'relatedAccountAmount')

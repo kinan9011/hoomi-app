@@ -1195,6 +1195,7 @@ routes:
   - id: expensesExplorers
     path: /expenses/explorers
     module: expenses
+    parent: expensesRoot
     screen: ExpensesExplorersScreen
     show_in_drawer: false
     show_drawer: false
