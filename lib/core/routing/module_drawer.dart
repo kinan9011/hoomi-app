@@ -399,18 +399,32 @@ class _FooterTile extends StatelessWidget {
 
 IconData _drawerIcon(String id) {
   switch (id) {
+    case 'dashboard':
+      return Icons.dashboard_outlined;
     case 'pantryRoot':
       return Icons.kitchen_outlined;
+    case 'pantryRootScreen':
+      return Icons.kitchen_outlined;
+    case 'pantryFood':
+      return Icons.restaurant_outlined;
+    case 'pantrySupplies':
+      return Icons.inventory_2_outlined;
     case 'shoppingRoot':
+    case 'shoppingRootScreen':
       return Icons.shopping_cart_outlined;
     case 'shoppingStores':
       return Icons.store_outlined;
     case 'recipesRoot':
+    case 'recipesRootScreen':
       return Icons.menu_book_outlined;
     case 'printingRoot':
       return Icons.precision_manufacturing_outlined;
     case 'printingPrinters':
       return Icons.print_outlined;
+    case 'printingSettings':
+      return Icons.tune_outlined;
+    case 'printingInventory':
+      return Icons.layers_outlined;
     case 'utilitiesRoot':
       return Icons.electrical_services_outlined;
     case 'subscriptionTrackerRoot':
@@ -444,18 +458,34 @@ IconData _drawerIcon(String id) {
 
 String _drawerLabel(String id, AppLocalizations l10n) {
   switch (id) {
+    case 'dashboard':
+      return l10n.dashboardTitle;
     case 'pantryRoot':
       return l10n.pantryModule;
+    case 'pantryRootScreen':
+      return l10n.pantryModule;
+    case 'pantryFood':
+      return l10n.foodModule;
+    case 'pantrySupplies':
+      return l10n.pantrySuppliesTitle;
     case 'shoppingRoot':
+      return l10n.shoppingModule;
+    case 'shoppingRootScreen':
       return l10n.shoppingModule;
     case 'shoppingStores':
       return l10n.shoppingStoresTitle;
     case 'recipesRoot':
       return l10n.recipesModule;
+    case 'recipesRootScreen':
+      return l10n.recipesModule;
     case 'printingRoot':
       return l10n.threeDPrintingModule;
     case 'printingPrinters':
       return l10n.drawerSubPrinters;
+    case 'printingSettings':
+      return l10n.printingSettingsTitle;
+    case 'printingInventory':
+      return l10n.printingInventoryTitle;
     case 'utilitiesRoot':
       return l10n.utilities;
     case 'subscriptionTrackerRoot':
