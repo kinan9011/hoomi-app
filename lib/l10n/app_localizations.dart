@@ -32423,6 +32423,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get templatesToolsClose;
+
+  /// Tag search field placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Search tags...'**
+  String get expensesTagsSearchHint;
+
+  /// Tag group search field placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Search tag groups...'**
+  String get expensesTagGroupsSearchHint;
+
+  /// Empty tag group body notice
+  ///
+  /// In en, this message translates to:
+  /// **'No tags in this group.'**
+  String get expensesTagGroupNoTags;
+
+  /// Tag deletion modal confirmation body
+  ///
+  /// In en, this message translates to:
+  /// **'This tag will be permanently deleted and removed from associated items.'**
+  String get expensesDeleteTagBody;
+
+  /// Tag view mode toggle list option
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get expensesTagViewModeList;
+
+  /// Tag view mode toggle grid option
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get expensesTagViewModeGrid;
 }
 
 class _AppLocalizationsDelegate

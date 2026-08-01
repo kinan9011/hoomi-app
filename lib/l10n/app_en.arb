@@ -12501,5 +12501,29 @@
   "templatesToolsPresetAlreadyExists": "All tags already exist for this preset.",
   "templatesToolsPresetGroupLabel": "Target tag group",
   "templatesToolsPresetGroupRequired": "Pick a tag group first.",
-  "templatesToolsClose": "Close"
+  "templatesToolsClose": "Close",
+  "expensesTagsSearchHint": "Search tags...",
+  "@expensesTagsSearchHint": {
+    "description": "Tag search field placeholder"
+  },
+  "expensesTagGroupsSearchHint": "Search tag groups...",
+  "@expensesTagGroupsSearchHint": {
+    "description": "Tag group search field placeholder"
+  },
+  "expensesTagGroupNoTags": "No tags in this group.",
+  "@expensesTagGroupNoTags": {
+    "description": "Empty tag group body notice"
+  },
+  "expensesDeleteTagBody": "This tag will be permanently deleted and removed from associated items.",
+  "@expensesDeleteTagBody": {
+    "description": "Tag deletion modal confirmation body"
+  },
+  "expensesTagViewModeList": "List view",
+  "@expensesTagViewModeList": {
+    "description": "Tag view mode toggle list option"
+  },
+  "expensesTagViewModeGrid": "Grid view",
+  "@expensesTagViewModeGrid": {
+    "description": "Tag view mode toggle grid option"
+  }
 }

@@ -4184,5 +4184,11 @@
   "templatesToolsPresetAlreadyExists": "Alle Tags für diese Vorlage existieren bereits.",
   "templatesToolsPresetGroupLabel": "Ziel-Tag-Gruppe",
   "templatesToolsPresetGroupRequired": "Bitte zuerst eine Tag-Gruppe auswählen.",
-  "templatesToolsClose": "Schließen"
+  "templatesToolsClose": "Schließen",
+  "expensesTagsSearchHint": "Tags suchen...",
+  "expensesTagGroupsSearchHint": "Tag-Gruppen suchen...",
+  "expensesTagGroupNoTags": "Keine Tags in dieser Gruppe.",
+  "expensesDeleteTagBody": "Dieser Tag wird dauerhaft gelöscht und von zugehörigen Elementen entfernt.",
+  "expensesTagViewModeList": "Listenansicht",
+  "expensesTagViewModeGrid": "Gitteransicht"
 }

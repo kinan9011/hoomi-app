@@ -18410,4 +18410,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get templatesToolsClose => 'Schließen';
+
+  @override
+  String get expensesTagsSearchHint => 'Tags suchen...';
+
+  @override
+  String get expensesTagGroupsSearchHint => 'Tag-Gruppen suchen...';
+
+  @override
+  String get expensesTagGroupNoTags => 'Keine Tags in dieser Gruppe.';
+
+  @override
+  String get expensesDeleteTagBody =>
+      'Dieser Tag wird dauerhaft gelöscht und von zugehörigen Elementen entfernt.';
+
+  @override
+  String get expensesTagViewModeList => 'Listenansicht';
+
+  @override
+  String get expensesTagViewModeGrid => 'Gitteransicht';
 }

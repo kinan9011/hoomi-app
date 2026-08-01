@@ -6797,5 +6797,11 @@
   "templatesToolsPresetAlreadyExists": "كل الوسوم موجودة مسبقًا لهذا القالب.",
   "templatesToolsPresetGroupLabel": "مجموعة الوسوم المستهدفة",
   "templatesToolsPresetGroupRequired": "اختر مجموعة وسوم أولًا.",
-  "templatesToolsClose": "إغلاق"
+  "templatesToolsClose": "إغلاق",
+  "expensesTagsSearchHint": "البحث في العلامات...",
+  "expensesTagGroupsSearchHint": "البحث في مجموعات العلامات...",
+  "expensesTagGroupNoTags": "لا توجد علامات في هذه المجموعة.",
+  "expensesDeleteTagBody": "سيتم حذف هذه العلامة نهائيًا وإزالتها من العناصر المرتبطة.",
+  "expensesTagViewModeList": "عرض القائمة",
+  "expensesTagViewModeGrid": "عرض شبكي"
 }

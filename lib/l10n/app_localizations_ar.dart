@@ -18280,4 +18280,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get templatesToolsClose => 'إغلاق';
+
+  @override
+  String get expensesTagsSearchHint => 'البحث في العلامات...';
+
+  @override
+  String get expensesTagGroupsSearchHint => 'البحث في مجموعات العلامات...';
+
+  @override
+  String get expensesTagGroupNoTags => 'لا توجد علامات في هذه المجموعة.';
+
+  @override
+  String get expensesDeleteTagBody =>
+      'سيتم حذف هذه العلامة نهائيًا وإزالتها من العناصر المرتبطة.';
+
+  @override
+  String get expensesTagViewModeList => 'عرض القائمة';
+
+  @override
+  String get expensesTagViewModeGrid => 'عرض شبكي';
 }
