@@ -3,29 +3,34 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/explorer_results_controller.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
+import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
 
 void main() {
-  AmountsQueryRow makeRow({
-    required String id,
-    required String name,
-    String net = '0',
-    int count = 0,
-  }) {
-    return AmountsQueryRow(
-      dimensionId: id,
-      dimensionName: name,
+  TransactionListOut _result() {
+    return const TransactionListOut(
+      transactions: [
+        TransactionOut(
+          id: 't1',
+          type: TransactionType.expense,
+          accountId: 'a1',
+          amount: '100',
+          merchant: 'Food',
+        ),
+      ],
+      totalCount: 1,
       totalIncome: '0',
-      totalExpense: '0',
-      net: net,
-      transactionCount: count,
+      totalExpense: '100',
+      totalNet: '-100',
+      page: 1,
+      pageSize: 50,
     );
   }
 
   group('ExplorerResultsState', () {
-    test('initial has empty rows + idle status', () {
+    test('initial has null result + idle status', () {
       const s = ExplorerResultsState.initial();
       expect(s.status, ExplorerResultsStatus.idle);
-      expect(s.rows, isEmpty);
+      expect(s.result, isNull);
       expect(s.error, isNull);
     });
 
@@ -33,7 +38,7 @@ void main() {
       const s = ExplorerResultsState.initial();
       final next = s.copyWith(status: ExplorerResultsStatus.loading);
       expect(next.status, ExplorerResultsStatus.loading);
-      expect(next.rows, s.rows);
+      expect(next.result, s.result);
     });
 
     test('copyWith clearError wipes error', () {
@@ -48,8 +53,8 @@ void main() {
   });
 
   group('ExplorerResultsController (family by id)', () {
-    test('load populates rows for given id', () async {
-      final fake = _FakeRepo();
+    test('load populates result for given id', () async {
+      final fake = _FakeRepo(_result());
       final controller = ExplorerResultsController(
         repository: fake,
         cancelToken: CancelToken(),
@@ -58,32 +63,27 @@ void main() {
       await controller.load();
       expect(fake.lastId, 'exp1');
       expect(controller.state.status, ExplorerResultsStatus.loaded);
-      expect(controller.state.rows, hasLength(1));
-      expect(controller.state.rows.first.dimensionName, 'Food');
+      expect(controller.state.result?.transactions, hasLength(1));
+      expect(
+        controller.state.result?.transactions.first.merchant,
+        'Food',
+      );
     });
   });
 }
 
 class _FakeRepo extends ExpensesRepository {
-  _FakeRepo() : super(Dio());
+  _FakeRepo(this._seeded) : super(Dio());
 
+  final TransactionListOut _seeded;
   String? lastId;
 
   @override
-  Future<List<AmountsQueryRow>> fetchExplorerResults(
+  Future<TransactionListOut> fetchExplorerResults(
     String id, {
     CancelToken? cancelToken,
   }) async {
     lastId = id;
-    return [
-      AmountsQueryRow(
-        dimensionId: 'd1',
-        dimensionName: 'Food',
-        totalIncome: '0',
-        totalExpense: '100',
-        net: '-100',
-        transactionCount: 3,
-      ),
-    ];
+    return _seeded;
   }
 }

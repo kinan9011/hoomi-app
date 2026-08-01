@@ -1147,9 +1147,9 @@ const _$ExchangeRateHistoryRangeEnumMap = {
 _$RateHistoryOutImpl _$$RateHistoryOutImplFromJson(Map<String, dynamic> json) =>
     _$RateHistoryOutImpl(
       id: json['id'] as String,
-      rate: json['rate'] as String,
+      rate: (json['rate'] as num).toInt(),
       sourceName: json['sourceName'] as String,
-      fetchedAtMs: json['fetchedAtMs'] as String,
+      fetchedAtMs: (json['fetchedAtMs'] as num).toInt(),
       deltaPct: (json['deltaPct'] as num).toDouble(),
     );
 

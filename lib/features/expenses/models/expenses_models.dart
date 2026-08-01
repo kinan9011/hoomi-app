@@ -931,18 +931,15 @@ class ExchangeRateHistoryQuery with _$ExchangeRateHistoryQuery {
 
 @freezed
 class RateHistoryOut with _$RateHistoryOut {
-  // Backend diverges from the rest of the API: `sourceName` + `fetchedAtMs`
-  // are wire-camelCase. The freezed default key derivation would lowercase
-  // `sourceName` → `sourceName` for Dart but the JSON already matches that,
-  // so only `fetchedAtMs` (which becomes `fetchedAtMs` in JSON; default
-  // `fromJson` would still match since freezed defaults to camelCase keys).
-  // Explicit `@JsonKey` annotations preserve intent regardless of future
-  // codegen changes.
+  // `sourceName` + `fetchedAtMs` + `rate` are wire-camelCase. `fetchedAtMs`
+  // and `rate` arrive as JSON integers on the wire (e.g. 1785444627495,
+  // 717400) — keeping them as `int` avoids a parse-time TypeError when the
+  // backend omits quotes.
   const factory RateHistoryOut({
     required String id,
-    required String rate,
+    required int rate,
     @JsonKey(name: 'sourceName') required String sourceName,
-    @JsonKey(name: 'fetchedAtMs') required String fetchedAtMs,
+    @JsonKey(name: 'fetchedAtMs') required int fetchedAtMs,
     @JsonKey(name: 'deltaPct') required double deltaPct,
   }) = _RateHistoryOut;
 
@@ -952,15 +949,12 @@ class RateHistoryOut with _$RateHistoryOut {
 
 extension RateHistoryOutDisplay on RateHistoryOut {
   DateTime get fetchedAt {
-    final ms = int.tryParse(fetchedAtMs);
-    if (ms == null || ms == 0) return DateTime.fromMillisecondsSinceEpoch(0);
-    return DateTime.fromMillisecondsSinceEpoch(ms);
+    if (fetchedAtMs == 0) return DateTime.fromMillisecondsSinceEpoch(0);
+    return DateTime.fromMillisecondsSinceEpoch(fetchedAtMs);
   }
 
   double get displayRate {
-    final n = int.tryParse(rate);
-    if (n == null) return 0;
-    return n / 1e8;
+    return rate == 0 ? 0 : rate / 1e8;
   }
 }
 

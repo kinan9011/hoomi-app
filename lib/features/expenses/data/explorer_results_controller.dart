@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
-import '../models/expenses_models.dart';
+import '../models/transaction_list_out.dart';
 import 'expenses_repository.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
@@ -14,28 +14,30 @@ enum ExplorerResultsStatus { idle, loading, loaded, error }
 class ExplorerResultsState {
   const ExplorerResultsState({
     required this.status,
-    required this.rows,
+    required this.result,
     this.error,
   });
 
   const ExplorerResultsState.initial()
     : status = ExplorerResultsStatus.idle,
-      rows = const <AmountsQueryRow>[],
+      result = null,
       error = null;
 
   final ExplorerResultsStatus status;
-  final List<AmountsQueryRow> rows;
+  // Backend returns a paginated TransactionListOut (transactions + summary
+  // totals) for explorer results — the screen renders those transactions.
+  final TransactionListOut? result;
   final Object? error;
 
   ExplorerResultsState copyWith({
     ExplorerResultsStatus? status,
-    List<AmountsQueryRow>? rows,
+    TransactionListOut? result,
     Object? error,
     bool clearError = false,
   }) {
     return ExplorerResultsState(
       status: status ?? this.status,
-      rows: rows ?? this.rows,
+      result: result ?? this.result,
       error: clearError ? null : (error ?? this.error),
     );
   }
@@ -79,14 +81,14 @@ class ExplorerResultsController extends StateNotifier<ExplorerResultsState> {
       clearError: true,
     );
     try {
-      final rows = await _repository.fetchExplorerResults(
+      final result = await _repository.fetchExplorerResults(
         explorerId,
         cancelToken: _cancelToken,
       );
       if (!mounted) return;
       state = state.copyWith(
         status: ExplorerResultsStatus.loaded,
-        rows: rows,
+        result: result,
         clearError: true,
       );
     } on DioException catch (error) {

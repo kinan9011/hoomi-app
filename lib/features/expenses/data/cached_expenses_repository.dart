@@ -853,7 +853,7 @@ class CachedExpensesRepository implements ExpensesRepository {
       _inner.deleteExplorer(id, cancelToken: cancelToken);
 
   @override
-  Future<List<AmountsQueryRow>> fetchExplorerResults(
+  Future<TransactionListOut> fetchExplorerResults(
     String id, {
     CancelToken? cancelToken,
   }) =>

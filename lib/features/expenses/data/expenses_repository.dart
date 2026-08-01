@@ -1227,21 +1227,17 @@ class ExpensesRepository {
     );
   }
 
-  Future<List<AmountsQueryRow>> fetchExplorerResults(
+  Future<TransactionListOut> fetchExplorerResults(
     String id, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(
+      () => _dio.get<Map<String, dynamic>>(
         ExpensesApiPaths.explorerResults(id),
         cancelToken: cancelToken,
       ),
     );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(AmountsQueryRow.fromJson)
-        .toList(growable: false);
+    return TransactionListOut.fromJson(response.data ?? const {});
   }
 
   // ─── Format Preferences (Phase 111, API-14) ────────────────────────────────

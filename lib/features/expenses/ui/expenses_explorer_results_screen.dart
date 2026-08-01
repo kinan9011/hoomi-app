@@ -10,9 +10,10 @@ import '../../../l10n/app_localizations.dart';
 import '../data/explorer_results_controller.dart';
 import '../data/explorers_list_controller.dart';
 import '../models/expenses_models.dart';
+import '../models/transaction_list_out.dart';
 
-/// Renders the AmountsQueryRow[] returned by `fetchExplorerResults` as a
-/// compact DataTable. Phase 109 — UI-12 (results viewer).
+/// Renders the transactions returned by `fetchExplorerResults` (a
+/// `TransactionListOut` — paginated rows + summary totals). Phase 109 — UI-12.
 class ExpensesExplorerResultsScreen extends ConsumerWidget {
   const ExpensesExplorerResultsScreen({
     super.key,
@@ -46,10 +47,11 @@ class ExpensesExplorerResultsScreen extends ConsumerWidget {
               .load(),
         );
       case ExplorerResultsStatus.loaded:
-        if (state.rows.isEmpty) {
+        final result = state.result;
+        if (result == null || result.transactions.isEmpty) {
           body = const _ResultsEmptyState();
         } else {
-          body = _ResultsTable(rows: state.rows);
+          body = _ResultsList(result: result);
         }
     }
 
@@ -168,61 +170,177 @@ class _ResultsEmptyState extends StatelessWidget {
   }
 }
 
-// ─── Table ────────────────────────────────────────────────────────────────────
+// ─── Results List ─────────────────────────────────────────────────────────────
 
-class _ResultsTable extends StatelessWidget {
-  const _ResultsTable({required this.rows});
+class _ResultsList extends StatelessWidget {
+  const _ResultsList({required this.result});
 
-  final List<AmountsQueryRow> rows;
+  final TransactionListOut result;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SummaryStrip(result: result),
+        Expanded(
+          child: ListView.separated(
+            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+            itemCount: result.transactions.length,
+            separatorBuilder: (_, _) =>
+                const SizedBox(height: HoomiSpacing.xs),
+            itemBuilder: (context, i) =>
+                _TransactionRow(tx: result.transactions[i], colors: colors),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SummaryStrip extends StatelessWidget {
+  const _SummaryStrip({required this.result});
+
+  final TransactionListOut result;
+
+  @override
+  Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final fmt = NumberFormat.decimalPattern();
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+        vertical: HoomiSpacing.sm,
+      ),
+      child: Row(
+        children: [
+          _SummaryChip(
+            label: 'In',
+            value: fmt.format(double.tryParse(result.totalIncome) ?? 0),
+            color: colors.success,
+          ),
+          const SizedBox(width: HoomiSpacing.sm),
+          _SummaryChip(
+            label: 'Out',
+            value: fmt.format(double.tryParse(result.totalExpense) ?? 0),
+            color: colors.danger,
+          ),
+          const SizedBox(width: HoomiSpacing.sm),
+          _SummaryChip(
+            label: 'Net',
+            value: fmt.format(double.tryParse(result.totalNet) ?? 0),
+            color: colors.ink,
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-    // ponytail: DataTable scrolls horizontally if needed; no external deps.
-    return SingleChildScrollView(
-      scrollDirection: Axis.vertical,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: DataTable(
-          headingRowColor: WidgetStatePropertyAll(colors.surfaceAlt),
-          columns: [
-            DataColumn(
-              label: Text(l10n.expensesExplorerResultsColumnDimension),
+class _SummaryChip extends StatelessWidget {
+  const _SummaryChip({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  final String label;
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: HoomiSpacing.sm,
+          vertical: HoomiSpacing.xs,
+        ),
+        decoration: BoxDecoration(
+          color: colors.surfaceAlt,
+          borderRadius: BorderRadius.circular(HoomiSpacing.sm),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+                color: colors.inkMuted,
+              ),
             ),
-            DataColumn(
-              label: Text(l10n.expensesExplorerResultsColumnIncome),
-              numeric: true,
-            ),
-            DataColumn(
-              label: Text(l10n.expensesExplorerResultsColumnExpense),
-              numeric: true,
-            ),
-            DataColumn(
-              label: Text(l10n.expensesExplorerResultsColumnNet),
-              numeric: true,
-            ),
-            DataColumn(
-              label: Text(l10n.expensesExplorerResultsColumnCount),
-              numeric: true,
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: color,
+              ),
             ),
           ],
-          rows: rows
-              .map(
-                (r) => DataRow(
-                  cells: [
-                    DataCell(Text(r.dimensionName)),
-                    DataCell(Text(fmt.format(r.displayIncome))),
-                    DataCell(Text(fmt.format(r.displayExpense))),
-                    DataCell(Text(fmt.format(r.displayNet))),
-                    DataCell(Text(r.transactionCount.toString())),
-                  ],
-                ),
-              )
-              .toList(growable: false),
         ),
+      ),
+    );
+  }
+}
+
+class _TransactionRow extends StatelessWidget {
+  const _TransactionRow({required this.tx, required this.colors});
+
+  final TransactionOut tx;
+  final HoomiColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    final fmt = NumberFormat.decimalPattern();
+    final isExpense = tx.type == TransactionType.expense;
+    final amountColor = isExpense ? colors.danger : colors.success;
+    final dateFmt = DateFormat.yMMMd(Localizations.localeOf(context).toString());
+    final date = tx.date;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+        vertical: HoomiSpacing.xs,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  tx.merchant.isNotEmpty ? tx.merchant : tx.comment,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
+                  ),
+                ),
+                if (date != null)
+                  Text(
+                    dateFmt.format(date),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: colors.inkMuted,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          Text(
+            fmt.format(double.tryParse(tx.amount) ?? 0),
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: amountColor,
+            ),
+          ),
+        ],
       ),
     );
   }

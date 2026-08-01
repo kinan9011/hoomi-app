@@ -38,6 +38,18 @@ class _ExpensesExchangeRatesScreenState
       final results = await ref
           .read(exchangeRatesListControllerProvider.notifier)
           .refresh();
+      // Re-fetch history for the currently selected pair so the chart
+      // reflects the latest snapshot when the user pulls to refresh.
+      if (_historyFrom.isNotEmpty && _historyTo.isNotEmpty) {
+        final historyQuery = ExchangeRateHistoryQuery(
+          fromCurrency: _historyFrom,
+          toCurrency: _historyTo,
+          range: _historyRange,
+        );
+        await ref
+            .read(exchangeRateHistoryControllerProvider(historyQuery).notifier)
+            .load();
+      }
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
       final ok = results.where((r) => r.error == null).length;
@@ -96,6 +108,7 @@ class _ExpensesExchangeRatesScreenState
     final state = ref.watch(exchangeRatesListControllerProvider);
 
     Widget body;
+    bool showPullToRefresh = false;
     switch (state.status) {
       case ExchangeRatesListStatus.initial:
       case ExchangeRatesListStatus.loading:
@@ -127,7 +140,15 @@ class _ExpensesExchangeRatesScreenState
               ),
             ],
           );
+          showPullToRefresh = true;
         }
+    }
+
+    if (showPullToRefresh) {
+      body = RefreshIndicator(
+        onRefresh: _onRefresh,
+        child: body,
+      );
     }
 
     return Scaffold(
@@ -199,6 +220,7 @@ class _RatesList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return ListView.separated(
       padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+      physics: const AlwaysScrollableScrollPhysics(),
       itemCount: rates.length,
       separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
       itemBuilder: (context, i) {

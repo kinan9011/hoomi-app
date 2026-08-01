@@ -2317,6 +2317,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesNormalizationRulesActiveToggle => 'Active';
 
   @override
+  String get expensesNormalizationRulesColPattern => 'Source pattern';
+
+  @override
+  String get expensesNormalizationRulesColReplacement => 'Replacement';
+
+  @override
+  String get expensesNormalizationRulesColTarget => 'Target field';
+
+  @override
   String get expensesEnvelopesTitle => 'Envelopes';
 
   @override
@@ -2686,6 +2695,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesImportTabRules => 'Rules';
+
+  @override
+  String get expensesImportTabClusters => 'Clusters';
+
+  @override
+  String get expensesImportClustersHeading => 'Pending merchant clusters';
+
+  @override
+  String get expensesImportClustersDescription =>
+      'Each summary groups similar merchant descriptions. Accept to promote one to a normalization rule, or reject to keep the originals as-is.';
+
+  @override
+  String get expensesImportClustersStatusPending => 'Pending';
+
+  @override
+  String get expensesImportClustersStatusAccepted => 'Accepted';
+
+  @override
+  String get expensesImportClustersStatusRejected => 'Rejected';
+
+  @override
+  String get expensesImportClustersAccept => 'Accept';
+
+  @override
+  String get expensesImportClustersReject => 'Reject';
+
+  @override
+  String get expensesImportClustersNoCanonical => '(no canonical suggestion)';
+
+  @override
+  String get expensesImportClustersMembers => 'members';
+
+  @override
+  String get expensesImportNormalizationRulesHeading =>
+      'Active normalization rules';
+
+  @override
+  String get expensesImportNormalizationRulesDescription =>
+      'Rules promoted from accepted clusters. Each one rewrites the merchant column for every retained member of the originating batch.';
+
+  @override
+  String get expensesImportNormalizationRulesEmpty =>
+      'No normalization rules yet. Accept a cluster to create one.';
+
+  @override
+  String get expensesImportClusterAcceptSuccess =>
+      'Cluster accepted — normalization rule created.';
+
+  @override
+  String get expensesImportClusterRejectSuccess =>
+      'Cluster rejected — no normalization rule was created.';
 
   @override
   String get expensesImportTemplateDownload => 'Download CSV template';

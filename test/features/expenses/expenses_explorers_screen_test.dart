@@ -7,6 +7,7 @@ import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
 import 'package:hoomi_app/features/expenses/data/explorer_results_controller.dart';
 import 'package:hoomi_app/features/expenses/data/explorers_list_controller.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
+import 'package:hoomi_app/features/expenses/models/transaction_list_out.dart';
 import 'package:hoomi_app/features/expenses/ui/expenses_explorer_results_screen.dart';
 import 'package:hoomi_app/features/expenses/ui/expenses_explorers_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -98,16 +99,23 @@ void main() {
     testWidgets('renders rows from state', (tester) async {
       final state = ExplorerResultsState(
         status: ExplorerResultsStatus.loaded,
-        rows: [
-          AmountsQueryRow(
-            dimensionId: 'd1',
-            dimensionName: 'Food',
-            totalIncome: '100',
-            totalExpense: '200',
-            net: '-100',
-            transactionCount: 5,
-          ),
-        ],
+        result: const TransactionListOut(
+          transactions: [
+            TransactionOut(
+              id: 't1',
+              type: TransactionType.expense,
+              accountId: 'a1',
+              amount: '200',
+              merchant: 'Food',
+            ),
+          ],
+          totalCount: 1,
+          totalIncome: '0',
+          totalExpense: '200',
+          totalNet: '-200',
+          page: 1,
+          pageSize: 50,
+        ),
       );
       await tester.pumpWidget(
         _wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [
@@ -128,10 +136,10 @@ void main() {
       expect(find.text('Food'), findsOneWidget);
     });
 
-    testWidgets('renders empty state when no rows', (tester) async {
+    testWidgets('renders empty state when no transactions', (tester) async {
       const state = ExplorerResultsState(
         status: ExplorerResultsStatus.loaded,
-        rows: [],
+        result: TransactionListOut(transactions: [], totalCount: 0),
       );
       await tester.pumpWidget(
         _wrap(const ExpensesExplorerResultsScreen(explorerId: 'e1'), [

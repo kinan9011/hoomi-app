@@ -839,15 +839,15 @@ void main() {
     test('RateHistoryOut parses backend camelCase JSON', () {
       final out = RateHistoryOut.fromJson(<String, dynamic>{
         'id': 'h1',
-        'rate': '10700000000',
+        'rate': 10700000000,
         'sourceName': 'ECB',
-        'fetchedAtMs': '1700000000000',
+        'fetchedAtMs': 1700000000000,
         'deltaPct': -0.5,
       });
       expect(out.id, 'h1');
-      expect(out.rate, '10700000000');
+      expect(out.rate, 10700000000);
       expect(out.sourceName, 'ECB');
-      expect(out.fetchedAtMs, '1700000000000');
+      expect(out.fetchedAtMs, 1700000000000);
       expect(out.deltaPct, -0.5);
     });
 

@@ -1,8 +1,12 @@
+import 'dart:io';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -14,11 +18,13 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/meta_chip.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/clusters_controller.dart';
 import '../data/expenses_repository.dart';
 import '../data/import_batches_list_controller.dart';
 import '../data/import_job_status_controller.dart';
 import '../data/import_rules_list_controller.dart';
 import '../models/expenses_models.dart';
+import '../models/expenses_v23_models.dart';
 import 'widgets/import_progress_card.dart';
 
 /// Screen widget for importing expenses (CSV/OFX/QIF), managing batches, and configuring rules.
@@ -158,13 +164,26 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
       final repo = ref.read(expensesRepositoryProvider);
       final tpl = await repo.fetchImportTemplate();
       if (!mounted) return;
+      if (tpl.isEmpty) {
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.expensesImportTemplateEmpty)),
+        );
+        return;
+      }
+      // Write the template to a temp CSV file and hand it to the OS share sheet
+      // so the user can save it / open it in their spreadsheet app, matching
+      // the Vue SettingsImportTab `handleDownloadTemplate` behaviour.
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/expenses_import_template.csv');
+      await file.writeAsString(tpl, flush: true);
+      await Share.shareXFiles(
+        [XFile(file.path, mimeType: 'text/csv', name: 'expenses_import_template.csv')],
+        subject: l10n.expensesImportTitle,
+      );
+      if (!mounted) return;
       messenger.showSnackBar(
         SnackBar(
-          content: Text(
-            tpl.isNotEmpty
-                ? l10n.expensesImportTemplateReady(tpl.length)
-                : l10n.expensesImportTemplateEmpty,
-          ),
+          content: Text(l10n.expensesImportTemplateReady(tpl.length)),
         ),
       );
     } catch (err) {
@@ -178,7 +197,7 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         // Optional app bar integration scaffold placeholder:
         // appBar: widget.showAppBar ? _buildAppBar(context, l10n) : null,
@@ -197,6 +216,7 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
                     Tab(text: l10n.expensesImportTabPreview),
                     Tab(text: l10n.expensesImportTabBatches),
                     Tab(text: l10n.expensesImportTabRules),
+                    Tab(text: l10n.expensesImportTabClusters),
                   ],
                 ),
               )
@@ -236,6 +256,7 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
                       Tab(text: l10n.expensesImportTabPreview),
                       Tab(text: l10n.expensesImportTabBatches),
                       Tab(text: l10n.expensesImportTabRules),
+                      Tab(text: l10n.expensesImportTabClusters),
                     ],
                   ),
                 ),
@@ -261,6 +282,7 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
                     ),
                     const _BatchesTab(),
                     const _RulesTab(),
+                    const _ClustersTab(),
                   ],
                 ),
               ),
@@ -1013,6 +1035,492 @@ class _RuleFormSheetState extends ConsumerState<_RuleFormSheet> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CLUSTERS TAB — merchant cluster review + normalization rules
+// (Phase 23 — D-06 / D-07, mirrors the Vue SettingsImportTab Clusters surface)
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _ClustersTab extends ConsumerWidget {
+  const _ClustersTab();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(clustersListControllerProvider);
+    final controller = ref.read(clustersListControllerProvider.notifier);
+
+    return HoomiOneUiResponsiveContent(
+      child: ListView(
+        padding: const EdgeInsets.symmetric(
+          horizontal: HoomiOneUi.minimumSideMargin,
+          vertical: HoomiSpacing.md,
+        ),
+        children: [
+          _ClustersHeader(state: state, controller: controller, l10n: l10n),
+          const SizedBox(height: HoomiSpacing.md),
+          _ClustersList(state: state, controller: controller),
+          const SizedBox(height: HoomiSpacing.lg),
+          const _NormalizationRulesSection(),
+        ],
+      ),
+    );
+  }
+}
+
+class _ClustersHeader extends StatelessWidget {
+  const _ClustersHeader({
+    required this.state,
+    required this.controller,
+    required this.l10n,
+  });
+
+  final ClustersListState state;
+  final ClustersListController controller;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return HoomiOneUiFocusBlock(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.expensesImportClustersHeading,
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: colors.ink,
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(
+            l10n.expensesImportClustersDescription,
+            style: TextStyle(fontSize: 13, color: colors.inkMuted),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          Row(
+            children: [
+              _StatusChip(
+                label: l10n.expensesImportClustersStatusPending,
+                selected: state.statusFilter == 'pending',
+                onTap: () => controller.setStatusFilter('pending'),
+              ),
+              const SizedBox(width: HoomiSpacing.xs),
+              _StatusChip(
+                label: l10n.expensesImportClustersStatusAccepted,
+                selected: state.statusFilter == 'accepted',
+                onTap: () => controller.setStatusFilter('accepted'),
+              ),
+              const SizedBox(width: HoomiSpacing.xs),
+              _StatusChip(
+                label: l10n.expensesImportClustersStatusRejected,
+                selected: state.statusFilter == 'rejected',
+                onTap: () => controller.setStatusFilter('rejected'),
+              ),
+              const Spacer(),
+              IconButton(
+                tooltip: l10n.expensesExchangeRateRefreshCta,
+                icon: Icon(Icons.refresh, color: colors.accent),
+                onPressed: () => controller.load(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatusChip extends StatelessWidget {
+  const _StatusChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(HoomiSpacing.sm),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: HoomiSpacing.sm,
+          vertical: 4,
+        ),
+        decoration: BoxDecoration(
+          color: selected ? colors.accent : colors.surface,
+          borderRadius: BorderRadius.circular(HoomiSpacing.sm),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: selected ? colors.accentInk : colors.ink,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ClustersList extends ConsumerWidget {
+  const _ClustersList({required this.state, required this.controller});
+
+  final ClustersListState state;
+  final ClustersListController controller;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    if (state.status == ClustersListStatus.loading && state.clusters.isEmpty) {
+      return const Padding(
+        padding: EdgeInsets.all(HoomiSpacing.lg),
+        child: LoadingView(),
+      );
+    }
+    if (state.status == ClustersListStatus.error && state.clusters.isEmpty) {
+      return ErrorView(
+        message: state.error?.toString() ?? l10n.expensesStatisticsLoadError,
+        onRetry: () => controller.load(),
+      );
+    }
+    if (state.clusters.isEmpty) {
+      return HoomiOneUiFocusBlock(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Text(
+          l10n.expensesClustersEmpty,
+          style: TextStyle(fontSize: 14, color: colors.inkMuted),
+          textAlign: TextAlign.center,
+        ),
+      );
+    }
+    return RefreshIndicator(
+      onRefresh: controller.load,
+      child: ListView.separated(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.zero,
+        itemCount: state.clusters.length,
+        separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
+        itemBuilder: (context, i) {
+          final c = state.clusters[i];
+          return _ClusterRow(cluster: c);
+        },
+      ),
+    );
+  }
+}
+
+class _ClusterRow extends ConsumerWidget {
+  const _ClusterRow({required this.cluster});
+
+  final MerchantClusterOut cluster;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final actionState = ref.watch(clusterActionControllerProvider);
+    final isBusy = actionState.inFlightId == cluster.id;
+
+    return HoomiOneUiFocusBlock(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            cluster.canonicalName.isNotEmpty
+                ? cluster.canonicalName
+                : l10n.expensesImportClustersNoCanonical,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: colors.ink,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Wrap(
+            spacing: HoomiSpacing.sm,
+            runSpacing: 4,
+            children: [
+              HoomiMetaChip(
+                icon: Icons.people_outline,
+                label: '${cluster.memberCount} ${l10n.expensesImportClustersMembers}',
+              ),
+              HoomiMetaChip(
+                icon: Icons.receipt_long_outlined,
+                label: '${cluster.transactionCount} tx',
+              ),
+              HoomiMetaChip(
+                icon: Icons.flag_outlined,
+                label: cluster.status,
+              ),
+            ],
+          ),
+          if (cluster.sampleMerchants.isNotEmpty) ...[
+            const SizedBox(height: HoomiSpacing.xs),
+            Wrap(
+              spacing: 4,
+              runSpacing: 4,
+              children: cluster.sampleMerchants.take(5).map((s) {
+                return Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: colors.surface,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    s,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontFamily: 'monospace',
+                      color: colors.ink,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                );
+              }).toList(growable: false),
+            ),
+          ],
+          const SizedBox(height: HoomiSpacing.sm),
+          if (cluster.status == 'pending')
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: isBusy
+                      ? null
+                      : () => _onReject(context, ref),
+                  child: Text(l10n.expensesImportClustersReject),
+                ),
+                const SizedBox(width: HoomiSpacing.xs),
+                FilledButton(
+                  onPressed: isBusy
+                      ? null
+                      : () => _onAccept(context, ref),
+                  child: Text(l10n.expensesImportClustersAccept),
+                ),
+              ],
+            )
+          else
+            Align(
+              alignment: Alignment.centerRight,
+              child: Text(
+                cluster.status,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: colors.inkMuted,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _onAccept(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final nameCtrl = TextEditingController(text: cluster.canonicalName);
+    final categoryCtrl = TextEditingController();
+    final accepted = await showDialog<(String, String?)>(
+      context: context,
+      builder: (ctx) {
+        return AlertDialog(
+          title: Text(l10n.expensesClusterAcceptTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: nameCtrl,
+                decoration: InputDecoration(
+                  labelText: l10n.expensesClusterAcceptCanonicalNameLabel,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              TextField(
+                controller: categoryCtrl,
+                decoration: InputDecoration(
+                  labelText: l10n.expensesClusterAcceptCategoryOptional,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(null),
+              child: Text(l10n.commonCancel),
+            ),
+            FilledButton(
+              onPressed: () {
+                final v = nameCtrl.text.trim();
+                if (v.isEmpty) return;
+                Navigator.of(ctx).pop(
+                  (v, categoryCtrl.text.trim().isEmpty
+                      ? null
+                      : categoryCtrl.text.trim()),
+                );
+              },
+              child: Text(l10n.expensesImportClustersAccept),
+            ),
+          ],
+        );
+      },
+    );
+    if (accepted == null) return;
+    final result = await ref
+        .read(clusterActionControllerProvider.notifier)
+        .accept(
+          cluster.id,
+          canonicalName: accepted.$1,
+          categoryId: accepted.$2,
+        );
+    if (result != null) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesImportClusterAcceptSuccess)),
+      );
+      await ref.read(clustersListControllerProvider.notifier).load();
+    } else {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            ref.read(clusterActionControllerProvider).lastError?.toString() ??
+                l10n.expensesStatisticsLoadError,
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _onReject(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final result = await ref
+        .read(clusterActionControllerProvider.notifier)
+        .reject(cluster.id);
+    if (result != null) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.expensesImportClusterRejectSuccess)),
+      );
+      await ref.read(clustersListControllerProvider.notifier).load();
+    } else {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            ref.read(clusterActionControllerProvider).lastError?.toString() ??
+                l10n.expensesStatisticsLoadError,
+          ),
+        ),
+      );
+    }
+  }
+}
+
+class _NormalizationRulesSection extends ConsumerWidget {
+  const _NormalizationRulesSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final state = ref.watch(normalizationRulesControllerProvider);
+    final controller =
+        ref.read(normalizationRulesControllerProvider.notifier);
+
+    return HoomiOneUiFocusBlock(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.expensesImportNormalizationRulesHeading,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
+                  ),
+                ),
+              ),
+              Text(
+                l10n.expensesNormalizationRulesActiveToggle,
+                style: TextStyle(fontSize: 13, color: colors.inkMuted),
+              ),
+              Switch(
+                value: state.active,
+                onChanged: controller.setActive,
+              ),
+            ],
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(
+            l10n.expensesImportNormalizationRulesDescription,
+            style: TextStyle(fontSize: 13, color: colors.inkMuted),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          if (state.status == NormalizationRulesStatus.loading)
+            const Padding(
+              padding: EdgeInsets.all(HoomiSpacing.lg),
+              child: LoadingView(),
+            )
+          else if (state.status == NormalizationRulesStatus.error)
+            ErrorView(
+              message: state.error?.toString() ?? l10n.expensesStatisticsLoadError,
+              onRetry: () => controller.load(),
+            )
+          else if (state.rules.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+              child: Text(
+                l10n.expensesImportNormalizationRulesEmpty,
+                style: TextStyle(fontSize: 14, color: colors.inkMuted),
+                textAlign: TextAlign.center,
+              ),
+            )
+          else
+            HoomiDataTable(
+              columns: [
+                DataColumn(label: Text(l10n.expensesNormalizationRulesColPattern)),
+                DataColumn(label: Text(l10n.expensesNormalizationRulesColReplacement)),
+                DataColumn(label: Text(l10n.expensesNormalizationRulesColTarget)),
+              ],
+              rows: [
+                for (final r in state.rules)
+                  DataRow(
+                    cells: [
+                      DataCell(Text(r.replacement)),
+                      DataCell(Text(r.targetField)),
+                      DataCell(Text(r.batchId.length >= 8
+                          ? r.batchId.substring(0, 8)
+                          : r.batchId)),
+                    ],
+                  ),
+              ],
+            ),
+        ],
       ),
     );
   }

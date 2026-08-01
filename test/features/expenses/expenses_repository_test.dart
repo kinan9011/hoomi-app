@@ -929,7 +929,7 @@ void main() {
             'id': 'h1',
             'rate': '10700000000',
             'sourceName': 'ECB',
-            'fetchedAtMs': '1700000000000',
+            'fetchedAtMs': 1700000000000,
             'deltaPct': -0.5,
           },
         ];
@@ -1282,20 +1282,27 @@ void main() {
     });
 
     test('fetchExplorerResults GETs /analysis-configs/{id}/results', () async {
-      adapter.onGet = (_) => [
-        {
-          'dimensionId': 'd1',
-          'dimensionName': 'Food',
-          'totalIncome': '100',
-          'totalExpense': '200',
-          'net': '-100',
-          'transactionCount': 5,
-        },
-      ];
-      final rows = await repo.fetchExplorerResults('exp6');
-      expect(rows, hasLength(1));
-      expect(rows.first.dimensionName, 'Food');
-      expect(rows.first.displayNet, closeTo(-100, 1e-6));
+      adapter.onGet = (_) => {
+        'transactions': [
+          {
+            'id': 't1',
+            'type': 'expense',
+            'accountId': 'a1',
+            'amount': '200',
+            'merchant': 'Food',
+          },
+        ],
+        'totalCount': 1,
+        'page': 1,
+        'pageSize': 50,
+        'totalIncome': '0',
+        'totalExpense': '200',
+        'totalNet': '-200',
+      };
+      final result = await repo.fetchExplorerResults('exp6');
+      expect(result.transactions, hasLength(1));
+      expect(result.transactions.first.merchant, 'Food');
+      expect(result.totalExpense, '200');
       expect(adapter.lastGet, '/api/v1/expenses/analysis-configs/exp6/results');
     });
   });

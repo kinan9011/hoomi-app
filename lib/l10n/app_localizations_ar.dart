@@ -2300,6 +2300,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesNormalizationRulesActiveToggle => 'نشطة';
 
   @override
+  String get expensesNormalizationRulesColPattern => 'النمط المصدر';
+
+  @override
+  String get expensesNormalizationRulesColReplacement => 'الاستبدال';
+
+  @override
+  String get expensesNormalizationRulesColTarget => 'الحقل المستهدف';
+
+  @override
   String get expensesEnvelopesTitle => 'المظاريف';
 
   @override
@@ -2669,6 +2678,56 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesImportTabRules => 'القواعد';
+
+  @override
+  String get expensesImportTabClusters => 'المجموعات';
+
+  @override
+  String get expensesImportClustersHeading => 'مجموعات التجار المعلّقة';
+
+  @override
+  String get expensesImportClustersDescription =>
+      'كل ملخّص يجمع أوصاف تجار متشابهة. اقبل لترقية أحدها إلى قاعدة تطبيع، أو ارفضه للإبقاء على الأصول كما هي.';
+
+  @override
+  String get expensesImportClustersStatusPending => 'معلّق';
+
+  @override
+  String get expensesImportClustersStatusAccepted => 'مقبول';
+
+  @override
+  String get expensesImportClustersStatusRejected => 'مرفوض';
+
+  @override
+  String get expensesImportClustersAccept => 'قبول';
+
+  @override
+  String get expensesImportClustersReject => 'رفض';
+
+  @override
+  String get expensesImportClustersNoCanonical => '(لا يوجد اسم مقترح)';
+
+  @override
+  String get expensesImportClustersMembers => 'عناصر';
+
+  @override
+  String get expensesImportNormalizationRulesHeading => 'قواعد التطبيع النشطة';
+
+  @override
+  String get expensesImportNormalizationRulesDescription =>
+      'قواعد تمت ترقيتها من المجموعات المقبولة. كل واحدة تعيد كتابة عمود التاجر لكل عنصر محتفظ به في الدفعة الأصلية.';
+
+  @override
+  String get expensesImportNormalizationRulesEmpty =>
+      'لا توجد قواعد تطبيع بعد. اقبل مجموعة لإنشاء واحدة.';
+
+  @override
+  String get expensesImportClusterAcceptSuccess =>
+      'تم قبول المجموعة — تم إنشاء قاعدة تطبيع.';
+
+  @override
+  String get expensesImportClusterRejectSuccess =>
+      'تم رفض المجموعة — لم تُنشأ أي قاعدة تطبيع.';
 
   @override
   String get expensesImportTemplateDownload => 'تنزيل قالب CSV';

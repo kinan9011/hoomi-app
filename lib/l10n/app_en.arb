@@ -1309,7 +1309,19 @@
   },
   "expensesNormalizationRulesActiveToggle": "Active",
   "@expensesNormalizationRulesActiveToggle": {
-    "description": "v8.1 Phase 23 — label for the active-only filter toggle"
+    "description": "Active toggle on the normalization rules list"
+  },
+  "expensesNormalizationRulesColPattern": "Source pattern",
+  "@expensesNormalizationRulesColPattern": {
+    "description": "Column header for the source patterns of a normalization rule"
+  },
+  "expensesNormalizationRulesColReplacement": "Replacement",
+  "@expensesNormalizationRulesColReplacement": {
+    "description": "Column header for the replacement value of a normalization rule"
+  },
+  "expensesNormalizationRulesColTarget": "Target field",
+  "@expensesNormalizationRulesColTarget": {
+    "description": "Column header for the target field of a normalization rule"
   },
   "expensesEnvelopesTitle": "Envelopes",
   "@expensesEnvelopesTitle": {
@@ -1785,6 +1797,66 @@
   "expensesImportTabRules": "Rules",
   "@expensesImportTabRules": {
     "description": "Tab label for the import rules tab"
+  },
+  "expensesImportTabClusters": "Clusters",
+  "@expensesImportTabClusters": {
+    "description": "Tab label for the merchant clusters + normalization rules tab"
+  },
+  "expensesImportClustersHeading": "Pending merchant clusters",
+  "@expensesImportClustersHeading": {
+    "description": "Heading for the clusters review section in the import surface"
+  },
+  "expensesImportClustersDescription": "Each summary groups similar merchant descriptions. Accept to promote one to a normalization rule, or reject to keep the originals as-is.",
+  "@expensesImportClustersDescription": {
+    "description": "Description for the clusters review section in the import surface"
+  },
+  "expensesImportClustersStatusPending": "Pending",
+  "@expensesImportClustersStatusPending": {
+    "description": "Filter chip label for pending clusters"
+  },
+  "expensesImportClustersStatusAccepted": "Accepted",
+  "@expensesImportClustersStatusAccepted": {
+    "description": "Filter chip label for accepted clusters"
+  },
+  "expensesImportClustersStatusRejected": "Rejected",
+  "@expensesImportClustersStatusRejected": {
+    "description": "Filter chip label for rejected clusters"
+  },
+  "expensesImportClustersAccept": "Accept",
+  "@expensesImportClustersAccept": {
+    "description": "Accept button on a pending cluster row"
+  },
+  "expensesImportClustersReject": "Reject",
+  "@expensesImportClustersReject": {
+    "description": "Reject button on a pending cluster row"
+  },
+  "expensesImportClustersNoCanonical": "(no canonical suggestion)",
+  "@expensesImportClustersNoCanonical": {
+    "description": "Shown when a cluster has no canonical name yet"
+  },
+  "expensesImportClustersMembers": "members",
+  "@expensesImportClustersMembers": {
+    "description": "Pluralised by the count shown next to it"
+  },
+  "expensesImportNormalizationRulesHeading": "Active normalization rules",
+  "@expensesImportNormalizationRulesHeading": {
+    "description": "Heading for the normalization rules list in the import surface"
+  },
+  "expensesImportNormalizationRulesDescription": "Rules promoted from accepted clusters. Each one rewrites the merchant column for every retained member of the originating batch.",
+  "@expensesImportNormalizationRulesDescription": {
+    "description": "Description for the normalization rules list in the import surface"
+  },
+  "expensesImportNormalizationRulesEmpty": "No normalization rules yet. Accept a cluster to create one.",
+  "@expensesImportNormalizationRulesEmpty": {
+    "description": "Empty state for the normalization rules list"
+  },
+  "expensesImportClusterAcceptSuccess": "Cluster accepted — normalization rule created.",
+  "@expensesImportClusterAcceptSuccess": {
+    "description": "Snackbar after a successful accept action"
+  },
+  "expensesImportClusterRejectSuccess": "Cluster rejected — no normalization rule was created.",
+  "@expensesImportClusterRejectSuccess": {
+    "description": "Snackbar after a successful reject action"
   },
   "expensesImportTemplateDownload": "Download CSV template",
   "@expensesImportTemplateDownload": {

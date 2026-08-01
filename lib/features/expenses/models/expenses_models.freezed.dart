@@ -14125,11 +14125,11 @@ RateHistoryOut _$RateHistoryOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$RateHistoryOut {
   String get id => throw _privateConstructorUsedError;
-  String get rate => throw _privateConstructorUsedError;
+  int get rate => throw _privateConstructorUsedError;
   @JsonKey(name: 'sourceName')
   String get sourceName => throw _privateConstructorUsedError;
   @JsonKey(name: 'fetchedAtMs')
-  String get fetchedAtMs => throw _privateConstructorUsedError;
+  int get fetchedAtMs => throw _privateConstructorUsedError;
   @JsonKey(name: 'deltaPct')
   double get deltaPct => throw _privateConstructorUsedError;
 
@@ -14152,9 +14152,9 @@ abstract class $RateHistoryOutCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    String rate,
+    int rate,
     @JsonKey(name: 'sourceName') String sourceName,
-    @JsonKey(name: 'fetchedAtMs') String fetchedAtMs,
+    @JsonKey(name: 'fetchedAtMs') int fetchedAtMs,
     @JsonKey(name: 'deltaPct') double deltaPct,
   });
 }
@@ -14189,7 +14189,7 @@ class _$RateHistoryOutCopyWithImpl<$Res, $Val extends RateHistoryOut>
             rate: null == rate
                 ? _value.rate
                 : rate // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as int,
             sourceName: null == sourceName
                 ? _value.sourceName
                 : sourceName // ignore: cast_nullable_to_non_nullable
@@ -14197,7 +14197,7 @@ class _$RateHistoryOutCopyWithImpl<$Res, $Val extends RateHistoryOut>
             fetchedAtMs: null == fetchedAtMs
                 ? _value.fetchedAtMs
                 : fetchedAtMs // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as int,
             deltaPct: null == deltaPct
                 ? _value.deltaPct
                 : deltaPct // ignore: cast_nullable_to_non_nullable
@@ -14219,9 +14219,9 @@ abstract class _$$RateHistoryOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    String rate,
+    int rate,
     @JsonKey(name: 'sourceName') String sourceName,
-    @JsonKey(name: 'fetchedAtMs') String fetchedAtMs,
+    @JsonKey(name: 'fetchedAtMs') int fetchedAtMs,
     @JsonKey(name: 'deltaPct') double deltaPct,
   });
 }
@@ -14255,7 +14255,7 @@ class __$$RateHistoryOutImplCopyWithImpl<$Res>
         rate: null == rate
             ? _value.rate
             : rate // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as int,
         sourceName: null == sourceName
             ? _value.sourceName
             : sourceName // ignore: cast_nullable_to_non_nullable
@@ -14263,7 +14263,7 @@ class __$$RateHistoryOutImplCopyWithImpl<$Res>
         fetchedAtMs: null == fetchedAtMs
             ? _value.fetchedAtMs
             : fetchedAtMs // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as int,
         deltaPct: null == deltaPct
             ? _value.deltaPct
             : deltaPct // ignore: cast_nullable_to_non_nullable
@@ -14290,13 +14290,13 @@ class _$RateHistoryOutImpl implements _RateHistoryOut {
   @override
   final String id;
   @override
-  final String rate;
+  final int rate;
   @override
   @JsonKey(name: 'sourceName')
   final String sourceName;
   @override
   @JsonKey(name: 'fetchedAtMs')
-  final String fetchedAtMs;
+  final int fetchedAtMs;
   @override
   @JsonKey(name: 'deltaPct')
   final double deltaPct;
@@ -14346,9 +14346,9 @@ class _$RateHistoryOutImpl implements _RateHistoryOut {
 abstract class _RateHistoryOut implements RateHistoryOut {
   const factory _RateHistoryOut({
     required final String id,
-    required final String rate,
+    required final int rate,
     @JsonKey(name: 'sourceName') required final String sourceName,
-    @JsonKey(name: 'fetchedAtMs') required final String fetchedAtMs,
+    @JsonKey(name: 'fetchedAtMs') required final int fetchedAtMs,
     @JsonKey(name: 'deltaPct') required final double deltaPct,
   }) = _$RateHistoryOutImpl;
 
@@ -14358,13 +14358,13 @@ abstract class _RateHistoryOut implements RateHistoryOut {
   @override
   String get id;
   @override
-  String get rate;
+  int get rate;
   @override
   @JsonKey(name: 'sourceName')
   String get sourceName;
   @override
   @JsonKey(name: 'fetchedAtMs')
-  String get fetchedAtMs;
+  int get fetchedAtMs;
   @override
   @JsonKey(name: 'deltaPct')
   double get deltaPct;

@@ -35,8 +35,8 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
 
     final spots = <FlSpot>[];
     for (final point in history) {
-      final ms = int.tryParse(point.fetchedAtMs);
-      if (ms == null || ms <= 0) continue;
+      final ms = point.fetchedAtMs;
+      if (ms <= 0) continue;
       spots.add(FlSpot(ms.toDouble(), point.displayRate));
     }
     if (spots.isEmpty) {

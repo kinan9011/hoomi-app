@@ -4456,11 +4456,29 @@ abstract class AppLocalizations {
   /// **'No normalization rules yet.'**
   String get expensesNormalizationRulesEmpty;
 
-  /// v8.1 Phase 23 — label for the active-only filter toggle
+  /// Active toggle on the normalization rules list
   ///
   /// In en, this message translates to:
   /// **'Active'**
   String get expensesNormalizationRulesActiveToggle;
+
+  /// Column header for the source patterns of a normalization rule
+  ///
+  /// In en, this message translates to:
+  /// **'Source pattern'**
+  String get expensesNormalizationRulesColPattern;
+
+  /// Column header for the replacement value of a normalization rule
+  ///
+  /// In en, this message translates to:
+  /// **'Replacement'**
+  String get expensesNormalizationRulesColReplacement;
+
+  /// Column header for the target field of a normalization rule
+  ///
+  /// In en, this message translates to:
+  /// **'Target field'**
+  String get expensesNormalizationRulesColTarget;
 
   /// v8.1 Phase 24 — list-screen title
   ///
@@ -5167,6 +5185,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rules'**
   String get expensesImportTabRules;
+
+  /// Tab label for the merchant clusters + normalization rules tab
+  ///
+  /// In en, this message translates to:
+  /// **'Clusters'**
+  String get expensesImportTabClusters;
+
+  /// Heading for the clusters review section in the import surface
+  ///
+  /// In en, this message translates to:
+  /// **'Pending merchant clusters'**
+  String get expensesImportClustersHeading;
+
+  /// Description for the clusters review section in the import surface
+  ///
+  /// In en, this message translates to:
+  /// **'Each summary groups similar merchant descriptions. Accept to promote one to a normalization rule, or reject to keep the originals as-is.'**
+  String get expensesImportClustersDescription;
+
+  /// Filter chip label for pending clusters
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get expensesImportClustersStatusPending;
+
+  /// Filter chip label for accepted clusters
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get expensesImportClustersStatusAccepted;
+
+  /// Filter chip label for rejected clusters
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get expensesImportClustersStatusRejected;
+
+  /// Accept button on a pending cluster row
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get expensesImportClustersAccept;
+
+  /// Reject button on a pending cluster row
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get expensesImportClustersReject;
+
+  /// Shown when a cluster has no canonical name yet
+  ///
+  /// In en, this message translates to:
+  /// **'(no canonical suggestion)'**
+  String get expensesImportClustersNoCanonical;
+
+  /// Pluralised by the count shown next to it
+  ///
+  /// In en, this message translates to:
+  /// **'members'**
+  String get expensesImportClustersMembers;
+
+  /// Heading for the normalization rules list in the import surface
+  ///
+  /// In en, this message translates to:
+  /// **'Active normalization rules'**
+  String get expensesImportNormalizationRulesHeading;
+
+  /// Description for the normalization rules list in the import surface
+  ///
+  /// In en, this message translates to:
+  /// **'Rules promoted from accepted clusters. Each one rewrites the merchant column for every retained member of the originating batch.'**
+  String get expensesImportNormalizationRulesDescription;
+
+  /// Empty state for the normalization rules list
+  ///
+  /// In en, this message translates to:
+  /// **'No normalization rules yet. Accept a cluster to create one.'**
+  String get expensesImportNormalizationRulesEmpty;
+
+  /// Snackbar after a successful accept action
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster accepted — normalization rule created.'**
+  String get expensesImportClusterAcceptSuccess;
+
+  /// Snackbar after a successful reject action
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster rejected — no normalization rule was created.'**
+  String get expensesImportClusterRejectSuccess;
 
   /// Toolbar CTA to download the CSV starter template
   ///

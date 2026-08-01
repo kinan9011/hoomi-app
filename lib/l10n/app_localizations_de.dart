@@ -2331,6 +2331,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesNormalizationRulesActiveToggle => 'Aktiv';
 
   @override
+  String get expensesNormalizationRulesColPattern => 'Quellmuster';
+
+  @override
+  String get expensesNormalizationRulesColReplacement => 'Ersetzung';
+
+  @override
+  String get expensesNormalizationRulesColTarget => 'Zielfeld';
+
+  @override
   String get expensesEnvelopesTitle => 'Umschläge';
 
   @override
@@ -2703,6 +2712,58 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesImportTabRules => 'Rules';
+
+  @override
+  String get expensesImportTabClusters => 'Cluster';
+
+  @override
+  String get expensesImportClustersHeading => 'Ausstehende Händler-Cluster';
+
+  @override
+  String get expensesImportClustersDescription =>
+      'Jede Zusammenfassung gruppiert ähnliche Händlerbeschreibungen. Akzeptiere, um sie zu einer Normalisierungsregel zu befördern, oder lehne sie ab, um die Originale beizubehalten.';
+
+  @override
+  String get expensesImportClustersStatusPending => 'Ausstehend';
+
+  @override
+  String get expensesImportClustersStatusAccepted => 'Akzeptiert';
+
+  @override
+  String get expensesImportClustersStatusRejected => 'Abgelehnt';
+
+  @override
+  String get expensesImportClustersAccept => 'Akzeptieren';
+
+  @override
+  String get expensesImportClustersReject => 'Ablehnen';
+
+  @override
+  String get expensesImportClustersNoCanonical =>
+      '(kein kanonischer Vorschlag)';
+
+  @override
+  String get expensesImportClustersMembers => 'Mitglieder';
+
+  @override
+  String get expensesImportNormalizationRulesHeading =>
+      'Aktive Normalisierungsregeln';
+
+  @override
+  String get expensesImportNormalizationRulesDescription =>
+      'Regeln aus akzeptierten Clustern. Jede Regel überschreibt die Händlerspalte für jedes beibehaltene Mitglied des Ursprungsstapels.';
+
+  @override
+  String get expensesImportNormalizationRulesEmpty =>
+      'Noch keine Normalisierungsregeln. Akzeptiere einen Cluster, um eine zu erstellen.';
+
+  @override
+  String get expensesImportClusterAcceptSuccess =>
+      'Cluster akzeptiert — Normalisierungsregel erstellt.';
+
+  @override
+  String get expensesImportClusterRejectSuccess =>
+      'Cluster abgelehnt — keine Normalisierungsregel erstellt.';
 
   @override
   String get expensesImportTemplateDownload => 'Download CSV template';

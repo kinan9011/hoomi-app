@@ -24,9 +24,9 @@ void main() {
         seeded: [
           RateHistoryOut(
             id: 'h1',
-            rate: '10800000000',
+            rate: 10800000000,
             sourceName: 'ECB',
-            fetchedAtMs: '1700000000000',
+            fetchedAtMs: 1700000000000,
             deltaPct: 0,
           ),
         ],
