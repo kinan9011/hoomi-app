@@ -2473,6 +2473,74 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesFormatTitle => 'Formateinstellungen';
 
   @override
+  String get expensesFormatSubtitle =>
+      'Passen Sie Datums-, Uhrzeit-, Zahlen- und Geschäftsjahr-Formate für Ihre Gruppe an.';
+
+  @override
+  String get expensesFormatPreviewSection => 'Live-Vorschau';
+
+  @override
+  String get expensesFormatPreviewSubtitle =>
+      'Beispielanzeige Ihrer aktuellen Formatierungseinstellungen';
+
+  @override
+  String get expensesFormatPreviewDate => 'Beispieldatum';
+
+  @override
+  String get expensesFormatPreviewTime => 'Beispieluhrzeit';
+
+  @override
+  String get expensesFormatPreviewNumber => 'Beispielzahl';
+
+  @override
+  String get expensesFormatPreviewNegative => 'Beispiel Negativzahl';
+
+  @override
+  String get expensesFormatReset => 'Entwurf zurücksetzen';
+
+  @override
+  String get expensesFormatPresetsLabel => 'Häufige Vorlagen';
+
+  @override
+  String get expensesFormatRetry => 'Wiederholen';
+
+  @override
+  String get expensesFormatMonthJan => 'Januar (1)';
+
+  @override
+  String get expensesFormatMonthFeb => 'Februar (2)';
+
+  @override
+  String get expensesFormatMonthMar => 'März (3)';
+
+  @override
+  String get expensesFormatMonthApr => 'April (4)';
+
+  @override
+  String get expensesFormatMonthMay => 'Mai (5)';
+
+  @override
+  String get expensesFormatMonthJun => 'Juni (6)';
+
+  @override
+  String get expensesFormatMonthJul => 'Juli (7)';
+
+  @override
+  String get expensesFormatMonthAug => 'August (8)';
+
+  @override
+  String get expensesFormatMonthSep => 'September (9)';
+
+  @override
+  String get expensesFormatMonthOct => 'Oktober (10)';
+
+  @override
+  String get expensesFormatMonthNov => 'November (11)';
+
+  @override
+  String get expensesFormatMonthDec => 'Dezember (12)';
+
+  @override
   String get expensesSettingsTitle => 'Einstellungen';
 
   @override
@@ -2568,11 +2636,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get expensesImportRollback => 'Rollback';
+  String get expensesImportRollback => 'Rückgängig machen';
 
   @override
   String get expensesImportRollbackConfirm =>
-      'Roll back this batch? Every imported transaction will be removed.';
+      'Diesen Importstapel rückgängig machen?';
 
   @override
   String expensesImportRollbackDone(Object count) {
@@ -2641,6 +2709,78 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesImportTitle => 'Import';
+
+  @override
+  String get expensesImportSubtitle =>
+      'Importiere Transaktionen aus CSV-, OFX- oder QIF-Dateien, verwalte Stapel und konfiguriere Empfänger-Regeln.';
+
+  @override
+  String expensesImportPreviewSummary(int totalRows, int showingRows) {
+    return 'Gesamt: $totalRows · Angezeigt: $showingRows';
+  }
+
+  @override
+  String get expensesImportColumnDate => 'Datum';
+
+  @override
+  String get expensesImportColumnAmount => 'Betrag';
+
+  @override
+  String get expensesImportColumnCurrency => 'Wäh.';
+
+  @override
+  String get expensesImportColumnDescription => 'Beschreibung';
+
+  @override
+  String get expensesImportColumnType => 'Typ';
+
+  @override
+  String get expensesImportColumnCategory => 'Kategorie';
+
+  @override
+  String get expensesImportBatchStatusCompleted => 'Abgeschlossen';
+
+  @override
+  String expensesImportBatchDetails(
+    String format,
+    int rowCount,
+    String importedAt,
+  ) {
+    return '$format · $rowCount Zeilen · $importedAt';
+  }
+
+  @override
+  String get expensesImportRuleDeleteConfirmTitle => 'Diese Regel löschen?';
+
+  @override
+  String get expensesImportRuleDeleteConfirmBody =>
+      'Diese Regel wird dauerhaft gelöscht und gilt nicht mehr für zukünftige Importe.';
+
+  @override
+  String expensesImportRuleDetails(String category, int priority) {
+    return 'Kategorie: $category · Priorität $priority';
+  }
+
+  @override
+  String expensesImportTemplateReady(int length) {
+    return 'Vorlage bereit ($length Zeichen)';
+  }
+
+  @override
+  String get expensesImportTemplateEmpty => 'Leere Vorlage';
+
+  @override
+  String get expensesImportRollbackSuccess => 'Importstapel zurückgesetzt';
+
+  @override
+  String get expensesImportDismiss => 'Schließen';
+
+  @override
+  String get expensesImportRetry => 'Erneut versuchen';
+
+  @override
+  String get expensesSettingsSubtitle =>
+      'Verwalte Ausgabeneinstellungen, Schlagwörter, Vorlagen, Wechselkurse, Explorer und Importoptionen.';
 
   @override
   String get expensesLowBalanceTitle => 'Low balance';

@@ -2440,6 +2440,74 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesFormatTitle => 'تفضيلات التنسيق';
 
   @override
+  String get expensesFormatSubtitle =>
+      'تخصيص تنسيقات التاريخ والوقت والأرقام والسنة المالية لمجموعتك.';
+
+  @override
+  String get expensesFormatPreviewSection => 'معاينة مباشرة للتنسيق';
+
+  @override
+  String get expensesFormatPreviewSubtitle =>
+      'عرض توضيحي لخيارات التنسيق الحالية';
+
+  @override
+  String get expensesFormatPreviewDate => 'تاريخ توضيحي';
+
+  @override
+  String get expensesFormatPreviewTime => 'وقت توضيحي';
+
+  @override
+  String get expensesFormatPreviewNumber => 'رقم توضيحي';
+
+  @override
+  String get expensesFormatPreviewNegative => 'رقم سالب توضيحي';
+
+  @override
+  String get expensesFormatReset => 'إعادة ضبط المسودة';
+
+  @override
+  String get expensesFormatPresetsLabel => 'نماذج شائعة';
+
+  @override
+  String get expensesFormatRetry => 'إعادة المحاولة';
+
+  @override
+  String get expensesFormatMonthJan => 'يناير (1)';
+
+  @override
+  String get expensesFormatMonthFeb => 'فبراير (2)';
+
+  @override
+  String get expensesFormatMonthMar => 'مارس (3)';
+
+  @override
+  String get expensesFormatMonthApr => 'أبريل (4)';
+
+  @override
+  String get expensesFormatMonthMay => 'مايو (5)';
+
+  @override
+  String get expensesFormatMonthJun => 'يونيو (6)';
+
+  @override
+  String get expensesFormatMonthJul => 'يوليو (7)';
+
+  @override
+  String get expensesFormatMonthAug => 'أغسطس (8)';
+
+  @override
+  String get expensesFormatMonthSep => 'سبتمبر (9)';
+
+  @override
+  String get expensesFormatMonthOct => 'أكتوبر (10)';
+
+  @override
+  String get expensesFormatMonthNov => 'نوفمبر (11)';
+
+  @override
+  String get expensesFormatMonthDec => 'ديسمبر (12)';
+
+  @override
   String get expensesSettingsTitle => 'الإعدادات';
 
   @override
@@ -2534,11 +2602,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get expensesImportRollback => 'تراجع';
+  String get expensesImportRollback => 'استعادة';
 
   @override
   String get expensesImportRollbackConfirm =>
-      'هل تريد التراجع عن هذه الدفعة؟ سيتم حذف كل المعاملات المستوردة.';
+      'هل تريد التراجع عن دفعة الاستيراد هذه؟';
 
   @override
   String expensesImportRollbackDone(Object count) {
@@ -2607,6 +2675,78 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesImportTitle => 'استيراد';
+
+  @override
+  String get expensesImportSubtitle =>
+      'استورد المعاملات من ملفات CSV أو OFX أو QIF، وادر الدفعات، وقم بإعداد قواعد المستفيدين.';
+
+  @override
+  String expensesImportPreviewSummary(int totalRows, int showingRows) {
+    return 'الإجمالي: $totalRows · المعروض: $showingRows';
+  }
+
+  @override
+  String get expensesImportColumnDate => 'التاريخ';
+
+  @override
+  String get expensesImportColumnAmount => 'المبلغ';
+
+  @override
+  String get expensesImportColumnCurrency => 'العملة';
+
+  @override
+  String get expensesImportColumnDescription => 'الوصف';
+
+  @override
+  String get expensesImportColumnType => 'النوع';
+
+  @override
+  String get expensesImportColumnCategory => 'التصنيف';
+
+  @override
+  String get expensesImportBatchStatusCompleted => 'مكتمل';
+
+  @override
+  String expensesImportBatchDetails(
+    String format,
+    int rowCount,
+    String importedAt,
+  ) {
+    return '$format · $rowCount صفوف · $importedAt';
+  }
+
+  @override
+  String get expensesImportRuleDeleteConfirmTitle => 'هل تريد حذف هذه القاعدة؟';
+
+  @override
+  String get expensesImportRuleDeleteConfirmBody =>
+      'سيتم حذف هذه القاعدة نهائياً ولن تُطبق على الاستيرادات المستقبلية.';
+
+  @override
+  String expensesImportRuleDetails(String category, int priority) {
+    return 'التصنيف: $category · الأولوية $priority';
+  }
+
+  @override
+  String expensesImportTemplateReady(int length) {
+    return 'القالب جاهز ($length حرف)';
+  }
+
+  @override
+  String get expensesImportTemplateEmpty => 'قالب فارغ';
+
+  @override
+  String get expensesImportRollbackSuccess => 'تم التراجع عن دفعة الاستيراد';
+
+  @override
+  String get expensesImportDismiss => 'إغلاق';
+
+  @override
+  String get expensesImportRetry => 'إعادة المحاولة';
+
+  @override
+  String get expensesSettingsSubtitle =>
+      'إدارة إعدادات المصاريف والوسوم والقوالب وأسعار الصرف والمكتشفين وخيارات الاستيراد.';
 
   @override
   String get expensesLowBalanceTitle => 'Low balance';

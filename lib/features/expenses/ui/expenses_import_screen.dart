@@ -4,12 +4,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
-import '../../../core/widgets/inline_error_banner.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/hoomi_data_table.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/meta_chip.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/expenses_repository.dart';
@@ -19,15 +21,18 @@ import '../data/import_rules_list_controller.dart';
 import '../models/expenses_models.dart';
 import 'widgets/import_progress_card.dart';
 
-/// Import wizard: file picker → preview (≤100 rows) → confirm + batches list
-/// (with rollback) + rules CRUD + CSV template download. Phase 106 — UI-09.
+/// Screen widget for importing expenses (CSV/OFX/QIF), managing batches, and configuring rules.
 class ExpensesImportScreen extends ConsumerStatefulWidget {
-  const ExpensesImportScreen({
-    super.key,
-    this.showAppBar = false,
-  });
+  // Optional app bar integration placeholder:
+  // final bool showAppBar;
 
+  /// Whether to show the top [AppBar]. Defaults to `false` when embedded.
   final bool showAppBar;
+
+  // Optional app bar constructor placeholder:
+  // const ExpensesImportScreen({super.key, this.showAppBar = true});
+
+  const ExpensesImportScreen({super.key, this.showAppBar = false});
 
   @override
   ConsumerState<ExpensesImportScreen> createState() =>
@@ -35,6 +40,139 @@ class ExpensesImportScreen extends ConsumerStatefulWidget {
 }
 
 class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
+  String _format = 'csv';
+  String? _accountId;
+  String? _pickedFilename;
+  Uint8List? _pickedBytes;
+  ImportPreviewResponse? _preview;
+  bool _busy = false;
+  String? _errorMessage;
+  String? _activeJobId;
+
+  /*
+  PreferredSizeWidget _buildAppBar(BuildContext context, AppLocalizations l10n) {
+    return AppBar(
+      title: Text(l10n.expensesImportTitle),
+      actions: [
+        IconButton(
+          tooltip: l10n.expensesImportTemplateDownload,
+          icon: const Icon(Icons.download_outlined),
+          onPressed: _downloadTemplate,
+        ),
+      ],
+      bottom: TabBar(
+        tabs: [
+          Tab(text: l10n.expensesImportTabPreview),
+          Tab(text: l10n.expensesImportTabBatches),
+          Tab(text: l10n.expensesImportTabRules),
+        ],
+      ),
+    );
+  }
+  */
+
+  Future<void> _pickFile() async {
+    final res = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['csv', 'ofx', 'qif'],
+      withData: true,
+    );
+    if (res == null || res.files.isEmpty) return;
+    final f = res.files.first;
+    setState(() {
+      _pickedFilename = f.name;
+      _pickedBytes = f.bytes;
+      _preview = null;
+      _errorMessage = null;
+      final ext = f.name.split('.').last.toLowerCase();
+      if (ext == 'ofx' || ext == 'qif' || ext == 'csv') {
+        _format = ext;
+      }
+    });
+  }
+
+  Future<void> _runPreview() async {
+    if (_pickedBytes == null || _pickedFilename == null) return;
+    setState(() {
+      _busy = true;
+      _errorMessage = null;
+    });
+    try {
+      final repo = ref.read(expensesRepositoryProvider);
+      final res = await repo.importPreview(
+        filePath: _pickedFilename ?? 'import.csv',
+        filename: _pickedFilename,
+        format: _format,
+        accountId: _accountId ?? '',
+      );
+      if (mounted) {
+        setState(() {
+          _preview = res;
+          _busy = false;
+        });
+      }
+    } catch (err) {
+      if (mounted) {
+        setState(() {
+          _errorMessage = err.toString();
+          _busy = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _enqueueImport() async {
+    if (_pickedBytes == null || _pickedFilename == null) return;
+    setState(() {
+      _busy = true;
+      _errorMessage = null;
+    });
+    try {
+      final repo = ref.read(expensesRepositoryProvider);
+      final res = await repo.enqueueImport(
+        filePath: _pickedFilename ?? 'import.csv',
+        filename: _pickedFilename,
+        format: _format,
+        accountId: _accountId ?? '',
+      );
+      if (mounted) {
+        setState(() {
+          _activeJobId = res.jobId;
+          _busy = false;
+        });
+      }
+    } catch (err) {
+      if (mounted) {
+        setState(() {
+          _errorMessage = err.toString();
+          _busy = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _downloadTemplate() async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final repo = ref.read(expensesRepositoryProvider);
+      final tpl = await repo.fetchImportTemplate();
+      if (!mounted) return;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            tpl.isNotEmpty
+                ? l10n.expensesImportTemplateReady(tpl.length)
+                : l10n.expensesImportTemplateEmpty,
+          ),
+        ),
+      );
+    } catch (err) {
+      if (!mounted) return;
+      messenger.showSnackBar(SnackBar(content: Text(err.toString())));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -42,6 +180,8 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
+        // Optional app bar integration scaffold placeholder:
+        // appBar: widget.showAppBar ? _buildAppBar(context, l10n) : null,
         appBar: widget.showAppBar
             ? AppBar(
                 title: Text(l10n.expensesImportTitle),
@@ -60,11 +200,38 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
                   ],
                 ),
               )
-            : PreferredSize(
-                preferredSize: const Size.fromHeight(kTextTabBarHeight),
-                child: AppBar(
-                  toolbarHeight: 0,
-                  bottom: TabBar(
+            : null,
+        body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // When optional app bar support is enabled, hide this page header so the
+              // title and navigation action remain single-source.
+              if (!widget.showAppBar)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    HoomiOneUi.minimumSideMargin,
+                    HoomiSpacing.md,
+                    HoomiOneUi.minimumSideMargin,
+                    0,
+                  ),
+                  child: HoomiOneUiViewingHeader(
+                    title: l10n.expensesImportTitle,
+                    subtitle: l10n.expensesImportSubtitle,
+                    action: IconButton(
+                      tooltip: l10n.expensesImportTemplateDownload,
+                      icon: const Icon(Icons.download_outlined),
+                      onPressed: _downloadTemplate,
+                    ),
+                  ),
+                ),
+              if (!widget.showAppBar)
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiOneUi.minimumSideMargin,
+                    vertical: HoomiSpacing.sm,
+                  ),
+                  child: TabBar(
                     tabs: [
                       Tab(text: l10n.expensesImportTabPreview),
                       Tab(text: l10n.expensesImportTabBatches),
@@ -72,153 +239,93 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
                     ],
                   ),
                 ),
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    _PreviewTab(
+                      pickedFilename: _pickedFilename,
+                      pickedBytes: _pickedBytes,
+                      format: _format,
+                      accountId: _accountId,
+                      preview: _preview,
+                      busy: _busy,
+                      errorMessage: _errorMessage,
+                      activeJobId: _activeJobId,
+                      onPickFile: _pickFile,
+                      onFormatChanged: (v) => setState(() => _format = v),
+                      onAccountIdChanged: (v) => setState(() => _accountId = v),
+                      onRunPreview: _runPreview,
+                      onEnqueueImport: _enqueueImport,
+                      onClearError: () => setState(() => _errorMessage = null),
+                      onDismissJob: () => setState(() => _activeJobId = null),
+                    ),
+                    const _BatchesTab(),
+                    const _RulesTab(),
+                  ],
+                ),
               ),
-        body: const SafeArea(
-          child: TabBarView(
-            children: [
-              _PreviewTab(),
-              _BatchesTab(),
-              _RulesTab(),
             ],
           ),
         ),
       ),
     );
   }
-
-  Future<void> _downloadTemplate() async {
-    final l10n = AppLocalizations.of(context)!;
-    final repo = ref.read(expensesRepositoryProvider);
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      final csv = await repo.fetchImportTemplate();
-      if (!mounted) return;
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            csv.isEmpty
-                ? 'Empty template'
-                : 'Template ready (${csv.length} chars)',
-          ),
-        ),
-      );
-    } catch (error) {
-      printError(
-        error,
-        null,
-        '[ExpensesImportScreen] fetchImportTemplate failed',
-      );
-      if (!mounted) return;
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.expensesImportPreviewError)),
-      );
-    }
-  }
 }
 
-// ─── Preview Tab ────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// PREVIEW TAB
+// ─────────────────────────────────────────────────────────────────────────────
 
-class _PreviewTab extends ConsumerStatefulWidget {
-  const _PreviewTab();
+class _PreviewTab extends StatelessWidget {
+  const _PreviewTab({
+    required this.pickedFilename,
+    required this.pickedBytes,
+    required this.format,
+    required this.accountId,
+    required this.preview,
+    required this.busy,
+    required this.errorMessage,
+    required this.activeJobId,
+    required this.onPickFile,
+    required this.onFormatChanged,
+    required this.onAccountIdChanged,
+    required this.onRunPreview,
+    required this.onEnqueueImport,
+    required this.onClearError,
+    required this.onDismissJob,
+  });
 
-  @override
-  ConsumerState<_PreviewTab> createState() => _PreviewTabState();
-}
+  final String? pickedFilename;
+  final Uint8List? pickedBytes;
+  final String format;
+  final String? accountId;
+  final ImportPreviewResponse? preview;
+  final bool busy;
+  final String? errorMessage;
+  final String? activeJobId;
 
-class _PreviewTabState extends ConsumerState<_PreviewTab> {
-  final _formatController = TextEditingController(text: 'csv-default');
-  final _accountIdController = TextEditingController();
-  String? _pickedFilePath;
-  String? _pickedFilename;
-  ImportPreviewResponse? _preview;
-  bool _busy = false;
-  String? _errorMessage;
+  final VoidCallback onPickFile;
+  final ValueChanged<String> onFormatChanged;
+  final ValueChanged<String?> onAccountIdChanged;
+  final VoidCallback onRunPreview;
+  final VoidCallback onEnqueueImport;
+  final VoidCallback onClearError;
+  final VoidCallback onDismissJob;
 
-  /// Phase 22 (v2.3): when non-null, an async import job is in flight and
-  /// the wizard mounts the polling controller for this job id.
-  String? _activeJobId;
+  static const _supportedFormats = ['csv', 'ofx', 'qif', 'csv-default'];
 
-  @override
-  void dispose() {
-    _formatController.dispose();
-    _accountIdController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _pickFile() async {
-    final result = await FilePicker.platform.pickFiles(type: FileType.any);
-    if (result != null && mounted) {
-      setState(() {
-        _pickedFilePath = result.files.single.path;
-        _pickedFilename = result.files.single.name;
-        _errorMessage = null;
-      });
-    }
-  }
-
-  Future<void> _runPreview() async {
-    final l10n = AppLocalizations.of(context)!;
-    if (_pickedFilePath == null) {
-      setState(() => _errorMessage = l10n.expensesImportPickFile);
-      return;
-    }
-    setState(() {
-      _busy = true;
-      _errorMessage = null;
-    });
-    final repo = ref.read(expensesRepositoryProvider);
-    try {
-      final preview = await repo.importPreview(
-        filePath: _pickedFilePath!,
-        filename: _pickedFilename,
-        format: _formatController.text.trim(),
-        accountId: _accountIdController.text.trim(),
-      );
-      if (!mounted) return;
-      setState(() => _preview = preview);
-    } catch (error) {
-      printError(error, null, '[ExpensesImportScreen] importPreview failed');
-      if (!mounted) return;
-      setState(() => _errorMessage = l10n.expensesImportPreviewError);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  /// Phase 22 (v2.3): replaces the synchronous `/import/confirm` with an
-  /// async enqueue + poll loop. Returns immediately with `{job_id}` and the
-  /// wizard mounts the polling controller.
-  Future<void> _runEnqueue() async {
-    final l10n = AppLocalizations.of(context)!;
-    if (_pickedFilePath == null) {
-      setState(() => _errorMessage = l10n.expensesImportPickFile);
-      return;
-    }
-    setState(() {
-      _busy = true;
-      _errorMessage = null;
-    });
-    final repo = ref.read(expensesRepositoryProvider);
-    try {
-      final enqueue = await repo.enqueueImport(
-        filePath: _pickedFilePath!,
-        filename: _pickedFilename,
-        format: _formatController.text.trim(),
-        accountId: _accountIdController.text.trim(),
-      );
-      if (!mounted) return;
-      setState(() {
-        _activeJobId = enqueue.jobId;
-        _busy = false;
-        _preview = null;
-      });
-    } catch (error) {
-      printError(error, null, '[ExpensesImportScreen] enqueueImport failed');
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _errorMessage = l10n.expensesImportConfirmError;
-      });
+  static String _formatLabel(String fmt) {
+    switch (fmt.toLowerCase()) {
+      case 'csv':
+        return 'CSV';
+      case 'ofx':
+        return 'OFX';
+      case 'qif':
+        return 'QIF';
+      case 'csv-default':
+        return 'CSV (Default)';
+      default:
+        return fmt;
     }
   }
 
@@ -227,188 +334,183 @@ class _PreviewTabState extends ConsumerState<_PreviewTab> {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return ListView(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-      children: [
-        HoomiOneUiResponsiveContent(
-          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (_errorMessage != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-                  child: HoomiInlineErrorBanner(
-                    message: _errorMessage!,
-                    retryLabel: 'Dismiss',
-                    onRetry: () => setState(() => _errorMessage = null),
-                  ),
+    final availableFormats = _supportedFormats.contains(format)
+        ? _supportedFormats
+        : [..._supportedFormats, format];
+
+    return HoomiOneUiResponsiveContent(
+      child: ListView(
+        padding: const EdgeInsets.symmetric(
+          horizontal: HoomiOneUi.minimumSideMargin,
+          vertical: HoomiSpacing.md,
+        ),
+        children: [
+          if (errorMessage != null) ...[
+            ErrorView(message: errorMessage!, onRetry: onClearError),
+            const SizedBox(height: HoomiSpacing.md),
+          ],
+
+          // File Picker Block
+          HoomiOneUiInteractionBlock(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    FilledButton.icon(
+                      onPressed: onPickFile,
+                      icon: const Icon(Icons.upload_file_outlined),
+                      label: Text(l10n.expensesImportPickFile),
+                    ),
+                    const SizedBox(width: HoomiSpacing.md),
+                    Expanded(
+                      child: Text(
+                        pickedFilename ?? l10n.expensesImportPickFileHint,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: pickedFilename != null
+                              ? colors.onSurface
+                              : colors.onSurfaceVariant,
+                          fontWeight: pickedFilename != null
+                              ? FontWeight.w600
+                              : FontWeight.normal,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
-              Row(
-                children: [
-                  FilledButton.icon(
-                    onPressed: _busy || _activeJobId != null
-                        ? null
-                        : _pickFile,
-                    icon: const Icon(Icons.upload_file_outlined),
-                    label: Text(l10n.expensesImportPickFile),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      _pickedFilename ?? l10n.expensesImportPickFileHint,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: colors.inkMuted),
+              ],
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+
+          // Configuration Block
+          HoomiOneUiFormSection(
+            title: l10n.expensesImportFormatLabel,
+            description: l10n.expensesImportSubtitle,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                DropdownButtonFormField<String>(
+                  key: const Key('importFormatDropdown'),
+                  initialValue: availableFormats.contains(format)
+                      ? format
+                      : availableFormats.first,
+                  decoration: InputDecoration(
+                    labelText: l10n.expensesImportFormatLabel,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusMd,
+                      ),
                     ),
                   ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              TextField(
-                controller: _formatController,
-                decoration: InputDecoration(
-                  labelText: l10n.expensesImportFormatLabel,
-                  border: const OutlineInputBorder(),
+                  items: availableFormats.map((fmt) {
+                    return DropdownMenuItem<String>(
+                      value: fmt,
+                      child: Text(_formatLabel(fmt)),
+                    );
+                  }).toList(),
+                  onChanged: (v) {
+                    if (v != null) {
+                      onFormatChanged(v);
+                    }
+                  },
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                TextField(
+                  controller: TextEditingController(text: accountId ?? ''),
+                  decoration: InputDecoration(
+                    labelText: l10n.expensesImportAccountIdLabel,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusMd,
+                      ),
+                    ),
+                  ),
+                  onChanged: (v) => onAccountIdChanged(v.isEmpty ? null : v),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+
+          // Action Buttons
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.tonal(
+                  onPressed: pickedBytes != null && !busy ? onRunPreview : null,
+                  child: Text(l10n.expensesImportRunPreview),
                 ),
               ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextField(
-                controller: _accountIdController,
-                decoration: InputDecoration(
-                  labelText: l10n.expensesImportAccountIdLabel,
-                  border: const OutlineInputBorder(),
+              const SizedBox(width: HoomiSpacing.md),
+              Expanded(
+                child: FilledButton(
+                  onPressed: pickedBytes != null && !busy
+                      ? onEnqueueImport
+                      : null,
+                  child: Text(l10n.expensesImportRunConfirm),
                 ),
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              Row(
-                children: [
-                  FilledButton.tonal(
-                    onPressed:
-                        _busy || _activeJobId != null ? null : _runPreview,
-                    child: Text(l10n.expensesImportRunPreview),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  FilledButton(
-                    onPressed: _busy ||
-                            _activeJobId != null ||
-                            _pickedFilePath == null
-                        ? null
-                        : _runEnqueue,
-                    child: Text(l10n.expensesImportRunConfirm),
-                  ),
-                ],
               ),
             ],
           ),
-        ),
-        const SizedBox(height: HoomiSpacing.md),
-        // Phase 22 (v2.3): when a job is queued, the progress card replaces
-        // the synchronous preview table.
-        if (_activeJobId != null)
-          _JobProgressSection(
-            jobId: _activeJobId!,
-            onCompleted: () async {
-              await ref.read(importBatchesListControllerProvider.notifier).load();
-              if (!mounted) return;
-              setState(() {
-                _activeJobId = null;
-                _preview = null;
-                _pickedFilePath = null;
-                _pickedFilename = null;
-              });
-            },
-            onCancel: () {
-              ref
-                  .read(importJobStatusControllerProvider(_activeJobId!)
-                      .notifier)
-                  .cancel();
-              setState(() => _activeJobId = null);
-            },
-          ),
-        if (_busy) const LoadingView(),
-        if (!_busy && _activeJobId == null && _preview == null)
-          HoomiOneUiResponsiveContent(
-            padding: const EdgeInsets.all(HoomiSpacing.lg),
-            child: EmptyStateView(
+          const SizedBox(height: HoomiSpacing.lg),
+
+          // Results / Job status
+          if (activeJobId != null) ...[
+            HoomiOneUiFocusBlock(
+              child: Column(
+                children: [
+                  _JobProgressSection(
+                    jobId: activeJobId!,
+                    onDismiss: onDismissJob,
+                  ),
+                  const SizedBox(height: HoomiSpacing.sm),
+                  TextButton(
+                    onPressed: onDismissJob,
+                    child: Text(l10n.expensesImportDismiss),
+                  ),
+                ],
+              ),
+            ),
+          ] else if (busy) ...[
+            const Padding(
+              padding: EdgeInsets.all(HoomiSpacing.xl),
+              child: LoadingView(),
+            ),
+          ] else if (preview != null) ...[
+            _PreviewTable(preview: preview!),
+          ] else ...[
+            EmptyStateView(
               icon: Icons.preview_outlined,
               title: l10n.expensesImportEmptyPreview,
             ),
-          ),
-        if (!_busy && _activeJobId == null && _preview != null)
-          HoomiOneUiResponsiveContent(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-            child: _PreviewTable(preview: _preview!),
-          ),
-      ],
+          ],
+        ],
+      ),
     );
   }
 }
 
-/// Phase 22 (v2.3): subscribes to the polling controller for a single
-/// import job and renders the progress card. Hands off to the parent's
-/// `onCompleted` / `onCancel` callbacks when the loop terminates.
 class _JobProgressSection extends ConsumerWidget {
-  const _JobProgressSection({
-    required this.jobId,
-    required this.onCompleted,
-    required this.onCancel,
-  });
+  const _JobProgressSection({required this.jobId, required this.onDismiss});
 
   final String jobId;
-  final Future<void> Function() onCompleted;
-  final VoidCallback onCancel;
+  final VoidCallback onDismiss;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    final state = ref.watch(importJobStatusControllerProvider(jobId));
-    final controller =
-        ref.read(importJobStatusControllerProvider(jobId).notifier);
-
-    ref.listen<ImportJobPollState>(
-      importJobStatusControllerProvider(jobId),
-      (prev, next) {
-        if (prev?.status == ImportJobPollStatus.polling &&
-            next.status == ImportJobPollStatus.completed) {
-          messenger.showSnackBar(
-            SnackBar(
-              content: Text(
-                l10n.expensesImportResultSummary(
-                  next.job?.inserted ?? 0,
-                  next.job?.skipped ?? 0,
-                  next.job?.failed ?? 0,
-                ),
-              ),
-            ),
-          );
-          onCompleted();
-        } else if (prev?.status == ImportJobPollStatus.polling &&
-            next.status == ImportJobPollStatus.failed) {
-          messenger.showSnackBar(
-            SnackBar(
-              content: Text(
-                next.job != null && next.job!.errorMessage.isNotEmpty
-                    ? next.job!.errorMessage
-                    : l10n.expensesImportJobFailed,
-              ),
-            ),
-          );
-        } else if (next.status == ImportJobPollStatus.stalled) {
-          messenger.showSnackBar(
-            SnackBar(content: Text(l10n.expensesImportJobStalled)),
-          );
-        }
-      },
+    final pollState = ref.watch(importJobStatusControllerProvider(jobId));
+    final controller = ref.read(
+      importJobStatusControllerProvider(jobId).notifier,
     );
 
-    return HoomiOneUiResponsiveContent(
-      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-      child: ImportProgressCard(
-        state: state,
-        onRetry: () => controller.retry(),
-        onCancel: onCancel,
-      ),
+    return ImportProgressCard(
+      state: pollState,
+      onRetry: controller.retry,
+      onCancel: controller.cancel,
     );
   }
 }
@@ -420,587 +522,497 @@ class _PreviewTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final locale = Localizations.localeOf(context).toString();
-    final dateFmt = DateFormat('yyyy-MM-dd', locale);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+          padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
           child: Text(
-            'Total: ${preview.totalRows} · Showing ${preview.rows.length}',
+            l10n.expensesImportPreviewSummary(
+              preview.totalRows,
+              preview.rows.length,
+            ),
             style: TextStyle(
-              color: colors.inkMuted,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
+              color: colors.onSurfaceVariant,
             ),
           ),
         ),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: DataTable(
-            columns: const [
-              DataColumn(label: Text('Date')),
-              DataColumn(label: Text('Amount')),
-              DataColumn(label: Text('Cur')),
-              DataColumn(label: Text('Description')),
-              DataColumn(label: Text('Type')),
-              DataColumn(label: Text('Category')),
-            ],
-            rows: preview.rows
-                .map(
-                  (r) => DataRow(
-                    cells: [
-                      DataCell(
-                        Text(
-                          dateFmt.format(
-                            DateTime.fromMillisecondsSinceEpoch(r.date),
-                          ),
-                        ),
-                      ),
-                      DataCell(Text(r.amount.toStringAsFixed(2))),
-                      DataCell(Text(r.currency)),
-                      DataCell(Text(r.description)),
-                      DataCell(Text(r.type)),
-                      DataCell(Text(r.categoryName)),
-                    ],
-                  ),
-                )
-                .toList(growable: false),
-          ),
+        HoomiDataTable(
+          columns: [
+            DataColumn(label: Text(l10n.expensesImportColumnDate)),
+            DataColumn(label: Text(l10n.expensesImportColumnAmount)),
+            DataColumn(label: Text(l10n.expensesImportColumnCurrency)),
+            DataColumn(label: Text(l10n.expensesImportColumnDescription)),
+            DataColumn(label: Text(l10n.expensesImportColumnType)),
+            DataColumn(label: Text(l10n.expensesImportColumnCategory)),
+          ],
+          rows: [
+            for (final r in preview.rows)
+              DataRow(
+                cells: [
+                  DataCell(Text(r.date.toString())),
+                  DataCell(Text(r.amount.toStringAsFixed(2))),
+                  DataCell(Text(r.currency)),
+                  DataCell(Text(r.description)),
+                  DataCell(Text(r.type)),
+                  DataCell(Text(r.categoryName)),
+                ],
+              ),
+          ],
         ),
       ],
     );
   }
 }
 
-// ─── Batches Tab ────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// BATCHES TAB
+// ─────────────────────────────────────────────────────────────────────────────
 
 class _BatchesTab extends ConsumerWidget {
   const _BatchesTab();
+
+  Future<void> _confirmRollback(
+    BuildContext context,
+    WidgetRef ref,
+    ImportBatchOut batch,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (ctx) => ConfirmDeleteSheet(
+        icon: Icons.undo,
+        title: l10n.expensesImportRollbackConfirm,
+        description: '',
+        destructiveLabel: l10n.expensesImportRollback,
+        keepLabel: l10n.expensesImportRuleCancel,
+        onConfirm: () async {
+          final messenger = ScaffoldMessenger.of(context);
+          try {
+            await ref
+                .read(importBatchesListControllerProvider.notifier)
+                .rollback(batch.id);
+            if (!context.mounted) return;
+            messenger.showSnackBar(
+              SnackBar(content: Text(l10n.expensesImportRollbackSuccess)),
+            );
+          } catch (err) {
+            if (!context.mounted) return;
+            messenger.showSnackBar(SnackBar(content: Text(err.toString())));
+          }
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(importBatchesListControllerProvider);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    Widget body;
-    switch (state.status) {
-      case ImportBatchesListStatus.initial:
-      case ImportBatchesListStatus.loading:
-        body = const LoadingView();
-      case ImportBatchesListStatus.error:
-        body = Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: HoomiInlineErrorBanner(
-            message: l10n.expensesImportBatchesLoadError,
-            retryLabel: 'Retry',
-            onRetry: () =>
-                ref.read(importBatchesListControllerProvider.notifier).load(),
-          ),
-        );
-      case ImportBatchesListStatus.loaded:
-        if (state.batches.isEmpty) {
-          body = EmptyStateView(
-            icon: Icons.history,
-            title: l10n.expensesImportBatchesEmpty,
-          );
-        } else {
-          body = ListView.separated(
-            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-            itemCount: state.batches.length,
-            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
-            itemBuilder: (context, i) {
-              final b = state.batches[i];
-              return HoomiOneUiResponsiveContent(
-                padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-                child: HoomiOneUiFocusBlock(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  child: _BatchRow(
-                    batch: b,
-                    onRollback: () => _confirmRollback(context, ref, b.id),
-                  ),
+    return HoomiOneUiResponsiveContent(
+      child: Builder(
+        builder: (context) {
+          if (state.status == ImportBatchesListStatus.loading) {
+            return const LoadingView();
+          }
+          if (state.status == ImportBatchesListStatus.error) {
+            return Padding(
+              padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
+              child: ErrorView(
+                message: l10n.expensesImportBatchesLoadError,
+                onRetry: () => ref
+                    .read(importBatchesListControllerProvider.notifier)
+                    .load(),
+              ),
+            );
+          }
+          final batches = state.batches;
+          if (batches.isEmpty) {
+            return EmptyStateView(
+              icon: Icons.history,
+              title: l10n.expensesImportBatchesEmpty,
+            );
+          }
+
+          final dateFmt = DateFormat.yMMMd();
+
+          return ListView.separated(
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiOneUi.minimumSideMargin,
+              vertical: HoomiSpacing.md,
+            ),
+            itemCount: batches.length,
+            separatorBuilder: (context, index) =>
+                const SizedBox(height: HoomiSpacing.sm),
+            itemBuilder: (ctx, i) {
+              final b = batches[i];
+              return HoomiOneUiFocusBlock(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  b.filename,
+                                  style: HoomiOneUi.mainList(context),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: HoomiSpacing.sm),
+                              HoomiStatusPill(
+                                label: l10n.expensesImportBatchStatusCompleted,
+                                color: colors.success,
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: HoomiSpacing.xs),
+                          Text(
+                            l10n.expensesImportBatchDetails(
+                              b.format,
+                              b.rowCount,
+                              dateFmt.format(b.importedAt),
+                            ),
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      icon: Icon(Icons.undo, color: colors.danger),
+                      tooltip: l10n.expensesImportRollback,
+                      onPressed: () => _confirmRollback(context, ref, b),
+                    ),
+                  ],
                 ),
               );
             },
           );
-        }
-    }
-    return RefreshIndicator(
-      onRefresh: () =>
-          ref.read(importBatchesListControllerProvider.notifier).load(),
-      child: body,
-    );
-  }
-
-  Future<void> _confirmRollback(
-    BuildContext context,
-    WidgetRef ref,
-    String batchId,
-  ) async {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    final confirmed = await showModalBottomSheet<bool>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.expensesImportRollbackConfirm,
-                style: Theme.of(ctx).textTheme.titleMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.danger,
-                  foregroundColor: colors.surface,
-                ),
-                onPressed: () => Navigator.of(ctx).pop(true),
-                child: Text(l10n.expensesImportRollback),
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextButton(
-                onPressed: () => Navigator.of(ctx).pop(false),
-                child: Text(l10n.expensesImportRuleCancel),
-              ),
-            ],
-          ),
-        ),
+        },
       ),
     );
-    if (confirmed != true) return;
-    if (!context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      final deleted = await ref
-          .read(importBatchesListControllerProvider.notifier)
-          .rollback(batchId);
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(l10n.expensesImportRollbackDone(deleted.deleted)),
-        ),
-      );
-    } catch (_) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.expensesImportBatchesLoadError)),
-      );
-    }
   }
 }
 
-class _BatchRow extends StatelessWidget {
-  const _BatchRow({required this.batch, required this.onRollback});
-
-  final ImportBatchOut batch;
-  final VoidCallback onRollback;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final locale = Localizations.localeOf(context).toString();
-    final dateFmt = DateFormat('yyyy-MM-dd HH:mm', locale);
-
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      batch.filename,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: colors.ink,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.success.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      'Completed',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: colors.success,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(
-                '${batch.format} · ${batch.rowCount} rows · ${dateFmt.format(batch.importedAt)}',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: colors.inkMuted,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: HoomiSpacing.sm),
-        IconButton(
-          onPressed: onRollback,
-          icon: Icon(Icons.undo, color: colors.danger),
-          tooltip: l10n.expensesImportRollback,
-        ),
-      ],
-    );
-  }
-}
-
-// ─── Rules Tab ───────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// RULES TAB
+// ─────────────────────────────────────────────────────────────────────────────
 
 class _RulesTab extends ConsumerWidget {
   const _RulesTab();
+
+  Future<void> _openRuleSheet(
+    BuildContext context,
+    WidgetRef ref, [
+    ImportRuleOut? rule,
+  ]) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (ctx) => _RuleFormSheet(rule: rule),
+    );
+  }
+
+  Future<void> _confirmDeleteRule(
+    BuildContext context,
+    WidgetRef ref,
+    ImportRuleOut rule,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    await showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (ctx) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline,
+        title: l10n.expensesImportRuleDeleteConfirmTitle,
+        description: l10n.expensesImportRuleDeleteConfirmBody,
+        destructiveLabel: l10n.expensesImportRuleDelete,
+        keepLabel: l10n.expensesImportRuleCancel,
+        onConfirm: () async {
+          final messenger = ScaffoldMessenger.of(context);
+          try {
+            await ref
+                .read(importRulesListControllerProvider.notifier)
+                .delete(rule.id);
+          } catch (err) {
+            if (!context.mounted) return;
+            messenger.showSnackBar(SnackBar(content: Text(err.toString())));
+          }
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(importRulesListControllerProvider);
-
-    Widget body;
-    switch (state.status) {
-      case ImportRulesListStatus.initial:
-      case ImportRulesListStatus.loading:
-        body = const LoadingView();
-      case ImportRulesListStatus.error:
-        body = Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          child: HoomiInlineErrorBanner(
-            message: l10n.expensesImportRulesLoadError,
-            retryLabel: 'Retry',
-            onRetry: () =>
-                ref.read(importRulesListControllerProvider.notifier).load(),
-          ),
-        );
-      case ImportRulesListStatus.loaded:
-        if (state.rules.isEmpty) {
-          body = EmptyStateView(
-            icon: Icons.rule_outlined,
-            title: l10n.expensesImportRulesEmpty,
-          );
-        } else {
-          body = ListView.separated(
-            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-            itemCount: state.rules.length,
-            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
-            itemBuilder: (context, i) {
-              final r = state.rules[i];
-              return HoomiOneUiResponsiveContent(
-                padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-                child: HoomiOneUiFocusBlock(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  child: _RuleRow(
-                    rule: r,
-                    onEdit: () => _editRule(context, ref, existing: r),
-                    onDelete: () => _deleteRule(context, ref, r.id),
-                  ),
-                ),
-              );
-            },
-          );
-        }
-    }
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Scaffold(
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () =>
-              ref.read(importRulesListControllerProvider.notifier).load(),
-          child: body,
-        ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _openRuleSheet(context, ref),
+        icon: const Icon(Icons.add),
+        label: Text(l10n.expensesImportRuleNew),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _editRule(context, ref),
-        tooltip: l10n.expensesImportRuleNew,
-        child: const Icon(Icons.add),
-      ),
-    );
-  }
-
-  Future<void> _editRule(
-    BuildContext context,
-    WidgetRef ref, {
-    ImportRuleOut? existing,
-  }) async {
-    final request = await showModalBottomSheet<ImportRuleCreate>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (ctx) => _RuleFormSheet(existing: existing),
-    );
-    if (request == null) return;
-    if (!context.mounted) return;
-    final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      if (existing == null) {
-        await ref
-            .read(importRulesListControllerProvider.notifier)
-            .create(request);
-      } else {
-        await ref
-            .read(importRulesListControllerProvider.notifier)
-            .update(existing.id, request);
-      }
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.expensesImportRuleSaved)),
-      );
-    } catch (_) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.expensesImportRuleSaveError)),
-      );
-    }
-  }
-
-  Future<void> _deleteRule(
-    BuildContext context,
-    WidgetRef ref,
-    String id,
-  ) async {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    final confirmed = await showModalBottomSheet<bool>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'Delete this rule?',
-                style: Theme.of(ctx).textTheme.titleMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.danger,
-                  foregroundColor: colors.surface,
+      body: HoomiOneUiResponsiveContent(
+        child: Builder(
+          builder: (context) {
+            if (state.status == ImportRulesListStatus.loading) {
+              return const LoadingView();
+            }
+            if (state.status == ImportRulesListStatus.error) {
+              return Padding(
+                padding: const EdgeInsets.all(HoomiOneUi.minimumSideMargin),
+                child: ErrorView(
+                  message: l10n.expensesImportRulesLoadError,
+                  onRetry: () => ref
+                      .read(importRulesListControllerProvider.notifier)
+                      .load(),
                 ),
-                onPressed: () => Navigator.of(ctx).pop(true),
-                child: const Text('Delete'),
+              );
+            }
+            final rules = state.rules;
+            if (rules.isEmpty) {
+              return EmptyStateView(
+                icon: Icons.rule_outlined,
+                title: l10n.expensesImportRulesEmpty,
+              );
+            }
+
+            return ListView.separated(
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiOneUi.minimumSideMargin,
+                vertical: HoomiSpacing.md,
               ),
-              const SizedBox(height: HoomiSpacing.sm),
-              TextButton(
-                onPressed: () => Navigator.of(ctx).pop(false),
-                child: Text(l10n.expensesImportRuleCancel),
-              ),
-            ],
-          ),
+              itemCount: rules.length,
+              separatorBuilder: (context, index) =>
+                  const SizedBox(height: HoomiSpacing.sm),
+              itemBuilder: (ctx, i) {
+                final r = rules[i];
+                return HoomiOneUiFocusBlock(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              r.payeePattern,
+                              style: HoomiOneUi.mainList(context),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            const SizedBox(height: HoomiSpacing.xs),
+                            Text(
+                              l10n.expensesImportRuleDetails(
+                                r.categoryId ?? '—',
+                                r.priority,
+                              ),
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.edit_outlined),
+                        tooltip: l10n.expensesImportRuleEdit,
+                        onPressed: () => _openRuleSheet(context, ref, r),
+                      ),
+                      IconButton(
+                        icon: Icon(Icons.delete_outline, color: colors.danger),
+                        tooltip: l10n.expensesImportRuleDelete,
+                        onPressed: () => _confirmDeleteRule(context, ref, r),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
         ),
       ),
     );
-    if (confirmed != true) return;
-    if (!context.mounted) return;
-
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await ref.read(importRulesListControllerProvider.notifier).delete(id);
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.expensesImportRuleDeleted)),
-      );
-    } catch (_) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.expensesImportRuleSaveError)),
-      );
-    }
   }
 }
 
-class _RuleRow extends StatelessWidget {
-  const _RuleRow({
-    required this.rule,
-    required this.onEdit,
-    required this.onDelete,
-  });
+class _RuleFormSheet extends ConsumerStatefulWidget {
+  const _RuleFormSheet({this.rule});
 
-  final ImportRuleOut rule;
-  final VoidCallback onEdit;
-  final VoidCallback onDelete;
+  final ImportRuleOut? rule;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                rule.payeePattern,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: colors.ink,
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(
-                'category: ${rule.categoryId ?? "—"} · priority ${rule.priority}',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: colors.inkMuted,
-                ),
-              ),
-            ],
-          ),
-        ),
-        Switch(
-          value: true, // Dummy toggle per UI specs
-          activeColor: colors.success,
-          onChanged: (val) {},
-        ),
-        IconButton(
-          icon: Icon(Icons.edit_outlined, color: colors.accent),
-          onPressed: onEdit,
-        ),
-        IconButton(
-          icon: Icon(Icons.delete_outline, color: colors.danger),
-          onPressed: onDelete,
-        ),
-      ],
-    );
-  }
+  ConsumerState<_RuleFormSheet> createState() => _RuleFormSheetState();
 }
 
-class _RuleFormSheet extends StatefulWidget {
-  const _RuleFormSheet({this.existing});
-
-  final ImportRuleOut? existing;
-
-  @override
-  State<_RuleFormSheet> createState() => _RuleFormSheetState();
-}
-
-class _RuleFormSheetState extends State<_RuleFormSheet> {
-  late final TextEditingController _pattern;
-  late final TextEditingController _category;
-  late final TextEditingController _priority;
+class _RuleFormSheetState extends ConsumerState<_RuleFormSheet> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _payeeController;
+  late final TextEditingController _categoryController;
+  late final TextEditingController _priorityController;
+  bool _busy = false;
 
   @override
   void initState() {
     super.initState();
-    _pattern = TextEditingController(text: widget.existing?.payeePattern ?? '');
-    _category = TextEditingController(text: widget.existing?.categoryId ?? '');
-    _priority = TextEditingController(
-      text: (widget.existing?.priority ?? 0).toString(),
+    _payeeController = TextEditingController(
+      text: widget.rule?.payeePattern ?? '',
+    );
+    _categoryController = TextEditingController(
+      text: widget.rule?.categoryId ?? '',
+    );
+    _priorityController = TextEditingController(
+      text: (widget.rule?.priority ?? 0).toString(),
     );
   }
 
   @override
   void dispose() {
-    _pattern.dispose();
-    _category.dispose();
-    _priority.dispose();
+    _payeeController.dispose();
+    _categoryController.dispose();
+    _priorityController.dispose();
     super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _busy = true);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final notifier = ref.read(importRulesListControllerProvider.notifier);
+      final payee = _payeeController.text.trim();
+      final cat = _categoryController.text.trim();
+      final categoryId = cat.isEmpty ? null : cat;
+      final priority = int.tryParse(_priorityController.text.trim()) ?? 0;
+
+      final req = ImportRuleCreate(
+        payeePattern: payee,
+        categoryId: categoryId,
+        priority: priority,
+      );
+
+      if (widget.rule == null) {
+        await notifier.create(req);
+      } else {
+        await notifier.update(widget.rule!.id, req);
+      }
+      if (mounted) Navigator.of(context).pop();
+    } catch (err) {
+      if (mounted) {
+        setState(() => _busy = false);
+        messenger.showSnackBar(SnackBar(content: Text(err.toString())));
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
 
     return Padding(
-      padding: EdgeInsets.only(bottom: bottomInset),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: HoomiOneUiResponsiveContent(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    l10n.expensesImportRuleEdit,
-                    style: HoomiOneUi.title(context),
-                  ),
-                  const SizedBox(height: HoomiSpacing.lg),
-                  TextField(
-                    controller: _pattern,
-                    decoration: InputDecoration(
-                      labelText: l10n.expensesImportRulePatternLabel,
-                      hintText: l10n.expensesImportRulePatternHint,
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              HoomiOneUiFormSection(
+                title: widget.rule == null
+                    ? l10n.expensesImportRuleNew
+                    : l10n.expensesImportRuleEdit,
+                description: l10n.expensesImportSubtitle,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextFormField(
+                      controller: _payeeController,
+                      decoration: InputDecoration(
+                        labelText: l10n.expensesImportRulePatternLabel,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusMd,
+                          ),
+                        ),
+                      ),
+                      validator: (v) => v == null || v.trim().isEmpty
+                          ? l10n.expensesImportRulePatternLabel
+                          : null,
                     ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  TextField(
-                    controller: _category,
-                    decoration: InputDecoration(
-                      labelText: l10n.expensesImportRuleCategoryLabel,
+                    const SizedBox(height: HoomiSpacing.sm),
+                    TextFormField(
+                      controller: _categoryController,
+                      decoration: InputDecoration(
+                        labelText: l10n.expensesImportRuleCategoryLabel,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusMd,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  TextField(
-                    controller: _priority,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: InputDecoration(
-                      labelText: l10n.expensesImportRulePriorityLabel,
+                    const SizedBox(height: HoomiSpacing.sm),
+                    TextFormField(
+                      controller: _priorityController,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: InputDecoration(
+                        labelText: l10n.expensesImportRulePriorityLabel,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusMd,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          HoomiOneUiSubmitBar(
-            isSubmitting: false,
-            submitLabel: l10n.expensesImportRuleSave,
-            cancelLabel: l10n.expensesImportRuleCancel,
-            onCancel: () => Navigator.of(context).pop(),
-            onSubmit: () {
-              final pattern = _pattern.text.trim();
-              final category = _category.text.trim();
-              final priority = int.tryParse(_priority.text.trim()) ?? 0;
-              if (pattern.isEmpty) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.expensesImportPickFile)),
-                );
-                return;
-              }
-              Navigator.of(context).pop(
-                ImportRuleCreate(
-                  payeePattern: pattern,
-                  categoryId: category.isEmpty ? null : category,
-                  priority: priority,
+                  ],
                 ),
-              );
-            },
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              HoomiOneUiSubmitBar(
+                submitLabel: l10n.expensesImportRuleSave,
+                cancelLabel: l10n.expensesImportRuleCancel,
+                isSubmitting: _busy,
+                onSubmit: _submit,
+                onCancel: () => Navigator.of(context).pop(),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

@@ -1,7 +1,7 @@
-// Phase 115 — UI-15. Settings hub: tabs replicating the v2 settings.vue screen.
-
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import 'expenses_exchange_rates_screen.dart';
 import 'expenses_explorers_screen.dart';
@@ -10,70 +10,79 @@ import 'expenses_import_screen.dart';
 import 'expenses_tags_screen.dart';
 import 'expenses_templates_screen.dart';
 
+/// Available tabs on the expenses settings screen.
 enum SettingsTab {
-  tags('tags'),
-  templates('templates'),
-  exchangeRates('exchange-rates'),
-  explorer('explorer'),
-  import('import'),
-  preferences('preferences');
+  tags,
+  templates,
+  exchangeRates,
+  explorers,
+  import,
+  preferences;
 
-  const SettingsTab(this.urlKey);
-
-  final String urlKey;
-
-  static SettingsTab fromUrlKey(String? key) {
-    if (key == null) return SettingsTab.tags;
-    for (final tab in SettingsTab.values) {
-      if (tab.urlKey == key) return tab;
+  String get urlKey {
+    switch (this) {
+      case SettingsTab.tags:
+        return 'tags';
+      case SettingsTab.templates:
+        return 'templates';
+      case SettingsTab.exchangeRates:
+        return 'exchange-rates';
+      case SettingsTab.explorers:
+        return 'explorers';
+      case SettingsTab.import:
+        return 'import';
+      case SettingsTab.preferences:
+        return 'format';
     }
-    return SettingsTab.tags;
   }
 }
 
-/// Tabbed settings hub mirroring `pages/expenses/settings.vue`.
-///
-/// Each tab body is the existing dedicated screen (tags, templates, exchange
-/// rates, explorers, import, format preferences) embedded without their own
-/// AppBar so the host owns the chrome.
+/// Settings hub screen hosting expense configuration sub-screens in tabs.
 class ExpensesSettingsScreen extends StatelessWidget {
-  const ExpensesSettingsScreen({super.key, this.initialTabIndex = 0});
+  // Optional app bar integration placeholder:
+  // final bool showAppBar;
 
-  /// 0-based index matching [SettingsTab.values]. Expected to be wired from
-  /// the `?tab=...` query parameter by the router factory.
+  /// Whether to show the top [AppBar]. Defaults to `true`.
+  final bool showAppBar;
+
+  /// 0-based index matching [SettingsTab.values].
   final int initialTabIndex;
+
+  // Optional app bar constructor placeholder:
+  // const ExpensesSettingsScreen({super.key, this.showAppBar = true, this.initialTabIndex = 0});
+
+  const ExpensesSettingsScreen({
+    super.key,
+    this.showAppBar = true,
+    this.initialTabIndex = 0,
+  });
+
+  /*
+  PreferredSizeWidget _buildAppBar(BuildContext context, AppLocalizations l10n, List<SettingsTab> tabs) {
+    return AppBar(
+      title: Text(l10n.expensesSettingsTitle),
+      bottom: TabBar(
+        isScrollable: true,
+        tabs: [for (final tab in tabs) Tab(text: _label(l10n, tab))],
+      ),
+    );
+  }
+  */
 
   String _label(AppLocalizations l10n, SettingsTab tab) {
     switch (tab) {
       case SettingsTab.tags:
-        return l10n.expensesSettingsTabTags;
+        return l10n.expensesTagsTitle;
       case SettingsTab.templates:
-        return l10n.expensesSettingsTabTemplates;
+        return l10n.expensesTemplatesTitle;
       case SettingsTab.exchangeRates:
-        return l10n.expensesSettingsTabExchangeRates;
-      case SettingsTab.explorer:
-        return l10n.expensesSettingsTabExplorer;
+        return l10n.expensesExchangeRatesTitle;
+      case SettingsTab.explorers:
+        return l10n.expensesExplorersTitle;
       case SettingsTab.import:
-        return l10n.expensesSettingsTabImport;
+        return l10n.expensesImportTitle;
       case SettingsTab.preferences:
-        return l10n.expensesSettingsTabPreferences;
-    }
-  }
-
-  Widget _bodyFor(SettingsTab tab) {
-    switch (tab) {
-      case SettingsTab.tags:
-        return const ExpensesTagsScreen();
-      case SettingsTab.templates:
-        return const ExpensesTemplatesScreen();
-      case SettingsTab.exchangeRates:
-        return const ExpensesExchangeRatesScreen();
-      case SettingsTab.explorer:
-        return const ExpensesExplorersScreen();
-      case SettingsTab.import:
-        return const ExpensesImportScreen();
-      case SettingsTab.preferences:
-        return const ExpensesFormatPreferencesScreen(showAppBar: false);
+        return l10n.expensesFormatTitle;
     }
   }
 
@@ -81,21 +90,68 @@ class ExpensesSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final tabs = SettingsTab.values;
-    final safeIndex = initialTabIndex.clamp(0, tabs.length - 1);
 
     return DefaultTabController(
       length: tabs.length,
-      initialIndex: safeIndex,
+      initialIndex: initialTabIndex.clamp(0, tabs.length - 1),
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.expensesSettingsTitle),
-          bottom: TabBar(
-            isScrollable: true,
-            tabs: [for (final tab in tabs) Tab(text: _label(l10n, tab))],
+        // Optional app bar integration scaffold placeholder:
+        // appBar: showAppBar ? _buildAppBar(context, l10n, tabs) : null,
+        appBar: showAppBar
+            ? AppBar(
+                title: Text(l10n.expensesSettingsTitle),
+                bottom: TabBar(
+                  isScrollable: true,
+                  tabs: [for (final tab in tabs) Tab(text: _label(l10n, tab))],
+                ),
+              )
+            : null,
+        body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // When optional app bar support is enabled, hide this page header so the
+              // title and navigation action remain single-source.
+              if (!showAppBar)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    HoomiOneUi.minimumSideMargin,
+                    HoomiSpacing.md,
+                    HoomiOneUi.minimumSideMargin,
+                    0,
+                  ),
+                  child: HoomiOneUiViewingHeader(
+                    title: l10n.expensesSettingsTitle,
+                    subtitle: l10n.expensesSettingsSubtitle,
+                  ),
+                ),
+              if (!showAppBar)
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiOneUi.minimumSideMargin,
+                    vertical: HoomiSpacing.sm,
+                  ),
+                  child: TabBar(
+                    isScrollable: true,
+                    tabs: [
+                      for (final tab in tabs) Tab(text: _label(l10n, tab)),
+                    ],
+                  ),
+                ),
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    const ExpensesTagsScreen(showAppBar: false),
+                    const ExpensesTemplatesScreen(),
+                    const ExpensesExchangeRatesScreen(),
+                    const ExpensesExplorersScreen(),
+                    const ExpensesImportScreen(showAppBar: false),
+                    const ExpensesFormatPreferencesScreen(showAppBar: false),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ),
-        body: TabBarView(
-          children: [for (final tab in tabs) _bodyFor(tab)],
         ),
       ),
     );

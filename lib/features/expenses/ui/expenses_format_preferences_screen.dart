@@ -1,19 +1,33 @@
-// Phase 111 — UI-14. Format preferences screen (date / time / number / calendar).
+// Phase 111 — UI-14. Format preferences screen (date / time / number / calendar / fiscal year).
+
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/inline_error_banner.dart';
+import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/meta_chip.dart';
+import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/format_preferences_controller.dart';
 import '../models/expenses_models.dart';
 
 /// Form screen for per-group display format preferences.
 class ExpensesFormatPreferencesScreen extends ConsumerStatefulWidget {
-  const ExpensesFormatPreferencesScreen({super.key, this.showAppBar = true});
+  // Optional app bar integration placeholder:
+  // final bool showAppBar;
 
+  /// Whether to show the top [AppBar]. Defaults to `true`.
   final bool showAppBar;
+
+  // Optional app bar constructor placeholder:
+  // const ExpensesFormatPreferencesScreen({super.key, this.showAppBar = true});
+
+  const ExpensesFormatPreferencesScreen({super.key, this.showAppBar = true});
 
   @override
   ConsumerState<ExpensesFormatPreferencesScreen> createState() =>
@@ -24,202 +38,642 @@ class _ExpensesFormatPreferencesScreenState
     extends ConsumerState<ExpensesFormatPreferencesScreen> {
   final _dateFmtCtrl = TextEditingController();
   final _numberFmtCtrl = TextEditingController();
+  final _dateFocusNode = FocusNode();
+  final _numberFocusNode = FocusNode();
 
   @override
   void dispose() {
     _dateFmtCtrl.dispose();
     _numberFmtCtrl.dispose();
+    _dateFocusNode.dispose();
+    _numberFocusNode.dispose();
     super.dispose();
+  }
+
+  PreferredSizeWidget _buildAppBar(
+    BuildContext context,
+    AppLocalizations l10n,
+    FormatPreferencesState state,
+    FormatPreferencesController controller,
+  ) {
+    final prefs = state.preferences;
+    final isSaving = state.status == FormatPreferencesStatus.saving;
+
+    return AppBar(
+      title: Text(l10n.expensesFormatTitle),
+      actions: [
+        IconButton(
+          tooltip: l10n.expensesSettingsSaveCta,
+          icon: const Icon(Icons.save_outlined),
+          onPressed: prefs == null || isSaving
+              ? null
+              : () => _save(context, controller),
+        ),
+      ],
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(formatPreferencesControllerProvider);
     final controller = ref.read(formatPreferencesControllerProvider.notifier);
-
     final prefs = state.preferences;
-    // Lazy-init controllers once the prefs arrive.
-    if (prefs != null && _dateFmtCtrl.text.isEmpty) {
-      _dateFmtCtrl.text = prefs.dateFormat;
-      _numberFmtCtrl.text = prefs.numberFormat;
+
+    // Sync controllers when preferences arrive or change outside text input.
+    if (prefs != null) {
+      if (!_dateFocusNode.hasFocus && _dateFmtCtrl.text != prefs.dateFormat) {
+        _dateFmtCtrl.text = prefs.dateFormat;
+      }
+      if (!_numberFocusNode.hasFocus &&
+          _numberFmtCtrl.text != prefs.numberFormat) {
+        _numberFmtCtrl.text = prefs.numberFormat;
+      }
     }
 
     return Scaffold(
+      // Optional app bar integration scaffold placeholder:
+      // appBar: widget.showAppBar ? _buildAppBar(context, l10n, state, controller) : null,
       appBar: widget.showAppBar
-          ? AppBar(
-              title: Text(l10n.expensesFormatTitle),
-              actions: [
-                IconButton(
-                  icon: const Icon(Icons.save_outlined),
-                  onPressed:
-                      prefs == null || state.status == FormatPreferencesStatus.saving
-                      ? null
-                      : () => _save(context, controller),
-                ),
-              ],
-            )
+          ? _buildAppBar(context, l10n, state, controller)
           : null,
       body: SafeArea(
         top: !widget.showAppBar,
-        child: _body(context, state, prefs, colors, l10n, controller),
+        child: _buildBody(context, state, prefs, l10n, controller),
       ),
     );
   }
 
-  Widget _body(
+  Widget _buildBody(
     BuildContext context,
     FormatPreferencesState state,
     FormatPreferences? prefs,
-    HoomiColors colors,
     AppLocalizations l10n,
     FormatPreferencesController controller,
   ) {
     switch (state.status) {
       case FormatPreferencesStatus.loading:
-      case FormatPreferencesStatus.saving:
         if (prefs == null) {
-          return const Center(child: CircularProgressIndicator());
+          return LoadingView(message: l10n.expensesFormatTitle);
         }
-        return _form(context, prefs, colors, l10n, controller);
+        return _buildForm(context, state, prefs, l10n, controller);
       case FormatPreferencesStatus.error:
         if (prefs == null) {
-          return _ErrorState(message: state.error?.toString() ?? '');
+          return ErrorView(
+            message: state.error?.toString() ?? l10n.expensesFormatLoadError,
+            onRetry: controller.load,
+            retryLabel: l10n.expensesFormatRetry,
+          );
         }
-        return Column(
-          children: [
-            _Banner(
-              text: state.error?.toString() ?? l10n.expensesFormatLoadError,
-              colors: colors,
-            ),
-            Expanded(child: _form(context, prefs, colors, l10n, controller)),
-          ],
-        );
+        return _buildForm(context, state, prefs, l10n, controller);
+      case FormatPreferencesStatus.saving:
       case FormatPreferencesStatus.loaded:
       case FormatPreferencesStatus.saved:
         if (prefs == null) {
-          return const Center(child: CircularProgressIndicator());
+          return LoadingView(message: l10n.expensesFormatTitle);
         }
-        return _form(context, prefs, colors, l10n, controller);
+        return _buildForm(context, state, prefs, l10n, controller);
     }
   }
 
-  Widget _form(
+  Widget _buildForm(
     BuildContext context,
+    FormatPreferencesState state,
     FormatPreferences prefs,
-    HoomiColors colors,
     AppLocalizations l10n,
     FormatPreferencesController controller,
   ) {
-    return ListView(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.md,
-      ).copyWith(top: HoomiSpacing.lg, bottom: HoomiSpacing.xl),
+    return Column(
       children: [
-        _SectionTitle(text: l10n.expensesFormatDateSection),
-        const SizedBox(height: HoomiSpacing.sm),
-        TextField(
-          controller: _dateFmtCtrl,
-          decoration: InputDecoration(
-            labelText: l10n.expensesFormatDateFormatLabel,
-            helperText: l10n.expensesFormatDateFormatHelper,
-            border: const OutlineInputBorder(),
+        Expanded(
+          child: SingleChildScrollView(
+            child: HoomiOneUiResponsiveContent(
+              maxWidth: HoomiOneUi.formMaxContentWidth,
+              padding: const EdgeInsets.symmetric(
+                vertical: HoomiOneUi.sectionSpacing,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // When optional app bar support is enabled, hide this page header so the
+                  // title and navigation action remain single-source.
+                  if (!widget.showAppBar)
+                    HoomiOneUiViewingHeader(
+                      title: l10n.expensesFormatTitle,
+                      subtitle: l10n.expensesFormatSubtitle,
+                    ),
+
+                  if (state.status == FormatPreferencesStatus.error &&
+                      state.error != null) ...[
+                    HoomiInlineErrorBanner(
+                      message:
+                          state.error?.toString() ??
+                          l10n.expensesFormatSaveError,
+                      retryLabel: l10n.expensesFormatRetry,
+                      onRetry: () =>
+                          _save(context, controller, popOnSuccess: false),
+                    ),
+                    const SizedBox(height: HoomiOneUi.sectionSpacing),
+                  ],
+
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final isWide = constraints.maxWidth >= 800;
+
+                      if (isWide) {
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  _buildLivePreviewCard(context, prefs, l10n),
+                                  const SizedBox(
+                                    height: HoomiOneUi.sectionSpacing,
+                                  ),
+                                  _buildDateTimeSection(
+                                    context,
+                                    prefs,
+                                    l10n,
+                                    controller,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: HoomiOneUi.sectionSpacing),
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  _buildNumberSection(
+                                    context,
+                                    prefs,
+                                    l10n,
+                                    controller,
+                                  ),
+                                  const SizedBox(
+                                    height: HoomiOneUi.sectionSpacing,
+                                  ),
+                                  _buildFiscalYearSection(
+                                    context,
+                                    prefs,
+                                    l10n,
+                                    controller,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        );
+                      }
+
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _buildLivePreviewCard(context, prefs, l10n),
+                          const SizedBox(height: HoomiOneUi.sectionSpacing),
+                          _buildDateTimeSection(
+                            context,
+                            prefs,
+                            l10n,
+                            controller,
+                          ),
+                          const SizedBox(height: HoomiOneUi.sectionSpacing),
+                          _buildNumberSection(context, prefs, l10n, controller),
+                          const SizedBox(height: HoomiOneUi.sectionSpacing),
+                          _buildFiscalYearSection(
+                            context,
+                            prefs,
+                            l10n,
+                            controller,
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
           ),
-          onChanged: (v) =>
-              controller.updateDraft(prefs.copyWith(dateFormat: v)),
         ),
-        const SizedBox(height: HoomiSpacing.md),
-        _EnumChoice<TimeFormat>(
-          label: l10n.expensesFormatTimeFormatLabel,
-          value: prefs.timeFormat,
-          options: TimeFormat.values,
-          labelOf: (v) => v == TimeFormat.h12
-              ? l10n.expensesFormatTime12h
-              : l10n.expensesFormatTime24h,
-          onChanged: (v) =>
-              controller.updateDraft(prefs.copyWith(timeFormat: v)),
+
+        // Bottom submit bar for save / reset actions
+        HoomiOneUiSubmitBar(
+          isSubmitting: state.status == FormatPreferencesStatus.saving,
+          submitLabel: l10n.expensesSettingsSaveCta,
+          cancelLabel: l10n.expensesFormatReset,
+          onCancel: controller.load,
+          onSubmit: state.status == FormatPreferencesStatus.saving
+              ? null
+              : () =>
+                    _save(context, controller, popOnSuccess: widget.showAppBar),
         ),
-        const SizedBox(height: HoomiSpacing.md),
-        _EnumChoice<FirstDayOfWeek>(
-          label: l10n.expensesFormatFirstDayLabel,
-          value: prefs.firstDayOfWeek,
-          options: FirstDayOfWeek.values,
-          labelOf: (v) => v == FirstDayOfWeek.sunday
-              ? l10n.expensesFormatFirstDaySunday
-              : l10n.expensesFormatFirstDayMonday,
-          onChanged: (v) =>
-              controller.updateDraft(prefs.copyWith(firstDayOfWeek: v)),
-        ),
-        const SizedBox(height: HoomiSpacing.md),
-        _EnumChoice<CalendarSystem>(
-          label: l10n.expensesFormatCalendarLabel,
-          value: prefs.calendarSystem,
-          options: CalendarSystem.values,
-          labelOf: (v) => switch (v) {
-            CalendarSystem.gregorian => l10n.expensesFormatCalendarGregorian,
-            CalendarSystem.jalali => l10n.expensesFormatCalendarJalali,
-            CalendarSystem.lunarAnnotation => l10n.expensesFormatCalendarLunar,
-          },
-          onChanged: (v) =>
-              controller.updateDraft(prefs.copyWith(calendarSystem: v)),
-        ),
-        const SizedBox(height: HoomiSpacing.lg),
-        _SectionTitle(text: l10n.expensesFormatNumberSection),
-        const SizedBox(height: HoomiSpacing.sm),
-        TextField(
-          controller: _numberFmtCtrl,
-          decoration: InputDecoration(
-            labelText: l10n.expensesFormatNumberFormatLabel,
-            helperText: l10n.expensesFormatNumberFormatHelper,
-            border: const OutlineInputBorder(),
-          ),
-          onChanged: (v) =>
-              controller.updateDraft(prefs.copyWith(numberFormat: v)),
-        ),
-        const SizedBox(height: HoomiSpacing.md),
-        _EnumChoice<int>(
-          label: l10n.expensesFormatDecimalPrecisionLabel,
-          value: prefs.decimalPrecision,
-          options: const <int>[0, 1, 2, 3],
-          labelOf: (v) => v.toString(),
-          onChanged: (v) =>
-              controller.updateDraft(prefs.copyWith(decimalPrecision: v)),
-        ),
-        const SizedBox(height: HoomiSpacing.md),
-        _EnumChoice<NegativeFormat>(
-          label: l10n.expensesFormatNegativeFormatLabel,
-          value: prefs.negativeFormat,
-          options: NegativeFormat.values,
-          labelOf: (v) => switch (v) {
-            NegativeFormat.minus => l10n.expensesFormatNegativeMinus,
-            NegativeFormat.parens => l10n.expensesFormatNegativeParens,
-            NegativeFormat.none => l10n.expensesFormatNegativeNone,
-          },
-          onChanged: (v) =>
-              controller.updateDraft(prefs.copyWith(negativeFormat: v)),
-        ),
-        const SizedBox(height: HoomiSpacing.lg),
-        _SectionTitle(text: l10n.expensesFormatFiscalYearSection),
-        const SizedBox(height: HoomiSpacing.sm),
-        _EnumChoice<int>(
-          label: l10n.expensesFormatFiscalYearStartLabel,
-          value: prefs.fiscalYearStart,
-          options: const <int>[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          labelOf: (v) => v == 0 ? l10n.expensesFormatFiscalYearNone : '$v',
-          onChanged: (v) =>
-              controller.updateDraft(prefs.copyWith(fiscalYearStart: v)),
-        ),
-        if (!widget.showAppBar) ...[
-          const SizedBox(height: HoomiSpacing.lg),
-          FilledButton.icon(
-            onPressed: () => _save(context, controller, popOnSuccess: false),
-            icon: const Icon(Icons.save_outlined),
-            label: Text(l10n.expensesSettingsSaveCta),
-          ),
-        ],
       ],
     );
+  }
+
+  Widget _buildLivePreviewCard(
+    BuildContext context,
+    FormatPreferences prefs,
+    AppLocalizations l10n,
+  ) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    final sampleDate = _formatSampleDate(
+      prefs.dateFormat,
+      prefs.calendarSystem,
+    );
+    final sampleTime = _formatSampleTime(prefs.timeFormat);
+    final sampleNumber = _formatSampleNumber(
+      prefs.numberFormat,
+      prefs.decimalPrecision,
+      123456.789,
+    );
+    final sampleNegative = _formatSampleNumber(
+      prefs.numberFormat,
+      prefs.decimalPrecision,
+      -123456.789,
+      isNegative: true,
+      negativeFormat: prefs.negativeFormat,
+    );
+
+    return HoomiOneUiFocusBlock(
+      padding: const EdgeInsets.all(HoomiOneUi.internalPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.tune_outlined, color: colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.expensesFormatPreviewSection,
+                  style: HoomiOneUi.title(context),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.expensesFormatPreviewSubtitle,
+            style: HoomiOneUi.subList(
+              context,
+            )?.copyWith(color: colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+
+          // Grid of sample format previews
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final isCompact = constraints.maxWidth < 420;
+              final tiles = [
+                _PreviewTile(
+                  label: l10n.expensesFormatPreviewDate,
+                  value: sampleDate,
+                  icon: Icons.calendar_today_outlined,
+                  colors: colors,
+                ),
+                _PreviewTile(
+                  label: l10n.expensesFormatPreviewTime,
+                  value: sampleTime,
+                  icon: Icons.access_time_outlined,
+                  colors: colors,
+                ),
+                _PreviewTile(
+                  label: l10n.expensesFormatPreviewNumber,
+                  value: sampleNumber,
+                  icon: Icons.pin_outlined,
+                  colors: colors,
+                ),
+                _PreviewTile(
+                  label: l10n.expensesFormatPreviewNegative,
+                  value: sampleNegative,
+                  icon: Icons.exposure_minus_1_outlined,
+                  colors: colors,
+                ),
+              ];
+
+              if (isCompact) {
+                return Column(
+                  children: [
+                    for (final tile in tiles) ...[
+                      tile,
+                      const SizedBox(height: HoomiSpacing.xs),
+                    ],
+                  ],
+                );
+              }
+
+              return GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: HoomiSpacing.xs,
+                crossAxisSpacing: HoomiSpacing.xs,
+                childAspectRatio: 2.8,
+                children: tiles,
+              );
+            },
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          Wrap(
+            spacing: HoomiSpacing.xs,
+            runSpacing: HoomiSpacing.xs,
+            children: [
+              HoomiMetaChip(
+                label: prefs.firstDayOfWeek == FirstDayOfWeek.sunday
+                    ? l10n.expensesFormatFirstDaySunday
+                    : l10n.expensesFormatFirstDayMonday,
+                icon: Icons.today_outlined,
+              ),
+              HoomiMetaChip(
+                label: switch (prefs.calendarSystem) {
+                  CalendarSystem.gregorian =>
+                    l10n.expensesFormatCalendarGregorian,
+                  CalendarSystem.jalali => l10n.expensesFormatCalendarJalali,
+                  CalendarSystem.lunarAnnotation =>
+                    l10n.expensesFormatCalendarLunar,
+                },
+                icon: Icons.edit_calendar_outlined,
+              ),
+              HoomiMetaChip(
+                label: prefs.fiscalYearStart == 0
+                    ? l10n.expensesFormatFiscalYearNone
+                    : _monthLabel(l10n, prefs.fiscalYearStart),
+                icon: Icons.account_balance_outlined,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDateTimeSection(
+    BuildContext context,
+    FormatPreferences prefs,
+    AppLocalizations l10n,
+    FormatPreferencesController controller,
+  ) {
+    final datePresets = const [
+      'yyyy-MM-dd',
+      'dd/MM/yyyy',
+      'MM/dd/yyyy',
+      'dd.MM.yyyy',
+    ];
+
+    return HoomiOneUiFormSection(
+      title: l10n.expensesFormatDateSection,
+      description: l10n.expensesFormatDateFormatHelper,
+      focus: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: _dateFmtCtrl,
+            focusNode: _dateFocusNode,
+            decoration: InputDecoration(
+              labelText: l10n.expensesFormatDateFormatLabel,
+              helperText: l10n.expensesFormatDateFormatHelper,
+              border: const OutlineInputBorder(),
+              suffixIcon: _dateFmtCtrl.text.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.clear),
+                      onPressed: () {
+                        _dateFmtCtrl.clear();
+                        controller.updateDraft(prefs.copyWith(dateFormat: ''));
+                      },
+                    )
+                  : null,
+            ),
+            onChanged: (v) =>
+                controller.updateDraft(prefs.copyWith(dateFormat: v)),
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Wrap(
+            spacing: HoomiSpacing.xs,
+            runSpacing: HoomiSpacing.xs,
+            children: [
+              for (final preset in datePresets)
+                ActionChip(
+                  label: Text(preset),
+                  avatar: prefs.dateFormat == preset
+                      ? const Icon(Icons.check, size: 16)
+                      : null,
+                  onPressed: () {
+                    _dateFmtCtrl.text = preset;
+                    controller.updateDraft(prefs.copyWith(dateFormat: preset));
+                  },
+                ),
+            ],
+          ),
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          _EnumSegmentChoice<TimeFormat>(
+            label: l10n.expensesFormatTimeFormatLabel,
+            value: prefs.timeFormat,
+            options: TimeFormat.values,
+            labelOf: (v) => v == TimeFormat.h12
+                ? l10n.expensesFormatTime12h
+                : l10n.expensesFormatTime24h,
+            onChanged: (v) =>
+                controller.updateDraft(prefs.copyWith(timeFormat: v)),
+          ),
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          _EnumSegmentChoice<FirstDayOfWeek>(
+            label: l10n.expensesFormatFirstDayLabel,
+            value: prefs.firstDayOfWeek,
+            options: FirstDayOfWeek.values,
+            labelOf: (v) => v == FirstDayOfWeek.sunday
+                ? l10n.expensesFormatFirstDaySunday
+                : l10n.expensesFormatFirstDayMonday,
+            onChanged: (v) =>
+                controller.updateDraft(prefs.copyWith(firstDayOfWeek: v)),
+          ),
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          _EnumSegmentChoice<CalendarSystem>(
+            label: l10n.expensesFormatCalendarLabel,
+            value: prefs.calendarSystem,
+            options: CalendarSystem.values,
+            labelOf: (v) => switch (v) {
+              CalendarSystem.gregorian => l10n.expensesFormatCalendarGregorian,
+              CalendarSystem.jalali => l10n.expensesFormatCalendarJalali,
+              CalendarSystem.lunarAnnotation =>
+                l10n.expensesFormatCalendarLunar,
+            },
+            onChanged: (v) =>
+                controller.updateDraft(prefs.copyWith(calendarSystem: v)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNumberSection(
+    BuildContext context,
+    FormatPreferences prefs,
+    AppLocalizations l10n,
+    FormatPreferencesController controller,
+  ) {
+    final numberPresets = const [
+      '1,234.56',
+      '1.234,56',
+      '1 234,56',
+      '1\'234.56',
+    ];
+
+    return HoomiOneUiFormSection(
+      title: l10n.expensesFormatNumberSection,
+      description: l10n.expensesFormatNumberFormatHelper,
+      focus: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: _numberFmtCtrl,
+            focusNode: _numberFocusNode,
+            decoration: InputDecoration(
+              labelText: l10n.expensesFormatNumberFormatLabel,
+              helperText: l10n.expensesFormatNumberFormatHelper,
+              border: const OutlineInputBorder(),
+              suffixIcon: _numberFmtCtrl.text.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.clear),
+                      onPressed: () {
+                        _numberFmtCtrl.clear();
+                        controller.updateDraft(
+                          prefs.copyWith(numberFormat: ''),
+                        );
+                      },
+                    )
+                  : null,
+            ),
+            onChanged: (v) =>
+                controller.updateDraft(prefs.copyWith(numberFormat: v)),
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Wrap(
+            spacing: HoomiSpacing.xs,
+            runSpacing: HoomiSpacing.xs,
+            children: [
+              for (final preset in numberPresets)
+                ActionChip(
+                  label: Text(preset),
+                  avatar: prefs.numberFormat == preset
+                      ? const Icon(Icons.check, size: 16)
+                      : null,
+                  onPressed: () {
+                    _numberFmtCtrl.text = preset;
+                    controller.updateDraft(
+                      prefs.copyWith(numberFormat: preset),
+                    );
+                  },
+                ),
+            ],
+          ),
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          _EnumSegmentChoice<int>(
+            label: l10n.expensesFormatDecimalPrecisionLabel,
+            value: prefs.decimalPrecision,
+            options: const [0, 1, 2, 3],
+            labelOf: (v) => '$v',
+            onChanged: (v) =>
+                controller.updateDraft(prefs.copyWith(decimalPrecision: v)),
+          ),
+          const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          _EnumSegmentChoice<NegativeFormat>(
+            label: l10n.expensesFormatNegativeFormatLabel,
+            value: prefs.negativeFormat,
+            options: NegativeFormat.values,
+            labelOf: (v) => switch (v) {
+              NegativeFormat.minus => l10n.expensesFormatNegativeMinus,
+              NegativeFormat.parens => l10n.expensesFormatNegativeParens,
+              NegativeFormat.none => l10n.expensesFormatNegativeNone,
+            },
+            onChanged: (v) =>
+                controller.updateDraft(prefs.copyWith(negativeFormat: v)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFiscalYearSection(
+    BuildContext context,
+    FormatPreferences prefs,
+    AppLocalizations l10n,
+    FormatPreferencesController controller,
+  ) {
+    return HoomiOneUiFormSection(
+      title: l10n.expensesFormatFiscalYearSection,
+      description: l10n.expensesFormatFiscalYearStartLabel,
+      focus: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          DropdownButtonFormField<int>(
+            initialValue: prefs.fiscalYearStart,
+            decoration: InputDecoration(
+              labelText: l10n.expensesFormatFiscalYearStartLabel,
+              border: const OutlineInputBorder(),
+              prefixIcon: const Icon(Icons.calendar_month_outlined),
+            ),
+            items: [
+              DropdownMenuItem<int>(
+                value: 0,
+                child: Text(l10n.expensesFormatFiscalYearNone),
+              ),
+              for (var month = 1; month <= 12; month++)
+                DropdownMenuItem<int>(
+                  value: month,
+                  child: Text(_monthLabel(l10n, month)),
+                ),
+            ],
+            onChanged: (v) {
+              if (v != null) {
+                controller.updateDraft(prefs.copyWith(fiscalYearStart: v));
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _monthLabel(AppLocalizations l10n, int month) {
+    switch (month) {
+      case 1:
+        return l10n.expensesFormatMonthJan;
+      case 2:
+        return l10n.expensesFormatMonthFeb;
+      case 3:
+        return l10n.expensesFormatMonthMar;
+      case 4:
+        return l10n.expensesFormatMonthApr;
+      case 5:
+        return l10n.expensesFormatMonthMay;
+      case 6:
+        return l10n.expensesFormatMonthJun;
+      case 7:
+        return l10n.expensesFormatMonthJul;
+      case 8:
+        return l10n.expensesFormatMonthAug;
+      case 9:
+        return l10n.expensesFormatMonthSep;
+      case 10:
+        return l10n.expensesFormatMonthOct;
+      case 11:
+        return l10n.expensesFormatMonthNov;
+      case 12:
+        return l10n.expensesFormatMonthDec;
+      default:
+        return '$month';
+    }
   }
 
   Future<void> _save(
@@ -245,25 +699,147 @@ class _ExpensesFormatPreferencesScreenState
       navigator.maybePop();
     }
   }
+
+  String _formatSampleDate(String pattern, CalendarSystem calendar) {
+    final now = DateTime(2026, 8, 1);
+    if (pattern.trim().isEmpty) return '2026-08-01';
+    try {
+      var s = pattern;
+      s = s.replaceAll('yyyy', now.year.toString());
+      s = s.replaceAll('yy', (now.year % 100).toString().padLeft(2, '0'));
+      s = s.replaceAll('MM', now.month.toString().padLeft(2, '0'));
+      s = s.replaceAll('M', now.month.toString());
+      s = s.replaceAll('dd', now.day.toString().padLeft(2, '0'));
+      s = s.replaceAll('d', now.day.toString());
+      if (calendar == CalendarSystem.jalali) {
+        s += ' (Jalali)';
+      } else if (calendar == CalendarSystem.lunarAnnotation) {
+        s += ' (Lunar)';
+      }
+      return s;
+    } catch (_) {
+      return '2026-08-01';
+    }
+  }
+
+  String _formatSampleTime(TimeFormat timeFormat) {
+    switch (timeFormat) {
+      case TimeFormat.h12:
+        return '2:35 PM';
+      case TimeFormat.h24:
+        return '14:35';
+    }
+  }
+
+  String _formatSampleNumber(
+    String formatPattern,
+    int precision,
+    double amount, {
+    bool isNegative = false,
+    NegativeFormat negativeFormat = NegativeFormat.minus,
+  }) {
+    final hasCommaDecimal = formatPattern.contains(RegExp(r'\d,\d{2}$'));
+    final decimalSep = hasCommaDecimal ? ',' : '.';
+    final thousandSep = hasCommaDecimal ? '.' : ',';
+
+    final absAmount = amount.abs();
+    final integerPart = absAmount.truncate();
+    final fractionalPart = ((absAmount - integerPart) * math.pow(10, precision))
+        .round();
+
+    final intStr = integerPart.toString();
+    final buffer = StringBuffer();
+    for (var i = 0; i < intStr.length; i++) {
+      if (i > 0 && (intStr.length - i) % 3 == 0) {
+        buffer.write(thousandSep);
+      }
+      buffer.write(intStr[i]);
+    }
+
+    String numStr = buffer.toString();
+    if (precision > 0) {
+      numStr +=
+          '$decimalSep${fractionalPart.toString().padLeft(precision, '0')}';
+    }
+
+    if (isNegative) {
+      switch (negativeFormat) {
+        case NegativeFormat.minus:
+          return '-$numStr';
+        case NegativeFormat.parens:
+          return '($numStr)';
+        case NegativeFormat.none:
+          return numStr;
+      }
+    }
+
+    return numStr;
+  }
 }
 
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.text});
-  final String text;
+class _PreviewTile extends StatelessWidget {
+  const _PreviewTile({
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.colors,
+  });
+
+  final String label;
+  final String value;
+  final IconData icon;
+  final HoomiColors colors;
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: Theme.of(
-        context,
-      ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.sm,
+        vertical: HoomiSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: colorScheme.primary),
+          const SizedBox(width: HoomiSpacing.xs),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: HoomiOneUi.subList(
+                    context,
+                  )?.copyWith(color: colorScheme.onSurfaceVariant),
+                ),
+                Text(
+                  value,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: HoomiOneUi.mainList(
+                    context,
+                  )?.copyWith(fontWeight: FontWeight.w600),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
 
-class _EnumChoice<T> extends StatelessWidget {
-  const _EnumChoice({
+class _EnumSegmentChoice<T> extends StatelessWidget {
+  const _EnumSegmentChoice({
     required this.label,
     required this.value,
     required this.options,
@@ -279,51 +855,37 @@ class _EnumChoice<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label),
+        Text(
+          label,
+          style: HoomiOneUi.subheader(
+            context,
+          )?.copyWith(color: colorScheme.onSurface),
+        ),
         const SizedBox(height: HoomiSpacing.xs),
         Wrap(
           spacing: HoomiSpacing.xs,
+          runSpacing: HoomiSpacing.xs,
           children: options
               .map(
-                (o) => ChoiceChip(
-                  label: Text(labelOf(o)),
-                  selected: o == value,
-                  onSelected: (_) => onChanged(o),
+                (o) => ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: HoomiOneUi.minimumTouchTarget,
+                  ),
+                  child: ChoiceChip(
+                    label: Text(labelOf(o)),
+                    selected: o == value,
+                    onSelected: (_) => onChanged(o),
+                  ),
                 ),
               )
               .toList(growable: false),
         ),
       ],
     );
-  }
-}
-
-class _Banner extends StatelessWidget {
-  const _Banner({required this.text, required this.colors});
-
-  final String text;
-  final HoomiColors colors;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: colors.danger,
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      child: Text(text),
-    );
-  }
-}
-
-class _ErrorState extends StatelessWidget {
-  const _ErrorState({required this.message});
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(child: Text(message));
   }
 }

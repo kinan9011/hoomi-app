@@ -107,9 +107,37 @@ void main() {
       );
       await tester.pump();
       // Switch to batches tab
-      await tester.tap(find.text('Batches'));
-      await tester.pump();
+      await tester.tap(find.text('Batches').first);
+      await tester.pumpAndSettle();
       expect(find.byIcon(Icons.history), findsWidgets);
+    });
+
+    testWidgets('renders import format dropdown picker with format options', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _wrap(const ExpensesImportScreen(), [
+          importBatchesListControllerProvider.overrideWith(
+            (ref) => _FakeBatchesController(
+              const ImportBatchesListState(
+                status: ImportBatchesListStatus.loaded,
+                batches: <ImportBatchOut>[],
+              ),
+            ),
+          ),
+          importRulesListControllerProvider.overrideWith(
+            (ref) => _FakeRulesController(
+              const ImportRulesListState(
+                status: ImportRulesListStatus.loaded,
+                rules: <ImportRuleOut>[],
+              ),
+            ),
+          ),
+        ]),
+      );
+      await tester.pump();
+      expect(find.byKey(const Key('importFormatDropdown')), findsOneWidget);
+      expect(find.text('CSV'), findsWidgets);
     });
   });
 }

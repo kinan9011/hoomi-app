@@ -2457,6 +2457,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesFormatTitle => 'Format preferences';
 
   @override
+  String get expensesFormatSubtitle =>
+      'Customize date, time, number, and fiscal year formatting for your group.';
+
+  @override
+  String get expensesFormatPreviewSection => 'Live format preview';
+
+  @override
+  String get expensesFormatPreviewSubtitle =>
+      'Sample display of your current formatting preferences';
+
+  @override
+  String get expensesFormatPreviewDate => 'Sample date';
+
+  @override
+  String get expensesFormatPreviewTime => 'Sample time';
+
+  @override
+  String get expensesFormatPreviewNumber => 'Sample number';
+
+  @override
+  String get expensesFormatPreviewNegative => 'Sample negative';
+
+  @override
+  String get expensesFormatReset => 'Reset draft';
+
+  @override
+  String get expensesFormatPresetsLabel => 'Common presets';
+
+  @override
+  String get expensesFormatRetry => 'Retry';
+
+  @override
+  String get expensesFormatMonthJan => 'January (1)';
+
+  @override
+  String get expensesFormatMonthFeb => 'February (2)';
+
+  @override
+  String get expensesFormatMonthMar => 'March (3)';
+
+  @override
+  String get expensesFormatMonthApr => 'April (4)';
+
+  @override
+  String get expensesFormatMonthMay => 'May (5)';
+
+  @override
+  String get expensesFormatMonthJun => 'June (6)';
+
+  @override
+  String get expensesFormatMonthJul => 'July (7)';
+
+  @override
+  String get expensesFormatMonthAug => 'August (8)';
+
+  @override
+  String get expensesFormatMonthSep => 'September (9)';
+
+  @override
+  String get expensesFormatMonthOct => 'October (10)';
+
+  @override
+  String get expensesFormatMonthNov => 'November (11)';
+
+  @override
+  String get expensesFormatMonthDec => 'December (12)';
+
+  @override
   String get expensesSettingsTitle => 'Settings';
 
   @override
@@ -2555,8 +2623,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesImportRollback => 'Rollback';
 
   @override
-  String get expensesImportRollbackConfirm =>
-      'Roll back this batch? Every imported transaction will be removed.';
+  String get expensesImportRollbackConfirm => 'Rollback this import batch?';
 
   @override
   String expensesImportRollbackDone(Object count) {
@@ -2625,6 +2692,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesImportTitle => 'Import';
+
+  @override
+  String get expensesImportSubtitle =>
+      'Import transactions from CSV, OFX, or QIF files, manage batches, and configure payee rules.';
+
+  @override
+  String expensesImportPreviewSummary(int totalRows, int showingRows) {
+    return 'Total: $totalRows · Showing $showingRows';
+  }
+
+  @override
+  String get expensesImportColumnDate => 'Date';
+
+  @override
+  String get expensesImportColumnAmount => 'Amount';
+
+  @override
+  String get expensesImportColumnCurrency => 'Cur';
+
+  @override
+  String get expensesImportColumnDescription => 'Description';
+
+  @override
+  String get expensesImportColumnType => 'Type';
+
+  @override
+  String get expensesImportColumnCategory => 'Category';
+
+  @override
+  String get expensesImportBatchStatusCompleted => 'Completed';
+
+  @override
+  String expensesImportBatchDetails(
+    String format,
+    int rowCount,
+    String importedAt,
+  ) {
+    return '$format · $rowCount rows · $importedAt';
+  }
+
+  @override
+  String get expensesImportRuleDeleteConfirmTitle => 'Delete this rule?';
+
+  @override
+  String get expensesImportRuleDeleteConfirmBody =>
+      'This rule will be permanently deleted and will no longer apply to future imports.';
+
+  @override
+  String expensesImportRuleDetails(String category, int priority) {
+    return 'Category: $category · Priority $priority';
+  }
+
+  @override
+  String expensesImportTemplateReady(int length) {
+    return 'Template ready ($length chars)';
+  }
+
+  @override
+  String get expensesImportTemplateEmpty => 'Empty template';
+
+  @override
+  String get expensesImportRollbackSuccess => 'Import batch rolled back';
+
+  @override
+  String get expensesImportDismiss => 'Dismiss';
+
+  @override
+  String get expensesImportRetry => 'Retry';
+
+  @override
+  String get expensesSettingsSubtitle =>
+      'Configure expense tags, templates, exchange rates, explorers, and import options.';
 
   @override
   String get expensesLowBalanceTitle => 'Low balance';

@@ -4738,6 +4738,138 @@ abstract class AppLocalizations {
   /// **'Format preferences'**
   String get expensesFormatTitle;
 
+  /// UI-14 — subtitle for format preferences header
+  ///
+  /// In en, this message translates to:
+  /// **'Customize date, time, number, and fiscal year formatting for your group.'**
+  String get expensesFormatSubtitle;
+
+  /// UI-14 — live preview card header
+  ///
+  /// In en, this message translates to:
+  /// **'Live format preview'**
+  String get expensesFormatPreviewSection;
+
+  /// UI-14 — live preview card description
+  ///
+  /// In en, this message translates to:
+  /// **'Sample display of your current formatting preferences'**
+  String get expensesFormatPreviewSubtitle;
+
+  /// UI-14 — live preview date label
+  ///
+  /// In en, this message translates to:
+  /// **'Sample date'**
+  String get expensesFormatPreviewDate;
+
+  /// UI-14 — live preview time label
+  ///
+  /// In en, this message translates to:
+  /// **'Sample time'**
+  String get expensesFormatPreviewTime;
+
+  /// UI-14 — live preview number label
+  ///
+  /// In en, this message translates to:
+  /// **'Sample number'**
+  String get expensesFormatPreviewNumber;
+
+  /// UI-14 — live preview negative number label
+  ///
+  /// In en, this message translates to:
+  /// **'Sample negative'**
+  String get expensesFormatPreviewNegative;
+
+  /// UI-14 — reset draft CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Reset draft'**
+  String get expensesFormatReset;
+
+  /// UI-14 — preset chips label
+  ///
+  /// In en, this message translates to:
+  /// **'Common presets'**
+  String get expensesFormatPresetsLabel;
+
+  /// UI-14 — retry button label
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get expensesFormatRetry;
+
+  /// UI-14 — month 1 label
+  ///
+  /// In en, this message translates to:
+  /// **'January (1)'**
+  String get expensesFormatMonthJan;
+
+  /// UI-14 — month 2 label
+  ///
+  /// In en, this message translates to:
+  /// **'February (2)'**
+  String get expensesFormatMonthFeb;
+
+  /// UI-14 — month 3 label
+  ///
+  /// In en, this message translates to:
+  /// **'March (3)'**
+  String get expensesFormatMonthMar;
+
+  /// UI-14 — month 4 label
+  ///
+  /// In en, this message translates to:
+  /// **'April (4)'**
+  String get expensesFormatMonthApr;
+
+  /// UI-14 — month 5 label
+  ///
+  /// In en, this message translates to:
+  /// **'May (5)'**
+  String get expensesFormatMonthMay;
+
+  /// UI-14 — month 6 label
+  ///
+  /// In en, this message translates to:
+  /// **'June (6)'**
+  String get expensesFormatMonthJun;
+
+  /// UI-14 — month 7 label
+  ///
+  /// In en, this message translates to:
+  /// **'July (7)'**
+  String get expensesFormatMonthJul;
+
+  /// UI-14 — month 8 label
+  ///
+  /// In en, this message translates to:
+  /// **'August (8)'**
+  String get expensesFormatMonthAug;
+
+  /// UI-14 — month 9 label
+  ///
+  /// In en, this message translates to:
+  /// **'September (9)'**
+  String get expensesFormatMonthSep;
+
+  /// UI-14 — month 10 label
+  ///
+  /// In en, this message translates to:
+  /// **'October (10)'**
+  String get expensesFormatMonthOct;
+
+  /// UI-14 — month 11 label
+  ///
+  /// In en, this message translates to:
+  /// **'November (11)'**
+  String get expensesFormatMonthNov;
+
+  /// UI-14 — month 12 label
+  ///
+  /// In en, this message translates to:
+  /// **'December (12)'**
+  String get expensesFormatMonthDec;
+
   /// UI-15 — settings hub screen title
   ///
   /// In en, this message translates to:
@@ -4904,16 +5036,16 @@ abstract class AppLocalizations {
     int failed,
   );
 
-  /// Rollback CTA on a batch row
+  /// Rollback CTA for an import batch
   ///
   /// In en, this message translates to:
   /// **'Rollback'**
   String get expensesImportRollback;
 
-  /// Confirm dialog body before rollback
+  /// Title for rollback confirmation sheet
   ///
   /// In en, this message translates to:
-  /// **'Roll back this batch? Every imported transaction will be removed.'**
+  /// **'Rollback this import batch?'**
   String get expensesImportRollbackConfirm;
 
   /// Snackbar after successful rollback
@@ -5047,6 +5179,124 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Import'**
   String get expensesImportTitle;
+
+  /// Subtitle description of the import screen
+  ///
+  /// In en, this message translates to:
+  /// **'Import transactions from CSV, OFX, or QIF files, manage batches, and configure payee rules.'**
+  String get expensesImportSubtitle;
+
+  /// Summary label for import preview rows
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {totalRows} · Showing {showingRows}'**
+  String expensesImportPreviewSummary(int totalRows, int showingRows);
+
+  /// Preview table column header for Date
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get expensesImportColumnDate;
+
+  /// Preview table column header for Amount
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get expensesImportColumnAmount;
+
+  /// Preview table column header for Currency
+  ///
+  /// In en, this message translates to:
+  /// **'Cur'**
+  String get expensesImportColumnCurrency;
+
+  /// Preview table column header for Description
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get expensesImportColumnDescription;
+
+  /// Preview table column header for Type
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get expensesImportColumnType;
+
+  /// Preview table column header for Category
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get expensesImportColumnCategory;
+
+  /// Status pill label for a completed import batch
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get expensesImportBatchStatusCompleted;
+
+  /// Subtext for an import batch row
+  ///
+  /// In en, this message translates to:
+  /// **'{format} · {rowCount} rows · {importedAt}'**
+  String expensesImportBatchDetails(
+    String format,
+    int rowCount,
+    String importedAt,
+  );
+
+  /// Title for rule deletion confirmation sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this rule?'**
+  String get expensesImportRuleDeleteConfirmTitle;
+
+  /// Description for rule deletion confirmation sheet
+  ///
+  /// In en, this message translates to:
+  /// **'This rule will be permanently deleted and will no longer apply to future imports.'**
+  String get expensesImportRuleDeleteConfirmBody;
+
+  /// Subtext for an import rule row
+  ///
+  /// In en, this message translates to:
+  /// **'Category: {category} · Priority {priority}'**
+  String expensesImportRuleDetails(String category, int priority);
+
+  /// Snackbar message when CSV template is fetched
+  ///
+  /// In en, this message translates to:
+  /// **'Template ready ({length} chars)'**
+  String expensesImportTemplateReady(int length);
+
+  /// Snackbar message when CSV template is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Empty template'**
+  String get expensesImportTemplateEmpty;
+
+  /// Snackbar message when import batch rollback completes
+  ///
+  /// In en, this message translates to:
+  /// **'Import batch rolled back'**
+  String get expensesImportRollbackSuccess;
+
+  /// Dismiss CTA for error banner
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get expensesImportDismiss;
+
+  /// Retry CTA for error banner
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get expensesImportRetry;
+
+  /// Subtitle description of the expense settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Configure expense tags, templates, exchange rates, explorers, and import options.'**
+  String get expensesSettingsSubtitle;
 
   /// Low balance alert widget header
   ///

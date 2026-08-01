@@ -45,8 +45,8 @@ void main() {
       ]),
     );
     await tester.pumpAndSettle();
-    expect(find.text('yyyy-MM-dd'), findsOneWidget);
-    expect(find.text('1,234.56'), findsOneWidget);
+    expect(find.text('yyyy-MM-dd'), findsAtLeastNWidgets(1));
+    expect(find.text('1,234.56'), findsAtLeastNWidgets(1));
   });
 
   testWidgets('renders loading state when no preferences yet', (tester) async {

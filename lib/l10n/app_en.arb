@@ -1495,6 +1495,94 @@
   "@expensesFormatTitle": {
     "description": "UI-14 — screen title"
   },
+  "expensesFormatSubtitle": "Customize date, time, number, and fiscal year formatting for your group.",
+  "@expensesFormatSubtitle": {
+    "description": "UI-14 — subtitle for format preferences header"
+  },
+  "expensesFormatPreviewSection": "Live format preview",
+  "@expensesFormatPreviewSection": {
+    "description": "UI-14 — live preview card header"
+  },
+  "expensesFormatPreviewSubtitle": "Sample display of your current formatting preferences",
+  "@expensesFormatPreviewSubtitle": {
+    "description": "UI-14 — live preview card description"
+  },
+  "expensesFormatPreviewDate": "Sample date",
+  "@expensesFormatPreviewDate": {
+    "description": "UI-14 — live preview date label"
+  },
+  "expensesFormatPreviewTime": "Sample time",
+  "@expensesFormatPreviewTime": {
+    "description": "UI-14 — live preview time label"
+  },
+  "expensesFormatPreviewNumber": "Sample number",
+  "@expensesFormatPreviewNumber": {
+    "description": "UI-14 — live preview number label"
+  },
+  "expensesFormatPreviewNegative": "Sample negative",
+  "@expensesFormatPreviewNegative": {
+    "description": "UI-14 — live preview negative number label"
+  },
+  "expensesFormatReset": "Reset draft",
+  "@expensesFormatReset": {
+    "description": "UI-14 — reset draft CTA"
+  },
+  "expensesFormatPresetsLabel": "Common presets",
+  "@expensesFormatPresetsLabel": {
+    "description": "UI-14 — preset chips label"
+  },
+  "expensesFormatRetry": "Retry",
+  "@expensesFormatRetry": {
+    "description": "UI-14 — retry button label"
+  },
+  "expensesFormatMonthJan": "January (1)",
+  "@expensesFormatMonthJan": {
+    "description": "UI-14 — month 1 label"
+  },
+  "expensesFormatMonthFeb": "February (2)",
+  "@expensesFormatMonthFeb": {
+    "description": "UI-14 — month 2 label"
+  },
+  "expensesFormatMonthMar": "March (3)",
+  "@expensesFormatMonthMar": {
+    "description": "UI-14 — month 3 label"
+  },
+  "expensesFormatMonthApr": "April (4)",
+  "@expensesFormatMonthApr": {
+    "description": "UI-14 — month 4 label"
+  },
+  "expensesFormatMonthMay": "May (5)",
+  "@expensesFormatMonthMay": {
+    "description": "UI-14 — month 5 label"
+  },
+  "expensesFormatMonthJun": "June (6)",
+  "@expensesFormatMonthJun": {
+    "description": "UI-14 — month 6 label"
+  },
+  "expensesFormatMonthJul": "July (7)",
+  "@expensesFormatMonthJul": {
+    "description": "UI-14 — month 7 label"
+  },
+  "expensesFormatMonthAug": "August (8)",
+  "@expensesFormatMonthAug": {
+    "description": "UI-14 — month 8 label"
+  },
+  "expensesFormatMonthSep": "September (9)",
+  "@expensesFormatMonthSep": {
+    "description": "UI-14 — month 9 label"
+  },
+  "expensesFormatMonthOct": "October (10)",
+  "@expensesFormatMonthOct": {
+    "description": "UI-14 — month 10 label"
+  },
+  "expensesFormatMonthNov": "November (11)",
+  "@expensesFormatMonthNov": {
+    "description": "UI-14 — month 11 label"
+  },
+  "expensesFormatMonthDec": "December (12)",
+  "@expensesFormatMonthDec": {
+    "description": "UI-14 — month 12 label"
+  },
   "expensesSettingsTitle": "Settings",
   "@expensesSettingsTitle": {
     "description": "UI-15 — settings hub screen title"
@@ -1705,6 +1793,106 @@
   "expensesImportTitle": "Import",
   "@expensesImportTitle": {
     "description": "Title of the import wizard screen"
+  },
+  "expensesImportSubtitle": "Import transactions from CSV, OFX, or QIF files, manage batches, and configure payee rules.",
+  "@expensesImportSubtitle": {
+    "description": "Subtitle description of the import screen"
+  },
+  "expensesImportPreviewSummary": "Total: {totalRows} · Showing {showingRows}",
+  "@expensesImportPreviewSummary": {
+    "description": "Summary label for import preview rows",
+    "placeholders": {
+      "totalRows": { "type": "int" },
+      "showingRows": { "type": "int" }
+    }
+  },
+  "expensesImportColumnDate": "Date",
+  "@expensesImportColumnDate": {
+    "description": "Preview table column header for Date"
+  },
+  "expensesImportColumnAmount": "Amount",
+  "@expensesImportColumnAmount": {
+    "description": "Preview table column header for Amount"
+  },
+  "expensesImportColumnCurrency": "Cur",
+  "@expensesImportColumnCurrency": {
+    "description": "Preview table column header for Currency"
+  },
+  "expensesImportColumnDescription": "Description",
+  "@expensesImportColumnDescription": {
+    "description": "Preview table column header for Description"
+  },
+  "expensesImportColumnType": "Type",
+  "@expensesImportColumnType": {
+    "description": "Preview table column header for Type"
+  },
+  "expensesImportColumnCategory": "Category",
+  "@expensesImportColumnCategory": {
+    "description": "Preview table column header for Category"
+  },
+  "expensesImportBatchStatusCompleted": "Completed",
+  "@expensesImportBatchStatusCompleted": {
+    "description": "Status pill label for a completed import batch"
+  },
+  "expensesImportBatchDetails": "{format} · {rowCount} rows · {importedAt}",
+  "@expensesImportBatchDetails": {
+    "description": "Subtext for an import batch row",
+    "placeholders": {
+      "format": { "type": "String" },
+      "rowCount": { "type": "int" },
+      "importedAt": { "type": "String" }
+    }
+  },
+  "expensesImportRuleDeleteConfirmTitle": "Delete this rule?",
+  "@expensesImportRuleDeleteConfirmTitle": {
+    "description": "Title for rule deletion confirmation sheet"
+  },
+  "expensesImportRuleDeleteConfirmBody": "This rule will be permanently deleted and will no longer apply to future imports.",
+  "@expensesImportRuleDeleteConfirmBody": {
+    "description": "Description for rule deletion confirmation sheet"
+  },
+  "expensesImportRuleDetails": "Category: {category} · Priority {priority}",
+  "@expensesImportRuleDetails": {
+    "description": "Subtext for an import rule row",
+    "placeholders": {
+      "category": { "type": "String" },
+      "priority": { "type": "int" }
+    }
+  },
+  "expensesImportTemplateReady": "Template ready ({length} chars)",
+  "@expensesImportTemplateReady": {
+    "description": "Snackbar message when CSV template is fetched",
+    "placeholders": {
+      "length": { "type": "int" }
+    }
+  },
+  "expensesImportTemplateEmpty": "Empty template",
+  "@expensesImportTemplateEmpty": {
+    "description": "Snackbar message when CSV template is empty"
+  },
+  "expensesImportRollback": "Rollback",
+  "@expensesImportRollback": {
+    "description": "Rollback CTA for an import batch"
+  },
+  "expensesImportRollbackConfirm": "Rollback this import batch?",
+  "@expensesImportRollbackConfirm": {
+    "description": "Title for rollback confirmation sheet"
+  },
+  "expensesImportRollbackSuccess": "Import batch rolled back",
+  "@expensesImportRollbackSuccess": {
+    "description": "Snackbar message when import batch rollback completes"
+  },
+  "expensesImportDismiss": "Dismiss",
+  "@expensesImportDismiss": {
+    "description": "Dismiss CTA for error banner"
+  },
+  "expensesImportRetry": "Retry",
+  "@expensesImportRetry": {
+    "description": "Retry CTA for error banner"
+  },
+  "expensesSettingsSubtitle": "Configure expense tags, templates, exchange rates, explorers, and import options.",
+  "@expensesSettingsSubtitle": {
+    "description": "Subtitle description of the expense settings screen"
   },
   "expensesLowBalanceTitle": "Low balance",
   "@expensesLowBalanceTitle": {
