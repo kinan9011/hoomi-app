@@ -273,7 +273,7 @@ class ItemsQuery with _$ItemsQuery {
       query['orderBy'] = orderBy;
     }
 
-    if (parentId != null) query['parentId'] = parentId!;
+    if (parentId != null) query['parentIds'] = [parentId!];
 
     return query;
   }

@@ -79,6 +79,17 @@ void main() {
           'orderBy': 'createdAt',
         },
       );
+
+      final parentParams = const ItemsQuery(
+        parentId: 'parent-1',
+      ).toQueryParameters();
+      expect(parentParams, {
+        'page': 1,
+        'pageSize': 25,
+        'orderBy': 'createdAt',
+        'parentIds': ['parent-1'],
+      });
+      expect(parentParams.containsKey('parentId'), isFalse);
     });
 
     test('ItemsQuery serializes itemTypes and assignedModules as CSV', () {
