@@ -27,6 +27,8 @@ class AuthInterceptor extends QueuedInterceptor {
     RequestInterceptorHandler handler,
   ) async {
     final inMemoryToken = await _readActiveToken();
+    // F-003 audit: must stay aligned with the onError read chain below so the
+    // "session lost mid-request" case (stored-but-not-in-memory) keeps working.
     final storedToken = inMemoryToken ?? await _tokenStore.readToken();
 
     if (storedToken != null && storedToken.isNotEmpty) {
@@ -59,6 +61,9 @@ class AuthInterceptor extends QueuedInterceptor {
     // No active session — 401 is a legitimate auth rejection (e.g. wrong login
     // credentials), not an expired token. Skip refresh/logout entirely so the
     // error propagates cleanly without spurious forceLocalLogout() side-effects.
+    // F-003 audit: stored-but-not-in-memory must still attempt refresh; do not
+    // simplify the read chain back to in-memory only. Regression covered by
+    // test/core/api/auth_interceptor_no_session_test.dart.
     final sessionToken =
         await _readActiveToken() ?? await _tokenStore.readToken();
     if (sessionToken == null || sessionToken.isEmpty) {
