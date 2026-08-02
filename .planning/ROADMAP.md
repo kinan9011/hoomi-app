@@ -146,5 +146,25 @@ Phases 165–169 must each produce a `VERIFICATION.md` and meet their `dart anal
 
 *Total: ~5 plans, ~27 tasks, ~35 files. Net add: ~2500 LOC Dart including tests.*
 
+### Phase 1: 170 --description Audit P0 fixes
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 0
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 1 to break down)
+
+### Phase 170: Audit P0 fixes (F-002, F-003, F-004, F-022, S-001)
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase TBD
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 170 to break down)
+
 ---
 *v8.1 roadmap authored 2026-07-28 against the v2.3 backend contract shipped 2026-07-27.*
