@@ -28,7 +28,7 @@ See: `.planning/PROJECT.md` (updated 2026-07-28)
 Phase: hoomi_app-169 (envelopes) — COMPLETE
 Plan: 5 of 5 — COMPLETE
 Status: 5/5 v8.1 phases executed. v2.3 backend contract fully wired on the Flutter side. 14/14 v23 repository tests GREEN, 7 polling-controller tests GREEN, 9 model/Phase-21 tests GREEN, 60+ path-validity tests GREEN.
-Last activity: 2026-07-28 — Phase hoomi_app-169 execution complete
+Last activity: 2026-08-02 - Completed quick task 260802-oej: I want you to plan a fixes for the issues in the report .planning/AUDIT-REPORT.md
 
 Progress: [██████████] 100%
 
@@ -83,6 +83,12 @@ None.
   - expenses_statistics_screen_test.dart: `renders dashboard sections` expects `Statistics` text — broken before v8.1.
   - expenses_import_screen_test.dart: 2 cases rely on showAppBar default behavior — broken before v8.1.
   - expenses_tags_screen_test.dart: drag handles — broken before v8.1.
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260802-oej | I want you to plan a fixes for the issues in the report .planning/AUDIT-REPORT.md | 2026-08-02 | 4b0234ba | [260802-oej-i-want-you-to-plan-a-fixes-for-the-issue](./quick/260802-oej-i-want-you-to-plan-a-fixes-for-the-issue/) |
 
 ## Deferred Items
 
