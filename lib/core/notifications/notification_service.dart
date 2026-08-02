@@ -196,6 +196,44 @@ class NotificationService {
       printLog('[NotificationService] registerFcmToken failed (non-fatal): $e');
     }
   }
+
+  /// Deregister the FCM token with the backend and clear any locally cached
+  /// token. Called on logout (F-022 audit) so the old device stops receiving
+  /// push notifications after a user signs out.
+  ///
+  /// Fire-and-forget: failure is logged but never rethrown so the logout
+  /// flow can complete even if the backend is unreachable.
+  Future<void> unregisterFcmToken(Dio? dio) async {
+    try {
+      final token = await FirebaseMessaging.instance.getToken();
+      if (token == null) {
+        // No token was ever registered on this device — nothing to do.
+        return;
+      }
+      if (dio != null) {
+        await dio.delete<void>(
+          '/api/v1/devices/$token',
+          options: Options(
+            // 404 means the device was already deregistered on the server.
+            // Treat it as success so logout can complete.
+            validateStatus: (status) =>
+                status != null && status >= 200 && status < 400,
+          ),
+        );
+        printLog('[NotificationService] FCM token deregistered successfully');
+      } else {
+        printLog(
+          '[NotificationService] unregisterFcmToken: Dio is null, '
+          'skipping backend deregister',
+        );
+      }
+      await FirebaseMessaging.instance.deleteToken();
+    } catch (e) {
+      printLog(
+        '[NotificationService] unregisterFcmToken failed (non-fatal): $e',
+      );
+    }
+  }
 }
 
 /// Riverpod provider for [NotificationService].
