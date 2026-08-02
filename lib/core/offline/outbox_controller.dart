@@ -37,6 +37,24 @@ class OutboxController extends ChangeNotifier {
   final DateTime Function() _clock;
   final Random _random;
 
+  /// Entity IDs whose background dispatch is currently in flight (i.e.
+  /// CachedItemsRepository fired the direct network call alongside the
+  /// outbox enqueue). SyncEngine.flushOutbox must skip these to avoid a
+  /// second POST for the same clientId (F-004 audit).
+  final Set<String> _inFlightEntityIds = <String>{};
+
+  /// Mark an entity ID as "currently being dispatched" so [pendingForActiveGroup]
+  /// filters it out of the flush queue.
+  void markDispatching(String entityId) {
+    _inFlightEntityIds.add(entityId);
+  }
+
+  /// Clear the dispatching flag once the background call resolves (success or
+  /// failure) so SyncEngine can pick up the row if it was not synced.
+  void markDispatchComplete(String entityId) {
+    _inFlightEntityIds.remove(entityId);
+  }
+
   /// Record a pending mutation in the outbox.
   ///
   /// Throws [StateError] when no active group is selected — the outbox
@@ -115,6 +133,10 @@ class OutboxController extends ChangeNotifier {
         .map((r) {
           final payload = jsonDecode(r.payloadJson) as Map<String, dynamic>;
           final entityId = payload['id'] as String? ?? '';
+          // F-004 audit: skip rows whose background dispatch is in flight to
+          // prevent duplicate POSTs when CachedItemsRepository.createItem fires
+          // both the direct network call and the outbox row.
+          if (_inFlightEntityIds.contains(entityId)) return null;
           return OutboxRecord(
             id: r.id,
             groupId: r.groupId,
@@ -134,6 +156,7 @@ class OutboxController extends ChangeNotifier {
             baselineDeleted: r.baselineDeleted != 0,
           );
         })
+        .whereType<OutboxRecord>()
         .toList(growable: false);
   }
 

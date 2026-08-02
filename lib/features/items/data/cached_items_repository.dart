@@ -555,6 +555,13 @@ class CachedItemsRepository implements ItemsRepository {
     _pendingSyncRegistry?.markPending(clientId);
     _fireLocalMutation(groupId, OutboxOperation.create, clientId);
 
+    // F-004 audit: mark the row as dispatching BEFORE firing the background
+    // network call so SyncEngine.flushOutbox skips this clientId for the
+    // duration of the in-flight call. Without this guard the direct POST and
+    // the SyncEngine POST can both hit the backend with the same clientId and
+    // collide on the primary key.
+    outbox.markDispatching(clientId);
+
     // Fire the network call in the background — Phase 159 lets it
     // succeed or fail without blocking the caller. The outbox is
     // durable regardless of network outcome.
@@ -586,7 +593,13 @@ class CachedItemsRepository implements ItemsRepository {
             onError: (Object e, StackTrace st) {
               printLog('[CachedItemsRepository] createItem network failed: $e');
             },
-          ),
+          )
+          .whenComplete(() {
+            // F-004 audit: clear the dispatching flag whether the call
+            // succeeded or failed so SyncEngine can pick up the row on the
+            // next flush if the row is still pending.
+            outbox.markDispatchComplete(clientId);
+          }),
     );
 
     return placeholder;
