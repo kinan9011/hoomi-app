@@ -161,10 +161,10 @@ Plans:
 **Goal:** [To be planned]
 **Requirements**: TBD
 **Depends on:** Phase TBD
-**Plans:** 0 plans
+**Plans:** 4/4 plans complete
 
 Plans:
-- [ ] TBD (run /gsd-plan-phase 170 to break down)
+- [x] TBD (run /gsd-plan-phase 170 to break down) (completed 2026-08-02)
 
 ---
 *v8.1 roadmap authored 2026-07-28 against the v2.3 backend contract shipped 2026-07-27.*
