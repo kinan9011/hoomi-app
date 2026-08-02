@@ -61,7 +61,7 @@ _$AuthUserImpl _$$AuthUserImplFromJson(Map<String, dynamic> json) =>
       email: json['email'] as String,
       isSuperuser: json['isSuperuser'] as bool,
       isBlocked: json['isBlocked'] as bool,
-      defaultGroupId: json['defaultGroupId'] as String?,
+      defaultGroupId: json['defaultGroupId'] as String,
       groupIds:
           (json['groupIds'] as List<dynamic>?)
               ?.map((e) => e as String)

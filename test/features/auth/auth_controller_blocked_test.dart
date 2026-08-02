@@ -21,7 +21,7 @@ void main() {
     email: 'blocked@example.com',
     isSuperuser: false,
     isBlocked: true,
-    defaultGroupId: null,
+    defaultGroupId: 'group-blocked',
     groupIds: <String>[],
     isOwner: false,
     oidcIssuer: null,

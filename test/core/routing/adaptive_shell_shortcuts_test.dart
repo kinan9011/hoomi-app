@@ -215,7 +215,7 @@ const _authenticatedUser = AuthUser(
   email: 'user@example.com',
   isSuperuser: false,
   isBlocked: false,
-  defaultGroupId: null,
+  defaultGroupId: "group-1",
   groupIds: <String>[],
   isOwner: false,
   oidcIssuer: null,

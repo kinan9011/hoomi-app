@@ -12,6 +12,7 @@ void main() {
         email: 't@t.com',
         isSuperuser: false,
         isBlocked: false,
+        defaultGroupId: 'group-1',
         isOwner: false,
         permissions: ['items:write'],
       );
@@ -26,6 +27,7 @@ void main() {
         email: 't@t.com',
         isSuperuser: false,
         isBlocked: false,
+        defaultGroupId: 'group-1',
         isOwner: false,
         permissions: ['items:read', 'items:write'],
       );

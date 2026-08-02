@@ -85,5 +85,38 @@ void main() {
 
       expect(request.toJson(), {'method': 'recovery', 'code': 'ABCD-EFGH'});
     });
+
+    // F-002 audit: backend `DefaultGroupID uuid.UUID` is non-nullable.
+    group('AuthUser.defaultGroupId', () {
+      test('round-trips through fromJson/toJson', () {
+        const user = AuthUser(
+          id: 'u-1',
+          name: 'Alice',
+          email: 'a@example.com',
+          isSuperuser: false,
+          isBlocked: false,
+          defaultGroupId: 'group-1',
+          isOwner: false,
+        );
+        final json = user.toJson();
+        expect(json['defaultGroupId'], 'group-1');
+        final parsed = AuthUser.fromJson(json);
+        expect(parsed.defaultGroupId, 'group-1');
+        expect(parsed, equals(user));
+      });
+
+      test('fromJson throws when defaultGroupId is missing', () {
+        const json = <String, dynamic>{
+          'id': 'u-1',
+          'name': 'Alice',
+          'email': 'a@example.com',
+          'isSuperuser': false,
+          'isBlocked': false,
+          'groupIds': <String>[],
+          'isOwner': false,
+        };
+        expect(() => AuthUser.fromJson(json), throwsA(isA<TypeError>()));
+      });
+    });
   });
 }
