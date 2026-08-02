@@ -1,16 +1,16 @@
 ---
 gsd_state_version: 1.0
 milestone: v8.1
-milestone_name: Expenses v2.3 Alignment
-status: in_progress
-last_updated: "2026-07-28T17:00:00.000Z"
-last_activity: 2026-07-28
-last_activity_desc: Phase hoomi_app-169 (envelopes) executed
+milestone_name: milestone
+status: executing
+stopped_at: Phase hoomi_app-169 execution complete; v8.1 ready for VERIFICATION gate.
+last_updated: "2026-08-02T18:34:24.803Z"
+last_activity: 2026-08-02 -- Phase 170 execution started
 progress:
-  total_phases: 5
-  completed_phases: 5
-  total_plans: 5
-  completed_plans: 5
+  total_phases: 2
+  completed_phases: 1
+  total_plans: 4
+  completed_plans: 4
   percent: 100
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-28)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v8.1 — Expenses v2.3 Alignment. Phases 165-169 all executed; ready for VERIFICATION gate.
+**Current focus:** Phase 170 — Audit P0 fixes
 
 ## Current Position
 
-Phase: hoomi_app-169 (envelopes) — COMPLETE
-Plan: 5 of 5 — COMPLETE
-Status: 5/5 v8.1 phases executed. v2.3 backend contract fully wired on the Flutter side. 14/14 v23 repository tests GREEN, 7 polling-controller tests GREEN, 9 model/Phase-21 tests GREEN, 60+ path-validity tests GREEN.
-Last activity: 2026-08-02 - Completed quick task 260802-oej: I want you to plan a fixes for the issues in the report .planning/AUDIT-REPORT.md
+Phase: 170 (Audit P0 fixes) — EXECUTING
+Plan: 1 of 4
+Status: Executing Phase 170
+Last activity: 2026-08-02 -- Phase 170 execution started
 
 Progress: [██████████] 100%
 
@@ -53,6 +53,7 @@ Progress: [██████████] 100%
 | 169 | 2 | ~9 | 5 | 7 envelope methods + list/form/detail + badge |
 
 **Per-Plan Tests:**
+
 - expenses_repository_v23_test: 14/14 GREEN (3+4+7 across Phases 22/23/24)
 - import_job_status_controller_test: 7/7 GREEN
 - expenses_models_v23_test: 9/9 GREEN (Phase 21 contract)

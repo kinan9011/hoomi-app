@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
+import 'package:hoomi_app/core/offline/offline_database_provider.dart';
 import 'package:hoomi_app/features/_shared/enabled_modules_store.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
@@ -51,7 +52,7 @@ void main() {
     email: 'user@example.com',
     isSuperuser: false,
     isBlocked: false,
-    defaultGroupId: null,
+    defaultGroupId: 'group-1',
     groupIds: <String>[],
     isOwner: false,
     oidcIssuer: null,
@@ -85,6 +86,12 @@ void main() {
         ),
         onboardingDraftStoreProvider.overrideWithValue(
           const _StubOnboardingDraftStore(),
+        ),
+        appDatabaseProvider.overrideWith(
+          (ref) => throw UnimplementedError(
+            'appDatabaseProvider must be overridden in tests that need '
+            'purge; not all AuthController tests need the real DB.',
+          ),
         ),
       ],
     );

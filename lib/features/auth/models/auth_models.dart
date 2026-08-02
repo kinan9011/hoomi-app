@@ -51,7 +51,8 @@ class AuthUser with _$AuthUser {
     required String email,
     required bool isSuperuser,
     required bool isBlocked,
-    String? defaultGroupId,
+    // F-002 audit: backend `DefaultGroupID uuid.UUID` is non-nullable.
+    required String defaultGroupId,
     @Default(<String>[]) List<String> groupIds,
     required bool isOwner,
     String? oidcIssuer,

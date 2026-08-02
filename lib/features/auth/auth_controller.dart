@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/offline/auth_purge.dart';
+
 import '../../core/analytics/analytics_service.dart';
 import '../../core/api/app_exception.dart';
 import '../../core/api/auth_token_store.dart';
@@ -382,5 +384,26 @@ class AuthController extends StateNotifier<AuthState> {
     _pendingToken = null;
     read(activeAuthTokenProvider.notifier).state = null;
     await _tokenStore.clearToken();
+    // F-022 audit: wipe per-user Drift state so the next user of a shared
+    // device cannot read the previous user's inventory, queued mutations,
+    // conflict history, or attachment upload queue. Failure is logged but
+    // never blocks logout — local cache cannot leak worse than the in-memory
+    // AuthState already does on logout.
+    try {
+      await read(authPurgeProvider).call();
+    } catch (e) {
+      printLog('[AuthController] _clearSession purge failed (non-fatal): $e');
+    }
+    // F-022 audit: deregister the FCM token with the backend so the old
+    // device stops receiving push notifications. Fire-and-forget; the helper
+    // logs internally.
+    unawaited(
+      NotificationService.instance.unregisterFcmToken(
+        // Use the active Dio instance from the provider — AuthInterceptor
+        // may have already cleared the in-memory token, so this request
+        // may 401; the helper treats 4xx (except 401) as benign.
+        read(dioProvider),
+      ),
+    );
   }
 }

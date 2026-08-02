@@ -683,8 +683,9 @@ mixin _$AuthUser {
   String get name => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
   bool get isSuperuser => throw _privateConstructorUsedError;
-  bool get isBlocked => throw _privateConstructorUsedError;
-  String? get defaultGroupId => throw _privateConstructorUsedError;
+  bool get isBlocked =>
+      throw _privateConstructorUsedError; // F-002 audit: backend `DefaultGroupID uuid.UUID` is non-nullable.
+  String get defaultGroupId => throw _privateConstructorUsedError;
   List<String> get groupIds => throw _privateConstructorUsedError;
   bool get isOwner => throw _privateConstructorUsedError;
   String? get oidcIssuer => throw _privateConstructorUsedError;
@@ -713,7 +714,7 @@ abstract class $AuthUserCopyWith<$Res> {
     String email,
     bool isSuperuser,
     bool isBlocked,
-    String? defaultGroupId,
+    String defaultGroupId,
     List<String> groupIds,
     bool isOwner,
     String? oidcIssuer,
@@ -743,7 +744,7 @@ class _$AuthUserCopyWithImpl<$Res, $Val extends AuthUser>
     Object? email = null,
     Object? isSuperuser = null,
     Object? isBlocked = null,
-    Object? defaultGroupId = freezed,
+    Object? defaultGroupId = null,
     Object? groupIds = null,
     Object? isOwner = null,
     Object? oidcIssuer = freezed,
@@ -773,10 +774,10 @@ class _$AuthUserCopyWithImpl<$Res, $Val extends AuthUser>
                 ? _value.isBlocked
                 : isBlocked // ignore: cast_nullable_to_non_nullable
                       as bool,
-            defaultGroupId: freezed == defaultGroupId
+            defaultGroupId: null == defaultGroupId
                 ? _value.defaultGroupId
                 : defaultGroupId // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             groupIds: null == groupIds
                 ? _value.groupIds
                 : groupIds // ignore: cast_nullable_to_non_nullable
@@ -822,7 +823,7 @@ abstract class _$$AuthUserImplCopyWith<$Res>
     String email,
     bool isSuperuser,
     bool isBlocked,
-    String? defaultGroupId,
+    String defaultGroupId,
     List<String> groupIds,
     bool isOwner,
     String? oidcIssuer,
@@ -851,7 +852,7 @@ class __$$AuthUserImplCopyWithImpl<$Res>
     Object? email = null,
     Object? isSuperuser = null,
     Object? isBlocked = null,
-    Object? defaultGroupId = freezed,
+    Object? defaultGroupId = null,
     Object? groupIds = null,
     Object? isOwner = null,
     Object? oidcIssuer = freezed,
@@ -881,10 +882,10 @@ class __$$AuthUserImplCopyWithImpl<$Res>
             ? _value.isBlocked
             : isBlocked // ignore: cast_nullable_to_non_nullable
                   as bool,
-        defaultGroupId: freezed == defaultGroupId
+        defaultGroupId: null == defaultGroupId
             ? _value.defaultGroupId
             : defaultGroupId // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         groupIds: null == groupIds
             ? _value._groupIds
             : groupIds // ignore: cast_nullable_to_non_nullable
@@ -923,7 +924,7 @@ class _$AuthUserImpl implements _AuthUser {
     required this.email,
     required this.isSuperuser,
     required this.isBlocked,
-    this.defaultGroupId,
+    required this.defaultGroupId,
     final List<String> groupIds = const <String>[],
     required this.isOwner,
     this.oidcIssuer,
@@ -946,8 +947,9 @@ class _$AuthUserImpl implements _AuthUser {
   final bool isSuperuser;
   @override
   final bool isBlocked;
+  // F-002 audit: backend `DefaultGroupID uuid.UUID` is non-nullable.
   @override
-  final String? defaultGroupId;
+  final String defaultGroupId;
   final List<String> _groupIds;
   @override
   @JsonKey()
@@ -1048,7 +1050,7 @@ abstract class _AuthUser implements AuthUser {
     required final String email,
     required final bool isSuperuser,
     required final bool isBlocked,
-    final String? defaultGroupId,
+    required final String defaultGroupId,
     final List<String> groupIds,
     required final bool isOwner,
     final String? oidcIssuer,
@@ -1069,9 +1071,9 @@ abstract class _AuthUser implements AuthUser {
   @override
   bool get isSuperuser;
   @override
-  bool get isBlocked;
+  bool get isBlocked; // F-002 audit: backend `DefaultGroupID uuid.UUID` is non-nullable.
   @override
-  String? get defaultGroupId;
+  String get defaultGroupId;
   @override
   List<String> get groupIds;
   @override
