@@ -96,12 +96,14 @@ None.
 ## Deferred Items
 
 | Category | Item | Status | Deferred At |
-|----------|------|--------|-------------|
+|----------|------|--------|------------|
 | Test debt | v7.7.1 MockDio + auth/platform-channel overrides (60 runtime failures) | Open | v7.7 |
 | Analyzer drift | +4 info/warning drift vs v7.7 baseline (0 errors) | Accepted | v8.0 |
 | Offline writes | `profile`/`settings`/`preferences` edits, scanner barcode-lookup queuing | Deferred to v8.x+ | v8.0 requirements |
 | Build tooling | Full build_runner blocked by pre-existing `ExternalFilament.externalId` model error | Open, unrelated to v8.1 | 2026-07-25 |
 | Route registration | v8.1 clusters + envelopes screens | Deferred follow-up | 2026-07-28 |
+| Open artifact false-positive | Quick task 260802-oej SUMMARY present and merged (commit a42e9217) but audit-open reports unknown status | Acknowledged at v8.1 close (2026-08-30) | v8.1 close |
+| REQUIREMENTS.md drift | v8.1 35 requirements implemented/verified but `[x]` markers not ticked | Docs follow-up before v8.2 | v8.1 close |
 
 ## Session Continuity
 
