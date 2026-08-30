@@ -1,0 +1,182 @@
+// Wardrobe module REST API path constants.
+//
+// Source of truth: `docs/wardrobe/CONTRACT.md` (Phase 0 freeze) and the
+// per-capability fixtures under `test/features/wardrobe/fixtures/contracts/`.
+// Every path below begins with `/api/v1/wardrobe` and corresponds to exactly
+// one of the 63 routes frozen in Phase 0. Do not add routes here without
+// repeating the Phase 0 contract-freeze process for the new capability first
+// (see CONTRACT.md's handoff note).
+
+// ignore_for_file: prefer_single_quotes
+
+abstract final class WardrobeApiPaths {
+  static const String _base = '/api/v1/wardrobe';
+
+  // --- Items (items.md, 5 routes) ---
+
+  /// GET (list) / POST (create).
+  static const String items = '$_base/items';
+
+  /// GET / PUT / DELETE a single item.
+  static String item(String id) => '$_base/items/$id';
+
+  // --- Location (location.md, 3 routes) ---
+
+  /// GET current placement for an item.
+  static String itemLocation(String id) => '$_base/items/$id/location';
+
+  /// POST move an item to a new location/pseudo-location.
+  static String itemMove(String id) => '$_base/items/$id/move';
+
+  /// GET the unknown-location queue (bare `wardrobe_profile_id` list).
+  static const String locationsUnknown = '$_base/locations/unknown';
+
+  // --- Media / photos / cutout (media.md, 6 routes) ---
+
+  /// GET (list) / POST (upload, multipart) photos for an item.
+  static String itemPhotos(String id) => '$_base/items/$id/photos';
+
+  /// PATCH (partial-ish patch) / DELETE a single photo.
+  static String itemPhoto(String id, String photoId) =>
+      '$_base/items/$id/photos/$photoId';
+
+  /// POST (upload, multipart) / DELETE a photo's cutout.
+  static String itemPhotoCutout(String id, String photoId) =>
+      '$_base/items/$id/photos/$photoId/cutout';
+
+  // --- Search + saved views (search.md, 8 routes) ---
+
+  /// POST run a search query.
+  static const String search = '$_base/search';
+
+  /// GET (list) / POST (create) saved views.
+  static const String savedViews = '$_base/saved-views';
+
+  /// PUT (update) / DELETE a saved view.
+  static String savedView(String id) => '$_base/saved-views/$id';
+
+  /// POST reorder saved views (`{"ids": [...]}`).
+  static const String savedViewsReorder = '$_base/saved-views/reorder';
+
+  /// POST pin/unpin a saved view.
+  static String savedViewPin(String id) => '$_base/saved-views/$id/pin';
+
+  /// POST apply a saved view (resolves to a search response).
+  static String savedViewApply(String id) => '$_base/saved-views/$id/apply';
+
+  // --- Status / timeline (status_timeline.md, 2 routes) ---
+
+  /// GET the append-only status/timeline event log for an item.
+  static String itemTimeline(String id) => '$_base/items/$id/timeline';
+
+  /// POST a manual status change for an item.
+  static String itemStatus(String id) => '$_base/items/$id/status';
+
+  // --- Wear + cost-per-wear (wear.md, 5 routes) ---
+
+  /// POST log a wear event for an item.
+  static String itemWear(String id) => '$_base/items/$id/wear';
+
+  /// GET today's wear count for an item.
+  static String itemWearTodayCount(String id) =>
+      '$_base/items/$id/wear/today-count';
+
+  /// GET the group's "worn today" checkoff list.
+  static const String wearToday = '$_base/wear/today';
+
+  /// POST rebuild wear/cost-per-wear stats (owner/maintenance operation).
+  static const String wearRebuild = '$_base/wear/rebuild';
+
+  /// GET the cost-per-wear dashboard.
+  static const String dashboardCostPerWear = '$_base/dashboard/cost-per-wear';
+
+  // --- Care / wash / damage notes (care.md, 7 routes) ---
+
+  /// GET / PUT (upsert) care instructions for an item.
+  static String itemCare(String id) => '$_base/items/$id/care';
+
+  /// GET (list) / POST (create) wash events for an item.
+  static String itemWash(String id) => '$_base/items/$id/wash';
+
+  /// GET (list) / POST (create) damage notes for an item.
+  static String itemDamageNotes(String id) => '$_base/items/$id/damage-notes';
+
+  /// GET bare item-id search by care filters.
+  static const String careSearch = '$_base/care/search';
+
+  // --- Lending + borrowing (lending.md, 6 routes) ---
+
+  /// POST lend an item out.
+  static String itemLend(String id) => '$_base/items/$id/lend';
+
+  /// POST mark a lent item as returned.
+  static String itemLendReturn(String id) => '$_base/items/$id/lend/return';
+
+  /// GET open (active) lendings for the group.
+  static const String lendingActive = '$_base/lending/active';
+
+  /// POST create a borrowing record (no path id; borrowed items are not
+  /// linked to any owned item — see lending.md notes).
+  static const String borrowing = '$_base/borrowing';
+
+  /// POST mark a borrowing record as returned.
+  static String borrowingReturn(String id) => '$_base/borrowing/$id/return';
+
+  /// GET open (active) borrowings for the group.
+  static const String borrowingActive = '$_base/borrowing/active';
+
+  // --- Looks (looks.md, 8 routes) ---
+
+  /// GET (list) / POST (create) looks.
+  static const String looks = '$_base/looks';
+
+  /// GET / PUT (update) / DELETE a single look.
+  static String look(String id) => '$_base/looks/$id';
+
+  /// POST clone a look.
+  static String lookClone(String id) => '$_base/looks/$id/clone';
+
+  /// PUT (swap) / DELETE (remove) a specific item within a look.
+  static String lookItem(String id, String itemId) =>
+      '$_base/looks/$id/items/$itemId';
+
+  // --- Rules (rules.md, 5 routes) ---
+
+  /// GET (list) / POST (create) outfit rules.
+  static const String rules = '$_base/rules';
+
+  /// PUT (update) / DELETE a single rule.
+  static String rule(String id) => '$_base/rules/$id';
+
+  /// GET rules relevant to a specific item.
+  static String itemRules(String id) => '$_base/items/$id/rules';
+
+  // --- Sets (sets.md, 3 routes) — non-functional stub, typed transport only.
+  // Do NOT wire any UI against these; see Phase 0 blockers ledger.
+
+  /// GET sets (always returns an empty list at this backend snapshot).
+  static const String sets = '$_base/sets';
+
+  /// POST move a set (always a fake 202 accept; nothing is actually moved).
+  static String setMove(String id) => '$_base/sets/$id/move';
+
+  /// POST log wear for a set (always a fake 202 accept; nothing is logged).
+  static String setWear(String id) => '$_base/sets/$id/wear';
+
+  // --- Calendar / plans (calendar.md, 4 routes) ---
+
+  /// GET the month calendar (query param `month=YYYY-MM`).
+  static const String calendar = '$_base/calendar';
+
+  /// POST create a calendar plan.
+  static const String plans = '$_base/plans';
+
+  /// PUT (update) / DELETE a calendar plan.
+  static String plan(String id) => '$_base/plans/$id';
+
+  // --- Reports (reports.md, 1 route) ---
+
+  /// GET a decision report for one verb
+  /// (`keep`, `repair`, `sell`, `donate`, `replace`, `buy`).
+  static String reports(String verb) => '$_base/reports/$verb';
+}
