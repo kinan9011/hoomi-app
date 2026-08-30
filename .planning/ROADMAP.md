@@ -146,25 +146,11 @@ Phases 165–169 must each produce a `VERIFICATION.md` and meet their `dart anal
 
 *Total: ~5 plans, ~27 tasks, ~35 files. Net add: ~2500 LOC Dart including tests.*
 
-### Phase 1: 170 --description Audit P0 fixes
+### Phase 170: Audit P0 Fixes (F-002, F-003, F-004, F-022, S-001)
 
-**Goal:** [To be planned]
-**Requirements**: TBD
-**Depends on:** Phase 0
-**Plans:** 0 plans
-
-Plans:
-- [ ] TBD (run /gsd-plan-phase 1 to break down)
-
-### Phase 170: Audit P0 fixes (F-002, F-003, F-004, F-022, S-001)
-
-**Goal:** [To be planned]
-**Requirements**: TBD
-**Depends on:** Phase TBD
-**Plans:** 4/4 plans complete
-
-Plans:
-- [x] TBD (run /gsd-plan-phase 170 to break down) (completed 2026-08-02)
+**Goal:** Address the P0 findings surfaced by the audit report (2026-08-02): parent-id filter mismatch (F-002), AuthInterceptor 401 contract (F-003), createItem duplicate POSTs (F-004), logout purges + log redaction (F-022, S-001).
+**Depends on:** None (audit-driven follow-up).
+**Plans:** 4/4 plans complete (2026-08-02)
 
 ---
 *v8.1 roadmap authored 2026-07-28 against the v2.3 backend contract shipped 2026-07-27.*
