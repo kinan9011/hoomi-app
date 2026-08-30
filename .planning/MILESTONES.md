@@ -1,5 +1,37 @@
 # Milestones: Hoomi Flutter App
 
+## v8.1 Expenses v2.3 Alignment + Audit P0 Fixes (Shipped: 2026-08-30)
+
+**Phases completed:** 6 phases (165–170), 12 plans
+
+**Key accomplishments:**
+
+- **Phase 165 (TDD RED Baseline)** — Scaffolded 15 new DTOs, ApiPaths constants, and repository stubs across `lib/features/expenses/`; failing tests demonstrate the v2.3 wire shape before GREEN.
+- **Phase 166 (Behavior Changes)** — `FormatPreferences.negativeFormat ∈ {minus, parens, ""}` validated client-side; `decimalPrecision ∈ 0..3` and `fiscalYearStart ∈ 0..12` clamped before PUT; `duplicateCheck` always receives `abs(amountCents)`; `/statistics/monthly` forwards `fiscalYearStart`; envelope soft-archive is idempotent.
+- **Phase 167 (Async File Imports)** — Submit returns `202 Accepted` with `{job_id}`; bounded exponential backoff (1s→2s→4s, capped 10s, jittered); stall guard at 30 iterations; progress UI with counters + retry CTA; `importConfirm` removed; 17 format keys in dropdown.
+- **Phase 168 (Merchant Clustering)** — Pending/accepted/rejected filters; accept (canonical_name required, category optional) → 409 on re-process; reject path; rules list with active filter; sample-merchants/member/transaction counts surfaced in UI.
+- **Phase 169 (Envelope Budgeting)** — 7 envelope methods wired; forecast with documented thresholds (0.8×/1.2×); funding-events timeline desc by `occurredAt`; status badge uses text+icon (color-blind safe); idempotent soft-archive.
+- **Phase 170 (Audit P0 Fixes)** — F-002 AuthUser.defaultGroupId made required UUID contract match; F-003 AuthInterceptor 401-path regression tests; F-004 CachedItemsRepository.createItem in-flight dispatch guard; F-022 logout purges per-user Drift + unregisters FCM token; S-001 ErrorInterceptor never logs response bodies.
+
+**Coverage:** 35/35 v8.1 requirements + 5/5 audit P0 findings verified
+
+**Cross-cutting patterns established:**
+
+- `Cached{Feature}Repository` decorator pass-through kept in sync across all 7 envelope methods, 4 cluster methods, and 3 import methods.
+- `ExpensesApiPaths` constants with `/api/v1` prefix preserved everywhere (gateway strips `/api/v1`).
+- StatisticsController accepts `int Function() fiscalYearReader` instead of a Riverpod Ref so unit tests don't need a full ProviderContainer.
+- Bounded exponential backoff with ±25% jitter is the canonical sync polling primitive.
+
+**Known gaps accepted:**
+
+- Route registration for `/expenses/clusters`, `/expenses/clusters/rules`, `/expenses/envelopes*` — screens exist but not reachable from nav shell.
+- REQUIREMENTS.md `[x]` markers — 35 requirements verified but boxes not ticked.
+- v7.7.1 Test Mocks Completion (60 pre-existing runtime failures) — unchanged.
+
+**Audit:** `.planning/v8.1-MILESTONE-AUDIT.md` (status: passed)
+
+---
+
 ## v7.7 v7.7 (Executed-with-known-debt: 2026-07-13)
 
 **Phases completed:** 4 phases (145-148), 4 plans, ~120 test files modified
@@ -14,11 +46,13 @@
 - Phase 148: Ship gate verification — analyzer 166 baseline held; live integration tests skip cleanly; 91 runtime test failures categorized for v7.7.1.
 
 **Net improvement over v7.6:**
+
 - Compilation errors: 81+ → 0
 - Passing tests: 0 (compile-blocked) → 1523 (94.5% pass rate)
 - Test failures: 81 (load failures) → 91 (runtime; HTTP/network + repo mocks + label drift + RenderFlex overflow)
 
 **Known gaps carried forward to v7.7.1:**
+
 - ~50 HTTP/network Dio exceptions in shell tests (need MockDio infrastructure)
 - ~20 repository tests using real Dio (admin_repository_27/28; refactor to MockDio)
 - ~10 auth platform channel tests (need authRepositoryProvider override)

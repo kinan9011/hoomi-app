@@ -2,10 +2,9 @@
 gsd_state_version: 1.0
 milestone: v8.1
 milestone_name: milestone
-current_phase: 170
-status: completed
+status: Awaiting next milestone
 stopped_at: Phase hoomi_app-169 execution complete; v8.1 ready for VERIFICATION gate.
-last_updated: "2026-08-30T15:58:35.773Z"
+last_updated: "2026-08-30T16:02:53.707Z"
 last_activity: 2026-08-30
 last_activity_desc: Phase 170 marked complete
 progress:
@@ -14,6 +13,7 @@ progress:
   total_plans: 4
   completed_plans: 4
   percent: 100
+current_phase: 170
 ---
 
 # Project State: Hoomi Flutter App
@@ -27,12 +27,10 @@ See: `.planning/PROJECT.md` (updated 2026-07-28)
 
 ## Current Position
 
-Phase: 170 — COMPLETE
-Plan: 1 of 4
-Status: Phase 170 complete
-Last activity: 2026-08-30 — Phase 170 marked complete
-
-Progress: [██████████] 100%
+Phase: Milestone v8.1 complete
+Plan: —
+Status: Awaiting next milestone
+Last activity: 2026-08-30 — Milestone v8.1 completed and archived
 
 ## v8.1 Roadmap Overview
 
@@ -175,3 +173,7 @@ None yet.
 Last session: 2026-07-25T16:50:00.000Z
 Stopped at: Completed 164-06-PLAN.md (phase 164 complete; v8.0 milestone ready for audit / lifecycle completion)
 Resume file: None
+
+## Operator Next Steps
+
+- Start the next milestone with /gsd-new-milestone
