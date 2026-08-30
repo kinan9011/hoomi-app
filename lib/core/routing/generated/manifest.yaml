@@ -7,6 +7,13 @@ modules:
       order: 40
       icon: kitchen_outlined
       label: pantryModule
+  - id: wardrobe
+    primary: false
+    premium: true
+    drawer:
+      order: 50
+      icon: checkroom_outlined
+      label: wardrobeModule
 routes:
   - id: dashboard
     path: /dashboard
@@ -1473,6 +1480,105 @@ routes:
     path: /sync-diagnostics
     module: standalone
     screen: SyncDiagnosticsScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  # Wardrobe (Phase 2 — module registration/routing/shell foundation only;
+  # every non-root screen below is a Phase 3/4 placeholder).
+  - id: wardrobeRoot
+    path: /wardrobe
+    module: wardrobe
+    screen: WardrobeHomeScreen
+    primary: true
+    show_in_drawer: true
+    premium: true
+    show_drawer: true
+    show_back_button: false
+  - id: wardrobeItemNew
+    path: /wardrobe/items/new
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeItemFormPlaceholderScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeItemDetail
+    path: /wardrobe/items/:id
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeItemDetailPlaceholderScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeItemEdit
+    path: /wardrobe/items/:id/edit
+    module: wardrobe
+    parent: wardrobeItemDetail
+    screen: WardrobeItemFormPlaceholderScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeToday
+    path: /wardrobe/today
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeTodayPlaceholderScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeLooks
+    path: /wardrobe/looks
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeLooksPlaceholderScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeLookDetail
+    path: /wardrobe/looks/:id
+    module: wardrobe
+    parent: wardrobeLooks
+    screen: WardrobeLookDetailPlaceholderScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeLookEdit
+    path: /wardrobe/looks/:id/edit
+    module: wardrobe
+    parent: wardrobeLookDetail
+    screen: WardrobeLookFormPlaceholderScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeCalendar
+    path: /wardrobe/calendar
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeCalendarPlaceholderScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeLending
+    path: /wardrobe/lending
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeLendingPlaceholderScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeReports
+    path: /wardrobe/reports
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeReportsPlaceholderScreen
     show_in_drawer: false
     show_drawer: false
     show_back_button: true

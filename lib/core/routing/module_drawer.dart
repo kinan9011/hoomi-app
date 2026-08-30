@@ -449,6 +449,8 @@ IconData _drawerIcon(String id) {
       return Icons.settings_outlined;
     case 'settings':
       return Icons.settings_outlined;
+    case 'wardrobeRoot':
+      return Icons.checkroom_outlined;
     case _signOutRouteId:
       return Icons.logout_outlined;
     default:
@@ -508,6 +510,8 @@ String _drawerLabel(String id, AppLocalizations l10n) {
       return l10n.drawerSubFormat;
     case 'expensesSettings':
       return l10n.expensesSettingsTitle;
+    case 'wardrobeRoot':
+      return l10n.wardrobeModule;
     default:
       return id;
   }

@@ -16878,6 +16878,80 @@ class AppLocalizationsDe extends AppLocalizations {
   String get viewAllFoodItems => 'View all food items';
 
   @override
+  String get wardrobeModule => 'Kleiderschrank';
+
+  @override
+  String get wardrobeHomeSubtitle =>
+      'Behalte den Überblick, was du besitzt, trägst und verliehen hast.';
+
+  @override
+  String get wardrobeHomeStatusHeading => 'Kleiderschrank-Überblick';
+
+  @override
+  String get wardrobeHomeStatusBody =>
+      'Das ist deine Kleiderschrank-Startseite. Nutze die Schnellaktionen und die Ziele unten zur Navigation — die vollständigen Artikel-, Outfit- und Kalenderfunktionen folgen in späteren Phasen.';
+
+  @override
+  String get wardrobeReadOnlyNotice =>
+      'Du hast in dieser Gruppe nur Lesezugriff auf den Kleiderschrank. Bitte einen Besitzer um Bearbeitungsrechte.';
+
+  @override
+  String get wardrobeAddItemAction => 'Artikel hinzufügen';
+
+  @override
+  String get wardrobeEditItemTitle => 'Artikel bearbeiten';
+
+  @override
+  String get wardrobeItemDetailTitle => 'Artikel';
+
+  @override
+  String get wardrobeTodayAction => 'Heute';
+
+  @override
+  String get wardrobeLooksAction => 'Outfits';
+
+  @override
+  String get wardrobeLookDetailTitle => 'Outfit';
+
+  @override
+  String get wardrobeLookEditTitle => 'Outfit bearbeiten';
+
+  @override
+  String get wardrobeCalendarAction => 'Kalender';
+
+  @override
+  String get wardrobeLendingAction => 'Verleih';
+
+  @override
+  String get wardrobeReportsAction => 'Berichte';
+
+  @override
+  String get wardrobeDestinationsHeading => 'Kleiderschrank durchsuchen';
+
+  @override
+  String get wardrobeItemsDestinationLabel => 'Artikel';
+
+  @override
+  String get wardrobeItemsDestinationSubtitle =>
+      'Füge deinen ersten Artikel hinzu — die vollständige Übersicht folgt in einer späteren Phase.';
+
+  @override
+  String get wardrobeLooksDestinationSubtitle =>
+      'Plane Outfits aus deinen vorhandenen Artikeln.';
+
+  @override
+  String get wardrobeCalendarDestinationSubtitle =>
+      'Sieh, was du dir für welchen Tag vorgenommen hast.';
+
+  @override
+  String get wardrobeLendingDestinationSubtitle =>
+      'Behalte verliehene und geliehene Artikel im Blick.';
+
+  @override
+  String get wardrobeReportsDestinationSubtitle =>
+      'Behalten, reparieren, verkaufen, spenden, ersetzen oder kaufen — auf einen Blick.';
+
+  @override
   String get warrantyAlertDaysLabel => 'Warranty Alert Days';
 
   @override

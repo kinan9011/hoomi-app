@@ -21,7 +21,8 @@ enum HoomiModule {
   supplies,
   shopping,
   subscriptionTracker,
-  templates;
+  templates,
+  wardrobe;
 
   String get id => name;
 
@@ -51,6 +52,7 @@ enum HoomiModule {
     HoomiModule.shopping => Icons.shopping_cart_outlined,
     HoomiModule.subscriptionTracker => Icons.subscriptions_outlined,
     HoomiModule.templates => Icons.dashboard_customize_outlined,
+    HoomiModule.wardrobe => Icons.checkroom_outlined,
   };
 }
 

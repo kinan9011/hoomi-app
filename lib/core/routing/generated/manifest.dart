@@ -369,6 +369,28 @@ class Routes {
   static const String onboarding_ = '/onboarding';
   static const syncDiagnostics = RouteRef('/sync-diagnostics', []);
   static const String syncDiagnostics_ = '/sync-diagnostics';
+  static const wardrobeRoot = RouteRef('/wardrobe', []);
+  static const String wardrobeRoot_ = '/wardrobe';
+  static const wardrobeItemNew = RouteRef('/wardrobe/items/new', []);
+  static const String wardrobeItemNew_ = '/wardrobe/items/new';
+  static const wardrobeItemDetail = RouteRef('/wardrobe/items/:id', <String>['id']);
+  static String wardrobeItemDetail_({required String id}) => '/wardrobe/items/$id';
+  static const wardrobeItemEdit = RouteRef('/wardrobe/items/:id/edit', <String>['id']);
+  static String wardrobeItemEdit_({required String id}) => '/wardrobe/items/$id/edit';
+  static const wardrobeToday = RouteRef('/wardrobe/today', []);
+  static const String wardrobeToday_ = '/wardrobe/today';
+  static const wardrobeLooks = RouteRef('/wardrobe/looks', []);
+  static const String wardrobeLooks_ = '/wardrobe/looks';
+  static const wardrobeLookDetail = RouteRef('/wardrobe/looks/:id', <String>['id']);
+  static String wardrobeLookDetail_({required String id}) => '/wardrobe/looks/$id';
+  static const wardrobeLookEdit = RouteRef('/wardrobe/looks/:id/edit', <String>['id']);
+  static String wardrobeLookEdit_({required String id}) => '/wardrobe/looks/$id/edit';
+  static const wardrobeCalendar = RouteRef('/wardrobe/calendar', []);
+  static const String wardrobeCalendar_ = '/wardrobe/calendar';
+  static const wardrobeLending = RouteRef('/wardrobe/lending', []);
+  static const String wardrobeLending_ = '/wardrobe/lending';
+  static const wardrobeReports = RouteRef('/wardrobe/reports', []);
+  static const String wardrobeReports_ = '/wardrobe/reports';
 }
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 class RouteSpec {
@@ -519,8 +541,8 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'expensesTemplateEdit', path: '/expenses/templates/:templateId/edit', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesTemplateEdit']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'expensesTemplates', params: <String>['templateId'], redirectTo: null),
   RouteSpec(id: 'expensesExchangeRates', path: '/expenses/exchange-rates', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesExchangeRates']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'expensesImport', path: '/expenses/import', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesImport']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'expensesStatistics', path: '/expenses/statistics', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesStatistics']!(c, s), showInDrawer: true, showDrawer: true, showBackButton: false, primary: false, premium: false, parent: 'expensesRoot', params: [], redirectTo: null),
-  RouteSpec(id: 'expensesFormat', path: '/expenses/format', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesFormat']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: 'expensesRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'expensesStatistics', path: '/expenses/statistics', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesStatistics']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'expensesFormat', path: '/expenses/format', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesFormat']!(c, s), showInDrawer: true, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: 'expensesRoot', params: [], redirectTo: null),
   RouteSpec(id: 'expensesSettings', path: '/expenses/settings', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesSettings']!(c, s), showInDrawer: true, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: 'expensesRoot', params: [], redirectTo: null),
   RouteSpec(id: 'expensesMcp', path: '/expenses/mcp', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesMcp']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'expensesMap', path: '/expenses/map', module: 'expenses', screenFactory: (c, s) => screenFactories['expensesMap']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
@@ -590,4 +612,15 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'onboarding', path: '/onboarding', module: 'standalone', screenFactory: // ignore: dead_code
           (c, s) { throw UnimplementedError('Route onboarding'); }, showInDrawer: false, showDrawer: true, showBackButton: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'syncDiagnostics', path: '/sync-diagnostics', module: 'standalone', screenFactory: (c, s) => screenFactories['syncDiagnostics']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeRoot', path: '/wardrobe', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeRoot']!(c, s), showInDrawer: true, showDrawer: true, showBackButton: false, primary: true, premium: true, parent: null, params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeItemNew', path: '/wardrobe/items/new', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeItemNew']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeItemDetail', path: '/wardrobe/items/:id', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeItemDetail']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'wardrobeItemEdit', path: '/wardrobe/items/:id/edit', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeItemEdit']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeItemDetail', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'wardrobeToday', path: '/wardrobe/today', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeToday']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeLooks', path: '/wardrobe/looks', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeLooks']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeLookDetail', path: '/wardrobe/looks/:id', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeLookDetail']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeLooks', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'wardrobeLookEdit', path: '/wardrobe/looks/:id/edit', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeLookEdit']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeLookDetail', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'wardrobeCalendar', path: '/wardrobe/calendar', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeCalendar']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeLending', path: '/wardrobe/lending', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeLending']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeReports', path: '/wardrobe/reports', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeReports']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: [], redirectTo: null),
 ];

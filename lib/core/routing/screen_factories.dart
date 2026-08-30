@@ -130,6 +130,8 @@ import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
 import '../../features/utilities/ui/utilities_meter_form_screen.dart';
 import '../../features/utilities/ui/utilities_reading_history_screen.dart';
 import '../../features/utilities/ui/utilities_stats_screen.dart';
+import '../../features/wardrobe/ui/wardrobe_home_screen.dart';
+import '../../features/wardrobe/ui/wardrobe_placeholder_screens.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 
@@ -164,7 +166,7 @@ final Map<String, ScreenFactory> screenFactories = {
   'pantryFoodNew': (c, s) => const FoodItemCreateScreen(),
   'pantryLocations': (c, s) => const FoodByLocationScreen(),
   'pantryFoodCategories': (c, s) => const FoodCategoriesScreen(),
-  'pantryFoodAuditGlobal': (c, s) => const FoodAuditScreen(showAppBar: true,),
+  'pantryFoodAuditGlobal': (c, s) => const FoodAuditScreen(showAppBar: true),
   'pantryFoodDetail': (c, s) =>
       FoodItemDetailScreen(itemId: s.pathParameters['id']!, showAppBar: true),
   'pantryFoodBatches': (c, s) =>
@@ -172,31 +174,38 @@ final Map<String, ScreenFactory> screenFactories = {
   'pantryFoodEdit': (c, s) =>
       FoodItemCreateScreen(itemId: s.pathParameters['id']!),
   'pantryFoodItemAudit': (c, s) =>
-      FoodAuditScreen(itemId: s.pathParameters['id'], showAppBar: true,),
-  'pantrySupplies': (c, s) => const SuppliesListScreen(showAppBar: false,),
+      FoodAuditScreen(itemId: s.pathParameters['id'], showAppBar: true),
+  'pantrySupplies': (c, s) => const SuppliesListScreen(showAppBar: false),
   'pantrySuppliesNew': (c, s) => const SupplyItemCreateScreen(),
-  'pantrySuppliesCategories': (c, s) => const SuppliesCategoriesScreen(showAppBar: true,),
+  'pantrySuppliesCategories': (c, s) =>
+      const SuppliesCategoriesScreen(showAppBar: true),
   'pantrySuppliesDetail': (c, s) =>
       SupplyItemDetailScreen(itemId: s.pathParameters['id']!),
   'pantrySuppliesBatches': (c, s) =>
-      SuppliesBatchesScreen(itemId: s.pathParameters['id']!,showAppBar: true,),
+      SuppliesBatchesScreen(itemId: s.pathParameters['id']!, showAppBar: true),
   'pantrySuppliesEdit': (c, s) =>
       SupplyItemCreateScreen(initial: s.extra as SupplyItemOut?),
   'shoppingRoot': (c, s) {
     final showCreate = s.uri.queryParameters['showCreate'] == 'true';
-    return ShoppingListsScreen(showCreateSheet: showCreate, showAppBar: false
-    );
+    return ShoppingListsScreen(showCreateSheet: showCreate, showAppBar: false);
   },
-  'shoppingStores': (c, s) => const ShoppingStoresScreen(showAppBar: true,),
-  'shoppingStoreDetail': (c, s) =>
-      ShoppingStoreDetailScreen(storeId: s.pathParameters['id']!, showAppBar: true,),
-  'shoppingAnalytics': (c, s) => const ShoppingAnalyticsScreen(showAppBar: true),
-  'shoppingTemplates': (c, s) => const ShoppingTemplatesScreen(showAppBar: true),
-  'shoppingListDetail': (c, s) =>
-      ShoppingListDetailScreen(listId: s.pathParameters['id']!, showAppBar: true),
+  'shoppingStores': (c, s) => const ShoppingStoresScreen(showAppBar: true),
+  'shoppingStoreDetail': (c, s) => ShoppingStoreDetailScreen(
+    storeId: s.pathParameters['id']!,
+    showAppBar: true,
+  ),
+  'shoppingAnalytics': (c, s) =>
+      const ShoppingAnalyticsScreen(showAppBar: true),
+  'shoppingTemplates': (c, s) =>
+      const ShoppingTemplatesScreen(showAppBar: true),
+  'shoppingListDetail': (c, s) => ShoppingListDetailScreen(
+    listId: s.pathParameters['id']!,
+    showAppBar: true,
+  ),
   'shoppingListTrip': (c, s) => ShoppingTripScreen(
     listId: s.pathParameters['id']!,
-    storeId: s.uri.queryParameters['storeId'], showAppBar: true
+    storeId: s.uri.queryParameters['storeId'],
+    showAppBar: true,
   ),
   'recipesRoot': (c, s) => const RecipesScreen(showAppBar: false),
   'recipesNew': (c, s) => const RecipeCreateScreen(showAppBar: true),
@@ -220,7 +229,8 @@ final Map<String, ScreenFactory> screenFactories = {
       RecipeCreateScreen(recipeId: s.pathParameters['id']!, showAppBar: true),
   'printingRoot': (c, s) => const PrintingDashboardScreen(),
   'printingCreate': (c, s) => const PrintingSpoolCreateScreen(),
-  'printingSpoolEdit': (c, s) => PrintingSpoolCreateScreen(spoolId: s.pathParameters['id']),
+  'printingSpoolEdit': (c, s) =>
+      PrintingSpoolCreateScreen(spoolId: s.pathParameters['id']),
   'printingMaterials': (c, s) => const PrintingMaterialsScreen(),
   'printingCatalog': (c, s) => const PrintingCatalogScreen(),
   // 'printingLabelPresets': (c, s) => const PrintingLabelPresetsScreen(), // ToDo: Not Implemented yet
@@ -263,21 +273,21 @@ final Map<String, ScreenFactory> screenFactories = {
   'meterStats': (c, s) =>
       UtilitiesStatsScreen(meterId: s.pathParameters['id']!),
   'subscriptionTrackerRoot': (c, s) => const OfflineGuard(
-        icon: Icons.subscriptions_outlined,
-        child: SubscriptionTrackerDashboardScreen(),
-      ),
+    icon: Icons.subscriptions_outlined,
+    child: SubscriptionTrackerDashboardScreen(),
+  ),
   'subscriptionTrackerAll': (c, s) => const OfflineGuard(
-        icon: Icons.subscriptions_outlined,
-        child: SubscriptionTrackerListScreen(),
-      ),
+    icon: Icons.subscriptions_outlined,
+    child: SubscriptionTrackerListScreen(),
+  ),
   'subscriptionTrackerCreate': (c, s) => const OfflineGuard(
-        icon: Icons.subscriptions_outlined,
-        child: SubscriptionTrackerCreateScreen(),
-      ),
+    icon: Icons.subscriptions_outlined,
+    child: SubscriptionTrackerCreateScreen(),
+  ),
   'subscriptionTrackerExpenses': (c, s) => const OfflineGuard(
-        icon: Icons.subscriptions_outlined,
-        child: SubscriptionTrackerExpensesScreen(),
-      ),
+    icon: Icons.subscriptions_outlined,
+    child: SubscriptionTrackerExpensesScreen(),
+  ),
   // 'subscriptionTrackerCalendar': (c, s) =>
   //     const SubscriptionTrackerCalendarScreen(),
   'subscriptionTrackerBudgets': (c, s) =>
@@ -317,17 +327,14 @@ final Map<String, ScreenFactory> screenFactories = {
   'expensesWalletEdit': (c, s) =>
       ExpensesAccountFormScreen(accountId: s.pathParameters['id']!),
   'expensesWalletTransactions': (c, s) =>
-      ExpensesTransactionsAllScreen(
-        initialAccountId: s.pathParameters['id']!,
-      ),
+      ExpensesTransactionsAllScreen(initialAccountId: s.pathParameters['id']!),
 
   'expensesCategories': (c, s) => const ExpensesCategoryListScreen(),
   'expensesCategoryCreate': (c, s) => const ExpensesCategoryFormScreen(),
   'expensesCategoryEdit': (c, s) =>
       ExpensesCategoryFormScreen(categoryId: s.pathParameters['id']!),
 
-  'expensesTransactionsList': (c, s) =>
-      const ExpensesTransactionsAllScreen(),
+  'expensesTransactionsList': (c, s) => const ExpensesTransactionsAllScreen(),
   'expensesTransactionCreate': (c, s) => ExpensesTransactionFormScreen(
     accountId: s.uri.queryParameters['accountId'],
   ),
@@ -363,11 +370,8 @@ final Map<String, ScreenFactory> screenFactories = {
   'expensesFormat': (c, s) => const ExpensesFormatPreferencesScreen(),
   'expensesSettings': (c, s) {
     final tabKey = s.uri.queryParameters['tab'];
-    final index = SettingsTab.values
-        .indexWhere((t) => t.urlKey == tabKey);
-    return ExpensesSettingsScreen(
-      initialTabIndex: index >= 0 ? index : 0,
-    );
+    final index = SettingsTab.values.indexWhere((t) => t.urlKey == tabKey);
+    return ExpensesSettingsScreen(initialTabIndex: index >= 0 ? index : 0);
   },
   'expensesMcp': (c, s) => const ExpensesMcpInfoScreen(),
   'expensesMap': (c, s) {
@@ -386,7 +390,8 @@ final Map<String, ScreenFactory> screenFactories = {
   },
 
   'expensesExplorers': (c, s) => const ExpensesExplorersScreen(),
-  'expensesExplorerCreate': (c, s) => const ExpensesExplorerFormScreen(showAppBar: true),
+  'expensesExplorerCreate': (c, s) =>
+      const ExpensesExplorerFormScreen(showAppBar: true),
   'expensesExplorerEdit': (c, s) =>
       ExpensesExplorerFormScreen(explorerId: s.pathParameters['explorerId']!),
   'expensesExplorerResults': (c, s) => ExpensesExplorerResultsScreen(
@@ -403,20 +408,37 @@ final Map<String, ScreenFactory> screenFactories = {
       TemplateDetailScreen(templateId: s.pathParameters['id']!),
   'calendar': (c, s) => const CalendarScreen(),
   'reports': (c, s) => const OfflineGuard(
-        icon: Icons.summarize_outlined,
-        child: ReportsScreen(),
-      ),
+    icon: Icons.summarize_outlined,
+    child: ReportsScreen(),
+  ),
   'apiKeys': (c, s) => const ApiKeysScreen(),
   'profileRoot': (c, s) => const ProfileScreen(),
   'profileSecurity': (c, s) => const SecurityScreen(),
   'appearance': (c, s) => const AppearanceScreen(),
   'syncDiagnostics': (c, s) => const SyncDiagnosticsScreen(),
-  'billingRoot': (c, s) => const OfflineGuard(
-        icon: Icons.payments_outlined,
-        child: PaywallScreen(),
-      ),
+  'billingRoot': (c, s) =>
+      const OfflineGuard(icon: Icons.payments_outlined, child: PaywallScreen()),
   'billingSelfHostPurchase': (c, s) => const OfflineGuard(
-        icon: Icons.payments_outlined,
-        child: SelfHostPurchaseScreen(),
-      ),
+    icon: Icons.payments_outlined,
+    child: SelfHostPurchaseScreen(),
+  ),
+
+  // Wardrobe (Phase 2 — module registration/routing/shell foundation).
+  // wardrobeRoot is the real Phase 2 deliverable; every other entry below is
+  // a Phase 3/4 placeholder (see wardrobe_placeholder_screens.dart).
+  'wardrobeRoot': (c, s) => const WardrobeHomeScreen(),
+  'wardrobeItemNew': (c, s) => const WardrobeItemFormPlaceholderScreen(),
+  'wardrobeItemDetail': (c, s) =>
+      WardrobeItemDetailPlaceholderScreen(itemId: s.pathParameters['id']!),
+  'wardrobeItemEdit': (c, s) =>
+      WardrobeItemFormPlaceholderScreen(itemId: s.pathParameters['id']!),
+  'wardrobeToday': (c, s) => const WardrobeTodayPlaceholderScreen(),
+  'wardrobeLooks': (c, s) => const WardrobeLooksPlaceholderScreen(),
+  'wardrobeLookDetail': (c, s) =>
+      WardrobeLookDetailPlaceholderScreen(lookId: s.pathParameters['id']!),
+  'wardrobeLookEdit': (c, s) =>
+      WardrobeLookFormPlaceholderScreen(lookId: s.pathParameters['id']!),
+  'wardrobeCalendar': (c, s) => const WardrobeCalendarPlaceholderScreen(),
+  'wardrobeLending': (c, s) => const WardrobeLendingPlaceholderScreen(),
+  'wardrobeReports': (c, s) => const WardrobeReportsPlaceholderScreen(),
 };

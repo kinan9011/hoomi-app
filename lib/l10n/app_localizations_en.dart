@@ -16712,6 +16712,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewAllFoodItems => 'View all food items';
 
   @override
+  String get wardrobeModule => 'Wardrobe';
+
+  @override
+  String get wardrobeHomeSubtitle =>
+      'Track what you own, what you\'re wearing, and what\'s on loan.';
+
+  @override
+  String get wardrobeHomeStatusHeading => 'Wardrobe overview';
+
+  @override
+  String get wardrobeHomeStatusBody =>
+      'This is your Wardrobe home. Use the quick actions and destinations below to get around — the full item, look, and calendar workflows arrive in upcoming phases.';
+
+  @override
+  String get wardrobeReadOnlyNotice =>
+      'You have read-only access to Wardrobe in this group. Ask an owner for edit access.';
+
+  @override
+  String get wardrobeAddItemAction => 'Add Item';
+
+  @override
+  String get wardrobeEditItemTitle => 'Edit Item';
+
+  @override
+  String get wardrobeItemDetailTitle => 'Item';
+
+  @override
+  String get wardrobeTodayAction => 'Today';
+
+  @override
+  String get wardrobeLooksAction => 'Looks';
+
+  @override
+  String get wardrobeLookDetailTitle => 'Look';
+
+  @override
+  String get wardrobeLookEditTitle => 'Edit Look';
+
+  @override
+  String get wardrobeCalendarAction => 'Calendar';
+
+  @override
+  String get wardrobeLendingAction => 'Lending';
+
+  @override
+  String get wardrobeReportsAction => 'Reports';
+
+  @override
+  String get wardrobeDestinationsHeading => 'Browse Wardrobe';
+
+  @override
+  String get wardrobeItemsDestinationLabel => 'Items';
+
+  @override
+  String get wardrobeItemsDestinationSubtitle =>
+      'Add your first item — full browsing arrives in a later phase.';
+
+  @override
+  String get wardrobeLooksDestinationSubtitle =>
+      'Plan outfits from the items you own.';
+
+  @override
+  String get wardrobeCalendarDestinationSubtitle =>
+      'See what you planned to wear, by day.';
+
+  @override
+  String get wardrobeLendingDestinationSubtitle =>
+      'Track items you lent out or borrowed.';
+
+  @override
+  String get wardrobeReportsDestinationSubtitle =>
+      'Keep, repair, sell, donate, replace, or buy — at a glance.';
+
+  @override
   String get warrantyAlertDaysLabel => 'Warranty Alert Days';
 
   @override

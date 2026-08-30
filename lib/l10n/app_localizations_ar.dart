@@ -16772,6 +16772,80 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewAllFoodItems => 'View all food items';
 
   @override
+  String get wardrobeModule => 'خزانة الملابس';
+
+  @override
+  String get wardrobeHomeSubtitle =>
+      'تتبع ما تملكه، وما ترتديه، وما هو معار حاليًا.';
+
+  @override
+  String get wardrobeHomeStatusHeading => 'نظرة عامة على خزانة الملابس';
+
+  @override
+  String get wardrobeHomeStatusBody =>
+      'هذه هي الصفحة الرئيسية لخزانة الملابس. استخدم الإجراءات السريعة والوجهات أدناه للتنقل — ستصل سير عمل القطع والإطلالات والتقويم الكاملة في مراحل لاحقة.';
+
+  @override
+  String get wardrobeReadOnlyNotice =>
+      'لديك صلاحية قراءة فقط لخزانة الملابس في هذه المجموعة. اطلب من أحد المالكين منحك صلاحية التعديل.';
+
+  @override
+  String get wardrobeAddItemAction => 'إضافة قطعة';
+
+  @override
+  String get wardrobeEditItemTitle => 'تعديل القطعة';
+
+  @override
+  String get wardrobeItemDetailTitle => 'القطعة';
+
+  @override
+  String get wardrobeTodayAction => 'اليوم';
+
+  @override
+  String get wardrobeLooksAction => 'الإطلالات';
+
+  @override
+  String get wardrobeLookDetailTitle => 'الإطلالة';
+
+  @override
+  String get wardrobeLookEditTitle => 'تعديل الإطلالة';
+
+  @override
+  String get wardrobeCalendarAction => 'التقويم';
+
+  @override
+  String get wardrobeLendingAction => 'الإعارة';
+
+  @override
+  String get wardrobeReportsAction => 'التقارير';
+
+  @override
+  String get wardrobeDestinationsHeading => 'تصفح خزانة الملابس';
+
+  @override
+  String get wardrobeItemsDestinationLabel => 'القطع';
+
+  @override
+  String get wardrobeItemsDestinationSubtitle =>
+      'أضف أول قطعة لديك — ستصل التصفح الكاملة في مرحلة لاحقة.';
+
+  @override
+  String get wardrobeLooksDestinationSubtitle =>
+      'خطط لإطلالاتك من القطع التي تملكها.';
+
+  @override
+  String get wardrobeCalendarDestinationSubtitle =>
+      'اطّلع على ما خططت لارتدائه في كل يوم.';
+
+  @override
+  String get wardrobeLendingDestinationSubtitle =>
+      'تابع القطع التي أعرتها أو استعرتها.';
+
+  @override
+  String get wardrobeReportsDestinationSubtitle =>
+      'احتفظ، أصلح، بِع، تبرّع، استبدل، أو اشترِ — بلمحة واحدة.';
+
+  @override
   String get warrantyAlertDaysLabel => 'أيام تنبيه الضمان';
 
   @override

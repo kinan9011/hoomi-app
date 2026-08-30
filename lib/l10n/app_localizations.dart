@@ -29962,6 +29962,138 @@ abstract class AppLocalizations {
   /// **'View all food items'**
   String get viewAllFoodItems;
 
+  /// No description provided for @wardrobeModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe'**
+  String get wardrobeModule;
+
+  /// No description provided for @wardrobeHomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track what you own, what you\'re wearing, and what\'s on loan.'**
+  String get wardrobeHomeSubtitle;
+
+  /// No description provided for @wardrobeHomeStatusHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe overview'**
+  String get wardrobeHomeStatusHeading;
+
+  /// No description provided for @wardrobeHomeStatusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your Wardrobe home. Use the quick actions and destinations below to get around — the full item, look, and calendar workflows arrive in upcoming phases.'**
+  String get wardrobeHomeStatusBody;
+
+  /// No description provided for @wardrobeReadOnlyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'You have read-only access to Wardrobe in this group. Ask an owner for edit access.'**
+  String get wardrobeReadOnlyNotice;
+
+  /// No description provided for @wardrobeAddItemAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Item'**
+  String get wardrobeAddItemAction;
+
+  /// No description provided for @wardrobeEditItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Item'**
+  String get wardrobeEditItemTitle;
+
+  /// No description provided for @wardrobeItemDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get wardrobeItemDetailTitle;
+
+  /// No description provided for @wardrobeTodayAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get wardrobeTodayAction;
+
+  /// No description provided for @wardrobeLooksAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks'**
+  String get wardrobeLooksAction;
+
+  /// No description provided for @wardrobeLookDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get wardrobeLookDetailTitle;
+
+  /// No description provided for @wardrobeLookEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Look'**
+  String get wardrobeLookEditTitle;
+
+  /// No description provided for @wardrobeCalendarAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get wardrobeCalendarAction;
+
+  /// No description provided for @wardrobeLendingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Lending'**
+  String get wardrobeLendingAction;
+
+  /// No description provided for @wardrobeReportsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get wardrobeReportsAction;
+
+  /// No description provided for @wardrobeDestinationsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse Wardrobe'**
+  String get wardrobeDestinationsHeading;
+
+  /// No description provided for @wardrobeItemsDestinationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get wardrobeItemsDestinationLabel;
+
+  /// No description provided for @wardrobeItemsDestinationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first item — full browsing arrives in a later phase.'**
+  String get wardrobeItemsDestinationSubtitle;
+
+  /// No description provided for @wardrobeLooksDestinationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan outfits from the items you own.'**
+  String get wardrobeLooksDestinationSubtitle;
+
+  /// No description provided for @wardrobeCalendarDestinationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See what you planned to wear, by day.'**
+  String get wardrobeCalendarDestinationSubtitle;
+
+  /// No description provided for @wardrobeLendingDestinationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track items you lent out or borrowed.'**
+  String get wardrobeLendingDestinationSubtitle;
+
+  /// No description provided for @wardrobeReportsDestinationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep, repair, sell, donate, replace, or buy — at a glance.'**
+  String get wardrobeReportsDestinationSubtitle;
+
   /// No description provided for @warrantyAlertDaysLabel.
   ///
   /// In en, this message translates to:

@@ -85,6 +85,42 @@ void main() {
         isFalse,
       );
     });
+
+    test('wardrobe drawer entry requires the wardrobe module id', () {
+      final enabledWithWardrobe = <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+        'wardrobe',
+      };
+      final enabledWithout = <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+      };
+      expect(
+        drawerEntries(
+          enabled: enabledWithWardrobe,
+        ).any((r) => r.id == 'wardrobeRoot'),
+        isTrue,
+      );
+      expect(
+        drawerEntries(
+          enabled: enabledWithout,
+        ).any((r) => r.id == 'wardrobeRoot'),
+        isFalse,
+        reason: 'wardrobe must never be always-allowed like a core module',
+      );
+      // Enabling an unrelated module must not leak wardrobe visibility.
+      expect(
+        drawerEntries(
+          enabled: <String>{...enabledWithout, 'food', 'recipes'},
+        ).any((r) => r.id == 'wardrobeRoot'),
+        isFalse,
+      );
+    });
   });
 
   test(

@@ -194,6 +194,7 @@ const _protectedPaths = <String>{
   Routes.apiKeys_,
   Routes.more_,
   Routes.appearance_,
+  Routes.wardrobeRoot_,
 };
 
 String? _sanitizeRestoreTarget(String? value) {
@@ -223,7 +224,8 @@ bool _isProtectedPath(String path) {
       path.startsWith('${Routes.shoppingRoot_}/') ||
       path.startsWith('${Routes.recipesRoot_}/') ||
       path.startsWith('${Routes.printingRoot_}/') ||
-      path.startsWith('${Routes.subscriptionTrackerRoot_}/');
+      path.startsWith('${Routes.subscriptionTrackerRoot_}/') ||
+      path.startsWith('${Routes.wardrobeRoot_}/');
 }
 
 String? _moduleRedirect(Ref ref, String path) {
