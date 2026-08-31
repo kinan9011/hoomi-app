@@ -9,8 +9,9 @@ import 'package:hoomi_app/features/food/ui/food_item_detail_screen.dart';
 import 'package:hoomi_app/features/settings/ui/modules_screen.dart';
 import 'package:hoomi_app/features/wardrobe/ui/items/wardrobe_item_detail_screen.dart';
 import 'package:hoomi_app/features/wardrobe/ui/items/wardrobe_item_form_screen.dart';
+import 'package:hoomi_app/features/wardrobe/ui/looks/wardrobe_look_detail_screen.dart';
+import 'package:hoomi_app/features/wardrobe/ui/looks/wardrobe_look_form_screen.dart';
 import 'package:hoomi_app/features/wardrobe/ui/wardrobe_home_screen.dart';
-import 'package:hoomi_app/features/wardrobe/ui/wardrobe_placeholder_screens.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'helpers.dart';
@@ -214,8 +215,8 @@ void main() {
     final state = MockGoRouterState();
     when(() => state.pathParameters).thenReturn({'id': 'look-1'});
     final widget = screenFactories['wardrobeLookDetail']!(ctx, state);
-    expect(widget, isA<WardrobeLookDetailPlaceholderScreen>());
-    expect((widget as WardrobeLookDetailPlaceholderScreen).lookId, 'look-1');
+    expect(widget, isA<WardrobeLookDetailScreen>());
+    expect((widget as WardrobeLookDetailScreen).lookId, 'look-1');
   });
 
   testWidgets('screenFactories wardrobeLookEdit passes parsed id', (
@@ -225,8 +226,8 @@ void main() {
     final state = MockGoRouterState();
     when(() => state.pathParameters).thenReturn({'id': 'look-2'});
     final widget = screenFactories['wardrobeLookEdit']!(ctx, state);
-    expect(widget, isA<WardrobeLookFormPlaceholderScreen>());
-    expect((widget as WardrobeLookFormPlaceholderScreen).lookId, 'look-2');
+    expect(widget, isA<WardrobeLookFormScreen>());
+    expect((widget as WardrobeLookFormScreen).lookId, 'look-2');
   });
 
   test(

@@ -15,17 +15,21 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
-import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_item_detail_controller.dart';
 import '../../controllers/wardrobe_items_controller.dart';
+import '../../controllers/wardrobe_lifecycle_controller.dart';
 import '../../controllers/wardrobe_mutation_status.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../../models/wardrobe_core_models.dart';
 import 'wardrobe_item_format.dart';
+import 'widgets/wardrobe_care_section.dart';
+import 'widgets/wardrobe_item_lending_section.dart';
+import 'widgets/wardrobe_item_rules_row.dart';
 import 'widgets/wardrobe_move_location_sheet.dart';
 import 'widgets/wardrobe_photo_section.dart';
+import 'widgets/wardrobe_section_card.dart';
 import 'widgets/wardrobe_status_timeline_section.dart';
 import 'widgets/wardrobe_wear_section.dart';
 
@@ -41,6 +45,10 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
     final state = ref.watch(provider);
     final controller = ref.read(provider.notifier);
     final capabilities = ref.watch(wardrobeCapabilitiesProvider);
+
+    final lifecycleProvider = wardrobeLifecycleControllerProvider(itemId);
+    final lifecycleState = ref.watch(lifecycleProvider);
+    final lifecycleController = ref.read(lifecycleProvider.notifier);
 
     ref.listen(provider.select((value) => value.deleteStatus), (
       previous,
@@ -61,6 +69,35 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
         controller.clearDeleteFeedback();
         if (!context.mounted) return;
         _showSnackBar(context, l10n.wardrobeDeleteItemError);
+      }
+    });
+
+    // Lend-out/return both flip the item's lifecycle status server-side
+    // (see lending.md) — refresh the item detail controller's own
+    // timeline/status and the dashboard/list summaries after either
+    // succeeds.
+    ref.listen(lifecycleProvider.select((value) => value.lendStatus), (
+      previous,
+      next,
+    ) {
+      if (next == WardrobeMutationStatus.success) {
+        lifecycleController.clearLendFeedback();
+        controller.refresh();
+        ref.invalidate(wardrobeItemsControllerProvider);
+      } else if (next == WardrobeMutationStatus.failure) {
+        lifecycleController.clearLendFeedback();
+      }
+    });
+    ref.listen(lifecycleProvider.select((value) => value.returnStatus), (
+      previous,
+      next,
+    ) {
+      if (next == WardrobeMutationStatus.success) {
+        lifecycleController.clearReturnFeedback();
+        controller.refresh();
+        ref.invalidate(wardrobeItemsControllerProvider);
+      } else if (next == WardrobeMutationStatus.failure) {
+        lifecycleController.clearReturnFeedback();
       }
     });
 
@@ -157,17 +194,17 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
                   padding: EdgeInsets.only(bottom: HoomiSpacing.sm),
                   child: LinearProgressIndicator(minHeight: 2),
                 ),
-              _SectionCard(
+              WardrobeSectionCard(
                 title: l10n.wardrobeDetailAttributesSection,
                 child: _AttributesSection(item: item),
               ),
               const SizedBox(height: HoomiSpacing.md),
-              _SectionCard(
+              WardrobeSectionCard(
                 title: l10n.wardrobeDetailPurchaseSection,
                 child: _PurchaseSection(purchase: item.purchase),
               ),
               const SizedBox(height: HoomiSpacing.md),
-              _SectionCard(
+              WardrobeSectionCard(
                 title: l10n.wardrobeDetailLocationSection,
                 child: _LocationSection(
                   location: state.location,
@@ -177,7 +214,7 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: HoomiSpacing.md),
-              _SectionCard(
+              WardrobeSectionCard(
                 title: l10n.wardrobeDetailPhotosSection,
                 child: WardrobePhotoSection(
                   itemId: itemId,
@@ -186,7 +223,7 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: HoomiSpacing.md),
-              _SectionCard(
+              WardrobeSectionCard(
                 title: l10n.wardrobeDetailTimelineSection,
                 child: WardrobeStatusTimelineSection(
                   timeline: state.timeline,
@@ -196,7 +233,7 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: HoomiSpacing.md),
-              _SectionCard(
+              WardrobeSectionCard(
                 title: l10n.wardrobeDetailWearSection,
                 child: WardrobeWearSection(
                   todayWornCount: state.todayWornCount,
@@ -205,6 +242,39 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
                   onLogWear: controller.logWear,
                 ),
               ),
+              const SizedBox(height: HoomiSpacing.md),
+              WardrobeSectionCard(
+                title: l10n.wardrobeDetailCareSection,
+                child: WardrobeCareSection(
+                  care: lifecycleState.care,
+                  hasCareRow: lifecycleState.hasCareRow,
+                  washEvents: lifecycleState.washEvents,
+                  damageNotes: lifecycleState.damageNotes,
+                  canManage: capabilities.canManageLifecycle,
+                  onEditCare: lifecycleController.putCare,
+                  onLogWash: lifecycleController.logWash,
+                  onLogDamage: lifecycleController.logDamageNote,
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              WardrobeSectionCard(
+                title: l10n.wardrobeDetailLendingSection,
+                child: WardrobeItemLendingSection(
+                  activeLending: lifecycleState.activeLending,
+                  canManage: capabilities.canManageLifecycle,
+                  onLendOut: lifecycleController.lendOut,
+                  onReturn: lifecycleController.returnLent,
+                ),
+              ),
+              if (lifecycleState.rulesForItem.isNotEmpty) ...[
+                const SizedBox(height: HoomiSpacing.md),
+                WardrobeSectionCard(
+                  title: l10n.wardrobeDetailRulesSection,
+                  child: WardrobeItemRulesRow(
+                    rules: lifecycleState.rulesForItem,
+                  ),
+                ),
+              ],
               const SizedBox(height: HoomiSpacing.xl),
             ],
           ),
@@ -276,32 +346,6 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(SnackBar(content: Text(message)));
-  }
-}
-
-class _SectionCard extends StatelessWidget {
-  const _SectionCard({required this.title, required this.child});
-
-  final String title;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return HoomiCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          child,
-        ],
-      ),
-    );
   }
 }
 

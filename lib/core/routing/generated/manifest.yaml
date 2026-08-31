@@ -1483,8 +1483,10 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
-  # Wardrobe (Phase 2 — module registration/routing/shell foundation only;
-  # every non-root screen below is a Phase 3/4 placeholder).
+  # Wardrobe (Phase 2 routing/shell foundation; Phase 3 core item journey;
+  # Phase 4 lifecycle/planning — looks, calendar, lending, reports). No
+  # Sets route exists anywhere in this tree — the backend Sets capability
+  # is a non-functional stub end-to-end, see docs/wardrobe/CONTRACT.md.
   - id: wardrobeRoot
     path: /wardrobe
     module: wardrobe
@@ -1534,7 +1536,7 @@ routes:
     path: /wardrobe/looks
     module: wardrobe
     parent: wardrobeRoot
-    screen: WardrobeLooksPlaceholderScreen
+    screen: WardrobeLooksScreen
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
@@ -1542,7 +1544,7 @@ routes:
     path: /wardrobe/looks/:id
     module: wardrobe
     parent: wardrobeLooks
-    screen: WardrobeLookDetailPlaceholderScreen
+    screen: WardrobeLookDetailScreen
     params:
       id: uuid
     show_in_drawer: false
@@ -1552,7 +1554,7 @@ routes:
     path: /wardrobe/looks/:id/edit
     module: wardrobe
     parent: wardrobeLookDetail
-    screen: WardrobeLookFormPlaceholderScreen
+    screen: WardrobeLookFormScreen
     params:
       id: uuid
     show_in_drawer: false
@@ -1562,7 +1564,7 @@ routes:
     path: /wardrobe/calendar
     module: wardrobe
     parent: wardrobeRoot
-    screen: WardrobeCalendarPlaceholderScreen
+    screen: WardrobeCalendarScreen
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
@@ -1570,7 +1572,7 @@ routes:
     path: /wardrobe/lending
     module: wardrobe
     parent: wardrobeRoot
-    screen: WardrobeLendingPlaceholderScreen
+    screen: WardrobeLendingScreen
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
@@ -1578,7 +1580,7 @@ routes:
     path: /wardrobe/reports
     module: wardrobe
     parent: wardrobeRoot
-    screen: WardrobeReportsPlaceholderScreen
+    screen: WardrobeReportsScreen
     show_in_drawer: false
     show_drawer: false
     show_back_button: true

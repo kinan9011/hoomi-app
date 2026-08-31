@@ -130,11 +130,16 @@ import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
 import '../../features/utilities/ui/utilities_meter_form_screen.dart';
 import '../../features/utilities/ui/utilities_reading_history_screen.dart';
 import '../../features/utilities/ui/utilities_stats_screen.dart';
+import '../../features/wardrobe/ui/calendar/wardrobe_calendar_screen.dart';
 import '../../features/wardrobe/ui/items/wardrobe_item_detail_screen.dart';
 import '../../features/wardrobe/ui/items/wardrobe_item_form_screen.dart';
 import '../../features/wardrobe/ui/items/wardrobe_today_screen.dart';
+import '../../features/wardrobe/ui/lifecycle/wardrobe_lending_screen.dart';
+import '../../features/wardrobe/ui/looks/wardrobe_look_detail_screen.dart';
+import '../../features/wardrobe/ui/looks/wardrobe_look_form_screen.dart';
+import '../../features/wardrobe/ui/looks/wardrobe_looks_screen.dart';
+import '../../features/wardrobe/ui/reports/wardrobe_reports_screen.dart';
 import '../../features/wardrobe/ui/wardrobe_home_screen.dart';
-import '../../features/wardrobe/ui/wardrobe_placeholder_screens.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 
@@ -427,9 +432,10 @@ final Map<String, ScreenFactory> screenFactories = {
   ),
 
   // Wardrobe. wardrobeRoot (Phase 2 shell, now Phase 3 dashboard+item-list),
-  // item new/detail/edit, and today are the real Phase 3 deliverables; every
-  // other entry below is still a Phase 4 placeholder (see
-  // wardrobe_placeholder_screens.dart).
+  // item new/detail/edit, and today are Phase 3; looks/look detail/look
+  // edit/calendar/lending/reports are Phase 4. There is no Sets entry
+  // anywhere — the backend Sets capability is a non-functional stub, see
+  // docs/wardrobe/CONTRACT.md.
   'wardrobeRoot': (c, s) => const WardrobeHomeScreen(),
   'wardrobeItemNew': (c, s) => const WardrobeItemFormScreen(),
   'wardrobeItemDetail': (c, s) =>
@@ -437,12 +443,12 @@ final Map<String, ScreenFactory> screenFactories = {
   'wardrobeItemEdit': (c, s) =>
       WardrobeItemFormScreen(itemId: s.pathParameters['id']!),
   'wardrobeToday': (c, s) => const WardrobeTodayScreen(),
-  'wardrobeLooks': (c, s) => const WardrobeLooksPlaceholderScreen(),
+  'wardrobeLooks': (c, s) => const WardrobeLooksScreen(),
   'wardrobeLookDetail': (c, s) =>
-      WardrobeLookDetailPlaceholderScreen(lookId: s.pathParameters['id']!),
+      WardrobeLookDetailScreen(lookId: s.pathParameters['id']!),
   'wardrobeLookEdit': (c, s) =>
-      WardrobeLookFormPlaceholderScreen(lookId: s.pathParameters['id']!),
-  'wardrobeCalendar': (c, s) => const WardrobeCalendarPlaceholderScreen(),
-  'wardrobeLending': (c, s) => const WardrobeLendingPlaceholderScreen(),
-  'wardrobeReports': (c, s) => const WardrobeReportsPlaceholderScreen(),
+      WardrobeLookFormScreen(lookId: s.pathParameters['id']!),
+  'wardrobeCalendar': (c, s) => const WardrobeCalendarScreen(),
+  'wardrobeLending': (c, s) => const WardrobeLendingScreen(),
+  'wardrobeReports': (c, s) => const WardrobeReportsScreen(),
 };

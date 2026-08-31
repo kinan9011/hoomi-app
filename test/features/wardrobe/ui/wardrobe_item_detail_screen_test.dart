@@ -15,8 +15,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_item_detail_controller.dart';
+import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_lifecycle_controller.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_capabilities_provider.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_items_repository.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_lifecycle_repository.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_planning_repository.dart';
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_core_models.dart';
 import 'package:hoomi_app/features/wardrobe/ui/items/wardrobe_item_detail_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -43,6 +46,27 @@ class _StubItemDetailController extends WardrobeItemDetailController {
 
   @override
   Future<void> retry() async {}
+}
+
+/// The item detail screen also watches [wardrobeLifecycleControllerProvider]
+/// (Phase 4 care/wash/damage/lending sections) — stub it here the same way
+/// as the item detail controller so these widget tests never hit the real
+/// Dio/auth provider chain.
+class _StubLifecycleController extends WardrobeLifecycleController {
+  _StubLifecycleController({required super.itemId})
+    : super(
+        lifecycleRepository: WardrobeLifecycleRepository(Dio()),
+        planningRepository: WardrobePlanningRepository(Dio()),
+        cancelToken: CancelToken(),
+      ) {
+    state = state.copyWith(isLoading: false);
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
 }
 
 const _blazerId = 'item-1';
@@ -75,6 +99,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     final controller = _StubItemDetailController(initialState: state);
+    final lifecycleController = _StubLifecycleController(itemId: state.itemId);
 
     await tester.pumpWidget(
       ProviderScope(
@@ -82,6 +107,9 @@ void main() {
           wardrobeItemDetailControllerProvider(
             state.itemId,
           ).overrideWith((ref) => controller),
+          wardrobeLifecycleControllerProvider(
+            state.itemId,
+          ).overrideWith((ref) => lifecycleController),
           wardrobeCapabilitiesProvider.overrideWithValue(capabilities),
         ],
         child: MaterialApp(

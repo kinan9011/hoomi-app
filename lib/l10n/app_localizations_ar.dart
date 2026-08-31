@@ -17350,6 +17350,548 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get wardrobeDetailCareSection => 'العناية والصيانة';
+
+  @override
+  String get wardrobeDetailLendingSection => 'الإعارة';
+
+  @override
+  String get wardrobeDetailRulesSection => 'القواعد المتعلقة بهذه القطعة';
+
+  @override
+  String get wardrobeCareInstructionsHeading => 'تعليمات العناية';
+
+  @override
+  String get wardrobeCareEditAction => 'تعديل العناية';
+
+  @override
+  String get wardrobeCareSetUpAction => 'إعداد العناية';
+
+  @override
+  String get wardrobeCareNotSetUp => 'لم يتم إعداد تعليمات العناية بعد';
+
+  @override
+  String get wardrobeCareSaveSuccess => 'تم حفظ تعليمات العناية';
+
+  @override
+  String get wardrobeCareSaveError => 'تعذّر حفظ تعليمات العناية';
+
+  @override
+  String get wardrobeWashHistoryHeading => 'سجل الغسيل';
+
+  @override
+  String get wardrobeWashLogAction => 'تسجيل غسلة';
+
+  @override
+  String get wardrobeWashRequiresCareNotice =>
+      'أعدّ تعليمات العناية أولاً لتسجيل غسلة';
+
+  @override
+  String get wardrobeWashHistoryEmpty => 'لا يوجد سجل غسيل بعد';
+
+  @override
+  String get wardrobeWashLogSuccess => 'تم تسجيل الغسلة';
+
+  @override
+  String get wardrobeWashLogError => 'تعذّر تسجيل الغسلة';
+
+  @override
+  String get wardrobeWashNotesLabel => 'ملاحظات';
+
+  @override
+  String get wardrobeDamageNotesHeading => 'ملاحظات التلف';
+
+  @override
+  String get wardrobeDamageLogAction => 'تسجيل تلف';
+
+  @override
+  String get wardrobeDamageNotesEmpty => 'لا توجد ملاحظات تلف بعد';
+
+  @override
+  String get wardrobeDamageLogSuccess => 'تمت إضافة ملاحظة التلف';
+
+  @override
+  String get wardrobeDamageLogError => 'تعذّرت إضافة ملاحظة التلف';
+
+  @override
+  String get wardrobeDamageNoteLabel => 'ما الذي حدث؟';
+
+  @override
+  String get wardrobeCareWashTempLabel => 'درجة حرارة الغسيل';
+
+  @override
+  String get wardrobeCareWashProcessLabel => 'طريقة الغسيل';
+
+  @override
+  String get wardrobeCareBleachLabel => 'التبييض';
+
+  @override
+  String get wardrobeCareDryLabel => 'التجفيف';
+
+  @override
+  String get wardrobeCareIronLabel => 'الكي';
+
+  @override
+  String get wardrobeCareProfessionalCareLabel => 'العناية المتخصصة';
+
+  @override
+  String get wardrobeCareIntervalDaysLabel => 'فاصل الغسيل (بالأيام)';
+
+  @override
+  String wardrobeCareIntervalDaysValue(int days) {
+    return 'كل $days يوم';
+  }
+
+  @override
+  String get wardrobeCareLastWashedAtLabel => 'آخر غسلة';
+
+  @override
+  String get wardrobeCareTimesWashedLabel => 'عدد مرات الغسيل';
+
+  @override
+  String get wardrobeCareNextReminderAtLabel => 'تذكير الغسلة القادمة';
+
+  @override
+  String get wardrobeCareNoDetails => 'لا توجد تفاصيل عناية مسجّلة';
+
+  @override
+  String get wardrobeCareNoChange => 'بلا تغيير';
+
+  @override
+  String get wardrobeLendingNotLentOut => 'غير معارة حاليًا';
+
+  @override
+  String get wardrobeLendOutAction => 'إعارة';
+
+  @override
+  String get wardrobeLendingDueBackLabel => 'موعد الإرجاع';
+
+  @override
+  String get wardrobeLendingConditionBeforeLabel => 'الحالة قبل الإعارة';
+
+  @override
+  String get wardrobeLendingNotesLabel => 'ملاحظات';
+
+  @override
+  String get wardrobeLendingOverdueBadge => 'متأخر';
+
+  @override
+  String get wardrobeLendingLentOutBadge => 'معارة';
+
+  @override
+  String get wardrobeLendReturnAction => 'وضع علامة تم الإرجاع';
+
+  @override
+  String get wardrobeLendOutSuccess => 'تم وضع علامة الإعارة';
+
+  @override
+  String get wardrobeLendOutError => 'تعذّر تسجيل الإعارة';
+
+  @override
+  String get wardrobeLendReturnSuccess => 'تم وضع علامة الإرجاع';
+
+  @override
+  String get wardrobeLendReturnError => 'تعذّر وضع علامة الإرجاع';
+
+  @override
+  String get wardrobeLendingContactLabel => 'جهة الاتصال';
+
+  @override
+  String get wardrobeLendingDueBackRequired => 'اختر موعد الإرجاع';
+
+  @override
+  String get wardrobeLendingConditionAfterLabel => 'الحالة بعد الإرجاع';
+
+  @override
+  String wardrobeItemRuleChipLabel(String kind) {
+    return 'قاعدة: $kind';
+  }
+
+  @override
+  String get wardrobeLendingLoadError => 'تعذّر تحميل الإعارة والاستعارة';
+
+  @override
+  String get wardrobeLendingEmptyTitle => 'لا توجد إعارات أو استعارات';
+
+  @override
+  String get wardrobeLendingEmptyBody =>
+      'ستظهر هنا القطع التي تعيرها أو تستعيرها.';
+
+  @override
+  String get wardrobeLendingOutHeading => 'معارة';
+
+  @override
+  String get wardrobeBorrowingHeading => 'مستعارة';
+
+  @override
+  String get wardrobeBorrowingCreateAction => 'تسجيل قطعة مستعارة';
+
+  @override
+  String get wardrobeBorrowingCreateSuccess => 'تم تسجيل الاستعارة';
+
+  @override
+  String get wardrobeBorrowingCreateError => 'تعذّر تسجيل الاستعارة';
+
+  @override
+  String wardrobeLendingOverdueSince(String date) {
+    return 'متأخر منذ $date';
+  }
+
+  @override
+  String wardrobeLendingDueOn(String date) {
+    return 'مستحق في $date';
+  }
+
+  @override
+  String wardrobeLendingConditionBeforeValue(String condition) {
+    return 'الحالة قبل الإعارة: $condition';
+  }
+
+  @override
+  String wardrobeBorrowingFromLabel(String lender) {
+    return 'من $lender';
+  }
+
+  @override
+  String get wardrobeBorrowingLenderNameLabel => 'اسم المُعير';
+
+  @override
+  String get wardrobeBorrowingDescriptionLabel => 'الوصف';
+
+  @override
+  String get wardrobeLooksLoadError => 'تعذّر تحميل الإطلالات';
+
+  @override
+  String get wardrobeLooksEmptyTitle => 'لا توجد إطلالات بعد';
+
+  @override
+  String get wardrobeLooksEmptyBody => 'كوّن إطلالة من القطع التي تملكها.';
+
+  @override
+  String get wardrobeLookCreateAction => 'إطلالة جديدة';
+
+  @override
+  String get wardrobeLookCreateSuccess => 'تم إنشاء الإطلالة';
+
+  @override
+  String get wardrobeLookCreateError => 'تعذّر إنشاء الإطلالة';
+
+  @override
+  String get wardrobeLookDeleteTitle => 'حذف هذه الإطلالة؟';
+
+  @override
+  String get wardrobeLookDeleteBody => 'سيؤدي هذا إلى حذف الإطلالة نهائيًا.';
+
+  @override
+  String get wardrobeLookDeleteSuccess => 'تم حذف الإطلالة';
+
+  @override
+  String get wardrobeLookDeleteError => 'تعذّر حذف الإطلالة';
+
+  @override
+  String get wardrobeLookDeleteAction => 'حذف الإطلالة';
+
+  @override
+  String get wardrobeLookCloneAction => 'نسخ الإطلالة';
+
+  @override
+  String get wardrobeLookCloneSuccess => 'تم نسخ الإطلالة';
+
+  @override
+  String get wardrobeLookCloneError => 'تعذّر نسخ الإطلالة';
+
+  @override
+  String get wardrobeLookUnnamed => 'إطلالة بلا اسم';
+
+  @override
+  String get wardrobeRulesAction => 'القواعد';
+
+  @override
+  String get wardrobeLookDetailLoadError => 'تعذّر تحميل الإطلالة';
+
+  @override
+  String get wardrobeLookItemsHeading => 'القطع في هذه الإطلالة';
+
+  @override
+  String get wardrobeLookItemsEmptyTitle => 'لا توجد قطع بعد';
+
+  @override
+  String get wardrobeLookItemsEmptyBody => 'أضف قطعة تملكها إلى هذه الإطلالة.';
+
+  @override
+  String get wardrobeLookItemAddAction => 'إضافة قطعة';
+
+  @override
+  String get wardrobeLookItemAddSuccess => 'تمت إضافة القطعة';
+
+  @override
+  String get wardrobeLookItemAddError => 'تعذّرت إضافة القطعة';
+
+  @override
+  String get wardrobeLookItemSwapAction => 'استبدال القطعة';
+
+  @override
+  String get wardrobeLookItemSwapSuccess => 'تم استبدال القطعة';
+
+  @override
+  String get wardrobeLookItemSwapError => 'تعذّر استبدال القطعة';
+
+  @override
+  String get wardrobeLookItemRemoveAction => 'إزالة القطعة';
+
+  @override
+  String get wardrobeLookItemRemoveSuccess => 'تمت إزالة القطعة';
+
+  @override
+  String get wardrobeLookItemRemoveError => 'تعذّرت إزالة القطعة';
+
+  @override
+  String get wardrobeLookItemUnavailableNotice =>
+      'لم تعد متاحة — يُفضّل استبدالها';
+
+  @override
+  String get wardrobeLookSaveSuccess => 'تم حفظ الإطلالة';
+
+  @override
+  String get wardrobeLookSaveError => 'تعذّر حفظ الإطلالة';
+
+  @override
+  String get wardrobeLookBlockedTitle => 'محظور بموجب قاعدة إطلالة';
+
+  @override
+  String get wardrobeLookNameLabel => 'الاسم';
+
+  @override
+  String get wardrobeLookOccasionLabel => 'المناسبة';
+
+  @override
+  String get wardrobeLookSeasonLabel => 'الموسم';
+
+  @override
+  String get wardrobeLookWeatherLabel => 'الطقس';
+
+  @override
+  String get wardrobeLookDressCodeLabel => 'قواعد اللباس';
+
+  @override
+  String get wardrobeLookNotesLabel => 'ملاحظات';
+
+  @override
+  String get wardrobeLookRatingLabel => 'التقييم';
+
+  @override
+  String get wardrobeLookItemPickerTitle => 'اختر قطعة';
+
+  @override
+  String get wardrobeLookItemPickerEmpty => 'لا توجد قطع أخرى متاحة';
+
+  @override
+  String get wardrobeLookItemRoleLabel => 'الدور';
+
+  @override
+  String get wardrobeLookItemSlotLabel => 'الفتحة';
+
+  @override
+  String get wardrobeLookItemPositionLabel => 'الترتيب';
+
+  @override
+  String get wardrobeRulesLoadError => 'تعذّر تحميل القواعد';
+
+  @override
+  String get wardrobeRulesEmptyTitle => 'لا توجد قواعد بعد';
+
+  @override
+  String get wardrobeRulesEmptyBody =>
+      'تُبقي القواعد القطع المتعارضة بعيدًا عن إطلالاتك.';
+
+  @override
+  String get wardrobeRuleCreateAction => 'قاعدة جديدة';
+
+  @override
+  String get wardrobeRuleEditAction => 'تعديل القاعدة';
+
+  @override
+  String get wardrobeRuleSaveSuccess => 'تم حفظ القاعدة';
+
+  @override
+  String get wardrobeRuleSaveError => 'تعذّر حفظ القاعدة';
+
+  @override
+  String get wardrobeRuleDeleteTitle => 'حذف هذه القاعدة؟';
+
+  @override
+  String get wardrobeRuleDeleteBody => 'سيؤدي هذا إلى حذف القاعدة نهائيًا.';
+
+  @override
+  String get wardrobeRuleDeleteAction => 'حذف القاعدة';
+
+  @override
+  String get wardrobeRuleDeleteSuccess => 'تم حذف القاعدة';
+
+  @override
+  String get wardrobeRuleDeleteError => 'تعذّر حذف القاعدة';
+
+  @override
+  String wardrobeRuleSummary(String kind, String subject, String target) {
+    return '$kind: $subject مقابل $target';
+  }
+
+  @override
+  String get wardrobeRuleDisabledBadge => 'معطّلة';
+
+  @override
+  String get wardrobeRuleKindLabel => 'نوع القاعدة';
+
+  @override
+  String get wardrobeRuleSubjectKindLabel => 'نوع الموضوع';
+
+  @override
+  String get wardrobeRuleSubjectValueLabel => 'قيمة الموضوع';
+
+  @override
+  String get wardrobeRuleTargetKindLabel => 'نوع الهدف';
+
+  @override
+  String get wardrobeRuleTargetValueLabel => 'قيمة الهدف';
+
+  @override
+  String get wardrobeRuleSeverityLabel => 'الشدة';
+
+  @override
+  String get wardrobeRuleReasonLabel => 'السبب';
+
+  @override
+  String get wardrobeRuleEnabledLabel => 'مفعّلة';
+
+  @override
+  String get wardrobeCalendarLoadError => 'تعذّر تحميل التقويم';
+
+  @override
+  String get wardrobeCalendarPreviousMonth => 'الشهر السابق';
+
+  @override
+  String get wardrobeCalendarNextMonth => 'الشهر التالي';
+
+  @override
+  String get wardrobeCalendarLegendPlanned => 'مخطّط';
+
+  @override
+  String get wardrobeCalendarLegendWorn => 'تم ارتداؤه';
+
+  @override
+  String get wardrobeCalendarPlansHeading => 'الخطط';
+
+  @override
+  String get wardrobeCalendarAddPlanAction => 'إضافة خطة';
+
+  @override
+  String get wardrobeCalendarNoPlans => 'لا توجد إطلالة مخطّطة لهذا اليوم';
+
+  @override
+  String get wardrobeCalendarActualsHeading => 'ما تم ارتداؤه فعليًا';
+
+  @override
+  String get wardrobeCalendarNoActuals => 'لم يُسجَّل أي ارتداء لهذا اليوم';
+
+  @override
+  String get wardrobeCalendarPlanEditAction => 'تعديل الخطة';
+
+  @override
+  String get wardrobeCalendarPlanDeleteAction => 'إلغاء الخطة';
+
+  @override
+  String get wardrobeCalendarPlanDeleteTitle => 'إلغاء هذه الخطة؟';
+
+  @override
+  String get wardrobeCalendarPlanDeleteBody =>
+      'سيؤدي هذا إلى حذف الإطلالة المخطّطة لهذا اليوم نهائيًا.';
+
+  @override
+  String get wardrobeCalendarPlanDeleteSuccess => 'تم إلغاء الخطة';
+
+  @override
+  String get wardrobeCalendarPlanDeleteError => 'تعذّر إلغاء الخطة';
+
+  @override
+  String get wardrobeCalendarPlanSaveSuccess => 'تم حفظ الخطة';
+
+  @override
+  String get wardrobeCalendarPlanSaveError => 'تعذّر حفظ الخطة';
+
+  @override
+  String get wardrobeCalendarNoteNotPersistedWarning =>
+      'تم حفظ الخطة، لكن تعذّر تحديث الملاحظة (قيد معروف في الخادم)';
+
+  @override
+  String get wardrobeCalendarPlanLookLabel => 'الإطلالة';
+
+  @override
+  String get wardrobeCalendarPlanNoteLabel => 'ملاحظة';
+
+  @override
+  String get wardrobeCalendarNotePersistWarning =>
+      'قد لا يتم حفظ التغييرات على الملاحظة (قيد معروف في الخادم)';
+
+  @override
+  String get wardrobeCalendarPlanStateMatched => 'متطابقة';
+
+  @override
+  String get wardrobeCalendarPlanStateDifferent => 'مختلفة';
+
+  @override
+  String get wardrobeCalendarPlanStateNotLogged => 'غير مسجّلة';
+
+  @override
+  String get wardrobeReportVerbKeep => 'احتفظ';
+
+  @override
+  String get wardrobeReportVerbRepair => 'أصلح';
+
+  @override
+  String get wardrobeReportVerbSell => 'بِع';
+
+  @override
+  String get wardrobeReportVerbDonate => 'تبرّع';
+
+  @override
+  String get wardrobeReportVerbReplace => 'استبدل';
+
+  @override
+  String get wardrobeReportVerbBuy => 'اشترِ';
+
+  @override
+  String get wardrobeReportsLoadError => 'تعذّر تحميل هذا التقرير';
+
+  @override
+  String get wardrobeReportsEmptyTitle => 'لا يوجد ما يُعرض';
+
+  @override
+  String get wardrobeReportsEmptyBody =>
+      'لا توجد قطع تطابق هذا التقرير حاليًا.';
+
+  @override
+  String get wardrobeReportsCoverageWornAtLeastOnce =>
+      'ارتُديت مرة واحدة على الأقل';
+
+  @override
+  String get wardrobeReportsCoverageNeverWorn => 'لم ترتَدِ أبدًا';
+
+  @override
+  String get wardrobeReportsCoverageWearsLast30Days =>
+      'ارتُديت خلال آخر 30 يومًا';
+
+  @override
+  String get wardrobeReportsCoverageLoggedFraction => 'مسجّل';
+
+  @override
+  String get wardrobeReportsNeverWorn => 'لم ترتَدِ أبدًا';
+
+  @override
+  String wardrobeReportsCostPerWearValue(String amount) {
+    return '$amount لكل ارتداء';
+  }
+
+  @override
   String get warrantyAlertDaysLabel => 'أيام تنبيه الضمان';
 
   @override

@@ -17289,6 +17289,547 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get wardrobeDetailCareSection => 'Care & maintenance';
+
+  @override
+  String get wardrobeDetailLendingSection => 'Lending';
+
+  @override
+  String get wardrobeDetailRulesSection => 'Rules affecting this item';
+
+  @override
+  String get wardrobeCareInstructionsHeading => 'Care instructions';
+
+  @override
+  String get wardrobeCareEditAction => 'Edit care';
+
+  @override
+  String get wardrobeCareSetUpAction => 'Set up care';
+
+  @override
+  String get wardrobeCareNotSetUp => 'No care instructions set up yet';
+
+  @override
+  String get wardrobeCareSaveSuccess => 'Care instructions saved';
+
+  @override
+  String get wardrobeCareSaveError => 'Couldn\'t save care instructions';
+
+  @override
+  String get wardrobeWashHistoryHeading => 'Wash history';
+
+  @override
+  String get wardrobeWashLogAction => 'Log wash';
+
+  @override
+  String get wardrobeWashRequiresCareNotice =>
+      'Set up care instructions first to log a wash';
+
+  @override
+  String get wardrobeWashHistoryEmpty => 'No wash history yet';
+
+  @override
+  String get wardrobeWashLogSuccess => 'Wash logged';
+
+  @override
+  String get wardrobeWashLogError => 'Couldn\'t log this wash';
+
+  @override
+  String get wardrobeWashNotesLabel => 'Notes';
+
+  @override
+  String get wardrobeDamageNotesHeading => 'Damage notes';
+
+  @override
+  String get wardrobeDamageLogAction => 'Log damage';
+
+  @override
+  String get wardrobeDamageNotesEmpty => 'No damage notes yet';
+
+  @override
+  String get wardrobeDamageLogSuccess => 'Damage note added';
+
+  @override
+  String get wardrobeDamageLogError => 'Couldn\'t add this damage note';
+
+  @override
+  String get wardrobeDamageNoteLabel => 'What happened?';
+
+  @override
+  String get wardrobeCareWashTempLabel => 'Wash temperature';
+
+  @override
+  String get wardrobeCareWashProcessLabel => 'Wash process';
+
+  @override
+  String get wardrobeCareBleachLabel => 'Bleach';
+
+  @override
+  String get wardrobeCareDryLabel => 'Drying';
+
+  @override
+  String get wardrobeCareIronLabel => 'Ironing';
+
+  @override
+  String get wardrobeCareProfessionalCareLabel => 'Professional care';
+
+  @override
+  String get wardrobeCareIntervalDaysLabel => 'Wash interval (days)';
+
+  @override
+  String wardrobeCareIntervalDaysValue(int days) {
+    return 'Every $days days';
+  }
+
+  @override
+  String get wardrobeCareLastWashedAtLabel => 'Last washed';
+
+  @override
+  String get wardrobeCareTimesWashedLabel => 'Times washed';
+
+  @override
+  String get wardrobeCareNextReminderAtLabel => 'Next wash reminder';
+
+  @override
+  String get wardrobeCareNoDetails => 'No care details recorded';
+
+  @override
+  String get wardrobeCareNoChange => 'No change';
+
+  @override
+  String get wardrobeLendingNotLentOut => 'Not currently lent out';
+
+  @override
+  String get wardrobeLendOutAction => 'Lend out';
+
+  @override
+  String get wardrobeLendingDueBackLabel => 'Due back';
+
+  @override
+  String get wardrobeLendingConditionBeforeLabel => 'Condition before';
+
+  @override
+  String get wardrobeLendingNotesLabel => 'Notes';
+
+  @override
+  String get wardrobeLendingOverdueBadge => 'Overdue';
+
+  @override
+  String get wardrobeLendingLentOutBadge => 'Lent out';
+
+  @override
+  String get wardrobeLendReturnAction => 'Mark returned';
+
+  @override
+  String get wardrobeLendOutSuccess => 'Item marked as lent out';
+
+  @override
+  String get wardrobeLendOutError => 'Couldn\'t record this loan';
+
+  @override
+  String get wardrobeLendReturnSuccess => 'Marked as returned';
+
+  @override
+  String get wardrobeLendReturnError => 'Couldn\'t mark this as returned';
+
+  @override
+  String get wardrobeLendingContactLabel => 'Contact';
+
+  @override
+  String get wardrobeLendingDueBackRequired => 'Select a due-back date';
+
+  @override
+  String get wardrobeLendingConditionAfterLabel => 'Condition after';
+
+  @override
+  String wardrobeItemRuleChipLabel(String kind) {
+    return 'Rule: $kind';
+  }
+
+  @override
+  String get wardrobeLendingLoadError => 'Couldn\'t load lending & borrowing';
+
+  @override
+  String get wardrobeLendingEmptyTitle => 'Nothing lent or borrowed';
+
+  @override
+  String get wardrobeLendingEmptyBody =>
+      'Items you lend out or borrow will show up here.';
+
+  @override
+  String get wardrobeLendingOutHeading => 'Lent out';
+
+  @override
+  String get wardrobeBorrowingHeading => 'Borrowed';
+
+  @override
+  String get wardrobeBorrowingCreateAction => 'Record a borrowed item';
+
+  @override
+  String get wardrobeBorrowingCreateSuccess => 'Borrowing recorded';
+
+  @override
+  String get wardrobeBorrowingCreateError => 'Couldn\'t record this borrowing';
+
+  @override
+  String wardrobeLendingOverdueSince(String date) {
+    return 'Overdue since $date';
+  }
+
+  @override
+  String wardrobeLendingDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String wardrobeLendingConditionBeforeValue(String condition) {
+    return 'Condition before: $condition';
+  }
+
+  @override
+  String wardrobeBorrowingFromLabel(String lender) {
+    return 'From $lender';
+  }
+
+  @override
+  String get wardrobeBorrowingLenderNameLabel => 'Lender\'s name';
+
+  @override
+  String get wardrobeBorrowingDescriptionLabel => 'Description';
+
+  @override
+  String get wardrobeLooksLoadError => 'Couldn\'t load looks';
+
+  @override
+  String get wardrobeLooksEmptyTitle => 'No looks yet';
+
+  @override
+  String get wardrobeLooksEmptyBody =>
+      'Put together an outfit from the items you own.';
+
+  @override
+  String get wardrobeLookCreateAction => 'New look';
+
+  @override
+  String get wardrobeLookCreateSuccess => 'Look created';
+
+  @override
+  String get wardrobeLookCreateError => 'Couldn\'t create this look';
+
+  @override
+  String get wardrobeLookDeleteTitle => 'Delete this look?';
+
+  @override
+  String get wardrobeLookDeleteBody => 'This permanently removes the look.';
+
+  @override
+  String get wardrobeLookDeleteSuccess => 'Look deleted';
+
+  @override
+  String get wardrobeLookDeleteError => 'Couldn\'t delete this look';
+
+  @override
+  String get wardrobeLookDeleteAction => 'Delete look';
+
+  @override
+  String get wardrobeLookCloneAction => 'Duplicate look';
+
+  @override
+  String get wardrobeLookCloneSuccess => 'Look duplicated';
+
+  @override
+  String get wardrobeLookCloneError => 'Couldn\'t duplicate this look';
+
+  @override
+  String get wardrobeLookUnnamed => 'Unnamed look';
+
+  @override
+  String get wardrobeRulesAction => 'Rules';
+
+  @override
+  String get wardrobeLookDetailLoadError => 'Couldn\'t load this look';
+
+  @override
+  String get wardrobeLookItemsHeading => 'Items in this look';
+
+  @override
+  String get wardrobeLookItemsEmptyTitle => 'No items yet';
+
+  @override
+  String get wardrobeLookItemsEmptyBody => 'Add an item you own to this look.';
+
+  @override
+  String get wardrobeLookItemAddAction => 'Add item';
+
+  @override
+  String get wardrobeLookItemAddSuccess => 'Item added';
+
+  @override
+  String get wardrobeLookItemAddError => 'Couldn\'t add this item';
+
+  @override
+  String get wardrobeLookItemSwapAction => 'Swap item';
+
+  @override
+  String get wardrobeLookItemSwapSuccess => 'Item swapped';
+
+  @override
+  String get wardrobeLookItemSwapError => 'Couldn\'t swap this item';
+
+  @override
+  String get wardrobeLookItemRemoveAction => 'Remove item';
+
+  @override
+  String get wardrobeLookItemRemoveSuccess => 'Item removed';
+
+  @override
+  String get wardrobeLookItemRemoveError => 'Couldn\'t remove this item';
+
+  @override
+  String get wardrobeLookItemUnavailableNotice =>
+      'No longer available — consider swapping it';
+
+  @override
+  String get wardrobeLookSaveSuccess => 'Look saved';
+
+  @override
+  String get wardrobeLookSaveError => 'Couldn\'t save this look';
+
+  @override
+  String get wardrobeLookBlockedTitle => 'Blocked by an outfit rule';
+
+  @override
+  String get wardrobeLookNameLabel => 'Name';
+
+  @override
+  String get wardrobeLookOccasionLabel => 'Occasion';
+
+  @override
+  String get wardrobeLookSeasonLabel => 'Season';
+
+  @override
+  String get wardrobeLookWeatherLabel => 'Weather';
+
+  @override
+  String get wardrobeLookDressCodeLabel => 'Dress code';
+
+  @override
+  String get wardrobeLookNotesLabel => 'Notes';
+
+  @override
+  String get wardrobeLookRatingLabel => 'Rating';
+
+  @override
+  String get wardrobeLookItemPickerTitle => 'Choose an item';
+
+  @override
+  String get wardrobeLookItemPickerEmpty => 'No other items available';
+
+  @override
+  String get wardrobeLookItemRoleLabel => 'Role';
+
+  @override
+  String get wardrobeLookItemSlotLabel => 'Slot';
+
+  @override
+  String get wardrobeLookItemPositionLabel => 'Position';
+
+  @override
+  String get wardrobeRulesLoadError => 'Couldn\'t load rules';
+
+  @override
+  String get wardrobeRulesEmptyTitle => 'No rules yet';
+
+  @override
+  String get wardrobeRulesEmptyBody =>
+      'Rules keep clashing pieces out of your looks.';
+
+  @override
+  String get wardrobeRuleCreateAction => 'New rule';
+
+  @override
+  String get wardrobeRuleEditAction => 'Edit rule';
+
+  @override
+  String get wardrobeRuleSaveSuccess => 'Rule saved';
+
+  @override
+  String get wardrobeRuleSaveError => 'Couldn\'t save this rule';
+
+  @override
+  String get wardrobeRuleDeleteTitle => 'Delete this rule?';
+
+  @override
+  String get wardrobeRuleDeleteBody => 'This permanently removes the rule.';
+
+  @override
+  String get wardrobeRuleDeleteAction => 'Delete rule';
+
+  @override
+  String get wardrobeRuleDeleteSuccess => 'Rule deleted';
+
+  @override
+  String get wardrobeRuleDeleteError => 'Couldn\'t delete this rule';
+
+  @override
+  String wardrobeRuleSummary(String kind, String subject, String target) {
+    return '$kind: $subject vs $target';
+  }
+
+  @override
+  String get wardrobeRuleDisabledBadge => 'Disabled';
+
+  @override
+  String get wardrobeRuleKindLabel => 'Rule type';
+
+  @override
+  String get wardrobeRuleSubjectKindLabel => 'Subject type';
+
+  @override
+  String get wardrobeRuleSubjectValueLabel => 'Subject value';
+
+  @override
+  String get wardrobeRuleTargetKindLabel => 'Target type';
+
+  @override
+  String get wardrobeRuleTargetValueLabel => 'Target value';
+
+  @override
+  String get wardrobeRuleSeverityLabel => 'Severity';
+
+  @override
+  String get wardrobeRuleReasonLabel => 'Reason';
+
+  @override
+  String get wardrobeRuleEnabledLabel => 'Enabled';
+
+  @override
+  String get wardrobeCalendarLoadError => 'Couldn\'t load the calendar';
+
+  @override
+  String get wardrobeCalendarPreviousMonth => 'Previous month';
+
+  @override
+  String get wardrobeCalendarNextMonth => 'Next month';
+
+  @override
+  String get wardrobeCalendarLegendPlanned => 'Planned';
+
+  @override
+  String get wardrobeCalendarLegendWorn => 'Worn';
+
+  @override
+  String get wardrobeCalendarPlansHeading => 'Plans';
+
+  @override
+  String get wardrobeCalendarAddPlanAction => 'Add plan';
+
+  @override
+  String get wardrobeCalendarNoPlans => 'No look planned for this day';
+
+  @override
+  String get wardrobeCalendarActualsHeading => 'What was actually worn';
+
+  @override
+  String get wardrobeCalendarNoActuals => 'Nothing logged as worn this day';
+
+  @override
+  String get wardrobeCalendarPlanEditAction => 'Edit plan';
+
+  @override
+  String get wardrobeCalendarPlanDeleteAction => 'Cancel plan';
+
+  @override
+  String get wardrobeCalendarPlanDeleteTitle => 'Cancel this plan?';
+
+  @override
+  String get wardrobeCalendarPlanDeleteBody =>
+      'This permanently removes the planned look for this day.';
+
+  @override
+  String get wardrobeCalendarPlanDeleteSuccess => 'Plan cancelled';
+
+  @override
+  String get wardrobeCalendarPlanDeleteError => 'Couldn\'t cancel this plan';
+
+  @override
+  String get wardrobeCalendarPlanSaveSuccess => 'Plan saved';
+
+  @override
+  String get wardrobeCalendarPlanSaveError => 'Couldn\'t save this plan';
+
+  @override
+  String get wardrobeCalendarNoteNotPersistedWarning =>
+      'Plan saved, but the note couldn\'t be updated (a known server limitation)';
+
+  @override
+  String get wardrobeCalendarPlanLookLabel => 'Look';
+
+  @override
+  String get wardrobeCalendarPlanNoteLabel => 'Note';
+
+  @override
+  String get wardrobeCalendarNotePersistWarning =>
+      'Note changes may not be saved (known server limitation)';
+
+  @override
+  String get wardrobeCalendarPlanStateMatched => 'Matched';
+
+  @override
+  String get wardrobeCalendarPlanStateDifferent => 'Different';
+
+  @override
+  String get wardrobeCalendarPlanStateNotLogged => 'Not logged';
+
+  @override
+  String get wardrobeReportVerbKeep => 'Keep';
+
+  @override
+  String get wardrobeReportVerbRepair => 'Repair';
+
+  @override
+  String get wardrobeReportVerbSell => 'Sell';
+
+  @override
+  String get wardrobeReportVerbDonate => 'Donate';
+
+  @override
+  String get wardrobeReportVerbReplace => 'Replace';
+
+  @override
+  String get wardrobeReportVerbBuy => 'Buy';
+
+  @override
+  String get wardrobeReportsLoadError => 'Couldn\'t load this report';
+
+  @override
+  String get wardrobeReportsEmptyTitle => 'Nothing to show';
+
+  @override
+  String get wardrobeReportsEmptyBody =>
+      'No items currently match this report.';
+
+  @override
+  String get wardrobeReportsCoverageWornAtLeastOnce => 'Worn at least once';
+
+  @override
+  String get wardrobeReportsCoverageNeverWorn => 'Never worn';
+
+  @override
+  String get wardrobeReportsCoverageWearsLast30Days => 'Worn in last 30 days';
+
+  @override
+  String get wardrobeReportsCoverageLoggedFraction => 'Logged';
+
+  @override
+  String get wardrobeReportsNeverWorn => 'Never worn';
+
+  @override
+  String wardrobeReportsCostPerWearValue(String amount) {
+    return '$amount per wear';
+  }
+
+  @override
   String get warrantyAlertDaysLabel => 'Warranty Alert Days';
 
   @override
