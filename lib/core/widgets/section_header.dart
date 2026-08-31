@@ -27,16 +27,20 @@ class SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
       child: Row(
         children: [
-          Text(
-            label.toUpperCase(),
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w400,
-              color: colors.inkMuted,
-              letterSpacing: 0.5,
+          Expanded(
+            child: Text(
+              label.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w400,
+                color: colors.inkMuted,
+                letterSpacing: 0.5,
+              ),
             ),
           ),
-          const Spacer(),
-          if (actionLabel != null)
+          if (actionLabel != null) ...[
+            const SizedBox(width: HoomiSpacing.sm),
             GestureDetector(
               onTap: onAction,
               child: Text(
@@ -47,6 +51,7 @@ class SectionHeader extends StatelessWidget {
                 ),
               ),
             ),
+          ],
         ],
       ),
     );
