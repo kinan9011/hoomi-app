@@ -16786,6 +16786,509 @@ class AppLocalizationsEn extends AppLocalizations {
       'Keep, repair, sell, donate, replace, or buy — at a glance.';
 
   @override
+  String wardrobeItemCountLabel(int count) {
+    return '$count items in your wardrobe';
+  }
+
+  @override
+  String wardrobeTodayWornCountLabel(int count) {
+    return '$count worn today';
+  }
+
+  @override
+  String get wardrobeDashboardLoadError =>
+      'Couldn\'t load your wardrobe overview';
+
+  @override
+  String get wardrobeYourItemsHeading => 'Your items';
+
+  @override
+  String wardrobeUnknownLocationBannerTitle(int count) {
+    return '$count items need a location';
+  }
+
+  @override
+  String get wardrobeUnknownLocationBannerBody =>
+      'Some of your items don\'t have a place yet.';
+
+  @override
+  String get wardrobeUnknownLocationResolveAction => 'Resolve';
+
+  @override
+  String get wardrobeItemsEmptyTitle => 'No items yet';
+
+  @override
+  String get wardrobeItemsEmptyBody =>
+      'Add your first item to start tracking your wardrobe.';
+
+  @override
+  String get wardrobeItemsFilteredEmptyTitle => 'No items match this filter';
+
+  @override
+  String get wardrobeItemsFilteredEmptyBody =>
+      'Try a different type filter, or clear it to see everything.';
+
+  @override
+  String get wardrobeItemsLoadError => 'Couldn\'t load your items';
+
+  @override
+  String get wardrobeSearchLabel => 'Search items';
+
+  @override
+  String get wardrobeSearchHint => 'Search by name, type, or color';
+
+  @override
+  String get wardrobeSearchClearTooltip => 'Clear search';
+
+  @override
+  String get wardrobeSearchNoResultsTitle => 'No matches';
+
+  @override
+  String get wardrobeSearchNoResultsBody => 'Try a different search term.';
+
+  @override
+  String get wardrobeSearchLoadError => 'Search failed';
+
+  @override
+  String get wardrobeSearchLoadMore => 'Load more';
+
+  @override
+  String get wardrobeFilterAllTypes => 'All types';
+
+  @override
+  String get wardrobeViewList => 'List';
+
+  @override
+  String get wardrobeViewGrid => 'Grid';
+
+  @override
+  String get wardrobeViewTable => 'Table';
+
+  @override
+  String get wardrobeSavedViewsHeading => 'Saved views';
+
+  @override
+  String get wardrobeSavedViewSaveCurrentAction => 'Save current search';
+
+  @override
+  String get wardrobeSavedViewNameLabel => 'View name';
+
+  @override
+  String get wardrobeSavedViewNameRequired => 'Enter a name for this view';
+
+  @override
+  String get wardrobeSavedViewSaveSuccess => 'Saved view created';
+
+  @override
+  String get wardrobeSavedViewSaveError => 'Couldn\'t save this view';
+
+  @override
+  String get wardrobeSavedViewDeleteTitle => 'Delete saved view?';
+
+  @override
+  String get wardrobeSavedViewDeleteBody =>
+      'This removes the saved view. It does not delete any items.';
+
+  @override
+  String get wardrobeSavedViewDeleteSuccess => 'Saved view deleted';
+
+  @override
+  String get wardrobeSavedViewDeleteError => 'Couldn\'t delete this saved view';
+
+  @override
+  String get wardrobeSavedViewApplyError => 'Couldn\'t open this saved view';
+
+  @override
+  String get wardrobeDeleteItemTitle => 'Delete this item?';
+
+  @override
+  String get wardrobeDeleteItemBody =>
+      'This removes the item from your active wardrobe. Its history is preserved.';
+
+  @override
+  String get wardrobeDeleteItemSuccess => 'Item deleted';
+
+  @override
+  String get wardrobeDeleteItemError => 'Couldn\'t delete this item';
+
+  @override
+  String get wardrobeRefreshError => 'Couldn\'t refresh your wardrobe';
+
+  @override
+  String get wardrobeTypeClothing => 'Clothing';
+
+  @override
+  String get wardrobeTypeShoes => 'Shoes';
+
+  @override
+  String get wardrobeTypeAccessory => 'Accessory';
+
+  @override
+  String get wardrobeTypeWatch => 'Watch';
+
+  @override
+  String get wardrobeTypeBag => 'Bag';
+
+  @override
+  String get wardrobeTypeJewelry => 'Jewelry';
+
+  @override
+  String get wardrobeTypePerfume => 'Perfume';
+
+  @override
+  String get wardrobeFormNameLabel => 'Name';
+
+  @override
+  String get wardrobeFormIdentitySectionBody =>
+      'Required details that identify this item.';
+
+  @override
+  String get wardrobeFormNameRequired => 'Name is required';
+
+  @override
+  String get wardrobeFormDescriptionLabel => 'Description';
+
+  @override
+  String get wardrobeFormTypeLabel => 'Type';
+
+  @override
+  String get wardrobeFormTypeRequired => 'Select a type';
+
+  @override
+  String get wardrobeFormAttributesSectionTitle => 'Attributes';
+
+  @override
+  String get wardrobeFormAttributesSectionBody =>
+      'Optional details about this item.';
+
+  @override
+  String get wardrobeFormCategoryLabel => 'Category';
+
+  @override
+  String get wardrobeFormPrimaryColorLabel => 'Primary color';
+
+  @override
+  String get wardrobeFormSecondaryColorsLabel =>
+      'Secondary colors (comma separated)';
+
+  @override
+  String get wardrobeFormPatternLabel => 'Pattern';
+
+  @override
+  String get wardrobeFormMaterialsLabel => 'Materials (comma separated)';
+
+  @override
+  String get wardrobeFormSizeLabelLabel => 'Size';
+
+  @override
+  String get wardrobeFormSizeSystemLabel => 'Size system';
+
+  @override
+  String get wardrobeFormFitLabel => 'Fit';
+
+  @override
+  String get wardrobeFormUsageFrequencyLabel => 'Usage frequency';
+
+  @override
+  String get wardrobeFormSeasonsLabel => 'Seasons (comma separated)';
+
+  @override
+  String get wardrobeFormOccasionsLabel => 'Occasions (comma separated)';
+
+  @override
+  String get wardrobeFormStyleTagsLabel => 'Style tags (comma separated)';
+
+  @override
+  String get wardrobeFormPurchaseSectionTitle => 'Purchase & warranty';
+
+  @override
+  String get wardrobeFormPurchaseSectionBody =>
+      'Optional — add these once you know the purchase details.';
+
+  @override
+  String get wardrobeFormPurchaseDateLabel => 'Purchase date';
+
+  @override
+  String get wardrobeFormPriceLabel => 'Price';
+
+  @override
+  String get wardrobeFormCurrencyLabel => 'Currency';
+
+  @override
+  String get wardrobeFormStoreLabel => 'Store';
+
+  @override
+  String get wardrobeFormOrderNumberLabel => 'Order number';
+
+  @override
+  String get wardrobeFormReturnDeadlineLabel => 'Return deadline';
+
+  @override
+  String get wardrobeFormWarrantyExpiresLabel => 'Warranty expires';
+
+  @override
+  String get wardrobeFormDateNotSet => 'Not set';
+
+  @override
+  String get wardrobeFormClearDate => 'Clear date';
+
+  @override
+  String get wardrobeCreateTitle => 'Add item';
+
+  @override
+  String get wardrobeCreateSubmit => 'Add item';
+
+  @override
+  String get wardrobeSaveChanges => 'Save changes';
+
+  @override
+  String get wardrobeCreateSuccess => 'Item added';
+
+  @override
+  String get wardrobeCreateError => 'Couldn\'t add this item';
+
+  @override
+  String get wardrobeUpdateSuccess => 'Item updated';
+
+  @override
+  String get wardrobeUpdateError => 'Couldn\'t save changes';
+
+  @override
+  String get wardrobeDetailLoading => 'Loading item…';
+
+  @override
+  String get wardrobeDetailNotFoundTitle => 'Item not found';
+
+  @override
+  String get wardrobeDetailNotFoundBody =>
+      'This item may have been deleted or is unavailable.';
+
+  @override
+  String get wardrobeDetailForbiddenTitle => 'You can\'t view this item';
+
+  @override
+  String get wardrobeDetailForbiddenBody =>
+      'You don\'t have access to this item in the current group.';
+
+  @override
+  String get wardrobeDetailErrorTitle => 'Couldn\'t load this item';
+
+  @override
+  String get wardrobeDetailGoBack => 'Go back';
+
+  @override
+  String get wardrobeDetailEditTooltip => 'Edit item';
+
+  @override
+  String get wardrobeDetailDeleteTooltip => 'Delete item';
+
+  @override
+  String get wardrobeDetailAttributesSection => 'Attributes';
+
+  @override
+  String get wardrobeDetailPurchaseSection => 'Purchase';
+
+  @override
+  String get wardrobeDetailNoPurchase => 'No purchase details recorded';
+
+  @override
+  String get wardrobeDetailLocationSection => 'Location';
+
+  @override
+  String get wardrobeDetailLocationUnplaced => 'Not placed yet';
+
+  @override
+  String get wardrobeDetailLocationPlaceAction => 'Place item';
+
+  @override
+  String get wardrobeDetailLocationMoveAction => 'Move item';
+
+  @override
+  String get wardrobeDetailLocationNote => 'Note';
+
+  @override
+  String get wardrobeDetailPhotosSection => 'Photos';
+
+  @override
+  String get wardrobeDetailPhotosAddAction => 'Add photo';
+
+  @override
+  String get wardrobeDetailPhotosEmpty => 'No photos yet';
+
+  @override
+  String get wardrobeDetailPhotosStorageNotice =>
+      'Uploaded photos aren\'t viewable yet — this environment\'s backend doesn\'t store image files.';
+
+  @override
+  String get wardrobeDetailPhotoCover => 'Cover';
+
+  @override
+  String get wardrobeDetailPhotoSetCover => 'Set as cover';
+
+  @override
+  String get wardrobeDetailPhotoDelete => 'Delete photo';
+
+  @override
+  String get wardrobeDetailPhotoDeleteTitle => 'Delete this photo?';
+
+  @override
+  String get wardrobeDetailPhotoDeleteBody =>
+      'This permanently removes the photo.';
+
+  @override
+  String get wardrobeDetailPhotoUploadSuccess => 'Photo uploaded';
+
+  @override
+  String get wardrobeDetailPhotoUploadError => 'Couldn\'t upload this photo';
+
+  @override
+  String get wardrobeDetailPhotoUpdateError => 'Couldn\'t update this photo';
+
+  @override
+  String get wardrobeDetailPhotoDeleteSuccess => 'Photo deleted';
+
+  @override
+  String get wardrobeDetailPhotoDeleteError => 'Couldn\'t delete this photo';
+
+  @override
+  String get wardrobeDetailPhotoPrivateLabel => 'Private';
+
+  @override
+  String get wardrobeDetailPhotoExportableLabel => 'Exportable';
+
+  @override
+  String get wardrobeDetailPhotoAiShareableLabel => 'AI shareable';
+
+  @override
+  String get wardrobeDetailPhotoTypeLabel => 'Photo type';
+
+  @override
+  String get wardrobeDetailPhotoCutoutSave => 'Save cutout';
+
+  @override
+  String get wardrobeDetailPhotoCutoutDiscard => 'Discard cutout';
+
+  @override
+  String get wardrobeDetailPhotoCutoutSaveError => 'Couldn\'t save the cutout';
+
+  @override
+  String get wardrobeDetailPhotoCutoutDiscardError =>
+      'Couldn\'t discard the cutout';
+
+  @override
+  String get wardrobeDetailTimelineSection => 'Status & timeline';
+
+  @override
+  String get wardrobeDetailChangeStatusAction => 'Change status';
+
+  @override
+  String get wardrobeDetailStatusChangeSuccess => 'Status updated';
+
+  @override
+  String get wardrobeDetailStatusChangeError => 'Couldn\'t update status';
+
+  @override
+  String get wardrobeDetailNoTimelineEvents => 'No status history yet';
+
+  @override
+  String get wardrobeDetailWearSection => 'Wear';
+
+  @override
+  String get wardrobeDetailLogWearAction => 'Log wear';
+
+  @override
+  String wardrobeDetailWearTodayCount(int count) {
+    return '$count times today';
+  }
+
+  @override
+  String get wardrobeDetailWearLogSuccess => 'Wear logged';
+
+  @override
+  String get wardrobeDetailWearLogIdempotent => 'Already logged for today';
+
+  @override
+  String get wardrobeDetailWearLogError => 'Couldn\'t log wear';
+
+  @override
+  String get wardrobeDetailCostPerWearSection => 'Cost per wear';
+
+  @override
+  String get wardrobeDetailCostPerWearUnavailable => 'Not enough data yet';
+
+  @override
+  String get wardrobeDetailMoveSheetTitle => 'Place / move item';
+
+  @override
+  String get wardrobeDetailMoveLocationOption => 'Specific location';
+
+  @override
+  String get wardrobeDetailMovePseudoNone => 'No specific location';
+
+  @override
+  String get wardrobeDetailMovePseudoLaundry => 'Laundry basket';
+
+  @override
+  String get wardrobeDetailMovePseudoLentOut => 'Lent out';
+
+  @override
+  String get wardrobeDetailMovePseudoForSale => 'For sale';
+
+  @override
+  String get wardrobeDetailMovePseudoDryCleaner => 'Dry cleaner';
+
+  @override
+  String get wardrobeDetailMovePseudoTailor => 'Tailor';
+
+  @override
+  String get wardrobeDetailMovePseudoInRepair => 'In repair';
+
+  @override
+  String get wardrobeDetailMovePseudoArchived => 'Archived';
+
+  @override
+  String get wardrobeDetailMovePseudoOther => 'Other';
+
+  @override
+  String get wardrobeDetailMoveNoteLabel => 'Note';
+
+  @override
+  String get wardrobeDetailMoveNoteRequired => 'Add a short note for \"Other\"';
+
+  @override
+  String get wardrobeDetailMoveSubmit => 'Save location';
+
+  @override
+  String get wardrobeDetailMoveSuccess => 'Location updated';
+
+  @override
+  String get wardrobeDetailMoveError => 'Couldn\'t update location';
+
+  @override
+  String get wardrobeDetailWearOccasionLabel => 'Occasion';
+
+  @override
+  String get wardrobeDetailWearNotesLabel => 'Notes';
+
+  @override
+  String get wardrobeDetailWearRatingLabel => 'Rating (1-5)';
+
+  @override
+  String get wardrobeTodayEmptyTitle => 'Nothing logged yet';
+
+  @override
+  String get wardrobeTodayEmptyBody =>
+      'Items you wear today will show up here.';
+
+  @override
+  String get wardrobeTodayLoadError => 'Couldn\'t load today\'s wear';
+
+  @override
+  String wardrobeTodayLastWorn(String date) {
+    return 'Last worn $date';
+  }
+
+  @override
   String get warrantyAlertDaysLabel => 'Warranty Alert Days';
 
   @override

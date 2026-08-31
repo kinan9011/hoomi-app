@@ -130,6 +130,9 @@ import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
 import '../../features/utilities/ui/utilities_meter_form_screen.dart';
 import '../../features/utilities/ui/utilities_reading_history_screen.dart';
 import '../../features/utilities/ui/utilities_stats_screen.dart';
+import '../../features/wardrobe/ui/items/wardrobe_item_detail_screen.dart';
+import '../../features/wardrobe/ui/items/wardrobe_item_form_screen.dart';
+import '../../features/wardrobe/ui/items/wardrobe_today_screen.dart';
 import '../../features/wardrobe/ui/wardrobe_home_screen.dart';
 import '../../features/wardrobe/ui/wardrobe_placeholder_screens.dart';
 import '../../l10n/app_localizations.dart';
@@ -423,16 +426,17 @@ final Map<String, ScreenFactory> screenFactories = {
     child: SelfHostPurchaseScreen(),
   ),
 
-  // Wardrobe (Phase 2 — module registration/routing/shell foundation).
-  // wardrobeRoot is the real Phase 2 deliverable; every other entry below is
-  // a Phase 3/4 placeholder (see wardrobe_placeholder_screens.dart).
+  // Wardrobe. wardrobeRoot (Phase 2 shell, now Phase 3 dashboard+item-list),
+  // item new/detail/edit, and today are the real Phase 3 deliverables; every
+  // other entry below is still a Phase 4 placeholder (see
+  // wardrobe_placeholder_screens.dart).
   'wardrobeRoot': (c, s) => const WardrobeHomeScreen(),
-  'wardrobeItemNew': (c, s) => const WardrobeItemFormPlaceholderScreen(),
+  'wardrobeItemNew': (c, s) => const WardrobeItemFormScreen(),
   'wardrobeItemDetail': (c, s) =>
-      WardrobeItemDetailPlaceholderScreen(itemId: s.pathParameters['id']!),
+      WardrobeItemDetailScreen(itemId: s.pathParameters['id']!),
   'wardrobeItemEdit': (c, s) =>
-      WardrobeItemFormPlaceholderScreen(itemId: s.pathParameters['id']!),
-  'wardrobeToday': (c, s) => const WardrobeTodayPlaceholderScreen(),
+      WardrobeItemFormScreen(itemId: s.pathParameters['id']!),
+  'wardrobeToday': (c, s) => const WardrobeTodayScreen(),
   'wardrobeLooks': (c, s) => const WardrobeLooksPlaceholderScreen(),
   'wardrobeLookDetail': (c, s) =>
       WardrobeLookDetailPlaceholderScreen(lookId: s.pathParameters['id']!),

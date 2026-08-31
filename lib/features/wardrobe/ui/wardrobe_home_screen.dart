@@ -1,9 +1,10 @@
-// Wardrobe orientation shell (Phase 2). This is deliberately not the real
-// item journey — it proves navigation, module gating, and localization for
-// every Wardrobe destination the manifest now declares. Phase 3/4 replace
-// the destination screens' bodies; this screen's own content (status
-// summary + quick actions + grouped destinations) is the real Phase 2
-// deliverable and stays.
+// Wardrobe home screen (Phase 2 shell + Phase 3 core item journey). This is
+// the module's single mobile entry point: status/quick actions (Phase 2),
+// now enriched with real item-count/today-worn-count data from
+// WardrobeDashboardController, plus the full item list/search/filter/create
+// journey (Phase 3) — there is no separate `/wardrobe/items` list route in
+// the manifest, so the list lives here. Looks/calendar/lending/reports stay
+// Phase 4 placeholders.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,87 +14,486 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/hoomi_card.dart';
+import '../../../core/widgets/inline_error_banner.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/quick_action_card.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
+import '../controllers/wardrobe_dashboard_controller.dart';
+import '../controllers/wardrobe_items_controller.dart';
+import '../controllers/wardrobe_mutation_status.dart';
+import '../controllers/wardrobe_unknown_locations_controller.dart';
 import '../data/wardrobe_capabilities_provider.dart';
+import '../models/wardrobe_core_models.dart';
+import 'items/wardrobe_item_format.dart';
+import 'items/widgets/wardrobe_item_card.dart';
+import 'items/widgets/wardrobe_unknown_locations_sheet.dart';
 
-class WardrobeHomeScreen extends ConsumerWidget {
+enum _WardrobeViewMode { list, grid }
+
+class WardrobeHomeScreen extends ConsumerStatefulWidget {
   const WardrobeHomeScreen({super.key});
 
+  @override
+  ConsumerState<WardrobeHomeScreen> createState() => _WardrobeHomeScreenState();
+}
+
+class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
   static const double _maxContentWidth = 1440;
 
+  late final TextEditingController _searchController;
+  _WardrobeViewMode _viewMode = _WardrobeViewMode.list;
+  final Set<String> _pendingDeletes = <String>{};
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final capabilities = ref.watch(wardrobeCapabilitiesProvider);
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final itemsState = ref.watch(wardrobeItemsControllerProvider);
+
+    ref.listen(wardrobeItemsControllerProvider.select((s) => s.createStatus), (
+      previous,
+      next,
+    ) {
+      if (next == WardrobeMutationStatus.success) {
+        ref
+            .read(wardrobeItemsControllerProvider.notifier)
+            .clearCreateFeedback();
+      }
+    });
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.wardrobeModule)),
+      floatingActionButton: capabilities.canManageItems
+          ? FloatingActionButton(
+              tooltip: l10n.wardrobeAddItemAction,
+              onPressed: () => context.push(Routes.wardrobeItemNew_),
+              child: const Icon(Icons.add),
+            )
+          : null,
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final breakpoint = constraints.breakpoint;
-                final horizontalPadding = switch (breakpoint) {
-                  LayoutBreakpoint.compact => HoomiSpacing.md,
-                  LayoutBreakpoint.medium => HoomiSpacing.lg,
-                  LayoutBreakpoint.expanded => HoomiSpacing.xl,
-                };
+            child: RefreshIndicator(
+              onRefresh: () => Future.wait([
+                ref
+                    .read(wardrobeDashboardControllerProvider.notifier)
+                    .refresh(),
+                ref.read(wardrobeItemsControllerProvider.notifier).refresh(),
+              ]),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final breakpoint = constraints.breakpoint;
+                  final horizontalPadding = switch (breakpoint) {
+                    LayoutBreakpoint.compact => HoomiSpacing.md,
+                    LayoutBreakpoint.medium => HoomiSpacing.lg,
+                    LayoutBreakpoint.expanded => HoomiSpacing.xl,
+                  };
 
-                return SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(
-                    horizontalPadding,
-                    HoomiSpacing.md,
-                    horizontalPadding,
-                    HoomiSpacing.xl2,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _StatusCard(capabilities: capabilities, colors: colors),
-                      SizedBox(height: HoomiSpacing.lg),
-                      Text(
-                        l10n.quickActionsTitle,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w700),
+                  return CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            horizontalPadding,
+                            HoomiSpacing.md,
+                            horizontalPadding,
+                            0,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              const _StatusCard(),
+                              SizedBox(height: HoomiSpacing.lg),
+                              Text(
+                                l10n.quickActionsTitle,
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.w700),
+                              ),
+                              const SizedBox(height: HoomiSpacing.md),
+                              _QuickActions(
+                                breakpoint: breakpoint,
+                                colors: colors,
+                                canManageItems: capabilities.canManageItems,
+                              ),
+                              SizedBox(height: HoomiSpacing.lg),
+                              const _UnknownLocationBanner(),
+                              SizedBox(height: HoomiSpacing.lg),
+                              SectionHeader(
+                                label: l10n.wardrobeYourItemsHeading,
+                              ),
+                              _ItemsToolbar(
+                                searchController: _searchController,
+                                viewMode: _viewMode,
+                                onViewModeChanged: (mode) =>
+                                    setState(() => _viewMode = mode),
+                              ),
+                              const SizedBox(height: HoomiSpacing.sm),
+                            ],
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: HoomiSpacing.md),
-                      _QuickActions(
+                      ..._buildItemSlivers(
+                        context: context,
+                        horizontalPadding: horizontalPadding,
                         breakpoint: breakpoint,
-                        colors: colors,
-                        canManageItems: capabilities.canManageItems,
+                        itemsState: itemsState,
+                        canManage: capabilities.canManageItems,
                       ),
-                      SizedBox(height: HoomiSpacing.lg),
-                      SectionHeader(label: l10n.wardrobeDestinationsHeading),
-                      _DestinationList(),
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            horizontalPadding,
+                            HoomiSpacing.lg,
+                            horizontalPadding,
+                            HoomiSpacing.xl2,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              SectionHeader(
+                                label: l10n.wardrobeDestinationsHeading,
+                              ),
+                              const _DestinationList(),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
         ),
       ),
     );
   }
+
+  List<Widget> _buildItemSlivers({
+    required BuildContext context,
+    required double horizontalPadding,
+    required LayoutBreakpoint breakpoint,
+    required WardrobeItemsState itemsState,
+    required bool canManage,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = ref.read(wardrobeItemsControllerProvider.notifier);
+
+    if (itemsState.isSearching) {
+      return _buildSearchSlivers(
+        context: context,
+        horizontalPadding: horizontalPadding,
+        breakpoint: breakpoint,
+        itemsState: itemsState,
+        canManage: canManage,
+      );
+    }
+
+    if (itemsState.status == WardrobeItemsStatus.loading &&
+        itemsState.items.isEmpty) {
+      return [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: LoadingView(message: l10n.wardrobeItemsLoadError),
+        ),
+      ];
+    }
+
+    if (itemsState.status == WardrobeItemsStatus.failure &&
+        itemsState.items.isEmpty) {
+      return [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: ErrorView(
+            message: l10n.wardrobeItemsLoadError,
+            retryLabel: l10n.retry,
+            onRetry: controller.retry,
+          ),
+        ),
+      ];
+    }
+
+    final visible = itemsState.visibleItems;
+    final isFiltered = itemsState.typeFilter != null;
+
+    if (visible.isEmpty) {
+      return [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+            child: EmptyStateView(
+              icon: isFiltered
+                  ? Icons.filter_alt_off_outlined
+                  : Icons.checkroom_outlined,
+              title: isFiltered
+                  ? l10n.wardrobeItemsFilteredEmptyTitle
+                  : l10n.wardrobeItemsEmptyTitle,
+              subtitle: isFiltered
+                  ? l10n.wardrobeItemsFilteredEmptyBody
+                  : l10n.wardrobeItemsEmptyBody,
+              action: isFiltered
+                  ? OutlinedButton(
+                      onPressed: () => controller.setTypeFilter(null),
+                      child: Text(l10n.wardrobeFilterAllTypes),
+                    )
+                  : (canManage
+                        ? FilledButton.icon(
+                            onPressed: () =>
+                                context.push(Routes.wardrobeItemNew_),
+                            icon: const Icon(Icons.add),
+                            label: Text(l10n.wardrobeAddItemAction),
+                          )
+                        : null),
+            ),
+          ),
+        ),
+      ];
+    }
+
+    return [
+      if (itemsState.deleteError != null)
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+            child: HoomiInlineErrorBanner(
+              message: l10n.wardrobeDeleteItemError,
+              retryLabel: l10n.retry,
+              onRetry: controller.clearDeleteFeedback,
+            ),
+          ),
+        ),
+      SliverPadding(
+        padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+        sliver: _viewMode == _WardrobeViewMode.grid
+            ? SliverGrid(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: switch (breakpoint) {
+                    LayoutBreakpoint.compact => 1,
+                    LayoutBreakpoint.medium => 2,
+                    LayoutBreakpoint.expanded => 3,
+                  },
+                  mainAxisExtent: 200,
+                  crossAxisSpacing: HoomiSpacing.sm,
+                  mainAxisSpacing: HoomiSpacing.sm,
+                ),
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) => _buildItemCard(
+                    context,
+                    visible[index],
+                    canManage,
+                    grid: true,
+                  ),
+                  childCount: visible.length,
+                ),
+              )
+            : SliverList.separated(
+                itemCount: visible.length,
+                separatorBuilder: (_, _) =>
+                    const SizedBox(height: HoomiSpacing.sm),
+                itemBuilder: (context, index) =>
+                    _buildItemCard(context, visible[index], canManage),
+              ),
+      ),
+    ];
+  }
+
+  List<Widget> _buildSearchSlivers({
+    required BuildContext context,
+    required double horizontalPadding,
+    required LayoutBreakpoint breakpoint,
+    required WardrobeItemsState itemsState,
+    required bool canManage,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = ref.read(wardrobeItemsControllerProvider.notifier);
+
+    if (itemsState.searchStatus == WardrobeSearchStatus.loading &&
+        itemsState.searchHits.isEmpty) {
+      return [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: LoadingView(message: l10n.wardrobeSearchLabel),
+        ),
+      ];
+    }
+
+    if (itemsState.searchStatus == WardrobeSearchStatus.failure) {
+      return [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: ErrorView(
+            message: l10n.wardrobeSearchLoadError,
+            retryLabel: l10n.retry,
+            onRetry: () => controller.setSearchQuery(itemsState.searchQuery),
+          ),
+        ),
+      ];
+    }
+
+    if (itemsState.searchHits.isEmpty) {
+      return [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+            child: EmptyStateView(
+              icon: Icons.search_off_outlined,
+              title: l10n.wardrobeSearchNoResultsTitle,
+              subtitle: l10n.wardrobeSearchNoResultsBody,
+            ),
+          ),
+        ),
+      ];
+    }
+
+    return [
+      SliverPadding(
+        padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+        sliver: SliverList.separated(
+          itemCount: itemsState.searchHits.length,
+          separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
+          itemBuilder: (context, index) {
+            final hit = itemsState.searchHits[index];
+            return WardrobeItemCard(
+              data: WardrobeItemCardData(
+                id: hit.itemId,
+                name: hit.name,
+                wardrobeType: hit.wardrobeType,
+                category: hit.category,
+                primaryColor: hit.primaryColor,
+              ),
+              onTap: () =>
+                  context.push(Routes.wardrobeItemDetail_(id: hit.itemId)),
+            );
+          },
+        ),
+      ),
+      if (itemsState.hasMoreSearchResults)
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: horizontalPadding,
+              vertical: HoomiSpacing.md,
+            ),
+            child: Center(
+              child: itemsState.isSearchingMore
+                  ? const CircularProgressIndicator()
+                  : OutlinedButton(
+                      onPressed: controller.loadMoreSearchResults,
+                      child: Text(l10n.wardrobeSearchLoadMore),
+                    ),
+            ),
+          ),
+        ),
+    ];
+  }
+
+  Widget _buildItemCard(
+    BuildContext context,
+    WardrobeItem item,
+    bool canManage, {
+    bool grid = false,
+  }) {
+    final data = WardrobeItemCardData(
+      id: item.id,
+      name: item.name,
+      wardrobeType: item.attributes.wardrobeType,
+      category: item.attributes.category,
+      primaryColor: item.attributes.primaryColor,
+    );
+    final isBusy = _pendingDeletes.contains(item.id);
+    void onTap() => context.push(Routes.wardrobeItemDetail_(id: item.id));
+    void onDelete() => _confirmDelete(context, item);
+
+    return grid
+        ? WardrobeItemGridCard(
+            data: data,
+            onTap: onTap,
+            onDelete: canManage ? onDelete : null,
+            isBusy: isBusy,
+          )
+        : WardrobeItemCard(
+            data: data,
+            onTap: onTap,
+            onDelete: canManage ? onDelete : null,
+            isBusy: isBusy,
+          );
+  }
+
+  Future<void> _confirmDelete(BuildContext context, WardrobeItem item) async {
+    final l10n = AppLocalizations.of(context)!;
+    final colorScheme = Theme.of(context).colorScheme;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: Icon(Icons.delete_outline, color: colorScheme.error),
+        title: Text(l10n.wardrobeDeleteItemTitle),
+        content: Text(l10n.wardrobeDeleteItemBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: colorScheme.error,
+              foregroundColor: colorScheme.onError,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    setState(() => _pendingDeletes.add(item.id));
+    final ok = await ref
+        .read(wardrobeItemsControllerProvider.notifier)
+        .deleteItem(item.id);
+    if (!context.mounted) return;
+    setState(() => _pendingDeletes.remove(item.id));
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            ok ? l10n.wardrobeDeleteItemSuccess : l10n.wardrobeDeleteItemError,
+          ),
+        ),
+      );
+  }
 }
 
-class _StatusCard extends StatelessWidget {
-  const _StatusCard({required this.capabilities, required this.colors});
-
-  final WardrobeCapabilities capabilities;
-  final HoomiColors colors;
+class _StatusCard extends ConsumerWidget {
+  const _StatusCard();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final capabilities = ref.watch(wardrobeCapabilitiesProvider);
+    final dashboard = ref.watch(wardrobeDashboardControllerProvider);
 
     return HoomiCard(
       child: Column(
@@ -121,7 +521,34 @@ class _StatusCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          Text(l10n.wardrobeHomeStatusBody, style: theme.textTheme.bodyMedium),
+          switch (dashboard.status) {
+            WardrobeDashboardStatus.loading ||
+            WardrobeDashboardStatus.initial => const SizedBox(
+              height: 20,
+              width: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+            WardrobeDashboardStatus.failure => Text(
+              l10n.wardrobeDashboardLoadError,
+              style: theme.textTheme.bodyMedium?.copyWith(color: colors.danger),
+            ),
+            WardrobeDashboardStatus.loaded => Wrap(
+              spacing: HoomiSpacing.md,
+              runSpacing: HoomiSpacing.xs,
+              children: [
+                Text(
+                  l10n.wardrobeItemCountLabel(dashboard.itemCount),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  l10n.wardrobeTodayWornCountLabel(dashboard.todayWornCount),
+                  style: theme.textTheme.bodyMedium,
+                ),
+              ],
+            ),
+          },
           if (!capabilities.canManageItems) ...[
             const SizedBox(height: HoomiSpacing.md),
             Semantics(
@@ -157,6 +584,150 @@ class _StatusCard extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+class _UnknownLocationBanner extends ConsumerWidget {
+  const _UnknownLocationBanner();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final countAsync = ref.watch(wardrobeUnknownLocationCountProvider);
+    final capabilities = ref.watch(wardrobeCapabilitiesProvider);
+
+    return countAsync.maybeWhen(
+      data: (count) {
+        if (count <= 0) return const SizedBox.shrink();
+        return HoomiCard(
+          onTap: () => showModalBottomSheet<void>(
+            context: context,
+            isScrollControlled: true,
+            useSafeArea: true,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(HoomiSpacing.radiusXl),
+              ),
+            ),
+            builder: (_) => WardrobeUnknownLocationsSheet(
+              canManage: capabilities.canManageItems,
+            ),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.help_outline),
+              const SizedBox(width: HoomiSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.wardrobeUnknownLocationBannerTitle(count),
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      l10n.wardrobeUnknownLocationBannerBody,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              TextButton(
+                onPressed: () => showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  useSafeArea: true,
+                  builder: (_) => WardrobeUnknownLocationsSheet(
+                    canManage: capabilities.canManageItems,
+                  ),
+                ),
+                child: Text(l10n.wardrobeUnknownLocationResolveAction),
+              ),
+            ],
+          ),
+        );
+      },
+      orElse: () => const SizedBox.shrink(),
+    );
+  }
+}
+
+class _ItemsToolbar extends ConsumerWidget {
+  const _ItemsToolbar({
+    required this.searchController,
+    required this.viewMode,
+    required this.onViewModeChanged,
+  });
+
+  final TextEditingController searchController;
+  final _WardrobeViewMode viewMode;
+  final ValueChanged<_WardrobeViewMode> onViewModeChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = ref.read(wardrobeItemsControllerProvider.notifier);
+    final itemsState = ref.watch(wardrobeItemsControllerProvider);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: searchController,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            labelText: l10n.wardrobeSearchLabel,
+            hintText: l10n.wardrobeSearchHint,
+            prefixIcon: const Icon(Icons.search_outlined),
+            suffixIcon: searchController.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: l10n.wardrobeSearchClearTooltip,
+                    icon: const Icon(Icons.clear),
+                    onPressed: () {
+                      searchController.clear();
+                      controller.clearSearch();
+                    },
+                  ),
+          ),
+          onChanged: controller.setSearchQuery,
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        Wrap(
+          spacing: HoomiSpacing.sm,
+          runSpacing: HoomiSpacing.sm,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            ChoiceChip(
+              label: Text(l10n.wardrobeFilterAllTypes),
+              selected: itemsState.typeFilter == null,
+              onSelected: (_) => controller.setTypeFilter(null),
+            ),
+            for (final type in kWardrobeTypes)
+              ChoiceChip(
+                label: Text(wardrobeTypeLabel(l10n, type)),
+                selected: itemsState.typeFilter == type,
+                onSelected: (_) => controller.setTypeFilter(type),
+              ),
+            const SizedBox(width: HoomiSpacing.sm),
+            IconButton(
+              tooltip: l10n.wardrobeViewList,
+              isSelected: viewMode == _WardrobeViewMode.list,
+              icon: const Icon(Icons.view_agenda_outlined),
+              onPressed: () => onViewModeChanged(_WardrobeViewMode.list),
+            ),
+            IconButton(
+              tooltip: l10n.wardrobeViewGrid,
+              isSelected: viewMode == _WardrobeViewMode.grid,
+              icon: const Icon(Icons.grid_view_outlined),
+              onPressed: () => onViewModeChanged(_WardrobeViewMode.grid),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -268,12 +839,6 @@ class _DestinationList extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final destinations = [
-      _Destination(
-        icon: Icons.checkroom_outlined,
-        label: l10n.wardrobeItemsDestinationLabel,
-        subtitle: l10n.wardrobeItemsDestinationSubtitle,
-        onTap: () => context.push(Routes.wardrobeItemNew_),
-      ),
       _Destination(
         icon: Icons.style_outlined,
         label: l10n.wardrobeLooksAction,

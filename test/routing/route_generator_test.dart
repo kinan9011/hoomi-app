@@ -7,6 +7,8 @@ import 'package:hoomi_app/features/expenses/ui/expenses_transactions_all_screen.
 import 'package:hoomi_app/features/food/ui/food_dashboard_screen.dart';
 import 'package:hoomi_app/features/food/ui/food_item_detail_screen.dart';
 import 'package:hoomi_app/features/settings/ui/modules_screen.dart';
+import 'package:hoomi_app/features/wardrobe/ui/items/wardrobe_item_detail_screen.dart';
+import 'package:hoomi_app/features/wardrobe/ui/items/wardrobe_item_form_screen.dart';
 import 'package:hoomi_app/features/wardrobe/ui/wardrobe_home_screen.dart';
 import 'package:hoomi_app/features/wardrobe/ui/wardrobe_placeholder_screens.dart';
 import 'package:mocktail/mocktail.dart';
@@ -168,7 +170,7 @@ void main() {
   });
 
   testWidgets(
-    'screenFactories wardrobeItemNew builds a create-mode form placeholder '
+    'screenFactories wardrobeItemNew builds a create-mode form screen '
     '(no itemId)',
     (tester) async {
       final ctx = await _pumpContext(tester);
@@ -176,8 +178,8 @@ void main() {
         ctx,
         MockGoRouterState(),
       );
-      expect(widget, isA<WardrobeItemFormPlaceholderScreen>());
-      expect((widget as WardrobeItemFormPlaceholderScreen).itemId, isNull);
+      expect(widget, isA<WardrobeItemFormScreen>());
+      expect((widget as WardrobeItemFormScreen).itemId, isNull);
     },
   );
 
@@ -188,20 +190,20 @@ void main() {
     final state = MockGoRouterState();
     when(() => state.pathParameters).thenReturn({'id': 'item-1'});
     final widget = screenFactories['wardrobeItemDetail']!(ctx, state);
-    expect(widget, isA<WardrobeItemDetailPlaceholderScreen>());
-    expect((widget as WardrobeItemDetailPlaceholderScreen).itemId, 'item-1');
+    expect(widget, isA<WardrobeItemDetailScreen>());
+    expect((widget as WardrobeItemDetailScreen).itemId, 'item-1');
   });
 
   testWidgets(
-    'screenFactories wardrobeItemEdit builds an edit-mode form placeholder '
+    'screenFactories wardrobeItemEdit builds an edit-mode form screen '
     'with the parsed itemId',
     (tester) async {
       final ctx = await _pumpContext(tester);
       final state = MockGoRouterState();
       when(() => state.pathParameters).thenReturn({'id': 'item-2'});
       final widget = screenFactories['wardrobeItemEdit']!(ctx, state);
-      expect(widget, isA<WardrobeItemFormPlaceholderScreen>());
-      expect((widget as WardrobeItemFormPlaceholderScreen).itemId, 'item-2');
+      expect(widget, isA<WardrobeItemFormScreen>());
+      expect((widget as WardrobeItemFormScreen).itemId, 'item-2');
     },
   );
 

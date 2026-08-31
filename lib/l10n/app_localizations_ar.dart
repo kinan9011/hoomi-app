@@ -16846,6 +16846,510 @@ class AppLocalizationsAr extends AppLocalizations {
       'احتفظ، أصلح، بِع، تبرّع، استبدل، أو اشترِ — بلمحة واحدة.';
 
   @override
+  String wardrobeItemCountLabel(int count) {
+    return '$count قطعة في خزانة ملابسك';
+  }
+
+  @override
+  String wardrobeTodayWornCountLabel(int count) {
+    return '$count قطعة ارتديتها اليوم';
+  }
+
+  @override
+  String get wardrobeDashboardLoadError =>
+      'تعذّر تحميل نظرة عامة على خزانة الملابس';
+
+  @override
+  String get wardrobeYourItemsHeading => 'قطعك';
+
+  @override
+  String wardrobeUnknownLocationBannerTitle(int count) {
+    return '$count قطعة تحتاج إلى مكان';
+  }
+
+  @override
+  String get wardrobeUnknownLocationBannerBody =>
+      'بعض قطعك ليس لها مكان محدد بعد.';
+
+  @override
+  String get wardrobeUnknownLocationResolveAction => 'حل';
+
+  @override
+  String get wardrobeItemsEmptyTitle => 'لا توجد قطع بعد';
+
+  @override
+  String get wardrobeItemsEmptyBody =>
+      'أضف أول قطعة لديك لتبدأ بتتبع خزانة ملابسك.';
+
+  @override
+  String get wardrobeItemsFilteredEmptyTitle =>
+      'لا توجد قطع مطابقة لهذا الفلتر';
+
+  @override
+  String get wardrobeItemsFilteredEmptyBody =>
+      'جرّب فلتر نوع مختلف، أو أزِله لرؤية كل شيء.';
+
+  @override
+  String get wardrobeItemsLoadError => 'تعذّر تحميل قطعك';
+
+  @override
+  String get wardrobeSearchLabel => 'البحث في القطع';
+
+  @override
+  String get wardrobeSearchHint => 'ابحث بالاسم أو النوع أو اللون';
+
+  @override
+  String get wardrobeSearchClearTooltip => 'مسح البحث';
+
+  @override
+  String get wardrobeSearchNoResultsTitle => 'لا توجد نتائج';
+
+  @override
+  String get wardrobeSearchNoResultsBody => 'جرّب كلمة بحث مختلفة.';
+
+  @override
+  String get wardrobeSearchLoadError => 'فشل البحث';
+
+  @override
+  String get wardrobeSearchLoadMore => 'تحميل المزيد';
+
+  @override
+  String get wardrobeFilterAllTypes => 'كل الأنواع';
+
+  @override
+  String get wardrobeViewList => 'قائمة';
+
+  @override
+  String get wardrobeViewGrid => 'شبكة';
+
+  @override
+  String get wardrobeViewTable => 'جدول';
+
+  @override
+  String get wardrobeSavedViewsHeading => 'العروض المحفوظة';
+
+  @override
+  String get wardrobeSavedViewSaveCurrentAction => 'حفظ البحث الحالي';
+
+  @override
+  String get wardrobeSavedViewNameLabel => 'اسم العرض';
+
+  @override
+  String get wardrobeSavedViewNameRequired => 'أدخل اسمًا لهذا العرض';
+
+  @override
+  String get wardrobeSavedViewSaveSuccess => 'تم حفظ العرض';
+
+  @override
+  String get wardrobeSavedViewSaveError => 'تعذّر حفظ هذا العرض';
+
+  @override
+  String get wardrobeSavedViewDeleteTitle => 'حذف العرض المحفوظ؟';
+
+  @override
+  String get wardrobeSavedViewDeleteBody =>
+      'سيؤدي هذا إلى إزالة العرض المحفوظ فقط. لن يتم حذف أي قطع.';
+
+  @override
+  String get wardrobeSavedViewDeleteSuccess => 'تم حذف العرض المحفوظ';
+
+  @override
+  String get wardrobeSavedViewDeleteError => 'تعذّر حذف هذا العرض';
+
+  @override
+  String get wardrobeSavedViewApplyError => 'تعذّر فتح هذا العرض';
+
+  @override
+  String get wardrobeDeleteItemTitle => 'حذف هذه القطعة؟';
+
+  @override
+  String get wardrobeDeleteItemBody =>
+      'سيؤدي هذا إلى إزالة القطعة من خزانة ملابسك النشطة. يبقى سجلّها محفوظًا.';
+
+  @override
+  String get wardrobeDeleteItemSuccess => 'تم حذف القطعة';
+
+  @override
+  String get wardrobeDeleteItemError => 'تعذّر حذف هذه القطعة';
+
+  @override
+  String get wardrobeRefreshError => 'تعذّر تحديث خزانة ملابسك';
+
+  @override
+  String get wardrobeTypeClothing => 'ملابس';
+
+  @override
+  String get wardrobeTypeShoes => 'أحذية';
+
+  @override
+  String get wardrobeTypeAccessory => 'إكسسوار';
+
+  @override
+  String get wardrobeTypeWatch => 'ساعة';
+
+  @override
+  String get wardrobeTypeBag => 'حقيبة';
+
+  @override
+  String get wardrobeTypeJewelry => 'مجوهرات';
+
+  @override
+  String get wardrobeTypePerfume => 'عطر';
+
+  @override
+  String get wardrobeFormNameLabel => 'الاسم';
+
+  @override
+  String get wardrobeFormIdentitySectionBody =>
+      'التفاصيل المطلوبة لتحديد هوية هذه القطعة.';
+
+  @override
+  String get wardrobeFormNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get wardrobeFormDescriptionLabel => 'الوصف';
+
+  @override
+  String get wardrobeFormTypeLabel => 'النوع';
+
+  @override
+  String get wardrobeFormTypeRequired => 'اختر نوعًا';
+
+  @override
+  String get wardrobeFormAttributesSectionTitle => 'الخصائص';
+
+  @override
+  String get wardrobeFormAttributesSectionBody =>
+      'تفاصيل اختيارية عن هذه القطعة.';
+
+  @override
+  String get wardrobeFormCategoryLabel => 'الفئة';
+
+  @override
+  String get wardrobeFormPrimaryColorLabel => 'اللون الأساسي';
+
+  @override
+  String get wardrobeFormSecondaryColorsLabel =>
+      'الألوان الثانوية (مفصولة بفواصل)';
+
+  @override
+  String get wardrobeFormPatternLabel => 'النقشة';
+
+  @override
+  String get wardrobeFormMaterialsLabel => 'الخامات (مفصولة بفواصل)';
+
+  @override
+  String get wardrobeFormSizeLabelLabel => 'المقاس';
+
+  @override
+  String get wardrobeFormSizeSystemLabel => 'نظام المقاسات';
+
+  @override
+  String get wardrobeFormFitLabel => 'القصّة';
+
+  @override
+  String get wardrobeFormUsageFrequencyLabel => 'تكرار الاستخدام';
+
+  @override
+  String get wardrobeFormSeasonsLabel => 'المواسم (مفصولة بفواصل)';
+
+  @override
+  String get wardrobeFormOccasionsLabel => 'المناسبات (مفصولة بفواصل)';
+
+  @override
+  String get wardrobeFormStyleTagsLabel => 'وسوم الأسلوب (مفصولة بفواصل)';
+
+  @override
+  String get wardrobeFormPurchaseSectionTitle => 'الشراء والضمان';
+
+  @override
+  String get wardrobeFormPurchaseSectionBody =>
+      'اختياري — أضِف هذا بمجرد معرفة تفاصيل الشراء.';
+
+  @override
+  String get wardrobeFormPurchaseDateLabel => 'تاريخ الشراء';
+
+  @override
+  String get wardrobeFormPriceLabel => 'السعر';
+
+  @override
+  String get wardrobeFormCurrencyLabel => 'العملة';
+
+  @override
+  String get wardrobeFormStoreLabel => 'المتجر';
+
+  @override
+  String get wardrobeFormOrderNumberLabel => 'رقم الطلب';
+
+  @override
+  String get wardrobeFormReturnDeadlineLabel => 'الموعد النهائي للإرجاع';
+
+  @override
+  String get wardrobeFormWarrantyExpiresLabel => 'انتهاء الضمان';
+
+  @override
+  String get wardrobeFormDateNotSet => 'غير محدد';
+
+  @override
+  String get wardrobeFormClearDate => 'مسح التاريخ';
+
+  @override
+  String get wardrobeCreateTitle => 'إضافة قطعة';
+
+  @override
+  String get wardrobeCreateSubmit => 'إضافة قطعة';
+
+  @override
+  String get wardrobeSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get wardrobeCreateSuccess => 'تمت إضافة القطعة';
+
+  @override
+  String get wardrobeCreateError => 'تعذّرت إضافة هذه القطعة';
+
+  @override
+  String get wardrobeUpdateSuccess => 'تم تحديث القطعة';
+
+  @override
+  String get wardrobeUpdateError => 'تعذّر حفظ التغييرات';
+
+  @override
+  String get wardrobeDetailLoading => 'جارٍ تحميل القطعة…';
+
+  @override
+  String get wardrobeDetailNotFoundTitle => 'القطعة غير موجودة';
+
+  @override
+  String get wardrobeDetailNotFoundBody =>
+      'ربما تم حذف هذه القطعة أو أنها غير متاحة.';
+
+  @override
+  String get wardrobeDetailForbiddenTitle => 'لا يمكنك عرض هذه القطعة';
+
+  @override
+  String get wardrobeDetailForbiddenBody =>
+      'ليست لديك صلاحية الوصول إلى هذه القطعة في المجموعة الحالية.';
+
+  @override
+  String get wardrobeDetailErrorTitle => 'تعذّر تحميل هذه القطعة';
+
+  @override
+  String get wardrobeDetailGoBack => 'رجوع';
+
+  @override
+  String get wardrobeDetailEditTooltip => 'تعديل القطعة';
+
+  @override
+  String get wardrobeDetailDeleteTooltip => 'حذف القطعة';
+
+  @override
+  String get wardrobeDetailAttributesSection => 'الخصائص';
+
+  @override
+  String get wardrobeDetailPurchaseSection => 'الشراء';
+
+  @override
+  String get wardrobeDetailNoPurchase => 'لا توجد تفاصيل شراء مسجّلة';
+
+  @override
+  String get wardrobeDetailLocationSection => 'المكان';
+
+  @override
+  String get wardrobeDetailLocationUnplaced => 'لم تُوضع بعد';
+
+  @override
+  String get wardrobeDetailLocationPlaceAction => 'وضع القطعة';
+
+  @override
+  String get wardrobeDetailLocationMoveAction => 'نقل القطعة';
+
+  @override
+  String get wardrobeDetailLocationNote => 'ملاحظة';
+
+  @override
+  String get wardrobeDetailPhotosSection => 'الصور';
+
+  @override
+  String get wardrobeDetailPhotosAddAction => 'إضافة صورة';
+
+  @override
+  String get wardrobeDetailPhotosEmpty => 'لا توجد صور بعد';
+
+  @override
+  String get wardrobeDetailPhotosStorageNotice =>
+      'الصور المرفوعة غير قابلة للعرض بعد — الخلفية البرمجية في هذه البيئة لا تخزّن ملفات الصور.';
+
+  @override
+  String get wardrobeDetailPhotoCover => 'صورة الغلاف';
+
+  @override
+  String get wardrobeDetailPhotoSetCover => 'تعيين كصورة غلاف';
+
+  @override
+  String get wardrobeDetailPhotoDelete => 'حذف الصورة';
+
+  @override
+  String get wardrobeDetailPhotoDeleteTitle => 'حذف هذه الصورة؟';
+
+  @override
+  String get wardrobeDetailPhotoDeleteBody =>
+      'سيؤدي هذا إلى إزالة الصورة نهائيًا.';
+
+  @override
+  String get wardrobeDetailPhotoUploadSuccess => 'تم رفع الصورة';
+
+  @override
+  String get wardrobeDetailPhotoUploadError => 'تعذّر رفع هذه الصورة';
+
+  @override
+  String get wardrobeDetailPhotoUpdateError => 'تعذّر تحديث هذه الصورة';
+
+  @override
+  String get wardrobeDetailPhotoDeleteSuccess => 'تم حذف الصورة';
+
+  @override
+  String get wardrobeDetailPhotoDeleteError => 'تعذّر حذف هذه الصورة';
+
+  @override
+  String get wardrobeDetailPhotoPrivateLabel => 'خاصة';
+
+  @override
+  String get wardrobeDetailPhotoExportableLabel => 'قابلة للتصدير';
+
+  @override
+  String get wardrobeDetailPhotoAiShareableLabel =>
+      'قابلة للمشاركة مع الذكاء الاصطناعي';
+
+  @override
+  String get wardrobeDetailPhotoTypeLabel => 'نوع الصورة';
+
+  @override
+  String get wardrobeDetailPhotoCutoutSave => 'حفظ القصّ';
+
+  @override
+  String get wardrobeDetailPhotoCutoutDiscard => 'تجاهل القصّ';
+
+  @override
+  String get wardrobeDetailPhotoCutoutSaveError => 'تعذّر حفظ القصّ';
+
+  @override
+  String get wardrobeDetailPhotoCutoutDiscardError => 'تعذّر تجاهل القصّ';
+
+  @override
+  String get wardrobeDetailTimelineSection => 'الحالة والسجل الزمني';
+
+  @override
+  String get wardrobeDetailChangeStatusAction => 'تغيير الحالة';
+
+  @override
+  String get wardrobeDetailStatusChangeSuccess => 'تم تحديث الحالة';
+
+  @override
+  String get wardrobeDetailStatusChangeError => 'تعذّر تحديث الحالة';
+
+  @override
+  String get wardrobeDetailNoTimelineEvents => 'لا يوجد سجل حالة بعد';
+
+  @override
+  String get wardrobeDetailWearSection => 'الارتداء';
+
+  @override
+  String get wardrobeDetailLogWearAction => 'تسجيل ارتداء';
+
+  @override
+  String wardrobeDetailWearTodayCount(int count) {
+    return '$count مرة اليوم';
+  }
+
+  @override
+  String get wardrobeDetailWearLogSuccess => 'تم تسجيل الارتداء';
+
+  @override
+  String get wardrobeDetailWearLogIdempotent => 'تم تسجيله بالفعل اليوم';
+
+  @override
+  String get wardrobeDetailWearLogError => 'تعذّر تسجيل الارتداء';
+
+  @override
+  String get wardrobeDetailCostPerWearSection => 'التكلفة لكل ارتداء';
+
+  @override
+  String get wardrobeDetailCostPerWearUnavailable => 'لا توجد بيانات كافية بعد';
+
+  @override
+  String get wardrobeDetailMoveSheetTitle => 'وضع / نقل القطعة';
+
+  @override
+  String get wardrobeDetailMoveLocationOption => 'مكان محدد';
+
+  @override
+  String get wardrobeDetailMovePseudoNone => 'لا يوجد مكان محدد';
+
+  @override
+  String get wardrobeDetailMovePseudoLaundry => 'سلة الغسيل';
+
+  @override
+  String get wardrobeDetailMovePseudoLentOut => 'مُعارة';
+
+  @override
+  String get wardrobeDetailMovePseudoForSale => 'معروضة للبيع';
+
+  @override
+  String get wardrobeDetailMovePseudoDryCleaner => 'التنظيف الجاف';
+
+  @override
+  String get wardrobeDetailMovePseudoTailor => 'الخيّاط';
+
+  @override
+  String get wardrobeDetailMovePseudoInRepair => 'قيد الإصلاح';
+
+  @override
+  String get wardrobeDetailMovePseudoArchived => 'مؤرشفة';
+
+  @override
+  String get wardrobeDetailMovePseudoOther => 'أخرى';
+
+  @override
+  String get wardrobeDetailMoveNoteLabel => 'ملاحظة';
+
+  @override
+  String get wardrobeDetailMoveNoteRequired =>
+      'أضف ملاحظة قصيرة عند اختيار \"أخرى\"';
+
+  @override
+  String get wardrobeDetailMoveSubmit => 'حفظ المكان';
+
+  @override
+  String get wardrobeDetailMoveSuccess => 'تم تحديث المكان';
+
+  @override
+  String get wardrobeDetailMoveError => 'تعذّر تحديث المكان';
+
+  @override
+  String get wardrobeDetailWearOccasionLabel => 'المناسبة';
+
+  @override
+  String get wardrobeDetailWearNotesLabel => 'ملاحظات';
+
+  @override
+  String get wardrobeDetailWearRatingLabel => 'التقييم (1-5)';
+
+  @override
+  String get wardrobeTodayEmptyTitle => 'لم يتم تسجيل شيء بعد';
+
+  @override
+  String get wardrobeTodayEmptyBody => 'ستظهر هنا القطع التي ترتديها اليوم.';
+
+  @override
+  String get wardrobeTodayLoadError => 'تعذّر تحميل ارتداء اليوم';
+
+  @override
+  String wardrobeTodayLastWorn(String date) {
+    return 'آخر ارتداء في $date';
+  }
+
+  @override
   String get warrantyAlertDaysLabel => 'أيام تنبيه الضمان';
 
   @override

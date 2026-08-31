@@ -1,0 +1,279 @@
+import 'dart:async';
+
+import 'package:dio/dio.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_items_controller.dart';
+import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_mutation_status.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_items_repository.dart';
+import 'package:hoomi_app/features/wardrobe/models/wardrobe_core_models.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _MockWardrobeItemsRepository extends Mock
+    implements WardrobeItemsRepository {}
+
+const _blazer = WardrobeItem(
+  id: 'item-1',
+  groupId: 'g',
+  name: 'Navy blazer',
+  attributes: WardrobeItemAttributes(wardrobeType: 'clothing'),
+);
+
+const _shoes = WardrobeItem(
+  id: 'item-2',
+  groupId: 'g',
+  name: 'Running shoes',
+  attributes: WardrobeItemAttributes(wardrobeType: 'shoes'),
+);
+
+void main() {
+  setUpAll(() {
+    registerFallbackValue(
+      const WardrobeItemWriteRequest(name: 'x', wardrobeType: 'clothing'),
+    );
+    registerFallbackValue(const WardrobeSearchRequest());
+    registerFallbackValue(const WardrobeSavedViewCreateRequest(name: 'x'));
+  });
+
+  late _MockWardrobeItemsRepository repository;
+  late CancelToken cancelToken;
+  late WardrobeItemsController controller;
+
+  setUp(() {
+    repository = _MockWardrobeItemsRepository();
+    cancelToken = CancelToken();
+    controller = WardrobeItemsController(
+      repository: repository,
+      cancelToken: cancelToken,
+    );
+  });
+
+  tearDown(() => controller.dispose());
+
+  group('load / refresh', () {
+    test('load populates items and status=loaded', () async {
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const [_blazer, _shoes]);
+
+      await controller.load();
+
+      expect(controller.state.status, WardrobeItemsStatus.loaded);
+      expect(controller.state.items, hasLength(2));
+    });
+
+    test('load with an empty array sets status=empty', () async {
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const []);
+
+      await controller.load();
+
+      expect(controller.state.status, WardrobeItemsStatus.empty);
+    });
+
+    test('load failure sets status=failure with an empty list', () async {
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(Exception('boom'));
+
+      await controller.load();
+
+      expect(controller.state.status, WardrobeItemsStatus.failure);
+      expect(controller.state.error, isNotNull);
+    });
+
+    test('refresh reloads and clears isRefreshing when done', () async {
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const [_blazer]);
+
+      await controller.refresh();
+
+      expect(controller.state.items, hasLength(1));
+      expect(controller.state.isRefreshing, isFalse);
+    });
+
+    test('setTypeFilter deterministically filters visibleItems', () async {
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const [_blazer, _shoes]);
+      await controller.load();
+
+      controller.setTypeFilter('shoes');
+      expect(controller.state.visibleItems, [_shoes]);
+
+      controller.setTypeFilter(null);
+      expect(controller.state.visibleItems, hasLength(2));
+    });
+  });
+
+  group('create', () {
+    test('createItem appends the created item and reports success', () async {
+      when(
+        () => repository.createItem(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => _blazer);
+
+      final created = await controller.createItem(
+        const WardrobeItemWriteRequest(
+          name: 'Navy blazer',
+          wardrobeType: 'clothing',
+        ),
+      );
+
+      expect(created, isNotNull);
+      expect(controller.state.items, contains(_blazer));
+      expect(controller.state.createStatus, WardrobeMutationStatus.success);
+    });
+
+    test(
+      'createItem failure reports failure and does not add an item',
+      () async {
+        when(
+          () => repository.createItem(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenThrow(Exception('boom'));
+
+        final created = await controller.createItem(
+          const WardrobeItemWriteRequest(name: 'x', wardrobeType: 'clothing'),
+        );
+
+        expect(created, isNull);
+        expect(controller.state.items, isEmpty);
+        expect(controller.state.createStatus, WardrobeMutationStatus.failure);
+      },
+    );
+  });
+
+  group('delete', () {
+    test('deleteItem removes the item from the list only after success '
+        '(never optimistically before confirmation)', () async {
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const [_blazer, _shoes]);
+      await controller.load();
+
+      final deleteCompleter = Completer<void>();
+      when(
+        () => repository.deleteItem(
+          'item-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) => deleteCompleter.future);
+
+      final future = controller.deleteItem('item-1');
+      // Still pending: item must remain visible until the request settles.
+      expect(controller.state.items, contains(_blazer));
+      expect(controller.state.pendingDeleteIds, contains('item-1'));
+
+      deleteCompleter.complete();
+      final ok = await future;
+
+      expect(ok, isTrue);
+      expect(controller.state.items, isNot(contains(_blazer)));
+      expect(controller.state.pendingDeleteIds, isEmpty);
+    });
+
+    test(
+      'a failed delete leaves the item visible (no stale optimistic removal)',
+      () async {
+        when(
+          () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => const [_blazer]);
+        await controller.load();
+
+        when(
+          () => repository.deleteItem(
+            'item-1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenThrow(Exception('403'));
+
+        final ok = await controller.deleteItem('item-1');
+
+        expect(ok, isFalse);
+        expect(controller.state.items, contains(_blazer));
+        expect(controller.state.deleteError, isNotNull);
+      },
+    );
+  });
+
+  group('search — race-safe / superseded', () {
+    test('a stale in-flight search response never overwrites a newer query\'s '
+        'results (superseded via request-id + CancelToken)', () async {
+      final firstCompleter = Completer<WardrobeSearchResponse>();
+      final secondCompleter = Completer<WardrobeSearchResponse>();
+
+      when(
+        () => repository.search(
+          any(that: predicate<WardrobeSearchRequest>((r) => r.query == 'aaa')),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) => firstCompleter.future);
+      when(
+        () => repository.search(
+          any(that: predicate<WardrobeSearchRequest>((r) => r.query == 'bbb')),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) => secondCompleter.future);
+
+      controller.setSearchQuery('aaa');
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+      expect(controller.state.searchStatus, WardrobeSearchStatus.loading);
+
+      controller.setSearchQuery('bbb');
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+
+      // Resolve the newer request first.
+      secondCompleter.complete(
+        const WardrobeSearchResponse(
+          hits: [WardrobeSearchHit(itemId: 'item-2', name: 'bbb hit')],
+        ),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(controller.state.searchHits.single.itemId, 'item-2');
+
+      // The stale first request resolves afterwards — must be ignored.
+      firstCompleter.complete(
+        const WardrobeSearchResponse(
+          hits: [WardrobeSearchHit(itemId: 'item-1', name: 'aaa hit')],
+        ),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(controller.state.searchHits.single.itemId, 'item-2');
+    });
+
+    test('clearSearch resets to idle with no hits', () async {
+      when(
+        () => repository.search(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => const WardrobeSearchResponse(
+          hits: [WardrobeSearchHit(itemId: 'item-1', name: 'x')],
+        ),
+      );
+
+      controller.setSearchQuery('x');
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+      expect(controller.state.searchHits, isNotEmpty);
+
+      controller.clearSearch();
+      expect(controller.state.searchStatus, WardrobeSearchStatus.idle);
+      expect(controller.state.searchHits, isEmpty);
+      expect(controller.state.searchQuery, isEmpty);
+    });
+
+    test('an empty query never issues a search request', () async {
+      controller.setSearchQuery('');
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+
+      verifyNever(
+        () => repository.search(any(), cancelToken: any(named: 'cancelToken')),
+      );
+      expect(controller.state.searchStatus, WardrobeSearchStatus.idle);
+    });
+  });
+}

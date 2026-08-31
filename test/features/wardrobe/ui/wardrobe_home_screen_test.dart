@@ -1,0 +1,346 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_dashboard_controller.dart';
+import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_items_controller.dart';
+import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_mutation_status.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_capabilities_provider.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_items_repository.dart';
+import 'package:hoomi_app/features/wardrobe/models/wardrobe_core_models.dart';
+import 'package:hoomi_app/features/wardrobe/ui/wardrobe_home_screen.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
+
+/// Never hits a real Dio adapter — only exists so
+/// `wardrobeUnknownLocationCountProvider` (which watches the repository
+/// provider directly, not the items controller) has something safe to call.
+class _FakeWardrobeItemsRepository extends WardrobeItemsRepository {
+  _FakeWardrobeItemsRepository() : super(Dio());
+
+  @override
+  Future<WardrobeUnknownLocationsResponse> fetchUnknownLocations({
+    CancelToken? cancelToken,
+  }) async => const WardrobeUnknownLocationsResponse();
+}
+
+class _ScreenItemsController extends WardrobeItemsController {
+  _ScreenItemsController({required WardrobeItemsState initialState})
+    : super(
+        repository: _FakeWardrobeItemsRepository(),
+        cancelToken: CancelToken(),
+      ) {
+    state = initialState;
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+
+  @override
+  Future<void> retry() async {}
+}
+
+class _ScreenDashboardController extends WardrobeDashboardController {
+  _ScreenDashboardController({required WardrobeDashboardState initialState})
+    : super(
+        repository: _FakeWardrobeItemsRepository(),
+        cancelToken: CancelToken(),
+      ) {
+    state = initialState;
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+
+  @override
+  Future<void> retry() async {}
+}
+
+const _blazer = WardrobeItem(
+  id: 'item-1',
+  groupId: 'g',
+  name: 'Navy blazer',
+  attributes: WardrobeItemAttributes(
+    wardrobeType: 'clothing',
+    category: 'outerwear',
+  ),
+);
+
+void main() {
+  Future<void> pumpHome(
+    WidgetTester tester, {
+    required WardrobeItemsState itemsState,
+    WardrobeCapabilities capabilities = const WardrobeCapabilities(
+      canRead: true,
+      canManageItems: true,
+      canManageLifecycle: true,
+      canManagePlanning: true,
+      canManageSharing: false,
+      canManageAI: false,
+    ),
+    Size size = const Size(800, 2400),
+    Locale locale = const Locale('en'),
+    double textScale = 1,
+  }) async {
+    // The home screen is a single long CustomScrollView (status card, quick
+    // actions, unknown-location banner, search/filter toolbar, item list,
+    // destinations). The default 800x600 test surface clips most of the
+    // item-list content below the fold, and `find.text`/`find.byIcon` skip
+    // offstage matches by default — so widen the surface instead of
+    // asserting against unrendered content.
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final itemsController = _ScreenItemsController(initialState: itemsState);
+    final dashboardController = _ScreenDashboardController(
+      initialState: const WardrobeDashboardState(
+        status: WardrobeDashboardStatus.loaded,
+        itemCount: 1,
+        todayWornCount: 0,
+        isRefreshing: false,
+      ),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          wardrobeItemsControllerProvider.overrideWith(
+            (ref) => itemsController,
+          ),
+          wardrobeDashboardControllerProvider.overrideWith(
+            (ref) => dashboardController,
+          ),
+          wardrobeCapabilitiesProvider.overrideWithValue(capabilities),
+          wardrobeItemsRepositoryProvider.overrideWithValue(
+            _FakeWardrobeItemsRepository(),
+          ),
+        ],
+        child: MaterialApp(
+          locale: locale,
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
+          home: const WardrobeHomeScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  WardrobeItemsState loadedItemsState() => const WardrobeItemsState(
+    status: WardrobeItemsStatus.loaded,
+    items: [_blazer],
+    typeFilter: null,
+    isRefreshing: false,
+    pendingDeleteIds: {},
+    createStatus: WardrobeMutationStatus.idle,
+    searchQuery: '',
+    searchStatus: WardrobeSearchStatus.idle,
+    searchHits: [],
+    isSearchingMore: false,
+    savedViews: [],
+    savedViewsLoading: false,
+    savedViewMutationStatus: WardrobeMutationStatus.idle,
+  );
+
+  testWidgets('first item / empty state shows the add-item CTA', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      itemsState: const WardrobeItemsState(
+        status: WardrobeItemsStatus.empty,
+        items: [],
+        typeFilter: null,
+        isRefreshing: false,
+        pendingDeleteIds: {},
+        createStatus: WardrobeMutationStatus.idle,
+        searchQuery: '',
+        searchStatus: WardrobeSearchStatus.idle,
+        searchHits: [],
+        isSearchingMore: false,
+        savedViews: [],
+        savedViewsLoading: false,
+        savedViewMutationStatus: WardrobeMutationStatus.idle,
+      ),
+    );
+
+    expect(find.text('No items yet'), findsOneWidget);
+    expect(find.text('Add Item'), findsWidgets);
+  });
+
+  testWidgets('an existing item list renders a card for each item', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      itemsState: const WardrobeItemsState(
+        status: WardrobeItemsStatus.loaded,
+        items: [_blazer],
+        typeFilter: null,
+        isRefreshing: false,
+        pendingDeleteIds: {},
+        createStatus: WardrobeMutationStatus.idle,
+        searchQuery: '',
+        searchStatus: WardrobeSearchStatus.idle,
+        searchHits: [],
+        isSearchingMore: false,
+        savedViews: [],
+        savedViewsLoading: false,
+        savedViewMutationStatus: WardrobeMutationStatus.idle,
+      ),
+    );
+
+    expect(find.text('Navy blazer'), findsOneWidget);
+  });
+
+  testWidgets('an active search with no hits shows the no-results copy', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      itemsState: const WardrobeItemsState(
+        status: WardrobeItemsStatus.loaded,
+        items: [_blazer],
+        typeFilter: null,
+        isRefreshing: false,
+        pendingDeleteIds: {},
+        createStatus: WardrobeMutationStatus.idle,
+        searchQuery: 'zzz-no-match',
+        searchStatus: WardrobeSearchStatus.empty,
+        searchHits: [],
+        isSearchingMore: false,
+        savedViews: [],
+        savedViewsLoading: false,
+        savedViewMutationStatus: WardrobeMutationStatus.idle,
+      ),
+    );
+
+    expect(find.text('No matches'), findsOneWidget);
+    expect(find.text('Navy blazer'), findsNothing);
+  });
+
+  testWidgets('member read-only mode hides the add-item FAB and per-item delete '
+      'affordance', (tester) async {
+    await pumpHome(
+      tester,
+      itemsState: const WardrobeItemsState(
+        status: WardrobeItemsStatus.loaded,
+        items: [_blazer],
+        typeFilter: null,
+        isRefreshing: false,
+        pendingDeleteIds: {},
+        createStatus: WardrobeMutationStatus.idle,
+        searchQuery: '',
+        searchStatus: WardrobeSearchStatus.idle,
+        searchHits: [],
+        isSearchingMore: false,
+        savedViews: [],
+        savedViewsLoading: false,
+        savedViewMutationStatus: WardrobeMutationStatus.idle,
+      ),
+      capabilities: const WardrobeCapabilities(
+        canRead: true,
+        canManageItems: false,
+        canManageLifecycle: false,
+        canManagePlanning: false,
+        canManageSharing: false,
+        canManageAI: false,
+      ),
+    );
+
+    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(find.byIcon(Icons.delete_outline), findsNothing);
+    expect(
+      find.text(
+        'You have read-only access to Wardrobe in this group. Ask an owner for edit access.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('owner mode shows the add-item FAB and per-item delete action', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      itemsState: const WardrobeItemsState(
+        status: WardrobeItemsStatus.loaded,
+        items: [_blazer],
+        typeFilter: null,
+        isRefreshing: false,
+        pendingDeleteIds: {},
+        createStatus: WardrobeMutationStatus.idle,
+        searchQuery: '',
+        searchStatus: WardrobeSearchStatus.idle,
+        searchHits: [],
+        isSearchingMore: false,
+        savedViews: [],
+        savedViewsLoading: false,
+        savedViewMutationStatus: WardrobeMutationStatus.idle,
+      ),
+    );
+
+    expect(find.byType(FloatingActionButton), findsOneWidget);
+    expect(find.byIcon(Icons.delete_outline), findsOneWidget);
+  });
+
+  // ─── Layout / RTL / text-scale coverage (plan section 9 verification) ─────
+
+  testWidgets('compact 320-logical-pixel Arabic layout has no overflow', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState(),
+      size: const Size(320, 900),
+      locale: const Locale('ar'),
+    );
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -3000));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('medium (600) and expanded (1024) layouts have no overflow', (
+    tester,
+  ) async {
+    for (final size in [const Size(600, 900), const Size(1024, 900)]) {
+      await pumpHome(tester, itemsState: loadedItemsState(), size: size);
+
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -3000));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('200% text scale has no overflow', (tester) async {
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState(),
+      size: const Size(390, 900),
+      textScale: 2,
+    );
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -3000));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+  });
+}

@@ -69,59 +69,6 @@ class WardrobePlaceholderScreen extends ConsumerWidget {
   }
 }
 
-/// `/wardrobe/items/new` (no [itemId]) and `/wardrobe/items/:id/edit`
-/// ([itemId] set) — Phase 3 replaces this with the real create/edit form
-/// driven by the frozen item request contract.
-class WardrobeItemFormPlaceholderScreen extends ConsumerWidget {
-  const WardrobeItemFormPlaceholderScreen({super.key, this.itemId});
-
-  final String? itemId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    return WardrobePlaceholderScreen(
-      title: itemId == null
-          ? l10n.wardrobeAddItemAction
-          : l10n.wardrobeEditItemTitle,
-      icon: Icons.checkroom_outlined,
-      referenceId: itemId,
-    );
-  }
-}
-
-/// `/wardrobe/items/:id` — Phase 3 replaces this with the real item detail
-/// (attributes, purchase, location, photos, timeline, wear).
-class WardrobeItemDetailPlaceholderScreen extends ConsumerWidget {
-  const WardrobeItemDetailPlaceholderScreen({super.key, required this.itemId});
-
-  final String itemId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    return WardrobePlaceholderScreen(
-      title: l10n.wardrobeItemDetailTitle,
-      icon: Icons.checkroom_outlined,
-      referenceId: itemId,
-    );
-  }
-}
-
-/// `/wardrobe/today` — Phase 3 replaces this with today's wear count/list.
-class WardrobeTodayPlaceholderScreen extends ConsumerWidget {
-  const WardrobeTodayPlaceholderScreen({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    return WardrobePlaceholderScreen(
-      title: l10n.wardrobeTodayAction,
-      icon: Icons.today_outlined,
-    );
-  }
-}
-
 /// `/wardrobe/looks` — Phase 4 replaces this with the looks list/CRUD.
 class WardrobeLooksPlaceholderScreen extends ConsumerWidget {
   const WardrobeLooksPlaceholderScreen({super.key});
