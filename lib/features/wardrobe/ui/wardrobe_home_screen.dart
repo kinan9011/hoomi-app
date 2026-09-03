@@ -784,6 +784,18 @@ class _QuickActions extends StatelessWidget {
         color: colors.info,
         onTap: () => context.push(Routes.wardrobeReports_),
       ),
+      _QuickAction(
+        icon: Icons.luggage_outlined,
+        label: l10n.wardrobeTripsAction,
+        color: colors.primary,
+        onTap: () => context.push(Routes.wardrobeTrips_),
+      ),
+      _QuickAction(
+        icon: Icons.favorite_border_rounded,
+        label: l10n.wardrobeWishlistAction,
+        color: colors.accent,
+        onTap: () => context.push(Routes.wardrobeWishlist_),
+      ),
     ];
 
     final columnCount = switch (breakpoint) {
@@ -862,6 +874,18 @@ class _DestinationList extends StatelessWidget {
         label: l10n.wardrobeReportsAction,
         subtitle: l10n.wardrobeReportsDestinationSubtitle,
         onTap: () => context.push(Routes.wardrobeReports_),
+      ),
+      _Destination(
+        icon: Icons.luggage_outlined,
+        label: l10n.wardrobeTripsAction,
+        subtitle: l10n.wardrobeTripsDestinationSubtitle,
+        onTap: () => context.push(Routes.wardrobeTrips_),
+      ),
+      _Destination(
+        icon: Icons.favorite_border_rounded,
+        label: l10n.wardrobeWishlistAction,
+        subtitle: l10n.wardrobeWishlistDestinationSubtitle,
+        onTap: () => context.push(Routes.wardrobeWishlist_),
       ),
     ];
 

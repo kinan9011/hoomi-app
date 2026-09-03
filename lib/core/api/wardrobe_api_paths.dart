@@ -179,4 +179,98 @@ abstract final class WardrobeApiPaths {
   /// GET a decision report for one verb
   /// (`keep`, `repair`, `sell`, `donate`, `replace`, `buy`).
   static String reports(String verb) => '$_base/reports/$verb';
+
+  // --- Resale (resale.md, 11 routes) ---
+
+  /// GET / POST / PUT / DELETE resale listing for an item.
+  static String itemResale(String id) => '$_base/items/$id/resale';
+
+  /// POST reduce asking price for an item's resale listing.
+  static String itemResaleReduce(String id) =>
+      '$_base/items/$id/resale/reduce';
+
+  /// POST mark item as sold (supports below-floor confirmation).
+  static String itemResaleSold(String id) => '$_base/items/$id/resale/sold';
+
+  /// POST unmark sold item.
+  static String itemResaleUnmark(String id) =>
+      '$_base/items/$id/resale/unmark';
+
+  /// GET formatted resale description preview (text/plain, ?shape=...).
+  static String itemResaleDescription(String id) =>
+      '$_base/items/$id/resale/description';
+
+  /// GET export resale package as ZIP (?shape=...&photo_ids=...).
+  static String itemResaleExport(String id) =>
+      '$_base/items/$id/resale/export';
+
+  /// POST add a photo to resale listing.
+  static String itemResalePhotos(String id) =>
+      '$_base/items/$id/resale/photos';
+
+  /// DELETE remove a photo from resale listing.
+  static String itemResalePhoto(String id, String photoId) =>
+      '$_base/items/$id/resale/photos/$photoId';
+
+  // --- Duplicate & similarity detection (dedup.md, 5 routes) ---
+
+  /// POST compare source keys against active items.
+  static const String dedupCompare = '$_base/dedup/compare';
+
+  /// POST dismiss candidate match.
+  static const String dedupDismiss = '$_base/dedup/dismiss';
+
+  /// GET / PUT perceptual similarity feature flag kill switch.
+  static const String dedupFlag = '$_base/dedup/flag';
+
+  /// POST log precision corpus measurement.
+  static const String dedupPrecision = '$_base/dedup/precision';
+
+  // --- Trips / packing (trips.md, 11 routes) ---
+
+  /// GET (list) / POST (create) trips.
+  static const String trips = '$_base/trips';
+
+  /// GET / PUT / DELETE a single trip.
+  static String trip(String id) => '$_base/trips/$id';
+
+  /// POST add an item to trip pack list.
+  static String tripItems(String id) => '$_base/trips/$id/items';
+
+  /// DELETE remove an item from trip pack list.
+  static String tripItem(String id, String packItemId) =>
+      '$_base/trips/$id/items/$packItemId';
+
+  /// PATCH update pack list item state (planned, packed, missing, returned).
+  static String tripItemState(String id, String packItemId) =>
+      '$_base/trips/$id/items/$packItemId/state';
+
+  /// POST seed pack list items from a Look.
+  static String tripItemsFromLook(String id) =>
+      '$_base/trips/$id/items/from-look';
+
+  /// POST evaluate packing warnings / advisory findings.
+  static String tripWarnings(String id) => '$_base/trips/$id/warnings';
+
+  /// POST dismiss a packing finding.
+  static String tripWarningsDismiss(String id) =>
+      '$_base/trips/$id/warnings/dismiss';
+
+  // --- Wishlist (wishlist.md, 9 routes) ---
+
+  /// GET (list) / POST (create) wishlist items.
+  static const String wishlist = '$_base/wishlist';
+
+  /// GET / PUT / DELETE a single wishlist item.
+  static String wishlistItem(String id) => '$_base/wishlist/$id';
+
+  /// GET (list) / POST (add) price events for a wishlist item.
+  static String wishlistPriceEvents(String id) =>
+      '$_base/wishlist/$id/price-events';
+
+  /// GET purchase advice findings for a wishlist item.
+  static String wishlistAdvice(String id) => '$_base/wishlist/$id/advice';
+
+  /// POST fulfill wishlist item with newly-acquired item.
+  static String wishlistFulfill(String id) => '$_base/wishlist/$id/fulfill';
 }

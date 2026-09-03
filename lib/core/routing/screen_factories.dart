@@ -139,7 +139,13 @@ import '../../features/wardrobe/ui/looks/wardrobe_look_detail_screen.dart';
 import '../../features/wardrobe/ui/looks/wardrobe_look_form_screen.dart';
 import '../../features/wardrobe/ui/looks/wardrobe_looks_screen.dart';
 import '../../features/wardrobe/ui/reports/wardrobe_reports_screen.dart';
+import '../../features/wardrobe/ui/trips/wardrobe_trip_detail_screen.dart';
+import '../../features/wardrobe/ui/trips/wardrobe_trip_form_screen.dart';
+import '../../features/wardrobe/ui/trips/wardrobe_trips_screen.dart';
 import '../../features/wardrobe/ui/wardrobe_home_screen.dart';
+import '../../features/wardrobe/ui/wishlist/wardrobe_wishlist_detail_screen.dart';
+import '../../features/wardrobe/ui/wishlist/wardrobe_wishlist_form_screen.dart';
+import '../../features/wardrobe/ui/wishlist/wardrobe_wishlist_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 
@@ -451,4 +457,12 @@ final Map<String, ScreenFactory> screenFactories = {
   'wardrobeCalendar': (c, s) => const WardrobeCalendarScreen(),
   'wardrobeLending': (c, s) => const WardrobeLendingScreen(),
   'wardrobeReports': (c, s) => const WardrobeReportsScreen(),
+  'wardrobeTrips': (c, s) => const WardrobeTripsScreen(),
+  'wardrobeTripNew': (c, s) => const WardrobeTripFormScreen(),
+  'wardrobeTripDetail': (c, s) =>
+      WardrobeTripDetailScreen(tripId: s.pathParameters['id']!),
+  'wardrobeWishlist': (c, s) => const WardrobeWishlistScreen(),
+  'wardrobeWishlistNew': (c, s) => const WardrobeWishlistFormScreen(),
+  'wardrobeWishlistDetail': (c, s) =>
+      WardrobeWishlistDetailScreen(wishlistItemId: s.pathParameters['id']!),
 };

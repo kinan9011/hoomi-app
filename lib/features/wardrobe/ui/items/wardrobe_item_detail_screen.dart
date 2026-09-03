@@ -23,8 +23,10 @@ import '../../controllers/wardrobe_lifecycle_controller.dart';
 import '../../controllers/wardrobe_mutation_status.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../../models/wardrobe_core_models.dart';
+import '../resale/widgets/wardrobe_resale_section.dart';
 import 'wardrobe_item_format.dart';
 import 'widgets/wardrobe_care_section.dart';
+import 'widgets/wardrobe_dedup_section.dart';
 import 'widgets/wardrobe_item_lending_section.dart';
 import 'widgets/wardrobe_item_rules_row.dart';
 import 'widgets/wardrobe_move_location_sheet.dart';
@@ -275,6 +277,16 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
                   ),
                 ),
               ],
+              const SizedBox(height: HoomiSpacing.md),
+              WardrobeResaleSection(
+                itemId: itemId,
+                isOwner: canManage,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              WardrobeDedupSection(
+                itemId: itemId,
+                isOwner: canManage,
+              ),
               const SizedBox(height: HoomiSpacing.xl),
             ],
           ),

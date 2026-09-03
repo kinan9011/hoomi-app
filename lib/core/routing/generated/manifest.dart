@@ -391,6 +391,18 @@ class Routes {
   static const String wardrobeLending_ = '/wardrobe/lending';
   static const wardrobeReports = RouteRef('/wardrobe/reports', []);
   static const String wardrobeReports_ = '/wardrobe/reports';
+  static const wardrobeTrips = RouteRef('/wardrobe/trips', []);
+  static const String wardrobeTrips_ = '/wardrobe/trips';
+  static const wardrobeTripNew = RouteRef('/wardrobe/trips/new', []);
+  static const String wardrobeTripNew_ = '/wardrobe/trips/new';
+  static const wardrobeTripDetail = RouteRef('/wardrobe/trips/:id', <String>['id']);
+  static String wardrobeTripDetail_({required String id}) => '/wardrobe/trips/$id';
+  static const wardrobeWishlist = RouteRef('/wardrobe/wishlist', []);
+  static const String wardrobeWishlist_ = '/wardrobe/wishlist';
+  static const wardrobeWishlistNew = RouteRef('/wardrobe/wishlist/new', []);
+  static const String wardrobeWishlistNew_ = '/wardrobe/wishlist/new';
+  static const wardrobeWishlistDetail = RouteRef('/wardrobe/wishlist/:id', <String>['id']);
+  static String wardrobeWishlistDetail_({required String id}) => '/wardrobe/wishlist/$id';
 }
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 class RouteSpec {
@@ -623,4 +635,10 @@ final routeManifest = <RouteSpec>[
   RouteSpec(id: 'wardrobeCalendar', path: '/wardrobe/calendar', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeCalendar']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: [], redirectTo: null),
   RouteSpec(id: 'wardrobeLending', path: '/wardrobe/lending', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeLending']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: [], redirectTo: null),
   RouteSpec(id: 'wardrobeReports', path: '/wardrobe/reports', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeReports']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeTrips', path: '/wardrobe/trips', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeTrips']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeTripNew', path: '/wardrobe/trips/new', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeTripNew']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeTrips', params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeTripDetail', path: '/wardrobe/trips/:id', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeTripDetail']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeTrips', params: <String>['id'], redirectTo: null),
+  RouteSpec(id: 'wardrobeWishlist', path: '/wardrobe/wishlist', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeWishlist']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeRoot', params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeWishlistNew', path: '/wardrobe/wishlist/new', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeWishlistNew']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeWishlist', params: [], redirectTo: null),
+  RouteSpec(id: 'wardrobeWishlistDetail', path: '/wardrobe/wishlist/:id', module: 'wardrobe', screenFactory: (c, s) => screenFactories['wardrobeWishlistDetail']!(c, s), showInDrawer: false, showDrawer: false, showBackButton: true, primary: false, premium: false, parent: 'wardrobeWishlist', params: <String>['id'], redirectTo: null),
 ];

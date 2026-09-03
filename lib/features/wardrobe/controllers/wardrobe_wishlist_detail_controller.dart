@@ -1,0 +1,317 @@
+// Wardrobe wishlist detail controller (Phase 5) — `/wardrobe/wishlist/:id`.
+//
+// Manages single wishlist item, price event history, purchase advice,
+// updates, and fulfillment with cross-feature invalidation.
+
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/api/app_exception.dart';
+import '../../../core/logging/logs.dart';
+import '../data/wardrobe_wishlist_repository.dart';
+import '../models/wardrobe_secondary_models.dart';
+import 'wardrobe_dashboard_controller.dart';
+import 'wardrobe_items_controller.dart';
+import 'wardrobe_mutation_status.dart';
+import 'wardrobe_wishlist_controller.dart';
+
+enum WardrobeWishlistDetailStatus { initial, loading, loaded, notFound, failure }
+
+class WardrobeWishlistDetailState {
+  const WardrobeWishlistDetailState({
+    required this.status,
+    this.item,
+    required this.priceEvents,
+    required this.advice,
+    required this.isRefreshing,
+    this.error,
+    required this.updateStatus,
+    this.updateError,
+    required this.addPriceEventStatus,
+    this.addPriceEventError,
+    required this.fulfillStatus,
+    this.fulfillError,
+  });
+
+  const WardrobeWishlistDetailState.initial()
+    : status = WardrobeWishlistDetailStatus.initial,
+      item = null,
+      priceEvents = const <WardrobePriceEvent>[],
+      advice = const <WardrobeRuleFinding>[],
+      isRefreshing = false,
+      error = null,
+      updateStatus = WardrobeMutationStatus.idle,
+      updateError = null,
+      addPriceEventStatus = WardrobeMutationStatus.idle,
+      addPriceEventError = null,
+      fulfillStatus = WardrobeMutationStatus.idle,
+      fulfillError = null;
+
+  final WardrobeWishlistDetailStatus status;
+  final WardrobeWishlistItem? item;
+  final List<WardrobePriceEvent> priceEvents;
+  final List<WardrobeRuleFinding> advice;
+  final bool isRefreshing;
+  final Object? error;
+  final WardrobeMutationStatus updateStatus;
+  final Object? updateError;
+  final WardrobeMutationStatus addPriceEventStatus;
+  final Object? addPriceEventError;
+  final WardrobeMutationStatus fulfillStatus;
+  final Object? fulfillError;
+
+  WardrobeWishlistDetailState copyWith({
+    WardrobeWishlistDetailStatus? status,
+    WardrobeWishlistItem? item,
+    bool clearItem = false,
+    List<WardrobePriceEvent>? priceEvents,
+    List<WardrobeRuleFinding>? advice,
+    bool? isRefreshing,
+    Object? error,
+    bool clearError = false,
+    WardrobeMutationStatus? updateStatus,
+    Object? updateError,
+    bool clearUpdateError = false,
+    WardrobeMutationStatus? addPriceEventStatus,
+    Object? addPriceEventError,
+    bool clearAddPriceEventError = false,
+    WardrobeMutationStatus? fulfillStatus,
+    Object? fulfillError,
+    bool clearFulfillError = false,
+  }) {
+    return WardrobeWishlistDetailState(
+      status: status ?? this.status,
+      item: clearItem ? null : (item ?? this.item),
+      priceEvents: priceEvents ?? this.priceEvents,
+      advice: advice ?? this.advice,
+      isRefreshing: isRefreshing ?? this.isRefreshing,
+      error: clearError ? null : (error ?? this.error),
+      updateStatus: updateStatus ?? this.updateStatus,
+      updateError: clearUpdateError ? null : (updateError ?? this.updateError),
+      addPriceEventStatus: addPriceEventStatus ?? this.addPriceEventStatus,
+      addPriceEventError: clearAddPriceEventError
+          ? null
+          : (addPriceEventError ?? this.addPriceEventError),
+      fulfillStatus: fulfillStatus ?? this.fulfillStatus,
+      fulfillError: clearFulfillError
+          ? null
+          : (fulfillError ?? this.fulfillError),
+    );
+  }
+}
+
+final wardrobeWishlistDetailControllerProvider = StateNotifierProvider
+    .autoDispose
+    .family<
+      WardrobeWishlistDetailController,
+      WardrobeWishlistDetailState,
+      String
+    >((ref, wishlistItemId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return WardrobeWishlistDetailController(
+        wishlistItemId: wishlistItemId,
+        repository: ref.watch(wardrobeWishlistRepositoryProvider),
+        cancelToken: cancelToken,
+        ref: ref,
+      )..load();
+    });
+
+class WardrobeWishlistDetailController
+    extends StateNotifier<WardrobeWishlistDetailState> {
+  WardrobeWishlistDetailController({
+    required this.wishlistItemId,
+    required WardrobeWishlistRepository repository,
+    required CancelToken cancelToken,
+    required Ref ref,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       _ref = ref,
+       super(const WardrobeWishlistDetailState.initial());
+
+  final String wishlistItemId;
+  final WardrobeWishlistRepository _repository;
+  final CancelToken _cancelToken;
+  final Ref _ref;
+
+  Future<void> load() => _fetch(showLoading: true);
+
+  Future<void> refresh() async {
+    state = state.copyWith(isRefreshing: true, clearError: true);
+    try {
+      await _fetch(showLoading: state.item == null);
+    } finally {
+      if (mounted) {
+        state = state.copyWith(isRefreshing: false);
+      }
+    }
+  }
+
+  Future<void> retry() => load();
+
+  Future<void> _fetch({required bool showLoading}) async {
+    if (showLoading) {
+      state = state.copyWith(
+        status: WardrobeWishlistDetailStatus.loading,
+        clearError: true,
+      );
+    }
+    try {
+      final response = await _repository.fetchWishlistItem(
+        wishlistItemId,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      state = state.copyWith(
+        status: WardrobeWishlistDetailStatus.loaded,
+        item: response.item,
+        priceEvents: response.priceLog,
+        advice: response.advice,
+        clearError: true,
+      );
+    } on NotFoundException catch (e) {
+      if (!mounted) return;
+      state = state.copyWith(
+        status: WardrobeWishlistDetailStatus.notFound,
+        error: e,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[WardrobeWishlistDetailController] load failed');
+      state = state.copyWith(
+        status: WardrobeWishlistDetailStatus.failure,
+        error: e,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[WardrobeWishlistDetailController] load failed');
+      state = state.copyWith(
+        status: WardrobeWishlistDetailStatus.failure,
+        error: error,
+      );
+    }
+  }
+
+  Future<bool> updateItem(WardrobeWishlistUpdateRequest request) async {
+    state = state.copyWith(
+      updateStatus: WardrobeMutationStatus.submitting,
+      clearUpdateError: true,
+    );
+    try {
+      final updated = await _repository.updateWishlistItem(
+        wishlistItemId,
+        request,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return true;
+      state = state.copyWith(
+        updateStatus: WardrobeMutationStatus.success,
+        item: updated,
+      );
+      _ref.invalidate(wardrobeWishlistControllerProvider);
+      return true;
+    } catch (error) {
+      if (!mounted) return false;
+      printError(
+        error,
+        null,
+        '[WardrobeWishlistDetailController] updateItem failed',
+      );
+      state = state.copyWith(
+        updateStatus: WardrobeMutationStatus.failure,
+        updateError: error,
+      );
+      return false;
+    }
+  }
+
+  Future<bool> addPriceEvent(WardrobeAddPriceEventRequest request) async {
+    state = state.copyWith(
+      addPriceEventStatus: WardrobeMutationStatus.submitting,
+      clearAddPriceEventError: true,
+    );
+    try {
+      final event = await _repository.addPriceEvent(
+        wishlistItemId,
+        request,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return true;
+      state = state.copyWith(
+        addPriceEventStatus: WardrobeMutationStatus.success,
+        priceEvents: [event, ...state.priceEvents],
+      );
+      return true;
+    } catch (error) {
+      if (!mounted) return false;
+      printError(
+        error,
+        null,
+        '[WardrobeWishlistDetailController] addPriceEvent failed',
+      );
+      state = state.copyWith(
+        addPriceEventStatus: WardrobeMutationStatus.failure,
+        addPriceEventError: error,
+      );
+      return false;
+    }
+  }
+
+  Future<bool> fulfillItem(String sourceItemId) async {
+    state = state.copyWith(
+      fulfillStatus: WardrobeMutationStatus.submitting,
+      clearFulfillError: true,
+    );
+    try {
+      final updated = await _repository.markFulfilled(
+        wishlistItemId,
+        WardrobeWishlistFulfillRequest(sourceItemId: sourceItemId),
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return true;
+      state = state.copyWith(
+        fulfillStatus: WardrobeMutationStatus.success,
+        item: updated,
+      );
+      // Cross-feature invalidations:
+      _ref.invalidate(wardrobeWishlistControllerProvider);
+      _ref.invalidate(wardrobeItemsControllerProvider);
+      _ref.invalidate(wardrobeDashboardControllerProvider);
+      return true;
+    } catch (error) {
+      if (!mounted) return false;
+      printError(
+        error,
+        null,
+        '[WardrobeWishlistDetailController] fulfillItem failed',
+      );
+      state = state.copyWith(
+        fulfillStatus: WardrobeMutationStatus.failure,
+        fulfillError: error,
+      );
+      return false;
+    }
+  }
+
+  void clearUpdateFeedback() {
+    state = state.copyWith(
+      updateStatus: WardrobeMutationStatus.idle,
+      clearUpdateError: true,
+    );
+  }
+
+  void clearAddPriceEventFeedback() {
+    state = state.copyWith(
+      addPriceEventStatus: WardrobeMutationStatus.idle,
+      clearAddPriceEventError: true,
+    );
+  }
+
+  void clearFulfillFeedback() {
+    state = state.copyWith(
+      fulfillStatus: WardrobeMutationStatus.idle,
+      clearFulfillError: true,
+    );
+  }
+}

@@ -17830,6 +17830,388 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get wardrobeTripsAction => 'Trips';
+
+  @override
+  String get wardrobeTripsDestinationSubtitle =>
+      'Pack and plan outfits for upcoming trips.';
+
+  @override
+  String get wardrobeTripsTitle => 'Trips & Packing';
+
+  @override
+  String get wardrobeTripsEmptyTitle => 'No trips planned';
+
+  @override
+  String get wardrobeTripsEmptyBody =>
+      'Create a trip to pack items and plan outfits with packing advice.';
+
+  @override
+  String get wardrobeTripsLoadError => 'Couldn\'t load trips';
+
+  @override
+  String get wardrobeTripNewAction => 'Plan a Trip';
+
+  @override
+  String get wardrobeTripNewTitle => 'Plan a Trip';
+
+  @override
+  String get wardrobeTripEditTitle => 'Edit Trip';
+
+  @override
+  String get wardrobeTripDestinationLabel => 'Destination';
+
+  @override
+  String get wardrobeTripStartDateLabel => 'Start date';
+
+  @override
+  String get wardrobeTripEndDateLabel => 'End date';
+
+  @override
+  String get wardrobeTripLuggageLabel => 'Luggage capacity';
+
+  @override
+  String get wardrobeTripLuggageCarryOn => 'Carry-on';
+
+  @override
+  String get wardrobeTripLuggageSmall => 'Small';
+
+  @override
+  String get wardrobeTripLuggageMedium => 'Medium';
+
+  @override
+  String get wardrobeTripLuggageLarge => 'Large';
+
+  @override
+  String get wardrobeTripLaundryLabel => 'Laundry available';
+
+  @override
+  String get wardrobeTripNotesLabel => 'Notes';
+
+  @override
+  String get wardrobeTripSaveSuccess => 'Trip saved';
+
+  @override
+  String get wardrobeTripSaveError => 'Couldn\'t save trip';
+
+  @override
+  String get wardrobeTripDeleteTitle => 'Delete this trip?';
+
+  @override
+  String get wardrobeTripDeleteBody =>
+      'This permanently removes the trip and its packing list.';
+
+  @override
+  String get wardrobeTripDeleteAction => 'Delete trip';
+
+  @override
+  String get wardrobeTripDeleteSuccess => 'Trip deleted';
+
+  @override
+  String get wardrobeTripDeleteError => 'Couldn\'t delete trip';
+
+  @override
+  String get wardrobeTripPackListHeading => 'Pack list';
+
+  @override
+  String get wardrobeTripPackItemAddAction => 'Add item';
+
+  @override
+  String get wardrobeTripPackItemEmpty => 'No items on your pack list yet.';
+
+  @override
+  String get wardrobeTripPackFromLookAction => 'Add from Look';
+
+  @override
+  String get wardrobeTripPackFromLookTitle => 'Choose a Look';
+
+  @override
+  String get wardrobeTripPackFromLookEmpty => 'No looks found to pack from.';
+
+  @override
+  String get wardrobeTripEvaluateWarningsAction => 'Check packing';
+
+  @override
+  String get wardrobeTripFindingsHeading => 'Packing advice';
+
+  @override
+  String get wardrobeTripNoFindings => 'Packing looks good! No warnings found.';
+
+  @override
+  String get wardrobeTripDismissFindingAction => 'Dismiss';
+
+  @override
+  String get wardrobeTripStatePlanned => 'Planned';
+
+  @override
+  String get wardrobeTripStatePacked => 'Packed';
+
+  @override
+  String get wardrobeTripStateMissing => 'Missing';
+
+  @override
+  String get wardrobeTripStateReturned => 'Returned';
+
+  @override
+  String wardrobeTripCounters(int packed, int missing, int returned) {
+    return '$packed packed · $missing missing · $returned returned';
+  }
+
+  @override
+  String get wardrobeWishlistAction => 'Wishlist';
+
+  @override
+  String get wardrobeWishlistDestinationSubtitle =>
+      'Track items you want to buy, price trends, and advice.';
+
+  @override
+  String get wardrobeWishlistTitle => 'Wishlist';
+
+  @override
+  String get wardrobeWishlistEmptyTitle => 'Wishlist is empty';
+
+  @override
+  String get wardrobeWishlistEmptyBody =>
+      'Add items you\'re eyeing to get purchase advice and price drop alerts.';
+
+  @override
+  String get wardrobeWishlistLoadError => 'Couldn\'t load wishlist';
+
+  @override
+  String get wardrobeWishlistNewAction => 'Add to Wishlist';
+
+  @override
+  String get wardrobeWishlistNewTitle => 'New Wishlist Item';
+
+  @override
+  String get wardrobeWishlistEditTitle => 'Edit Wishlist Item';
+
+  @override
+  String get wardrobeWishlistProductLabel => 'Product name';
+
+  @override
+  String get wardrobeWishlistUrlLabel => 'Product URL';
+
+  @override
+  String get wardrobeWishlistSizeLabel => 'Desired size';
+
+  @override
+  String get wardrobeWishlistColourLabel => 'Desired color';
+
+  @override
+  String get wardrobeWishlistFabricLabel => 'Fabric / Material note';
+
+  @override
+  String get wardrobeWishlistTargetPriceLabel => 'Target price';
+
+  @override
+  String get wardrobeWishlistCurrencyLabel => 'Currency';
+
+  @override
+  String get wardrobeWishlistPriorityLabel => 'Priority';
+
+  @override
+  String get wardrobeWishlistPriorityLow => 'Low';
+
+  @override
+  String get wardrobeWishlistPriorityMedium => 'Medium';
+
+  @override
+  String get wardrobeWishlistPriorityHigh => 'High';
+
+  @override
+  String get wardrobeWishlistReasonLabel => 'Reason to buy';
+
+  @override
+  String get wardrobeWishlistExpectedOutfitsLabel => 'Expected outfits';
+
+  @override
+  String get wardrobeWishlistAvailabilityLabel => 'Availability';
+
+  @override
+  String get wardrobeWishlistInStock => 'In stock';
+
+  @override
+  String get wardrobeWishlistBackorder => 'Backorder';
+
+  @override
+  String get wardrobeWishlistDiscontinued => 'Discontinued';
+
+  @override
+  String get wardrobeWishlistDeadlineLabel => 'Purchase deadline';
+
+  @override
+  String get wardrobeWishlistSaveSuccess => 'Wishlist item saved';
+
+  @override
+  String get wardrobeWishlistSaveError => 'Couldn\'t save wishlist item';
+
+  @override
+  String get wardrobeWishlistDeleteTitle => 'Remove from wishlist?';
+
+  @override
+  String get wardrobeWishlistDeleteBody =>
+      'This permanently removes this item from your wishlist.';
+
+  @override
+  String get wardrobeWishlistDeleteAction => 'Remove';
+
+  @override
+  String get wardrobeWishlistDeleteSuccess => 'Item removed from wishlist';
+
+  @override
+  String get wardrobeWishlistDeleteError => 'Couldn\'t remove item';
+
+  @override
+  String get wardrobeWishlistIncludeFulfilled => 'Show fulfilled items';
+
+  @override
+  String get wardrobeWishlistPriceHistoryHeading => 'Price history';
+
+  @override
+  String get wardrobeWishlistAddPriceEventAction => 'Log price observation';
+
+  @override
+  String get wardrobeWishlistPriceEventPriceLabel => 'Observed price';
+
+  @override
+  String get wardrobeWishlistPriceEventSourceLabel => 'Source';
+
+  @override
+  String get wardrobeWishlistAdviceHeading => 'Purchase advice';
+
+  @override
+  String get wardrobeWishlistNoAdvice =>
+      'No rule conflicts found for this purchase.';
+
+  @override
+  String get wardrobeWishlistFulfillAction => 'Mark Fulfilled';
+
+  @override
+  String get wardrobeWishlistFulfillTitle => 'Fulfill Wishlist Item';
+
+  @override
+  String get wardrobeWishlistFulfillBody =>
+      'Link to the newly acquired wardrobe item.';
+
+  @override
+  String get wardrobeWishlistFulfilledBadge => 'Fulfilled';
+
+  @override
+  String get wardrobeResaleHeading => 'Resale & Listing';
+
+  @override
+  String get wardrobeResaleStatusDraft => 'Draft';
+
+  @override
+  String get wardrobeResaleStatusListed => 'Listed';
+
+  @override
+  String get wardrobeResaleStatusSold => 'Sold';
+
+  @override
+  String get wardrobeResaleStatusDelisted => 'Delisted';
+
+  @override
+  String get wardrobeResaleCreateAction => 'Create resale listing';
+
+  @override
+  String get wardrobeResaleEditAction => 'Edit listing';
+
+  @override
+  String get wardrobeResaleTitleLabel => 'Listing title';
+
+  @override
+  String get wardrobeResaleDescriptionLabel => 'Platform description';
+
+  @override
+  String get wardrobeResalePlatformLabel => 'Platform';
+
+  @override
+  String get wardrobeResaleUrlLabel => 'Listing URL';
+
+  @override
+  String get wardrobeResaleAskingPriceLabel => 'Asking price';
+
+  @override
+  String get wardrobeResaleMinPriceLabel => 'Minimum price (floor)';
+
+  @override
+  String get wardrobeResaleReducePriceAction => 'Reduce price';
+
+  @override
+  String get wardrobeResaleNewPriceLabel => 'New price';
+
+  @override
+  String get wardrobeResaleReduceReasonLabel => 'Reason for reduction';
+
+  @override
+  String get wardrobeResaleMarkSoldAction => 'Mark as sold';
+
+  @override
+  String get wardrobeResaleSalePriceLabel => 'Sale price';
+
+  @override
+  String get wardrobeResaleFeesLabel => 'Platform fees';
+
+  @override
+  String get wardrobeResaleShippingLabel => 'Shipping cost';
+
+  @override
+  String get wardrobeResaleBuyerLabel => 'Buyer';
+
+  @override
+  String get wardrobeResaleTrackingLabel => 'Tracking number';
+
+  @override
+  String get wardrobeResalePaymentStatusLabel => 'Payment status';
+
+  @override
+  String get wardrobeResaleBelowFloorWarningTitle =>
+      'Sale is below minimum floor price';
+
+  @override
+  String get wardrobeResaleBelowFloorWarningBody =>
+      'Net proceeds are less than your minimum floor. Force sell anyway?';
+
+  @override
+  String get wardrobeResaleForceSellAction => 'Force sell';
+
+  @override
+  String get wardrobeResaleUnmarkSoldAction => 'Unmark as sold';
+
+  @override
+  String get wardrobeResaleDelistAction => 'Delist';
+
+  @override
+  String get wardrobeResaleCopyDescriptionAction =>
+      'Copy marketplace description';
+
+  @override
+  String get wardrobeResaleCopiedSnackbar =>
+      'Marketplace description copied to clipboard';
+
+  @override
+  String get wardrobeDedupHeading => 'Duplicate & similarity check';
+
+  @override
+  String get wardrobeDedupCheckAction => 'Check duplicates';
+
+  @override
+  String get wardrobeDedupNoMatches => 'No duplicate items found';
+
+  @override
+  String wardrobeDedupMatchFound(String name) {
+    return 'Potential duplicate: $name';
+  }
+
+  @override
+  String get wardrobeDedupDismissAction => 'Dismiss match';
+
+  @override
+  String get wardrobeDedupDismissedBadge => 'Dismissed';
+
+  @override
   String get warrantyAlertDaysLabel => 'Warranty Alert Days';
 
   @override

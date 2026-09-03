@@ -1079,7 +1079,7 @@ class ExternalFilament with _$ExternalFilament {
     /// endpoint at `/external/filaments/{externalId}/import` expects this
     /// SKU — passing [id] would target the wrong row. Nullable for legacy
     /// catalog rows that pre-date the upstream mirror.
-    String externalId,
+    String? externalId,
     required String name,
     required String manufacturer,
     required String material,

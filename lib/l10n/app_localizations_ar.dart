@@ -17892,6 +17892,387 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get wardrobeTripsAction => 'الرحلات';
+
+  @override
+  String get wardrobeTripsDestinationSubtitle =>
+      'تجهيز الحقائب وتنسيق الإطلالات للرحلات القادمة.';
+
+  @override
+  String get wardrobeTripsTitle => 'الرحلات والحقائب';
+
+  @override
+  String get wardrobeTripsEmptyTitle => 'لا توجد رحلات مخططة';
+
+  @override
+  String get wardrobeTripsEmptyBody =>
+      'أنشئ رحلة لتجهيز القطع وتنسيق الإطلالات مع نصائح التجهيز.';
+
+  @override
+  String get wardrobeTripsLoadError => 'تعذر تحميل الرحلات';
+
+  @override
+  String get wardrobeTripNewAction => 'التخطيط لرحلة';
+
+  @override
+  String get wardrobeTripNewTitle => 'التخطيط لرحلة';
+
+  @override
+  String get wardrobeTripEditTitle => 'تعديل الرحلة';
+
+  @override
+  String get wardrobeTripDestinationLabel => 'الوجهة';
+
+  @override
+  String get wardrobeTripStartDateLabel => 'تاريخ البدء';
+
+  @override
+  String get wardrobeTripEndDateLabel => 'تاريخ الانتهاء';
+
+  @override
+  String get wardrobeTripLuggageLabel => 'سعة الأمتعة';
+
+  @override
+  String get wardrobeTripLuggageCarryOn => 'حقيبة يد';
+
+  @override
+  String get wardrobeTripLuggageSmall => 'صغيرة';
+
+  @override
+  String get wardrobeTripLuggageMedium => 'متوسطة';
+
+  @override
+  String get wardrobeTripLuggageLarge => 'كبيرة';
+
+  @override
+  String get wardrobeTripLaundryLabel => 'تتوفر خدمة غسيل';
+
+  @override
+  String get wardrobeTripNotesLabel => 'ملاحظات';
+
+  @override
+  String get wardrobeTripSaveSuccess => 'تم حفظ الرحلة';
+
+  @override
+  String get wardrobeTripSaveError => 'تعذر حفظ الرحلة';
+
+  @override
+  String get wardrobeTripDeleteTitle => 'حذف هذه الرحلة؟';
+
+  @override
+  String get wardrobeTripDeleteBody =>
+      'سيؤدي هذا إلى حذف الرحلة وقائمة الحقيبة نهائيًا.';
+
+  @override
+  String get wardrobeTripDeleteAction => 'حذف الرحلة';
+
+  @override
+  String get wardrobeTripDeleteSuccess => 'تم حذف الرحلة';
+
+  @override
+  String get wardrobeTripDeleteError => 'تعذر حذف الرحلة';
+
+  @override
+  String get wardrobeTripPackListHeading => 'قائمة الحقيبة';
+
+  @override
+  String get wardrobeTripPackItemAddAction => 'إضافة قطعة';
+
+  @override
+  String get wardrobeTripPackItemEmpty => 'لا توجد قطع في قائمة الحقيبة بعد.';
+
+  @override
+  String get wardrobeTripPackFromLookAction => 'إضافة من إطلالة';
+
+  @override
+  String get wardrobeTripPackFromLookTitle => 'اختر إطلالة';
+
+  @override
+  String get wardrobeTripPackFromLookEmpty => 'لا توجد إطلالات متاحة للتجهيز.';
+
+  @override
+  String get wardrobeTripEvaluateWarningsAction => 'فحص الحقيبة';
+
+  @override
+  String get wardrobeTripFindingsHeading => 'نصائح التجهيز';
+
+  @override
+  String get wardrobeTripNoFindings => 'التجهيز ممتاز! لا توجد تحذيرات.';
+
+  @override
+  String get wardrobeTripDismissFindingAction => 'تجاهل';
+
+  @override
+  String get wardrobeTripStatePlanned => 'مخطط';
+
+  @override
+  String get wardrobeTripStatePacked => 'في الحقيبة';
+
+  @override
+  String get wardrobeTripStateMissing => 'مفقود';
+
+  @override
+  String get wardrobeTripStateReturned => 'تمت إعادته';
+
+  @override
+  String wardrobeTripCounters(int packed, int missing, int returned) {
+    return '$packed في الحقيبة · $missing مفقود · $returned تمت إعادته';
+  }
+
+  @override
+  String get wardrobeWishlistAction => 'قائمة الرغبات';
+
+  @override
+  String get wardrobeWishlistDestinationSubtitle =>
+      'متابعة القطع المرغوبة، تقلبات الأسعار، ونصائح الشراء.';
+
+  @override
+  String get wardrobeWishlistTitle => 'قائمة الرغبات';
+
+  @override
+  String get wardrobeWishlistEmptyTitle => 'قائمة الرغبات فارغة';
+
+  @override
+  String get wardrobeWishlistEmptyBody =>
+      'أضف القطع التي ترغب بشرائها للحصول على نصائح الشراء وتنبيهات الخصومات.';
+
+  @override
+  String get wardrobeWishlistLoadError => 'تعذر تحميل قائمة الرغبات';
+
+  @override
+  String get wardrobeWishlistNewAction => 'إضافة إلى قائمة الرغبات';
+
+  @override
+  String get wardrobeWishlistNewTitle => 'قطعة جديدة في قائمة الرغبات';
+
+  @override
+  String get wardrobeWishlistEditTitle => 'تعديل قطعة الرغبات';
+
+  @override
+  String get wardrobeWishlistProductLabel => 'اسم المنتج';
+
+  @override
+  String get wardrobeWishlistUrlLabel => 'رابط المنتج';
+
+  @override
+  String get wardrobeWishlistSizeLabel => 'المقاس المطلوب';
+
+  @override
+  String get wardrobeWishlistColourLabel => 'اللون المطلوب';
+
+  @override
+  String get wardrobeWishlistFabricLabel => 'ملاحظة القماش / الخامة';
+
+  @override
+  String get wardrobeWishlistTargetPriceLabel => 'السعر المستهدف';
+
+  @override
+  String get wardrobeWishlistCurrencyLabel => 'العملة';
+
+  @override
+  String get wardrobeWishlistPriorityLabel => 'الأولوية';
+
+  @override
+  String get wardrobeWishlistPriorityLow => 'منخفضة';
+
+  @override
+  String get wardrobeWishlistPriorityMedium => 'متوسطة';
+
+  @override
+  String get wardrobeWishlistPriorityHigh => 'عالية';
+
+  @override
+  String get wardrobeWishlistReasonLabel => 'سبب الشراء';
+
+  @override
+  String get wardrobeWishlistExpectedOutfitsLabel => 'الإطلالات المتوقعة';
+
+  @override
+  String get wardrobeWishlistAvailabilityLabel => 'التوفر';
+
+  @override
+  String get wardrobeWishlistInStock => 'متوفر';
+
+  @override
+  String get wardrobeWishlistBackorder => 'طلب مسبق';
+
+  @override
+  String get wardrobeWishlistDiscontinued => 'متوقف إنتاجه';
+
+  @override
+  String get wardrobeWishlistDeadlineLabel => 'الموعد النهائي للشراء';
+
+  @override
+  String get wardrobeWishlistSaveSuccess => 'تم حفظ القطعة في قائمة الرغبات';
+
+  @override
+  String get wardrobeWishlistSaveError => 'تعذر حفظ قطعة الرغبات';
+
+  @override
+  String get wardrobeWishlistDeleteTitle => 'إزالة من قائمة الرغبات؟';
+
+  @override
+  String get wardrobeWishlistDeleteBody =>
+      'سيؤدي هذا إلى إزالة هذه القطعة نهائيًا من قائمة الرغبات.';
+
+  @override
+  String get wardrobeWishlistDeleteAction => 'إزالة';
+
+  @override
+  String get wardrobeWishlistDeleteSuccess =>
+      'تمت إزالة القطعة من قائمة الرغبات';
+
+  @override
+  String get wardrobeWishlistDeleteError => 'تعذر إزالة القطعة';
+
+  @override
+  String get wardrobeWishlistIncludeFulfilled => 'عرض القطع المشتراة';
+
+  @override
+  String get wardrobeWishlistPriceHistoryHeading => 'سجل الأسعار';
+
+  @override
+  String get wardrobeWishlistAddPriceEventAction => 'تسجيل ملاحظة سعر';
+
+  @override
+  String get wardrobeWishlistPriceEventPriceLabel => 'السعر الملاحظ';
+
+  @override
+  String get wardrobeWishlistPriceEventSourceLabel => 'المصدر';
+
+  @override
+  String get wardrobeWishlistAdviceHeading => 'نصائح الشراء';
+
+  @override
+  String get wardrobeWishlistNoAdvice =>
+      'لا توجد تعارضات مع قواعد خزانة الملابس لهذا الشراء.';
+
+  @override
+  String get wardrobeWishlistFulfillAction => 'تحديد كمشترى';
+
+  @override
+  String get wardrobeWishlistFulfillTitle => 'إتمام شراء قطعة الرغبات';
+
+  @override
+  String get wardrobeWishlistFulfillBody =>
+      'ربط بقطعة خزانة الملابس المقتناة حديثًا.';
+
+  @override
+  String get wardrobeWishlistFulfilledBadge => 'تم الشراء';
+
+  @override
+  String get wardrobeResaleHeading => 'إعادة البيع والعرض';
+
+  @override
+  String get wardrobeResaleStatusDraft => 'مسودة';
+
+  @override
+  String get wardrobeResaleStatusListed => 'معروض';
+
+  @override
+  String get wardrobeResaleStatusSold => 'تم البيع';
+
+  @override
+  String get wardrobeResaleStatusDelisted => 'ملغي العرض';
+
+  @override
+  String get wardrobeResaleCreateAction => 'إنشاء إعلان بيع';
+
+  @override
+  String get wardrobeResaleEditAction => 'تعديل الإعلان';
+
+  @override
+  String get wardrobeResaleTitleLabel => 'عنوان الإعلان';
+
+  @override
+  String get wardrobeResaleDescriptionLabel => 'وصف المنصة';
+
+  @override
+  String get wardrobeResalePlatformLabel => 'المنصة';
+
+  @override
+  String get wardrobeResaleUrlLabel => 'رابط الإعلان';
+
+  @override
+  String get wardrobeResaleAskingPriceLabel => 'السعر المطلوب';
+
+  @override
+  String get wardrobeResaleMinPriceLabel => 'الحد الأدنى للسعر';
+
+  @override
+  String get wardrobeResaleReducePriceAction => 'تخفيض السعر';
+
+  @override
+  String get wardrobeResaleNewPriceLabel => 'السعر الجديد';
+
+  @override
+  String get wardrobeResaleReduceReasonLabel => 'سبب التخفيض';
+
+  @override
+  String get wardrobeResaleMarkSoldAction => 'تحديد كتم البيع';
+
+  @override
+  String get wardrobeResaleSalePriceLabel => 'سعر البيع';
+
+  @override
+  String get wardrobeResaleFeesLabel => 'رسوم المنصة';
+
+  @override
+  String get wardrobeResaleShippingLabel => 'تكلفة الشحن';
+
+  @override
+  String get wardrobeResaleBuyerLabel => 'المشتري';
+
+  @override
+  String get wardrobeResaleTrackingLabel => 'رقم التتبع';
+
+  @override
+  String get wardrobeResalePaymentStatusLabel => 'حالة الدفع';
+
+  @override
+  String get wardrobeResaleBelowFloorWarningTitle =>
+      'البيع أقل من الحد الأدنى للسعر';
+
+  @override
+  String get wardrobeResaleBelowFloorWarningBody =>
+      'صافي العائد أقل من الحد الأدنى المحدد. هل ترغب بفرض البيع على أي حال؟';
+
+  @override
+  String get wardrobeResaleForceSellAction => 'فرض البيع';
+
+  @override
+  String get wardrobeResaleUnmarkSoldAction => 'إلغاء حالة البيع';
+
+  @override
+  String get wardrobeResaleDelistAction => 'إلغاء العرض';
+
+  @override
+  String get wardrobeResaleCopyDescriptionAction => 'نسخ وصف المنصة';
+
+  @override
+  String get wardrobeResaleCopiedSnackbar => 'تم نسخ وصف المنصة إلى الحافظة';
+
+  @override
+  String get wardrobeDedupHeading => 'فحص التطابق والتشابه';
+
+  @override
+  String get wardrobeDedupCheckAction => 'فحص التطابق';
+
+  @override
+  String get wardrobeDedupNoMatches => 'لم يتم العثور على قطع متطابقة';
+
+  @override
+  String wardrobeDedupMatchFound(String name) {
+    return 'احتمال تطابق مع: $name';
+  }
+
+  @override
+  String get wardrobeDedupDismissAction => 'تجاهل التطابق';
+
+  @override
+  String get wardrobeDedupDismissedBadge => 'تم التجاهل';
+
+  @override
   String get warrantyAlertDaysLabel => 'أيام تنبيه الضمان';
 
   @override

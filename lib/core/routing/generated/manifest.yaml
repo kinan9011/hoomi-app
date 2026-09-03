@@ -572,7 +572,7 @@ routes:
     parent: printingRoot
     screen: PrintingLabelPresetsScreen
     show_in_drawer: false
-    show_drawer: true
+    show_drawer: false
     show_back_button: true
   - id: printingSpoolDetail
     path: /3d-printing/:id
@@ -1584,3 +1584,56 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: wardrobeTrips
+    path: /wardrobe/trips
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeTripsScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeTripNew
+    path: /wardrobe/trips/new
+    module: wardrobe
+    parent: wardrobeTrips
+    screen: WardrobeTripFormScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeTripDetail
+    path: /wardrobe/trips/:id
+    module: wardrobe
+    parent: wardrobeTrips
+    screen: WardrobeTripDetailScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeWishlist
+    path: /wardrobe/wishlist
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeWishlistScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeWishlistNew
+    path: /wardrobe/wishlist/new
+    module: wardrobe
+    parent: wardrobeWishlist
+    screen: WardrobeWishlistFormScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeWishlistDetail
+    path: /wardrobe/wishlist/:id
+    module: wardrobe
+    parent: wardrobeWishlist
+    screen: WardrobeWishlistDetailScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+

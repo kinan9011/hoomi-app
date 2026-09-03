@@ -11,13 +11,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/wardrobe_api_paths.dart';
 
 void main() {
-  test('WardrobeApiPaths exposes exactly the 63 frozen Phase 0 routes', () {
+  test('WardrobeApiPaths exposes exactly the 99 frozen routes (Phase 0-5)', () {
     const id = '{id}';
     const photoId = '{photoID}';
     const itemId = '{itemID}';
+    const packItemId = '{packItemID}';
     const verb = '{verb}';
 
-    // Transcribed verbatim from CONTRACT.md's "Master route inventory"
+    // Transcribed verbatim from CONTRACT.md and Phase 5 fixtures
     // (method + absolute path per row, `/api/v1` prefix included).
     final expected = <(String, String)>{
       // Items (items.md, 5 routes)
@@ -96,15 +97,55 @@ void main() {
       ('DELETE', '/api/v1/wardrobe/plans/$id'),
       // Reports (reports.md, 1 route)
       ('GET', '/api/v1/wardrobe/reports/$verb'),
+      // Resale (resale.md, 11 routes)
+      ('GET', '/api/v1/wardrobe/items/$id/resale'),
+      ('POST', '/api/v1/wardrobe/items/$id/resale'),
+      ('PUT', '/api/v1/wardrobe/items/$id/resale'),
+      ('DELETE', '/api/v1/wardrobe/items/$id/resale'),
+      ('POST', '/api/v1/wardrobe/items/$id/resale/reduce'),
+      ('POST', '/api/v1/wardrobe/items/$id/resale/sold'),
+      ('POST', '/api/v1/wardrobe/items/$id/resale/unmark'),
+      ('GET', '/api/v1/wardrobe/items/$id/resale/description'),
+      ('GET', '/api/v1/wardrobe/items/$id/resale/export'),
+      ('POST', '/api/v1/wardrobe/items/$id/resale/photos'),
+      ('DELETE', '/api/v1/wardrobe/items/$id/resale/photos/$photoId'),
+      // Dedup (dedup.md, 5 routes)
+      ('POST', '/api/v1/wardrobe/dedup/compare'),
+      ('POST', '/api/v1/wardrobe/dedup/dismiss'),
+      ('GET', '/api/v1/wardrobe/dedup/flag'),
+      ('PUT', '/api/v1/wardrobe/dedup/flag'),
+      ('POST', '/api/v1/wardrobe/dedup/precision'),
+      // Trips (trips.md, 11 routes)
+      ('POST', '/api/v1/wardrobe/trips'),
+      ('GET', '/api/v1/wardrobe/trips'),
+      ('GET', '/api/v1/wardrobe/trips/$id'),
+      ('PUT', '/api/v1/wardrobe/trips/$id'),
+      ('DELETE', '/api/v1/wardrobe/trips/$id'),
+      ('POST', '/api/v1/wardrobe/trips/$id/items'),
+      ('DELETE', '/api/v1/wardrobe/trips/$id/items/$packItemId'),
+      ('PATCH', '/api/v1/wardrobe/trips/$id/items/$packItemId/state'),
+      ('POST', '/api/v1/wardrobe/trips/$id/items/from-look'),
+      ('POST', '/api/v1/wardrobe/trips/$id/warnings'),
+      ('POST', '/api/v1/wardrobe/trips/$id/warnings/dismiss'),
+      // Wishlist (wishlist.md, 9 routes)
+      ('POST', '/api/v1/wardrobe/wishlist'),
+      ('GET', '/api/v1/wardrobe/wishlist'),
+      ('GET', '/api/v1/wardrobe/wishlist/$id'),
+      ('PUT', '/api/v1/wardrobe/wishlist/$id'),
+      ('DELETE', '/api/v1/wardrobe/wishlist/$id'),
+      ('POST', '/api/v1/wardrobe/wishlist/$id/price-events'),
+      ('GET', '/api/v1/wardrobe/wishlist/$id/price-events'),
+      ('GET', '/api/v1/wardrobe/wishlist/$id/advice'),
+      ('POST', '/api/v1/wardrobe/wishlist/$id/fulfill'),
     };
 
     expect(
       expected.length,
-      63,
+      99,
       reason:
           'the transcribed expectation itself must list exactly the '
-          'frozen 63 routes — update this test only after repeating the '
-          'Phase 0 contract-freeze process for a new capability group',
+          'frozen 99 routes — update this test only after repeating the '
+          'contract-freeze process for a new capability group',
     );
 
     // Actual: every method+path pair `WardrobeApiPaths` exposes, built by
@@ -187,11 +228,51 @@ void main() {
       ('DELETE', WardrobeApiPaths.plan(id)),
 
       ('GET', WardrobeApiPaths.reports(verb)),
+
+      ('GET', WardrobeApiPaths.itemResale(id)),
+      ('POST', WardrobeApiPaths.itemResale(id)),
+      ('PUT', WardrobeApiPaths.itemResale(id)),
+      ('DELETE', WardrobeApiPaths.itemResale(id)),
+      ('POST', WardrobeApiPaths.itemResaleReduce(id)),
+      ('POST', WardrobeApiPaths.itemResaleSold(id)),
+      ('POST', WardrobeApiPaths.itemResaleUnmark(id)),
+      ('GET', WardrobeApiPaths.itemResaleDescription(id)),
+      ('GET', WardrobeApiPaths.itemResaleExport(id)),
+      ('POST', WardrobeApiPaths.itemResalePhotos(id)),
+      ('DELETE', WardrobeApiPaths.itemResalePhoto(id, photoId)),
+
+      ('POST', WardrobeApiPaths.dedupCompare),
+      ('POST', WardrobeApiPaths.dedupDismiss),
+      ('GET', WardrobeApiPaths.dedupFlag),
+      ('PUT', WardrobeApiPaths.dedupFlag),
+      ('POST', WardrobeApiPaths.dedupPrecision),
+
+      ('POST', WardrobeApiPaths.trips),
+      ('GET', WardrobeApiPaths.trips),
+      ('GET', WardrobeApiPaths.trip(id)),
+      ('PUT', WardrobeApiPaths.trip(id)),
+      ('DELETE', WardrobeApiPaths.trip(id)),
+      ('POST', WardrobeApiPaths.tripItems(id)),
+      ('DELETE', WardrobeApiPaths.tripItem(id, packItemId)),
+      ('PATCH', WardrobeApiPaths.tripItemState(id, packItemId)),
+      ('POST', WardrobeApiPaths.tripItemsFromLook(id)),
+      ('POST', WardrobeApiPaths.tripWarnings(id)),
+      ('POST', WardrobeApiPaths.tripWarningsDismiss(id)),
+
+      ('POST', WardrobeApiPaths.wishlist),
+      ('GET', WardrobeApiPaths.wishlist),
+      ('GET', WardrobeApiPaths.wishlistItem(id)),
+      ('PUT', WardrobeApiPaths.wishlistItem(id)),
+      ('DELETE', WardrobeApiPaths.wishlistItem(id)),
+      ('POST', WardrobeApiPaths.wishlistPriceEvents(id)),
+      ('GET', WardrobeApiPaths.wishlistPriceEvents(id)),
+      ('GET', WardrobeApiPaths.wishlistAdvice(id)),
+      ('POST', WardrobeApiPaths.wishlistFulfill(id)),
     };
 
     expect(
       actual.length,
-      63,
+      99,
       reason:
           'WardrobeApiPaths must expose exactly one method+path pair per '
           'frozen route — an unexpected duplicate collapsed in the Set',
@@ -203,15 +284,13 @@ void main() {
     expect(
       missing,
       isEmpty,
-      reason: 'WardrobeApiPaths is missing frozen Phase 0 routes: $missing',
+      reason: 'WardrobeApiPaths is missing frozen routes: $missing',
     );
     expect(
       extra,
       isEmpty,
       reason:
-          'WardrobeApiPaths exposes routes beyond the frozen 63 — a new '
-          'capability group must repeat the Phase 0 contract-freeze '
-          'process before being added here: $extra',
+          'WardrobeApiPaths exposes routes beyond the frozen 99: $extra',
     );
   });
 
