@@ -6,6 +6,52 @@ import 'package:hoomi_app/core/notifications/notification_service.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  // Wave 4: notification-tap routing. `init()`'s own tap wiring is gated
+  // behind Firebase (unavailable here — see the `init()` test below, which
+  // leaks a dangling async Firebase call flutter_test only tolerates as the
+  // very last test in the file), so this tests the routing logic directly —
+  // the same pure buffer-or-dispatch behavior `onDidReceiveNotificationResponse`
+  // and the cold-launch check both feed. Keep this group first.
+  group('NotificationService notification tap routing', () {
+    tearDown(() {
+      NotificationService.instance.onNotificationTap = null;
+      NotificationService.instance.consumePendingRoute(); // drain leftovers
+    });
+
+    test('buffers the route when no handler is wired up yet', () {
+      NotificationService.instance.handleNotificationTap('/wardrobe/items/x');
+
+      expect(
+        NotificationService.instance.consumePendingRoute(),
+        '/wardrobe/items/x',
+      );
+      // Draining clears it — a second read is null.
+      expect(NotificationService.instance.consumePendingRoute(), isNull);
+    });
+
+    test('delivers directly to the handler when one is wired up', () {
+      final delivered = <String>[];
+      NotificationService.instance.onNotificationTap = delivered.add;
+
+      NotificationService.instance.handleNotificationTap('/pantry/food/x');
+
+      expect(delivered, ['/pantry/food/x']);
+      // Delivered directly — nothing left buffered.
+      expect(NotificationService.instance.consumePendingRoute(), isNull);
+    });
+
+    test('a null or empty payload is a no-op', () {
+      final delivered = <String>[];
+      NotificationService.instance.onNotificationTap = delivered.add;
+
+      NotificationService.instance.handleNotificationTap(null);
+      NotificationService.instance.handleNotificationTap('');
+
+      expect(delivered, isEmpty);
+      expect(NotificationService.instance.consumePendingRoute(), isNull);
+    });
+  });
+
   group('NotificationService', () {
     setUp(() {
       SharedPreferences.setMockInitialValues({});

@@ -11,6 +11,7 @@ import 'package:hoomi_app/features/maintenance/data/maintenance_repository.dart'
 import 'package:hoomi_app/features/calendar/data/calendar_repository.dart';
 import 'package:hoomi_app/features/subscription_tracker/data/subscription_tracker_repository.dart';
 import 'package:hoomi_app/features/subscription_tracker/models/subscription_tracker_models.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_planning_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockMaintenanceRepository extends Mock
@@ -18,6 +19,9 @@ class _MockMaintenanceRepository extends Mock
 
 class _MockSubscriptionTrackerRepository extends Mock
     implements SubscriptionTrackerRepository {}
+
+class _MockWardrobePlanningRepository extends Mock
+    implements WardrobePlanningRepository {}
 
 class _MockCalendarRepository extends Mock implements CalendarRepository {}
 
@@ -34,6 +38,7 @@ void main() {
   late PendingSyncRegistry registry;
   late _MockMaintenanceRepository maintenanceInner;
   late _MockSubscriptionTrackerRepository subscriptionInner;
+  late _MockWardrobePlanningRepository wardrobeInner;
   late CachedMaintenanceRepository maintenanceRepo;
   late CachedCalendarRepository calendarRepo;
   late _FakeOnlineStatus online;
@@ -50,6 +55,7 @@ void main() {
     registry = PendingSyncRegistry();
     maintenanceInner = _MockMaintenanceRepository();
     subscriptionInner = _MockSubscriptionTrackerRepository();
+    wardrobeInner = _MockWardrobePlanningRepository();
     groupId = 1;
     maintenanceRepo = CachedMaintenanceRepository(
       inner: maintenanceInner,
@@ -63,6 +69,7 @@ void main() {
       inner: _MockCalendarRepository(),
       maintenance: maintenanceRepo,
       subscriptionTracker: subscriptionInner,
+      wardrobePlanning: wardrobeInner,
       activeGroupId: () => groupId,
       onlineStatus: online,
     );
@@ -109,6 +116,7 @@ void main() {
 
       final result = await calendarRepo.fetchMonthEvents(
         DateTime.utc(2026, 7, 15),
+        usableModules: const {'maintenance', 'subscriptionTracker'},
       );
 
       expect(result.keys, contains(DateTime.utc(2026, 7, 1)));
@@ -164,6 +172,7 @@ void main() {
 
         final result = await calendarRepo.fetchMonthEvents(
           DateTime.utc(2026, 7, 15),
+          usableModules: const {'maintenance', 'subscriptionTracker'},
         );
         expect(
           result.keys,
@@ -210,6 +219,7 @@ void main() {
 
         final result = await calendarRepo.fetchMonthEvents(
           DateTime.utc(2026, 7, 15),
+          usableModules: const {'maintenance', 'subscriptionTracker'},
         );
         expect(result[DateTime.utc(2026, 7, 5)], isNotNull);
         verifyNever(
@@ -257,6 +267,7 @@ void main() {
 
       final result = await calendarRepo.fetchMonthEvents(
         DateTime.utc(2026, 7, 15),
+        usableModules: const {'maintenance', 'subscriptionTracker'},
       );
       expect(result[DateTime.utc(2026, 7, 5)], isNotNull);
     });
@@ -301,6 +312,7 @@ void main() {
 
       final result = await calendarRepo.fetchMonthEvents(
         DateTime.utc(2026, 7, 15),
+        usableModules: const {'maintenance', 'subscriptionTracker'},
       );
       expect(result, isEmpty);
     });

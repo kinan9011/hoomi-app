@@ -4757,6 +4757,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get globalSearchRecent => 'الأخيرة';
 
   @override
+  String get globalSearchScreensSection => 'الشاشات';
+
+  @override
   String get globalSearchTooltip => 'بحث';
 
   @override
@@ -6812,6 +6815,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get orContinueWith => 'أو تابع بـ';
+
+  @override
+  String get pantryAddToShoppingListAction => 'إضافة إلى القائمة';
+
+  @override
+  String get pantryAddToShoppingListSuccess => 'أُضيف إلى قائمة التسوق';
+
+  @override
+  String get pantryAddToShoppingListTitle => 'إضافة إلى قائمة تسوق';
 
   @override
   String get pantryBatchDeleteAction => 'حذف';
@@ -10060,6 +10072,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickCreateLocation => 'موقع جديد';
 
   @override
+  String get quickCreateMeterReading => 'قراءة عداد جديدة';
+
+  @override
   String get quickCreatePantryFood => 'طعام جديد';
 
   @override
@@ -10072,10 +10087,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickCreateShoppingList => 'قائمة تسوق جديدة';
 
   @override
+  String get quickCreateSpool => 'بكرة جديدة';
+
+  @override
+  String get quickCreateSubscription => 'اشتراك جديد';
+
+  @override
   String get quickCreateTag => 'وسم جديد';
 
   @override
   String get quickCreateTitle => 'إنشاء جديد';
+
+  @override
+  String get quickCreateTransaction => 'معاملة جديدة';
+
+  @override
+  String get quickCreateWardrobeItem => 'قطعة ملابس جديدة';
 
   @override
   String get recipeAddToListAction => 'إضافة إلى القائمة';
@@ -12971,6 +12998,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shoppingLoadingTrip => 'جارٍ تحميل رحلة التسوق…';
 
   @override
+  String get shoppingLogExpenseAction => 'تسجيل كمصروف';
+
+  @override
   String shoppingMappedCategoriesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -14366,6 +14396,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subTrackerLoadingSubscriptions => 'جارٍ تحميل الاشتراكات...';
+
+  @override
+  String get subTrackerLogExpenseTooltip => 'تسجيل كمصروف';
 
   @override
   String get subTrackerModule => 'تتبع الاشتراكات';
@@ -16250,6 +16283,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesMeterNumberLabel => 'Meter number';
 
   @override
+  String get utilitiesMeterPickerEmpty =>
+      'لا توجد عدّادات بعد — أضف واحداً أولاً.';
+
+  @override
+  String get utilitiesMeterPickerTitle => 'اختر عدّاداً';
+
+  @override
   String get utilitiesMeterSavedSuccess => 'تم حفظ العدّاد';
 
   @override
@@ -16304,6 +16344,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesPaymentEmptyInline => 'No manual payments yet.';
+
+  @override
+  String get utilitiesPaymentLogExpenseTooltip => 'Log as expense';
 
   @override
   String get utilitiesPaymentSectionTitle => 'Manual payments';

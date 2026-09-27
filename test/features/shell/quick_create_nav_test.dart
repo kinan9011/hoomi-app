@@ -19,6 +19,7 @@ Future<GoRouter> _pumpSheet(WidgetTester tester) async {
                   canItems: true,
                   canLocations: true,
                   canTags: true,
+                  canWardrobe: true,
                 ),
               ),
               child: const Text('open'),
@@ -29,6 +30,7 @@ Future<GoRouter> _pumpSheet(WidgetTester tester) async {
       GoRoute(path: '/locations', builder: (_, s) => page(s)),
       GoRoute(path: '/tags', builder: (_, s) => page(s)),
       GoRoute(path: '/items/new', builder: (_, s) => page(s)),
+      GoRoute(path: '/wardrobe/items/new', builder: (_, s) => page(s)),
     ],
   );
   await tester.pumpWidget(
@@ -63,6 +65,16 @@ void main() {
     await tester.tap(find.byIcon(Icons.inventory_2_outlined));
     await tester.pumpAndSettle();
     expect(find.text('at /items/new'), findsOneWidget);
+    expect(router.canPop(), isTrue);
+  });
+
+  testWidgets('Wardrobe item opens wardrobe item create (Wave 4)', (
+    tester,
+  ) async {
+    final router = await _pumpSheet(tester);
+    await tester.tap(find.byIcon(Icons.checkroom_outlined));
+    await tester.pumpAndSettle();
+    expect(find.text('at /wardrobe/items/new'), findsOneWidget);
     expect(router.canPop(), isTrue);
   });
 }

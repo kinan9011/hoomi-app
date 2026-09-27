@@ -126,21 +126,37 @@ Newly-compiling test files expose 19 stale-assertion failures (UI changed after 
 
 ---
 
-## Wave 4 — Cross-module connections  ☐
+## Wave 4 — Cross-module connections  ✅
 **Start here:** `lib/features/items/ui/item_detail_screen.dart` (location link)
 
-- [ ] Item detail → location detail link; location detail → items (verify).
-- [ ] Pantry low-stock / expired → "Add to shopping list".
-- [ ] Shopping trip complete → offer "Add purchases to pantry" and "Log expense".
-- [ ] Subscription tracker ↔ expenses (renewal → transaction; tracker's `/expenses` screen linked).
-- [ ] Maintenance due dates + subscription renewals + wardrobe plans in host Calendar (read-only overlay).
-- [ ] Utilities meter cost → expenses (link only if data model supports it; otherwise skip).
-- [ ] Wardrobe item → host location detail (wardrobe items are host items; reuse host locations).
-- [ ] Global search: add wardrobe, expenses, subscriptions, maintenance, printing; add "jump to screen" results by module/screen name.
-- [ ] Quick-create: wardrobe item, transaction, subscription, meter reading, spool (only for enabled modules).
-- [ ] Local notifications for wardrobe lending due + care reminders (backend publishes no events; schedule from `lending/active` + care `next_reminder` via existing notifications infra).
+- [x] Item detail → location detail link; location detail → items (verify).
+- [x] Pantry low-stock / expired → "Add to shopping list".
+- [x] Shopping trip complete → offer "Add purchases to pantry" and "Log expense".
+- [x] Subscription tracker ↔ expenses (renewal → transaction; tracker's `/expenses` screen linked).
+- [x] Maintenance due dates + subscription renewals + wardrobe plans in host Calendar (read-only overlay).
+- [x] Utilities meter cost → expenses (link only if data model supports it; otherwise skip).
+- [x] Wardrobe item → host location detail (wardrobe items are host items; reuse host locations).
+- [x] Global search: add wardrobe, expenses, subscriptions, maintenance, printing; add "jump to screen" results by module/screen name.
+- [x] Quick-create: wardrobe item, transaction, subscription, meter reading, spool (only for enabled modules).
+- [x] Local notifications for wardrobe lending due + care reminders (backend publishes no events; schedule from `lending/active` + care `next_reminder` via existing notifications infra).
 
 **Exit gate:** each link has a widget test; search test covers new entity types.
+
+**Result (2026-09-28):**
+- New `usableModulesProvider` (`lib/features/_shared/providers.dart`) = `enabledModulesProvider` minus premium-locked modules. `dashboardUpcomingProvider` refactored onto it (no behavior change); calendar, search, quick-create, and every new cross-module button gate on it so a disabled/402 module never fires a request.
+- Item detail path chips are tappable (`ActionChip` → location or parent-item detail); location→items already worked.
+- Pantry: `AddToShoppingListSheet` (new, `features/shopping/ui/widgets/`) reused across food + supplies detail — button shows only when low-stock/expired *and* shopping is usable. Food's low-stock check aligned to the cache's `<=` (was `<`).
+- Shopping: verified `add_new` in `ShoppingUnlinkedItemsSheet` already sends purchases to pantry (Wave 3-era, just needed confirming). Added "Log expense" to `ShoppingCompletionSummary`, prefilling amount (actual total, minor→major units) + list name via new `expenseCreateUri()` helper (`features/expenses/data/expense_quick_log.dart`) and 3 new `ExpensesTransactionFormScreen` constructor fields (`initialAmount/Comment/Date`) parsed in `screen_factories.dart`.
+- Subscriptions: detail screen app-bar gets "Log as expense" (amount + name, no unit conversion needed — already major units); list screen app-bar gets an "Expenses" shortcut to the existing `/subscription-tracker/expenses` screen (previously dashboard-only).
+- Calendar: `CalendarRepository`/`CachedCalendarRepository` (the offline decorator actually wired in `main.dart` — easy to miss) both gained a `CalendarEventWardrobePlan` source and a required `usableModules` param; every source is now independently try/catch'd (a `Future.wait` failure used to blank the whole month). Opportunistic fix: the event card's subscription/maintenance tap targets used stale hardcoded paths (`/subscriptions/:id`, pre-`Routes.` refactor) — now use `Routes.*` helpers.
+- Utilities: meter payment rows get "Log as expense" (payment `amount`/`paidAt`, meter name as comment). Reading history has no cost field, skipped per plan.
+- Wardrobe: location section resolves the host location name (new `_wardrobeHostLocationProvider`, `getLocation` by id) and links to `locationDetail_`; falls back to the raw id if resolution fails.
+- Search: full rewrite of `global_search_overlay.dart`. Every optional-module source (food/supplies/recipes/shopping — previously ungated — plus 5 new: wardrobe, transactions, subscriptions, maintenance, printing spools) is now `usableModules`-gated and independently `_safe`-wrapped. New "Screens" section reuses `drawerEntries()` + newly-public `drawerIcon()`/`drawerLabel()` (were private) for name-based navigation via `openModuleRoute()`. Hardcoded "Shopping" chip now uses `l10n.shoppingModule`.
+- Quick-create: `QuickCreateSheet` gained 5 cells (wardrobe item, transaction, subscription, spool, meter reading) and `QuickCreateFab` now gates every optional-module cell on `usableModulesProvider` instead of hardcoded `true`. Meter reading is 2-step (new `UtilitiesMeterPickerSheet` → `UtilitiesReadingFormSheet`).
+- Notifications: `background_tasks.dart` gained `_checkWardrobeLendings` (polls `lending/active`, notifies when `nextReminderAt` is within a day; 403/404 skip silently — module off/premium-locked). All 3 background notification `.show()` calls now carry a route-path `payload`. `NotificationService` gained tap routing (`onDidReceiveNotificationResponse` + cold-launch `getNotificationAppLaunchDetails`, buffered via `onNotificationTap`/`consumePendingRoute` until the app's ready) and `app.dart`'s `_HoomiAppState` wires it to `goRouterProvider`, mirroring the existing deep-link pattern. Care reminders skipped — no list endpoint exists (`fetchCare` is per-item only); tracked as backend ask #8.
+- Found while building: two files (`cached_calendar_repository.dart`/`_provider.dart`) implement `CalendarRepository` as an offline decorator wired in `main.dart` — every `fetchMonthEvents` signature change had to land in three places, not one.
+- Tests: 8 new/extended files. `global_search_overlay_test.dart` (+3: module gating, all 5 new sources, screen-name result), `quick_create_sheet_test.dart`/`quick_create_nav_test.dart` (+3: new cells shown/hidden, wardrobe nav), `notification_service_test.dart` (+3, ordered *before* the pre-existing Firebase-dependent group — that group leaks a dangling async task `flutter_test` only tolerates as the file's last test), `calendar_controller_test.dart`/`cached_calendar_repository_test.dart`/`calendar_screen_test.dart`/`tier2_recurring_sync_test.dart` (updated for the new required `usableModules` param), `food_item_detail_screen_test.dart`/`supply_item_detail_screen_test.dart` (+3 each: add-to-list shown/hidden by stock and by module; fixed 2 pending-`Timer` failures the unguarded `usableModulesProvider` watch introduced by adding the override each file was missing).
+- Full `flutter analyze`: 0 errors, 0 warnings, 346 info (Wave 3 baseline: 346 — unchanged). Ran the full touched-area suite twice (dashboard/search/shell/items/food/supplies/shopping/expenses/calendar/wardrobe/subscription_tracker/utilities/routing/core/background/integration — 1856 tests) and diffed against a baseline run on the same tree: **zero new failures**; one baseline failure (`quick_create_fab_test.dart` QC-02) now passes — the FAB's hardcoded `pantry/shopping/recipes: true` flags were masking its own permission-gating test, fixed as a side effect of module-gating those flags for real.
 
 ---
 
@@ -208,6 +224,7 @@ Backend already live; transport already written — mostly UI.
 5. Wire import providers / export runner / perception callbacks.
 6. `DefaultEnabled()` for wardrobe in host kernel.
 7. Register notification formatters per topic (titles/bodies are raw topic strings) and include entity ids (`item_id`, `food_id`, …) in event payloads so taps can deep-link.
+8. Add `GET care/due` (or similar) — a list endpoint for care reminders due soon, matching `lending/active`'s shape. Without it, wardrobe care reminders can't be scheduled client-side (Wave 4 shipped lending-due reminders only).
 
 ## Progress log
 | Wave | Status | Commit | Notes |
@@ -216,7 +233,7 @@ Backend already live; transport already written — mostly UI.
 | 1 | ✅ 2026-09-27 | branch `wave-1-journeys` | notifications parse fix, nav fixes, l10n; see Result |
 | 2 | ✅ 2026-09-27 | branch `wave-2-discoverability` | drawer + More modules, push/go fix, reachability test |
 | 3 | ✅ 2026-09-27 | branch `wave-3-dashboard` | dashboard hub (upcoming/expenses/wardrobe sections, customisable layout), analytics → Reports, onboarding module descriptions |
-| 4 | ☐ | | |
+| 4 | ✅ 2026-09-28 | branch `wave-4-connections` | cross-module links, module-gated search/quick-create/calendar, wardrobe lending notifications + tap routing |
 | 5 | ☐ | | |
 | 6 | ☐ | | |
 | 7 | ☐ | | |

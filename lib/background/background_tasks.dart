@@ -13,10 +13,12 @@ import '../core/offline/attachment_upload_queue.dart';
 import '../core/offline/attachment_upload_worker.dart';
 import '../core/offline/hoomi_offline_database.dart';
 import '../core/offline/sync_reconciler.dart';
+import '../core/routing/generated/manifest.dart';
 import '../features/items/data/group_id_hash.dart';
 import '../features/items/models/item_models.dart';
 import '../core/network/force_offline_provider.dart';
 import '../core/api/items_api_paths.dart';
+import '../core/api/wardrobe_api_paths.dart';
 
 /// The unique task name used both for registration and dispatch matching.
 /// MUST match BGTaskSchedulerPermittedIdentifiers in ios/Runner/Info.plist.
@@ -104,6 +106,9 @@ Future<void> _runExpiryNotifications() async {
 
   // ── 6. Subscription renewal — renewing within 7 days ────────────────────
   await _checkSubscriptionRenewal(dio, plugin);
+
+  // ── 7. Wardrobe lending due — reminder within 1 day ─────────────────────
+  await _checkWardrobeLendings(dio, plugin);
 }
 
 /// Fetches food items with expiringSoon=true and fires a notification for
@@ -161,6 +166,7 @@ Future<void> _checkPantryExpiry(
             ),
             iOS: DarwinNotificationDetails(),
           ),
+          payload: Routes.pantryFoodDetail_(id: id),
         );
       }
     }
@@ -197,10 +203,11 @@ Future<void> runSyncPull({
   required int groupId,
 }) async {
   try {
-    final pendingRows = await (db.select(db.outboxEntries)
-          ..where((t) => t.groupId.equals(groupId))
-          ..where((t) => t.status.equals('pending')))
-        .get();
+    final pendingRows =
+        await (db.select(db.outboxEntries)
+              ..where((t) => t.groupId.equals(groupId))
+              ..where((t) => t.status.equals('pending')))
+            .get();
     final excludeEntityIds = <String>{};
     for (final row in pendingRows) {
       final payload = _tryDecode(row.payloadJson);
@@ -402,12 +409,70 @@ Future<void> _checkSubscriptionRenewal(
           ),
           iOS: DarwinNotificationDetails(),
         ),
+        payload: Routes.billingRoot_,
       );
     }
   } on DioException catch (e) {
     final status = e.response?.statusCode;
     if (status == 401 || status == 403) {
       // Token expired or unauthorised — skip silently (T-77-05-01).
+      return;
+    }
+    // Other network errors are swallowed.
+  }
+}
+
+/// Fetches active wardrobe lendings and fires a notification for each whose
+/// `nextReminderAt` falls within the next day. Wave 4: the backend publishes
+/// no `wardrobe.lending.return_due` event (backend ask #3), so this polls
+/// the same `lending/active` list the lifecycle repository uses. Skips
+/// silently when the module is off/premium-locked (403/404) or the group
+/// simply has none due.
+Future<void> _checkWardrobeLendings(
+  Dio dio,
+  FlutterLocalNotificationsPlugin plugin,
+) async {
+  try {
+    final response = await dio.get<Map<String, dynamic>>(
+      WardrobeApiPaths.lendingActive,
+    );
+    final data = response.data;
+    if (data == null) return;
+
+    final rawLendings = (data['lendings'] as List?) ?? const [];
+    final now = DateTime.now();
+    final threshold = now.add(const Duration(days: 1));
+
+    for (final raw in rawLendings) {
+      if (raw is! Map<String, dynamic>) continue;
+      final itemId = raw['item_id'] as String?;
+      final nextReminderRaw = raw['next_reminder_at'] as String?;
+      if (itemId == null || nextReminderRaw == null) continue;
+
+      final nextReminderAt = DateTime.tryParse(nextReminderRaw);
+      if (nextReminderAt == null) continue;
+      if (nextReminderAt.isAfter(threshold)) continue;
+
+      await plugin.show(
+        id: 'wardrobe_lending_$itemId'.hashCode.abs() % 100000,
+        title: 'Wardrobe',
+        body: 'A lent item is due back soon',
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'hoomi_general',
+            'Hoomi Notifications',
+            importance: Importance.high,
+            priority: Priority.high,
+          ),
+          iOS: DarwinNotificationDetails(),
+        ),
+        payload: Routes.wardrobeItemDetail_(id: itemId),
+      );
+    }
+  } on DioException catch (e) {
+    final status = e.response?.statusCode;
+    if (status == 401 || status == 403 || status == 404) {
+      // Module off/premium-locked, or not yet available — skip silently.
       return;
     }
     // Other network errors are swallowed.

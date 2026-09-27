@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/pantry/widgets/pantry_batch_form_sheet.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/food/data/food_detail_controller.dart';
 import 'package:hoomi_app/features/food/data/food_repository.dart';
 import 'package:hoomi_app/features/food/models/food_models.dart';
@@ -121,6 +122,7 @@ void main() {
     Locale locale = const Locale('en'),
     FoodItemOut? item,
     double textScale = 1,
+    Set<String> usableModules = const {},
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -137,6 +139,10 @@ void main() {
           foodDetailControllerProvider(
             detail.id,
           ).overrideWith((ref) => controller),
+          // Wave 4: also stops the add-to-shopping-list gating watch from
+          // falling through to a real network call for subscription status,
+          // which would leave a pending Timer at teardown.
+          usableModulesProvider.overrideWithValue(usableModules),
         ],
         child: MaterialApp(
           locale: locale,
@@ -418,5 +424,54 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     }
+  });
+
+  group('Wave 4: pantry → shopping link', () {
+    testWidgets(
+      'shows "Add to list" for a low-stock item when shopping is usable',
+      (tester) async {
+        // Fixture item is quantity 4 <= lowStockThreshold 5 — already low stock.
+        await pumpScreen(
+          tester,
+          size: const Size(390, 844),
+          usableModules: const {'shopping'},
+        );
+        await tester.scrollUntilVisible(
+          find.text('Add to list'),
+          300,
+          scrollable: find
+              .descendant(
+                of: find.byType(CustomScrollView),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+
+        expect(find.text('Add to list'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'hides "Add to list" when shopping is not usable, even if low stock',
+      (tester) async {
+        await pumpScreen(tester, size: const Size(390, 844));
+
+        expect(find.text('Add to list'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'hides "Add to list" when shopping is usable but stock is healthy',
+      (tester) async {
+        await pumpScreen(
+          tester,
+          size: const Size(390, 844),
+          item: _item.copyWith(quantity: 10, expiryDate: null),
+          usableModules: const {'shopping'},
+        );
+
+        expect(find.text('Add to list'), findsNothing);
+      },
+    );
   });
 }

@@ -10,8 +10,6 @@ import '../../../core/logging/logs.dart';
 import '../../../core/routing/generated/manifest.dart';
 import '../../_shared/module_definitions.dart';
 import '../../_shared/providers.dart';
-import '../../payments/data/subscription_status_notifier.dart';
-import '../../payments/models/subscription_models.dart';
 import '../../recipes/data/meal_plan_repository.dart';
 import '../../recipes/models/recipe_models.dart';
 import '../../subscription_tracker/data/subscription_tracker_repository.dart';
@@ -40,14 +38,7 @@ String _isoDate(DateTime d) =>
 
 final dashboardUpcomingProvider =
     FutureProvider.autoDispose<List<UpcomingEvent>>((ref) async {
-      final enabled = ref.watch(enabledModulesProvider);
-      final hasPremium =
-          ref
-              .watch(subscriptionStatusNotifierProvider)
-              .valueOrNull
-              ?.tier
-              .hasAccess(SubscriptionTier.premium) ??
-          false;
+      final usable = ref.watch(usableModulesProvider);
 
       final now = DateTime.now();
       final today = _dateOnly(now);
@@ -66,7 +57,7 @@ final dashboardUpcomingProvider =
         }
       }
 
-      if (enabled.contains(HoomiModule.maintenance.id)) {
+      if (usable.contains(HoomiModule.maintenance.id)) {
         await safe('maintenance', () async {
           final alerts = await ref
               .read(cachedDashboardRepositoryProvider)
@@ -87,7 +78,7 @@ final dashboardUpcomingProvider =
         });
       }
 
-      if (hasPremium && enabled.contains(HoomiModule.subscriptionTracker.id)) {
+      if (usable.contains(HoomiModule.subscriptionTracker.id)) {
         await safe('subscriptions', () async {
           final subs = await ref
               .read(subscriptionTrackerRepositoryProvider)
@@ -105,7 +96,7 @@ final dashboardUpcomingProvider =
         });
       }
 
-      if (hasPremium && enabled.contains(HoomiModule.wardrobe.id)) {
+      if (usable.contains(HoomiModule.wardrobe.id)) {
         await safe('wardrobe', () async {
           final repo = ref.read(wardrobePlanningRepositoryProvider);
           final months = {_monthKey(today), _monthKey(windowEnd)};
@@ -129,7 +120,7 @@ final dashboardUpcomingProvider =
         });
       }
 
-      if (hasPremium && enabled.contains(HoomiModule.recipes.id)) {
+      if (usable.contains(HoomiModule.recipes.id)) {
         await safe('mealPlans', () async {
           final plans = await ref
               .read(mealPlanRepositoryProvider)

@@ -90,6 +90,8 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.4
   drift_dev: ^2.20.3
 
+  shared_preferences_platform_interface: any
+  sqlite3: any
 flutter:
   generate: true
   uses-material-design: true

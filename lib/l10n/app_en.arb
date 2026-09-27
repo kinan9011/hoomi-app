@@ -3113,6 +3113,7 @@
   "globalSearchNoResultsBody": "Try a different search term",
   "globalSearchPlaceholder": "Search items...",
   "globalSearchRecent": "Recent",
+  "globalSearchScreensSection": "Screens",
   "globalSearchTooltip": "Search",
   "groupLoadError": "Could not load collections. Try again.",
   "@groupLoadError": {},
@@ -4356,6 +4357,9 @@
   "openModuleDrawer": "Open Module Drawer",
   "openSourceLicensesLabel": "Open Source Licenses",
   "orContinueWith": "Or continue with",
+  "pantryAddToShoppingListAction": "Add to list",
+  "pantryAddToShoppingListSuccess": "Added to shopping list",
+  "pantryAddToShoppingListTitle": "Add to a shopping list",
   "pantryBatchDeleteAction": "Delete",
   "pantryBatchDeleteDescription": "This stock batch will be removed permanently.",
   "pantryBatchDeleteSuccess": "Batch deleted",
@@ -7363,12 +7367,17 @@
   "quickActionsTitle": "Quick actions",
   "quickCreateItem": "New Item",
   "quickCreateLocation": "New Location",
+  "quickCreateMeterReading": "New Meter Reading",
   "quickCreatePantryFood": "New Pantry Food",
   "quickCreatePantrySupplies": "New Pantry Supplies",
   "quickCreateRecipe": "New Recipe",
   "quickCreateShoppingList": "New Shopping List",
+  "quickCreateSpool": "New Spool",
+  "quickCreateSubscription": "New Subscription",
   "quickCreateTag": "New Tag",
   "quickCreateTitle": "Create New",
+  "quickCreateTransaction": "New Transaction",
+  "quickCreateWardrobeItem": "New Wardrobe Item",
   "recipeAddToListAction": "Add to List",
   "recipeAddToListAll": "All",
   "recipeAddToListFailure": "Could not add the ingredients. Review the values and try again.",
@@ -8983,6 +8992,7 @@
   "shoppingLoadingStore": "Loading store...",
   "shoppingLoadingStores": "Loading stores…",
   "shoppingLoadingTrip": "Loading trip…",
+  "shoppingLogExpenseAction": "Log as expense",
   "shoppingMappedCategoriesCount": "{count, plural, =0 {No categories assigned} =1 {1 category assigned} other {{count} categories assigned}}",
   "@shoppingMappedCategoriesCount": {
     "placeholders": {
@@ -9732,6 +9742,7 @@
   "subTrackerLoadingDetail": "Loading subscription...",
   "subTrackerLoadingExpenses": "Loading expenses...",
   "subTrackerLoadingSubscriptions": "Loading subscriptions...",
+  "subTrackerLogExpenseTooltip": "Log as expense",
   "subTrackerModule": "Subscription Tracker",
   "subTrackerMonthlyExpensesHeader": "Monthly Expenses",
   "subTrackerMonthlyHistory": "Monthly History",
@@ -11215,6 +11226,14 @@
   "utilitiesMeterNumberErrorLength": "Meter number must be 64 characters or less",
   "utilitiesMeterNumberHint": "e.g. E-123456",
   "utilitiesMeterNumberLabel": "Meter number",
+  "utilitiesMeterPickerEmpty": "No meters yet — add one first.",
+  "@utilitiesMeterPickerEmpty": {
+    "description": "Empty state in the quick-create meter picker sheet"
+  },
+  "utilitiesMeterPickerTitle": "Select a meter",
+  "@utilitiesMeterPickerTitle": {
+    "description": "Title of the quick-create meter picker sheet"
+  },
   "utilitiesMeterSavedSuccess": "Meter saved",
   "@utilitiesMeterSavedSuccess": {
     "description": "Snackbar after a meter is created"
@@ -11280,6 +11299,10 @@
   "utilitiesPaymentEmptyInline": "No manual payments yet.",
   "@utilitiesPaymentEmptyInline": {
     "description": "Empty state inside the payments section on the detail screen"
+  },
+  "utilitiesPaymentLogExpenseTooltip": "Log as expense",
+  "@utilitiesPaymentLogExpenseTooltip": {
+    "description": "Tooltip for the action that opens expense create prefilled with this payment"
   },
   "utilitiesPaymentSectionTitle": "Manual payments",
   "@utilitiesPaymentSectionTitle": {

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/routing/app_router.dart';
+import '../../../../core/routing/generated/manifest.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
@@ -118,7 +119,18 @@ class ItemDetailSections extends ConsumerWidget {
                 spacing: HoomiSpacing.xs,
                 runSpacing: HoomiSpacing.xs,
                 children: path
-                    .map((entry) => Chip(label: Text(entry.name)))
+                    .map(
+                      (entry) => entry.id == item.id
+                          ? Chip(label: Text(entry.name))
+                          : ActionChip(
+                              label: Text(entry.name),
+                              onPressed: () => context.push(
+                                entry.type == ItemPathEntryType.location
+                                    ? Routes.locationDetail_(id: entry.id)
+                                    : Routes.itemsDetail_(id: entry.id),
+                              ),
+                            ),
+                    )
                     .toList(growable: false),
               ),
             ],

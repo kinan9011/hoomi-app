@@ -9,6 +9,7 @@ import 'package:hoomi_app/features/maintenance/data/cached_maintenance_repositor
 import 'package:hoomi_app/features/maintenance/data/maintenance_repository.dart';
 import 'package:hoomi_app/features/subscription_tracker/data/subscription_tracker_repository.dart';
 import 'package:hoomi_app/features/subscription_tracker/models/subscription_tracker_models.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_planning_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockMaintenanceRepository extends Mock
@@ -16,6 +17,9 @@ class _MockMaintenanceRepository extends Mock
 
 class _MockSubscriptionTrackerRepository extends Mock
     implements SubscriptionTrackerRepository {}
+
+class _MockWardrobePlanningRepository extends Mock
+    implements WardrobePlanningRepository {}
 
 class _FakeOnlineStatus implements OnlineStatusSnapshot {
   @override
@@ -150,6 +154,7 @@ void main() {
         inner: _StubCalendarInner(),
         maintenance: maintenanceRepo,
         subscriptionTracker: subscriptionInner,
+        wardrobePlanning: _MockWardrobePlanningRepository(),
         activeGroupId: () => 1,
         onlineStatus: _FakeOnlineStatus(),
       );
@@ -157,6 +162,7 @@ void main() {
       // ── Step 2: initial calendar view for July 2026 ──
       final initialView = await calendarRepo.fetchMonthEvents(
         DateTime.utc(2026, 7, 15),
+        usableModules: const {'maintenance', 'subscriptionTracker'},
       );
       expect(
         initialView.keys,
@@ -187,6 +193,7 @@ void main() {
       // decorator's fetch path which is cache-aware.
       final postSyncView = await calendarRepo.fetchMonthEvents(
         DateTime.utc(2026, 7, 15),
+        usableModules: const {'maintenance', 'subscriptionTracker'},
       );
 
       // ── Step 6: assertions ──

@@ -17,6 +17,8 @@ import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../locations/data/locations_repository.dart';
+import '../../../locations/models/location_models.dart';
 import '../../controllers/wardrobe_item_detail_controller.dart';
 import '../../controllers/wardrobe_items_controller.dart';
 import '../../controllers/wardrobe_lifecycle_controller.dart';
@@ -34,6 +36,20 @@ import 'widgets/wardrobe_photo_section.dart';
 import 'widgets/wardrobe_section_card.dart';
 import 'widgets/wardrobe_status_timeline_section.dart';
 import 'widgets/wardrobe_wear_section.dart';
+
+/// Resolves a host location's name for the Wave 4 wardrobe → location link.
+/// Returns null (never throws) when the location can't be resolved, so the
+/// UI falls back to the raw id rather than breaking the section.
+final _wardrobeHostLocationProvider = FutureProvider.autoDispose
+    .family<LocationSummary?, String>((ref, locationId) async {
+      try {
+        return await ref
+            .read(locationsRepositoryProvider)
+            .getLocation(locationId);
+      } catch (_) {
+        return null;
+      }
+    });
 
 class WardrobeItemDetailScreen extends ConsumerWidget {
   const WardrobeItemDetailScreen({super.key, required this.itemId});
@@ -278,15 +294,9 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: HoomiSpacing.md),
-              WardrobeResaleSection(
-                itemId: itemId,
-                isOwner: canManage,
-              ),
+              WardrobeResaleSection(itemId: itemId, isOwner: canManage),
               const SizedBox(height: HoomiSpacing.md),
-              WardrobeDedupSection(
-                itemId: itemId,
-                isOwner: canManage,
-              ),
+              WardrobeDedupSection(itemId: itemId, isOwner: canManage),
               const SizedBox(height: HoomiSpacing.xl),
             ],
           ),
@@ -543,7 +553,7 @@ class _PurchaseSection extends StatelessWidget {
   }
 }
 
-class _LocationSection extends StatelessWidget {
+class _LocationSection extends ConsumerWidget {
   const _LocationSection({
     required this.location,
     required this.canManage,
@@ -555,12 +565,18 @@ class _LocationSection extends StatelessWidget {
   final VoidCallback onMove;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final location = this.location;
     final placed = location?.placed ?? false;
+    final isPseudo =
+        location?.pseudoLocation != null && location?.pseudoLocation != 'none';
+    final hostLocationId = (!isPseudo) ? location?.locationId : null;
+    final hostLocation = hostLocationId == null
+        ? null
+        : ref.watch(_wardrobeHostLocationProvider(hostLocationId));
 
     return Row(
       children: [
@@ -575,22 +591,37 @@ class _LocationSection extends StatelessWidget {
                     color: colors.inkSoft,
                   ),
                 )
-              else ...[
+              else if (isPseudo)
                 Text(
-                  location!.pseudoLocation != null &&
-                          location.pseudoLocation != 'none'
-                      ? formatWardrobeEnumValue(location.pseudoLocation!)
-                      : (location.locationId ?? ''),
+                  formatWardrobeEnumValue(location!.pseudoLocation!),
                   style: theme.textTheme.bodyMedium,
-                ),
-                if (location.note != null && location.note!.isNotEmpty)
-                  Text(
-                    location.note!,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colors.inkSoft,
+                )
+              else
+                InkWell(
+                  onTap: hostLocation?.valueOrNull == null
+                      ? null
+                      : () => context.push(
+                          Routes.locationDetail_(id: hostLocationId!),
+                        ),
+                  child: Text(
+                    hostLocation?.valueOrNull?.name ?? hostLocationId ?? '',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: hostLocation?.valueOrNull != null
+                          ? colors.accentDeep
+                          : null,
+                      decoration: hostLocation?.valueOrNull != null
+                          ? TextDecoration.underline
+                          : null,
                     ),
                   ),
-              ],
+                ),
+              if (placed && location!.note != null && location.note!.isNotEmpty)
+                Text(
+                  location.note!,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.inkSoft,
+                  ),
+                ),
             ],
           ),
         ),

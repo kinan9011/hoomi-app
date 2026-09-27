@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
+import 'core/notifications/notification_service.dart';
 import 'core/offline/client_id_generator.dart';
 import 'core/offline/pending_sync_exception.dart';
 import 'features/payments/data/payment_repository.dart';
@@ -36,10 +37,20 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
   void initState() {
     super.initState();
     _paymentRepository = ref.read(paymentRepositoryProvider);
+    NotificationService.instance.onNotificationTap = _handleNotificationRoute;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializePayments();
       _initializeDeepLinks();
+      final pending = NotificationService.instance.consumePendingRoute();
+      if (pending != null) _handleNotificationRoute(pending);
     });
+  }
+
+  /// Wave 4: routes a tapped notification (local — pantry expiry, wardrobe
+  /// lending due; or FCM) to its target screen.
+  void _handleNotificationRoute(String route) {
+    if (!mounted) return;
+    ref.read(goRouterProvider).push(route);
   }
 
   Future<void> _initializePayments() async {
@@ -153,6 +164,12 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
   void dispose() {
     _deepLinkSub?.cancel();
     _paymentRepository.dispose();
+    if (identical(
+      NotificationService.instance.onNotificationTap,
+      _handleNotificationRoute,
+    )) {
+      NotificationService.instance.onNotificationTap = null;
+    }
     super.dispose();
   }
 

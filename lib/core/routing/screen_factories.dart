@@ -361,6 +361,9 @@ final Map<String, ScreenFactory> screenFactories = {
   'expensesTransactionsList': (c, s) => const ExpensesTransactionsAllScreen(),
   'expensesTransactionCreate': (c, s) => ExpensesTransactionFormScreen(
     accountId: s.uri.queryParameters['accountId'],
+    initialAmount: double.tryParse(s.uri.queryParameters['amount'] ?? ''),
+    initialComment: s.uri.queryParameters['comment'],
+    initialDate: DateTime.tryParse(s.uri.queryParameters['date'] ?? ''),
   ),
   'expensesTransactionDetail': (c, s) =>
       ExpensesTransactionDetailScreen(transactionId: s.pathParameters['txId']!),

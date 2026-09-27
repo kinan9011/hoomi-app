@@ -51,6 +51,7 @@ void main() {
       when(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer(
@@ -59,7 +60,7 @@ void main() {
         },
       );
 
-      await controller.loadMonth(month);
+      await controller.loadMonth(month, usableModules: const {'maintenance'});
 
       expect(controller.state.status, CalendarLoadStatus.loaded);
       expect(controller.state.eventsByDay[day], [entry]);
@@ -75,6 +76,7 @@ void main() {
       when(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer(
@@ -83,13 +85,17 @@ void main() {
         },
       );
 
-      await controller.loadMonth(month);
-      await controller.loadMonth(month); // second call — should be skipped
+      await controller.loadMonth(month, usableModules: const {'maintenance'});
+      await controller.loadMonth(
+        month,
+        usableModules: const {'maintenance'},
+      ); // second call — should be skipped
 
       // fetchMonthEvents should only be called once
       verify(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).called(1);
@@ -112,6 +118,7 @@ void main() {
       when(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer((invocation) async {
@@ -125,8 +132,8 @@ void main() {
         };
       });
 
-      await controller.loadMonth(may);
-      await controller.loadMonth(june);
+      await controller.loadMonth(may, usableModules: const {'maintenance'});
+      await controller.loadMonth(june, usableModules: const {'maintenance'});
 
       expect(controller.state.eventsByDay[mayDay], [entryMay]);
       expect(controller.state.eventsByDay[juneDay], [entryJune]);
@@ -139,11 +146,12 @@ void main() {
       when(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenThrow(Exception('network error'));
 
-      await controller.loadMonth(month);
+      await controller.loadMonth(month, usableModules: const {'maintenance'});
 
       expect(controller.state.status, CalendarLoadStatus.failure);
       expect(controller.state.error, isNotNull);
@@ -159,6 +167,7 @@ void main() {
       when(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer(
@@ -167,7 +176,7 @@ void main() {
         },
       );
 
-      await controller.loadMonth(month);
+      await controller.loadMonth(month, usableModules: const {'maintenance'});
 
       // eventsForDay should normalize local DateTime to UTC key
       final result = controller.state.eventsForDay(DateTime(2026, 5, 14));

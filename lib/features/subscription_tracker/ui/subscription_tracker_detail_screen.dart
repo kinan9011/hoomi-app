@@ -20,6 +20,9 @@ import 'widgets/pause_subscription_sheet.dart';
 import 'widgets/insights_widgets.dart';
 import 'widgets/subscription_tracker_sheets.dart';
 import '../../../core/auth/is_owner_provider.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
+import '../../expenses/data/expense_quick_log.dart';
 
 // ─── Status enum (local) ──────────────────────────────────────────────────────
 
@@ -609,6 +612,16 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
+          if (ref
+              .watch(usableModulesProvider)
+              .contains(HoomiModule.expenses.id))
+            IconButton(
+              icon: const Icon(Icons.receipt_long_outlined),
+              tooltip: l10n.subTrackerLogExpenseTooltip,
+              onPressed: () => context.push(
+                expenseCreateUri(amount: sub.amount, comment: sub.name),
+              ),
+            ),
           IconButton(
             icon: const Icon(Icons.edit_rounded),
             tooltip: l10n.subTrackerEditTooltip,

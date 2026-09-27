@@ -4804,6 +4804,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get globalSearchRecent => 'Recent';
 
   @override
+  String get globalSearchScreensSection => 'Screens';
+
+  @override
   String get globalSearchTooltip => 'Search';
 
   @override
@@ -6857,6 +6860,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orContinueWith => 'Or continue with';
+
+  @override
+  String get pantryAddToShoppingListAction => 'Zur Liste hinzufügen';
+
+  @override
+  String get pantryAddToShoppingListSuccess => 'Zur Einkaufsliste hinzugefügt';
+
+  @override
+  String get pantryAddToShoppingListTitle =>
+      'Zu einer Einkaufsliste hinzufügen';
 
   @override
   String get pantryBatchDeleteAction => 'Löschen';
@@ -10118,6 +10131,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickCreateLocation => 'Neuer Standort';
 
   @override
+  String get quickCreateMeterReading => 'Neuer Zählerstand';
+
+  @override
   String get quickCreatePantryFood => 'Neues Vorratslebensmittel';
 
   @override
@@ -10130,10 +10146,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickCreateShoppingList => 'Neue Einkaufsliste';
 
   @override
+  String get quickCreateSpool => 'Neue Spule';
+
+  @override
+  String get quickCreateSubscription => 'Neues Abonnement';
+
+  @override
   String get quickCreateTag => 'Neuer Tag';
 
   @override
   String get quickCreateTitle => 'Create New';
+
+  @override
+  String get quickCreateTransaction => 'Neue Transaktion';
+
+  @override
+  String get quickCreateWardrobeItem => 'Neues Kleidungsstück';
 
   @override
   String get recipeAddToListAction => 'Zur Liste hinzufügen';
@@ -13075,6 +13103,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingLoadingTrip => 'Einkauf wird geladen…';
 
   @override
+  String get shoppingLogExpenseAction => 'Als Ausgabe erfassen';
+
+  @override
   String shoppingMappedCategoriesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -14464,6 +14495,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subTrackerLoadingSubscriptions => 'Loading subscriptions...';
+
+  @override
+  String get subTrackerLogExpenseTooltip => 'Als Ausgabe erfassen';
 
   @override
   String get subTrackerModule => 'Abonnementverwaltung';
@@ -16360,6 +16394,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get utilitiesMeterNumberLabel => 'Meter number';
 
   @override
+  String get utilitiesMeterPickerEmpty => 'No meters yet — add one first.';
+
+  @override
+  String get utilitiesMeterPickerTitle => 'Select a meter';
+
+  @override
   String get utilitiesMeterSavedSuccess => 'Meter saved';
 
   @override
@@ -16414,6 +16454,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesPaymentEmptyInline => 'No manual payments yet.';
+
+  @override
+  String get utilitiesPaymentLogExpenseTooltip => 'Log as expense';
 
   @override
   String get utilitiesPaymentSectionTitle => 'Manual payments';

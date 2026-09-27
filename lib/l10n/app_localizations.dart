@@ -8895,6 +8895,12 @@ abstract class AppLocalizations {
   /// **'Recent'**
   String get globalSearchRecent;
 
+  /// No description provided for @globalSearchScreensSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Screens'**
+  String get globalSearchScreensSection;
+
   /// No description provided for @globalSearchTooltip.
   ///
   /// In en, this message translates to:
@@ -12482,6 +12488,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Or continue with'**
   String get orContinueWith;
+
+  /// No description provided for @pantryAddToShoppingListAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to list'**
+  String get pantryAddToShoppingListAction;
+
+  /// No description provided for @pantryAddToShoppingListSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to shopping list'**
+  String get pantryAddToShoppingListSuccess;
+
+  /// No description provided for @pantryAddToShoppingListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to a shopping list'**
+  String get pantryAddToShoppingListTitle;
 
   /// No description provided for @pantryBatchDeleteAction.
   ///
@@ -18221,6 +18245,12 @@ abstract class AppLocalizations {
   /// **'New Location'**
   String get quickCreateLocation;
 
+  /// No description provided for @quickCreateMeterReading.
+  ///
+  /// In en, this message translates to:
+  /// **'New Meter Reading'**
+  String get quickCreateMeterReading;
+
   /// No description provided for @quickCreatePantryFood.
   ///
   /// In en, this message translates to:
@@ -18245,6 +18275,18 @@ abstract class AppLocalizations {
   /// **'New Shopping List'**
   String get quickCreateShoppingList;
 
+  /// No description provided for @quickCreateSpool.
+  ///
+  /// In en, this message translates to:
+  /// **'New Spool'**
+  String get quickCreateSpool;
+
+  /// No description provided for @quickCreateSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'New Subscription'**
+  String get quickCreateSubscription;
+
   /// No description provided for @quickCreateTag.
   ///
   /// In en, this message translates to:
@@ -18256,6 +18298,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create New'**
   String get quickCreateTitle;
+
+  /// No description provided for @quickCreateTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'New Transaction'**
+  String get quickCreateTransaction;
+
+  /// No description provided for @quickCreateWardrobeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'New Wardrobe Item'**
+  String get quickCreateWardrobeItem;
 
   /// No description provided for @recipeAddToListAction.
   ///
@@ -23272,6 +23326,12 @@ abstract class AppLocalizations {
   /// **'Loading trip…'**
   String get shoppingLoadingTrip;
 
+  /// No description provided for @shoppingLogExpenseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Log as expense'**
+  String get shoppingLogExpenseAction;
+
   /// No description provided for @shoppingMappedCategoriesCount.
   ///
   /// In en, this message translates to:
@@ -25623,6 +25683,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading subscriptions...'**
   String get subTrackerLoadingSubscriptions;
+
+  /// No description provided for @subTrackerLogExpenseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Log as expense'**
+  String get subTrackerLogExpenseTooltip;
 
   /// No description provided for @subTrackerModule.
   ///
@@ -29020,6 +29086,18 @@ abstract class AppLocalizations {
   /// **'Meter number'**
   String get utilitiesMeterNumberLabel;
 
+  /// Empty state in the quick-create meter picker sheet
+  ///
+  /// In en, this message translates to:
+  /// **'No meters yet — add one first.'**
+  String get utilitiesMeterPickerEmpty;
+
+  /// Title of the quick-create meter picker sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Select a meter'**
+  String get utilitiesMeterPickerTitle;
+
   /// Snackbar after a meter is created
   ///
   /// In en, this message translates to:
@@ -29127,6 +29205,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No manual payments yet.'**
   String get utilitiesPaymentEmptyInline;
+
+  /// Tooltip for the action that opens expense create prefilled with this payment
+  ///
+  /// In en, this message translates to:
+  /// **'Log as expense'**
+  String get utilitiesPaymentLogExpenseTooltip;
 
   /// Section header for manual payments list on the detail screen
   ///

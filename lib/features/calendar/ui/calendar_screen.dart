@@ -11,6 +11,9 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/routing/generated/manifest.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
 import '../data/calendar_controller.dart';
 import '../models/calendar_event.dart';
 import 'widgets/calendar_event_card.dart';
@@ -34,7 +37,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     _selectedDay = DateTime.now();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
-        ref.read(calendarControllerProvider.notifier).loadMonth(_focusedDay);
+        ref
+            .read(calendarControllerProvider.notifier)
+            .loadMonth(
+              _focusedDay,
+              usableModules: ref.read(usableModulesProvider),
+            );
       }
     });
   }
@@ -42,6 +50,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final calState = ref.watch(calendarControllerProvider);
+    final usableModules = ref.watch(usableModulesProvider);
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
 
@@ -79,19 +88,24 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   vertical: HoomiSpacing.sm,
                 ),
                 child: SegmentedButton<CalendarFilter>(
-                  segments: const [
-                    ButtonSegment(
+                  segments: [
+                    const ButtonSegment(
                       value: CalendarFilter.all,
                       label: Text('All'),
                     ),
-                    ButtonSegment(
+                    const ButtonSegment(
                       value: CalendarFilter.maintenance,
                       label: Text('Maintenance'),
                     ),
-                    ButtonSegment(
+                    const ButtonSegment(
                       value: CalendarFilter.subscriptions,
                       label: Text('Subscriptions'),
                     ),
+                    if (usableModules.contains(HoomiModule.wardrobe.id))
+                      const ButtonSegment(
+                        value: CalendarFilter.wardrobe,
+                        label: Text('Wardrobe'),
+                      ),
                   ],
                   selected: {calState.filter},
                   onSelectionChanged: (set) {
@@ -121,7 +135,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   retryLabel: AppLocalizations.of(context)!.calendarRetry,
                   onRetry: () => ref
                       .read(calendarControllerProvider.notifier)
-                      .loadMonth(_focusedDay),
+                      .loadMonth(_focusedDay, usableModules: usableModules),
                 ),
               )
             else if (_isListMode) ...[
@@ -244,7 +258,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     setState(() {
       _focusedDay = focusedDay;
     });
-    ref.read(calendarControllerProvider.notifier).loadMonth(focusedDay);
+    ref
+        .read(calendarControllerProvider.notifier)
+        .loadMonth(focusedDay, usableModules: ref.read(usableModulesProvider));
   }
 
   List<CalendarEvent> _eventLoader(DateTime day) {
@@ -263,6 +279,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     bool hasScheduled = false;
     bool hasCompleted = false;
     bool hasSubscription = false;
+    bool hasWardrobe = false;
 
     for (final e in events) {
       if (e is CalendarEventMaintenance) {
@@ -273,6 +290,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         }
       } else if (e is CalendarEventSubscription) {
         hasSubscription = true;
+      } else if (e is CalendarEventWardrobePlan) {
+        hasWardrobe = true;
       }
     }
 
@@ -280,6 +299,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     if (hasScheduled) dots.add(_dot(colors.accent));
     if (hasCompleted) dots.add(_dot(colors.success));
     if (hasSubscription) dots.add(_dot(colors.primary));
+    if (hasWardrobe) dots.add(_dot(colors.accentDeep));
 
     if (dots.isEmpty) return null;
 
@@ -357,9 +377,15 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               event: event,
               onTap: () {
                 if (event is CalendarEventMaintenance) {
-                  context.go('/items/${event.entry.itemId}');
+                  context.go(Routes.itemsDetail_(id: event.entry.itemId));
                 } else if (event is CalendarEventSubscription) {
-                  context.go('/subscriptions/${event.subscription.id}');
+                  context.go(
+                    Routes.subscriptionTrackerDetail_(
+                      id: event.subscription.id,
+                    ),
+                  );
+                } else if (event is CalendarEventWardrobePlan) {
+                  context.go(Routes.wardrobeToday_);
                 }
               },
             ),
@@ -419,9 +445,15 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               event: event,
               onTap: () {
                 if (event is CalendarEventMaintenance) {
-                  context.go('/items/${event.entry.itemId}');
+                  context.go(Routes.itemsDetail_(id: event.entry.itemId));
                 } else if (event is CalendarEventSubscription) {
-                  context.go('/subscriptions/${event.subscription.id}');
+                  context.go(
+                    Routes.subscriptionTrackerDetail_(
+                      id: event.subscription.id,
+                    ),
+                  );
+                } else if (event is CalendarEventWardrobePlan) {
+                  context.go(Routes.wardrobeToday_);
                 }
               },
             ),

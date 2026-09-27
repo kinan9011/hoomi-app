@@ -237,14 +237,14 @@ class _DestinationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final label = _drawerLabel(spec.id, l10n);
+    final label = drawerLabel(spec.id, l10n);
 
     final tile = ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      leading: Icon(_drawerIcon(spec.id)),
+      leading: Icon(drawerIcon(spec.id)),
       title: Text(
         label,
         style: TextStyle(
@@ -287,7 +287,7 @@ class _ExpandableGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final label = _drawerLabel(node.spec.id, l10n);
+    final label = drawerLabel(node.spec.id, l10n);
     final parentSelected = node.isSelected;
 
     final children = <Widget>[
@@ -330,7 +330,7 @@ class _ExpandableGroup extends StatelessWidget {
           ),
         ),
         leading: Icon(
-          _drawerIcon(node.spec.id),
+          drawerIcon(node.spec.id),
           color: parentSelected
               ? theme.colorScheme.primary
               : theme.colorScheme.onSurface,
@@ -380,7 +380,7 @@ class _FooterTile extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      leading: Icon(_drawerIcon(spec.id)),
+      leading: Icon(drawerIcon(spec.id)),
       title: Text(
         label,
         style: TextStyle(
@@ -397,7 +397,9 @@ class _FooterTile extends StatelessWidget {
   }
 }
 
-IconData _drawerIcon(String id) {
+/// Public (Wave 4): reused by global search's "Screens" section to render
+/// each `drawerEntries()` result the same way the drawer does.
+IconData drawerIcon(String id) {
   switch (id) {
     case 'dashboard':
       return Icons.dashboard_outlined;
@@ -478,7 +480,8 @@ IconData _drawerIcon(String id) {
   }
 }
 
-String _drawerLabel(String id, AppLocalizations l10n) {
+/// Public (Wave 4): see [drawerIcon].
+String drawerLabel(String id, AppLocalizations l10n) {
   switch (id) {
     case 'dashboard':
       return l10n.dashboardTitle;

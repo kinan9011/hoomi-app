@@ -7,9 +7,17 @@ import '../../models/shopping_models.dart';
 import 'shopping_ui_helpers.dart';
 
 class ShoppingCompletionSummary extends StatelessWidget {
-  const ShoppingCompletionSummary({super.key, required this.list});
+  const ShoppingCompletionSummary({
+    super.key,
+    required this.list,
+    this.onLogExpense,
+  });
 
   final ShoppingListOut list;
+
+  /// Wave 4 cross-module link: opens expense create prefilled with the
+  /// list's actual total. Null when the expenses module isn't usable.
+  final VoidCallback? onLogExpense;
 
   @override
   Widget build(BuildContext context) {
@@ -31,11 +39,7 @@ class ShoppingCompletionSummary extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Icon(
-                  Icons.task_alt,
-                  size: 48,
-                  color: colors.success,
-                ),
+                Icon(Icons.task_alt, size: 48, color: colors.success),
                 const SizedBox(height: HoomiSpacing.md),
                 Text(
                   l10n.shoppingCompletionTitle,
@@ -82,11 +86,9 @@ class ShoppingCompletionSummary extends StatelessWidget {
                         value: budgetProgress,
                         minHeight: 8,
                         backgroundColor:
-                        theme.colorScheme.surfaceContainerHighest,
+                            theme.colorScheme.surfaceContainerHighest,
                         valueColor: AlwaysStoppedAnimation<Color>(
-                          rawBudgetRatio > 1
-                              ? colors.danger
-                              : colors.success,
+                          rawBudgetRatio > 1 ? colors.danger : colors.success,
                         ),
                       ),
                     ),
@@ -95,6 +97,14 @@ class ShoppingCompletionSummary extends StatelessWidget {
                   _SummaryRow(
                     label: l10n.shoppingBudgetLabel,
                     value: formatShoppingMinorAmount(context, list.budget),
+                  ),
+                ],
+                if (onLogExpense != null && list.actualTotal > 0) ...[
+                  const SizedBox(height: HoomiSpacing.md),
+                  OutlinedButton.icon(
+                    onPressed: onLogExpense,
+                    icon: const Icon(Icons.receipt_long_outlined),
+                    label: Text(l10n.shoppingLogExpenseAction),
                   ),
                 ],
                 const SizedBox(height: HoomiSpacing.lg),
@@ -138,10 +148,11 @@ class _SummaryRow extends StatelessWidget {
         const SizedBox(width: HoomiSpacing.md),
         Text(
           value,
-          style: (emphasized
-              ? theme.textTheme.titleMedium
-              : theme.textTheme.bodyLarge)
-              ?.copyWith(fontWeight: FontWeight.w700),
+          style:
+              (emphasized
+                      ? theme.textTheme.titleMedium
+                      : theme.textTheme.bodyLarge)
+                  ?.copyWith(fontWeight: FontWeight.w700),
         ),
       ],
     );

@@ -9,7 +9,7 @@ import 'calendar_repository.dart';
 
 enum CalendarLoadStatus { initial, loading, loaded, failure }
 
-enum CalendarFilter { all, maintenance, subscriptions }
+enum CalendarFilter { all, maintenance, subscriptions, wardrobe }
 
 class CalendarState {
   const CalendarState({
@@ -61,8 +61,18 @@ class CalendarState {
     final key = DateTime.utc(day.year, day.month, day.day);
     final events = eventsByDay[key] ?? const [];
     return events.where((e) {
-      if (filter == CalendarFilter.maintenance && e is! CalendarEventMaintenance) return false;
-      if (filter == CalendarFilter.subscriptions && e is! CalendarEventSubscription) return false;
+      if (filter == CalendarFilter.maintenance &&
+          e is! CalendarEventMaintenance) {
+        return false;
+      }
+      if (filter == CalendarFilter.subscriptions &&
+          e is! CalendarEventSubscription) {
+        return false;
+      }
+      if (filter == CalendarFilter.wardrobe &&
+          e is! CalendarEventWardrobePlan) {
+        return false;
+      }
       return true;
     }).toList();
   }
@@ -101,10 +111,17 @@ class CalendarController extends StateNotifier<CalendarState> {
 
   /// Load events for [month]. Skips fetch if month is already cached.
   ///
+  /// [usableModules] restricts which sources are fetched (Wave 4: a disabled
+  /// or premium-locked module must not fire a request) — see
+  /// `usableModulesProvider`.
+  ///
   /// On success: merges new events into [CalendarState.eventsByDay] and adds
   /// the month key to [CalendarState.loadedMonths].
   /// On failure: sets status to [CalendarLoadStatus.failure] with the error.
-  Future<void> loadMonth(DateTime month) async {
+  Future<void> loadMonth(
+    DateTime month, {
+    required Set<String> usableModules,
+  }) async {
     final key = DateTime.utc(month.year, month.month);
 
     // Cache hit — skip fetch entirely.
@@ -118,13 +135,13 @@ class CalendarController extends StateNotifier<CalendarState> {
     try {
       final newEvents = await _repository.fetchMonthEvents(
         month,
+        usableModules: usableModules,
         cancelToken: _cancelToken,
       );
 
       // Merge new events into existing eventsByDay map.
-      final merged = Map<DateTime, List<CalendarEvent>>.from(
-        state.eventsByDay,
-      )..addAll(newEvents);
+      final merged = Map<DateTime, List<CalendarEvent>>.from(state.eventsByDay)
+        ..addAll(newEvents);
 
       state = state.copyWith(
         status: CalendarLoadStatus.loaded,
