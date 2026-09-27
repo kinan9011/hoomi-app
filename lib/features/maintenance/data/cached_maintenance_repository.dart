@@ -106,11 +106,7 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
     }
   }
 
-  Future<void> _writeList(
-    int groupId,
-    String key,
-    MaintenancePage page,
-  ) async {
+  Future<void> _writeList(int groupId, String key, MaintenancePage page) async {
     await db
         .into(db.cachedEntities)
         .insertOnConflictUpdate(
@@ -130,10 +126,7 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
     }
   }
 
-  Future<void> _writeEntry(
-    int groupId,
-    MaintenanceEntrySummary entry,
-  ) async {
+  Future<void> _writeEntry(int groupId, MaintenanceEntrySummary entry) async {
     await db
         .into(db.cachedEntities)
         .insertOnConflictUpdate(
@@ -184,8 +177,9 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
     final groupId = _groupId();
     if (groupId == null) return;
 
-    final match = RegExp(r'^maintenance:list:(\d+):status=(\w+):page=(\d+):size=(\d+)$')
-        .firstMatch(key);
+    final match = RegExp(
+      r'^maintenance:list:(\d+):status=(\w+):page=(\d+):size=(\d+)$',
+    ).firstMatch(key);
     if (match != null) {
       final status = match.group(2)!;
       final page = int.parse(match.group(3)!);
@@ -270,11 +264,7 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
     final now = _clock();
 
     if (outbox == null) {
-      return _inner.markComplete(
-        entryId,
-        name: name,
-        cancelToken: cancelToken,
-      );
+      return _inner.markComplete(entryId, name: name, cancelToken: cancelToken);
     }
 
     // Optimistic update of the cache: copy the existing entry, set
@@ -294,11 +284,7 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
       entityType: _entityType,
       entityId: entryId,
       operation: OutboxOperation.update,
-      payload: {
-        'id': entryId,
-        'kind': 'markComplete',
-        'name': name,
-      },
+      payload: {'id': entryId, 'kind': 'markComplete', 'name': name},
     );
     _pendingSyncRegistry?.markPending(entryId);
     _fireLocalMutation(groupId, OutboxOperation.update, entryId);

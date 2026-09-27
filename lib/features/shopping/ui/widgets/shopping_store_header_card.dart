@@ -164,9 +164,7 @@ class _StoreHeaderDetails extends StatelessWidget {
           const SizedBox(height: HoomiSpacing.md),
           Text(
             store.description,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: colors.inkMuted,
-            ),
+            style: theme.textTheme.bodyLarge?.copyWith(color: colors.inkMuted),
           ),
         ],
       ],

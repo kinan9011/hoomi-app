@@ -50,10 +50,7 @@ class _Repo implements PrintingRepository {
 
 class _FakeManufacturersController extends PrintingManufacturersController {
   _FakeManufacturersController({required this.refreshCount})
-    : super(
-        repository: _Repo(),
-        cancelToken: CancelToken(),
-      ) {
+    : super(repository: _Repo(), cancelToken: CancelToken()) {
     state = state.copyWith(
       status: PrintingManufacturersStatus.loaded,
       manufacturers: const [],
@@ -128,8 +125,9 @@ void main() {
     expect(find.widgetWithText(TextField, '1.75'), findsOneWidget);
   });
 
-  testWidgets('submit sends explicit catalog values, not empty overrides',
-      (tester) async {
+  testWidgets('submit sends explicit catalog values, not empty overrides', (
+    tester,
+  ) async {
     final repo = _Repo();
     await tester.pumpWidget(_app(repo));
     await tester.ensureVisible(find.text('Import filament').last);
@@ -144,8 +142,7 @@ void main() {
     expect(req.colors, isEmpty);
   });
 
-  testWidgets(
-      'submit sends externalId (SKU) to the import endpoint, not the '
+  testWidgets('submit sends externalId (SKU) to the import endpoint, not the '
       'catalog row id (UUID)', (tester) async {
     final item = const ExternalFilament(
       id: '9b2f7b8b-e5b9-4632-9219-35236b248cb7', // catalog DB UUID
@@ -156,23 +153,24 @@ void main() {
       diameter: 1.75,
     );
     final repo = _Repo();
-    await tester.pumpWidget(ProviderScope(
-      overrides: [printingRepositoryProvider.overrideWithValue(repo)],
-      child: MaterialApp(
-        theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(body: PrintingCatalogImportSheet(item: item)),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [printingRepositoryProvider.overrideWithValue(repo)],
+        child: MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: PrintingCatalogImportSheet(item: item)),
+        ),
       ),
-    ));
+    );
     await tester.ensureVisible(find.text('Import filament').last);
     await tester.tap(find.text('Import filament').last);
     await tester.pump();
     expect(repo.lastId, '3dxtech_asa_3dxmaxblack_1000_175_p');
   });
 
-  testWidgets(
-      'shows conflict view on 409 with existing, Open existing pops '
+  testWidgets('shows conflict view on 409 with existing, Open existing pops '
       'with the existing filament', (tester) async {
     tester.view.physicalSize = const Size(1080, 1800);
     tester.view.devicePixelRatio = 1.0;
@@ -229,56 +227,57 @@ void main() {
   });
 
   testWidgets(
-      'Import as new disambiguates name by differing diameter and clears '
-      'the conflict so the user can resubmit', (tester) async {
-    tester.view.physicalSize = const Size(1080, 1800);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+    'Import as new disambiguates name by differing diameter and clears '
+    'the conflict so the user can resubmit',
+    (tester) async {
+      tester.view.physicalSize = const Size(1080, 1800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-    final repo = _Repo()
-      ..error = FilamentNameConflictException(
-        message: 'printing: filament name already exists in group',
-        externalId: 'ext-1',
-        candidate: const CatalogCandidate(
+      final repo = _Repo()
+        ..error = FilamentNameConflictException(
+          message: 'printing: filament name already exists in group',
           externalId: 'ext-1',
-          manufacturerExternalId: 'mfr',
-          manufacturerName: 'Maker',
-          name: 'PLA Pro',
-          material: 'PLA',
-          density: 1.24,
-          diameter: 1.75,
-          colorName: 'Red',
-          colors: ['#ff0000'],
-        ),
-        existing: FilamentOut(
-          id: 'existing-1',
-          name: 'PLA Pro',
-          material: 'PLA',
-          diameter: 2.85,
-        ),
+          candidate: const CatalogCandidate(
+            externalId: 'ext-1',
+            manufacturerExternalId: 'mfr',
+            manufacturerName: 'Maker',
+            name: 'PLA Pro',
+            material: 'PLA',
+            density: 1.24,
+            diameter: 1.75,
+            colorName: 'Red',
+            colors: ['#ff0000'],
+          ),
+          existing: FilamentOut(
+            id: 'existing-1',
+            name: 'PLA Pro',
+            material: 'PLA',
+            diameter: 2.85,
+          ),
+        );
+      await tester.pumpWidget(_app(repo));
+      await tester.ensureVisible(find.text('Import filament').last);
+      await tester.tap(find.text('Import filament').last);
+      await tester.pump();
+      repo.error = null;
+
+      expect(find.text('Open existing'), findsOneWidget);
+      await tester.ensureVisible(find.text('Import as new'));
+      await tester.tap(find.text('Import as new'));
+      await tester.pump();
+
+      // Conflict cleared, name field pre-filled with disambiguator.
+      expect(find.text('Open existing'), findsNothing);
+      expect(
+        find.widgetWithText(TextField, 'PLA Pro (1.75mm)'),
+        findsOneWidget,
       );
-    await tester.pumpWidget(_app(repo));
-    await tester.ensureVisible(find.text('Import filament').last);
-    await tester.tap(find.text('Import filament').last);
-    await tester.pump();
-    repo.error = null;
+    },
+  );
 
-    expect(find.text('Open existing'), findsOneWidget);
-    await tester.ensureVisible(find.text('Import as new'));
-    await tester.tap(find.text('Import as new'));
-    await tester.pump();
-
-    // Conflict cleared, name field pre-filled with disambiguator.
-    expect(find.text('Open existing'), findsNothing);
-    expect(
-      find.widgetWithText(TextField, 'PLA Pro (1.75mm)'),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets(
-      'successful import refreshes the manufacturers controller BEFORE '
+  testWidgets('successful import refreshes the manufacturers controller BEFORE '
       'popping the sheet, so the caller can open the edit dialog with an '
       'up-to-date manufacturer dropdown (regression)', (tester) async {
     final repo = _Repo();

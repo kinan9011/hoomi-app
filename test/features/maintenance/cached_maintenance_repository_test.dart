@@ -12,7 +12,8 @@ import 'package:hoomi_app/features/maintenance/data/cached_maintenance_repositor
 import 'package:hoomi_app/features/maintenance/data/maintenance_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockMaintenanceRepository extends Mock implements MaintenanceRepository {}
+class _MockMaintenanceRepository extends Mock
+    implements MaintenanceRepository {}
 
 void main() {
   late AppDatabase db;
@@ -66,33 +67,37 @@ void main() {
   group('fetchMaintenance', () {
     test('cache miss falls through to network and writes through', () async {
       final page = MaintenancePage(
-        items: [
-          entry(id: 'm1', scheduledDate: DateTime.utc(2026, 7, 15)),
-        ],
+        items: [entry(id: 'm1', scheduledDate: DateTime.utc(2026, 7, 15))],
         total: 1,
         page: 1,
         pageSize: 25,
       );
-      when(() => inner.fetchMaintenance(
-            status: any(named: 'status'),
-            page: any(named: 'page'),
-            pageSize: any(named: 'pageSize'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => page);
+      when(
+        () => inner.fetchMaintenance(
+          status: any(named: 'status'),
+          page: any(named: 'page'),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => page);
 
       final result = await repo.fetchMaintenance(status: 'scheduled');
       expect(result.items, hasLength(1));
       expect(result.items.first.id, 'm1');
-      verify(() => inner.fetchMaintenance(
-            status: 'scheduled',
-            page: 1,
-            pageSize: 25,
-            cancelToken: null,
-          )).called(1);
+      verify(
+        () => inner.fetchMaintenance(
+          status: 'scheduled',
+          page: 1,
+          pageSize: 25,
+          cancelToken: null,
+        ),
+      ).called(1);
 
       final cached = await db.select(db.cachedEntities).get();
-      expect(cached.where((r) => r.entityType == 'maintenance_list'),
-          hasLength(1));
+      expect(
+        cached.where((r) => r.entityType == 'maintenance_list'),
+        hasLength(1),
+      );
     });
 
     test('cache hit returns from cache without calling network', () async {
@@ -102,22 +107,26 @@ void main() {
         page: 1,
         pageSize: 25,
       );
-      when(() => inner.fetchMaintenance(
-            status: any(named: 'status'),
-            page: any(named: 'page'),
-            pageSize: any(named: 'pageSize'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => page);
+      when(
+        () => inner.fetchMaintenance(
+          status: any(named: 'status'),
+          page: any(named: 'page'),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => page);
 
       await repo.fetchMaintenance(status: 'scheduled');
       final result2 = await repo.fetchMaintenance(status: 'scheduled');
       expect(result2.items.first.id, 'm1');
-      verify(() => inner.fetchMaintenance(
-            status: 'scheduled',
-            page: 1,
-            pageSize: 25,
-            cancelToken: null,
-          )).called(1);
+      verify(
+        () => inner.fetchMaintenance(
+          status: 'scheduled',
+          page: 1,
+          pageSize: 25,
+          cancelToken: null,
+        ),
+      ).called(1);
     });
 
     test('group isolation: group 2 cannot see group 1 cache', () async {
@@ -127,12 +136,14 @@ void main() {
         page: 1,
         pageSize: 25,
       );
-      when(() => inner.fetchMaintenance(
-            status: any(named: 'status'),
-            page: any(named: 'page'),
-            pageSize: any(named: 'pageSize'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => page);
+      when(
+        () => inner.fetchMaintenance(
+          status: any(named: 'status'),
+          page: any(named: 'page'),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => page);
 
       await repo.fetchMaintenance(status: 'scheduled');
       groupId = 2;
@@ -142,57 +153,65 @@ void main() {
         page: 1,
         pageSize: 25,
       );
-      when(() => inner.fetchMaintenance(
-            status: any(named: 'status'),
-            page: any(named: 'page'),
-            pageSize: any(named: 'pageSize'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => page2);
+      when(
+        () => inner.fetchMaintenance(
+          status: any(named: 'status'),
+          page: any(named: 'page'),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => page2);
       final result = await repo.fetchMaintenance(status: 'scheduled');
       expect(result.items.first.id, 'm2');
     });
   });
 
   group('markComplete', () {
-    test('enqueues outbox row with operation=update, kind=markComplete', () async {
-      final updated = entry(
-        id: 'm1',
-        scheduledDate: DateTime.utc(2026, 7, 15),
-        completedDate: DateTime.utc(2026, 7, 25),
-      );
-      when(() => inner.markComplete(
+    test(
+      'enqueues outbox row with operation=update, kind=markComplete',
+      () async {
+        final updated = entry(
+          id: 'm1',
+          scheduledDate: DateTime.utc(2026, 7, 15),
+          completedDate: DateTime.utc(2026, 7, 25),
+        );
+        when(
+          () => inner.markComplete(
             any(),
             name: any(named: 'name'),
             cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => updated);
+          ),
+        ).thenAnswer((_) async => updated);
 
-      await repo.markComplete('m1', name: 'Test m1');
+        await repo.markComplete('m1', name: 'Test m1');
 
-      final outboxRows = await db.select(db.outboxEntries).get();
-      expect(outboxRows, hasLength(1));
-      expect(outboxRows.first.entityType, 'maintenance_entry');
-      expect(outboxRows.first.operation, 'update');
-      final payload = jsonDecode(outboxRows.first.payloadJson) as Map<String, dynamic>;
-      expect(payload['id'], 'm1');
-      expect(payload['kind'], 'markComplete');
-      expect(payload['name'], 'Test m1');
-    });
+        final outboxRows = await db.select(db.outboxEntries).get();
+        expect(outboxRows, hasLength(1));
+        expect(outboxRows.first.entityType, 'maintenance_entry');
+        expect(outboxRows.first.operation, 'update');
+        final payload =
+            jsonDecode(outboxRows.first.payloadJson) as Map<String, dynamic>;
+        expect(payload['id'], 'm1');
+        expect(payload['kind'], 'markComplete');
+        expect(payload['name'], 'Test m1');
+      },
+    );
 
     test('applies optimistic completedDate to existing cache entry', () async {
       final page = MaintenancePage(
-        items: [
-          entry(id: 'm1', scheduledDate: DateTime.utc(2026, 7, 15)),
-        ],
+        items: [entry(id: 'm1', scheduledDate: DateTime.utc(2026, 7, 15))],
         total: 1,
         page: 1,
         pageSize: 25,
       );
-      when(() => inner.fetchMaintenance(
-            status: any(named: 'status'),
-            page: any(named: 'page'),
-            pageSize: any(named: 'pageSize'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => page);
+      when(
+        () => inner.fetchMaintenance(
+          status: any(named: 'status'),
+          page: any(named: 'page'),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => page);
       await repo.fetchMaintenance(status: 'scheduled');
 
       final updated = entry(
@@ -200,33 +219,36 @@ void main() {
         scheduledDate: DateTime.utc(2026, 7, 15),
         completedDate: DateTime.utc(2026, 7, 25),
       );
-      when(() => inner.markComplete(
-            any(),
-            name: any(named: 'name'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => updated);
+      when(
+        () => inner.markComplete(
+          any(),
+          name: any(named: 'name'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => updated);
 
       await repo.markComplete('m1', name: 'Test m1');
 
-      final detailRows = await (db.select(db.cachedEntities)
-            ..where((t) => t.entityType.equals('maintenance_entry'))
-            ..where((t) => t.entityId.equals('m1')))
-          .get();
+      final detailRows =
+          await (db.select(db.cachedEntities)
+                ..where((t) => t.entityType.equals('maintenance_entry'))
+                ..where((t) => t.entityId.equals('m1')))
+              .get();
       expect(detailRows, hasLength(1));
-      final cached = jsonDecode(detailRows.first.payloadJson) as Map<String, dynamic>;
+      final cached =
+          jsonDecode(detailRows.first.payloadJson) as Map<String, dynamic>;
       expect(cached['completedDate'], isNotNull);
     });
 
     test('returns server response and marks outbox synced', () async {
-      final updated = entry(
-        id: 'm1',
-        completedDate: DateTime.utc(2026, 7, 25),
-      );
-      when(() => inner.markComplete(
-            any(),
-            name: any(named: 'name'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => updated);
+      final updated = entry(id: 'm1', completedDate: DateTime.utc(2026, 7, 25));
+      when(
+        () => inner.markComplete(
+          any(),
+          name: any(named: 'name'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => updated);
 
       final result = await repo.markComplete('m1', name: 'Test m1');
       expect(result.id, 'm1');
@@ -240,12 +262,14 @@ void main() {
 
   group('snoozeEntry', () {
     test('enqueues outbox row with kind=snooze and newScheduledDate', () async {
-      when(() => inner.snoozeEntry(
-            any(),
-            name: any(named: 'name'),
-            newScheduledDate: any(named: 'newScheduledDate'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((inv) async {
+      when(
+        () => inner.snoozeEntry(
+          any(),
+          name: any(named: 'name'),
+          newScheduledDate: any(named: 'newScheduledDate'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((inv) async {
         return entry(
           id: 'm1',
           scheduledDate: inv.namedArguments[#newScheduledDate] as DateTime,
@@ -260,44 +284,53 @@ void main() {
 
       final outboxRows = await db.select(db.outboxEntries).get();
       expect(outboxRows, hasLength(1));
-      final payload = jsonDecode(outboxRows.first.payloadJson) as Map<String, dynamic>;
+      final payload =
+          jsonDecode(outboxRows.first.payloadJson) as Map<String, dynamic>;
       expect(payload['kind'], 'snooze');
       expect(payload['newScheduledDate'], '2026-08-15T00:00:00.000Z');
     });
   });
 
   group('deleteEntry', () {
-    test('enqueues outbox row, deletes cache row, marks registry clear', () async {
-      final page = MaintenancePage(
-        items: [entry(id: 'm1')],
-        total: 1,
-        page: 1,
-        pageSize: 25,
-      );
-      when(() => inner.fetchMaintenance(
+    test(
+      'enqueues outbox row, deletes cache row, marks registry clear',
+      () async {
+        final page = MaintenancePage(
+          items: [entry(id: 'm1')],
+          total: 1,
+          page: 1,
+          pageSize: 25,
+        );
+        when(
+          () => inner.fetchMaintenance(
             status: any(named: 'status'),
             page: any(named: 'page'),
             pageSize: any(named: 'pageSize'),
             cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => page);
-      await repo.fetchMaintenance(status: 'scheduled');
-      registry.markPending('m1');
+          ),
+        ).thenAnswer((_) async => page);
+        await repo.fetchMaintenance(status: 'scheduled');
+        registry.markPending('m1');
 
-      when(() => inner.deleteEntry(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async {});
+        when(
+          () =>
+              inner.deleteEntry(any(), cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async {});
 
-      await repo.deleteEntry('m1');
+        await repo.deleteEntry('m1');
 
-      final outboxRows = await db.select(db.outboxEntries).get();
-      expect(outboxRows, hasLength(1));
-      expect(outboxRows.first.operation, 'delete');
+        final outboxRows = await db.select(db.outboxEntries).get();
+        expect(outboxRows, hasLength(1));
+        expect(outboxRows.first.operation, 'delete');
 
-      final detailRows = await (db.select(db.cachedEntities)
-            ..where((t) => t.entityType.equals('maintenance_entry'))
-            ..where((t) => t.entityId.equals('m1')))
-          .get();
-      expect(detailRows, isEmpty);
-    });
+        final detailRows =
+            await (db.select(db.cachedEntities)
+                  ..where((t) => t.entityType.equals('maintenance_entry'))
+                  ..where((t) => t.entityId.equals('m1')))
+                .get();
+        expect(detailRows, isEmpty);
+      },
+    );
   });
 
   group('invalidate', () {
@@ -311,19 +344,22 @@ void main() {
         page: 1,
         pageSize: 25,
       );
-      when(() => inner.fetchMaintenance(
-            status: any(named: 'status'),
-            page: any(named: 'page'),
-            pageSize: any(named: 'pageSize'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => page);
+      when(
+        () => inner.fetchMaintenance(
+          status: any(named: 'status'),
+          page: any(named: 'page'),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => page);
       await repo.fetchMaintenance(status: 'scheduled');
 
-      final before = await (db.select(db.cachedEntities)
-            ..where((t) => t.entityType.equals('maintenance_list')))
-          .get();
+      final before = await (db.select(
+        db.cachedEntities,
+      )..where((t) => t.entityType.equals('maintenance_list'))).get();
       expect(before, hasLength(1));
-      final beforePayload = jsonDecode(before.first.payloadJson) as Map<String, dynamic>;
+      final beforePayload =
+          jsonDecode(before.first.payloadJson) as Map<String, dynamic>;
       expect((beforePayload['items'] as List), hasLength(2));
 
       await repo.invalidateMaintenance('m1');
@@ -331,17 +367,22 @@ void main() {
 
     test('invalidateAllMaintenance clears all rows', () async {
       final page = MaintenancePage(
-        items: [entry(id: 'm1'), entry(id: 'm2')],
+        items: [
+          entry(id: 'm1'),
+          entry(id: 'm2'),
+        ],
         total: 2,
         page: 1,
         pageSize: 25,
       );
-      when(() => inner.fetchMaintenance(
-            status: any(named: 'status'),
-            page: any(named: 'page'),
-            pageSize: any(named: 'pageSize'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => page);
+      when(
+        () => inner.fetchMaintenance(
+          status: any(named: 'status'),
+          page: any(named: 'page'),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => page);
       await repo.fetchMaintenance(status: 'scheduled');
 
       await repo.invalidateAllMaintenance();
@@ -359,30 +400,37 @@ void main() {
         pageSize: 25,
       );
       final page2 = MaintenancePage(
-        items: [entry(id: 'm1'), entry(id: 'm2')],
+        items: [
+          entry(id: 'm1'),
+          entry(id: 'm2'),
+        ],
         total: 2,
         page: 1,
         pageSize: 25,
       );
       var callCount = 0;
-      when(() => inner.fetchMaintenance(
-            status: any(named: 'status'),
-            page: any(named: 'page'),
-            pageSize: any(named: 'pageSize'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async {
+      when(
+        () => inner.fetchMaintenance(
+          status: any(named: 'status'),
+          page: any(named: 'page'),
+          pageSize: any(named: 'pageSize'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {
         callCount++;
         return callCount == 1 ? page1 : page2;
       });
 
       await repo.fetchMaintenance(status: 'scheduled');
       await repo.refreshTrackedKeys();
-      verify(() => inner.fetchMaintenance(
-            status: 'scheduled',
-            page: 1,
-            pageSize: 25,
-            cancelToken: null,
-          )).called(2);
+      verify(
+        () => inner.fetchMaintenance(
+          status: 'scheduled',
+          page: 1,
+          pageSize: 25,
+          cancelToken: null,
+        ),
+      ).called(2);
     });
   });
 
@@ -394,11 +442,13 @@ void main() {
         activeGroupId: () => groupId,
       );
       final updated = entry(id: 'm1', completedDate: DateTime.utc(2026, 7, 25));
-      when(() => inner.markComplete(
-            any(),
-            name: any(named: 'name'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => updated);
+      when(
+        () => inner.markComplete(
+          any(),
+          name: any(named: 'name'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => updated);
 
       final result = await noOutboxRepo.markComplete('m1', name: 'Test m1');
       expect(result.id, 'm1');

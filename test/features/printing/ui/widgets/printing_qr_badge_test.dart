@@ -15,7 +15,9 @@ void main() {
     );
   }
 
-  testWidgets('renders a single QrImageView for webscheme mode', (tester) async {
+  testWidgets('renders a single QrImageView for webscheme mode', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       _wrap(
         const PrintingQrBadge(
@@ -42,21 +44,23 @@ void main() {
     expect(find.byType(QrImageView), findsNWidgets(2));
   });
 
-  testWidgets('renders the inline fallback message when baseUrl is null and mode is url',
-      (tester) async {
-    await tester.pumpWidget(
-      _wrap(
-        const PrintingQrBadge(
-          mode: QRDisplayMode.url,
-          spoolId: 'abc-123',
-          baseUrl: null,
+  testWidgets(
+    'renders the inline fallback message when baseUrl is null and mode is url',
+    (tester) async {
+      await tester.pumpWidget(
+        _wrap(
+          const PrintingQrBadge(
+            mode: QRDisplayMode.url,
+            spoolId: 'abc-123',
+            baseUrl: null,
+          ),
         ),
-      ),
-    );
-    expect(find.byType(QrImageView), findsNothing);
-    final l10n = await AppLocalizations.delegate.load(const Locale('en'));
-    expect(find.text(l10n.printingQrMissingBaseUrl), findsOneWidget);
-  });
+      );
+      expect(find.byType(QrImageView), findsNothing);
+      final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+      expect(find.text(l10n.printingQrMissingBaseUrl), findsOneWidget);
+    },
+  );
 
   testWidgets('renders nothing meaningful for none mode', (tester) async {
     await tester.pumpWidget(

@@ -36,24 +36,26 @@ void main() {
   });
 
   InventoryTag sampleTag({String id = 'tag-1'}) => InventoryTag(
-        id: id,
-        name: 'Lighting',
-        description: 'Lights and lamps',
-        color: '#FFAA00',
-        createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
-        updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
-      );
+    id: id,
+    name: 'Lighting',
+    description: 'Lights and lamps',
+    color: '#FFAA00',
+    createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
+    updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
+  );
 
   group('getTag', () {
     test('cache miss falls through to network and writes cache', () async {
-      when(() => inner.getTag('tag-1', cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleTag());
+      when(
+        () => inner.getTag('tag-1', cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleTag());
 
       final result = await cache.getTag('tag-1');
 
       expect(result.id, 'tag-1');
-      verify(() => inner.getTag('tag-1', cancelToken: any(named: 'cancelToken')))
-          .called(1);
+      verify(
+        () => inner.getTag('tag-1', cancelToken: any(named: 'cancelToken')),
+      ).called(1);
 
       final rows = await db.select(db.cachedEntities).get();
       expect(rows, hasLength(1));
@@ -63,7 +65,9 @@ void main() {
     });
 
     test('cache hit returns cached value without network round-trip', () async {
-      await db.into(db.cachedEntities).insert(
+      await db
+          .into(db.cachedEntities)
+          .insert(
             CachedEntitiesCompanion.insert(
               id: '1:tag_detail:tag-1',
               groupId: 1,
@@ -74,8 +78,9 @@ void main() {
               updatedAt: 1700000000000,
             ),
           );
-      when(() => inner.getTag(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleTag());
+      when(
+        () => inner.getTag(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleTag());
 
       final result = await cache.getTag('tag-1');
       expect(result.name, 'Cached');
@@ -84,38 +89,46 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 10));
     });
 
-    test('group isolation: row for group 2 is invisible when activeGroupId=1',
-        () async {
-      await db.into(db.cachedEntities).insert(
-            CachedEntitiesCompanion.insert(
-              id: '2:tag_detail:tag-1',
-              groupId: 2,
-              entityType: 'tag_detail',
-              entityId: 'tag-1',
-              payloadJson:
-                  '{"id":"tag-1","name":"OtherGroup","description":"","color":"#FFF","createdAt":"2026-05-01T08:30:00.000Z"}',
-              updatedAt: 1700000000000,
-            ),
-          );
-      when(() => inner.getTag('tag-1', cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleTag());
+    test(
+      'group isolation: row for group 2 is invisible when activeGroupId=1',
+      () async {
+        await db
+            .into(db.cachedEntities)
+            .insert(
+              CachedEntitiesCompanion.insert(
+                id: '2:tag_detail:tag-1',
+                groupId: 2,
+                entityType: 'tag_detail',
+                entityId: 'tag-1',
+                payloadJson:
+                    '{"id":"tag-1","name":"OtherGroup","description":"","color":"#FFF","createdAt":"2026-05-01T08:30:00.000Z"}',
+                updatedAt: 1700000000000,
+              ),
+            );
+        when(
+          () => inner.getTag('tag-1', cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => sampleTag());
 
-      final result = await cache.getTag('tag-1');
-      expect(result.name, 'Lighting');
-      verify(() => inner.getTag('tag-1', cancelToken: any(named: 'cancelToken')))
-          .called(1);
-    });
+        final result = await cache.getTag('tag-1');
+        expect(result.name, 'Lighting');
+        verify(
+          () => inner.getTag('tag-1', cancelToken: any(named: 'cancelToken')),
+        ).called(1);
+      },
+    );
   });
 
   group('fetchTags', () {
     test('cache miss falls through to network and writes cache', () async {
-      when(() => inner.fetchTags(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [sampleTag()]);
+      when(
+        () => inner.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [sampleTag()]);
 
       final result = await cache.fetchTags();
       expect(result, hasLength(1));
-      verify(() => inner.fetchTags(cancelToken: any(named: 'cancelToken')))
-          .called(1);
+      verify(
+        () => inner.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).called(1);
 
       final rows = await db.select(db.cachedEntities).get();
       expect(rows.where((r) => r.entityType == 'tag_list'), isNotEmpty);
@@ -124,17 +137,15 @@ void main() {
 
   group('mutations bypass cache', () {
     test('createTag delegates to inner', () async {
-      when(() => inner.createTag(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleTag(id: 'tag-new'));
+      when(
+        () => inner.createTag(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleTag(id: 'tag-new'));
 
       final result = await cache.createTag(TagCreateInput(name: 'New'));
       expect(result.id, 'tag-new');
-      verify(() => inner.createTag(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () => inner.createTag(any(), cancelToken: any(named: 'cancelToken')),
+      ).called(1);
     });
   });
 }

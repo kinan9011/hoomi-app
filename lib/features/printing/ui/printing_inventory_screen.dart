@@ -697,7 +697,10 @@ class _PrintingInventoryScreenState
                             if (_viewMode == PrintingViewMode.table)
                               IconButton(
                                 tooltip: AppLocalizations.of(context)!.columns,
-                                icon: const Icon(Icons.view_column_outlined, size: 18),
+                                icon: const Icon(
+                                  Icons.view_column_outlined,
+                                  size: 18,
+                                ),
                                 onPressed: _showColumnsSheet,
                               ),
                           ],

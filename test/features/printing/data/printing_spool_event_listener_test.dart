@@ -194,28 +194,31 @@ void main() {
       ws.dispose();
     });
 
-    test('regression: printingSpoolLow does NOT invalidate list providers', () async {
-      final beforeNotifier = container.read(
-        printingSpoolsControllerProvider.notifier,
-      ) as _TrackingSpoolsController;
-      eventController.add(
-        WsEvent.printingSpoolLow(
-          spoolId: 's-1',
-          filamentName: 'PLA',
-          percentRemaining: 5.0,
-        ),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingSpoolsControllerProvider.notifier,
-      ) as _TrackingSpoolsController;
-      expect(afterNotifier.id, beforeNotifier.id);
-    });
+    test(
+      'regression: printingSpoolLow does NOT invalidate list providers',
+      () async {
+        final beforeNotifier =
+            container.read(printingSpoolsControllerProvider.notifier)
+                as _TrackingSpoolsController;
+        eventController.add(
+          WsEvent.printingSpoolLow(
+            spoolId: 's-1',
+            filamentName: 'PLA',
+            percentRemaining: 5.0,
+          ),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final afterNotifier =
+            container.read(printingSpoolsControllerProvider.notifier)
+                as _TrackingSpoolsController;
+        expect(afterNotifier.id, beforeNotifier.id);
+      },
+    );
 
     test('printingFilamentCreated invalidates filaments controller', () async {
-      final beforeNotifier = container.read(
-        printingFilamentsControllerProvider.notifier,
-      ) as _TrackingFilamentsController;
+      final beforeNotifier =
+          container.read(printingFilamentsControllerProvider.notifier)
+              as _TrackingFilamentsController;
       eventController.add(
         WsEvent.printingFilamentCreated(
           id: 'f-1',
@@ -224,55 +227,57 @@ void main() {
         ),
       );
       await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingFilamentsControllerProvider.notifier,
-      ) as _TrackingFilamentsController;
+      final afterNotifier =
+          container.read(printingFilamentsControllerProvider.notifier)
+              as _TrackingFilamentsController;
       expect(afterNotifier.id, isNot(beforeNotifier.id));
     });
 
     test('printingFilamentUpdated invalidates filaments controller', () async {
-      final beforeNotifier = container.read(
-        printingFilamentsControllerProvider.notifier,
-      ) as _TrackingFilamentsController;
+      final beforeNotifier =
+          container.read(printingFilamentsControllerProvider.notifier)
+              as _TrackingFilamentsController;
       eventController.add(WsEvent.printingFilamentUpdated(id: 'f-1'));
       await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingFilamentsControllerProvider.notifier,
-      ) as _TrackingFilamentsController;
+      final afterNotifier =
+          container.read(printingFilamentsControllerProvider.notifier)
+              as _TrackingFilamentsController;
       expect(afterNotifier.id, isNot(beforeNotifier.id));
     });
 
     test('printingFilamentDeleted invalidates filaments controller', () async {
-      final beforeNotifier = container.read(
-        printingFilamentsControllerProvider.notifier,
-      ) as _TrackingFilamentsController;
+      final beforeNotifier =
+          container.read(printingFilamentsControllerProvider.notifier)
+              as _TrackingFilamentsController;
       eventController.add(WsEvent.printingFilamentDeleted(id: 'f-1'));
       await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingFilamentsControllerProvider.notifier,
-      ) as _TrackingFilamentsController;
+      final afterNotifier =
+          container.read(printingFilamentsControllerProvider.notifier)
+              as _TrackingFilamentsController;
       expect(afterNotifier.id, isNot(beforeNotifier.id));
     });
 
-    test('printingManufacturerCreated invalidates manufacturers controller',
-        () async {
-      final beforeNotifier = container.read(
-        printingManufacturersControllerProvider.notifier,
-      ) as _TrackingManufacturersController;
-      eventController.add(
-        WsEvent.printingManufacturerCreated(id: 'm-1', name: 'Prusa'),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingManufacturersControllerProvider.notifier,
-      ) as _TrackingManufacturersController;
-      expect(afterNotifier.id, isNot(beforeNotifier.id));
-    });
+    test(
+      'printingManufacturerCreated invalidates manufacturers controller',
+      () async {
+        final beforeNotifier =
+            container.read(printingManufacturersControllerProvider.notifier)
+                as _TrackingManufacturersController;
+        eventController.add(
+          WsEvent.printingManufacturerCreated(id: 'm-1', name: 'Prusa'),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final afterNotifier =
+            container.read(printingManufacturersControllerProvider.notifier)
+                as _TrackingManufacturersController;
+        expect(afterNotifier.id, isNot(beforeNotifier.id));
+      },
+    );
 
     test('printingSpoolCreated invalidates spools controller', () async {
-      final beforeNotifier = container.read(
-        printingSpoolsControllerProvider.notifier,
-      ) as _TrackingSpoolsController;
+      final beforeNotifier =
+          container.read(printingSpoolsControllerProvider.notifier)
+              as _TrackingSpoolsController;
       eventController.add(
         WsEvent.printingSpoolCreated(
           id: 's-1',
@@ -281,217 +286,232 @@ void main() {
         ),
       );
       await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingSpoolsControllerProvider.notifier,
-      ) as _TrackingSpoolsController;
+      final afterNotifier =
+          container.read(printingSpoolsControllerProvider.notifier)
+              as _TrackingSpoolsController;
       expect(afterNotifier.id, isNot(beforeNotifier.id));
     });
 
     test('printingSpoolDeleted invalidates spools controller', () async {
-      final beforeNotifier = container.read(
-        printingSpoolsControllerProvider.notifier,
-      ) as _TrackingSpoolsController;
+      final beforeNotifier =
+          container.read(printingSpoolsControllerProvider.notifier)
+              as _TrackingSpoolsController;
       eventController.add(WsEvent.printingSpoolDeleted(id: 's-1'));
       await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingSpoolsControllerProvider.notifier,
-      ) as _TrackingSpoolsController;
+      final afterNotifier =
+          container.read(printingSpoolsControllerProvider.notifier)
+              as _TrackingSpoolsController;
       expect(afterNotifier.id, isNot(beforeNotifier.id));
     });
 
     test('printingPrinterCreated invalidates printers controller', () async {
-      final beforeNotifier = container.read(
-        printingPrintersControllerProvider.notifier,
-      ) as _TrackingPrintersController;
+      final beforeNotifier =
+          container.read(printingPrintersControllerProvider.notifier)
+              as _TrackingPrintersController;
       eventController.add(
         WsEvent.printingPrinterCreated(id: 'p-1', name: 'Voron'),
       );
       await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingPrintersControllerProvider.notifier,
-      ) as _TrackingPrintersController;
+      final afterNotifier =
+          container.read(printingPrintersControllerProvider.notifier)
+              as _TrackingPrintersController;
       expect(afterNotifier.id, isNot(beforeNotifier.id));
     });
 
     test('printingSettingsUpdated invalidates settings controller', () async {
-      final beforeNotifier = container.read(
-        printingSettingsControllerProvider.notifier,
-      ) as _TrackingSettingsController;
+      final beforeNotifier =
+          container.read(printingSettingsControllerProvider.notifier)
+              as _TrackingSettingsController;
       eventController.add(WsEvent.printingSettingsUpdated(groupId: 'g-1'));
       await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingSettingsControllerProvider.notifier,
-      ) as _TrackingSettingsController;
+      final afterNotifier =
+          container.read(printingSettingsControllerProvider.notifier)
+              as _TrackingSettingsController;
       expect(afterNotifier.id, isNot(beforeNotifier.id));
     });
 
-    test('printingLabelPresetCreated invalidates label-presets controller',
-        () async {
-      final beforeNotifier = container.read(
-        printingLabelPresetsControllerProvider.notifier,
-      ) as _TrackingLabelPresetsController;
-      eventController.add(
-        WsEvent.printingLabelPresetCreated(id: 'lp-1', name: 'Drawer'),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingLabelPresetsControllerProvider.notifier,
-      ) as _TrackingLabelPresetsController;
-      expect(afterNotifier.id, isNot(beforeNotifier.id));
-    });
+    test(
+      'printingLabelPresetCreated invalidates label-presets controller',
+      () async {
+        final beforeNotifier =
+            container.read(printingLabelPresetsControllerProvider.notifier)
+                as _TrackingLabelPresetsController;
+        eventController.add(
+          WsEvent.printingLabelPresetCreated(id: 'lp-1', name: 'Drawer'),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final afterNotifier =
+            container.read(printingLabelPresetsControllerProvider.notifier)
+                as _TrackingLabelPresetsController;
+        expect(afterNotifier.id, isNot(beforeNotifier.id));
+      },
+    );
 
     test(
       'printingSpoolBatch invalidates list once AND each detail id once',
       () async {
         // Pre-warm three detail providers so the family instantiates.
-        final beforeA = container.read(
-          printingSpoolDetailControllerProvider('a').notifier,
-        ) as _TrackingSpoolDetailController;
-        final beforeB = container.read(
-          printingSpoolDetailControllerProvider('b').notifier,
-        ) as _TrackingSpoolDetailController;
-        final beforeC = container.read(
-          printingSpoolDetailControllerProvider('c').notifier,
-        ) as _TrackingSpoolDetailController;
+        final beforeA =
+            container.read(printingSpoolDetailControllerProvider('a').notifier)
+                as _TrackingSpoolDetailController;
+        final beforeB =
+            container.read(printingSpoolDetailControllerProvider('b').notifier)
+                as _TrackingSpoolDetailController;
+        final beforeC =
+            container.read(printingSpoolDetailControllerProvider('c').notifier)
+                as _TrackingSpoolDetailController;
 
-        final beforeListNotifier = container.read(
-          printingSpoolsControllerProvider.notifier,
-        ) as _TrackingSpoolsController;
+        final beforeListNotifier =
+            container.read(printingSpoolsControllerProvider.notifier)
+                as _TrackingSpoolsController;
 
         eventController.add(
           WsEvent.printingSpoolBatch(action: 'archive', ids: ['a', 'b', 'c']),
         );
         await Future<void>.delayed(const Duration(milliseconds: 20));
 
-        final afterListNotifier = container.read(
-          printingSpoolsControllerProvider.notifier,
-        ) as _TrackingSpoolsController;
+        final afterListNotifier =
+            container.read(printingSpoolsControllerProvider.notifier)
+                as _TrackingSpoolsController;
         expect(afterListNotifier.id, isNot(beforeListNotifier.id));
 
         // Each detail provider should have been re-created.
-        final afterA = container.read(
-          printingSpoolDetailControllerProvider('a').notifier,
-        ) as _TrackingSpoolDetailController;
-        final afterB = container.read(
-          printingSpoolDetailControllerProvider('b').notifier,
-        ) as _TrackingSpoolDetailController;
-        final afterC = container.read(
-          printingSpoolDetailControllerProvider('c').notifier,
-        ) as _TrackingSpoolDetailController;
+        final afterA =
+            container.read(printingSpoolDetailControllerProvider('a').notifier)
+                as _TrackingSpoolDetailController;
+        final afterB =
+            container.read(printingSpoolDetailControllerProvider('b').notifier)
+                as _TrackingSpoolDetailController;
+        final afterC =
+            container.read(printingSpoolDetailControllerProvider('c').notifier)
+                as _TrackingSpoolDetailController;
         expect(identical(afterA, beforeA), isFalse);
         expect(identical(afterB, beforeB), isFalse);
         expect(identical(afterC, beforeC), isFalse);
       },
     );
 
-    test('regression: printingSpoolUpdated does NOT call snackbar handler when no handler is registered',
-        () async {
-      // No handler registered — should silently no-op.
-      printingAutoArchiveSnackbarHandler = null;
-      eventController.add(
-        WsEvent.printingSpoolUpdated(
-          spoolId: 's-1',
-          filamentName: 'PLA',
-          previousAutoArchived: false,
-          autoArchived: true,
-          autoArchiveEmpty: true,
-        ),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      // No assertion needed — absence of crash is the success criterion.
-      expect(true, isTrue);
-    });
+    test(
+      'regression: printingSpoolUpdated does NOT call snackbar handler when no handler is registered',
+      () async {
+        // No handler registered — should silently no-op.
+        printingAutoArchiveSnackbarHandler = null;
+        eventController.add(
+          WsEvent.printingSpoolUpdated(
+            spoolId: 's-1',
+            filamentName: 'PLA',
+            previousAutoArchived: false,
+            autoArchived: true,
+            autoArchiveEmpty: true,
+          ),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        // No assertion needed — absence of crash is the success criterion.
+        expect(true, isTrue);
+      },
+    );
 
-    test('regression: printingSpoolEmpty does not invalidate list providers', () async {
-      // Phase 154 keeps list providers stable on the per-spool low/empty
-      // notifications — only the matching detail family is refreshed.
-      final beforeNotifier = container.read(
-        printingSpoolsControllerProvider.notifier,
-      ) as _TrackingSpoolsController;
-      eventController.add(
-        WsEvent.printingSpoolEmpty(spoolId: 's-1', filamentName: 'PLA'),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingSpoolsControllerProvider.notifier,
-      ) as _TrackingSpoolsController;
-      expect(afterNotifier.id, beforeNotifier.id);
-    });
+    test(
+      'regression: printingSpoolEmpty does not invalidate list providers',
+      () async {
+        // Phase 154 keeps list providers stable on the per-spool low/empty
+        // notifications — only the matching detail family is refreshed.
+        final beforeNotifier =
+            container.read(printingSpoolsControllerProvider.notifier)
+                as _TrackingSpoolsController;
+        eventController.add(
+          WsEvent.printingSpoolEmpty(spoolId: 's-1', filamentName: 'PLA'),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final afterNotifier =
+            container.read(printingSpoolsControllerProvider.notifier)
+                as _TrackingSpoolsController;
+        expect(afterNotifier.id, beforeNotifier.id);
+      },
+    );
 
-    test('printingManufacturerUpdated invalidates manufacturers controller',
-        () async {
-      final beforeNotifier = container.read(
-        printingManufacturersControllerProvider.notifier,
-      ) as _TrackingManufacturersController;
-      eventController.add(WsEvent.printingManufacturerUpdated(id: 'm-1'));
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingManufacturersControllerProvider.notifier,
-      ) as _TrackingManufacturersController;
-      expect(afterNotifier.id, isNot(beforeNotifier.id));
-    });
+    test(
+      'printingManufacturerUpdated invalidates manufacturers controller',
+      () async {
+        final beforeNotifier =
+            container.read(printingManufacturersControllerProvider.notifier)
+                as _TrackingManufacturersController;
+        eventController.add(WsEvent.printingManufacturerUpdated(id: 'm-1'));
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final afterNotifier =
+            container.read(printingManufacturersControllerProvider.notifier)
+                as _TrackingManufacturersController;
+        expect(afterNotifier.id, isNot(beforeNotifier.id));
+      },
+    );
 
-    test('printingManufacturerDeleted invalidates manufacturers controller',
-        () async {
-      final beforeNotifier = container.read(
-        printingManufacturersControllerProvider.notifier,
-      ) as _TrackingManufacturersController;
-      eventController.add(WsEvent.printingManufacturerDeleted(id: 'm-1'));
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingManufacturersControllerProvider.notifier,
-      ) as _TrackingManufacturersController;
-      expect(afterNotifier.id, isNot(beforeNotifier.id));
-    });
+    test(
+      'printingManufacturerDeleted invalidates manufacturers controller',
+      () async {
+        final beforeNotifier =
+            container.read(printingManufacturersControllerProvider.notifier)
+                as _TrackingManufacturersController;
+        eventController.add(WsEvent.printingManufacturerDeleted(id: 'm-1'));
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final afterNotifier =
+            container.read(printingManufacturersControllerProvider.notifier)
+                as _TrackingManufacturersController;
+        expect(afterNotifier.id, isNot(beforeNotifier.id));
+      },
+    );
 
     test('printingPrinterUpdated invalidates printers controller', () async {
-      final beforeNotifier = container.read(
-        printingPrintersControllerProvider.notifier,
-      ) as _TrackingPrintersController;
+      final beforeNotifier =
+          container.read(printingPrintersControllerProvider.notifier)
+              as _TrackingPrintersController;
       eventController.add(WsEvent.printingPrinterUpdated(id: 'p-1'));
       await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingPrintersControllerProvider.notifier,
-      ) as _TrackingPrintersController;
+      final afterNotifier =
+          container.read(printingPrintersControllerProvider.notifier)
+              as _TrackingPrintersController;
       expect(afterNotifier.id, isNot(beforeNotifier.id));
     });
 
     test('printingPrinterDeleted invalidates printers controller', () async {
-      final beforeNotifier = container.read(
-        printingPrintersControllerProvider.notifier,
-      ) as _TrackingPrintersController;
+      final beforeNotifier =
+          container.read(printingPrintersControllerProvider.notifier)
+              as _TrackingPrintersController;
       eventController.add(WsEvent.printingPrinterDeleted(id: 'p-1'));
       await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingPrintersControllerProvider.notifier,
-      ) as _TrackingPrintersController;
+      final afterNotifier =
+          container.read(printingPrintersControllerProvider.notifier)
+              as _TrackingPrintersController;
       expect(afterNotifier.id, isNot(beforeNotifier.id));
     });
 
-    test('printingLabelPresetUpdated invalidates label-presets controller',
-        () async {
-      final beforeNotifier = container.read(
-        printingLabelPresetsControllerProvider.notifier,
-      ) as _TrackingLabelPresetsController;
-      eventController.add(WsEvent.printingLabelPresetUpdated(id: 'lp-1'));
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingLabelPresetsControllerProvider.notifier,
-      ) as _TrackingLabelPresetsController;
-      expect(afterNotifier.id, isNot(beforeNotifier.id));
-    });
+    test(
+      'printingLabelPresetUpdated invalidates label-presets controller',
+      () async {
+        final beforeNotifier =
+            container.read(printingLabelPresetsControllerProvider.notifier)
+                as _TrackingLabelPresetsController;
+        eventController.add(WsEvent.printingLabelPresetUpdated(id: 'lp-1'));
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final afterNotifier =
+            container.read(printingLabelPresetsControllerProvider.notifier)
+                as _TrackingLabelPresetsController;
+        expect(afterNotifier.id, isNot(beforeNotifier.id));
+      },
+    );
 
-    test('printingLabelPresetDeleted invalidates label-presets controller',
-        () async {
-      final beforeNotifier = container.read(
-        printingLabelPresetsControllerProvider.notifier,
-      ) as _TrackingLabelPresetsController;
-      eventController.add(WsEvent.printingLabelPresetDeleted(id: 'lp-1'));
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      final afterNotifier = container.read(
-        printingLabelPresetsControllerProvider.notifier,
-      ) as _TrackingLabelPresetsController;
-      expect(afterNotifier.id, isNot(beforeNotifier.id));
-    });
+    test(
+      'printingLabelPresetDeleted invalidates label-presets controller',
+      () async {
+        final beforeNotifier =
+            container.read(printingLabelPresetsControllerProvider.notifier)
+                as _TrackingLabelPresetsController;
+        eventController.add(WsEvent.printingLabelPresetDeleted(id: 'lp-1'));
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final afterNotifier =
+            container.read(printingLabelPresetsControllerProvider.notifier)
+                as _TrackingLabelPresetsController;
+        expect(afterNotifier.id, isNot(beforeNotifier.id));
+      },
+    );
   });
 }

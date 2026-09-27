@@ -40,8 +40,10 @@ class _StubSpoolDetail extends PrintingSpoolDetailController {
 }
 
 class _StubLocations extends PrintingLocationsController {
-  _StubLocations({required LocationsRepository repository, this.stub = const []})
-    : super(repository);
+  _StubLocations({
+    required LocationsRepository repository,
+    this.stub = const [],
+  }) : super(repository);
 
   final List<LocationSummary> stub;
 
@@ -88,10 +90,10 @@ Widget _wrap({
 
   return ProviderScope(
     overrides: [
-      printingRepositoryProvider.overrideWithValue(PrintingRepository(_MockDio())),
-      printingSpoolDetailControllerProvider.overrideWith(
-        (ref, id) => detail,
+      printingRepositoryProvider.overrideWithValue(
+        PrintingRepository(_MockDio()),
       ),
+      printingSpoolDetailControllerProvider.overrideWith((ref, id) => detail),
       printingLocationsControllerProvider.overrideWith((ref) => locations),
     ],
     child: MaterialApp.router(
@@ -173,7 +175,9 @@ void main() {
         _wrap(
           detail: detail,
           locations: locations,
-          extraRoutes: [_locationDetailRoute(() => navigatedPath = '/locations/kitchen')],
+          extraRoutes: [
+            _locationDetailRoute(() => navigatedPath = '/locations/kitchen'),
+          ],
           initialLocation: '/spool/spool-x',
         ),
       );
@@ -214,12 +218,11 @@ void main() {
     },
   );
 
-  testWidgets('location cell shows "—" when locationId is null', (tester) async {
+  testWidgets('location cell shows "—" when locationId is null', (
+    tester,
+  ) async {
     final repo = PrintingRepository(_MockDio());
-    final detail = _StubSpoolDetail(
-      repository: repo,
-      spool: _spool(),
-    );
+    final detail = _StubSpoolDetail(repository: repo, spool: _spool());
     final locations = _StubLocations(
       repository: _MockLocationsRepo(),
       stub: const [],

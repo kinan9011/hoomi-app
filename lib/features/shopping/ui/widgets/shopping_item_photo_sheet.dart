@@ -49,7 +49,8 @@ class _ShoppingItemPhotoSheetState
 
       final extension = _extensionOf(picked.name);
       final mimeType = picked.mimeType?.toLowerCase();
-      final hasValidType = _allowedExtensions.contains(extension) &&
+      final hasValidType =
+          _allowedExtensions.contains(extension) &&
           (mimeType == null || mimeType.startsWith('image/'));
       if (!hasValidType) {
         if (!mounted) return;
@@ -69,9 +70,9 @@ class _ShoppingItemPhotoSheetState
           .uploadItemPhoto(widget.item.id, bytes, 'photo.$extension');
       if (!mounted) return;
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.shoppingPhotoUploaded)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.shoppingPhotoUploaded)));
     } catch (_) {
       if (!mounted) return;
       _showMessage(l10n.shoppingPhotoUploadFailure);
@@ -99,9 +100,9 @@ class _ShoppingItemPhotoSheetState
                 .deleteItemPhoto(widget.item.id);
             if (!mounted) return;
             Navigator.of(context).pop();
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.shoppingPhotoDeleted)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(l10n.shoppingPhotoDeleted)));
           } catch (_) {
             if (!mounted) return;
             _showMessage(l10n.shoppingPhotoDeleteFailure);
@@ -112,9 +113,9 @@ class _ShoppingItemPhotoSheetState
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   String _extensionOf(String name) {
@@ -196,14 +197,14 @@ class _ShoppingItemPhotoSheetState
                       onPressed: _submitting ? null : _pickAndUpload,
                       icon: _submitting
                           ? const SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
                           : Icon(
-                        hasPhoto
-                            ? Icons.swap_horiz
-                            : Icons.upload_outlined,
-                      ),
+                              hasPhoto
+                                  ? Icons.swap_horiz
+                                  : Icons.upload_outlined,
+                            ),
                       label: Text(
                         hasPhoto
                             ? l10n.shoppingReplacePhoto

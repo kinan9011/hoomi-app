@@ -195,7 +195,9 @@ void main() {
     expect(controller.lastDeleteId, anyOf('mfr-1', 'mfr-2'));
   });
 
-  testWidgets('Phase 149: ManufacturerFormDialog shows externalId field', (tester) async {
+  testWidgets('Phase 149: ManufacturerFormDialog shows externalId field', (
+    tester,
+  ) async {
     final controller = _StubManufacturers(
       repository: _repo(),
       cancelToken: CancelToken(),

@@ -78,10 +78,7 @@ class CachedCalendarRepository implements CalendarRepository {
       pageSize: 200,
       cancelToken: cancelToken,
     );
-    final maintenanceEntries = [
-      ...scheduledPage.items,
-      ...completedPage.items,
-    ];
+    final maintenanceEntries = [...scheduledPage.items, ...completedPage.items];
 
     final storedIds = maintenanceEntries.map((e) => e.id).toSet();
     final map = <DateTime, List<CalendarEvent>>{};

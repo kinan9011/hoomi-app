@@ -29,8 +29,7 @@ class FoodByLocationScreen extends ConsumerStatefulWidget {
       _FoodByLocationScreenState();
 }
 
-class _FoodByLocationScreenState
-    extends ConsumerState<FoodByLocationScreen> {
+class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
 
@@ -73,17 +72,19 @@ class _FoodByLocationScreenState
 
   List<_LocationBucket> _filterAndSort(List<_LocationBucket> buckets) {
     final normalizedQuery = _query.trim().toLowerCase();
-    final filtered = buckets.where((bucket) {
-      final matchesQuery =
-          normalizedQuery.isEmpty ||
+    final filtered = buckets
+        .where((bucket) {
+          final matchesQuery =
+              normalizedQuery.isEmpty ||
               bucket.displayName.toLowerCase().contains(normalizedQuery);
-      final matchesFilter = switch (_filter) {
-        _LocationFilter.all => true,
-        _LocationFilter.assigned => bucket.hasLocation,
-        _LocationFilter.unassigned => !bucket.hasLocation,
-      };
-      return matchesQuery && matchesFilter;
-    }).toList(growable: false);
+          final matchesFilter = switch (_filter) {
+            _LocationFilter.all => true,
+            _LocationFilter.assigned => bucket.hasLocation,
+            _LocationFilter.unassigned => !bucket.hasLocation,
+          };
+          return matchesQuery && matchesFilter;
+        })
+        .toList(growable: false);
 
     final sorted = List<_LocationBucket>.of(filtered);
     sorted.sort((left, right) {
@@ -131,12 +132,12 @@ class _FoodByLocationScreenState
           final buckets = groups
               .map(
                 (group) => _LocationBucket(
-              locationId: group.locationId,
-              locationName: group.locationName,
-              count: group.count,
-              noLocationLabel: l10n.foodByLocationNoLocation,
-            ),
-          )
+                  locationId: group.locationId,
+                  locationName: group.locationName,
+                  count: group.count,
+                  noLocationLabel: l10n.foodByLocationNoLocation,
+                ),
+              )
               .toList(growable: false);
 
           return _buildLoadedContent(context, buckets);
@@ -146,15 +147,15 @@ class _FoodByLocationScreenState
   }
 
   Widget _buildLoadedContent(
-      BuildContext context,
-      List<_LocationBucket> buckets,
-      ) {
+    BuildContext context,
+    List<_LocationBucket> buckets,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final filteredBuckets = _filterAndSort(buckets);
     final totalItems = buckets.fold<int>(
       0,
-          (total, bucket) => total + bucket.count,
+      (total, bucket) => total + bucket.count,
     );
 
     return LayoutBuilder(
@@ -188,8 +189,10 @@ class _FoodByLocationScreenState
                       totalItems: totalItems,
                       onQueryChanged: (value) => setState(() => _query = value),
                       onClearSearch: _clearSearch,
-                      onFilterChanged: (value) => setState(() => _filter = value),
-                      onSortChanged: (value) => setState(() => _sortKey = value),
+                      onFilterChanged: (value) =>
+                          setState(() => _filter = value),
+                      onSortChanged: (value) =>
+                          setState(() => _sortKey = value),
                       onDirectionChanged: () =>
                           setState(() => _ascending = !_ascending),
                       onViewModeChanged: (value) =>
@@ -219,7 +222,7 @@ class _FoodByLocationScreenState
                   context,
                   key: ValueKey(
                     '${_viewMode.name}-${_filter.name}-${_sortKey.name}-'
-                        '$_ascending-$_query-${filteredBuckets.length}',
+                    '$_ascending-$_query-${filteredBuckets.length}',
                   ),
                   allBuckets: buckets,
                   filteredBuckets: filteredBuckets,
@@ -233,11 +236,11 @@ class _FoodByLocationScreenState
   }
 
   Widget _buildResults(
-      BuildContext context, {
-        required Key key,
-        required List<_LocationBucket> allBuckets,
-        required List<_LocationBucket> filteredBuckets,
-      }) {
+    BuildContext context, {
+    required Key key,
+    required List<_LocationBucket> allBuckets,
+    required List<_LocationBucket> filteredBuckets,
+  }) {
     final l10n = AppLocalizations.of(context)!;
 
     if (allBuckets.isEmpty) {

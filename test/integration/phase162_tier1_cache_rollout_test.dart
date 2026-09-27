@@ -37,12 +37,19 @@ import 'package:mocktail/mocktail.dart';
 /// entity-type namespace, but they all share the same Drift `cached_entities`
 /// table.
 class _MockTagsRepository extends Mock implements TagsRepository {}
+
 class _MockLocationsRepository extends Mock implements LocationsRepository {}
+
 class _MockFoodRepository extends Mock implements FoodRepository {}
+
 class _MockSuppliesRepository extends Mock implements SuppliesRepository {}
+
 class _MockShoppingRepository extends Mock implements ShoppingRepository {}
+
 class _MockExpensesRepository extends Mock implements ExpensesRepository {}
+
 class _MockDashboardRepository extends Mock implements DashboardRepository {}
+
 class _MockReportsRepository extends Mock implements ReportsRepository {}
 
 void main() {
@@ -83,9 +90,7 @@ void main() {
     registerFallbackValue(const FoodItemQuery());
     registerFallbackValue(const SupplyItemQuery());
     registerFallbackValue(const ShoppingListQuery());
-    registerFallbackValue(
-      const AccountCreate(name: 'fb'),
-    );
+    registerFallbackValue(const AccountCreate(name: 'fb'));
   });
 
   setUp(() {
@@ -104,15 +109,18 @@ void main() {
       activeGroupId: () => groupId,
       clock: () => DateTime(2026, 7, 25, 12, 0, 0),
     );
-    when(() => tagsInner.getTag(any(), cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => InventoryTag(
-              id: 'tag-1',
-              name: 'Lighting',
-              description: 'Lights',
-              color: '#FFAA00',
-              createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
-              updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
-            ));
+    when(
+      () => tagsInner.getTag(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer(
+      (_) async => InventoryTag(
+        id: 'tag-1',
+        name: 'Lighting',
+        description: 'Lights',
+        color: '#FFAA00',
+        createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
+        updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
+      ),
+    );
 
     final locationsInner = _MockLocationsRepository();
     final locations = CachedLocationsRepository(
@@ -121,14 +129,19 @@ void main() {
       activeGroupId: () => groupId,
       clock: () => DateTime(2026, 7, 25, 12, 0, 0),
     );
-    when(() => locationsInner.getLocation(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => LocationSummary(
-              id: 'loc-1',
-              name: 'Garage',
-              createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
-              updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
-            ));
+    when(
+      () => locationsInner.getLocation(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async => LocationSummary(
+        id: 'loc-1',
+        name: 'Garage',
+        createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
+        updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
+      ),
+    );
 
     final foodInner = _MockFoodRepository();
     final food = CachedFoodRepository(
@@ -137,19 +150,24 @@ void main() {
       activeGroupId: () => groupId,
       clock: () => DateTime(2026, 7, 25, 12, 0, 0),
     );
-    when(() => foodInner.fetchFoodItem(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => FoodItemOut(
-              id: 'food-1',
-              name: 'Apples',
-              description: 'Fresh',
-              unit: PantryUnit.piece,
-              lowStockThreshold: 1,
-              barcode: '',
-              notes: '',
-              icon: '',
-              imageURL: '',
-            ));
+    when(
+      () => foodInner.fetchFoodItem(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async => FoodItemOut(
+        id: 'food-1',
+        name: 'Apples',
+        description: 'Fresh',
+        unit: PantryUnit.piece,
+        lowStockThreshold: 1,
+        barcode: '',
+        notes: '',
+        icon: '',
+        imageURL: '',
+      ),
+    );
 
     final suppliesInner = _MockSuppliesRepository();
     final supplies = CachedSuppliesRepository(
@@ -158,18 +176,23 @@ void main() {
       activeGroupId: () => groupId,
       clock: () => DateTime(2026, 7, 25, 12, 0, 0),
     );
-    when(() => suppliesInner.fetchSupplyItem(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => SupplyItemOut(
-              id: 'sup-1',
-              name: 'Batteries',
-              description: 'AA',
-              unit: PantryUnit.piece,
-              lowStockThreshold: 2,
-              barcode: '',
-              notes: '',
-              icon: '',
-            ));
+    when(
+      () => suppliesInner.fetchSupplyItem(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async => SupplyItemOut(
+        id: 'sup-1',
+        name: 'Batteries',
+        description: 'AA',
+        unit: PantryUnit.piece,
+        lowStockThreshold: 2,
+        barcode: '',
+        notes: '',
+        icon: '',
+      ),
+    );
 
     final shoppingInner = _MockShoppingRepository();
     final shopping = CachedShoppingRepository(
@@ -178,9 +201,12 @@ void main() {
       activeGroupId: () => groupId,
       clock: () => DateTime(2026, 7, 25, 12, 0, 0),
     );
-    when(() => shoppingInner.fetchStore(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => StoreOut(id: 'store-1', name: 'Walmart'));
+    when(
+      () => shoppingInner.fetchStore(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => StoreOut(id: 'store-1', name: 'Walmart'));
 
     final expensesInner = _MockExpensesRepository();
     final expenses = CachedExpensesRepository(
@@ -189,12 +215,12 @@ void main() {
       activeGroupId: () => groupId,
       clock: () => DateTime(2026, 7, 25, 12, 0, 0),
     );
-    when(() => expensesInner.fetchAccount(any(),
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => AccountOut(
-              id: 'acc-1',
-              name: 'Checking',
-            ));
+    when(
+      () => expensesInner.fetchAccount(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => AccountOut(id: 'acc-1', name: 'Checking'));
 
     final dashboardInner = _MockDashboardRepository();
     final dashboard = CachedDashboardRepository(
@@ -203,16 +229,20 @@ void main() {
       activeGroupId: () => groupId,
       clock: () => DateTime(2026, 7, 25, 12, 0, 0),
     );
-    when(() => dashboardInner.fetchStatistics(
-            cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => GroupStatistics(
-              totalUsers: 0,
-              totalItems: 1,
-              totalLocations: 1,
-              totalTags: 1,
-              totalItemPrice: 0,
-              totalWithWarranty: 0,
-            ));
+    when(
+      () => dashboardInner.fetchStatistics(
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
+      (_) async => GroupStatistics(
+        totalUsers: 0,
+        totalItems: 1,
+        totalLocations: 1,
+        totalTags: 1,
+        totalItemPrice: 0,
+        totalWithWarranty: 0,
+      ),
+    );
 
     final reportsInner = _MockReportsRepository();
     final reports = CachedReportsRepository(
@@ -221,8 +251,9 @@ void main() {
       activeGroupId: () => groupId,
       clock: () => DateTime(2026, 7, 25, 12, 0, 0),
     );
-    when(() => reportsInner.getBomCsv(cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
+    when(
+      () => reportsInner.getBomCsv(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
 
     await tags.getTag('tag-1');
     await locations.getLocation('loc-1');
@@ -235,16 +266,19 @@ void main() {
 
     final rows = await db.select(db.cachedEntities).get();
     final entityTypes = rows.map((r) => r.entityType).toSet();
-    expect(entityTypes, containsAll(<String>{
-      'tag_detail',
-      'location_detail',
-      'food_item',
-      'supplies_item',
-      'shopping_store',
-      'expenses_account',
-      'dashboard_stats',
-      'report_bom',
-    }));
+    expect(
+      entityTypes,
+      containsAll(<String>{
+        'tag_detail',
+        'location_detail',
+        'food_item',
+        'supplies_item',
+        'shopping_store',
+        'expenses_account',
+        'dashboard_stats',
+        'report_bom',
+      }),
+    );
     expect(rows.every((r) => r.groupId == groupId), isTrue);
     expect(rows, hasLength(8));
   });
@@ -263,8 +297,9 @@ void main() {
       activeGroupId: () => 2,
       clock: () => DateTime(2026, 7, 25, 12, 0, 0),
     );
-    when(() => tagsInner.getTag(any(), cancelToken: any(named: 'cancelToken')))
-        .thenAnswer((inv) async {
+    when(
+      () => tagsInner.getTag(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((inv) async {
       final id = inv.positionalArguments[0] as String;
       return InventoryTag(
         id: id,

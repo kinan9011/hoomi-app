@@ -246,8 +246,10 @@ class CachedTemplatesRepository implements TemplatesRepository {
     _pendingSyncRegistry?.markPending(clientId);
     _fireLocalMutation(groupId, OutboxOperation.create, clientId);
 
-    final result =
-        await _inner.createTemplate(request, cancelToken: cancelToken);
+    final result = await _inner.createTemplate(
+      request,
+      cancelToken: cancelToken,
+    );
     if (groupId != null) {
       await _writeEntry(groupId, result);
     }
@@ -277,8 +279,11 @@ class CachedTemplatesRepository implements TemplatesRepository {
     _pendingSyncRegistry?.markPending(id);
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
-    final result =
-        await _inner.updateTemplate(id, request, cancelToken: cancelToken);
+    final result = await _inner.updateTemplate(
+      id,
+      request,
+      cancelToken: cancelToken,
+    );
     if (groupId != null) {
       await _writeEntry(groupId, result);
     }
@@ -324,10 +329,9 @@ class CachedTemplatesRepository implements TemplatesRepository {
     String id, {
     String? locationId,
     CancelToken? cancelToken,
-  }) =>
-      _inner.createItemFromTemplate(
-        id,
-        locationId: locationId,
-        cancelToken: cancelToken,
-      );
+  }) => _inner.createItemFromTemplate(
+    id,
+    locationId: locationId,
+    cancelToken: cancelToken,
+  );
 }

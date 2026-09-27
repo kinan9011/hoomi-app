@@ -23,23 +23,23 @@ class _DefaultOnlineStatus implements OnlineStatusSnapshot {
   bool get isOnline => true;
 }
 
-final cachedCalendarRepositoryProvider = Provider<CachedCalendarRepository>(
-  (ref) {
-    final inner = CalendarRepository(
-      MaintenanceRepository(ref.watch(dioProvider)),
-      SubscriptionTrackerRepository(ref.watch(dioProvider)),
-    );
-    final maintenance = ref.read(cachedMaintenanceRepositoryProvider);
-    // The subscription tracker is intentionally not cached; online-only.
-    final subscriptionTracker = ref.read(subscriptionTrackerRepositoryProvider);
-    final online = ref.read(calendarOnlineStatusProvider);
+final cachedCalendarRepositoryProvider = Provider<CachedCalendarRepository>((
+  ref,
+) {
+  final inner = CalendarRepository(
+    MaintenanceRepository(ref.watch(dioProvider)),
+    SubscriptionTrackerRepository(ref.watch(dioProvider)),
+  );
+  final maintenance = ref.read(cachedMaintenanceRepositoryProvider);
+  // The subscription tracker is intentionally not cached; online-only.
+  final subscriptionTracker = ref.read(subscriptionTrackerRepositoryProvider);
+  final online = ref.read(calendarOnlineStatusProvider);
 
-    return CachedCalendarRepository(
-      inner: inner,
-      maintenance: maintenance,
-      subscriptionTracker: subscriptionTracker,
-      activeGroupId: () => ref.read(outboxActiveGroupIdProvider),
-      onlineStatus: online,
-    );
-  },
-);
+  return CachedCalendarRepository(
+    inner: inner,
+    maintenance: maintenance,
+    subscriptionTracker: subscriptionTracker,
+    activeGroupId: () => ref.read(outboxActiveGroupIdProvider),
+    onlineStatus: online,
+  );
+});

@@ -75,7 +75,10 @@ void main() {
     await tester.pumpWidget(_harness(repo: repo));
     await tester.pumpAndSettle();
     expect(find.text('ING'), findsOneWidget);
-    expect(repo.fetchAccountsCalls, 2,
-        reason: 'autoDispose must refetch on remount');
+    expect(
+      repo.fetchAccountsCalls,
+      2,
+      reason: 'autoDispose must refetch on remount',
+    );
   });
 }

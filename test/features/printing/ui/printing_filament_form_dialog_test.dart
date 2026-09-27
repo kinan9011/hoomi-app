@@ -245,63 +245,75 @@ void main() {
       expect(find.widgetWithText(TextFormField, 'Bed temp max'), findsNothing);
     });
 
-    testWidgets('Phase 149: multiColorDirection segment is disabled when colors < 2', (tester) async {
-      final filaments = _StubFilaments(
-        repository: _repo(),
-        cancelToken: CancelToken(),
-      );
-      await tester.pumpWidget(_wrap(filaments: filaments));
-      await tester.pumpAndSettle();
+    testWidgets(
+      'Phase 149: multiColorDirection segment is disabled when colors < 2',
+      (tester) async {
+        final filaments = _StubFilaments(
+          repository: _repo(),
+          cancelToken: CancelToken(),
+        );
+        await tester.pumpWidget(_wrap(filaments: filaments));
+        await tester.pumpAndSettle();
 
-      // With 0 colors, the nearest IgnorePointer wrapping multiColorDirection must be ignoring.
-      final ignorePointer = tester.widget<IgnorePointer>(
-        find.ancestor(
-          of: find.text('Coaxial'),
-          matching: find.byType(IgnorePointer),
-        ).first,
-      );
-      expect(ignorePointer.ignoring, isTrue);
-    });
+        // With 0 colors, the nearest IgnorePointer wrapping multiColorDirection must be ignoring.
+        final ignorePointer = tester.widget<IgnorePointer>(
+          find
+              .ancestor(
+                of: find.text('Coaxial'),
+                matching: find.byType(IgnorePointer),
+              )
+              .first,
+        );
+        expect(ignorePointer.ignoring, isTrue);
+      },
+    );
 
-    testWidgets('Phase 149: externalId > 255 chars shows inline error and does not submit', (tester) async {
-      final filaments = _StubFilaments(
-        repository: _repo(),
-        cancelToken: CancelToken(),
-      );
-      await tester.pumpWidget(_wrap(filaments: filaments));
-      await tester.pumpAndSettle();
+    testWidgets(
+      'Phase 149: externalId > 255 chars shows inline error and does not submit',
+      (tester) async {
+        final filaments = _StubFilaments(
+          repository: _repo(),
+          cancelToken: CancelToken(),
+        );
+        await tester.pumpWidget(_wrap(filaments: filaments));
+        await tester.pumpAndSettle();
 
-      // Fill required fields so form validation passes.
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'Material name'),
-        'PLA Pro',
-      );
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'Material type'),
-        'PLA',
-      );
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'Density'),
-        '1.24',
-      );
+        // Fill required fields so form validation passes.
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Material name'),
+          'PLA Pro',
+        );
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Material type'),
+          'PLA',
+        );
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Density'),
+          '1.24',
+        );
 
-      // Enter an externalId that is too long.
-      final longId = 'x' * 256;
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'External ID'),
-        longId,
-      );
-      await tester.pumpAndSettle();
+        // Enter an externalId that is too long.
+        final longId = 'x' * 256;
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'External ID'),
+          longId,
+        );
+        await tester.pumpAndSettle();
 
-      await tester.ensureVisible(find.widgetWithText(FilledButton, 'Create Material'));
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
-      await tester.pumpAndSettle();
+        await tester.ensureVisible(
+          find.widgetWithText(FilledButton, 'Create Material'),
+        );
+        await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Max 255 characters'), findsOneWidget);
-      expect(filaments.lastCreate, isNull);
-    });
+        expect(find.text('Max 255 characters'), findsOneWidget);
+        expect(filaments.lastCreate, isNull);
+      },
+    );
 
-    testWidgets('Phase 149: blank externalId is normalized to null on submit', (tester) async {
+    testWidgets('Phase 149: blank externalId is normalized to null on submit', (
+      tester,
+    ) async {
       final filaments = _StubFilaments(
         repository: _repo(),
         cancelToken: CancelToken(),
@@ -328,7 +340,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.ensureVisible(find.widgetWithText(FilledButton, 'Create Material'));
+      await tester.ensureVisible(
+        find.widgetWithText(FilledButton, 'Create Material'),
+      );
       await tester.tap(find.widgetWithText(FilledButton, 'Create Material'));
       await tester.pumpAndSettle();
 
@@ -359,8 +373,7 @@ void main() {
       expect(find.text('Maximum 5 colors'), findsOneWidget);
     });
 
-    testWidgets(
-        'editing a filament whose manufacturer is missing from the '
+    testWidgets('editing a filament whose manufacturer is missing from the '
         'cached list triggers a post-frame manufacturers refresh '
         '(regression: 14f3fe41... dropdown assertion)', (tester) async {
       final filaments = _StubFilaments(
@@ -386,11 +399,13 @@ void main() {
         material: 'ASA',
         manufacturerId: '14f3fe41-8b77-44cb-8ef3-e32d96368811',
       );
-      await tester.pumpWidget(_wrap(
-        filaments: filaments,
-        manufacturers: manufacturers,
-        existing: existing,
-      ));
+      await tester.pumpWidget(
+        _wrap(
+          filaments: filaments,
+          manufacturers: manufacturers,
+          existing: existing,
+        ),
+      );
       await tester.pumpAndSettle();
 
       // Post-frame refresh path: the dialog should have called refresh()
@@ -404,8 +419,7 @@ void main() {
       expect(find.text('3DXTECH'), findsAtLeastNWidgets(1));
     });
 
-    testWidgets(
-        'editing a filament whose manufacturer is already cached does '
+    testWidgets('editing a filament whose manufacturer is already cached does '
         'NOT trigger a refresh (no-op fast path)', (tester) async {
       final filaments = _StubFilaments(
         repository: _repo(),
@@ -414,9 +428,7 @@ void main() {
       final manufacturers = _StubManufacturers(
         repository: _repo(),
         cancelToken: CancelToken(),
-        manufacturers: const [
-          ManufacturerOut(id: 'mfr-1', name: 'Polymaker'),
-        ],
+        manufacturers: const [ManufacturerOut(id: 'mfr-1', name: 'Polymaker')],
       );
       final existing = FilamentOut(
         id: 'f1',
@@ -424,11 +436,13 @@ void main() {
         material: 'PLA',
         manufacturerId: 'mfr-1',
       );
-      await tester.pumpWidget(_wrap(
-        filaments: filaments,
-        manufacturers: manufacturers,
-        existing: existing,
-      ));
+      await tester.pumpWidget(
+        _wrap(
+          filaments: filaments,
+          manufacturers: manufacturers,
+          existing: existing,
+        ),
+      );
       await tester.pumpAndSettle();
       expect(manufacturers.refreshCount, 0);
     });

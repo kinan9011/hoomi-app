@@ -10,13 +10,13 @@ import 'package:mocktail/mocktail.dart';
 class _MockDashboardRepository extends Mock implements DashboardRepository {}
 
 GroupStatistics sampleStats() => GroupStatistics(
-      totalUsers: 1,
-      totalItems: 42,
-      totalLocations: 5,
-      totalTags: 8,
-      totalItemPrice: 12345.67,
-      totalWithWarranty: 0,
-    );
+  totalUsers: 1,
+  totalItems: 42,
+  totalLocations: 5,
+  totalTags: 8,
+  totalItemPrice: 12345.67,
+  totalWithWarranty: 0,
+);
 
 void main() {
   late _MockDashboardRepository inner;
@@ -42,21 +42,24 @@ void main() {
 
   group('fetchStatistics', () {
     test('cache miss falls through to network and writes cache', () async {
-      when(() => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleStats());
+      when(
+        () => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleStats());
 
       final result = await cache.fetchStatistics();
       expect(result.totalItems, 42);
-      verify(() => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')))
-          .called(1);
+      verify(
+        () => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')),
+      ).called(1);
 
       final rows = await db.select(db.cachedEntities).get();
-      expect(rows.where((r) => r.entityType == 'dashboard_stats'),
-          isNotEmpty);
+      expect(rows.where((r) => r.entityType == 'dashboard_stats'), isNotEmpty);
     });
 
     test('cache hit returns cached value', () async {
-      await db.into(db.cachedEntities).insert(
+      await db
+          .into(db.cachedEntities)
+          .insert(
             CachedEntitiesCompanion.insert(
               id: '1:dashboard_stats:stats',
               groupId: 1,
@@ -67,8 +70,9 @@ void main() {
               updatedAt: 1700000000000,
             ),
           );
-      when(() => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleStats());
+      when(
+        () => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleStats());
 
       final result = await cache.fetchStatistics();
       expect(result.totalItems, 99);
@@ -78,33 +82,40 @@ void main() {
     });
 
     test('lastFetchedAt returns the cache row timestamp', () async {
-      when(() => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleStats());
+      when(
+        () => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleStats());
       await cache.fetchStatistics();
       final ts = await cache.lastFetchedAtFor('dashboard_stats', 'stats');
       expect(ts, isNotNull);
     });
 
-    test('group isolation: row for group 2 is invisible when activeGroupId=1',
-        () async {
-      await db.into(db.cachedEntities).insert(
-            CachedEntitiesCompanion.insert(
-              id: '2:dashboard_stats:stats',
-              groupId: 2,
-              entityType: 'dashboard_stats',
-              entityId: 'stats',
-              payloadJson:
-                  '{"totalUsers":1,"totalItems":777,"totalItemPrice":1.0,"totalLocations":1,"totalTags":1,"totalWithWarranty":0}',
-              updatedAt: 1700000000000,
-            ),
-          );
-      when(() => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => sampleStats());
+    test(
+      'group isolation: row for group 2 is invisible when activeGroupId=1',
+      () async {
+        await db
+            .into(db.cachedEntities)
+            .insert(
+              CachedEntitiesCompanion.insert(
+                id: '2:dashboard_stats:stats',
+                groupId: 2,
+                entityType: 'dashboard_stats',
+                entityId: 'stats',
+                payloadJson:
+                    '{"totalUsers":1,"totalItems":777,"totalItemPrice":1.0,"totalLocations":1,"totalTags":1,"totalWithWarranty":0}',
+                updatedAt: 1700000000000,
+              ),
+            );
+        when(
+          () => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => sampleStats());
 
-      final result = await cache.fetchStatistics();
-      expect(result.totalItems, 42);
-      verify(() => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')))
-          .called(1);
-    });
+        final result = await cache.fetchStatistics();
+        expect(result.totalItems, 42);
+        verify(
+          () => inner.fetchStatistics(cancelToken: any(named: 'cancelToken')),
+        ).called(1);
+      },
+    );
   });
 }

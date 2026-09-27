@@ -43,26 +43,24 @@ class _StubCurrenciesController extends CurrenciesController {
 }
 
 class _StubAccountListController extends AccountListController {
-  _StubAccountListController._() : super(
-    repository: _NoopRepository(),
-    cancelToken: CancelToken(),
-  );
+  _StubAccountListController._()
+    : super(repository: _NoopRepository(), cancelToken: CancelToken());
 
   factory _StubAccountListController.fixed() => _StubAccountListController._();
 
   @override
   AccountListState get state => const AccountListState(
-        status: AccountListStatus.loaded,
-        accounts: [
-          AccountOut(
-            id: 'parent-1',
-            name: 'Main',
-            category: 'cash',
-            accountType: 'single_account',
-            currency: 'EUR',
-          ),
-        ],
-      );
+    status: AccountListStatus.loaded,
+    accounts: [
+      AccountOut(
+        id: 'parent-1',
+        name: 'Main',
+        category: 'cash',
+        accountType: 'single_account',
+        currency: 'EUR',
+      ),
+    ],
+  );
 
   @override
   Future<void> load() async {}
@@ -145,26 +143,25 @@ void main() {
     registerFallbackValue(_FakeAccountUpdate());
   });
 
-  testWidgets(
-    'create mode: currency dropdown items come from provider',
-    (tester) async {
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
-      tester.view.physicalSize = const Size(800, 2400);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+  testWidgets('create mode: currency dropdown items come from provider', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(_harness(prefs));
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(_harness(prefs));
+    await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(const Key('walletCurrencyDropdown')));
-      await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('walletCurrencyDropdown')));
+    await tester.pumpAndSettle();
 
-      expect(find.text('USD — US Dollar (\$)').hitTestable(), findsOneWidget);
-      expect(find.text('EUR — Euro (€)').hitTestable(), findsOneWidget);
-    },
-  );
+    expect(find.text('USD — US Dollar (\$)').hitTestable(), findsOneWidget);
+    expect(find.text('EUR — Euro (€)').hitTestable(), findsOneWidget);
+  });
 
   testWidgets('edit mode: preselects account currency', (tester) async {
     SharedPreferences.setMockInitialValues({});
@@ -233,45 +230,43 @@ void main() {
     },
   );
 
-  testWidgets(
-    'create mode: submit sends backend-correct payload',
-    (tester) async {
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
+  testWidgets('create mode: submit sends backend-correct payload', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
 
-      AccountCreate? captured;
-      final spy = _SpyAccountFormController(
-        onSaveCreate: (req) => captured = req,
-      );
+    AccountCreate? captured;
+    final spy = _SpyAccountFormController(
+      onSaveCreate: (req) => captured = req,
+    );
 
-      await tester.pumpWidget(_harness(
+    await tester.pumpWidget(
+      _harness(
         prefs,
         formController: spy,
         listController: _StubAccountListController.fixed(),
-      ));
-      await tester.pumpAndSettle();
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      await tester.enterText(
-        find.byType(TextFormField).first,
-        'Main Wallet',
-      );
-      await tester.enterText(
-        find.byKey(const Key('walletInitialBalanceField')),
-        '12.50',
-      );
-      await tester.tap(find.text('Save Wallet'));
-      await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'Main Wallet');
+    await tester.enterText(
+      find.byKey(const Key('walletInitialBalanceField')),
+      '12.50',
+    );
+    await tester.tap(find.text('Save Wallet'));
+    await tester.pumpAndSettle();
 
-      expect(captured, isNotNull);
-      expect(captured!.name, 'Main Wallet');
-      expect(captured!.accountType, 'single_account');
-      expect(captured!.category, 'cash');
-      expect(captured!.currency, 'EUR');
-      expect(captured!.initialBalance, '12.50');
-      expect(captured!.color, '#9E9E9E');
-      expect(captured!.status, AccountStatus.active);
-    },
-  );
+    expect(captured, isNotNull);
+    expect(captured!.name, 'Main Wallet');
+    expect(captured!.accountType, 'single_account');
+    expect(captured!.category, 'cash');
+    expect(captured!.currency, 'EUR');
+    expect(captured!.initialBalance, '12.50');
+    expect(captured!.color, '#9E9E9E');
+    expect(captured!.status, AccountStatus.active);
+  });
 
   testWidgets(
     'create mode: parent dropdown sends parentAccountId when chosen',
@@ -284,17 +279,16 @@ void main() {
         onSaveCreate: (req) => captured = req,
       );
 
-      await tester.pumpWidget(_harness(
-        prefs,
-        formController: spy,
-        listController: _StubAccountListController.fixed(),
-      ));
+      await tester.pumpWidget(
+        _harness(
+          prefs,
+          formController: spy,
+          listController: _StubAccountListController.fixed(),
+        ),
+      );
       await tester.pumpAndSettle();
 
-      await tester.enterText(
-        find.byType(TextFormField).first,
-        'Sub Wallet',
-      );
+      await tester.enterText(find.byType(TextFormField).first, 'Sub Wallet');
       await tester.ensureVisible(find.byKey(const Key('walletParentDropdown')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('walletParentDropdown')));
@@ -310,67 +304,66 @@ void main() {
     },
   );
 
-  testWidgets(
-    'edit mode: change status to archived and submit',
-    (tester) async {
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
-      final controller = _MockAccountDetailControllerForEdit();
-      when(() => controller.state).thenReturn(
-        const AsyncValue.data(
-          AccountOut(
-            id: 'a1',
-            name: 'Wallet',
-            category: 'cash',
-            accountType: 'single_account',
-            currency: 'EUR',
-          ),
+  testWidgets('edit mode: change status to archived and submit', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final controller = _MockAccountDetailControllerForEdit();
+    when(() => controller.state).thenReturn(
+      const AsyncValue.data(
+        AccountOut(
+          id: 'a1',
+          name: 'Wallet',
+          category: 'cash',
+          accountType: 'single_account',
+          currency: 'EUR',
         ),
-      );
-      when(() => controller.addListener(any(), fireImmediately: true)).thenAnswer(
-        (invocation) {
-          final listener =
-              invocation.positionalArguments.first
-                  as void Function(AsyncValue<AccountOut>);
-          listener(controller.state);
-          return () {};
-        },
-      );
+      ),
+    );
+    when(() => controller.addListener(any(), fireImmediately: true)).thenAnswer(
+      (invocation) {
+        final listener =
+            invocation.positionalArguments.first
+                as void Function(AsyncValue<AccountOut>);
+        listener(controller.state);
+        return () {};
+      },
+    );
 
-      AccountUpdate? captured;
-      final spy = _SpyAccountFormController(
-        onSaveCreate: (_) {},
-        onSaveEdit: (_, req) => captured = req,
-      );
+    AccountUpdate? captured;
+    final spy = _SpyAccountFormController(
+      onSaveCreate: (_) {},
+      onSaveEdit: (_, req) => captured = req,
+    );
 
-      tester.view.physicalSize = const Size(800, 2400);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(
-        _harness(
-          prefs,
-          accountId: 'a1',
-          accountDetailController: controller,
-          formController: spy,
-        ),
-      );
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      _harness(
+        prefs,
+        accountId: 'a1',
+        accountDetailController: controller,
+        formController: spy,
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      await tester.ensureVisible(find.byKey(const Key('walletStatusDropdown')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('walletStatusDropdown')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Archived').last);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Save Changes'));
-      await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('walletStatusDropdown')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('walletStatusDropdown')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Archived').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save Changes'));
+    await tester.pumpAndSettle();
 
-      expect(captured, isNotNull);
-      expect(captured!.status, AccountStatus.archived);
-      expect(captured!.name, 'Wallet');
-      expect(captured!.currency, 'EUR');
-    },
-  );
+    expect(captured, isNotNull);
+    expect(captured!.status, AccountStatus.archived);
+    expect(captured!.name, 'Wallet');
+    expect(captured!.currency, 'EUR');
+  });
 }

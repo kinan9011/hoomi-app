@@ -146,7 +146,9 @@ class _PrintingFilamentFormDialogState
     if (_manufacturerId != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        final list = ref.read(printingManufacturersControllerProvider).manufacturers;
+        final list = ref
+            .read(printingManufacturersControllerProvider)
+            .manufacturers;
         if (list.any((m) => m.id == _manufacturerId)) return;
         ref.read(printingManufacturersControllerProvider.notifier).refresh();
       });
@@ -359,7 +361,8 @@ class _PrintingFilamentFormDialogState
     // synthetic item so Flutter's DropdownButtonFormField invariant passes.
     // The post-frame refresh in initState will replace the list with real
     // data on the next rebuild.
-    final hasIdInList = _manufacturerId == null ||
+    final hasIdInList =
+        _manufacturerId == null ||
         manufacturers.any((m) => m.id == _manufacturerId);
     final mfrItems = <DropdownMenuItem<String?>>[
       const DropdownMenuItem<String?>(value: null, child: Text('None')),
