@@ -30,13 +30,11 @@ class CachedRecipesRepository implements RecipesRepository {
     LocalMutationEvent? localMutationBus,
     PendingSyncRegistry? pendingSyncRegistry,
     DateTime Function()? clock,
-    Duration refreshCooldown = const Duration(seconds: 5),
   }) : _inner = inner,
        _outbox = outbox,
        _localMutationBus = localMutationBus,
        _pendingSyncRegistry = pendingSyncRegistry,
-       _clock = clock ?? DateTime.now,
-       _refreshCooldown = refreshCooldown;
+       _clock = clock ?? DateTime.now;
 
   static const _entityType = 'recipe';
   static const _listEntityType = 'recipe_list';
@@ -48,7 +46,6 @@ class CachedRecipesRepository implements RecipesRepository {
   final LocalMutationEvent? _localMutationBus;
   final PendingSyncRegistry? _pendingSyncRegistry;
   final DateTime Function() _clock;
-  final Duration _refreshCooldown;
 
   int? _groupId() => activeGroupId();
 

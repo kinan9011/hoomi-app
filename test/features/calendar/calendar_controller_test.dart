@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/features/calendar/models/calendar_event.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_controller.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
@@ -43,7 +44,9 @@ void main() {
     test('loadMonth sets status to loaded on success', () async {
       final month = DateTime(2026, 5);
       final day = DateTime.utc(2026, 5, 14);
-      final entry = _makeEntry(id: 'e1', scheduledDate: day);
+      final entry = CalendarEventMaintenance(
+        _makeEntry(id: 'e1', scheduledDate: day),
+      );
 
       when(
         () => repository.fetchMonthEvents(
@@ -65,7 +68,9 @@ void main() {
     test('loadMonth caches month key and skips re-fetch', () async {
       final month = DateTime(2026, 5);
       final day = DateTime.utc(2026, 5, 14);
-      final entry = _makeEntry(id: 'e1', scheduledDate: day);
+      final entry = CalendarEventMaintenance(
+        _makeEntry(id: 'e1', scheduledDate: day),
+      );
 
       when(
         () => repository.fetchMonthEvents(
@@ -97,8 +102,12 @@ void main() {
       final mayDay = DateTime.utc(2026, 5, 10);
       final juneDay = DateTime.utc(2026, 6, 5);
 
-      final entryMay = _makeEntry(id: 'may', scheduledDate: mayDay);
-      final entryJune = _makeEntry(id: 'june', scheduledDate: juneDay);
+      final entryMay = CalendarEventMaintenance(
+        _makeEntry(id: 'may', scheduledDate: mayDay),
+      );
+      final entryJune = CalendarEventMaintenance(
+        _makeEntry(id: 'june', scheduledDate: juneDay),
+      );
 
       when(
         () => repository.fetchMonthEvents(
@@ -143,7 +152,9 @@ void main() {
     test('eventsForDay normalizes to UTC date key', () async {
       final month = DateTime(2026, 5);
       final utcKey = DateTime.utc(2026, 5, 14);
-      final entry = _makeEntry(id: 'e1', scheduledDate: utcKey);
+      final entry = CalendarEventMaintenance(
+        _makeEntry(id: 'e1', scheduledDate: utcKey),
+      );
 
       when(
         () => repository.fetchMonthEvents(

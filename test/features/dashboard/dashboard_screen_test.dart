@@ -184,6 +184,7 @@ void main() {
       groupInfo: AsyncData(
         GroupInfo(id: 'group-1', name: 'Test Group', currency: 'USD'),
       ),
+      isSaving: false,
     ),
   }) async {
     tester.view.physicalSize = size;
@@ -395,6 +396,7 @@ void main() {
         groupInfo: AsyncData(
           GroupInfo(id: 'group-1', name: 'Test Group', currency: 'USD'),
         ),
+        isSaving: false,
       ),
     );
     final router = GoRouter(

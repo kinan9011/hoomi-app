@@ -3,11 +3,8 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:drift/drift.dart' show Value;
 
 import '../../../core/logging/logs.dart';
-import '../../../core/offline/hoomi_offline_database.dart';
-import '../../items/models/item_models.dart';
 import '../../maintenance/data/cached_maintenance_repository.dart';
 import '../../subscription_tracker/data/subscription_tracker_repository.dart';
 import '../models/calendar_event.dart';
@@ -35,18 +32,15 @@ class CachedCalendarRepository implements CalendarRepository {
     required SubscriptionTrackerRepository subscriptionTracker,
     required this.activeGroupId,
     required this.onlineStatus,
-    DateTime Function()? clock,
   }) : _inner = inner,
        _maintenance = maintenance,
-       _subscriptionTracker = subscriptionTracker,
-       _clock = clock ?? DateTime.now;
+       _subscriptionTracker = subscriptionTracker;
 
   final CalendarRepository _inner;
   final CachedMaintenanceRepository _maintenance;
   final SubscriptionTrackerRepository _subscriptionTracker;
   final int? Function() activeGroupId;
   final OnlineStatusSnapshot onlineStatus;
-  final DateTime Function() _clock;
 
   @override
   Future<Map<DateTime, List<CalendarEvent>>> fetchMonthEvents(

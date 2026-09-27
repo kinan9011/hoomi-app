@@ -7,7 +7,6 @@ import 'package:dio/dio.dart';
 
 import '../../../core/events/local_mutation_event.dart';
 import '../../../core/logging/logs.dart';
-import '../../../core/offline/client_id_generator.dart';
 import '../../../core/offline/hoomi_offline_database.dart';
 import '../../../core/offline/outbox_controller.dart';
 import '../../../core/offline/outbox_operation.dart';
@@ -65,8 +64,6 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
   String _listKey(int groupId, String status, int page, int pageSize) {
     return 'maintenance:list:$groupId:status=$status:page=$page:size=$pageSize';
   }
-
-  String _entryKey(String id) => id;
 
   String _cacheRowId(int groupId, String entityId) =>
       '$groupId:$_entityType:$entityId';

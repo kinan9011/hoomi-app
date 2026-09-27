@@ -38,16 +38,12 @@ void main() {
     testWidgets('renders swatch and current value, opens dialog on tap', (
       tester,
     ) async {
-      String? captured;
       await tester.pumpWidget(
         MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: HoomiColorPickerField(
-              value: '#1E88E5',
-              onChanged: (v) => captured = v,
-            ),
+            body: HoomiColorPickerField(value: '#1E88E5', onChanged: (_) {}),
           ),
         ),
       );
@@ -62,16 +58,12 @@ void main() {
     });
 
     testWidgets('cancel closes dialog and preserves value', (tester) async {
-      String? captured;
       await tester.pumpWidget(
         MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: HoomiColorPickerField(
-              value: '#1E88E5',
-              onChanged: (v) => captured = v,
-            ),
+            body: HoomiColorPickerField(value: '#1E88E5', onChanged: (_) {}),
           ),
         ),
       );

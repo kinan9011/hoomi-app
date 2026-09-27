@@ -86,7 +86,6 @@ void main() {
         for (final r in pantryDashboardWidgets) r.builder(),
       ];
       expect(widgets.length, 9);
-      expect(widgets.every((w) => w != null), isTrue);
     });
   });
 }

@@ -128,8 +128,7 @@ class _ShoppingItemPhotoSheetState
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final hasPhoto =
-        widget.item.photoPath != null && widget.item.photoPath!.isNotEmpty;
+    final hasPhoto = widget.item.photoPath.isNotEmpty;
 
     return SafeArea(
       child: Align(

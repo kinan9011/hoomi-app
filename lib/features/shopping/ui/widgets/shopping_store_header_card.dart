@@ -29,7 +29,6 @@ class ShoppingStoreHeaderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
-    final l10n = AppLocalizations.of(context)!;
     final count = aisleCount ?? store.aisles.length;
     final storeColor = _parseHex(store.color, colors.accent);
 

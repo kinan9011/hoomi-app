@@ -1,10 +1,6 @@
-import 'dart:async';
-import 'dart:convert';
-
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/conflict_record_store.dart';
-import 'package:hoomi_app/core/offline/conflict_record_store_provider.dart';
 import 'package:hoomi_app/core/offline/conflict_resolver.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
@@ -113,7 +109,7 @@ void main() {
         ),
       );
 
-      final record = await outbox.enqueue(
+      await outbox.enqueue(
         entityType: 'maintenance_entry',
         entityId: 'm1',
         operation: OutboxOperation.update,

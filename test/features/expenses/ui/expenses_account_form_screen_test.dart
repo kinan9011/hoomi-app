@@ -24,9 +24,6 @@ class _MockRepo extends Mock implements SettingsRepository {}
 class _MockAccountDetailController extends Mock
     implements AccountDetailController {}
 
-class _MockAccountListController extends Mock
-    implements AccountListController {}
-
 class _FakeAccountCreate extends Fake implements AccountCreate {}
 
 class _FakeAccountUpdate extends Fake implements AccountUpdate {}

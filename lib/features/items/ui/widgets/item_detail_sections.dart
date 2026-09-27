@@ -13,7 +13,6 @@ import '../../data/item_detail_controller.dart';
 import '../../data/items_repository.dart';
 import '../../models/item_models.dart';
 import 'item_attachment_row.dart';
-import 'photo_card_with_star.dart';
 
 final itemSubItemsProvider = FutureProvider.autoDispose
     .family<List<ItemSummary>, String>((ref, itemId) async {
@@ -195,18 +194,16 @@ class ItemDetailSections extends ConsumerWidget {
                   l10n.itemFormConditionLabel,
                   item.condition!,
                 ),
-              if ((dateFmt.format(item.createdAt) ?? '').isNotEmpty)
-                detailRow(
-                  Icons.star_outline,
-                  l10n.createdAt,
-                  dateFmt.format(item.createdAt.toLocal()),
-                ),
-              if ((dateFmt.format(item.updatedAt) ?? '').isNotEmpty)
-                detailRow(
-                  Icons.star_outline,
-                  l10n.updatedAt,
-                  dateFmt.format(item.updatedAt.toLocal()),
-                ),
+              detailRow(
+                Icons.star_outline,
+                l10n.createdAt,
+                dateFmt.format(item.createdAt.toLocal()),
+              ),
+              detailRow(
+                Icons.star_outline,
+                l10n.updatedAt,
+                dateFmt.format(item.updatedAt.toLocal()),
+              ),
               // ── Inline quantity control (ITEM-09) ──────────────────────
               const SizedBox(height: HoomiSpacing.sm),
               Consumer(

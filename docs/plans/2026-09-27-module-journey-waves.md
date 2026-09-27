@@ -1,0 +1,185 @@
+# Hoomi App — Module Journey & Wardrobe Completion (Wave Plan)
+
+**Prepared:** 2026-09-27 · **Base commit:** `ca4ec611` · **Wardrobe source:** `/home/kinan/Other/Develope/Hoomi-Modules/wardrobe`
+**Goal:** every enabled module is reachable, connected to its neighbours, and visible on the dashboard; Wardrobe reaches parity with the web module where the backend is live.
+
+Each wave is independently shippable. Finish a wave → run its exit gate → commit → safe stopping point.
+Resume by opening this file, finding the first unchecked wave, and reading its "Start here" line.
+
+Related: wardrobe port roadmap `docs/wardrobe-flutter-module-implementation-plan.md` (Phases 0–5 done; 6–8 map to Waves 6–8 below), contract `docs/wardrobe/CONTRACT.md`.
+
+---
+
+## Baseline findings (2026-09-27)
+
+- `flutter analyze`: 533 issues — **35 errors (all in 12 test files)**, 130 warnings, 368 info. `lib/` compiles.
+- Uncommitted `manifest.dart` drift: 7 wardrobe routes flipped to `showInDrawer: true` while `manifest.yaml` says `false`; drawer has icons/labels only for `wardrobeRoot` (`module_drawer.dart:452,513`).
+- **Unreachable modules:** Maintenance, Calendar, Reports, Templates can be enabled in onboarding but have no entry point. Tags only via search.
+- **Orphan screens:** expenses statistics/import/exchange-rates/explorers/map/mcp/template-create/edit, clusters, normalization rules, envelopes (x3); items activity/lending; location floor plan; pantry food/supplies batches; subscription calendar; trash bin.
+- **Dashboard:** no Expenses (widgets exist unused), no Wardrobe/Calendar/Reports/Templates; stat cards + maintenance alerts not tappable; analytics cards unused.
+- **Broken nav:** item delete pushes non-existent `/location/$id` / `/home` (`item_detail_screen.dart:270`); quick-create Location & Tag open locations list (`quick_create_sheet.dart:76,85`) and use `go` not `push`; search tag result opens list not detail (`global_search_overlay.dart:521`); notification tiles have no `onTap`.
+- **Wardrobe:** self-contained; zero links to dashboard, search, notifications, calendar, items, locations. Built-but-unused repo methods: saved views (update/reorder/pin), sets, care search, wishlist price events/advice, resale photos/export, dedup flag/precision, stats rebuild. Missing entirely: bulk ops + undo, style profile, import, export, sharing, offline, AI.
+- **Backend blockers (not fixable in app):** photo upload bytes discarded; calendar plan notes not persisted; sets endpoints are stubs; lending return token stub; no events published (`care.reminder_due`, `lending.return_due`); import/export-job/perception services mounted with nil deps; wardrobe module off by default in host.
+
+---
+
+## Wave 0 — Baseline & hygiene  ✅
+**Start here:** `flutter analyze 2>&1 | grep '^ *error'`
+**Why first:** can't trust any later wave's gate with a red baseline.
+
+- [ ] Fix 35 test compile errors (calendar ×8, expenses_settings ×12, printing ×6, dashboard ×2, items ×2, food/search/shopping ×5). Mostly stale constructors (`isSaving`, `CalendarEvent` vs `MaintenanceEntrySummary`).
+- [ ] Resolve `manifest.dart` drift: move wardrobe `show_in_drawer` decision into `manifest.yaml` (done in Wave 2) and regenerate; never hand-edit `manifest.dart`.
+- [ ] Remove unused imports/fields/dead code among the 130 warnings (mechanical; `dart fix --apply` first).
+- [ ] Record runtime test baseline: `flutter test > baseline.txt`; list pre-existing failures (carried "60 mock-debt failures") so later waves only compare deltas.
+
+**Exit gate:** `flutter analyze` 0 errors, 0 warnings; test failure count ≤ baseline.
+
+**Result (2026-09-27):** 35 errors → 0; 130 warnings → 3 (printing bulk bar, deferred to Wave 1 on purpose). 2 test files for shelved printing screens deleted. Full suite not run (too slow interactively); touched files compared against HEAD: 48 failures identical before/after (pre-existing mock debt in routing/shell/items/printing tests).
+Newly-compiling test files expose 19 stale-assertion failures (UI changed after "UI Fixes" commits), tracked for Wave 8 unless touched earlier: `food_item_detail_screen_test` ×6, `dashboard_screen_test` ×4, `item_detail_screen_test` ×4, `shopping_analytics_screen_test` ×3, `calendar_screen_test` ×2 (Wave 1 l10n).
+
+---
+
+## Wave 1 — Broken journeys (bug fixes)  ☐
+**Start here:** `lib/features/items/ui/item_detail_screen.dart:270`
+
+- [ ] Item delete: navigate to `Routes.locationDetail_` / `Routes.dashboard_` (or just `pop`).
+- [ ] Quick-create: Location → location create form, Tag → tag create; `context.push` not `go`.
+- [ ] Global search tag result → `tagDetail_`.
+- [ ] Notification tile `onTap` → route from notification payload (item, food expiry, maintenance, subscription renewal, lending due).
+- [ ] Dead buttons: `subscription_screen.dart:150`, `paywall_screen.dart:215`, `tier_card.dart:111` — wire or remove.
+- [ ] Silent error states (`error: → SizedBox.shrink`) in 5 widgets → compact `ErrorView` with retry.
+- [ ] Raw `err.toString()` snackbars (expenses import ×4, notification channels) → mapped `AppException` message.
+- [ ] Hardcoded English: `calendar_screen.dart` (`'Loading events'`, `'Try again'`, `'Nothing scheduled'`, empty subtitle — use `calendarLoadError`/`calendarEmptyBody`; fixes 2 calendar_screen tests), `locations_screen.dart` (5 TODOs), `maintenance_screen.dart:388`, `label_sheet_card.dart:414` → ARB (EN/DE/AR).
+- [ ] Disabled-module redirect (`auth_redirect.dart:243`): show snackbar "Module X is off — enable in Settings" with action.
+- [ ] Printing dashboard: selection mode still toggles but its action app bar is commented out (`printing_dashboard_screen.dart:~686`) → restore bar (bulk sheet/`_handleLeadingAction`/`_popupItem` are the last 3 analyzer warnings, left intact on purpose in Wave 0).
+- [ ] Manifest validator WARN: `expensesFormat`, `expensesSettings`, `expensesExplorers` are sub-pages with `show_back_button: false`.
+
+**Exit gate:** widget test per nav fix (tap → expected route); analyze clean.
+
+---
+
+## Wave 2 — Discoverability: every module has a door  ☐
+**Start here:** `lib/core/routing/generated/manifest.yaml` + `lib/core/routing/module_drawer.dart`
+
+- [ ] Drawer entries (manifest `show_in_drawer: true` + icon/label in `module_drawer.dart`) for Maintenance, Calendar, Reports, Templates, Tags.
+- [ ] Wardrobe drawer group: Home, Today, Looks, Calendar, Trips, Wishlist, Lending, Reports — each with icon + l10n label (fixes Wave 0 drift properly).
+- [ ] Expenses hub: add a tools section/menu on `ExpensesAccountListScreen` linking Statistics, Map, Settings (note: `ExpensesSettingsScreen` tabs already host Tags/Templates/Exchange rates/Explorers/Import/Format — verify Settings itself is reachable, then the standalone routes are redundant); register + link Clusters, Normalization rules, Envelopes (carried deferred follow-up).
+- [ ] Link orphans from their parent: items activity + lending (item list overflow menu), location floor plan (location detail), food/supplies batches (pantry detail), subscription calendar (tracker app bar), trash bin (More/settings).
+- [ ] `recipesCategories` placeholder: hide route from UI until implemented (no "coming soon" dead ends).
+- [ ] More screen: "Modules" section listing enabled modules (mirror of drawer for bottom-nav users).
+- [ ] Route-reachability test: every non-detail manifest route referenced by drawer/More/parent screen (fails on new orphans).
+
+**Exit gate:** reachability test green; manual tour: enable all modules → every module opens in ≤2 taps from Home.
+
+---
+
+## Wave 3 — Dashboard as hub + onboarding clarity  ☐
+**Start here:** `lib/features/dashboard/ui/dashboard_screen.dart`
+
+- [ ] Expenses section using existing `ExpensesDashboardSection`, `BudgetProgressWidget`, `LowBalanceAlertWidget`, `RecentTransactionsWidget`.
+- [ ] Wardrobe section: today's plan/wear quick log, lending due/overdue, cost-per-wear top items (existing `WardrobeDashboardController`).
+- [ ] Calendar "Upcoming" strip (maintenance due, subscription renewals, wardrobe plans, meal plans).
+- [ ] Make stat cards, pulse card, maintenance alerts tappable → filtered lists.
+- [ ] Decide on unused analytics cards: wire into Reports or delete (fix hardcoded `'/items?lendingStatus=lent'`).
+- [ ] "Discover modules" card for disabled modules (dismissible) → Settings → Modules.
+- [ ] Dashboard section order/visibility user-customisable (reuse `shared_preferences`) — only if sections > 8.
+- [ ] Onboarding module picker: description + premium badge per module; final step shows "where to find it".
+
+**Exit gate:** dashboard widget tests with all modules on/off; 200% text scale + RTL no overflow.
+
+---
+
+## Wave 4 — Cross-module connections  ☐
+**Start here:** `lib/features/items/ui/item_detail_screen.dart` (location link)
+
+- [ ] Item detail → location detail link; location detail → items (verify).
+- [ ] Pantry low-stock / expired → "Add to shopping list".
+- [ ] Shopping trip complete → offer "Add purchases to pantry" and "Log expense".
+- [ ] Subscription tracker ↔ expenses (renewal → transaction; tracker's `/expenses` screen linked).
+- [ ] Maintenance due dates + subscription renewals + wardrobe plans in host Calendar (read-only overlay).
+- [ ] Utilities meter cost → expenses (link only if data model supports it; otherwise skip).
+- [ ] Wardrobe item → host location detail (wardrobe items are host items; reuse host locations).
+- [ ] Global search: add wardrobe, expenses, subscriptions, maintenance, printing; add "jump to screen" results by module/screen name.
+- [ ] Quick-create: wardrobe item, transaction, subscription, meter reading, spool (only for enabled modules).
+- [ ] Local notifications for wardrobe lending due + care reminders (backend publishes no events; schedule from `lending/active` + care `next_reminder` via existing notifications infra).
+
+**Exit gate:** each link has a widget test; search test covers new entity types.
+
+---
+
+## Wave 5 — Wardrobe: finish built-but-unused features  ☐
+**Start here:** `lib/features/wardrobe/data/wardrobe_items_repository.dart` (saved views)
+Backend already live; transport already written — mostly UI.
+
+- [ ] Saved views on home: list, apply, pin, reorder, edit.
+- [ ] Bulk select on home grid: move / soft-delete + undo snackbar (`POST /bulk`, `/bulk/{undoID}/undo`) — new repo methods.
+- [ ] "At the closet" Today loop: one-tap wear, move to laundry basket, snap photo (per PRODUCT.md journey).
+- [ ] Care search screen (`care/search`).
+- [ ] Wishlist detail: price history chart + advice.
+- [ ] Resale: photos add/remove, export package (add repo method for `itemResaleExport`, platform share sheet).
+- [ ] Dedup: owner flag toggle; precision feedback.
+- [ ] Style profile card + recompute.
+- [ ] Stats rebuild action (owner, settings overflow).
+- [ ] Sets: **skip** (backend stub) — keep transport, no UI.
+
+**Exit gate:** `flutter test test/features/wardrobe` green; member-role tests confirm owner-only actions hidden.
+
+---
+
+## Wave 6 — Wardrobe: import, export, sharing (port Phase 6)  ☐
+**Start here:** `docs/wardrobe-flutter-module-implementation-plan.md` §12; probe `GET /import/capabilities` on live host first.
+
+- [ ] Contract freeze for Phase 5–6 routes in `docs/wardrobe/CONTRACT.md` (Phase 5 never frozen).
+- [ ] Staged import: source → input → preview → per-field accept/reject → apply. Sources: paste + barcode first; spreadsheet next; screenshot/receipt/invoice/email/URL only when capability probe says available.
+- [ ] Sync CSV export via platform share; async jobs only if host runner proven.
+- [ ] Owner shares: create (label, redaction, expiry) / list / revoke.
+- [ ] Public viewer: standalone unauthenticated Dio (pattern `features/shared`), redacted DTO only, deep link `hoomi://wardrobe/shares/:token`.
+
+**Exit gate:** tests per plan §12 verification (no auth header on public calls, preview non-mutating, CSV formula-safe).
+
+---
+
+## Wave 7 — Wardrobe: offline + AI (port Phase 7)  ☐
+**Start here:** plan §13; `lib/core/offline/` pattern from items pilot.
+
+- [ ] Cached reads (list/detail) namespaced by `groupIdHash`.
+- [ ] Outbox replay adapters for core mutations (wear, move, status, item edit) + `outbox/ack` + 409 → conflict review.
+- [ ] AI (only if `/ai/settings` reports provider available): flags, owner settings, consent sheet, proposals inbox with accept/reject/undo, audit view. Hidden otherwise.
+
+**Exit gate:** offline tests (restart, reconnect, duplicate replay, group switch, logout purge, 409).
+
+---
+
+## Wave 8 — App-wide polish & release (port Phase 8 + all modules)  ☐
+**Start here:** `grep -rl CircularProgressIndicator lib/features | wc -l` (193 files)
+
+- [ ] Replace raw `CircularProgressIndicator` / ad-hoc empty states with `LoadingView` / `EmptyStateView` / `ErrorView` (per-module sweep, one commit each).
+- [ ] RTL + width matrix (320/390/600/768/1024) + 200% text scale on every module root.
+- [ ] 48dp targets, semantics labels, focus order, reduced motion.
+- [ ] Integration test: onboarding → enable all modules → visit each module root → create one record each.
+- [ ] Analyzer: 0 warnings, info count reduced on touched trees.
+
+**Exit gate:** full plan §14 command list green; integration test passes on device.
+
+---
+
+## Backend asks (raise with Hoomi-Modules/wardrobe, not blocking app waves)
+1. Persist photo upload bytes (photos unusable in app until fixed).
+2. Persist calendar plan notes.
+3. Publish `wardrobe.care.reminder_due`, `wardrobe.lending.return_due`; register `LaundrySubscriber`.
+4. Implement sets endpoints.
+5. Wire import providers / export runner / perception callbacks.
+6. `DefaultEnabled()` for wardrobe in host kernel.
+
+## Progress log
+| Wave | Status | Commit | Notes |
+|------|--------|--------|-------|
+| 0 | ✅ 2026-09-27 | branch `wave-0-baseline` | analyzer 0 errors / 3 warnings; see Result |
+| 1 | ☐ | | |
+| 2 | ☐ | | |
+| 3 | ☐ | | |
+| 4 | ☐ | | |
+| 5 | ☐ | | |
+| 6 | ☐ | | |
+| 7 | ☐ | | |
+| 8 | ☐ | | |

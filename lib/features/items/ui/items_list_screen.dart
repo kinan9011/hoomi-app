@@ -11,7 +11,6 @@ import 'package:share_plus/share_plus.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
-import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
@@ -128,7 +127,6 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(itemsControllerProvider);
     final controller = ref.read(itemsControllerProvider.notifier);
 

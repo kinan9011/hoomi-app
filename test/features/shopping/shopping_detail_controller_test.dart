@@ -103,7 +103,7 @@ Widget _detailScreen(
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const ShoppingListDetailScreen(listId: 'list-1'),
+      home: const ShoppingListDetailScreen(listId: 'list-1', showAppBar: true),
     ),
   );
 }

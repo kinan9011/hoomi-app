@@ -31,8 +31,7 @@ Widget _wrap({required PrintingRepository repo}) {
 const _printer = PrinterOut(id: 'p-1', name: 'Voron', activeSpoolId: 'spool-1');
 
 class _RecordingRepo implements PrintingRepository {
-  _RecordingRepo(this._dio);
-  final Dio _dio;
+  _RecordingRepo(Dio _);
   final List<String> fetchSpoolJobsCalls = [];
 
   @override

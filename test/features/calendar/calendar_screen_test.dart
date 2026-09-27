@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/features/calendar/models/calendar_event.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_controller.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_repository.dart';
@@ -65,7 +66,7 @@ Future<void> _pumpCalendarScreen(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [calendarControllerProvider.overrideWith((ref) => controller)],
-      child: const MaterialApp(
+      child: MaterialApp(
         theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -105,7 +106,8 @@ void main() {
           overrides: [
             calendarControllerProvider.overrideWith((ref) => controller),
           ],
-          child: const MaterialApp(
+          child: MaterialApp(
+            theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: CalendarScreen(),
@@ -160,7 +162,9 @@ void main() {
       final now = DateTime.now();
       final todayUtc = DateTime.utc(now.year, now.month, now.day);
       final monthKey = DateTime.utc(now.year, now.month);
-      final entry = _makeEntry(id: 'e1', scheduledDate: todayUtc);
+      final entry = CalendarEventMaintenance(
+        _makeEntry(id: 'e1', scheduledDate: todayUtc),
+      );
 
       await _pumpCalendarScreen(
         tester,

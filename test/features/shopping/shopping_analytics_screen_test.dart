@@ -26,7 +26,7 @@ Widget _wrap(_MockRepo repo) {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const ShoppingAnalyticsScreen(),
+      home: const ShoppingAnalyticsScreen(showAppBar: true),
     ),
   );
 }

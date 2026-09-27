@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
-import 'package:hoomi_app/features/printing/data/printing_manufacturers_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/exceptions.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
@@ -46,23 +45,6 @@ class _Repo implements PrintingRepository {
 
   @override
   noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
-class _FakeManufacturersController extends PrintingManufacturersController {
-  _FakeManufacturersController({required this.refreshCount})
-    : super(repository: _Repo(), cancelToken: CancelToken()) {
-    state = state.copyWith(
-      status: PrintingManufacturersStatus.loaded,
-      manufacturers: const [],
-    );
-  }
-
-  final ValueNotifier<int> refreshCount;
-
-  @override
-  Future<void> refresh() async {
-    refreshCount.value = refreshCount.value + 1;
-  }
 }
 
 ExternalFilament _item() => const ExternalFilament(

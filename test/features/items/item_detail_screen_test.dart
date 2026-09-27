@@ -76,7 +76,7 @@ void main() {
             state.itemId,
           ).overrideWith((ref) => controller),
         ],
-        child: const MaterialApp(
+        child: MaterialApp(
           theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

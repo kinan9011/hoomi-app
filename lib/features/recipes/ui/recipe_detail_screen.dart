@@ -989,7 +989,6 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     AppLocalizations l10n,
   ) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
 
     return _SectionBlock(
       title: l10n.recipeDetailIngredients,

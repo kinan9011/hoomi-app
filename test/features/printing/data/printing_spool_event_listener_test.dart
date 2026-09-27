@@ -4,7 +4,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/websocket/websocket_event.dart';
-import 'package:hoomi_app/core/websocket/websocket_provider.dart';
 import 'package:hoomi_app/core/websocket/websocket_service.dart';
 import 'package:hoomi_app/features/printing/data/printing_filaments_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_label_presets_controller.dart';
@@ -15,12 +14,9 @@ import 'package:hoomi_app/features/printing/data/printing_settings_controller.da
 import 'package:hoomi_app/features/printing/data/printing_spool_detail_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_spool_event_listener.dart';
 import 'package:hoomi_app/features/printing/data/printing_spools_controller.dart';
-import 'package:hoomi_app/features/printing/models/printing_models.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockRepo extends Mock implements PrintingRepository {}
-
-class _MockSpoolDetailRepo extends Mock implements PrintingRepository {}
 
 class _FakeWebSocketService extends WebSocketService {
   _FakeWebSocketService(this._controller)

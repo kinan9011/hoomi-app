@@ -1221,10 +1221,9 @@ class _SeasonalItemCard extends StatelessWidget {
 }
 
 class _AnalyticsCard extends StatelessWidget {
-  const _AnalyticsCard({this.title, this.supportingText, required this.child});
+  const _AnalyticsCard({this.title, required this.child});
 
   final String? title;
-  final String? supportingText;
   final Widget child;
 
   @override
@@ -1254,15 +1253,6 @@ class _AnalyticsCard extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              if (supportingText != null) ...[
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  supportingText!,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.inkMuted,
-                  ),
-                ),
-              ],
               const SizedBox(height: HoomiSpacing.md),
             ],
             child,

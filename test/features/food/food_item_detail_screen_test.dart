@@ -160,7 +160,7 @@ void main() {
             ).copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
-          home: FoodItemDetailScreen(itemId: detail.id),
+          home: FoodItemDetailScreen(itemId: detail.id, showAppBar: true),
         ),
       ),
     );

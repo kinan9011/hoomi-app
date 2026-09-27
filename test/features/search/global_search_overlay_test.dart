@@ -26,7 +26,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 /// Stub repository that never contacts the network. Returns configurable
 /// results for [fetchItems].
 class _StubItemsRepository extends ItemsRepository {
-  _StubItemsRepository({this.fetchResult}) : super(Dio());
+  _StubItemsRepository() : super(Dio());
 
   ItemsPage? fetchResult;
   int fetchCallCount = 0;
@@ -43,9 +43,9 @@ class _StubItemsRepository extends ItemsRepository {
 }
 
 class _StubSuppliesRepository extends SuppliesRepository {
-  _StubSuppliesRepository({this.items = const []}) : super(Dio());
+  _StubSuppliesRepository() : super(Dio());
 
-  final List<SupplyItemOut> items;
+  final List<SupplyItemOut> items = const [];
   int fetchCallCount = 0;
 
   @override
@@ -81,6 +81,8 @@ class _StubLocationsRepository extends LocationsRepository {
   Future<List<LocationSummary>> fetchLocations({
     bool filterChildren = false,
     CancelToken? cancelToken,
+    List<String> assignedModules = const [],
+    List<String> itemTypes = const [],
   }) async {
     fetchCallCount++;
     return locations;
@@ -103,8 +105,8 @@ class _StubShoppingRepository extends ShoppingRepository {
 }
 
 class _StubRecipesRepository extends RecipesRepository {
-  _StubRecipesRepository({this.recipes = const []}) : super(Dio());
-  final List<RecipeOutSummary> recipes;
+  _StubRecipesRepository() : super(Dio());
+  final List<RecipeOutSummary> recipes = const [];
   int fetchCallCount = 0;
 
   @override
@@ -118,8 +120,8 @@ class _StubRecipesRepository extends RecipesRepository {
 }
 
 class _StubFoodRepository extends FoodRepository {
-  _StubFoodRepository({this.items = const []}) : super(Dio());
-  final List<FoodItemOut> items;
+  _StubFoodRepository() : super(Dio());
+  final List<FoodItemOut> items = const [];
   int fetchCallCount = 0;
 
   @override

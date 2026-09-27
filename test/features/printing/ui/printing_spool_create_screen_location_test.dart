@@ -44,7 +44,6 @@ Widget _wrap({
 class _StubFilaments extends PrintingFilamentsController {
   _StubFilaments({required super.repository, required super.cancelToken});
 
-  @override
   List<FilamentOut> get filaments => const [
     FilamentOut(id: 'mat-1', name: 'PLA Galaxy Black', material: 'PLA'),
   ];

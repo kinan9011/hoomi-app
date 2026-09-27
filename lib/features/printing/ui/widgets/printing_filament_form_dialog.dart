@@ -205,10 +205,6 @@ class _PrintingFilamentFormDialogState
     _onColorsChanged([..._colors, clean]);
   }
 
-  void _removeColor(int index) {
-    _onColorsChanged([..._colors]..removeAt(index));
-  }
-
   Future<void> _doSubmit() async {
     if (!_formKey.currentState!.validate()) return;
 

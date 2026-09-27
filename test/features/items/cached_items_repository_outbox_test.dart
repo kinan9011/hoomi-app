@@ -1,12 +1,10 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/events/local_mutation_event.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
-import 'package:hoomi_app/core/offline/outbox_operation.dart';
 import 'package:hoomi_app/core/offline/pending_sync_registry.dart';
 import 'package:hoomi_app/features/items/data/cached_items_repository.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';

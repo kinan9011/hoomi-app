@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/dio_provider.dart';
@@ -128,15 +127,6 @@ class _StubManufacturers extends PrintingManufacturersController {
 }
 
 repo.PrintingRepository _repo() => repo.PrintingRepository(_MockDio());
-
-Future<void> _openAdvanced(WidgetTester tester) async {
-  // Some advanced fields may be hidden behind an expand button; tap if present.
-  final advanced = find.widgetWithText(TextButton, 'Advanced');
-  if (advanced.evaluate().isNotEmpty) {
-    await tester.tap(advanced);
-    await tester.pumpAndSettle();
-  }
-}
 
 void main() {
   group('filament form dialog — full backend fields', () {

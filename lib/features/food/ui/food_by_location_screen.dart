@@ -48,7 +48,8 @@ class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
 
   Future<void> _refresh() async {
     try {
-      await ref.refresh(foodByLocationProvider.future);
+      ref.invalidate(foodByLocationProvider);
+      await ref.read(foodByLocationProvider.future);
     } catch (_) {
       // The provider state renders the localized error UI.
     }
@@ -150,7 +151,6 @@ class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
     BuildContext context,
     List<_LocationBucket> buckets,
   ) {
-    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final filteredBuckets = _filterAndSort(buckets);
     final totalItems = buckets.fold<int>(

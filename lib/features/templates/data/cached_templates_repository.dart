@@ -30,13 +30,11 @@ class CachedTemplatesRepository implements TemplatesRepository {
     LocalMutationEvent? localMutationBus,
     PendingSyncRegistry? pendingSyncRegistry,
     DateTime Function()? clock,
-    Duration refreshCooldown = const Duration(seconds: 5),
   }) : _inner = inner,
        _outbox = outbox,
        _localMutationBus = localMutationBus,
        _pendingSyncRegistry = pendingSyncRegistry,
-       _clock = clock ?? DateTime.now,
-       _refreshCooldown = refreshCooldown;
+       _clock = clock ?? DateTime.now;
 
   static const _entityType = 'template';
   static const _listEntityType = 'template_list';
@@ -48,7 +46,6 @@ class CachedTemplatesRepository implements TemplatesRepository {
   final LocalMutationEvent? _localMutationBus;
   final PendingSyncRegistry? _pendingSyncRegistry;
   final DateTime Function() _clock;
-  final Duration _refreshCooldown;
 
   int? _groupId() => activeGroupId();
 
