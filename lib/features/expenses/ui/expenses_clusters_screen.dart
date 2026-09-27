@@ -34,8 +34,7 @@ class _ExpensesClustersScreenState
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(clustersListControllerProvider);
-    final controller =
-        ref.read(clustersListControllerProvider.notifier);
+    final controller = ref.read(clustersListControllerProvider.notifier);
 
     return Scaffold(
       appBar: widget.showAppBar
@@ -76,7 +75,10 @@ class _ExpensesClustersScreenState
         }
         return Column(
           children: [
-            _ErrorBanner(message: state.error?.toString() ?? '', colors: colors),
+            _ErrorBanner(
+              message: state.error?.toString() ?? '',
+              colors: colors,
+            ),
             Expanded(child: _list(context, state.clusters, l10n)),
           ],
         );
@@ -174,8 +176,9 @@ class _ClusterCard extends ConsumerWidget {
               cluster.canonicalName.isEmpty
                   ? '(unnamed)'
                   : cluster.canonicalName,
-              style: theme.textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: HoomiSpacing.xs),
             Text(
@@ -218,8 +221,9 @@ class _ClusterCard extends ConsumerWidget {
                   ),
                   const SizedBox(width: HoomiSpacing.sm),
                   FilledButton.icon(
-                    onPressed:
-                        isBusy ? null : () => _onAccept(context, ref, cluster),
+                    onPressed: isBusy
+                        ? null
+                        : () => _onAccept(context, ref, cluster),
                     icon: const Icon(Icons.check),
                     label: Text(l10n.expensesClustersTitle),
                   ),
@@ -256,19 +260,11 @@ class _ClusterCard extends ConsumerWidget {
       );
       await ref.read(clustersListControllerProvider.notifier).load();
     } else {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(_errorMessage(ref, l10n)),
-        ),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(_errorMessage(ref, l10n))));
     }
   }
 
-  Future<void> _onReject(
-    BuildContext context,
-    WidgetRef ref,
-    String id,
-  ) async {
+  Future<void> _onReject(BuildContext context, WidgetRef ref, String id) async {
     final messenger = ScaffoldMessenger.of(context);
     final controller = ref.read(clusterActionControllerProvider.notifier);
     final result = await controller.reject(id);
@@ -281,7 +277,8 @@ class _ClusterCard extends ConsumerWidget {
 
   String _errorMessage(WidgetRef ref, AppLocalizations l10n) {
     final err = ref.read(clusterActionControllerProvider).lastError;
-    if (err is ArgumentError) return l10n.expensesClusterAcceptCanonicalNameRequired;
+    if (err is ArgumentError)
+      return l10n.expensesClusterAcceptCanonicalNameRequired;
     // Best-effort mapping for 404 / 409 responses.
     final text = err?.toString() ?? '';
     if (text.contains('404')) return l10n.expensesClusterNotFound;
@@ -294,9 +291,7 @@ class _ClusterCard extends ConsumerWidget {
     BuildContext context,
     MerchantClusterOut cluster,
   ) async {
-    final nameCtrl = TextEditingController(
-      text: cluster.canonicalName,
-    );
+    final nameCtrl = TextEditingController(text: cluster.canonicalName);
     final categoryCtrl = TextEditingController();
     String? errorText;
     return showDialog<(String, String?)>(
@@ -336,15 +331,18 @@ class _ClusterCard extends ConsumerWidget {
                   onPressed: () {
                     final v = nameCtrl.text.trim();
                     if (v.isEmpty) {
-                      setState(() => errorText =
-                          l10n.expensesClusterAcceptCanonicalNameRequired);
+                      setState(
+                        () => errorText =
+                            l10n.expensesClusterAcceptCanonicalNameRequired,
+                      );
                       return;
                     }
-                    Navigator.of(ctx).pop(
-                      (v, categoryCtrl.text.trim().isEmpty
+                    Navigator.of(ctx).pop((
+                      v,
+                      categoryCtrl.text.trim().isEmpty
                           ? null
-                          : categoryCtrl.text.trim()),
-                    );
+                          : categoryCtrl.text.trim(),
+                    ));
                   },
                   child: Text(l10n.expensesClustersTitle),
                 ),
@@ -402,10 +400,7 @@ class ExpensesNormalizationRulesScreen extends ConsumerWidget {
               child: Row(
                 children: [
                   Text(l10n.expensesNormalizationRulesActiveToggle),
-                  Switch(
-                    value: state.active,
-                    onChanged: controller.setActive,
-                  ),
+                  Switch(value: state.active, onChanged: controller.setActive),
                 ],
               ),
             ),
