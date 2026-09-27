@@ -89,42 +89,46 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
               elevation: 0,
               title: Text(
                 l10n.maintenanceModule,
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.w800,
-                color: colors.ink,
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  color: colors.ink,
+                ),
+              ),
+              bottom: TabBar(
+                controller: _tabController,
+                indicatorColor: colors.accent,
+                labelColor: colors.ink,
+                unselectedLabelColor: colors.inkMuted,
+                labelStyle: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+                unselectedLabelStyle: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w400,
+                ),
+                tabs: [
+                  Tab(text: l10n.maintenanceTabScheduled),
+                  Tab(text: l10n.maintenanceTabCompleted),
+                ],
               ),
             ),
-            bottom: TabBar(
-              controller: _tabController,
-              indicatorColor: colors.accent,
-              labelColor: colors.ink,
-              unselectedLabelColor: colors.inkMuted,
-              labelStyle: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
+            SliverFillRemaining(
+              child: TabBarView(
+                controller: _tabController,
+                children: const [
+                  _MaintenanceTabBody(
+                    status: MaintenanceFilterStatus.scheduled,
+                  ),
+                  _MaintenanceTabBody(
+                    status: MaintenanceFilterStatus.completed,
+                  ),
+                ],
               ),
-              unselectedLabelStyle: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
-              ),
-              tabs: [
-                Tab(text: l10n.maintenanceTabScheduled),
-                Tab(text: l10n.maintenanceTabCompleted),
-              ],
             ),
-          ),
-          SliverFillRemaining(
-            child: TabBarView(
-              controller: _tabController,
-              children: const [
-                _MaintenanceTabBody(status: MaintenanceFilterStatus.scheduled),
-                _MaintenanceTabBody(status: MaintenanceFilterStatus.completed),
-              ],
-            ),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }

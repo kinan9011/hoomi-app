@@ -78,9 +78,5 @@ class FilamentHasSpoolsException extends AppException {
 /// (`/use`, `/measure`, `/adjust-weight`). Caller should refetch the spool
 /// and offer the user a single manual retry.
 class ConflictException extends AppException {
-  const ConflictException({
-    required super.message,
-    super.code,
-    super.details,
-  });
+  const ConflictException({required super.message, super.code, super.details});
 }

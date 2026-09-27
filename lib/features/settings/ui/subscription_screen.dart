@@ -129,10 +129,7 @@ class SubscriptionScreen extends ConsumerWidget {
         const SizedBox(height: HoomiOneUi.sectionSpacing),
 
         // Section 3: Billing History
-        Text(
-          l10n.subscriptionBillingSection,
-          style: HoomiOneUi.title(context),
-        ),
+        Text(l10n.subscriptionBillingSection, style: HoomiOneUi.title(context)),
         const SizedBox(height: HoomiSpacing.sm),
         if (paymentsValue.isEmpty)
           ListTile(
@@ -256,9 +253,9 @@ class _PlanCard extends StatelessWidget {
             children: [
               Text(
                 l10n.subscriptionCurrentPlan,
-                style: HoomiOneUi.title(context)?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: HoomiOneUi.title(
+                  context,
+                )?.copyWith(fontWeight: FontWeight.w600),
               ),
               Chip(
                 label: Text(tierLabel),
@@ -361,9 +358,9 @@ class _UsageMeter extends StatelessWidget {
               Text(label, style: HoomiOneUi.body(context)),
               Text(
                 isUnlimited ? unlimitedLabel : valueLabel('$used', '${max!}'),
-                style: HoomiOneUi.subList(context)?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
+                style: HoomiOneUi.subList(
+                  context,
+                )?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
             ],
           ),
@@ -415,9 +412,9 @@ class _PaymentTile extends StatelessWidget {
       trailing: payment.amount > 0
           ? Text(
               '${payment.currency.toUpperCase()} ${payment.amount.toStringAsFixed(2)}',
-              style: HoomiOneUi.body(context)?.copyWith(
-                fontWeight: FontWeight.w500,
-              ),
+              style: HoomiOneUi.body(
+                context,
+              )?.copyWith(fontWeight: FontWeight.w500),
             )
           : null,
     );
@@ -446,10 +443,7 @@ class _CancelSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.subscriptionCancelTitle,
-          style: HoomiOneUi.title(context),
-        ),
+        Text(l10n.subscriptionCancelTitle, style: HoomiOneUi.title(context)),
         const SizedBox(height: 8),
         Text(l10n.subscriptionCancelBody, style: HoomiOneUi.body(context)),
         const SizedBox(height: 12),

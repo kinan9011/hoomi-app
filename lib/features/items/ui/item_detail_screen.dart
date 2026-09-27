@@ -362,184 +362,191 @@ class ItemDetailScreen extends ConsumerWidget {
                   // Determine if we are on a wide screen (desktop/tablet landscape)
                   final isWideScreen = constraints.maxWidth >= 800;
 
-                final tabViews = [
-                  DetailsTabView(
-                    itemId: itemId,
-                    detail: detail,
-                    path: state.path,
-                    showAll: showAll,
-                    onSetPrimary: controller.setPrimaryPhoto,
-                    canWrite: canWrite,
-                    onAddAttachment: (category) =>
-                        _showAttachmentAdder(context, ref, category),
-                  ),
-                  MaintenanceTabView(itemId: itemId),
-                  LendingTabView(itemId: itemId),
-                  ActivityTabView(itemId: itemId),
-                  ConditionHistoryTabView(itemId: itemId),
-                ];
+                  final tabViews = [
+                    DetailsTabView(
+                      itemId: itemId,
+                      detail: detail,
+                      path: state.path,
+                      showAll: showAll,
+                      onSetPrimary: controller.setPrimaryPhoto,
+                      canWrite: canWrite,
+                      onAddAttachment: (category) =>
+                          _showAttachmentAdder(context, ref, category),
+                    ),
+                    MaintenanceTabView(itemId: itemId),
+                    LendingTabView(itemId: itemId),
+                    ActivityTabView(itemId: itemId),
+                    ConditionHistoryTabView(itemId: itemId),
+                  ];
 
-                if (isWideScreen) {
-                  // Desktop/Web Layout: NavigationRail on the left, content on the right
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      AnimatedBuilder(
-                        animation: tabController,
-                        builder: (context, child) {
-                          return NavigationRail(
-                            backgroundColor: Theme.of(
-                              context,
-                            ).colorScheme.surface,
-                            selectedIndex: tabController.index,
-                            onDestinationSelected: (index) {
-                              tabController.animateTo(index);
-                            },
-                            labelType: NavigationRailLabelType.all,
-                            selectedLabelTextStyle: Theme.of(context)
-                                .textTheme
-                                .labelLarge
-                                ?.copyWith(
-                                  color: Theme.of(context).colorScheme.primary,
-                                  fontWeight: FontWeight.bold,
+                  if (isWideScreen) {
+                    // Desktop/Web Layout: NavigationRail on the left, content on the right
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AnimatedBuilder(
+                          animation: tabController,
+                          builder: (context, child) {
+                            return NavigationRail(
+                              backgroundColor: Theme.of(
+                                context,
+                              ).colorScheme.surface,
+                              selectedIndex: tabController.index,
+                              onDestinationSelected: (index) {
+                                tabController.animateTo(index);
+                              },
+                              labelType: NavigationRailLabelType.all,
+                              selectedLabelTextStyle: Theme.of(context)
+                                  .textTheme
+                                  .labelLarge
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                              unselectedLabelTextStyle: Theme.of(context)
+                                  .textTheme
+                                  .labelLarge
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
+                                  ),
+                              destinations: [
+                                NavigationRailDestination(
+                                  icon: const Icon(Icons.info_outline),
+                                  selectedIcon: const Icon(Icons.info),
+                                  label: Text(l10n.tabDetails),
                                 ),
-                            unselectedLabelTextStyle: Theme.of(context)
-                                .textTheme
-                                .labelLarge
-                                ?.copyWith(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurfaceVariant,
+                                NavigationRailDestination(
+                                  icon: const Icon(Icons.build_circle_outlined),
+                                  selectedIcon: const Icon(Icons.build_circle),
+                                  label: Text(l10n.tabMaintenance),
                                 ),
-                            destinations: [
-                              NavigationRailDestination(
-                                icon: const Icon(Icons.info_outline),
-                                selectedIcon: const Icon(Icons.info),
-                                label: Text(l10n.tabDetails),
-                              ),
-                              NavigationRailDestination(
-                                icon: const Icon(Icons.build_circle_outlined),
-                                selectedIcon: const Icon(Icons.build_circle),
-                                label: Text(l10n.tabMaintenance),
-                              ),
-                              NavigationRailDestination(
-                                icon: const Icon(Icons.handshake_outlined),
-                                selectedIcon: const Icon(Icons.handshake),
-                                label: Text(l10n.tabLending),
-                              ),
-                              NavigationRailDestination(
-                                icon: const Icon(Icons.history_outlined),
-                                selectedIcon: const Icon(Icons.history),
-                                label: Text(l10n.tabActivity),
-                              ),
-                              NavigationRailDestination(
-                                icon: const Icon(Icons.fact_check_outlined),
-                                selectedIcon: const Icon(Icons.fact_check),
-                                label: Text(l10n.tabConditionHistory),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
-                      const VerticalDivider(thickness: 1, width: 1),
-                      Expanded(
-                        child: ColoredBox(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .surfaceContainerHighest
-                              .withOpacity(0.3),
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.all(24.0),
-                            child: Align(
-                              alignment: Alignment.topCenter,
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 1000,
+                                NavigationRailDestination(
+                                  icon: const Icon(Icons.handshake_outlined),
+                                  selectedIcon: const Icon(Icons.handshake),
+                                  label: Text(l10n.tabLending),
                                 ),
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    // CONFLICT-04: compact badge when the
-                                    // active item has an unreviewed conflict
-                                    // trace. Sits above the tab content; the
-                                    // slot collapses to SizedBox.shrink()
-                                    // when the count is 0.
-                                    Padding(
-                                      padding:
-                                          const EdgeInsets.only(bottom: 8.0),
-                                      child: Consumer(
-                                        builder: (context, ref, _) {
-                                          final activeId = ref
-                                              .watch(itemDetailControllerProvider(itemId)
-                                                  .select((s) => s.detail?.id));
-                                          if (activeId == null) {
-                                            return const SizedBox.shrink();
-                                          }
-                                          return ConflictResolvedBadge(
-                                            entityType: 'item',
-                                            entityId: activeId,
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                    Card(
-                                      margin: EdgeInsets.zero,
-                                      elevation: 0,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(16),
-                                        side: BorderSide(
-                                          color: Theme.of(
-                                            context,
-                                          ).colorScheme.outlineVariant,
-                                          width: 1,
+                                NavigationRailDestination(
+                                  icon: const Icon(Icons.history_outlined),
+                                  selectedIcon: const Icon(Icons.history),
+                                  label: Text(l10n.tabActivity),
+                                ),
+                                NavigationRailDestination(
+                                  icon: const Icon(Icons.fact_check_outlined),
+                                  selectedIcon: const Icon(Icons.fact_check),
+                                  label: Text(l10n.tabConditionHistory),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                        const VerticalDivider(thickness: 1, width: 1),
+                        Expanded(
+                          child: ColoredBox(
+                            color: Theme.of(context)
+                                .colorScheme
+                                .surfaceContainerHighest
+                                .withOpacity(0.3),
+                            child: SingleChildScrollView(
+                              padding: const EdgeInsets.all(24.0),
+                              child: Align(
+                                alignment: Alignment.topCenter,
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 1000,
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      // CONFLICT-04: compact badge when the
+                                      // active item has an unreviewed conflict
+                                      // trace. Sits above the tab content; the
+                                      // slot collapses to SizedBox.shrink()
+                                      // when the count is 0.
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: 8.0,
+                                        ),
+                                        child: Consumer(
+                                          builder: (context, ref, _) {
+                                            final activeId = ref.watch(
+                                              itemDetailControllerProvider(
+                                                itemId,
+                                              ).select((s) => s.detail?.id),
+                                            );
+                                            if (activeId == null) {
+                                              return const SizedBox.shrink();
+                                            }
+                                            return ConflictResolvedBadge(
+                                              entityType: 'item',
+                                              entityId: activeId,
+                                            );
+                                          },
                                         ),
                                       ),
-                                      clipBehavior: Clip.antiAlias,
-                                      child: SizedBox(
-                                        height: 600,
-                                        child: TabBarView(
-                                          controller: tabController,
-                                          children: tabViews,
+                                      Card(
+                                        margin: EdgeInsets.zero,
+                                        elevation: 0,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
+                                          side: BorderSide(
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.outlineVariant,
+                                            width: 1,
+                                          ),
+                                        ),
+                                        clipBehavior: Clip.antiAlias,
+                                        child: SizedBox(
+                                          height: 600,
+                                          child: TabBarView(
+                                            controller: tabController,
+                                            children: tabViews,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
+                      ],
+                    );
+                  }
+
+                  // Mobile Layout: NestedScrollView so the header collapses when
+                  // scrolling and the TabBar stays pinned.
+                  return NestedScrollView(
+                    headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                      SliverPersistentHeader(
+                        pinned: true,
+                        delegate: _TabBarDelegate(
+                          tabController: tabController,
+                          tabLabels: [
+                            l10n.tabDetails,
+                            l10n.tabMaintenance,
+                            l10n.tabLending,
+                            l10n.tabActivity,
+                            l10n.tabConditionHistory,
+                          ],
+                        ),
                       ),
                     ],
-                  );
-                }
-
-                // Mobile Layout: NestedScrollView so the header collapses when
-                // scrolling and the TabBar stays pinned.
-                return NestedScrollView(
-                  headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                    SliverPersistentHeader(
-                      pinned: true,
-                      delegate: _TabBarDelegate(
-                        tabController: tabController,
-                        tabLabels: [
-                          l10n.tabDetails,
-                          l10n.tabMaintenance,
-                          l10n.tabLending,
-                          l10n.tabActivity,
-                          l10n.tabConditionHistory,
-                        ],
-                      ),
+                    body: TabBarView(
+                      controller: tabController,
+                      children: tabViews,
                     ),
-                  ],
-                  body: TabBarView(
-                    controller: tabController,
-                    children: tabViews,
-                  ),
-                );
+                  );
                 },
-            ),
+              ),
             ),
           );
         },

@@ -130,7 +130,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   child: LinearProgressIndicator(minHeight: 2),
                 ),
               SliverFillRemaining(
-                child: _buildMonthEventList(context, calState, colors, textTheme),
+                child: _buildMonthEventList(
+                  context,
+                  calState,
+                  colors,
+                  textTheme,
+                ),
               ),
             ] else ...[
               SliverToBoxAdapter(
@@ -254,7 +259,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     if (events.isEmpty) return null;
     final colors =
         Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
-        
+
     bool hasScheduled = false;
     bool hasCompleted = false;
     bool hasSubscription = false;
@@ -280,10 +285,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: dots
-          .expand((w) => [w, const SizedBox(width: HoomiSpacing.xs)])
-          .toList()
-        ..removeLast(),
+      children:
+          dots
+              .expand((w) => [w, const SizedBox(width: HoomiSpacing.xs)])
+              .toList()
+            ..removeLast(),
     );
   }
 
@@ -369,10 +375,13 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     TextTheme textTheme,
   ) {
     // Filter to only the focused month, sorted by day ascending.
-    final allDays = calState.eventsByDay.keys
-        .where((d) => d.year == _focusedDay.year && d.month == _focusedDay.month)
-        .toList()
-      ..sort((a, b) => a.compareTo(b));
+    final allDays =
+        calState.eventsByDay.keys
+            .where(
+              (d) => d.year == _focusedDay.year && d.month == _focusedDay.month,
+            )
+            .toList()
+          ..sort((a, b) => a.compareTo(b));
 
     final items = <Widget>[];
     for (final day in allDays) {

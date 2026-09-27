@@ -206,9 +206,9 @@ class _PrintingDashboardScreenState
                 ),
                 child: Text(
                   l10n.locationItemCountLabel(count),
-                  style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: Theme.of(
+                    sheetContext,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ),
               const SizedBox(height: HoomiSpacing.sm),
@@ -257,8 +257,8 @@ class _PrintingDashboardScreenState
       final notifier = ref.read(printingSpoolsControllerProvider.notifier);
       final affected = switch (action) {
         'delete' => await notifier.bulkDeleteSpools(ids),
-        'archive' || 'unarchive' =>
-        await notifier.bulkUpdateSpools(action, ids),
+        'archive' ||
+        'unarchive' => await notifier.bulkUpdateSpools(action, ids),
         _ => 0,
       };
 
@@ -268,11 +268,7 @@ class _PrintingDashboardScreenState
       final pastTense = _pastTense(action, l10n);
       final message = affected >= ids.length
           ? l10n.printingBulkActionResultAll(pastTense, affected)
-          : l10n.printingBulkActionResult(
-        pastTense,
-        affected,
-        ids.length,
-      );
+          : l10n.printingBulkActionResult(pastTense, affected, ids.length);
       _showSnackbar(message);
     } catch (_) {
       if (!mounted) return;
@@ -321,9 +317,9 @@ class _PrintingDashboardScreenState
   }
 
   List<_DashboardAction> _dashboardActions(
-      BuildContext context,
-      AppLocalizations l10n,
-      ) {
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return <_DashboardAction>[
@@ -388,10 +384,10 @@ class _PrintingDashboardScreenState
 
     final isInitialLoading =
         spoolsState.status == PrintingSpoolsStatus.loading &&
-            spoolsState.allSpools.isEmpty;
+        spoolsState.allSpools.isEmpty;
     final isInitialFailure =
         spoolsState.status == PrintingSpoolsStatus.failure &&
-            spoolsState.allSpools.isEmpty;
+        spoolsState.allSpools.isEmpty;
 
     if (isInitialLoading) {
       return _buildInitialStateScaffold(
@@ -414,13 +410,13 @@ class _PrintingDashboardScreenState
 
     final lowStockSpools =
         spoolsState.lowStockSpools ??
-            spoolsState.allSpools
-                .where(
-                  (spool) =>
-              spool.weightTotal > 0 &&
+        spoolsState.allSpools
+            .where(
+              (spool) =>
+                  spool.weightTotal > 0 &&
                   spool.weightRemaining / spool.weightTotal < 0.10,
             )
-                .toList(growable: false);
+            .toList(growable: false);
 
     final analyticsEntries = _buildConfigGatedEntries(
       l10n: l10n,
@@ -430,7 +426,7 @@ class _PrintingDashboardScreenState
 
     final hasPartialFailure =
         spoolsState.status == PrintingSpoolsStatus.failure ||
-            analyticsState.status == PrintingAnalyticsStatus.failure;
+        analyticsState.status == PrintingAnalyticsStatus.failure;
 
     Widget buildLowStockGrid() {
       return LayoutBuilder(
@@ -442,7 +438,7 @@ class _PrintingDashboardScreenState
           };
           final itemWidth =
               (constraints.maxWidth - HoomiSpacing.sm * (columns - 1)) /
-                  columns;
+              columns;
 
           return Wrap(
             spacing: HoomiSpacing.sm,
@@ -470,7 +466,7 @@ class _PrintingDashboardScreenState
         padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
         sliver: SliverList(
           delegate: SliverChildBuilderDelegate(
-                (context, rowIndex) {
+            (context, rowIndex) {
               final firstIndex = rowIndex * columns;
 
               return Padding(
@@ -479,39 +475,38 @@ class _PrintingDashboardScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     for (var column = 0; column < columns; column++) ...[
-                      if (column > 0)
-                        const SizedBox(width: HoomiSpacing.sm),
+                      if (column > 0) const SizedBox(width: HoomiSpacing.sm),
                       Expanded(
                         child: firstIndex + column < spools.length
                             ? RepaintBoundary(
-                          key: ValueKey<String>(
-                            'printing-spool-${spools[firstIndex + column].id}',
-                          ),
-                          child: PrintingSpoolCard(
-                            spool: spools[firstIndex + column],
-                            selected: _selectedIds.contains(
-                              spools[firstIndex + column].id,
-                            ),
-                            selectionMode: _selecting,
-                            onTap: _selecting
-                                ? () => _toggleSelected(
-                              spools[firstIndex + column].id,
-                            )
-                                : () => context.push(
-                              Routes.printingSpoolDetail_(
-                                id: spools[firstIndex + column].id,
-                              ),
-                            ),
-                            onLongPress: () {
-                              final id = spools[firstIndex + column].id;
-                              if (_selecting) {
-                                _toggleSelected(id);
-                              } else {
-                                _enterSelection(id);
-                              }
-                            },
-                          ),
-                        )
+                                key: ValueKey<String>(
+                                  'printing-spool-${spools[firstIndex + column].id}',
+                                ),
+                                child: PrintingSpoolCard(
+                                  spool: spools[firstIndex + column],
+                                  selected: _selectedIds.contains(
+                                    spools[firstIndex + column].id,
+                                  ),
+                                  selectionMode: _selecting,
+                                  onTap: _selecting
+                                      ? () => _toggleSelected(
+                                          spools[firstIndex + column].id,
+                                        )
+                                      : () => context.push(
+                                          Routes.printingSpoolDetail_(
+                                            id: spools[firstIndex + column].id,
+                                          ),
+                                        ),
+                                  onLongPress: () {
+                                    final id = spools[firstIndex + column].id;
+                                    if (_selecting) {
+                                      _toggleSelected(id);
+                                    } else {
+                                      _enterSelection(id);
+                                    }
+                                  },
+                                ),
+                              )
                             : const SizedBox.shrink(),
                       ),
                     ],
@@ -547,12 +542,12 @@ class _PrintingDashboardScreenState
             floatingActionButton: _selecting
                 ? null
                 : FloatingActionButton.extended(
-              heroTag: null,
-              tooltip: l10n.printingAddSpoolTooltip,
-              icon: const Icon(Icons.add_rounded),
-              label: Text(l10n.printingAddSpoolTooltip),
-              onPressed: () => context.push(Routes.printingCreate_),
-            ),
+                    heroTag: null,
+                    tooltip: l10n.printingAddSpoolTooltip,
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(l10n.printingAddSpoolTooltip),
+                    onPressed: () => context.push(Routes.printingCreate_),
+                  ),
             body: SafeArea(
               // bottom: false,
               child: LayoutBuilder(
@@ -569,7 +564,7 @@ class _PrintingDashboardScreenState
                     onRefresh: _refreshAll,
                     child: CustomScrollView(
                       keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
+                          ScrollViewKeyboardDismissBehavior.onDrag,
                       physics: const AlwaysScrollableScrollPhysics(),
                       slivers: [
                         // _buildAppBar(
@@ -588,15 +583,14 @@ class _PrintingDashboardScreenState
                             child: _DashboardOverviewCard(
                               title: l10n.printingDashboardTitle,
                               description:
-                              l10n.printingDashboardOverviewDescription,
+                                  l10n.printingDashboardOverviewDescription,
                               inventoryLabel: l10n.printingInventoryTitle,
                               inventoryCount: spoolsState.allSpools.length,
                               lowStockLabel: l10n.printingLowStockSection,
                               lowStockCount: lowStockSpools.length,
                               addLabel: l10n.printingAddSpoolTooltip,
                               scanLabel: l10n.printingScanSpoolFabTooltip,
-                              onAdd: () =>
-                                  context.push(Routes.printingCreate_),
+                              onAdd: () => context.push(Routes.printingCreate_),
                               onScan: () =>
                                   context.push(Routes.printingScanPrinting_),
                               createBatch: l10n.printingBatchCreateTooltip,
@@ -901,11 +895,7 @@ class _PrintingDashboardScreenState
           Icon(icon, size: 20),
           const SizedBox(width: HoomiSpacing.sm),
           Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
           ),
         ],
       ),
@@ -930,7 +920,7 @@ class _PrintingDashboardScreenState
     final ordered = configState.widgets.isEmpty
         ? defaults
         : ([...configState.widgets]
-      ..sort((a, b) => a.order.compareTo(b.order)));
+            ..sort((a, b) => a.order.compareTo(b.order)));
 
     final entries = <_AnalyticsEntry>[];
     for (final config in ordered) {
@@ -940,13 +930,7 @@ class _PrintingDashboardScreenState
       final child = _widgetFor(l10n, config.id, analyticsState);
       if (label == null || child == null) continue;
 
-      entries.add(
-        _AnalyticsEntry(
-          id: config.id,
-          label: label,
-          child: child,
-        ),
-      );
+      entries.add(_AnalyticsEntry(id: config.id, label: label, child: child));
     }
 
     return entries;
@@ -974,22 +958,23 @@ class _PrintingDashboardScreenState
   }
 
   Widget? _widgetFor(
-      AppLocalizations l10n,
-      String id,
-      PrintingAnalyticsState state,
-      ) {
+    AppLocalizations l10n,
+    String id,
+    PrintingAnalyticsState state,
+  ) {
     switch (id) {
       case 'stat_cards':
         final AsyncValue<AnalyticsSummary> async = switch (state.status) {
           PrintingAnalyticsStatus.initial || PrintingAnalyticsStatus.loading =>
-          const AsyncValue<AnalyticsSummary>.loading(),
+            const AsyncValue<AnalyticsSummary>.loading(),
           PrintingAnalyticsStatus.failure => AsyncValue<AnalyticsSummary>.error(
             state.error ?? l10n.error,
             StackTrace.empty,
           ),
-          PrintingAnalyticsStatus.loaded => state.summary != null
-              ? AsyncValue<AnalyticsSummary>.data(state.summary!)
-              : const AsyncValue<AnalyticsSummary>.loading(),
+          PrintingAnalyticsStatus.loaded =>
+            state.summary != null
+                ? AsyncValue<AnalyticsSummary>.data(state.summary!)
+                : const AsyncValue<AnalyticsSummary>.loading(),
         };
         return PrintingStatsGrid(statsAsync: async);
       case 'consumption_chart':
@@ -1014,7 +999,8 @@ class _PrintingDashboardScreenState
         );
       case 'time_by_printer':
         return PrintingTimeByPrinterChart(
-          data: state.time ??
+          data:
+              state.time ??
               const TimeBreakdownResponse(byMaterial: [], byPrinter: []),
         );
       default:
@@ -1326,13 +1312,12 @@ class _QuickActionsGrid extends StatelessWidget {
           math.min(
             5,
             ((constraints.maxWidth + HoomiSpacing.sm) /
-                (minimumTileWidth + HoomiSpacing.sm))
+                    (minimumTileWidth + HoomiSpacing.sm))
                 .floor(),
           ),
         );
         final tileWidth =
-            (constraints.maxWidth - HoomiSpacing.sm * (columns - 1)) /
-                columns;
+            (constraints.maxWidth - HoomiSpacing.sm * (columns - 1)) / columns;
 
         return Wrap(
           spacing: HoomiSpacing.sm,
@@ -1421,10 +1406,7 @@ class _AnalyticsEntry {
 }
 
 class _AnalyticsLayout extends StatelessWidget {
-  const _AnalyticsLayout({
-    required this.entries,
-    required this.gap,
-  });
+  const _AnalyticsLayout({required this.entries, required this.gap});
 
   final List<_AnalyticsEntry> entries;
   final double gap;
@@ -1518,10 +1500,7 @@ class _BulkActionTile extends StatelessWidget {
       leading: Icon(icon, color: color),
       title: Text(
         label,
-        style: TextStyle(
-          color: color,
-          fontWeight: FontWeight.w600,
-        ),
+        style: TextStyle(color: color, fontWeight: FontWeight.w600),
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
