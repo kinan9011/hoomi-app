@@ -389,7 +389,11 @@ class _ItemPickerDialogState extends ConsumerState<_ItemPickerDialog> {
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
                   : _filtered.isEmpty
-                  ? const Center(child: Text('No items found'))
+                  ? Center(
+                      child: Text(
+                        AppLocalizations.of(context)!.maintenanceNoItemsFound,
+                      ),
+                    )
                   : ListView.builder(
                       itemCount: _filtered.length,
                       itemBuilder: (ctx, i) {

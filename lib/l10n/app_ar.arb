@@ -280,7 +280,7 @@
   "blockedSuccessBody": "تم إرسال طلب رفع الحظر. سيراجعه المسؤول.",
   "blockedSuccessTitle": "تم إرسال الطلب",
   "cachedDataAsOf": "بيانات مخزنة — في {timestamp}",
-  "calendarEmptyBody": "لا توجد أحداث صيانة مجدولة لهذا الشهر",
+  "calendarEmptyBody": "لا توجد أحداث مجدولة لهذا الشهر",
   "calendarEmptyTitle": "لا شيء مجدول",
   "calendarEventCompleted": "مكتمل",
   "calendarEventScheduled": "مجدول",
@@ -337,6 +337,7 @@
   "commonLoading": "جارٍ التحميل...",
   "commonOptional": "اختياري",
   "commonRetry": "إعادة المحاولة",
+  "commonActionFailed": "حدث خطأ ما. حاول مرة أخرى.",
   "commonSave": "حفظ",
   "conditionFair": "مقبول",
   "conditionGood": "جيد",
@@ -7406,5 +7407,15 @@
   "wardrobeDedupNoMatches": "لم يتم العثور على قطع متطابقة",
   "wardrobeDedupMatchFound": "احتمال تطابق مع: {name}",
   "wardrobeDedupDismissAction": "تجاهل التطابق",
-  "wardrobeDedupDismissedBadge": "تم التجاهل"
+  "wardrobeDedupDismissedBadge": "تم التجاهل",
+  "locationsLoadErrorFull": "تعذّر على Hoomi تحميل المواقع. تحقّق من الاتصال وحاول مرة أخرى.",
+  "locationsReload": "إعادة تحميل المواقع",
+  "maintenanceNoItemsFound": "لم يتم العثور على عناصر",
+  "reportsLabelReplaceMode": "وضع استبدال Hoomi",
+  "reportsLabelReplaceNone": "بدون استبدال",
+  "reportsLabelReplaceAll": "استبدال كل النص",
+  "reportsLabelReplaceCustom": "استبدال نص مخصّص",
+  "reportsLabelReplaceRegex": "استبدال بتعبير نمطي",
+  "moduleOffNotice": "{module} متوقّف",
+  "moduleOffTurnOn": "تشغيل"
 }

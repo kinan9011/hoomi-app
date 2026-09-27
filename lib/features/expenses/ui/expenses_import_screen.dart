@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../../../core/api/app_exception.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -120,7 +121,10 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
     } catch (err) {
       if (mounted) {
         setState(() {
-          _errorMessage = err.toString();
+          _errorMessage = userErrorMessage(
+            err,
+            AppLocalizations.of(context)!.expensesImportPreviewError,
+          );
           _busy = false;
         });
       }
@@ -150,7 +154,10 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
     } catch (err) {
       if (mounted) {
         setState(() {
-          _errorMessage = err.toString();
+          _errorMessage = userErrorMessage(
+            err,
+            AppLocalizations.of(context)!.expensesImportConfirmError,
+          );
           _busy = false;
         });
       }
@@ -189,7 +196,9 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
       );
     } catch (err) {
       if (!mounted) return;
-      messenger.showSnackBar(SnackBar(content: Text(err.toString())));
+      messenger.showSnackBar(
+        SnackBar(content: Text(userErrorMessage(err, l10n.commonActionFailed))),
+      );
     }
   }
 
@@ -631,7 +640,11 @@ class _BatchesTab extends ConsumerWidget {
             );
           } catch (err) {
             if (!context.mounted) return;
-            messenger.showSnackBar(SnackBar(content: Text(err.toString())));
+            messenger.showSnackBar(
+              SnackBar(
+                content: Text(userErrorMessage(err, l10n.commonActionFailed)),
+              ),
+            );
           }
         },
       ),
@@ -787,7 +800,11 @@ class _RulesTab extends ConsumerWidget {
                 .delete(rule.id);
           } catch (err) {
             if (!context.mounted) return;
-            messenger.showSnackBar(SnackBar(content: Text(err.toString())));
+            messenger.showSnackBar(
+              SnackBar(
+                content: Text(userErrorMessage(err, l10n.commonActionFailed)),
+              ),
+            );
           }
         },
       ),

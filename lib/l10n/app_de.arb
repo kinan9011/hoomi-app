@@ -53,6 +53,7 @@
   "commonLoading": "Wird geladen...",
   "commonOptional": "optional",
   "commonRetry": "Wiederholen",
+  "commonActionFailed": "Etwas ist schiefgelaufen. Versuche es erneut.",
   "commonSave": "Speichern",
   "currenciesBootstrapErrorBody": "Wir müssen die Währungsliste laden, bevor du fortfahren kannst. Prüfe deine Verbindung und versuche es erneut.",
   "currenciesBootstrapErrorTitle": "Währungen konnten nicht geladen werden",
@@ -4793,5 +4794,15 @@
   "wardrobeDedupNoMatches": "Keine doppelten Artikel gefunden",
   "wardrobeDedupMatchFound": "Mögliches Duplikat: {name}",
   "wardrobeDedupDismissAction": "Treffer verwerfen",
-  "wardrobeDedupDismissedBadge": "Verworfen"
+  "wardrobeDedupDismissedBadge": "Verworfen",
+  "locationsLoadErrorFull": "Hoomi konnte die Orte nicht laden. Prüfe die Verbindung und versuche es erneut.",
+  "locationsReload": "Orte neu laden",
+  "maintenanceNoItemsFound": "Keine Gegenstände gefunden",
+  "reportsLabelReplaceMode": "Hoomi-Ersetzungsmodus",
+  "reportsLabelReplaceNone": "Keine Ersetzung",
+  "reportsLabelReplaceAll": "Gesamten Text ersetzen",
+  "reportsLabelReplaceCustom": "Benutzerdefinierte Textersetzung",
+  "reportsLabelReplaceRegex": "Ersetzung per Regex",
+  "moduleOffNotice": "{module} ist ausgeschaltet",
+  "moduleOffTurnOn": "Einschalten"
 }

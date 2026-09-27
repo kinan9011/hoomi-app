@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../features/_shared/module_off_notice.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/calendar/ui/calendar_screen.dart';
@@ -152,7 +153,10 @@ import '../widgets/feature_placeholder_view.dart';
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 
 final Map<String, ScreenFactory> screenFactories = {
-  'dashboard': (c, s) => const DashboardScreen(),
+  'dashboard': (c, s) => ModuleOffNotice(
+    moduleId: s.uri.queryParameters['moduleOff'],
+    child: const DashboardScreen(),
+  ),
   'items': (c, s) => const ItemsListScreen(),
   'itemsNew': (c, s) => ItemFormScreen(
     args: ItemFormArgs.create(initialBarcode: s.uri.queryParameters['barcode']),
@@ -163,7 +167,8 @@ final Map<String, ScreenFactory> screenFactories = {
   'itemsActivity': (c, s) =>
       ItemActivityScreen(itemId: s.pathParameters['id']!),
   'itemsLending': (c, s) => ItemLendingScreen(itemId: s.pathParameters['id']!),
-  'locations': (c, s) => const LocationsScreen(),
+  'locations': (c, s) =>
+      LocationsScreen(openCreate: s.uri.queryParameters['create'] == '1'),
   'locationsTags': (c, s) => const TagsListScreen(),
   'locationDetail': (c, s) =>
       LocationDetailScreen(locationId: s.pathParameters['id']!),
@@ -171,7 +176,8 @@ final Map<String, ScreenFactory> screenFactories = {
     locationId: s.pathParameters['id']!,
     locationName: s.extra as String?,
   ),
-  'tags': (c, s) => const TagsListScreen(),
+  'tags': (c, s) =>
+      TagsListScreen(openCreate: s.uri.queryParameters['create'] == '1'),
   'tagDetail': (c, s) => TagDetailScreen(tagId: s.pathParameters['id']!),
   'more': (c, s) => const MoreMenuScreen(),
   'settings': (c, s) => const SettingsScreen(),

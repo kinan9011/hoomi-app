@@ -51,7 +51,7 @@ class ModuleCard extends StatelessWidget {
               ),
               const SizedBox(height: HoomiSpacing.xs),
               Text(
-                module.id,
+                module.label(AppLocalizations.of(context)!),
                 style: TextStyle(
                   color: colors.ink,
                   fontSize: 12,

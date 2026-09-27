@@ -399,35 +399,35 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
                   // Replace-Hoomi mode dropdown (D-02)
                   DropdownButtonFormField<String>(
                     initialValue: state.replaceMode,
-                    decoration: const InputDecoration(
-                      labelText: 'Replace-Hoomi mode',
+                    decoration: InputDecoration(
+                      labelText: l10n.reportsLabelReplaceMode,
                       isDense: true,
-                      contentPadding: EdgeInsets.symmetric(
+                      contentPadding: const EdgeInsets.symmetric(
                         vertical: 10,
                         horizontal: HoomiSpacing.md,
                       ),
                       border: OutlineInputBorder(),
                     ),
                     items: [
-                      const DropdownMenuItem(
+                      DropdownMenuItem(
                         value: 'none',
-                        child: Text('No replacement'),
+                        child: Text(l10n.reportsLabelReplaceNone),
                       ),
-                      const DropdownMenuItem(
+                      DropdownMenuItem(
                         value: 'all',
-                        child: Text('Replace all text'),
+                        child: Text(l10n.reportsLabelReplaceAll),
                       ),
                       DropdownMenuItem(
                         value: 'hoomi-only',
                         child: Text(l10n.replaceLabelBrandingHint),
                       ),
-                      const DropdownMenuItem(
+                      DropdownMenuItem(
                         value: 'custom',
-                        child: Text('Custom text replacement'),
+                        child: Text(l10n.reportsLabelReplaceCustom),
                       ),
-                      const DropdownMenuItem(
+                      DropdownMenuItem(
                         value: 'regex',
-                        child: Text('Regex replacement'),
+                        child: Text(l10n.reportsLabelReplaceRegex),
                       ),
                     ],
                     onChanged: (v) {

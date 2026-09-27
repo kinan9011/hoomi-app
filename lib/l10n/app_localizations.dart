@@ -1585,7 +1585,7 @@ abstract class AppLocalizations {
   /// No description provided for @calendarEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'No maintenance events are scheduled for this month'**
+  /// **'No events are scheduled for this month'**
   String get calendarEmptyBody;
 
   /// No description provided for @calendarEmptyTitle.
@@ -1929,6 +1929,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get commonRetry;
+
+  /// No description provided for @commonActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get commonActionFailed;
 
   /// No description provided for @commonSave.
   ///
@@ -35667,6 +35673,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grid view'**
   String get expensesTagViewModeGrid;
+
+  /// No description provided for @locationsLoadErrorFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load locations. Check the connection and try again.'**
+  String get locationsLoadErrorFull;
+
+  /// No description provided for @locationsReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload locations'**
+  String get locationsReload;
+
+  /// No description provided for @maintenanceNoItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found'**
+  String get maintenanceNoItemsFound;
+
+  /// No description provided for @reportsLabelReplaceMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace-Hoomi mode'**
+  String get reportsLabelReplaceMode;
+
+  /// No description provided for @reportsLabelReplaceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No replacement'**
+  String get reportsLabelReplaceNone;
+
+  /// No description provided for @reportsLabelReplaceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all text'**
+  String get reportsLabelReplaceAll;
+
+  /// No description provided for @reportsLabelReplaceCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom text replacement'**
+  String get reportsLabelReplaceCustom;
+
+  /// No description provided for @reportsLabelReplaceRegex.
+  ///
+  /// In en, this message translates to:
+  /// **'Regex replacement'**
+  String get reportsLabelReplaceRegex;
+
+  /// No description provided for @moduleOffNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'{module} is turned off'**
+  String moduleOffNotice(String module);
+
+  /// No description provided for @moduleOffTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get moduleOffTurnOn;
 }
 
 class _AppLocalizationsDelegate

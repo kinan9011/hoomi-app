@@ -9,9 +9,10 @@ import '../../models/notification_models.dart';
 /// Unread tiles get a 4dp accent left border wrapping the Card.
 /// Read tiles are plain Cards with no border.
 class NotificationTile extends StatelessWidget {
-  const NotificationTile({super.key, required this.notification});
+  const NotificationTile({super.key, required this.notification, this.onTap});
 
   final AppNotification notification;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +33,7 @@ class NotificationTile extends StatelessWidget {
         vertical: HoomiSpacing.xs,
       ),
       child: ListTile(
+        onTap: onTap,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: HoomiSpacing.md,
           vertical: HoomiSpacing.xs,

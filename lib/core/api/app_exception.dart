@@ -80,3 +80,10 @@ class FilamentHasSpoolsException extends AppException {
 class ConflictException extends AppException {
   const ConflictException({required super.message, super.code, super.details});
 }
+
+/// User-facing text for [error]: the server's message when it sent one,
+/// otherwise [fallback]. Never exposes exception type names or stack text.
+String userErrorMessage(Object error, String fallback) =>
+    error is AppException && error.message.isNotEmpty
+    ? error.message
+    : fallback;

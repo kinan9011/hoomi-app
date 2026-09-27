@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/api/app_exception.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
@@ -48,7 +49,10 @@ class _NotificationChannelSettingsScreenState
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _loadError = e.toString();
+        _loadError = userErrorMessage(
+          e,
+          AppLocalizations.of(context)!.commonActionFailed,
+        );
         _isLoading = false;
       });
     }
@@ -72,9 +76,16 @@ class _NotificationChannelSettingsScreenState
     } catch (e) {
       if (!mounted) return;
       setState(() => _isSaving = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(e.toString())));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            userErrorMessage(
+              e,
+              AppLocalizations.of(context)!.commonActionFailed,
+            ),
+          ),
+        ),
+      );
     }
   }
 

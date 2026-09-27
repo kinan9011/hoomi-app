@@ -22,11 +22,14 @@ AppNotification _$AppNotificationFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$AppNotification {
   String get id => throw _privateConstructorUsedError;
-  String get title => throw _privateConstructorUsedError;
+  String get title =>
+      throw _privateConstructorUsedError; // Backend UserNotificationOut uses `body` / `read`.
+  @JsonKey(name: 'body')
   String get message => throw _privateConstructorUsedError;
+  @JsonKey(name: 'read')
   bool get isRead => throw _privateConstructorUsedError;
   DateTime get createdAt => throw _privateConstructorUsedError;
-  String? get actionUrl => throw _privateConstructorUsedError;
+  Map<String, dynamic> get payload => throw _privateConstructorUsedError;
   @JsonKey(name: 'eventTopic')
   String? get type => throw _privateConstructorUsedError;
 
@@ -50,10 +53,10 @@ abstract class $AppNotificationCopyWith<$Res> {
   $Res call({
     String id,
     String title,
-    String message,
-    bool isRead,
+    @JsonKey(name: 'body') String message,
+    @JsonKey(name: 'read') bool isRead,
     DateTime createdAt,
-    String? actionUrl,
+    Map<String, dynamic> payload,
     @JsonKey(name: 'eventTopic') String? type,
   });
 }
@@ -78,7 +81,7 @@ class _$AppNotificationCopyWithImpl<$Res, $Val extends AppNotification>
     Object? message = null,
     Object? isRead = null,
     Object? createdAt = null,
-    Object? actionUrl = freezed,
+    Object? payload = null,
     Object? type = freezed,
   }) {
     return _then(
@@ -103,10 +106,10 @@ class _$AppNotificationCopyWithImpl<$Res, $Val extends AppNotification>
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
                       as DateTime,
-            actionUrl: freezed == actionUrl
-                ? _value.actionUrl
-                : actionUrl // ignore: cast_nullable_to_non_nullable
-                      as String?,
+            payload: null == payload
+                ? _value.payload
+                : payload // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
             type: freezed == type
                 ? _value.type
                 : type // ignore: cast_nullable_to_non_nullable
@@ -129,10 +132,10 @@ abstract class _$$AppNotificationImplCopyWith<$Res>
   $Res call({
     String id,
     String title,
-    String message,
-    bool isRead,
+    @JsonKey(name: 'body') String message,
+    @JsonKey(name: 'read') bool isRead,
     DateTime createdAt,
-    String? actionUrl,
+    Map<String, dynamic> payload,
     @JsonKey(name: 'eventTopic') String? type,
   });
 }
@@ -156,7 +159,7 @@ class __$$AppNotificationImplCopyWithImpl<$Res>
     Object? message = null,
     Object? isRead = null,
     Object? createdAt = null,
-    Object? actionUrl = freezed,
+    Object? payload = null,
     Object? type = freezed,
   }) {
     return _then(
@@ -181,10 +184,10 @@ class __$$AppNotificationImplCopyWithImpl<$Res>
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
                   as DateTime,
-        actionUrl: freezed == actionUrl
-            ? _value.actionUrl
-            : actionUrl // ignore: cast_nullable_to_non_nullable
-                  as String?,
+        payload: null == payload
+            ? _value._payload
+            : payload // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
         type: freezed == type
             ? _value.type
             : type // ignore: cast_nullable_to_non_nullable
@@ -200,12 +203,12 @@ class _$AppNotificationImpl implements _AppNotification {
   const _$AppNotificationImpl({
     required this.id,
     required this.title,
-    required this.message,
-    required this.isRead,
+    @JsonKey(name: 'body') this.message = '',
+    @JsonKey(name: 'read') this.isRead = false,
     required this.createdAt,
-    this.actionUrl,
+    final Map<String, dynamic> payload = const <String, dynamic>{},
     @JsonKey(name: 'eventTopic') this.type,
-  });
+  }) : _payload = payload;
 
   factory _$AppNotificationImpl.fromJson(Map<String, dynamic> json) =>
       _$$AppNotificationImplFromJson(json);
@@ -214,21 +217,31 @@ class _$AppNotificationImpl implements _AppNotification {
   final String id;
   @override
   final String title;
+  // Backend UserNotificationOut uses `body` / `read`.
   @override
+  @JsonKey(name: 'body')
   final String message;
   @override
+  @JsonKey(name: 'read')
   final bool isRead;
   @override
   final DateTime createdAt;
+  final Map<String, dynamic> _payload;
   @override
-  final String? actionUrl;
+  @JsonKey()
+  Map<String, dynamic> get payload {
+    if (_payload is EqualUnmodifiableMapView) return _payload;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_payload);
+  }
+
   @override
   @JsonKey(name: 'eventTopic')
   final String? type;
 
   @override
   String toString() {
-    return 'AppNotification(id: $id, title: $title, message: $message, isRead: $isRead, createdAt: $createdAt, actionUrl: $actionUrl, type: $type)';
+    return 'AppNotification(id: $id, title: $title, message: $message, isRead: $isRead, createdAt: $createdAt, payload: $payload, type: $type)';
   }
 
   @override
@@ -242,8 +255,7 @@ class _$AppNotificationImpl implements _AppNotification {
             (identical(other.isRead, isRead) || other.isRead == isRead) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
-            (identical(other.actionUrl, actionUrl) ||
-                other.actionUrl == actionUrl) &&
+            const DeepCollectionEquality().equals(other._payload, _payload) &&
             (identical(other.type, type) || other.type == type));
   }
 
@@ -256,7 +268,7 @@ class _$AppNotificationImpl implements _AppNotification {
     message,
     isRead,
     createdAt,
-    actionUrl,
+    const DeepCollectionEquality().hash(_payload),
     type,
   );
 
@@ -281,10 +293,10 @@ abstract class _AppNotification implements AppNotification {
   const factory _AppNotification({
     required final String id,
     required final String title,
-    required final String message,
-    required final bool isRead,
+    @JsonKey(name: 'body') final String message,
+    @JsonKey(name: 'read') final bool isRead,
     required final DateTime createdAt,
-    final String? actionUrl,
+    final Map<String, dynamic> payload,
     @JsonKey(name: 'eventTopic') final String? type,
   }) = _$AppNotificationImpl;
 
@@ -294,15 +306,17 @@ abstract class _AppNotification implements AppNotification {
   @override
   String get id;
   @override
-  String get title;
+  String get title; // Backend UserNotificationOut uses `body` / `read`.
   @override
+  @JsonKey(name: 'body')
   String get message;
   @override
+  @JsonKey(name: 'read')
   bool get isRead;
   @override
   DateTime get createdAt;
   @override
-  String? get actionUrl;
+  Map<String, dynamic> get payload;
   @override
   @JsonKey(name: 'eventTopic')
   String? get type;

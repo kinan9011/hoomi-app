@@ -143,10 +143,25 @@ class SubscriptionScreen extends ConsumerWidget {
           ...paymentsValue
               .take(5)
               .map((p) => _PaymentTile(payment: p, theme: theme)),
-        TextButton(
-          onPressed: null,
-          child: Text(l10n.subscriptionBillingViewAll),
-        ),
+        if (paymentsValue.length > 5)
+          TextButton(
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              showDragHandle: true,
+              builder: (_) => SafeArea(
+                child: ListView(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  children: [
+                    for (final p in paymentsValue)
+                      _PaymentTile(payment: p, theme: theme),
+                  ],
+                ),
+              ),
+            ),
+            child: Text(l10n.subscriptionBillingViewAll),
+          ),
         const SizedBox(height: HoomiOneUi.sectionSpacing),
 
         // Section 4: Cancel

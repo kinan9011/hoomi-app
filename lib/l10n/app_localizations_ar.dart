@@ -783,7 +783,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get calendarEmptyBody => 'لا توجد أحداث صيانة مجدولة لهذا الشهر';
+  String get calendarEmptyBody => 'لا توجد أحداث مجدولة لهذا الشهر';
 
   @override
   String get calendarEmptyTitle => 'لا شيء مجدول';
@@ -962,6 +962,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commonRetry => 'إعادة المحاولة';
+
+  @override
+  String get commonActionFailed => 'حدث خطأ ما. حاول مرة أخرى.';
 
   @override
   String get commonSave => 'حفظ';
@@ -19999,4 +20002,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesTagViewModeGrid => 'عرض شبكي';
+
+  @override
+  String get locationsLoadErrorFull =>
+      'تعذّر على Hoomi تحميل المواقع. تحقّق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get locationsReload => 'إعادة تحميل المواقع';
+
+  @override
+  String get maintenanceNoItemsFound => 'لم يتم العثور على عناصر';
+
+  @override
+  String get reportsLabelReplaceMode => 'وضع استبدال Hoomi';
+
+  @override
+  String get reportsLabelReplaceNone => 'بدون استبدال';
+
+  @override
+  String get reportsLabelReplaceAll => 'استبدال كل النص';
+
+  @override
+  String get reportsLabelReplaceCustom => 'استبدال نص مخصّص';
+
+  @override
+  String get reportsLabelReplaceRegex => 'استبدال بتعبير نمطي';
+
+  @override
+  String moduleOffNotice(String module) {
+    return '$module متوقّف';
+  }
+
+  @override
+  String get moduleOffTurnOn => 'تشغيل';
 }

@@ -245,7 +245,9 @@ String? moduleRedirectForPath(String path, Set<String> enabled) {
   final resolved = resolvePathModule(path);
   if (resolved == null) return null;
   if (isManifestModuleAllowed(resolved, enabled)) return null;
-  return Routes.dashboard_;
+  // Dashboard reads `moduleOff` to tell the user why they landed there.
+  final moduleId = resolved == 'threeDPrinting' ? 'printing' : resolved;
+  return '${Routes.dashboard_}?moduleOff=$moduleId';
 }
 
 /// Resolves a request path to the specific module that gates it (or null when

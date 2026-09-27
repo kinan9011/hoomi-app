@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/notification_route.dart';
 import '../controllers/notifications_controller.dart';
 import 'notification_preferences_screen.dart';
 import 'widgets/notification_tile.dart';
@@ -222,7 +224,13 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                           }
                         }
                       },
-                      child: NotificationTile(notification: notification),
+                      child: NotificationTile(
+                        notification: notification,
+                        onTap: switch (notificationRoute(notification)) {
+                          final route? => () => context.push(route),
+                          null => null,
+                        },
+                      ),
                     );
                   },
                 );

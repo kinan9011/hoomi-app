@@ -322,7 +322,7 @@
       }
     }
   },
-  "calendarEmptyBody": "No maintenance events are scheduled for this month",
+  "calendarEmptyBody": "No events are scheduled for this month",
   "calendarEmptyTitle": "Nothing scheduled",
   "calendarEventCompleted": "Completed",
   "calendarEventScheduled": "Scheduled",
@@ -412,6 +412,7 @@
   "commonMore": "More",
   "commonOptional": "optional",
   "commonRetry": "Retry",
+  "commonActionFailed": "Something went wrong. Try again.",
   "commonSave": "Save",
   "conditionFair": "Fair",
   "conditionGood": "Good",
@@ -13339,5 +13340,20 @@
   "expensesTagViewModeGrid": "Grid view",
   "@expensesTagViewModeGrid": {
     "description": "Tag view mode toggle grid option"
-  }
+  },
+  "locationsLoadErrorFull": "Hoomi could not load locations. Check the connection and try again.",
+  "locationsReload": "Reload locations",
+  "maintenanceNoItemsFound": "No items found",
+  "reportsLabelReplaceMode": "Replace-Hoomi mode",
+  "reportsLabelReplaceNone": "No replacement",
+  "reportsLabelReplaceAll": "Replace all text",
+  "reportsLabelReplaceCustom": "Custom text replacement",
+  "reportsLabelReplaceRegex": "Regex replacement",
+  "moduleOffNotice": "{module} is turned off",
+  "@moduleOffNotice": {
+    "placeholders": {
+      "module": {"type": "String"}
+    }
+  },
+  "moduleOffTurnOn": "Turn on"
 }

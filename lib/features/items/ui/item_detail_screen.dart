@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/generated/manifest.dart';
 import '../../../core/permissions/auth_user_permissions.dart';
 import '../../auth/auth_controller.dart';
 import '../../../core/routing/app_router.dart';
@@ -265,10 +266,11 @@ class ItemDetailScreen extends ConsumerWidget {
                                 ),
                               );
                               if (ok) {
-                                final locId = detail.location?.id;
-                                router.push(
-                                  locId != null ? '/location/$locId' : '/home',
-                                );
+                                if (router.canPop()) {
+                                  router.pop();
+                                } else {
+                                  router.go(Routes.dashboard_);
+                                }
                               }
                             },
                           );

@@ -438,6 +438,7 @@ class _PantrySearchSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final rows = <Widget>[];
     bool addedAny = false;
 
@@ -469,7 +470,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (foodResults.isNotEmpty) {
-      addSectionHeader('Food');
+      addSectionHeader(l10n.foodModule);
       for (final food in foodResults) {
         addDivider();
         rows.add(
@@ -487,7 +488,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (supplyResults.isNotEmpty) {
-      addSectionHeader('Supplies');
+      addSectionHeader(l10n.suppliesModule);
       for (final supply in supplyResults) {
         addDivider();
         rows.add(
@@ -508,7 +509,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (tagResults.isNotEmpty) {
-      addSectionHeader('Tags');
+      addSectionHeader(l10n.navTags);
       for (final tag in tagResults) {
         addDivider();
         rows.add(
@@ -518,7 +519,7 @@ class _PantrySearchSection extends StatelessWidget {
             subtitle: tag.description.isNotEmpty ? Text(tag.description) : null,
             onTap: () {
               onClose();
-              onNavigate(Routes.tags_);
+              onNavigate(Routes.tagDetail_(id: tag.id));
             },
           ),
         );
@@ -527,7 +528,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (locationResults.isNotEmpty) {
-      addSectionHeader('Locations');
+      addSectionHeader(l10n.locationsModule);
       for (final location in locationResults) {
         addDivider();
         rows.add(
@@ -545,7 +546,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (recipeResults.isNotEmpty) {
-      addSectionHeader('Recipes');
+      addSectionHeader(l10n.recipesModule);
       for (final recipe in recipeResults) {
         addDivider();
         rows.add(
@@ -563,7 +564,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (shoppingResults.isNotEmpty) {
-      addSectionHeader('Shopping Lists');
+      addSectionHeader(l10n.shoppingListsTitle);
       for (final list in shoppingResults) {
         addDivider();
         rows.add(

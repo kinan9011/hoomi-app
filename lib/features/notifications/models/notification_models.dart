@@ -11,10 +11,11 @@ class AppNotification with _$AppNotification {
   const factory AppNotification({
     required String id,
     required String title,
-    required String message,
-    required bool isRead,
+    // Backend UserNotificationOut uses `body` / `read`.
+    @JsonKey(name: 'body') @Default('') String message,
+    @JsonKey(name: 'read') @Default(false) bool isRead,
     required DateTime createdAt,
-    String? actionUrl,
+    @Default(<String, dynamic>{}) Map<String, dynamic> payload,
     @JsonKey(name: 'eventTopic') String? type,
   }) = _AppNotification;
 

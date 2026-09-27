@@ -797,8 +797,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get calendarEmptyBody =>
-      'No maintenance events are scheduled for this month';
+  String get calendarEmptyBody => 'No events are scheduled for this month';
 
   @override
   String get calendarEmptyTitle => 'Nothing scheduled';
@@ -977,6 +976,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get commonRetry => 'Wiederholen';
+
+  @override
+  String get commonActionFailed =>
+      'Etwas ist schiefgelaufen. Versuche es erneut.';
 
   @override
   String get commonSave => 'Speichern';
@@ -20173,4 +20176,37 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesTagViewModeGrid => 'Gitteransicht';
+
+  @override
+  String get locationsLoadErrorFull =>
+      'Hoomi konnte die Orte nicht laden. Prüfe die Verbindung und versuche es erneut.';
+
+  @override
+  String get locationsReload => 'Orte neu laden';
+
+  @override
+  String get maintenanceNoItemsFound => 'Keine Gegenstände gefunden';
+
+  @override
+  String get reportsLabelReplaceMode => 'Hoomi-Ersetzungsmodus';
+
+  @override
+  String get reportsLabelReplaceNone => 'Keine Ersetzung';
+
+  @override
+  String get reportsLabelReplaceAll => 'Gesamten Text ersetzen';
+
+  @override
+  String get reportsLabelReplaceCustom => 'Benutzerdefinierte Textersetzung';
+
+  @override
+  String get reportsLabelReplaceRegex => 'Ersetzung per Regex';
+
+  @override
+  String moduleOffNotice(String module) {
+    return '$module ist ausgeschaltet';
+  }
+
+  @override
+  String get moduleOffTurnOn => 'Einschalten';
 }

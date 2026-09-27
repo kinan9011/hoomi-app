@@ -567,11 +567,9 @@ class _PrintingDashboardScreenState
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       physics: const AlwaysScrollableScrollPhysics(),
                       slivers: [
-                        // _buildAppBar(
-                        //   context: context,
-                        //   breakpoint: breakpoint,
-                        //   l10n: l10n,
-                        // ),
+                        // Shell chrome owns the normal app bar; this bar only
+                        // appears while selecting so bulk actions stay reachable.
+                        if (_selecting) _buildSelectionBar(l10n),
                         SliverPadding(
                           padding: EdgeInsets.fromLTRB(
                             layout.sidePadding,
@@ -758,147 +756,39 @@ class _PrintingDashboardScreenState
     );
   }
 
-  // SliverAppBar _buildAppBar({
-  //   required BuildContext context,
-  //   required LayoutBreakpoint breakpoint,
-  //   required AppLocalizations l10n,
-  // }) {
-  //   final colorScheme = Theme.of(context).colorScheme;
-  //   final compact = breakpoint == LayoutBreakpoint.compact;
-  //
-  //   return SliverAppBar(
-  //     pinned: true,
-  //     surfaceTintColor: colorScheme.surfaceTint,
-  //     backgroundColor: colorScheme.surface,
-  //     leading: IconButton(
-  //       tooltip: _selecting
-  //           ? l10n.printingBulkDeleteCancel
-  //           : MaterialLocalizations.of(context).backButtonTooltip,
-  //       onPressed: _bulkBusy ? null : _handleLeadingAction,
-  //       icon: Icon(
-  //         _selecting ? Icons.close_rounded : Icons.arrow_back_rounded,
-  //       ),
-  //     ),
-  //     title: Semantics(
-  //       label: _selecting
-  //           ? l10n.printingSelectionModeSemantics(_selectedIds.length)
-  //           : l10n.printingDashboardTitle,
-  //       child: Text(
-  //         _selecting
-  //             ? l10n.printingBulkActionsCount(_selectedIds.length)
-  //             : l10n.printingDashboardTitle,
-  //         maxLines: 1,
-  //         overflow: TextOverflow.ellipsis,
-  //         style: const TextStyle(fontWeight: FontWeight.w700),
-  //       ),
-  //     ),
-  //     bottom: _bulkBusy
-  //         ? const PreferredSize(
-  //       preferredSize: Size.fromHeight(3),
-  //       child: LinearProgressIndicator(minHeight: 3),
-  //     )
-  //         : null,
-  //     actions: _selecting
-  //         ? [
-  //       IconButton(
-  //         key: const ValueKey('bulkActionsBtn'),
-  //         tooltip: l10n.dashboardMoreActions,
-  //         onPressed: _selectedIds.isEmpty || _bulkBusy
-  //             ? null
-  //             : _showBulkActionsSheet,
-  //         icon: const Icon(Icons.more_vert_rounded),
-  //       ),
-  //       const SizedBox(width: (HoomiSpacing.sm / 2)),
-  //     ]
-  //         : [
-  //       IconButton(
-  //         tooltip: l10n.printingRefreshTooltip,
-  //         onPressed: _refreshAll,
-  //         icon: const Icon(Icons.refresh_rounded),
-  //       ),
-  //       if (!compact)
-  //         IconButton(
-  //           tooltip: l10n.printingBatchCreateTooltip,
-  //           onPressed: _showBatchSheet,
-  //           icon: const Icon(Icons.playlist_add_rounded),
-  //         ),
-  //       IconButton(
-  //         tooltip: l10n.printingAddSpoolTooltip,
-  //         onPressed: () => context.push(Routes.printingCreate_),
-  //         icon: const Icon(Icons.add_rounded),
-  //       ),
-  //       PopupMenuButton<String>(
-  //         tooltip: l10n.dashboardMoreActions,
-  //         icon: const Icon(Icons.more_vert_rounded),
-  //         onSelected: (value) {
-  //           switch (value) {
-  //             case 'batch':
-  //               _showBatchSheet();
-  //               break;
-  //             case 'materials':
-  //               context.push(Routes.printingMaterials_);
-  //               break;
-  //             case 'printers':
-  //               context.push(Routes.printingPrinters_);
-  //               break;
-  //             case 'locations':
-  //               context.push(Routes.printingLocations_);
-  //               break;
-  //             case 'settings':
-  //               context.push(Routes.printingSettings_);
-  //               break;
-  //           }
-  //         },
-  //         itemBuilder: (context) => [
-  //           if (compact)
-  //             _popupItem(
-  //               value: 'batch',
-  //               icon: Icons.playlist_add_rounded,
-  //               label: l10n.printingBatchCreateTooltip,
-  //             ),
-  //           _popupItem(
-  //             value: 'materials',
-  //             icon: Icons.category_outlined,
-  //             label: l10n.printingMaterialsTooltip,
-  //           ),
-  //           _popupItem(
-  //             value: 'printers',
-  //             icon: Icons.print_outlined,
-  //             label: l10n.printingPrintersTooltip,
-  //           ),
-  //           _popupItem(
-  //             value: 'locations',
-  //             icon: Icons.location_on_outlined,
-  //             label: l10n.printingLocationsTitle,
-  //           ),
-  //           _popupItem(
-  //             value: 'settings',
-  //             icon: Icons.settings_outlined,
-  //             label: l10n.printingSettingsTooltip,
-  //           ),
-  //         ],
-  //       ),
-  //       const SizedBox(width: (HoomiSpacing.sm / 2)),
-  //     ],
-  //   );
-  // }
-
-  PopupMenuItem<String> _popupItem({
-    required String value,
-    required IconData icon,
-    required String label,
-  }) {
-    return PopupMenuItem<String>(
-      value: value,
-      child: Row(
-        children: [
-          Icon(icon, size: 20),
-          const SizedBox(width: HoomiSpacing.sm),
-          Flexible(
-            child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-          ),
-        ],
+  SliverAppBar _buildSelectionBar(AppLocalizations l10n) {
+    return SliverAppBar(
+      pinned: true,
+      automaticallyImplyLeading: false,
+      leading: IconButton(
+        tooltip: l10n.printingBulkDeleteCancel,
+        onPressed: _bulkBusy ? null : _handleLeadingAction,
+        icon: const Icon(Icons.close_rounded),
       ),
+      title: Semantics(
+        label: l10n.printingSelectionModeSemantics(_selectedIds.length),
+        child: Text(
+          l10n.printingBulkActionsCount(_selectedIds.length),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+      bottom: _bulkBusy
+          ? const PreferredSize(
+              preferredSize: Size.fromHeight(3),
+              child: LinearProgressIndicator(minHeight: 3),
+            )
+          : null,
+      actions: [
+        IconButton(
+          key: const ValueKey('bulkActionsBtn'),
+          tooltip: l10n.dashboardMoreActions,
+          onPressed: _selectedIds.isEmpty || _bulkBusy
+              ? null
+              : _showBulkActionsSheet,
+          icon: const Icon(Icons.more_vert_rounded),
+        ),
+      ],
     );
   }
 

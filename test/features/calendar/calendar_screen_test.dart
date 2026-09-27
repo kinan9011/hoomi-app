@@ -151,7 +151,7 @@ void main() {
 
       expect(find.text('Nothing scheduled'), findsOneWidget);
       expect(
-        find.text('No maintenance events are scheduled for this month'),
+        find.text('No events are scheduled for this month'),
         findsOneWidget,
       );
     });

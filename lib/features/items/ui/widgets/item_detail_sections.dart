@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/inline_error_banner.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -428,7 +429,16 @@ class ItemDetailSections extends ConsumerWidget {
                       ),
                     ),
                   ],
-                  error: (e, _) => [const SizedBox.shrink()],
+                  error: (e, _) => [
+                    HoomiInlineErrorBanner(
+                      message: AppLocalizations.of(
+                        context,
+                      )!.analyticsSectionError,
+                      retryLabel: AppLocalizations.of(context)!.commonRetry,
+                      onRetry: () =>
+                          ref.invalidate(itemSubItemsProvider(item.id)),
+                    ),
+                  ],
                   data: (subItems) => [
                     for (final sub in subItems)
                       ListTile(

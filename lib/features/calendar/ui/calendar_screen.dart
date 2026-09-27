@@ -108,17 +108,17 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               ),
             ),
             if (isInitialLoad)
-              const SliverFillRemaining(
-                child: LoadingView(semanticsLabel: 'Loading events'),
+              SliverFillRemaining(
+                child: LoadingView(
+                  semanticsLabel: AppLocalizations.of(context)!.calendarLoading,
+                ),
               )
             else if (calState.status == CalendarLoadStatus.failure &&
                 calState.eventsByDay.isEmpty)
               SliverFillRemaining(
                 child: ErrorView(
-                  message: AppLocalizations.of(
-                    context,
-                  )!.couldNotLoadCalendarEvents,
-                  retryLabel: 'Try again',
+                  message: AppLocalizations.of(context)!.calendarLoadError,
+                  retryLabel: AppLocalizations.of(context)!.calendarRetry,
                   onRetry: () => ref
                       .read(calendarControllerProvider.notifier)
                       .loadMonth(_focusedDay),
@@ -311,11 +311,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
     // Whole month empty (loaded, no events anywhere).
     if (events.isEmpty && calState.eventsByDay.isEmpty) {
-      return const SliverFillRemaining(
+      final l10n = AppLocalizations.of(context)!;
+      return SliverFillRemaining(
         child: EmptyStateView(
           icon: Icons.calendar_today_outlined,
-          title: 'Nothing scheduled',
-          subtitle: 'No events are scheduled for this month',
+          title: l10n.calendarEmptyTitle,
+          subtitle: l10n.calendarEmptyBody,
         ),
       );
     }

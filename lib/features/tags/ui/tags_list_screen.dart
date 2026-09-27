@@ -13,11 +13,29 @@ final _tagsProvider = FutureProvider<List<InventoryTag>>(
   (ref) => ref.read(tagsRepositoryProvider).fetchTags(),
 );
 
-class TagsListScreen extends ConsumerWidget {
-  const TagsListScreen({super.key});
+class TagsListScreen extends ConsumerStatefulWidget {
+  const TagsListScreen({super.key, this.openCreate = false});
+
+  /// Opens the new-tag editor on first frame (quick-create entry).
+  final bool openCreate;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TagsListScreen> createState() => _TagsListScreenState();
+}
+
+class _TagsListScreenState extends ConsumerState<TagsListScreen> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.openCreate) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openEditor(context, ref, tag: null);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final tagsAsync = ref.watch(_tagsProvider);
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
@@ -25,7 +43,7 @@ class TagsListScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: colors.bg,
-      appBar: AppBar(title: const Text('Tags'), backgroundColor: colors.bg),
+      appBar: AppBar(title: Text(l10n.navTags), backgroundColor: colors.bg),
       floatingActionButton: FloatingActionButton(
         heroTag: null,
         tooltip: l10n.tagsNewTag,

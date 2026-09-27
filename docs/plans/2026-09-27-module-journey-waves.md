@@ -39,22 +39,36 @@ Newly-compiling test files expose 19 stale-assertion failures (UI changed after 
 
 ---
 
-## Wave 1 — Broken journeys (bug fixes)  ☐
+## Wave 1 — Broken journeys (bug fixes)  ✅
 **Start here:** `lib/features/items/ui/item_detail_screen.dart:270`
 
-- [ ] Item delete: navigate to `Routes.locationDetail_` / `Routes.dashboard_` (or just `pop`).
-- [ ] Quick-create: Location → location create form, Tag → tag create; `context.push` not `go`.
-- [ ] Global search tag result → `tagDetail_`.
-- [ ] Notification tile `onTap` → route from notification payload (item, food expiry, maintenance, subscription renewal, lending due).
-- [ ] Dead buttons: `subscription_screen.dart:150`, `paywall_screen.dart:215`, `tier_card.dart:111` — wire or remove.
-- [ ] Silent error states (`error: → SizedBox.shrink`) in 5 widgets → compact `ErrorView` with retry.
-- [ ] Raw `err.toString()` snackbars (expenses import ×4, notification channels) → mapped `AppException` message.
-- [ ] Hardcoded English: `calendar_screen.dart` (`'Loading events'`, `'Try again'`, `'Nothing scheduled'`, empty subtitle — use `calendarLoadError`/`calendarEmptyBody`; fixes 2 calendar_screen tests), `locations_screen.dart` (5 TODOs), `maintenance_screen.dart:388`, `label_sheet_card.dart:414` → ARB (EN/DE/AR).
-- [ ] Disabled-module redirect (`auth_redirect.dart:243`): show snackbar "Module X is off — enable in Settings" with action.
-- [ ] Printing dashboard: selection mode still toggles but its action app bar is commented out (`printing_dashboard_screen.dart:~686`) → restore bar (bulk sheet/`_handleLeadingAction`/`_popupItem` are the last 3 analyzer warnings, left intact on purpose in Wave 0).
-- [ ] Manifest validator WARN: `expensesFormat`, `expensesSettings`, `expensesExplorers` are sub-pages with `show_back_button: false`.
+- [x] Item delete: navigate to `Routes.locationDetail_` / `Routes.dashboard_` (or just `pop`).
+- [x] Quick-create: Location → location create form, Tag → tag create; `context.push` not `go`.
+- [x] Global search tag result → `tagDetail_`.
+- [x] Notification tile `onTap` → route from notification payload (item, food expiry, maintenance, subscription renewal, lending due).
+- [x] Dead buttons: `subscription_screen.dart:150`, `paywall_screen.dart:215`, `tier_card.dart:111` — wire or remove.
+- [x] Silent error states (`error: → SizedBox.shrink`) in 5 widgets → compact `ErrorView` with retry.
+- [x] Raw `err.toString()` snackbars (expenses import ×4, notification channels) → mapped `AppException` message.
+- [x] Hardcoded English: `calendar_screen.dart` (`'Loading events'`, `'Try again'`, `'Nothing scheduled'`, empty subtitle — use `calendarLoadError`/`calendarEmptyBody`; fixes 2 calendar_screen tests), `locations_screen.dart` (5 TODOs), `maintenance_screen.dart:388`, `label_sheet_card.dart:414` → ARB (EN/DE/AR).
+- [x] Disabled-module redirect (`auth_redirect.dart:243`): show snackbar "Module X is off — enable in Settings" with action.
+- [x] Printing dashboard: selection mode still toggles but its action app bar is commented out (`printing_dashboard_screen.dart:~686`) → restore bar (bulk sheet/`_handleLeadingAction`/`_popupItem` are the last 3 analyzer warnings, left intact on purpose in Wave 0).
+- [~] Manifest validator WARN: `expensesFormat`, `expensesSettings`, `expensesExplorers` are sub-pages with `show_back_button: false`.
 
 **Exit gate:** widget test per nav fix (tap → expected route); analyze clean.
+
+**Result (2026-09-27):**
+- Notifications were **fully broken**, not just untappable: app parsed `message`/`isRead`/`actionUrl`, backend sends `body`/`read`/`payload` → `fromJson` threw. Model fixed; tap routes via `notificationRoute()` (payload id → detail, topic prefix → module root). Backend registers no formatters, so titles are still raw topic strings (backend ask #7).
+- Item delete now pops back to origin (was pushing non-existent routes and leaving the deleted item on the stack).
+- Quick-create Location/Tag open their create sheets via `?create=1`; non-tab targets use `push`.
+- Disabled-module redirect → `/dashboard?moduleOff=<id>` → snackbar with "Turn on" → Settings › Modules. Added `HoomiModule.label(l10n)`; module picker cards showed raw ids (`subscriptionTracker`) before.
+- Dead "View all" billing → sheet with full history (only shown when >5). Paywall free-tier / tier-card loading `onPressed: null` are intentional.
+- Silent errors → `HoomiInlineErrorBanner` + retry for sub-items, dashboard shopping preview, subscription totals. Tier badge / storage tile / conflict badge stay hidden on error (decorative).
+- `userErrorMessage()` helper replaces raw `err.toString()`; new `commonActionFailed` key.
+- 11 new l10n keys (EN/DE/AR). Calendar, locations, maintenance, label sheet, search section headers, tags title localized.
+- Printing: selection bar restored as pinned `SliverAppBar` only while selecting; dead commented app bar + `_popupItem` removed. Analyzer: 0 errors, 0 warnings.
+- `[~]` validator WARN left: those screens build their own AppBar (same flags as `expensesMcp`, which doesn't warn because it has no `parent`).
+- Tests: new `quick_create_nav_test`, `notification_route_test`; 2 calendar tests fixed. Touched dirs compared to Wave 0: no new failures (1 stale manifest test aligned to YAML).
+- Found for later: `app_de.arb` has no calendar keys at all (falls back to EN) → Wave 8.
 
 ---
 
@@ -170,12 +184,13 @@ Backend already live; transport already written — mostly UI.
 4. Implement sets endpoints.
 5. Wire import providers / export runner / perception callbacks.
 6. `DefaultEnabled()` for wardrobe in host kernel.
+7. Register notification formatters per topic (titles/bodies are raw topic strings) and include entity ids (`item_id`, `food_id`, …) in event payloads so taps can deep-link.
 
 ## Progress log
 | Wave | Status | Commit | Notes |
 |------|--------|--------|-------|
 | 0 | ✅ 2026-09-27 | branch `wave-0-baseline` | analyzer 0 errors / 3 warnings; see Result |
-| 1 | ☐ | | |
+| 1 | ✅ 2026-09-27 | branch `wave-1-journeys` | notifications parse fix, nav fixes, l10n; see Result |
 | 2 | ☐ | | |
 | 3 | ☐ | | |
 | 4 | ☐ | | |

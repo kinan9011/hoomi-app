@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
+
 /// Canonical module taxonomy for the Hoomi Go app.
 ///
 /// `id` strings are stable identifiers persisted by the backend and must not
@@ -34,6 +36,26 @@ enum HoomiModule {
   }.contains(this);
 
   String get labelKey => 'module.${name}';
+
+  String label(AppLocalizations l10n) => switch (this) {
+    HoomiModule.inventory => l10n.inventoryModule,
+    HoomiModule.locations => l10n.locationsModule,
+    HoomiModule.tags => l10n.navTags,
+    HoomiModule.scanner => l10n.scanTitle,
+    HoomiModule.maintenance => l10n.maintenanceModule,
+    HoomiModule.calendar => l10n.calendarModule,
+    HoomiModule.reports => l10n.reportsModule,
+    HoomiModule.utilities => l10n.utilitiesTitle,
+    HoomiModule.expenses => l10n.expensesModule,
+    HoomiModule.printing => l10n.threeDPrintingModule,
+    HoomiModule.recipes => l10n.recipesModule,
+    HoomiModule.food => l10n.foodModule,
+    HoomiModule.supplies => l10n.suppliesModule,
+    HoomiModule.shopping => l10n.shoppingModule,
+    HoomiModule.subscriptionTracker => l10n.subTrackerModule,
+    HoomiModule.templates => l10n.templatesModule,
+    HoomiModule.wardrobe => l10n.wardrobeModule,
+  };
 
   IconData get icon => switch (this) {
     HoomiModule.inventory => Icons.inventory_2_outlined,
