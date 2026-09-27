@@ -27,9 +27,8 @@ void main() {
       expect(entries.any((r) => r.id == 'shoppingRoot'), isFalse);
       expect(entries.any((r) => r.id == 'recipesRoot'), isFalse);
 
-      // Core-only has no showInDrawer module roots to render — the drawer
-      // surfaces just the bottom-nav shell destinations.
-      expect(entries, isEmpty);
+      // Core-only renders just the always-on entries.
+      expect(entries.map((r) => r.id).toSet(), {'dashboard', 'tags'});
     });
 
     test(

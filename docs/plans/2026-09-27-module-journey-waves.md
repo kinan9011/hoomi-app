@@ -72,18 +72,29 @@ Newly-compiling test files expose 19 stale-assertion failures (UI changed after 
 
 ---
 
-## Wave 2 — Discoverability: every module has a door  ☐
+## Wave 2 — Discoverability: every module has a door  ✅
 **Start here:** `lib/core/routing/generated/manifest.yaml` + `lib/core/routing/module_drawer.dart`
 
-- [ ] Drawer entries (manifest `show_in_drawer: true` + icon/label in `module_drawer.dart`) for Maintenance, Calendar, Reports, Templates, Tags.
-- [ ] Wardrobe drawer group: Home, Today, Looks, Calendar, Trips, Wishlist, Lending, Reports — each with icon + l10n label (fixes Wave 0 drift properly).
-- [ ] Expenses hub: add a tools section/menu on `ExpensesAccountListScreen` linking Statistics, Map, Settings (note: `ExpensesSettingsScreen` tabs already host Tags/Templates/Exchange rates/Explorers/Import/Format — verify Settings itself is reachable, then the standalone routes are redundant); register + link Clusters, Normalization rules, Envelopes (carried deferred follow-up).
-- [ ] Link orphans from their parent: items activity + lending (item list overflow menu), location floor plan (location detail), food/supplies batches (pantry detail), subscription calendar (tracker app bar), trash bin (More/settings).
-- [ ] `recipesCategories` placeholder: hide route from UI until implemented (no "coming soon" dead ends).
-- [ ] More screen: "Modules" section listing enabled modules (mirror of drawer for bottom-nav users).
-- [ ] Route-reachability test: every non-detail manifest route referenced by drawer/More/parent screen (fails on new orphans).
+- [x] Drawer entries (manifest `show_in_drawer: true` + icon/label in `module_drawer.dart`) for Maintenance, Calendar, Reports, Templates, Tags.
+- [~] Wardrobe drawer group: Home, Today, Looks, Calendar, Trips, Wishlist, Lending, Reports — each with icon + l10n label (fixes Wave 0 drift properly).
+- [x] Expenses hub: add a tools section/menu on `ExpensesAccountListScreen` linking Statistics, Map, Settings (note: `ExpensesSettingsScreen` tabs already host Tags/Templates/Exchange rates/Explorers/Import/Format — verify Settings itself is reachable, then the standalone routes are redundant); register + link Clusters, Normalization rules, Envelopes (carried deferred follow-up).
+- [x] Link orphans from their parent: items activity + lending (item list overflow menu), location floor plan (location detail), food/supplies batches (pantry detail), subscription calendar (tracker app bar), trash bin (More/settings).
+- [x] `recipesCategories` placeholder: hide route from UI until implemented (no "coming soon" dead ends).
+- [x] More screen: "Modules" section listing enabled modules (mirror of drawer for bottom-nav users).
+- [x] Route-reachability test: every non-detail manifest route referenced by drawer/More/parent screen (fails on new orphans).
 
 **Exit gate:** reachability test green; manual tour: enable all modules → every module opens in ≤2 taps from Home.
+
+**Result (2026-09-27):**
+- Drawer now lists Maintenance, Calendar, Reports, Templates, Tags (manifest `show_in_drawer` + icon/label).
+- **Dead-end fix:** drawer/rail used `go` for everything, so standalone screens (Maintenance, Calendar, Expenses…) replaced the stack and had no back arrow. New `openModuleRoute()` pushes routes without drawer chrome, `go`es shell routes.
+- Expenses drawer group gains Statistics, Map, Merchant clusters (+ Normalization rules action in its app bar), Envelopes, MCP — clusters/rules/envelopes routes registered (carried deferred follow-up closed).
+- More screen: "Modules" section lists enabled optional modules (bottom-nav users no longer need the drawer); Trash now has a route (`/trash`) and a tile.
+- `HoomiModule.rootRoute` added (single source for module landing routes).
+- `[~]` Wardrobe: kept single drawer entry. A drawer group turns the header into an expand toggle, which would make Wardrobe Home unreachable from the drawer; Home already links every sub-screen (2 taps).
+- Not orphans after inspection: item activity/lending are tabs in item detail; food/supply batches are inline; floor plan is linked from the location tree; printer/template/tag-group creation are sheets/dialogs; `recipesCategories` has no UI link (already hidden).
+- New `test/routing/route_reachability_test.dart`: fails when a non-parameter route has no drawer entry, primary flag, or code reference, unless allowlisted with a reason. Plus drawer-entry test for newly exposed modules. `drawer_filter_test` expectation updated (core-only drawer = dashboard + tags).
+- Validator WARN on expenses sub-pages is heuristic noise: they build their own AppBar and are pushed (auto back arrow).
 
 ---
 
@@ -191,7 +202,7 @@ Backend already live; transport already written — mostly UI.
 |------|--------|--------|-------|
 | 0 | ✅ 2026-09-27 | branch `wave-0-baseline` | analyzer 0 errors / 3 warnings; see Result |
 | 1 | ✅ 2026-09-27 | branch `wave-1-journeys` | notifications parse fix, nav fixes, l10n; see Result |
-| 2 | ☐ | | |
+| 2 | ✅ 2026-09-27 | branch `wave-2-discoverability` | drawer + More modules, push/go fix, reachability test |
 | 3 | ☐ | | |
 | 4 | ☐ | | |
 | 5 | ☐ | | |

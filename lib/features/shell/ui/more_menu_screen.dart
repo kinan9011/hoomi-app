@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../_shared/providers.dart';
+import '../../_shared/module_definitions.dart';
+import '../../../core/routing/adaptive_shell.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -45,6 +48,11 @@ class MoreMenuScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final isSuperuser =
         ref.watch(authControllerProvider).user?.isSuperuser ?? false;
+    final enabledModules = ref.watch(enabledModulesProvider);
+    // Core modules already live in the bottom bar.
+    final optionalModules = HoomiModule.values
+        .where((m) => !m.isCore && enabledModules.contains(m.id))
+        .toList(growable: false);
 
     Widget sectionHeader(String label) => Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
@@ -75,6 +83,22 @@ class MoreMenuScreen extends ConsumerWidget {
           const _ProfileFocusBlock(),
 
           const SizedBox(height: HoomiOneUi.sectionSpacing),
+
+          // ── Modules (drawer mirror for bottom-nav users) ────────────
+          if (optionalModules.isNotEmpty) ...[
+            sectionHeader(l10n.settingsMenuModules),
+            SettingsCard(
+              children: [
+                for (final m in optionalModules)
+                  SettingsTile(
+                    icon: m.icon,
+                    title: m.label(l10n),
+                    onTap: () => openModuleRoute(context, m.rootRoute),
+                  ),
+              ],
+            ),
+            const SizedBox(height: HoomiOneUi.sectionSpacing),
+          ],
 
           // ── Admin Panel ──────────────────────────────────────────────
           if (isSuperuser) ...[
@@ -131,6 +155,11 @@ class MoreMenuScreen extends ConsumerWidget {
                 icon: Icons.palette_outlined,
                 title: l10n.appearance,
                 onTap: () => context.push(Routes.appearance_),
+              ),
+              SettingsTile(
+                icon: Icons.delete_outline,
+                title: l10n.trashTitle,
+                onTap: () => context.push(Routes.trash_),
               ),
             ],
           ),

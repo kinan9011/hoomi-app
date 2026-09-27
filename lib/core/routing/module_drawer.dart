@@ -447,10 +447,30 @@ IconData _drawerIcon(String id) {
       return Icons.tune_outlined;
     case 'expensesSettings':
       return Icons.settings_outlined;
+    case 'expensesStatistics':
+      return Icons.bar_chart_outlined;
+    case 'expensesMap':
+      return Icons.map_outlined;
+    case 'expensesClusters':
+      return Icons.hub_outlined;
+    case 'expensesEnvelopes':
+      return Icons.mail_outline;
+    case 'expensesMcp':
+      return Icons.smart_toy_outlined;
     case 'settings':
       return Icons.settings_outlined;
     case 'wardrobeRoot':
       return Icons.checkroom_outlined;
+    case 'tags':
+      return Icons.label_outline;
+    case 'maintenance':
+      return Icons.build_outlined;
+    case 'calendar':
+      return Icons.calendar_month_outlined;
+    case 'reports':
+      return Icons.assessment_outlined;
+    case 'templatesRoot':
+      return Icons.dashboard_customize_outlined;
     case _signOutRouteId:
       return Icons.logout_outlined;
     default:
@@ -510,8 +530,28 @@ String _drawerLabel(String id, AppLocalizations l10n) {
       return l10n.drawerSubFormat;
     case 'expensesSettings':
       return l10n.expensesSettingsTitle;
+    case 'expensesStatistics':
+      return l10n.expensesStatisticsTitle;
+    case 'expensesMap':
+      return l10n.expensesMapTitle;
+    case 'expensesClusters':
+      return l10n.expensesClustersTitle;
+    case 'expensesEnvelopes':
+      return l10n.expensesEnvelopesTitle;
+    case 'expensesMcp':
+      return l10n.expensesMcpTitle;
     case 'wardrobeRoot':
       return l10n.wardrobeModule;
+    case 'tags':
+      return l10n.navTags;
+    case 'maintenance':
+      return l10n.maintenanceModule;
+    case 'calendar':
+      return l10n.calendarModule;
+    case 'reports':
+      return l10n.reportsModule;
+    case 'templatesRoot':
+      return l10n.templatesModule;
     default:
       return id;
   }

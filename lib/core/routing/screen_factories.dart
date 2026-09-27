@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../features/items/ui/trash_bin_screen.dart';
+import '../../features/expenses/ui/expenses_envelopes_screen.dart';
+import '../../features/expenses/ui/expenses_clusters_screen.dart';
 import '../../features/_shared/module_off_notice.dart';
 import 'package:go_router/go_router.dart';
 
@@ -176,6 +179,7 @@ final Map<String, ScreenFactory> screenFactories = {
     locationId: s.pathParameters['id']!,
     locationName: s.extra as String?,
   ),
+  'trash': (c, s) => const TrashBinScreen(),
   'tags': (c, s) =>
       TagsListScreen(openCreate: s.uri.queryParameters['create'] == '1'),
   'tagDetail': (c, s) => TagDetailScreen(tagId: s.pathParameters['id']!),
@@ -387,6 +391,11 @@ final Map<String, ScreenFactory> screenFactories = {
   'expensesExchangeRates': (c, s) => const ExpensesExchangeRatesScreen(),
   'expensesImport': (c, s) => const ExpensesImportScreen(),
   'expensesStatistics': (c, s) => const ExpensesStatisticsScreen(),
+  'expensesClusters': (c, s) => const ExpensesClustersScreen(showAppBar: true),
+  'expensesNormalizationRules': (c, s) =>
+      const ExpensesNormalizationRulesScreen(showAppBar: true),
+  'expensesEnvelopes': (c, s) =>
+      const ExpensesEnvelopesScreen(showAppBar: true),
   'expensesFormat': (c, s) => const ExpensesFormatPreferencesScreen(),
   'expensesSettings': (c, s) {
     final tabKey = s.uri.queryParameters['tab'];

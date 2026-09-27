@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/routing/generated/manifest.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Canonical module taxonomy for the Hoomi Go app.
@@ -36,6 +37,27 @@ enum HoomiModule {
   }.contains(this);
 
   String get labelKey => 'module.${name}';
+
+  /// Landing route for the module.
+  String get rootRoute => switch (this) {
+    HoomiModule.inventory => Routes.items_,
+    HoomiModule.locations => Routes.locations_,
+    HoomiModule.tags => Routes.tags_,
+    HoomiModule.scanner => Routes.scan_,
+    HoomiModule.maintenance => Routes.maintenance_,
+    HoomiModule.calendar => Routes.calendar_,
+    HoomiModule.reports => Routes.reports_,
+    HoomiModule.utilities => Routes.utilitiesRoot_,
+    HoomiModule.expenses => Routes.expensesRoot_,
+    HoomiModule.printing => Routes.printingRoot_,
+    HoomiModule.recipes => Routes.recipesRoot_,
+    HoomiModule.food => Routes.pantryFood_,
+    HoomiModule.supplies => Routes.pantrySupplies_,
+    HoomiModule.shopping => Routes.shoppingRoot_,
+    HoomiModule.subscriptionTracker => Routes.subscriptionTrackerRoot_,
+    HoomiModule.templates => Routes.templatesRoot_,
+    HoomiModule.wardrobe => Routes.wardrobeRoot_,
+  };
 
   String label(AppLocalizations l10n) => switch (this) {
     HoomiModule.inventory => l10n.inventoryModule,

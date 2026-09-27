@@ -8,6 +8,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/routing/generated/manifest.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -38,7 +41,17 @@ class _ExpensesClustersScreenState
 
     return Scaffold(
       appBar: widget.showAppBar
-          ? AppBar(title: Text(l10n.expensesClustersTitle))
+          ? AppBar(
+              title: Text(l10n.expensesClustersTitle),
+              actions: [
+                IconButton(
+                  tooltip: l10n.expensesNormalizationRulesTitle,
+                  icon: const Icon(Icons.rule_outlined),
+                  onPressed: () =>
+                      context.push(Routes.expensesNormalizationRules_),
+                ),
+              ],
+            )
           : null,
       body: SafeArea(
         top: !widget.showAppBar,

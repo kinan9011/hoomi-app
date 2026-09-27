@@ -67,6 +67,16 @@ RouteSpec? _bestMatch(String resolvedPath) {
   return best;
 }
 
+/// Opens a module destination. Screens without drawer chrome live outside the
+/// shell; push them so their own app bar gets a back button, not a dead end.
+void openModuleRoute(BuildContext context, String route) {
+  if (routeChrome(route).showDrawer) {
+    context.go(route);
+  } else {
+    context.push(route);
+  }
+}
+
 /// Returns the chrome configuration for [path] from the manifest.
 /// Falls back to "drawer + no back button" for unknown routes.
 ({bool showDrawer, bool showBackButton}) routeChrome(String path) {
@@ -229,7 +239,7 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
                     currentRoute: currentRoute,
                     selectedIndex: widget.navigationShell.currentIndex,
                     onPrimarySelected: _goToBranch,
-                    onNavigate: (route) => context.go(route),
+                    onNavigate: (route) => openModuleRoute(context, route),
                     onSignOut: () {
                       ref.read(authControllerProvider.notifier).logout();
                     },
@@ -310,7 +320,7 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
 
   void _navigateFromDrawer(BuildContext context, String route) {
     Navigator.of(context).pop();
-    context.go(route);
+    openModuleRoute(context, route);
   }
 
   List<NavigationRailDestination> _primaryRailDestinations(

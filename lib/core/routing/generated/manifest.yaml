@@ -115,12 +115,19 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: trash
+    path: /trash
+    module: items
+    screen: TrashBinScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
   - id: tags
     path: /tags
     module: tags
     screen: TagsListScreen
     primary: true
-    show_in_drawer: false
+    show_in_drawer: true
     show_drawer: true
     show_back_button: false
   - id: tagDetail
@@ -1165,8 +1172,9 @@ routes:
   - id: expensesStatistics
     path: /expenses/statistics
     module: expenses
+    parent: expensesRoot
     screen: ExpensesStatisticsScreen
-    show_in_drawer: false
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: expensesFormat
@@ -1185,18 +1193,44 @@ routes:
     show_in_drawer: true
     show_drawer: false
     show_back_button: false
+  - id: expensesClusters
+    path: /expenses/clusters
+    module: expenses
+    parent: expensesRoot
+    screen: ExpensesClustersScreen
+    show_in_drawer: true
+    show_drawer: false
+    show_back_button: false
+  - id: expensesNormalizationRules
+    path: /expenses/clusters/rules
+    module: expenses
+    parent: expensesClusters
+    screen: ExpensesNormalizationRulesScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: expensesEnvelopes
+    path: /expenses/envelopes
+    module: expenses
+    parent: expensesRoot
+    screen: ExpensesEnvelopesScreen
+    show_in_drawer: true
+    show_drawer: false
+    show_back_button: false
   - id: expensesMcp
     path: /expenses/mcp
     module: expenses
+    parent: expensesRoot
     screen: ExpensesMcpInfoScreen
-    show_in_drawer: false
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: expensesMap
     path: /expenses/map
     module: expenses
+    parent: expensesRoot
     screen: ExpensesMapScreen
-    show_in_drawer: false
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: expensesExplorers
@@ -1254,14 +1288,14 @@ routes:
     path: /maintenance
     module: maintenance
     screen: MaintenanceScreen
-    show_in_drawer: false
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: templatesRoot
     path: /templates
     module: templates
     screen: TemplatesScreen
-    show_in_drawer: false
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: templateDetail
@@ -1278,14 +1312,14 @@ routes:
     path: /calendar
     module: calendar
     screen: CalendarScreen
-    show_in_drawer: false
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: reports
     path: /reports
     module: reports
     screen: ReportsScreen
-    show_in_drawer: false
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: apiKeys
