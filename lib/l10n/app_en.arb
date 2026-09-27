@@ -4331,6 +4331,7 @@
   "onboardingStepDashboardCta": "Use defaults",
   "onboardingStepDashboardSkip": "Skip",
   "onboardingStepDashboardTitle": "Your dashboard",
+  "onboardingStepDashboardWhereToFind": "Find them in the menu or in More › Modules.",
   "onboardingStepLanguageSubtitle": "We'll translate the whole app.",
   "onboardingStepLanguageTitle": "Choose your language",
   "onboardingStepModulesClear": "Clear optional",
@@ -13355,5 +13356,44 @@
       "module": {"type": "String"}
     }
   },
-  "moduleOffTurnOn": "Turn on"
+  "moduleOffTurnOn": "Turn on",
+  "inventoryModuleDescription": "Catalog and track everything you own, room by room.",
+  "locationsModuleDescription": "Organize storage spaces, rooms, and containers.",
+  "tagsModuleDescription": "Label and group items for fast filtering.",
+  "scannerModuleDescription": "Scan barcodes to add items in seconds.",
+  "maintenanceModuleDescription": "Track upkeep tasks and service reminders for your belongings.",
+  "calendarModuleDescription": "See maintenance, subscriptions, and other due dates in one place.",
+  "reportsModuleDescription": "Generate insurance, bill-of-materials, and label reports.",
+  "utilitiesModuleDescription": "Log meter readings and track utility costs over time.",
+  "expensesModuleDescription": "Track transactions, budgets, and spending across accounts.",
+  "printingModuleDescription": "Manage 3D printers, filament spools, and print jobs.",
+  "recipesModuleDescription": "Plan meals and organize your recipe collection.",
+  "shoppingModuleDescription": "Build shopping lists and track store trips.",
+  "subscriptionTrackerModuleDescription": "Track recurring subscriptions and upcoming renewals.",
+  "templatesModuleDescription": "Reuse item templates to speed up data entry.",
+  "wardrobeModuleDescription": "Organize your closet, plan outfits, and track wear.",
+  "wardrobeDashboardWidgetWornToday": "{count} worn today",
+  "@wardrobeDashboardWidgetWornToday": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeDashboardWidgetLendingDue": "Lending due",
+  "wardrobeDashboardWidgetTopCostPerWear": "Best cost per wear",
+  "wardrobeDashboardWidgetEmpty": "Log a wear or lend an item to see it here",
+  "dashboardUpcomingTitle": "Upcoming",
+  "dashboardUpcomingEmpty": "Nothing due in the next 7 days",
+  "dashboardUpcomingViewCalendar": "Calendar",
+  "dashboardCustomizeTooltip": "Customize dashboard",
+  "dashboardCustomizeTitle": "Customize dashboard",
+  "dashboardCustomizeReset": "Reset to default",
+  "dashboardCustomizeDone": "Done",
+  "dashboardDiscoverTitle": "Discover more modules",
+  "dashboardDiscoverBody": "You have {count} more modules available to turn on.",
+  "@dashboardDiscoverBody": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dashboardDiscoverBrowse": "Browse modules"
 }

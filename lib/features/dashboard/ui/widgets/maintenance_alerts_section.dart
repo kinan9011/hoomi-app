@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
@@ -113,48 +115,54 @@ class _MaintenanceAlertsList extends StatelessWidget {
                   alert.itemName,
                   statusStr,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                alert.name,
-                                style: theme.textTheme.titleMedium,
-                              ),
-                              const SizedBox(height: HoomiSpacing.xs),
-                              Text(
-                                alert.itemName,
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
+                button: true,
+                child: InkWell(
+                  onTap: () =>
+                      context.push(Routes.itemsDetail_(id: alert.itemId)),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  alert.name,
+                                  style: theme.textTheme.titleMedium,
                                 ),
-                              ),
-                            ],
+                                const SizedBox(height: HoomiSpacing.xs),
+                                Text(
+                                  alert.itemName,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        _DueChip(
-                          dateText: alert.scheduledDate == null
-                              ? '--'
-                              : dateFormat.format(alert.scheduledDate!),
-                          isOverdue: isOverdue,
-                          foregroundColor: chipForeground,
-                          backgroundColor: chipBackground,
+                          _DueChip(
+                            dateText: alert.scheduledDate == null
+                                ? '--'
+                                : dateFormat.format(alert.scheduledDate!),
+                            isOverdue: isOverdue,
+                            foregroundColor: chipForeground,
+                            backgroundColor: chipBackground,
+                          ),
+                        ],
+                      ),
+                      if ((alert.description ?? '').isNotEmpty) ...[
+                        const SizedBox(height: HoomiSpacing.sm),
+                        Text(
+                          alert.description!,
+                          style: theme.textTheme.bodyMedium,
                         ),
                       ],
-                    ),
-                    if ((alert.description ?? '').isNotEmpty) ...[
-                      const SizedBox(height: HoomiSpacing.sm),
-                      Text(
-                        alert.description!,
-                        style: theme.textTheme.bodyMedium,
-                      ),
                     ],
-                  ],
+                  ),
                 ),
               );
             },

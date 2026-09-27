@@ -38,6 +38,13 @@ enum HoomiModule {
 
   String get labelKey => 'module.${name}';
 
+  /// Whether this module's root route requires a paid tier.
+  ///
+  /// Derived from the generated manifest instead of hardcoded so it can
+  /// never drift from `manifest.yaml`.
+  bool get isPremium =>
+      routeManifest.any((s) => s.path == rootRoute && s.premium);
+
   /// Landing route for the module.
   String get rootRoute => switch (this) {
     HoomiModule.inventory => Routes.items_,
@@ -77,6 +84,28 @@ enum HoomiModule {
     HoomiModule.subscriptionTracker => l10n.subTrackerModule,
     HoomiModule.templates => l10n.templatesModule,
     HoomiModule.wardrobe => l10n.wardrobeModule,
+  };
+
+  /// One-line blurb shown in the onboarding module picker and Settings.
+  String description(AppLocalizations l10n) => switch (this) {
+    HoomiModule.inventory => l10n.inventoryModuleDescription,
+    HoomiModule.locations => l10n.locationsModuleDescription,
+    HoomiModule.tags => l10n.tagsModuleDescription,
+    HoomiModule.scanner => l10n.scannerModuleDescription,
+    HoomiModule.maintenance => l10n.maintenanceModuleDescription,
+    HoomiModule.calendar => l10n.calendarModuleDescription,
+    HoomiModule.reports => l10n.reportsModuleDescription,
+    HoomiModule.utilities => l10n.utilitiesModuleDescription,
+    HoomiModule.expenses => l10n.expensesModuleDescription,
+    HoomiModule.printing => l10n.printingModuleDescription,
+    HoomiModule.recipes => l10n.recipesModuleDescription,
+    HoomiModule.food => l10n.foodModuleDescription,
+    HoomiModule.supplies => l10n.suppliesModuleDescription,
+    HoomiModule.shopping => l10n.shoppingModuleDescription,
+    HoomiModule.subscriptionTracker =>
+      l10n.subscriptionTrackerModuleDescription,
+    HoomiModule.templates => l10n.templatesModuleDescription,
+    HoomiModule.wardrobe => l10n.wardrobeModuleDescription,
   };
 
   IconData get icon => switch (this) {

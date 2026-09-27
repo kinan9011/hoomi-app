@@ -6759,6 +6759,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingStepDashboardTitle => 'Your dashboard';
 
   @override
+  String get onboardingStepDashboardWhereToFind =>
+      'Find them in the menu or in More › Modules.';
+
+  @override
   String get onboardingStepLanguageSubtitle =>
       'We\'ll translate the whole app.';
 
@@ -19962,4 +19966,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moduleOffTurnOn => 'Turn on';
+
+  @override
+  String get inventoryModuleDescription =>
+      'Catalog and track everything you own, room by room.';
+
+  @override
+  String get locationsModuleDescription =>
+      'Organize storage spaces, rooms, and containers.';
+
+  @override
+  String get tagsModuleDescription =>
+      'Label and group items for fast filtering.';
+
+  @override
+  String get scannerModuleDescription =>
+      'Scan barcodes to add items in seconds.';
+
+  @override
+  String get maintenanceModuleDescription =>
+      'Track upkeep tasks and service reminders for your belongings.';
+
+  @override
+  String get calendarModuleDescription =>
+      'See maintenance, subscriptions, and other due dates in one place.';
+
+  @override
+  String get reportsModuleDescription =>
+      'Generate insurance, bill-of-materials, and label reports.';
+
+  @override
+  String get utilitiesModuleDescription =>
+      'Log meter readings and track utility costs over time.';
+
+  @override
+  String get expensesModuleDescription =>
+      'Track transactions, budgets, and spending across accounts.';
+
+  @override
+  String get printingModuleDescription =>
+      'Manage 3D printers, filament spools, and print jobs.';
+
+  @override
+  String get recipesModuleDescription =>
+      'Plan meals and organize your recipe collection.';
+
+  @override
+  String get shoppingModuleDescription =>
+      'Build shopping lists and track store trips.';
+
+  @override
+  String get subscriptionTrackerModuleDescription =>
+      'Track recurring subscriptions and upcoming renewals.';
+
+  @override
+  String get templatesModuleDescription =>
+      'Reuse item templates to speed up data entry.';
+
+  @override
+  String get wardrobeModuleDescription =>
+      'Organize your closet, plan outfits, and track wear.';
+
+  @override
+  String wardrobeDashboardWidgetWornToday(int count) {
+    return '$count worn today';
+  }
+
+  @override
+  String get wardrobeDashboardWidgetLendingDue => 'Lending due';
+
+  @override
+  String get wardrobeDashboardWidgetTopCostPerWear => 'Best cost per wear';
+
+  @override
+  String get wardrobeDashboardWidgetEmpty =>
+      'Log a wear or lend an item to see it here';
+
+  @override
+  String get dashboardUpcomingTitle => 'Upcoming';
+
+  @override
+  String get dashboardUpcomingEmpty => 'Nothing due in the next 7 days';
+
+  @override
+  String get dashboardUpcomingViewCalendar => 'Calendar';
+
+  @override
+  String get dashboardCustomizeTooltip => 'Customize dashboard';
+
+  @override
+  String get dashboardCustomizeTitle => 'Customize dashboard';
+
+  @override
+  String get dashboardCustomizeReset => 'Reset to default';
+
+  @override
+  String get dashboardCustomizeDone => 'Done';
+
+  @override
+  String get dashboardDiscoverTitle => 'Discover more modules';
+
+  @override
+  String dashboardDiscoverBody(int count) {
+    return 'You have $count more modules available to turn on.';
+  }
+
+  @override
+  String get dashboardDiscoverBrowse => 'Browse modules';
 }

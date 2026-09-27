@@ -5,8 +5,9 @@ import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/dashboard/ui/widgets/recent_transactions_widget.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
-Widget _wrap({required Widget child}) {
-  return ProviderScope(
+Widget _wrap({required Widget child, required ProviderContainer container}) {
+  return UncontrolledProviderScope(
+    container: container,
     child: MaterialApp(
       theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -18,8 +19,17 @@ Widget _wrap({required Widget child}) {
 
 void main() {
   testWidgets('renders loading state with skeleton', (tester) async {
+    final container = ProviderContainer(
+      overrides: [
+        recentTransactionsProvider.overrideWithValue(
+          const AsyncValue.loading(),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
     await tester.pumpWidget(
       _wrap(
+        container: container,
         child: RecentTransactionsWidget(onSeeAll: () {}, onRetry: () {}),
       ),
     );
@@ -29,22 +39,18 @@ void main() {
   });
 
   testWidgets('renders empty state when list is empty', (tester) async {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    container.read(recentTransactionsProvider.notifier).state =
-        const AsyncValue.data(<RecentTransactionRow>[]);
-
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: MaterialApp(
-          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: RecentTransactionsWidget(onSeeAll: () {}, onRetry: () {}),
-          ),
+    final container = ProviderContainer(
+      overrides: [
+        recentTransactionsProvider.overrideWithValue(
+          const AsyncValue.data(<RecentTransactionRow>[]),
         ),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      _wrap(
+        container: container,
+        child: RecentTransactionsWidget(onSeeAll: () {}, onRetry: () {}),
       ),
     );
     await tester.pump();
@@ -52,38 +58,33 @@ void main() {
   });
 
   testWidgets('renders rows when data present', (tester) async {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    container
-        .read(recentTransactionsProvider.notifier)
-        .state = AsyncValue.data([
-      RecentTransactionRow(
-        payeeLabel: 'Coffee Shop',
-        amountLabel: r'-$5.50',
-        relativeDateLabel: 'Today',
-        isExpense: true,
-        onTap: () {},
-      ),
-      RecentTransactionRow(
-        payeeLabel: 'Paycheck',
-        amountLabel: r'+$1,200',
-        relativeDateLabel: 'Yesterday',
-        isExpense: false,
-        onTap: () {},
-      ),
-    ]);
-
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: MaterialApp(
-          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: RecentTransactionsWidget(onSeeAll: () {}, onRetry: () {}),
-          ),
+    final container = ProviderContainer(
+      overrides: [
+        recentTransactionsProvider.overrideWithValue(
+          AsyncValue.data([
+            RecentTransactionRow(
+              payeeLabel: 'Coffee Shop',
+              amountLabel: r'-$5.50',
+              relativeDateLabel: 'Today',
+              isExpense: true,
+              onTap: () {},
+            ),
+            RecentTransactionRow(
+              payeeLabel: 'Paycheck',
+              amountLabel: r'+$1,200',
+              relativeDateLabel: 'Yesterday',
+              isExpense: false,
+              onTap: () {},
+            ),
+          ]),
         ),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      _wrap(
+        container: container,
+        child: RecentTransactionsWidget(onSeeAll: () {}, onRetry: () {}),
       ),
     );
     await tester.pump();
@@ -94,22 +95,18 @@ void main() {
   });
 
   testWidgets('renders error state with retry', (tester) async {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    container.read(recentTransactionsProvider.notifier).state =
-        AsyncValue.error('boom', StackTrace.current);
-
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: MaterialApp(
-          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: RecentTransactionsWidget(onSeeAll: () {}, onRetry: () {}),
-          ),
+    final container = ProviderContainer(
+      overrides: [
+        recentTransactionsProvider.overrideWithValue(
+          AsyncValue.error('boom', StackTrace.current),
         ),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      _wrap(
+        container: container,
+        child: RecentTransactionsWidget(onSeeAll: () {}, onRetry: () {}),
       ),
     );
     await tester.pump();

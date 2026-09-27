@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
 import '../../data/onboarding_notifier.dart';
 import '../../data/onboarding_draft_store.dart';
 import '../../data/onboarding_flow_controller.dart';
@@ -38,6 +39,10 @@ class _DashboardPromptStepState extends ConsumerState<DashboardPromptStep> {
     final l = AppLocalizations.of(context)!;
     final flow = ref.watch(onboardingFlowProvider);
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final picked = flow.inProgress.enabledModules.toSet();
+    final chosenOptional = HoomiModule.values.where(
+      (m) => !m.isCore && picked.contains(m.id),
+    );
 
     return WizardScaffold(
       key: const ValueKey('wizard.dashboard'),
@@ -45,20 +50,46 @@ class _DashboardPromptStepState extends ConsumerState<DashboardPromptStep> {
       totalSteps: flow.totalSteps,
       title: l.onboardingStepDashboardTitle,
       subtitle: l.onboardingStepDashboardBody,
-      body: Center(
-        child: Container(
-          width: 200,
-          height: 200,
-          decoration: BoxDecoration(
-            color: colors.accentSoft,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+      body: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Center(
+            child: Container(
+              width: 140,
+              height: 140,
+              decoration: BoxDecoration(
+                color: colors.accentSoft,
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+              ),
+              child: Icon(
+                Icons.dashboard_customize_outlined,
+                size: 60,
+                color: colors.accent,
+              ),
+            ),
           ),
-          child: Icon(
-            Icons.dashboard_customize_outlined,
-            size: 80,
-            color: colors.accent,
-          ),
-        ),
+          if (chosenOptional.isNotEmpty) ...[
+            const SizedBox(height: HoomiSpacing.lg),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: HoomiSpacing.sm,
+              runSpacing: HoomiSpacing.sm,
+              children: [
+                for (final module in chosenOptional)
+                  Chip(
+                    avatar: Icon(module.icon, size: 18),
+                    label: Text(module.label(l)),
+                  ),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              l.onboardingStepDashboardWhereToFind,
+              style: TextStyle(color: colors.inkMuted),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ],
       ),
       primaryCta: _busy ? l.onboardingCommonFinish : l.signIn,
       onPrimary: _busy ? null : _finish,

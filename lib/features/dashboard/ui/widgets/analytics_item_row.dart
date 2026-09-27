@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/routing/generated/manifest.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../items/models/item_models.dart' show ItemSummary;
 
@@ -26,7 +27,7 @@ class AnalyticsItemRow extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 48),
       child: InkWell(
-        onTap: () => context.push('/items/${item.id}'),
+        onTap: () => context.push(Routes.itemsDetail_(id: item.id)),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: HoomiSpacing.md,

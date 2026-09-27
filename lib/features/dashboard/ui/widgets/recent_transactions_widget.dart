@@ -5,6 +5,10 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/dashboard_expenses_provider.dart'
+    show recentTransactionsProvider;
+export '../../data/dashboard_expenses_provider.dart'
+    show recentTransactionsProvider;
 import 'dashboard_inline_error.dart';
 
 class RecentTransactionRow {
@@ -23,12 +27,10 @@ class RecentTransactionRow {
   final VoidCallback onTap;
 }
 
-final recentTransactionsProvider =
-    StateProvider<AsyncValue<List<RecentTransactionRow>>>(
-      (ref) => const AsyncValue.loading(),
-    );
-
 /// Vertical list of the 5 most recent expenses transactions.
+///
+/// [recentTransactionsProvider] itself lives in `dashboard_expenses_provider.dart`
+/// — this file only owns the row model and the presentation widget.
 class RecentTransactionsWidget extends ConsumerWidget {
   const RecentTransactionsWidget({
     super.key,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
+import '../../../../core/routing/generated/manifest.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/shimmer_box.dart';
 import '../../../../core/widgets/hoomi_card.dart';
@@ -68,11 +70,56 @@ class AnalyticsLentCard extends StatelessWidget {
           ),
           if (!isLoading && !isFailure && count > 0)
             FilledButton.tonal(
-              onPressed: () => context.push('/items?lendingStatus=lent'),
+              onPressed: () =>
+                  _showLentSheet(context, section.data!.items, l10n),
               child: Text(l10n.analyticsViewAllLent),
             ),
         ],
       ),
+    );
+  }
+
+  /// The items list has no `lendingStatus` query param to filter by, so
+  /// "view all" opens a sheet of the lent items themselves rather than a
+  /// (non-existent) filtered items route.
+  void _showLentSheet(
+    BuildContext context,
+    List<LendingSummary> items,
+    AppLocalizations l10n,
+  ) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) {
+        final locale = Localizations.localeOf(context).toString();
+        final dateFormat = DateFormat.yMMMd(locale);
+        return SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.all(HoomiSpacing.md),
+            children: [
+              Text(
+                l10n.analyticsViewAllLent,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              for (final item in items)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(item.borrowerName),
+                  subtitle: item.expectedReturnDate != null
+                      ? Text(dateFormat.format(item.expectedReturnDate!))
+                      : null,
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    context.push(Routes.itemsLending_(id: item.itemId));
+                  },
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

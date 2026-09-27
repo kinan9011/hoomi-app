@@ -19,10 +19,14 @@ void main() {
   }
 
   testWidgets('renders nothing when no alerts', (tester) async {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [
+        lowBalanceAlertsProvider.overrideWithValue(
+          const AsyncValue.data(<LowBalanceAlert>[]),
+        ),
+      ],
+    );
     addTearDown(container.dispose);
-    container.read(lowBalanceAlertsProvider.notifier).state =
-        const AsyncValue.data(<LowBalanceAlert>[]);
     await tester.pumpWidget(
       wrap(container: container, child: const LowBalanceAlertWidget()),
     );
@@ -31,15 +35,20 @@ void main() {
   });
 
   testWidgets('renders alerts when present', (tester) async {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [
+        lowBalanceAlertsProvider.overrideWithValue(
+          AsyncValue.data([
+            LowBalanceAlert(
+              accountLabel: 'Checking',
+              balanceLabel: r'$5.00',
+              onTap: () {},
+            ),
+          ]),
+        ),
+      ],
+    );
     addTearDown(container.dispose);
-    container.read(lowBalanceAlertsProvider.notifier).state = AsyncValue.data([
-      LowBalanceAlert(
-        accountLabel: 'Checking',
-        balanceLabel: r'$5.00',
-        onTap: () {},
-      ),
-    ]);
     await tester.pumpWidget(
       wrap(container: container, child: const LowBalanceAlertWidget()),
     );

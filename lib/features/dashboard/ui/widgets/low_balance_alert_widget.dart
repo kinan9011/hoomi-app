@@ -4,6 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/dashboard_expenses_provider.dart'
+    show lowBalanceAlertsProvider;
+export '../../data/dashboard_expenses_provider.dart'
+    show lowBalanceAlertsProvider;
 
 class LowBalanceAlert {
   const LowBalanceAlert({
@@ -17,13 +21,10 @@ class LowBalanceAlert {
   final VoidCallback onTap;
 }
 
-/// If empty, the widget renders nothing (returns SizedBox.shrink()).
-final lowBalanceAlertsProvider =
-    StateProvider<AsyncValue<List<LowBalanceAlert>>>(
-      (ref) => const AsyncValue.data(<LowBalanceAlert>[]),
-    );
-
 /// Conditional low-balance alert. Renders nothing when no alerts.
+///
+/// [lowBalanceAlertsProvider] itself lives in `dashboard_expenses_provider.dart`
+/// — this file only owns the alert model and the presentation widget.
 class LowBalanceAlertWidget extends ConsumerWidget {
   const LowBalanceAlertWidget({super.key});
 

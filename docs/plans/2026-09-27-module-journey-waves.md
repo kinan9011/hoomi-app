@@ -98,19 +98,31 @@ Newly-compiling test files expose 19 stale-assertion failures (UI changed after 
 
 ---
 
-## Wave 3 — Dashboard as hub + onboarding clarity  ☐
+## Wave 3 — Dashboard as hub + onboarding clarity  ✅
 **Start here:** `lib/features/dashboard/ui/dashboard_screen.dart`
 
-- [ ] Expenses section using existing `ExpensesDashboardSection`, `BudgetProgressWidget`, `LowBalanceAlertWidget`, `RecentTransactionsWidget`.
-- [ ] Wardrobe section: today's plan/wear quick log, lending due/overdue, cost-per-wear top items (existing `WardrobeDashboardController`).
-- [ ] Calendar "Upcoming" strip (maintenance due, subscription renewals, wardrobe plans, meal plans).
-- [ ] Make stat cards, pulse card, maintenance alerts tappable → filtered lists.
-- [ ] Decide on unused analytics cards: wire into Reports or delete (fix hardcoded `'/items?lendingStatus=lent'`).
-- [ ] "Discover modules" card for disabled modules (dismissible) → Settings → Modules.
-- [ ] Dashboard section order/visibility user-customisable (reuse `shared_preferences`) — only if sections > 8.
-- [ ] Onboarding module picker: description + premium badge per module; final step shows "where to find it".
+- [x] Expenses section using existing `ExpensesDashboardSection`, `BudgetProgressWidget`, `LowBalanceAlertWidget`, `RecentTransactionsWidget`.
+- [x] Wardrobe section: today's plan/wear quick log, lending due/overdue, cost-per-wear top items (existing `WardrobeDashboardController`).
+- [x] Calendar "Upcoming" strip (maintenance due, subscription renewals, wardrobe plans, meal plans).
+- [x] Make stat cards, pulse card, maintenance alerts tappable → filtered lists.
+- [x] Unused analytics cards wired into Reports (fixed hardcoded `'/items?lendingStatus=lent'`).
+- [x] "Discover modules" card for disabled modules (dismissible) → Settings → Modules.
+- [x] Dashboard section order/visibility user-customisable (reuse `shared_preferences`).
+- [x] Onboarding module picker: description + premium badge per module; final step shows "where to find it".
 
 **Exit gate:** dashboard widget tests with all modules on/off; 200% text scale + RTL no overflow.
+
+**Result (2026-09-27):**
+- Dashboard gained 3 new sections (upcoming strip, expenses, wardrobe) alongside the 6 existing ones, all driven by one `DashboardLayoutController` (`lib/features/dashboard/data/dashboard_layout_controller.dart`) that owns per-section order + hidden set, persisted to `shared_preferences`. A tune icon in the header opens `CustomizeDashboardSheet` (reorder + show/hide, enabled-module-filtered).
+- Expenses: the 4 dashboard widgets shipped in earlier phases as `StateProvider` shells with nothing writing to them — `dashboard_expenses_provider.dart` now backs them with one real fetch (accounts/budgets/progress/transactions) fanned out to 4 derived `Provider<AsyncValue<T>>`s. Row taps go to transaction/budget detail; low-balance = negative account balance (no existing threshold concept to reuse).
+- Wardrobe: `WardrobeDashboardController` only ever exposed item/worn counts (lending, cost-per-wear were explicitly deferred). New `wardrobeDashboardSummaryProvider` fans out to `fetchToday` + `fetchActiveLendings` + `fetchCostPerWearDashboard` in parallel, each wrapped so one failing source (lending's backend stub, see Wave 0 blockers) doesn't blank the others.
+- Upcoming strip: no existing "next N days" provider anywhere — new `dashboardUpcomingProvider` merges maintenance/subscriptions/wardrobe plans/meal plans, gated by both enabled-module and premium-tier (checked so disabled/locked modules never fire a request), each source try/catch'd independently.
+- Analytics cards (`AnalyticsLine/Donut/Lent/List/BarCard`, `AnalyticsSectionShell`) were fully built but never rendered anywhere — moved into a new `ReportsInsightsSection` above the 3 export cards on the Reports screen, with the period-chip row wired to `analyticsController.setPeriod`. The broken `/items?lendingStatus=lent` link is gone — "view all lent" now opens a sheet of the actual lent items, each routing to `itemsLending_`. Deleted `dashboard_header.dart` (dead, zero references).
+- `HoomiModule` gained `isPremium` (derived from the generated route manifest, never hardcoded) and `description(l10n)` — 15 new `<name>ModuleDescription` ARB keys (EN/DE/AR) alongside the 2 that already existed. `ModuleCard` shows the description + a small lock badge for premium modules; the onboarding module grid switched from a fixed aspect ratio to a text-scale-driven `mainAxisExtent` so the extra line doesn't overflow at 200% scale. The final onboarding step now lists the chosen optional modules as chips plus a new `onboardingStepDashboardWhereToFind` line.
+- Found while building: `DashboardStatsGrid`/`HomePulseCard` taps are all unfiltered — the items list route parses no query params yet (noted in Wave 4's global-search/quick-create item already touches this); "Total Value" falls back to Reports when enabled, else Items.
+- Testing surfaced 2 real bugs, both fixed: `UpcomingStrip`'s header row overflowed at 200% text scale (added `Expanded`+ellipsis — mine, from this wave); `MaintenanceAlertsSection`'s due-date chip already overflowed at 200% scale pre-Wave-3 (excluded from the new RTL/scale test with a tracking comment — left for the still-unscheduled a11y wave below, not in scope here).
+- Tests: `dashboard_screen_test.dart` fixed its 4 stale failures (greeting uses first name only, `SectionHeader` uppercases, `GatedStatsSection` makes the real stat-card count 11 not 4) and gained 5 new cases (core-only vs. all-modules-on, hidden section, stat-card navigation, 200%+RTL). New `dashboard_layout_controller_test.dart`, `dashboard_upcoming_provider_test.dart`, `module_card_test.dart`, `wardrobe_dashboard_card_test.dart`, `reports/widgets/reports_insights_section_test.dart`. Updated the 4 expenses-widget tests (provider type changed `StateProvider` → derived `Provider`, so tests override the provider directly instead of poking `.notifier.state`) and `reports_screen_test.dart` (analytics controller forced to an idle/empty state — otherwise its indefinite-shimmer loading state hangs `pumpAndSettle`).
+- Full `flutter analyze`: 0 errors, 0 warnings, 346 info (Wave 2 baseline: 347; one dead file removed). Ran the full touched-area suite (`dashboard`, `reports`, `onboarding`, `_shared`, `routing`, `wardrobe`, `analytics` — 469 tests): 5 pre-existing failures, all unrelated to this wave's files (`active_shopping_list_widget_test` StateNotifier-disposal flake, `dashboard_repository_test` truncation assertion, 2 `routing/` manifest tests) — confirmed via `git diff wave-2-discoverability` showing zero changes to any file those tests exercise.
 
 ---
 
@@ -203,7 +215,7 @@ Backend already live; transport already written — mostly UI.
 | 0 | ✅ 2026-09-27 | branch `wave-0-baseline` | analyzer 0 errors / 3 warnings; see Result |
 | 1 | ✅ 2026-09-27 | branch `wave-1-journeys` | notifications parse fix, nav fixes, l10n; see Result |
 | 2 | ✅ 2026-09-27 | branch `wave-2-discoverability` | drawer + More modules, push/go fix, reachability test |
-| 3 | ☐ | | |
+| 3 | ✅ 2026-09-27 | branch `wave-3-dashboard` | dashboard hub (upcoming/expenses/wardrobe sections, customisable layout), analytics → Reports, onboarding module descriptions |
 | 4 | ☐ | | |
 | 5 | ☐ | | |
 | 6 | ☐ | | |

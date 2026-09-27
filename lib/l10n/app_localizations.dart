@@ -12393,6 +12393,12 @@ abstract class AppLocalizations {
   /// **'Your dashboard'**
   String get onboardingStepDashboardTitle;
 
+  /// No description provided for @onboardingStepDashboardWhereToFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find them in the menu or in More › Modules.'**
+  String get onboardingStepDashboardWhereToFind;
+
   /// No description provided for @onboardingStepLanguageSubtitle.
   ///
   /// In en, this message translates to:
@@ -35733,6 +35739,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn on'**
   String get moduleOffTurnOn;
+
+  /// No description provided for @inventoryModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog and track everything you own, room by room.'**
+  String get inventoryModuleDescription;
+
+  /// No description provided for @locationsModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize storage spaces, rooms, and containers.'**
+  String get locationsModuleDescription;
+
+  /// No description provided for @tagsModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Label and group items for fast filtering.'**
+  String get tagsModuleDescription;
+
+  /// No description provided for @scannerModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcodes to add items in seconds.'**
+  String get scannerModuleDescription;
+
+  /// No description provided for @maintenanceModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Track upkeep tasks and service reminders for your belongings.'**
+  String get maintenanceModuleDescription;
+
+  /// No description provided for @calendarModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'See maintenance, subscriptions, and other due dates in one place.'**
+  String get calendarModuleDescription;
+
+  /// No description provided for @reportsModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate insurance, bill-of-materials, and label reports.'**
+  String get reportsModuleDescription;
+
+  /// No description provided for @utilitiesModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Log meter readings and track utility costs over time.'**
+  String get utilitiesModuleDescription;
+
+  /// No description provided for @expensesModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Track transactions, budgets, and spending across accounts.'**
+  String get expensesModuleDescription;
+
+  /// No description provided for @printingModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage 3D printers, filament spools, and print jobs.'**
+  String get printingModuleDescription;
+
+  /// No description provided for @recipesModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan meals and organize your recipe collection.'**
+  String get recipesModuleDescription;
+
+  /// No description provided for @shoppingModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Build shopping lists and track store trips.'**
+  String get shoppingModuleDescription;
+
+  /// No description provided for @subscriptionTrackerModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Track recurring subscriptions and upcoming renewals.'**
+  String get subscriptionTrackerModuleDescription;
+
+  /// No description provided for @templatesModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reuse item templates to speed up data entry.'**
+  String get templatesModuleDescription;
+
+  /// No description provided for @wardrobeModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize your closet, plan outfits, and track wear.'**
+  String get wardrobeModuleDescription;
+
+  /// No description provided for @wardrobeDashboardWidgetWornToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} worn today'**
+  String wardrobeDashboardWidgetWornToday(int count);
+
+  /// No description provided for @wardrobeDashboardWidgetLendingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Lending due'**
+  String get wardrobeDashboardWidgetLendingDue;
+
+  /// No description provided for @wardrobeDashboardWidgetTopCostPerWear.
+  ///
+  /// In en, this message translates to:
+  /// **'Best cost per wear'**
+  String get wardrobeDashboardWidgetTopCostPerWear;
+
+  /// No description provided for @wardrobeDashboardWidgetEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a wear or lend an item to see it here'**
+  String get wardrobeDashboardWidgetEmpty;
+
+  /// No description provided for @dashboardUpcomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get dashboardUpcomingTitle;
+
+  /// No description provided for @dashboardUpcomingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due in the next 7 days'**
+  String get dashboardUpcomingEmpty;
+
+  /// No description provided for @dashboardUpcomingViewCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get dashboardUpcomingViewCalendar;
+
+  /// No description provided for @dashboardCustomizeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize dashboard'**
+  String get dashboardCustomizeTooltip;
+
+  /// No description provided for @dashboardCustomizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize dashboard'**
+  String get dashboardCustomizeTitle;
+
+  /// No description provided for @dashboardCustomizeReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default'**
+  String get dashboardCustomizeReset;
+
+  /// No description provided for @dashboardCustomizeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get dashboardCustomizeDone;
+
+  /// No description provided for @dashboardDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover more modules'**
+  String get dashboardDiscoverTitle;
+
+  /// No description provided for @dashboardDiscoverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {count} more modules available to turn on.'**
+  String dashboardDiscoverBody(int count);
+
+  /// No description provided for @dashboardDiscoverBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse modules'**
+  String get dashboardDiscoverBrowse;
 }
 
 class _AppLocalizationsDelegate

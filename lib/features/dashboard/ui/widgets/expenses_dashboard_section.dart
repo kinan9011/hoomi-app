@@ -4,6 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/dashboard_expenses_provider.dart'
+    show expensesDashboardProvider;
+export '../../data/dashboard_expenses_provider.dart'
+    show expensesDashboardProvider;
 import 'dashboard_inline_error.dart';
 
 /// Snapshot of the three stats rendered by [ExpensesDashboardSection].
@@ -19,17 +23,10 @@ class ExpensesDashboardStats {
   final String lowestBalanceLabel;
 }
 
-/// Async state wrapper for the section.
-final expensesDashboardProvider =
-    StateProvider<AsyncValue<ExpensesDashboardStats>>(
-      (ref) => const AsyncValue.loading(),
-    );
-
 /// Expenses dashboard section — 3-cell stat grid with header.
 ///
-/// Pure widget — the data layer (which calls the repository) is wired by the
-/// caller via [expensesDashboardProvider]. Phase 112 ships the widget shell;
-/// phases 102-111 populate the provider with real data.
+/// [expensesDashboardProvider] itself lives in `dashboard_expenses_provider.dart`
+/// — this file only owns the stats model and the presentation widget.
 class ExpensesDashboardSection extends ConsumerWidget {
   const ExpensesDashboardSection({
     super.key,

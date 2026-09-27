@@ -6765,6 +6765,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingStepDashboardTitle => 'لوحتك';
 
   @override
+  String get onboardingStepDashboardWhereToFind =>
+      'ستجدها في القائمة أو ضمن المزيد › الوحدات.';
+
+  @override
   String get onboardingStepLanguageSubtitle => 'سنُترجم التطبيق بالكامل.';
 
   @override
@@ -20035,4 +20039,110 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get moduleOffTurnOn => 'تشغيل';
+
+  @override
+  String get inventoryModuleDescription =>
+      'فهرسة وتتبع كل ما تملكه، غرفة بغرفة.';
+
+  @override
+  String get locationsModuleDescription =>
+      'تنظيم أماكن التخزين والغرف والحاويات.';
+
+  @override
+  String get tagsModuleDescription => 'تصنيف وتجميع العناصر للتصفية السريعة.';
+
+  @override
+  String get scannerModuleDescription =>
+      'امسح الباركود لإضافة العناصر في ثوانٍ.';
+
+  @override
+  String get maintenanceModuleDescription =>
+      'تتبع مهام الصيانة وتذكيرات الخدمة لممتلكاتك.';
+
+  @override
+  String get calendarModuleDescription =>
+      'عرض الصيانة والاشتراكات والمواعيد الأخرى في مكان واحد.';
+
+  @override
+  String get reportsModuleDescription =>
+      'إنشاء تقارير التأمين وقائمة المواد والملصقات.';
+
+  @override
+  String get utilitiesModuleDescription =>
+      'تسجيل قراءات العدادات وتتبع تكاليف المرافق بمرور الوقت.';
+
+  @override
+  String get expensesModuleDescription =>
+      'تتبع المعاملات والميزانيات والإنفاق عبر الحسابات.';
+
+  @override
+  String get printingModuleDescription =>
+      'إدارة طابعات ثلاثية الأبعاد وبكرات الخيوط ومهام الطباعة.';
+
+  @override
+  String get recipesModuleDescription => 'تخطيط الوجبات وتنظيم مجموعة وصفاتك.';
+
+  @override
+  String get shoppingModuleDescription =>
+      'إنشاء قوائم التسوق وتتبع زيارات المتاجر.';
+
+  @override
+  String get subscriptionTrackerModuleDescription =>
+      'تتبع الاشتراكات المتكررة والتجديدات القادمة.';
+
+  @override
+  String get templatesModuleDescription =>
+      'إعادة استخدام قوالب العناصر لتسريع إدخال البيانات.';
+
+  @override
+  String get wardrobeModuleDescription =>
+      'تنظيم خزانة ملابسك وتخطيط الإطلالات وتتبع الارتداء.';
+
+  @override
+  String wardrobeDashboardWidgetWornToday(int count) {
+    return 'تم ارتداء $count اليوم';
+  }
+
+  @override
+  String get wardrobeDashboardWidgetLendingDue => 'إعارات مستحقة';
+
+  @override
+  String get wardrobeDashboardWidgetTopCostPerWear => 'أفضل تكلفة لكل ارتداء';
+
+  @override
+  String get wardrobeDashboardWidgetEmpty =>
+      'سجّل ارتداءً أو أعر عنصرًا لتراه هنا';
+
+  @override
+  String get dashboardUpcomingTitle => 'القادم';
+
+  @override
+  String get dashboardUpcomingEmpty =>
+      'لا شيء مستحق خلال الأيام السبعة القادمة';
+
+  @override
+  String get dashboardUpcomingViewCalendar => 'التقويم';
+
+  @override
+  String get dashboardCustomizeTooltip => 'تخصيص لوحة التحكم';
+
+  @override
+  String get dashboardCustomizeTitle => 'تخصيص لوحة التحكم';
+
+  @override
+  String get dashboardCustomizeReset => 'إعادة الضبط الافتراضي';
+
+  @override
+  String get dashboardCustomizeDone => 'تم';
+
+  @override
+  String get dashboardDiscoverTitle => 'اكتشف المزيد من الوحدات';
+
+  @override
+  String dashboardDiscoverBody(int count) {
+    return 'لديك $count وحدات إضافية يمكنك تفعيلها.';
+  }
+
+  @override
+  String get dashboardDiscoverBrowse => 'تصفح الوحدات';
 }

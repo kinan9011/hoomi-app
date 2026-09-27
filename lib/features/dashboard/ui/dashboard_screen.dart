@@ -15,19 +15,30 @@ import '../../_shared/providers.dart';
 import '../../auth/auth_controller.dart';
 import '../../settings/controllers/collection_controller.dart';
 import '../data/dashboard_controller.dart';
+import '../data/dashboard_expenses_provider.dart'
+    show expensesDashboardRawProvider;
+import '../data/dashboard_layout_controller.dart';
 import '../data/dashboard_staleness_provider.dart';
 import 'cached_staleness_pill.dart';
 import 'no_collections_screen.dart';
+import 'widgets/customize_dashboard_sheet.dart';
 import 'widgets/dashboard_stats_grid.dart';
+import 'widgets/discover_modules_card.dart';
+import 'widgets/budget_progress_widget.dart';
+import 'widgets/expenses_dashboard_section.dart';
 import 'widgets/gated_stats_section.dart';
 import 'widgets/home_pulse_card.dart';
+import 'widgets/low_balance_alert_widget.dart';
 import 'widgets/maintenance_alerts_section.dart';
 import 'widgets/recent_items_section.dart';
+import 'widgets/recent_transactions_widget.dart';
+import 'widgets/upcoming_strip.dart';
 import '../../payments/models/subscription_models.dart';
 import '../../payments/ui/widgets/subscription_guard.dart';
 import '../../shell/widgets/quick_create_fab.dart';
 import '../../printing/ui/widgets/printing_spools_widget.dart';
 import '../../subscription_tracker/ui/widgets/subscription_tracker_widget.dart';
+import '../../wardrobe/ui/widgets/wardrobe_dashboard_card.dart';
 import '../pantry_registry.dart';
 import '../registry.dart';
 
@@ -120,6 +131,11 @@ class DashboardScreen extends ConsumerWidget {
                   child: HoomiOneUiViewingHeader(
                     title: greeting,
                     subtitle: l10n.dashboardHomeInventory,
+                    action: IconButton(
+                      icon: const Icon(Icons.tune),
+                      tooltip: l10n.dashboardCustomizeTooltip,
+                      onPressed: () => CustomizeDashboardSheet.show(context),
+                    ),
                   ),
                 ),
 
@@ -131,25 +147,203 @@ class DashboardScreen extends ConsumerWidget {
                     ),
                     child: Builder(
                       builder: (context) {
-                        final inventoryOn = enabledModules.contains(
-                          HoomiModule.inventory.id,
+                        final currency =
+                            collectionState.groupInfo.valueOrNull?.currency ??
+                            'USD';
+                        final layout = ref.watch(
+                          dashboardLayoutControllerProvider,
                         );
-                        final pantryOn =
-                            enabledModules.contains(HoomiModule.food.id) ||
-                            enabledModules.contains(HoomiModule.supplies.id) ||
-                            enabledModules.contains(HoomiModule.shopping.id) ||
-                            enabledModules.contains(HoomiModule.recipes.id);
-                        final printingOn = enabledModules.contains(
-                          HoomiModule.printing.id,
-                        );
-                        final subsOn = enabledModules.contains(
-                          HoomiModule.subscriptionTracker.id,
-                        );
-                        final utilitiesOn = enabledModules.contains(
-                          HoomiModule.utilities.id,
-                        );
-                        final maintenanceOn = enabledModules.contains(
-                          HoomiModule.maintenance.id,
+
+                        Widget guarded(String featureName, Widget child) =>
+                            SubscriptionGuard(
+                              requiredTier: SubscriptionTier.premium,
+                              featureName: featureName,
+                              child: child,
+                            );
+
+                        final builders =
+                            <DashboardSectionId, Widget Function()>{
+                              DashboardSectionId.upcoming: () =>
+                                  const UpcomingStrip(),
+                              DashboardSectionId.inventory: () => Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  HomePulseCard(
+                                    stats: state.stats.data,
+                                    maintenanceCount:
+                                        state.maintenanceAlerts.data?.length ??
+                                        0,
+                                    currency: currency,
+                                    onTap: () => context.push(
+                                      enabledModules.contains(
+                                            HoomiModule.reports.id,
+                                          )
+                                          ? Routes.reports_
+                                          : Routes.items_,
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: HoomiOneUi.sectionSpacing,
+                                  ),
+                                  SectionHeader(
+                                    label: l10n.dashboardInventorySnapshot,
+                                  ),
+                                  const SizedBox(height: HoomiSpacing.sm),
+                                  DashboardStatsGrid(
+                                    statsSection: state.stats,
+                                    maintenanceCount:
+                                        state.maintenanceAlerts.data?.length ??
+                                        0,
+                                    onRetry: controller.reloadStats,
+                                    currency: currency,
+                                    onItemsTap: () =>
+                                        context.push(Routes.items_),
+                                    onValueTap: () => context.push(
+                                      enabledModules.contains(
+                                            HoomiModule.reports.id,
+                                          )
+                                          ? Routes.reports_
+                                          : Routes.items_,
+                                    ),
+                                    onLocationsTap: () =>
+                                        context.push(Routes.locations_),
+                                    onMaintenanceTap: () =>
+                                        context.push(Routes.maintenance_),
+                                  ),
+                                  SizedBox(height: density.gap),
+                                  const GatedStatsSection(),
+                                  const SizedBox(
+                                    height: HoomiOneUi.sectionSpacing,
+                                  ),
+                                  RecentItemsSection(
+                                    section: state.recentItems,
+                                    onRetry: controller.reloadRecentItems,
+                                    onOpenItem: (itemId) => context.go(
+                                      Routes.itemsDetail_(id: itemId),
+                                    ),
+                                    onSeeAll: () => context.go(Routes.items_),
+                                  ),
+                                ],
+                              ),
+                              DashboardSectionId.expenses: () => Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  SectionHeader(
+                                    label: HoomiModule.expenses.label(l10n),
+                                  ),
+                                  const SizedBox(height: HoomiSpacing.sm),
+                                  guarded(
+                                    'Expenses',
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        const LowBalanceAlertWidget(),
+                                        ExpensesDashboardSection(
+                                          onSeeAll: () => context.push(
+                                            Routes.expensesRoot_,
+                                          ),
+                                          onRetry: () => ref.invalidate(
+                                            expensesDashboardRawProvider,
+                                          ),
+                                        ),
+                                        const SizedBox(height: HoomiSpacing.sm),
+                                        BudgetProgressWidget(
+                                          onManage: () => context.push(
+                                            Routes.expensesBudgets_,
+                                          ),
+                                          onRetry: () => ref.invalidate(
+                                            expensesDashboardRawProvider,
+                                          ),
+                                        ),
+                                        const SizedBox(height: HoomiSpacing.sm),
+                                        RecentTransactionsWidget(
+                                          onSeeAll: () => context.push(
+                                            Routes.expensesTransactionsList_,
+                                          ),
+                                          onRetry: () => ref.invalidate(
+                                            expensesDashboardRawProvider,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              DashboardSectionId.wardrobe: () => Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  SectionHeader(
+                                    label: HoomiModule.wardrobe.label(l10n),
+                                  ),
+                                  const SizedBox(height: HoomiSpacing.sm),
+                                  guarded(
+                                    'Wardrobe',
+                                    const WardrobeDashboardCard(),
+                                  ),
+                                ],
+                              ),
+                              DashboardSectionId.pantry: () => Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  SectionHeader(
+                                    label: l10n.dashboardPantrySnapshot,
+                                  ),
+                                  const SizedBox(height: HoomiSpacing.sm),
+                                  guarded(
+                                    'Pantry',
+                                    const _PantryDashboardWidgets(),
+                                  ),
+                                ],
+                              ),
+                              DashboardSectionId.printing: () => Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  SectionHeader(
+                                    label: l10n.dashboard3dPrinting,
+                                  ),
+                                  const SizedBox(height: HoomiSpacing.sm),
+                                  guarded(
+                                    'Printing',
+                                    const PrintingSpoolsWidget(),
+                                  ),
+                                ],
+                              ),
+                              DashboardSectionId.subscriptions: () => Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  SectionHeader(label: l10n.subTrackerModule),
+                                  const SizedBox(height: HoomiSpacing.sm),
+                                  guarded(
+                                    'Subscriptions',
+                                    const SubscriptionTrackerWidget(),
+                                  ),
+                                ],
+                              ),
+                              DashboardSectionId.utilities: () => Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  SectionHeader(
+                                    label: l10n.utilitiesWidgetSectionHeader,
+                                  ),
+                                  const SizedBox(height: HoomiSpacing.sm),
+                                  guarded(
+                                    'Utilities',
+                                    const _UtilitiesDashboardWidgets(),
+                                  ),
+                                ],
+                              ),
+                              DashboardSectionId.maintenance: () =>
+                                  MaintenanceAlertsSection(
+                                    section: state.maintenanceAlerts,
+                                    onRetry: controller.reloadMaintenanceAlerts,
+                                  ),
+                            };
+
+                        final visibleSections = layout.order.where(
+                          (id) =>
+                              !layout.hidden.contains(id) &&
+                              id.isEnabledFor(enabledModules),
                         );
 
                         return Column(
@@ -161,108 +355,11 @@ class DashboardScreen extends ConsumerWidget {
                                 height: HoomiOneUi.internalPadding,
                               ),
                             ],
-
-                            // Inventory Snapshots Section
-                            if (inventoryOn) ...[
-                              HomePulseCard(
-                                stats: state.stats.data,
-                                maintenanceCount:
-                                    state.maintenanceAlerts.data?.length ?? 0,
-                                currency:
-                                    collectionState
-                                        .groupInfo
-                                        .valueOrNull
-                                        ?.currency ??
-                                    'USD',
-                              ),
-                              const SizedBox(height: HoomiOneUi.sectionSpacing),
-                              SectionHeader(
-                                label: l10n.dashboardInventorySnapshot,
-                              ),
-                              const SizedBox(height: HoomiSpacing.sm),
-                              DashboardStatsGrid(
-                                statsSection: state.stats,
-                                maintenanceCount:
-                                    state.maintenanceAlerts.data?.length ?? 0,
-                                onRetry: controller.reloadStats,
-                                currency:
-                                    collectionState
-                                        .groupInfo
-                                        .valueOrNull
-                                        ?.currency ??
-                                    'USD',
-                              ),
-                              SizedBox(height: density.gap),
-                              const GatedStatsSection(),
-                              const SizedBox(height: HoomiOneUi.sectionSpacing),
-                              RecentItemsSection(
-                                section: state.recentItems,
-                                onRetry: controller.reloadRecentItems,
-                                onOpenItem: (itemId) =>
-                                    context.go(Routes.itemsDetail_(id: itemId)),
-                                onSeeAll: () => context.go(Routes.items_),
-                              ),
+                            for (final id in visibleSections) ...[
+                              builders[id]!(),
                               const SizedBox(height: HoomiOneUi.sectionSpacing),
                             ],
-
-                            // Pantry Section
-                            if (pantryOn) ...[
-                              SectionHeader(
-                                label: l10n.dashboardPantrySnapshot,
-                              ),
-                              const SizedBox(height: HoomiSpacing.sm),
-                              const SubscriptionGuard(
-                                requiredTier: SubscriptionTier.premium,
-                                featureName: 'Pantry',
-                                child: _PantryDashboardWidgets(),
-                              ),
-                              const SizedBox(height: HoomiOneUi.sectionSpacing),
-                            ],
-
-                            // 3D Printing Section
-                            if (printingOn) ...[
-                              SectionHeader(label: l10n.dashboard3dPrinting),
-                              const SizedBox(height: HoomiSpacing.sm),
-                              const SubscriptionGuard(
-                                requiredTier: SubscriptionTier.premium,
-                                featureName: 'Printing',
-                                child: PrintingSpoolsWidget(),
-                              ),
-                              const SizedBox(height: HoomiOneUi.sectionSpacing),
-                            ],
-
-                            // Subscription Tracker Section
-                            if (subsOn) ...[
-                              SectionHeader(label: l10n.subTrackerModule),
-                              const SizedBox(height: HoomiSpacing.sm),
-                              const SubscriptionGuard(
-                                requiredTier: SubscriptionTier.premium,
-                                featureName: 'Subscriptions',
-                                child: SubscriptionTrackerWidget(),
-                              ),
-                              const SizedBox(height: HoomiOneUi.sectionSpacing),
-                            ],
-
-                            // Utilities Meter Section
-                            if (utilitiesOn) ...[
-                              SectionHeader(
-                                label: l10n.utilitiesWidgetSectionHeader,
-                              ),
-                              const SizedBox(height: HoomiSpacing.sm),
-                              const SubscriptionGuard(
-                                requiredTier: SubscriptionTier.premium,
-                                featureName: 'Utilities',
-                                child: _UtilitiesDashboardWidgets(),
-                              ),
-                              const SizedBox(height: HoomiOneUi.sectionSpacing),
-                            ],
-
-                            // Maintenance Alerts Section
-                            if (maintenanceOn)
-                              MaintenanceAlertsSection(
-                                section: state.maintenanceAlerts,
-                                onRetry: controller.reloadMaintenanceAlerts,
-                              ),
+                            const DiscoverModulesCard(),
                           ],
                         );
                       },

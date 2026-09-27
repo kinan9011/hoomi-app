@@ -16,12 +16,23 @@ class DashboardStatsGrid extends ConsumerWidget {
     required this.maintenanceCount,
     required this.onRetry,
     required this.currency,
+    this.onItemsTap,
+    this.onValueTap,
+    this.onLocationsTap,
+    this.onMaintenanceTap,
   });
 
   final DashboardSection statsSection;
   final int maintenanceCount;
   final VoidCallback onRetry;
   final String currency;
+
+  /// Row taps — all unfiltered (the items list route parses no query
+  /// params yet), so these open the module root rather than a filtered view.
+  final VoidCallback? onItemsTap;
+  final VoidCallback? onValueTap;
+  final VoidCallback? onLocationsTap;
+  final VoidCallback? onMaintenanceTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -64,21 +75,25 @@ class DashboardStatsGrid extends ConsumerWidget {
         icon: Icons.inventory_2_outlined,
         label: l10n.dashboardTotalItems,
         value: totalItemsStr,
+        onTap: onItemsTap,
       ),
       StatCard(
         icon: Icons.shield_outlined,
         label: l10n.dashboardTotalValue,
         value: totalValueStr,
+        onTap: onValueTap,
       ),
       StatCard(
         icon: Icons.place_outlined,
         label: l10n.dashboardLocations,
         value: totalLocationsStr,
+        onTap: onLocationsTap,
       ),
       StatCard(
         icon: Icons.event_note_outlined,
         label: l10n.dashboardMaintenanceDue,
         value: maintenanceDueStr,
+        onTap: onMaintenanceTap,
       ),
     ];
 
