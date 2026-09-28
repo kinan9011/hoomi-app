@@ -30904,6 +30904,18 @@ abstract class AppLocalizations {
   /// **'Add photo'**
   String get wardrobeDetailPhotosAddAction;
 
+  /// No description provided for @wardrobeDetailPhotoSourceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get wardrobeDetailPhotoSourceCamera;
+
+  /// No description provided for @wardrobeDetailPhotoSourceGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get wardrobeDetailPhotoSourceGallery;
+
   /// No description provided for @wardrobeDetailPhotosEmpty.
   ///
   /// In en, this message translates to:
@@ -31239,6 +31251,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last worn {date}'**
   String wardrobeTodayLastWorn(String date);
+
+  /// No description provided for @wardrobeTodayWornLifetimeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Worn 1 time} other {Worn {count} times}}'**
+  String wardrobeTodayWornLifetimeCount(int count);
+
+  /// No description provided for @wardrobeTodayWearAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Wore it'**
+  String get wardrobeTodayWearAction;
+
+  /// No description provided for @wardrobeTodayLaundryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'To laundry'**
+  String get wardrobeTodayLaundryAction;
+
+  /// No description provided for @wardrobeTodaySnapPhotoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap photo'**
+  String get wardrobeTodaySnapPhotoAction;
 
   /// No description provided for @wardrobeDetailCareSection.
   ///

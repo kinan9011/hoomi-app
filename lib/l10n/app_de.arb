@@ -4420,6 +4420,8 @@
   "wardrobeDetailLocationNote": "Notiz",
   "wardrobeDetailPhotosSection": "Fotos",
   "wardrobeDetailPhotosAddAction": "Foto hinzufügen",
+  "wardrobeDetailPhotoSourceCamera": "Foto aufnehmen",
+  "wardrobeDetailPhotoSourceGallery": "Aus Galerie wählen",
   "wardrobeDetailPhotosEmpty": "Noch keine Fotos",
   "wardrobeDetailPhotosStorageNotice": "Hochgeladene Fotos sind noch nicht ansehbar — das Backend in dieser Umgebung speichert keine Bilddateien.",
   "wardrobeDetailPhotoCover": "Titelbild",
@@ -4486,6 +4488,10 @@
       "date": { "type": "String" }
     }
   },
+  "wardrobeTodayWornLifetimeCount": "{count, plural, =1 {1 Mal getragen} other {{count} Mal getragen}}",
+  "wardrobeTodayWearAction": "Getragen",
+  "wardrobeTodayLaundryAction": "In die Wäsche",
+  "wardrobeTodaySnapPhotoAction": "Foto aufnehmen",
   "wardrobeDetailCareSection": "Pflege & Wartung",
   "wardrobeDetailLendingSection": "Verleih",
   "wardrobeDetailRulesSection": "Regeln für diesen Artikel",

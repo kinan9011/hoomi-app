@@ -12039,6 +12039,8 @@
   "wardrobeDetailLocationNote": "Note",
   "wardrobeDetailPhotosSection": "Photos",
   "wardrobeDetailPhotosAddAction": "Add photo",
+  "wardrobeDetailPhotoSourceCamera": "Take photo",
+  "wardrobeDetailPhotoSourceGallery": "Choose from gallery",
   "wardrobeDetailPhotosEmpty": "No photos yet",
   "wardrobeDetailPhotosStorageNotice": "Uploaded photos aren't viewable yet — this environment's backend doesn't store image files.",
   "wardrobeDetailPhotoCover": "Cover",
@@ -12105,6 +12107,15 @@
       "date": { "type": "String" }
     }
   },
+  "wardrobeTodayWornLifetimeCount": "{count, plural, =1 {Worn 1 time} other {Worn {count} times}}",
+  "@wardrobeTodayWornLifetimeCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeTodayWearAction": "Wore it",
+  "wardrobeTodayLaundryAction": "To laundry",
+  "wardrobeTodaySnapPhotoAction": "Snap photo",
   "wardrobeDetailCareSection": "Care & maintenance",
   "wardrobeDetailLendingSection": "Lending",
   "wardrobeDetailRulesSection": "Rules affecting this item",

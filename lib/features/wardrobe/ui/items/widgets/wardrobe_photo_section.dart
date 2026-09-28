@@ -49,9 +49,35 @@ class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
   WardrobeItemDetailController get _controller =>
       ref.read(wardrobeItemDetailControllerProvider(widget.itemId).notifier);
 
-  Future<void> _pickAndUpload() async {
+  Future<void> _chooseSourceAndUpload() async {
+    final l10n = AppLocalizations.of(context)!;
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.camera_alt_outlined),
+              title: Text(l10n.wardrobeDetailPhotoSourceCamera),
+              onTap: () => Navigator.pop(sheetContext, ImageSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l10n.wardrobeDetailPhotoSourceGallery),
+              onTap: () => Navigator.pop(sheetContext, ImageSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source == null || !mounted) return;
+    await _pickAndUpload(source);
+  }
+
+  Future<void> _pickAndUpload(ImageSource source) async {
     final file = await ImagePicker().pickImage(
-      source: ImageSource.gallery,
+      source: source,
       imageQuality: 85,
     );
     if (file == null || !mounted) return;
@@ -241,7 +267,7 @@ class _WardrobePhotoSectionState extends ConsumerState<WardrobePhotoSection> {
             if (widget.canManage)
               IconButton(
                 tooltip: l10n.wardrobeDetailPhotosAddAction,
-                onPressed: _uploading ? null : _pickAndUpload,
+                onPressed: _uploading ? null : _chooseSourceAndUpload,
                 icon: _uploading
                     ? const SizedBox.square(
                         dimension: 18,

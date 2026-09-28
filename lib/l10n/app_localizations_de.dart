@@ -17429,6 +17429,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wardrobeDetailPhotosAddAction => 'Foto hinzufügen';
 
   @override
+  String get wardrobeDetailPhotoSourceCamera => 'Foto aufnehmen';
+
+  @override
+  String get wardrobeDetailPhotoSourceGallery => 'Aus Galerie wählen';
+
+  @override
   String get wardrobeDetailPhotosEmpty => 'Noch keine Fotos';
 
   @override
@@ -17610,6 +17616,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String wardrobeTodayLastWorn(String date) {
     return 'Zuletzt getragen am $date';
   }
+
+  @override
+  String wardrobeTodayWornLifetimeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mal getragen',
+      one: '1 Mal getragen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTodayWearAction => 'Getragen';
+
+  @override
+  String get wardrobeTodayLaundryAction => 'In die Wäsche';
+
+  @override
+  String get wardrobeTodaySnapPhotoAction => 'Foto aufnehmen';
 
   @override
   String get wardrobeDetailCareSection => 'Pflege & Wartung';

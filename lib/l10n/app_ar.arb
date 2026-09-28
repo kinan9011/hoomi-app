@@ -6430,6 +6430,8 @@
   "wardrobeDetailLocationNote": "ملاحظة",
   "wardrobeDetailPhotosSection": "الصور",
   "wardrobeDetailPhotosAddAction": "إضافة صورة",
+  "wardrobeDetailPhotoSourceCamera": "التقاط صورة",
+  "wardrobeDetailPhotoSourceGallery": "اختيار من المعرض",
   "wardrobeDetailPhotosEmpty": "لا توجد صور بعد",
   "wardrobeDetailPhotosStorageNotice": "الصور المرفوعة غير قابلة للعرض بعد — الخلفية البرمجية في هذه البيئة لا تخزّن ملفات الصور.",
   "wardrobeDetailPhotoCover": "صورة الغلاف",
@@ -6496,6 +6498,10 @@
       "date": { "type": "String" }
     }
   },
+  "wardrobeTodayWornLifetimeCount": "{count, plural, =1 {ارتُدي مرة واحدة} other {ارتُدي {count} مرة}}",
+  "wardrobeTodayWearAction": "تم ارتداؤه",
+  "wardrobeTodayLaundryAction": "إلى الغسيل",
+  "wardrobeTodaySnapPhotoAction": "التقاط صورة",
   "warrantyAlertDaysLabel": "أيام تنبيه الضمان",
   "warrantyExpiresLabel": "انتهاء الضمان",
   "warrantySection": "الضمان",
