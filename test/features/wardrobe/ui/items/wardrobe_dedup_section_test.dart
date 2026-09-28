@@ -47,10 +47,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SingleChildScrollView(
-              child: WardrobeDedupSection(
-                itemId: 'item-1',
-                isOwner: isOwner,
-              ),
+              child: WardrobeDedupSection(itemId: 'item-1', isOwner: isOwner),
             ),
           ),
         ),
@@ -66,12 +63,11 @@ void main() {
     expect(find.text('Check duplicates'), findsOneWidget);
   });
 
-  testWidgets('clicking check duplicates finds matches and allows dismissal', (tester) async {
+  testWidgets('clicking check duplicates finds matches and allows dismissal', (
+    tester,
+  ) async {
     when(
-      () => repository.compare(
-        any(),
-        cancelToken: any(named: 'cancelToken'),
-      ),
+      () => repository.compare(any(), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer(
       (_) async => [
         WardrobeDedupMatch(
@@ -83,10 +79,7 @@ void main() {
       ],
     );
     when(
-      () => repository.dismiss(
-        any(),
-        cancelToken: any(named: 'cancelToken'),
-      ),
+      () => repository.dismiss(any(), cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => true);
 
     await pumpSection(tester);
@@ -101,5 +94,21 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Dismissed'), findsOneWidget);
+  });
+
+  testWidgets('a compare failure shows the error banner, never "no matches"', (
+    tester,
+  ) async {
+    when(
+      () => repository.compare(any(), cancelToken: any(named: 'cancelToken')),
+    ).thenThrow(Exception('boom'));
+
+    await pumpSection(tester);
+
+    await tester.tap(find.text('Check duplicates'));
+    await tester.pumpAndSettle();
+
+    expect(find.text("Couldn't check for duplicates"), findsOneWidget);
+    expect(find.text('No duplicate items found'), findsNothing);
   });
 }

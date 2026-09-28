@@ -18458,6 +18458,69 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeDedupDismissedBadge => 'تم التجاهل';
 
   @override
+  String get wardrobeDedupCompareError => 'تعذّر التحقق من التكرارات';
+
+  @override
+  String get wardrobeDedupSettingsHeading => 'إعدادات كشف التكرار';
+
+  @override
+  String get wardrobeDedupSettingsLoadError =>
+      'تعذّر تحميل إعدادات كشف التكرار';
+
+  @override
+  String get wardrobeDedupSettingsLastMeasurementHeading => 'آخر قياس للدقة';
+
+  @override
+  String get wardrobeDedupSettingsNoMeasurement => 'لم يُسجَّل أي قياس بعد.';
+
+  @override
+  String wardrobeDedupSettingsPrecisionRecall(String precision, String recall) {
+    return 'الدقة $precision% · الاسترجاع $recall%';
+  }
+
+  @override
+  String wardrobeDedupSettingsCorpusThreshold(int corpusSize, int threshold) {
+    return 'حجم المجموعة $corpusSize · العتبة $threshold';
+  }
+
+  @override
+  String get wardrobeDedupSettingsEnableToggle =>
+      'تفعيل المطابقة الإدراكية للتشابه';
+
+  @override
+  String get wardrobeDedupSettingsNotQualified => 'سجّل قياس دقة مؤهلاً أولاً.';
+
+  @override
+  String get wardrobeDedupSettingsRecordMeasurementAction => 'تسجيل قياس';
+
+  @override
+  String get wardrobeDedupSettingsCorpusSizeLabel => 'حجم المجموعة';
+
+  @override
+  String get wardrobeDedupSettingsThresholdLabel => 'عتبة dHash';
+
+  @override
+  String get wardrobeDedupSettingsTruePositiveLabel => 'إيجابيات صحيحة';
+
+  @override
+  String get wardrobeDedupSettingsFalsePositiveLabel => 'إيجابيات كاذبة';
+
+  @override
+  String get wardrobeDedupSettingsTrueNegativeLabel => 'سلبيات صحيحة';
+
+  @override
+  String get wardrobeDedupSettingsFalseNegativeLabel => 'سلبيات كاذبة';
+
+  @override
+  String get wardrobeDedupSettingsSaveMeasurementAction => 'حفظ القياس';
+
+  @override
+  String get wardrobeDedupSettingsMeasurementSaved => 'تم حفظ القياس';
+
+  @override
+  String get wardrobeDedupSettingsToggleError => 'تعذّر إتمام هذا الإجراء';
+
+  @override
   String get warrantyAlertDaysLabel => 'أيام تنبيه الضمان';
 
   @override

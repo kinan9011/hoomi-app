@@ -18395,6 +18395,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wardrobeDedupDismissedBadge => 'Dismissed';
 
   @override
+  String get wardrobeDedupCompareError => 'Couldn\'t check for duplicates';
+
+  @override
+  String get wardrobeDedupSettingsHeading => 'Duplicate detection settings';
+
+  @override
+  String get wardrobeDedupSettingsLoadError =>
+      'Couldn\'t load duplicate detection settings';
+
+  @override
+  String get wardrobeDedupSettingsLastMeasurementHeading =>
+      'Last precision measurement';
+
+  @override
+  String get wardrobeDedupSettingsNoMeasurement =>
+      'No measurement recorded yet.';
+
+  @override
+  String wardrobeDedupSettingsPrecisionRecall(String precision, String recall) {
+    return 'Precision $precision% · Recall $recall%';
+  }
+
+  @override
+  String wardrobeDedupSettingsCorpusThreshold(int corpusSize, int threshold) {
+    return 'Corpus size $corpusSize · Threshold $threshold';
+  }
+
+  @override
+  String get wardrobeDedupSettingsEnableToggle =>
+      'Enable perceptual similarity matching';
+
+  @override
+  String get wardrobeDedupSettingsNotQualified =>
+      'Record a qualifying precision measurement first.';
+
+  @override
+  String get wardrobeDedupSettingsRecordMeasurementAction =>
+      'Record measurement';
+
+  @override
+  String get wardrobeDedupSettingsCorpusSizeLabel => 'Corpus size';
+
+  @override
+  String get wardrobeDedupSettingsThresholdLabel => 'dHash threshold';
+
+  @override
+  String get wardrobeDedupSettingsTruePositiveLabel => 'True positives';
+
+  @override
+  String get wardrobeDedupSettingsFalsePositiveLabel => 'False positives';
+
+  @override
+  String get wardrobeDedupSettingsTrueNegativeLabel => 'True negatives';
+
+  @override
+  String get wardrobeDedupSettingsFalseNegativeLabel => 'False negatives';
+
+  @override
+  String get wardrobeDedupSettingsSaveMeasurementAction => 'Save measurement';
+
+  @override
+  String get wardrobeDedupSettingsMeasurementSaved => 'Measurement saved';
+
+  @override
+  String get wardrobeDedupSettingsToggleError =>
+      'Couldn\'t complete that action';
+
+  @override
   String get warrantyAlertDaysLabel => 'Warranty Alert Days';
 
   @override

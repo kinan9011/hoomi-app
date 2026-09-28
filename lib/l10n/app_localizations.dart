@@ -33082,6 +33082,120 @@ abstract class AppLocalizations {
   /// **'Dismissed'**
   String get wardrobeDedupDismissedBadge;
 
+  /// No description provided for @wardrobeDedupCompareError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check for duplicates'**
+  String get wardrobeDedupCompareError;
+
+  /// No description provided for @wardrobeDedupSettingsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate detection settings'**
+  String get wardrobeDedupSettingsHeading;
+
+  /// No description provided for @wardrobeDedupSettingsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load duplicate detection settings'**
+  String get wardrobeDedupSettingsLoadError;
+
+  /// No description provided for @wardrobeDedupSettingsLastMeasurementHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Last precision measurement'**
+  String get wardrobeDedupSettingsLastMeasurementHeading;
+
+  /// No description provided for @wardrobeDedupSettingsNoMeasurement.
+  ///
+  /// In en, this message translates to:
+  /// **'No measurement recorded yet.'**
+  String get wardrobeDedupSettingsNoMeasurement;
+
+  /// No description provided for @wardrobeDedupSettingsPrecisionRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision {precision}% · Recall {recall}%'**
+  String wardrobeDedupSettingsPrecisionRecall(String precision, String recall);
+
+  /// No description provided for @wardrobeDedupSettingsCorpusThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Corpus size {corpusSize} · Threshold {threshold}'**
+  String wardrobeDedupSettingsCorpusThreshold(int corpusSize, int threshold);
+
+  /// No description provided for @wardrobeDedupSettingsEnableToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable perceptual similarity matching'**
+  String get wardrobeDedupSettingsEnableToggle;
+
+  /// No description provided for @wardrobeDedupSettingsNotQualified.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a qualifying precision measurement first.'**
+  String get wardrobeDedupSettingsNotQualified;
+
+  /// No description provided for @wardrobeDedupSettingsRecordMeasurementAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Record measurement'**
+  String get wardrobeDedupSettingsRecordMeasurementAction;
+
+  /// No description provided for @wardrobeDedupSettingsCorpusSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Corpus size'**
+  String get wardrobeDedupSettingsCorpusSizeLabel;
+
+  /// No description provided for @wardrobeDedupSettingsThresholdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'dHash threshold'**
+  String get wardrobeDedupSettingsThresholdLabel;
+
+  /// No description provided for @wardrobeDedupSettingsTruePositiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'True positives'**
+  String get wardrobeDedupSettingsTruePositiveLabel;
+
+  /// No description provided for @wardrobeDedupSettingsFalsePositiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'False positives'**
+  String get wardrobeDedupSettingsFalsePositiveLabel;
+
+  /// No description provided for @wardrobeDedupSettingsTrueNegativeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'True negatives'**
+  String get wardrobeDedupSettingsTrueNegativeLabel;
+
+  /// No description provided for @wardrobeDedupSettingsFalseNegativeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'False negatives'**
+  String get wardrobeDedupSettingsFalseNegativeLabel;
+
+  /// No description provided for @wardrobeDedupSettingsSaveMeasurementAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save measurement'**
+  String get wardrobeDedupSettingsSaveMeasurementAction;
+
+  /// No description provided for @wardrobeDedupSettingsMeasurementSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement saved'**
+  String get wardrobeDedupSettingsMeasurementSaved;
+
+  /// No description provided for @wardrobeDedupSettingsToggleError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t complete that action'**
+  String get wardrobeDedupSettingsToggleError;
+
   /// No description provided for @warrantyAlertDaysLabel.
   ///
   /// In en, this message translates to:

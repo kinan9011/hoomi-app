@@ -12471,6 +12471,37 @@
   },
   "wardrobeDedupDismissAction": "Dismiss match",
   "wardrobeDedupDismissedBadge": "Dismissed",
+  "wardrobeDedupCompareError": "Couldn't check for duplicates",
+  "wardrobeDedupSettingsHeading": "Duplicate detection settings",
+  "wardrobeDedupSettingsLoadError": "Couldn't load duplicate detection settings",
+  "wardrobeDedupSettingsLastMeasurementHeading": "Last precision measurement",
+  "wardrobeDedupSettingsNoMeasurement": "No measurement recorded yet.",
+  "wardrobeDedupSettingsPrecisionRecall": "Precision {precision}% · Recall {recall}%",
+  "@wardrobeDedupSettingsPrecisionRecall": {
+    "placeholders": {
+      "precision": { "type": "String" },
+      "recall": { "type": "String" }
+    }
+  },
+  "wardrobeDedupSettingsCorpusThreshold": "Corpus size {corpusSize} · Threshold {threshold}",
+  "@wardrobeDedupSettingsCorpusThreshold": {
+    "placeholders": {
+      "corpusSize": { "type": "int" },
+      "threshold": { "type": "int" }
+    }
+  },
+  "wardrobeDedupSettingsEnableToggle": "Enable perceptual similarity matching",
+  "wardrobeDedupSettingsNotQualified": "Record a qualifying precision measurement first.",
+  "wardrobeDedupSettingsRecordMeasurementAction": "Record measurement",
+  "wardrobeDedupSettingsCorpusSizeLabel": "Corpus size",
+  "wardrobeDedupSettingsThresholdLabel": "dHash threshold",
+  "wardrobeDedupSettingsTruePositiveLabel": "True positives",
+  "wardrobeDedupSettingsFalsePositiveLabel": "False positives",
+  "wardrobeDedupSettingsTrueNegativeLabel": "True negatives",
+  "wardrobeDedupSettingsFalseNegativeLabel": "False negatives",
+  "wardrobeDedupSettingsSaveMeasurementAction": "Save measurement",
+  "wardrobeDedupSettingsMeasurementSaved": "Measurement saved",
+  "wardrobeDedupSettingsToggleError": "Couldn't complete that action",
   "warrantyAlertDaysLabel": "Warranty Alert Days",
   "warrantyExpiresLabel": "Expires",
   "warrantySection": "Warranty",

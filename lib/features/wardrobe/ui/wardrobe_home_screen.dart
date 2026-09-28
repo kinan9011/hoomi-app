@@ -29,6 +29,7 @@ import '../controllers/wardrobe_unknown_locations_controller.dart';
 import '../data/wardrobe_capabilities_provider.dart';
 import '../models/wardrobe_core_models.dart';
 import 'items/wardrobe_item_format.dart';
+import 'items/widgets/wardrobe_dedup_settings_sheet.dart';
 import 'items/widgets/wardrobe_item_card.dart';
 import 'items/widgets/wardrobe_move_location_sheet.dart';
 import 'items/widgets/wardrobe_saved_views_bar.dart';
@@ -37,7 +38,7 @@ import 'items/widgets/wardrobe_unknown_locations_sheet.dart';
 
 enum _WardrobeViewMode { list, grid }
 
-enum _WardrobeMenuAction { savedViews, careSearch }
+enum _WardrobeMenuAction { savedViews, careSearch, dedupSettings }
 
 class WardrobeHomeScreen extends ConsumerStatefulWidget {
   const WardrobeHomeScreen({super.key});
@@ -231,6 +232,12 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
         );
       case _WardrobeMenuAction.careSearch:
         context.push(Routes.wardrobeCareSearch_);
+      case _WardrobeMenuAction.dedupSettings:
+        showModalBottomSheet<void>(
+          context: context,
+          isScrollControlled: true,
+          builder: (_) => const WardrobeDedupSettingsSheet(),
+        );
     }
   }
 
@@ -307,6 +314,11 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
                         value: _WardrobeMenuAction.careSearch,
                         child: Text(l10n.wardrobeCareSearchTitle),
                       ),
+                      if (capabilities.canManageItems)
+                        PopupMenuItem(
+                          value: _WardrobeMenuAction.dedupSettings,
+                          child: Text(l10n.wardrobeDedupSettingsHeading),
+                        ),
                     ],
                   ),
                 ],

@@ -18609,6 +18609,74 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wardrobeDedupDismissedBadge => 'Verworfen';
 
   @override
+  String get wardrobeDedupCompareError => 'Duplikatprüfung fehlgeschlagen';
+
+  @override
+  String get wardrobeDedupSettingsHeading =>
+      'Einstellungen zur Duplikaterkennung';
+
+  @override
+  String get wardrobeDedupSettingsLoadError =>
+      'Einstellungen zur Duplikaterkennung konnten nicht geladen werden';
+
+  @override
+  String get wardrobeDedupSettingsLastMeasurementHeading =>
+      'Letzte Präzisionsmessung';
+
+  @override
+  String get wardrobeDedupSettingsNoMeasurement =>
+      'Noch keine Messung erfasst.';
+
+  @override
+  String wardrobeDedupSettingsPrecisionRecall(String precision, String recall) {
+    return 'Präzision $precision% · Trefferquote $recall%';
+  }
+
+  @override
+  String wardrobeDedupSettingsCorpusThreshold(int corpusSize, int threshold) {
+    return 'Korpusgröße $corpusSize · Schwelle $threshold';
+  }
+
+  @override
+  String get wardrobeDedupSettingsEnableToggle =>
+      'Wahrnehmungsbasierten Abgleich aktivieren';
+
+  @override
+  String get wardrobeDedupSettingsNotQualified =>
+      'Zuerst eine qualifizierende Präzisionsmessung erfassen.';
+
+  @override
+  String get wardrobeDedupSettingsRecordMeasurementAction => 'Messung erfassen';
+
+  @override
+  String get wardrobeDedupSettingsCorpusSizeLabel => 'Korpusgröße';
+
+  @override
+  String get wardrobeDedupSettingsThresholdLabel => 'dHash-Schwelle';
+
+  @override
+  String get wardrobeDedupSettingsTruePositiveLabel => 'Richtig positiv';
+
+  @override
+  String get wardrobeDedupSettingsFalsePositiveLabel => 'Falsch positiv';
+
+  @override
+  String get wardrobeDedupSettingsTrueNegativeLabel => 'Richtig negativ';
+
+  @override
+  String get wardrobeDedupSettingsFalseNegativeLabel => 'Falsch negativ';
+
+  @override
+  String get wardrobeDedupSettingsSaveMeasurementAction => 'Messung speichern';
+
+  @override
+  String get wardrobeDedupSettingsMeasurementSaved => 'Messung gespeichert';
+
+  @override
+  String get wardrobeDedupSettingsToggleError =>
+      'Diese Aktion konnte nicht abgeschlossen werden';
+
+  @override
   String get warrantyAlertDaysLabel => 'Warranty Alert Days';
 
   @override
