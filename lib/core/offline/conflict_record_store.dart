@@ -15,18 +15,18 @@ enum ConflictKind {
   /// sync engine compare this string against the canonical spellings —
   /// any change to the canonical strings is a schema change.
   String get storageValue => switch (this) {
-        ConflictKind.lwwServerNewer => 'lwwServerNewer',
-        ConflictKind.lwwLocalNewer => 'lwwLocalNewer',
-        ConflictKind.serverDeletedLocalEdited => 'serverDeletedLocalEdited',
-        ConflictKind.localDeletedServerEdited => 'localDeletedServerEdited',
-        ConflictKind.additiveMerge => 'additiveMerge',
-        // Wave 7: `POST /outbox/ack` returned 409 (outbox.md) — the same
-        // idempotency key was previously acked with a different payload
-        // hash. The mutation itself already succeeded server-side by the
-        // time this fires; this only flags that the client's own bookkeeping
-        // disagrees with a prior ack, for manual review.
-        ConflictKind.idempotencyConflict => 'idempotencyConflict',
-      };
+    ConflictKind.lwwServerNewer => 'lwwServerNewer',
+    ConflictKind.lwwLocalNewer => 'lwwLocalNewer',
+    ConflictKind.serverDeletedLocalEdited => 'serverDeletedLocalEdited',
+    ConflictKind.localDeletedServerEdited => 'localDeletedServerEdited',
+    ConflictKind.additiveMerge => 'additiveMerge',
+    // Wave 7: `POST /outbox/ack` returned 409 (outbox.md) — the same
+    // idempotency key was previously acked with a different payload
+    // hash. The mutation itself already succeeded server-side by the
+    // time this fires; this only flags that the client's own bookkeeping
+    // disagrees with a prior ack, for manual review.
+    ConflictKind.idempotencyConflict => 'idempotencyConflict',
+  };
 
   static ConflictKind? fromStorageValue(String value) {
     for (final kind in ConflictKind.values) {
@@ -77,7 +77,8 @@ class ConflictRecordData {
       entityType: row.entityType,
       entityId: row.entityId,
       kind:
-          ConflictKind.fromStorageValue(row.kind) ?? ConflictKind.lwwServerNewer,
+          ConflictKind.fromStorageValue(row.kind) ??
+          ConflictKind.lwwServerNewer,
       winner: row.winner,
       localSnapshotJson: row.localSnapshotJson,
       serverSnapshotJson: row.serverSnapshotJson,
@@ -104,7 +105,9 @@ class ConflictRecordStore {
   /// re-recording of the same `id` idempotent (the first write stands),
   /// which is the desired semantics for "this trace still applies".
   Future<void> recordConflict({required ConflictRecordData record}) async {
-    await _db.into(_db.conflictRecords).insertOnConflictUpdate(
+    await _db
+        .into(_db.conflictRecords)
+        .insertOnConflictUpdate(
           ConflictRecordsCompanion.insert(
             id: record.id,
             groupId: record.groupId,
@@ -128,7 +131,9 @@ class ConflictRecordStore {
     required String id,
     required DateTime reviewedAt,
   }) async {
-    await (_db.update(_db.conflictRecords)..where((t) => t.id.equals(id))).write(
+    await (_db.update(
+      _db.conflictRecords,
+    )..where((t) => t.id.equals(id))).write(
       ConflictRecordsCompanion(
         reviewedAt: Value(reviewedAt.millisecondsSinceEpoch),
       ),
@@ -138,7 +143,9 @@ class ConflictRecordStore {
   /// All unreviewed conflict records for [groupId]. Group scoping is
   /// enforced in the query — never relax it without a security review
   /// (T-161-01).
-  Future<List<ConflictRecordData>> unreviewedForGroup({required int groupId}) async {
+  Future<List<ConflictRecordData>> unreviewedForGroup({
+    required int groupId,
+  }) async {
     final query = _db.select(_db.conflictRecords)
       ..where((t) => t.groupId.equals(groupId))
       ..where((t) => t.reviewedAt.isNull())

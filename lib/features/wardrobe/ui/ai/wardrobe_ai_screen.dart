@@ -92,7 +92,9 @@ class WardrobeAiScreen extends ConsumerWidget {
         ),
         floatingActionButton: availability.maybeWhen(
           data: (data) =>
-              capabilities.canManageAI && data.providerReady && data.generativeEnabled
+              capabilities.canManageAI &&
+                  data.providerReady &&
+                  data.generativeEnabled
               ? FloatingActionButton(
                   onPressed: () => _openCreateSuggestion(context, ref, data),
                   child: const Icon(Icons.auto_awesome),
@@ -129,7 +131,10 @@ class WardrobeAiScreen extends ConsumerWidget {
 
     final ok = await ref
         .read(wardrobeAiInboxControllerProvider.notifier)
-        .createSuggestion(kind: picked.$1, hint: picked.$2.isEmpty ? null : picked.$2);
+        .createSuggestion(
+          kind: picked.$1,
+          hint: picked.$2.isEmpty ? null : picked.$2,
+        );
     if (!context.mounted) return;
     final error = ref.read(wardrobeAiInboxControllerProvider).createError;
     ref.read(wardrobeAiInboxControllerProvider.notifier).clearCreateFeedback();
@@ -208,14 +213,14 @@ class _NewSuggestionSheetState extends State<_NewSuggestionSheet> {
                   DropdownMenuItem(value: kind, child: Text(_kindLabel(kind))),
               ],
               onChanged: (v) => setState(() => _kind = v ?? _kind),
-              decoration: InputDecoration(label: Text(l10n.wardrobeAiKindLabel)),
+              decoration: InputDecoration(
+                label: Text(l10n.wardrobeAiKindLabel),
+              ),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             TextField(
               controller: _hintCtrl,
-              decoration: InputDecoration(
-                labelText: l10n.wardrobeAiHintLabel,
-              ),
+              decoration: InputDecoration(labelText: l10n.wardrobeAiHintLabel),
             ),
             const SizedBox(height: HoomiSpacing.md),
             FilledButton(
@@ -274,7 +279,9 @@ class _WardrobeAiInboxBodyState extends ConsumerState<_WardrobeAiInboxBody> {
                   itemBuilder: (context, index) => _SuggestionTile(
                     suggestion: state.suggestions[index],
                     canManage: canManage,
-                    busy: state.mutatingIds.contains(state.suggestions[index].id),
+                    busy: state.mutatingIds.contains(
+                      state.suggestions[index].id,
+                    ),
                   ),
                 ),
         ),
@@ -325,30 +332,30 @@ class _SuggestionTile extends ConsumerWidget {
       ),
       trailing: pending && canManage
           ? busy
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      tooltip: l10n.wardrobeAiReject,
-                      icon: const Icon(Icons.close),
-                      onPressed: () => ref
-                          .read(wardrobeAiInboxControllerProvider.notifier)
-                          .rejectSuggestion(suggestion.id),
-                    ),
-                    IconButton(
-                      tooltip: l10n.wardrobeAiAccept,
-                      icon: const Icon(Icons.check),
-                      onPressed: () => ref
-                          .read(wardrobeAiInboxControllerProvider.notifier)
-                          .acceptSuggestion(suggestion.id),
-                    ),
-                  ],
-                )
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        tooltip: l10n.wardrobeAiReject,
+                        icon: const Icon(Icons.close),
+                        onPressed: () => ref
+                            .read(wardrobeAiInboxControllerProvider.notifier)
+                            .rejectSuggestion(suggestion.id),
+                      ),
+                      IconButton(
+                        tooltip: l10n.wardrobeAiAccept,
+                        icon: const Icon(Icons.check),
+                        onPressed: () => ref
+                            .read(wardrobeAiInboxControllerProvider.notifier)
+                            .acceptSuggestion(suggestion.id),
+                      ),
+                    ],
+                  )
           : Chip(label: Text(suggestion.status)),
       onTap: () => _openDetail(context),
     );
@@ -412,35 +419,35 @@ class _ProposalTile extends ConsumerWidget {
               child: CircularProgressIndicator(strokeWidth: 2),
             )
           : !canManage
-              ? null
-              : proposal.status == 'pending'
-                  ? Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton(
-                          tooltip: l10n.wardrobeAiReject,
-                          icon: const Icon(Icons.close),
-                          onPressed: () => ref
-                              .read(wardrobeAiInboxControllerProvider.notifier)
-                              .rejectProposal(proposal.id),
-                        ),
-                        IconButton(
-                          tooltip: l10n.wardrobeAiAccept,
-                          icon: const Icon(Icons.check),
-                          onPressed: () => ref
-                              .read(wardrobeAiInboxControllerProvider.notifier)
-                              .acceptProposal(proposal.id),
-                        ),
-                      ],
-                    )
-                  : proposal.status == 'rejected'
-                      ? TextButton(
-                          onPressed: () => ref
-                              .read(wardrobeAiInboxControllerProvider.notifier)
-                              .undoProposal(proposal.id),
-                          child: Text(l10n.wardrobeAiUndo),
-                        )
-                      : null,
+          ? null
+          : proposal.status == 'pending'
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: l10n.wardrobeAiReject,
+                  icon: const Icon(Icons.close),
+                  onPressed: () => ref
+                      .read(wardrobeAiInboxControllerProvider.notifier)
+                      .rejectProposal(proposal.id),
+                ),
+                IconButton(
+                  tooltip: l10n.wardrobeAiAccept,
+                  icon: const Icon(Icons.check),
+                  onPressed: () => ref
+                      .read(wardrobeAiInboxControllerProvider.notifier)
+                      .acceptProposal(proposal.id),
+                ),
+              ],
+            )
+          : proposal.status == 'rejected'
+          ? TextButton(
+              onPressed: () => ref
+                  .read(wardrobeAiInboxControllerProvider.notifier)
+                  .undoProposal(proposal.id),
+              child: Text(l10n.wardrobeAiUndo),
+            )
+          : null,
     );
   }
 }

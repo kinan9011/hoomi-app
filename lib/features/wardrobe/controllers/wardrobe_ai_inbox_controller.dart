@@ -65,12 +65,13 @@ class WardrobeAiInboxState {
   }
 }
 
-final wardrobeAiInboxControllerProvider = StateNotifierProvider.autoDispose<
-  WardrobeAiInboxController,
-  WardrobeAiInboxState
->((ref) {
-  return WardrobeAiInboxController(ref.watch(wardrobeAiRepositoryProvider));
-});
+final wardrobeAiInboxControllerProvider =
+    StateNotifierProvider.autoDispose<
+      WardrobeAiInboxController,
+      WardrobeAiInboxState
+    >((ref) {
+      return WardrobeAiInboxController(ref.watch(wardrobeAiRepositoryProvider));
+    });
 
 class WardrobeAiInboxController extends StateNotifier<WardrobeAiInboxState> {
   WardrobeAiInboxController(this._repository)

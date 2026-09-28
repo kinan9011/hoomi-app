@@ -74,7 +74,9 @@ class _WardrobeAiSettingsScreenState
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          ok ? l10n.wardrobeAiSettingsSaveSuccess : l10n.wardrobeAiSettingsSaveError,
+          ok
+              ? l10n.wardrobeAiSettingsSaveSuccess
+              : l10n.wardrobeAiSettingsSaveError,
         ),
       ),
     );
@@ -87,8 +89,7 @@ class _WardrobeAiSettingsScreenState
         .save(
           baseUrl: _baseUrlCtrl.text.trim(),
           model: _modelCtrl.text.trim(),
-          requestTimeoutSeconds:
-              int.tryParse(_timeoutCtrl.text.trim()) ?? 90,
+          requestTimeoutSeconds: int.tryParse(_timeoutCtrl.text.trim()) ?? 90,
           providerEnabled: _providerEnabled,
           clearApiKey: true,
         );
@@ -122,8 +123,9 @@ class _WardrobeAiSettingsScreenState
             if (state.error != null && state.settings == null) {
               return ErrorView(
                 message: l10n.wardrobeAiSettingsLoadError,
-                onRetry: () =>
-                    ref.read(wardrobeAiSettingsControllerProvider.notifier).load(),
+                onRetry: () => ref
+                    .read(wardrobeAiSettingsControllerProvider.notifier)
+                    .load(),
               );
             }
             final settings = state.settings!;
@@ -196,8 +198,8 @@ class _WardrobeAiSettingsScreenState
                   value: settings.generativeEnabled,
                   onChanged: canManage
                       ? (v) => ref
-                          .read(wardrobeAiSettingsControllerProvider.notifier)
-                          .setGenerativeFlag(v)
+                            .read(wardrobeAiSettingsControllerProvider.notifier)
+                            .setGenerativeFlag(v)
                       : null,
                   title: Text(l10n.wardrobeAiSettingsGenerativeEnabled),
                 ),
@@ -206,8 +208,8 @@ class _WardrobeAiSettingsScreenState
                   value: settings.perceptionEnabled,
                   onChanged: canManage
                       ? (v) => ref
-                          .read(wardrobeAiSettingsControllerProvider.notifier)
-                          .setPerceptionFlag(v)
+                            .read(wardrobeAiSettingsControllerProvider.notifier)
+                            .setPerceptionFlag(v)
                       : null,
                   title: Text(l10n.wardrobeAiSettingsPerceptionEnabled),
                 ),
@@ -216,7 +218,8 @@ class _WardrobeAiSettingsScreenState
                 const SizedBox(height: HoomiSpacing.md),
                 if (canManage) ...[
                   OutlinedButton(
-                    onPressed: state.testStatus == WardrobeMutationStatus.submitting
+                    onPressed:
+                        state.testStatus == WardrobeMutationStatus.submitting
                         ? null
                         : _test,
                     child: state.testStatus == WardrobeMutationStatus.submitting
@@ -233,7 +236,8 @@ class _WardrobeAiSettingsScreenState
                   ],
                   const SizedBox(height: HoomiSpacing.md),
                   FilledButton(
-                    onPressed: state.saveStatus == WardrobeMutationStatus.submitting
+                    onPressed:
+                        state.saveStatus == WardrobeMutationStatus.submitting
                         ? null
                         : _save,
                     child: state.saveStatus == WardrobeMutationStatus.submitting

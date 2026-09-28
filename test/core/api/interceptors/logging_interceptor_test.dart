@@ -27,7 +27,10 @@ void main() {
 
     final options = RequestOptions(
       path: '/api/v1/wardrobe/ai/settings',
-      data: {'base_url': 'https://chatgpt.example', 'api_key': 'sk-live-secret'},
+      data: {
+        'base_url': 'https://chatgpt.example',
+        'api_key': 'sk-live-secret',
+      },
     );
     final handler = _RecordingHandler();
 

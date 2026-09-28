@@ -155,29 +155,29 @@ void main() {
       },
     );
 
-    test(
-      'logWear does NOT queue an ambiguous send/receive timeout — it '
-      'rethrows the plain NetworkException unchanged',
-      () async {
-        when(
-          () => inner.logWear(
-            'item-1',
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          ),
-        ).thenThrow(_networkFailure(DioExceptionType.receiveTimeout));
+    test('logWear does NOT queue an ambiguous send/receive timeout — it '
+        'rethrows the plain NetworkException unchanged', () async {
+      when(
+        () => inner.logWear(
+          'item-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(_networkFailure(DioExceptionType.receiveTimeout));
 
-        await expectLater(
-          repo.logWear('item-1', const WardrobeWearRequest()),
-          throwsA(
-            allOf(isA<NetworkException>(), isNot(isA<WardrobeQueuedOfflineException>())),
+      await expectLater(
+        repo.logWear('item-1', const WardrobeWearRequest()),
+        throwsA(
+          allOf(
+            isA<NetworkException>(),
+            isNot(isA<WardrobeQueuedOfflineException>()),
           ),
-        );
+        ),
+      );
 
-        expect(await outbox.pendingForActiveGroup(), isEmpty);
-        expect(registry.isPending('item-1'), isFalse);
-      },
-    );
+      expect(await outbox.pendingForActiveGroup(), isEmpty);
+      expect(registry.isPending('item-1'), isFalse);
+    });
 
     test('moveItem queues with kind "move"', () async {
       when(

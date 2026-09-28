@@ -15,10 +15,11 @@ class WardrobeAiAuditData {
   final List<WardrobePerceptionBatch> batches;
 }
 
-final wardrobeAiAuditProvider =
-    FutureProvider.autoDispose<WardrobeAiAuditData>((ref) async {
-      final repository = ref.watch(wardrobeAiRepositoryProvider);
-      final audit = await repository.fetchSuggestionAudit();
-      final batches = await repository.fetchPerceptionBatches();
-      return WardrobeAiAuditData(audit: audit, batches: batches);
-    });
+final wardrobeAiAuditProvider = FutureProvider.autoDispose<WardrobeAiAuditData>(
+  (ref) async {
+    final repository = ref.watch(wardrobeAiRepositoryProvider);
+    final audit = await repository.fetchSuggestionAudit();
+    final batches = await repository.fetchPerceptionBatches();
+    return WardrobeAiAuditData(audit: audit, batches: batches);
+  },
+);

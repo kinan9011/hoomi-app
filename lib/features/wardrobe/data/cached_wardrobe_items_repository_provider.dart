@@ -18,28 +18,25 @@ import 'wardrobe_items_repository.dart';
 /// `cachedItemsRepositoryProvider` does. Only one feature needs to own this
 /// bridge; Wardrobe reuses the items pilot's rather than writing a second,
 /// competing listener onto the same provider.
-final cachedWardrobeItemsRepositoryProvider =
-    Provider<WardrobeItemsRepository>((ref) {
-      ref.listen<String?>(
-        activeGroupIdProvider,
-        (_, next) {
-          ref.read(outboxActiveGroupIdProvider.notifier).state = next == null
-              ? null
-              : groupIdHash(next);
-        },
-        fireImmediately: true,
-      );
+final cachedWardrobeItemsRepositoryProvider = Provider<WardrobeItemsRepository>(
+  (ref) {
+    ref.listen<String?>(activeGroupIdProvider, (_, next) {
+      ref.read(outboxActiveGroupIdProvider.notifier).state = next == null
+          ? null
+          : groupIdHash(next);
+    }, fireImmediately: true);
 
-      final dio = ref.watch(dioProvider);
-      return CachedWardrobeItemsRepository(
-        inner: WardrobeItemsRepository(dio),
-        dio: dio,
-        db: ref.watch(appDatabaseProvider),
-        activeGroupId: () {
-          final id = ref.read(activeGroupIdProvider);
-          return id == null ? null : groupIdHash(id);
-        },
-        outbox: ref.watch(outboxControllerProvider),
-        pendingSyncRegistry: ref.watch(pendingSyncRegistryProvider),
-      );
-    });
+    final dio = ref.watch(dioProvider);
+    return CachedWardrobeItemsRepository(
+      inner: WardrobeItemsRepository(dio),
+      dio: dio,
+      db: ref.watch(appDatabaseProvider),
+      activeGroupId: () {
+        final id = ref.read(activeGroupIdProvider);
+        return id == null ? null : groupIdHash(id);
+      },
+      outbox: ref.watch(outboxControllerProvider),
+      pendingSyncRegistry: ref.watch(pendingSyncRegistryProvider),
+    );
+  },
+);

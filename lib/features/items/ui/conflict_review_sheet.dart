@@ -43,24 +43,20 @@ class ConflictReviewSheet extends ConsumerWidget {
                   return ListView.separated(
                     shrinkWrap: true,
                     itemCount: rows.length,
-                    separatorBuilder: (_, _) => Divider(
-                      height: 1,
-                      color: colors.hairlineSoft,
-                    ),
+                    separatorBuilder: (_, _) =>
+                        Divider(height: 1, color: colors.hairlineSoft),
                     itemBuilder: (_, i) => _ConflictRow(
                       summary: rows[i],
                       isLast: i == rows.length - 1,
                     ),
                   );
                 },
-                loading: () => const Center(
-                  child: CircularProgressIndicator(),
-                ),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, _) => Text(
                   l10n.conflictReviewSheetError,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: colors.danger,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: colors.danger),
                 ),
               ),
             ),
@@ -83,11 +79,7 @@ class _EmptyView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            Icons.check_circle_outline,
-            color: colors.success,
-            size: 32,
-          ),
+          Icon(Icons.check_circle_outline, color: colors.success, size: 32),
           const SizedBox(height: HoomiSpacing.sm),
           Text(
             l10n.conflictReviewSheetEmptyTitle,
@@ -96,9 +88,9 @@ class _EmptyView extends StatelessWidget {
           const SizedBox(height: HoomiSpacing.xs),
           Text(
             l10n.conflictReviewSheetEmptyBody,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colors.inkSoft,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
             textAlign: TextAlign.center,
           ),
         ],
@@ -121,8 +113,7 @@ class _ConflictRow extends ConsumerWidget {
       ConflictKind.localDeletedServerEdited =>
         l10n.conflictKindLocalDeletedServerEdited,
       ConflictKind.additiveMerge => l10n.conflictKindAdditiveMerge,
-      ConflictKind.idempotencyConflict =>
-        l10n.conflictKindIdempotencyConflict,
+      ConflictKind.idempotencyConflict => l10n.conflictKindIdempotencyConflict,
     };
   }
 
@@ -135,15 +126,15 @@ class _ConflictRow extends ConsumerWidget {
       title: Text(
         _kindLabel(l10n),
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: colors.ink,
-              fontWeight: FontWeight.w600,
-            ),
+          color: colors.ink,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       subtitle: Text(
         '${summary.entityType}:${summary.entityId}',
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: colors.inkSoft,
-            ),
+        style: Theme.of(
+          context,
+        ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
       ),
       trailing: TextButton(
         onPressed: () async {
@@ -193,23 +184,18 @@ class ConflictResolvedBadge extends ConsumerWidget {
                 ),
                 decoration: BoxDecoration(
                   color: colors.warning.withValues(alpha: 0.12),
-                  borderRadius:
-                      BorderRadius.circular(HoomiSpacing.radiusXs),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.merge_type,
-                      size: 16,
-                      color: colors.warning,
-                    ),
+                    Icon(Icons.merge_type, size: 16, color: colors.warning),
                     const SizedBox(width: HoomiSpacing.xs),
                     Text(
                       l10n.conflictResolvedBadge,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            color: colors.warning,
-                          ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.labelLarge?.copyWith(color: colors.warning),
                     ),
                   ],
                 ),
@@ -251,25 +237,17 @@ class UnreviewedConflictBanner extends ConsumerWidget {
               ),
               child: Row(
                 children: [
-                  Icon(
-                    Icons.merge_type,
-                    size: 18,
-                    color: colors.warning,
-                  ),
+                  Icon(Icons.merge_type, size: 18, color: colors.warning),
                   const SizedBox(width: HoomiSpacing.sm),
                   Expanded(
                     child: Text(
                       l10n.unreviewedConflictsBanner(count),
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            color: colors.warning,
-                          ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.labelLarge?.copyWith(color: colors.warning),
                     ),
                   ),
-                  Icon(
-                    Icons.chevron_right,
-                    size: 18,
-                    color: colors.inkSoft,
-                  ),
+                  Icon(Icons.chevron_right, size: 18, color: colors.inkSoft),
                 ],
               ),
             ),

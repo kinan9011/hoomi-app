@@ -72,6 +72,7 @@ class WardrobeAiSettingsUpdate with _$WardrobeAiSettingsUpdate {
   const factory WardrobeAiSettingsUpdate({
     required String provider,
     required String baseUrl,
+
     /// Omit to keep the currently stored key. Cannot be combined with
     /// [clearApiKey].
     String? apiKey,
@@ -127,6 +128,7 @@ class WardrobeAiConnectionTestResult with _$WardrobeAiConnectionTestResult {
     @Default('') String errorCode,
     @Default(<WardrobeAiModelOption>[]) List<WardrobeAiModelOption> models,
     @Default(false) bool selectedModelAvailable,
+
     /// `not_run` | `ok` | `error`.
     @Default('not_run') String livePrompt,
     @Default('') String livePromptErrorCode,
@@ -228,11 +230,11 @@ class WardrobeRawProposal with _$WardrobeRawProposal {
 }
 
 @freezed
-class WardrobePerceptionSubmitRequest
-    with _$WardrobePerceptionSubmitRequest {
+class WardrobePerceptionSubmitRequest with _$WardrobePerceptionSubmitRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobePerceptionSubmitRequest({
     required String itemId,
+
     /// `photo` | `label` | `receipt`.
     required String batchKind,
     required List<WardrobeRawProposal> proposals,
@@ -243,8 +245,7 @@ class WardrobePerceptionSubmitRequest
 }
 
 @freezed
-class WardrobePerceptionSubmitResponse
-    with _$WardrobePerceptionSubmitResponse {
+class WardrobePerceptionSubmitResponse with _$WardrobePerceptionSubmitResponse {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobePerceptionSubmitResponse({
     required String batchId,
@@ -252,8 +253,9 @@ class WardrobePerceptionSubmitResponse
     required String status,
   }) = _WardrobePerceptionSubmitResponse;
 
-  factory WardrobePerceptionSubmitResponse.fromJson(Map<String, dynamic> json) =>
-      _$WardrobePerceptionSubmitResponseFromJson(json);
+  factory WardrobePerceptionSubmitResponse.fromJson(
+    Map<String, dynamic> json,
+  ) => _$WardrobePerceptionSubmitResponseFromJson(json);
 }
 
 @freezed
@@ -262,6 +264,7 @@ class WardrobePerceptionProposal with _$WardrobePerceptionProposal {
   const factory WardrobePerceptionProposal({
     required String id,
     required String itemId,
+
     /// `vision_ocr` | `vision_classify` | `vision_colour` | `vision_material`
     /// | `vision_gen`.
     required String source,
@@ -272,6 +275,7 @@ class WardrobePerceptionProposal with _$WardrobePerceptionProposal {
     required String provider,
     required String modelVersion,
     required bool aiShareableUsed,
+
     /// `pending` | `accepted` | `rejected` | `suppressed` | `failed`.
     required String status,
     required DateTime createdAt,
@@ -290,6 +294,7 @@ class WardrobePerceptionBatch with _$WardrobePerceptionBatch {
     required String id,
     required String itemId,
     required String kind,
+
     /// `running` | `succeeded` | `failed`.
     required String status,
     required DateTime startedAt,
@@ -342,8 +347,7 @@ class WardrobeSuggestionCreateRequest with _$WardrobeSuggestionCreateRequest {
 }
 
 @freezed
-class WardrobeSuggestionCreateResponse
-    with _$WardrobeSuggestionCreateResponse {
+class WardrobeSuggestionCreateResponse with _$WardrobeSuggestionCreateResponse {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeSuggestionCreateResponse({
     required String id,
@@ -352,8 +356,9 @@ class WardrobeSuggestionCreateResponse
     required String status,
   }) = _WardrobeSuggestionCreateResponse;
 
-  factory WardrobeSuggestionCreateResponse.fromJson(Map<String, dynamic> json) =>
-      _$WardrobeSuggestionCreateResponseFromJson(json);
+  factory WardrobeSuggestionCreateResponse.fromJson(
+    Map<String, dynamic> json,
+  ) => _$WardrobeSuggestionCreateResponseFromJson(json);
 }
 
 @freezed
@@ -365,11 +370,13 @@ class WardrobeSuggestion with _$WardrobeSuggestion {
     required String kind,
     required Map<String, dynamic> payload,
     required String reasoning,
+
     /// `create_look` | `add_pack_items` | `update_resale_listing` |
     /// `add_wishlist_items` | `create_capsule_look`.
     required String applyKind,
     String? applyTargetId,
     Map<String, dynamic>? applyDiff,
+
     /// `pending` | `accepted` | `rejected` | `failed`.
     required String status,
     required String provider,

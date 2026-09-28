@@ -51,94 +51,102 @@ void main() {
     expect(controller.state.loading, isFalse);
   });
 
+  test('save carries generativeEnabled/perceptionEnabled forward from the '
+      'current settings rather than clobbering them — this is a full-replace '
+      'PUT, not a patch (ai.md)', () async {
+    final controller = WardrobeAiSettingsController(repository);
+    await Future<void>.delayed(Duration.zero);
+    when(() => repository.updateSettings(any())).thenAnswer(
+      (_) async => _settings.copyWith(baseUrl: 'https://new.example'),
+    );
+
+    final ok = await controller.save(
+      baseUrl: 'https://new.example',
+      model: _settings.model,
+      requestTimeoutSeconds: _settings.requestTimeoutSeconds,
+      providerEnabled: _settings.providerEnabled,
+    );
+
+    expect(ok, isTrue);
+    final sent =
+        verify(() => repository.updateSettings(captureAny())).captured.single
+            as WardrobeAiSettingsUpdate;
+    expect(sent.baseUrl, 'https://new.example');
+    expect(sent.generativeEnabled, _settings.generativeEnabled);
+    expect(sent.perceptionEnabled, _settings.perceptionEnabled);
+  });
+
   test(
-    'save carries generativeEnabled/perceptionEnabled forward from the '
-    'current settings rather than clobbering them — this is a full-replace '
-    'PUT, not a patch (ai.md)',
+    'a save failure sets saveStatus to failure without losing settings',
     () async {
       final controller = WardrobeAiSettingsController(repository);
       await Future<void>.delayed(Duration.zero);
       when(
         () => repository.updateSettings(any()),
-      ).thenAnswer((_) async => _settings.copyWith(baseUrl: 'https://new.example'));
+      ).thenThrow(const ServerException(message: 'boom'));
 
       final ok = await controller.save(
-        baseUrl: 'https://new.example',
-        model: _settings.model,
-        requestTimeoutSeconds: _settings.requestTimeoutSeconds,
-        providerEnabled: _settings.providerEnabled,
+        baseUrl: 'x',
+        model: 'x',
+        requestTimeoutSeconds: 90,
+        providerEnabled: true,
       );
 
-      expect(ok, isTrue);
-      final sent = verify(
-        () => repository.updateSettings(captureAny()),
-      ).captured.single as WardrobeAiSettingsUpdate;
-      expect(sent.baseUrl, 'https://new.example');
-      expect(sent.generativeEnabled, _settings.generativeEnabled);
-      expect(sent.perceptionEnabled, _settings.perceptionEnabled);
+      expect(ok, isFalse);
+      expect(controller.state.saveStatus, WardrobeMutationStatus.failure);
+      expect(controller.state.settings, _settings);
     },
   );
 
-  test('a save failure sets saveStatus to failure without losing settings', () async {
-    final controller = WardrobeAiSettingsController(repository);
-    await Future<void>.delayed(Duration.zero);
-    when(
-      () => repository.updateSettings(any()),
-    ).thenThrow(const ServerException(message: 'boom'));
+  test(
+    'setPerceptionFlag optimistically updates state without a full settings reload',
+    () async {
+      final controller = WardrobeAiSettingsController(repository);
+      await Future<void>.delayed(Duration.zero);
+      when(
+        () => repository.setPerceptionFlag(true),
+      ).thenAnswer((_) async => const WardrobePerceptionFlag(enabled: true));
 
-    final ok = await controller.save(
-      baseUrl: 'x',
-      model: 'x',
-      requestTimeoutSeconds: 90,
-      providerEnabled: true,
-    );
+      await controller.setPerceptionFlag(true);
 
-    expect(ok, isFalse);
-    expect(controller.state.saveStatus, WardrobeMutationStatus.failure);
-    expect(controller.state.settings, _settings);
-  });
+      expect(controller.state.settings?.perceptionEnabled, isTrue);
+      // Only the initial construction-time load called fetchSettings — the
+      // flag toggle is a single-field PUT with an optimistic local update,
+      // never a full settings round-trip.
+      verify(() => repository.fetchSettings()).called(1);
+    },
+  );
 
-  test('setPerceptionFlag optimistically updates state without a full settings reload', () async {
-    final controller = WardrobeAiSettingsController(repository);
-    await Future<void>.delayed(Duration.zero);
-    when(() => repository.setPerceptionFlag(true)).thenAnswer(
-      (_) async => const WardrobePerceptionFlag(enabled: true),
-    );
+  test(
+    'test() parses a "not ready" result without treating it as a failure',
+    () async {
+      final controller = WardrobeAiSettingsController(repository);
+      await Future<void>.delayed(Duration.zero);
+      when(() => repository.testSettings(any())).thenAnswer(
+        (_) async => const WardrobeAiConnectionTestResult(
+          status: 'error',
+          errorCode: 'invalid_api_key',
+          persisted: false,
+        ),
+      );
 
-    await controller.setPerceptionFlag(true);
+      await controller.test(draftApiKey: 'bad-key');
 
-    expect(controller.state.settings?.perceptionEnabled, isTrue);
-    // Only the initial construction-time load called fetchSettings — the
-    // flag toggle is a single-field PUT with an optimistic local update,
-    // never a full settings round-trip.
-    verify(() => repository.fetchSettings()).called(1);
-  });
-
-  test('test() parses a "not ready" result without treating it as a failure', () async {
-    final controller = WardrobeAiSettingsController(repository);
-    await Future<void>.delayed(Duration.zero);
-    when(() => repository.testSettings(any())).thenAnswer(
-      (_) async => const WardrobeAiConnectionTestResult(
-        status: 'error',
-        errorCode: 'invalid_api_key',
-        persisted: false,
-      ),
-    );
-
-    await controller.test(draftApiKey: 'bad-key');
-
-    expect(controller.state.testStatus, WardrobeMutationStatus.success);
-    expect(controller.state.testResult?.status, 'error');
-    // persisted: false -> no reload of settings.
-    verify(() => repository.fetchSettings()).called(1);
-  });
+      expect(controller.state.testStatus, WardrobeMutationStatus.success);
+      expect(controller.state.testResult?.status, 'error');
+      // persisted: false -> no reload of settings.
+      verify(() => repository.fetchSettings()).called(1);
+    },
+  );
 
   test('a persisted test() result reloads settings', () async {
     final controller = WardrobeAiSettingsController(repository);
     await Future<void>.delayed(Duration.zero);
     when(() => repository.testSettings(any())).thenAnswer(
-      (_) async =>
-          const WardrobeAiConnectionTestResult(status: 'ready', persisted: true),
+      (_) async => const WardrobeAiConnectionTestResult(
+        status: 'ready',
+        persisted: true,
+      ),
     );
 
     await controller.test();

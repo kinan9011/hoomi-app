@@ -83,7 +83,10 @@ void main() {
     );
     expect(baseUrlField.enabled, isFalse);
     expect(find.widgetWithText(FilledButton, 'Save'), findsNothing);
-    expect(find.widgetWithText(OutlinedButton, 'Test connection'), findsNothing);
+    expect(
+      find.widgetWithText(OutlinedButton, 'Test connection'),
+      findsNothing,
+    );
   });
 
   testWidgets('an owner sees an enabled Save button', (tester) async {
@@ -129,10 +132,7 @@ void main() {
         ),
       );
       expect(keyField.enabled, isFalse);
-      expect(
-        find.textContaining('secure credential storage'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('secure credential storage'), findsOneWidget);
     },
   );
 }

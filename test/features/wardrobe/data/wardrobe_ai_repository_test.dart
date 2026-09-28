@@ -67,65 +67,71 @@ void main() {
   });
 
   group('settings', () {
-    test('fetchSettings decodes credential_storage_available and never a key', () async {
-      adapter.responseData = {
-        'provider': 'codex_chatgpt_web',
-        'base_url': 'https://chatgpt.example',
-        'api_key_configured': true,
-        'model': 'gpt-5-thinking',
-        'request_timeout_seconds': 90,
-        'provider_enabled': true,
-        'generative_enabled': false,
-        'perception_enabled': false,
-        'last_check': {'status': 'ready'},
-        'credential_storage_available': true,
-      };
+    test(
+      'fetchSettings decodes credential_storage_available and never a key',
+      () async {
+        adapter.responseData = {
+          'provider': 'codex_chatgpt_web',
+          'base_url': 'https://chatgpt.example',
+          'api_key_configured': true,
+          'model': 'gpt-5-thinking',
+          'request_timeout_seconds': 90,
+          'provider_enabled': true,
+          'generative_enabled': false,
+          'perception_enabled': false,
+          'last_check': {'status': 'ready'},
+          'credential_storage_available': true,
+        };
 
-      final settings = await repository.fetchSettings();
+        final settings = await repository.fetchSettings();
 
-      expect(adapter.lastRequest?.method, 'GET');
-      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/ai/settings');
-      expect(settings.apiKeyConfigured, isTrue);
-      expect(settings.credentialStorageAvailable, isTrue);
-    });
+        expect(adapter.lastRequest?.method, 'GET');
+        expect(adapter.lastRequest?.path, '/api/v1/wardrobe/ai/settings');
+        expect(settings.apiKeyConfigured, isTrue);
+        expect(settings.credentialStorageAvailable, isTrue);
+      },
+    );
 
-    test('updateSettings PUT sends every field — a full replace, never a patch', () async {
-      adapter.responseData = {
-        'provider': 'codex_chatgpt_web',
-        'base_url': 'https://chatgpt.example',
-        'api_key_configured': true,
-        'model': 'gpt-5-thinking',
-        'request_timeout_seconds': 90,
-        'provider_enabled': true,
-        'generative_enabled': true,
-        'perception_enabled': false,
-        'last_check': {'status': 'never'},
-        'credential_storage_available': true,
-      };
+    test(
+      'updateSettings PUT sends every field — a full replace, never a patch',
+      () async {
+        adapter.responseData = {
+          'provider': 'codex_chatgpt_web',
+          'base_url': 'https://chatgpt.example',
+          'api_key_configured': true,
+          'model': 'gpt-5-thinking',
+          'request_timeout_seconds': 90,
+          'provider_enabled': true,
+          'generative_enabled': true,
+          'perception_enabled': false,
+          'last_check': {'status': 'never'},
+          'credential_storage_available': true,
+        };
 
-      await repository.updateSettings(
-        const WardrobeAiSettingsUpdate(
-          provider: 'codex_chatgpt_web',
-          baseUrl: 'https://chatgpt.example',
-          apiKey: 'sk-secret',
-          model: 'gpt-5-thinking',
-          requestTimeoutSeconds: 90,
-          providerEnabled: true,
-          generativeEnabled: true,
-          perceptionEnabled: false,
-        ),
-      );
+        await repository.updateSettings(
+          const WardrobeAiSettingsUpdate(
+            provider: 'codex_chatgpt_web',
+            baseUrl: 'https://chatgpt.example',
+            apiKey: 'sk-secret',
+            model: 'gpt-5-thinking',
+            requestTimeoutSeconds: 90,
+            providerEnabled: true,
+            generativeEnabled: true,
+            perceptionEnabled: false,
+          ),
+        );
 
-      expect(adapter.lastRequest?.method, 'PUT');
-      final body = adapter.lastRequest?.body as Map<String, dynamic>;
-      expect(body['base_url'], 'https://chatgpt.example');
-      expect(body['api_key'], 'sk-secret');
-      expect(body['model'], 'gpt-5-thinking');
-      expect(body['request_timeout_seconds'], 90);
-      expect(body['provider_enabled'], true);
-      expect(body['generative_enabled'], true);
-      expect(body['perception_enabled'], false);
-    });
+        expect(adapter.lastRequest?.method, 'PUT');
+        final body = adapter.lastRequest?.body as Map<String, dynamic>;
+        expect(body['base_url'], 'https://chatgpt.example');
+        expect(body['api_key'], 'sk-secret');
+        expect(body['model'], 'gpt-5-thinking');
+        expect(body['request_timeout_seconds'], 90);
+        expect(body['provider_enabled'], true);
+        expect(body['generative_enabled'], true);
+        expect(body['perception_enabled'], false);
+      },
+    );
 
     test(
       'testSettings parses the 422 "not ready" body as a normal result, not an error',
@@ -297,17 +303,20 @@ void main() {
   });
 
   group('generative suggestions', () {
-    test('createSuggestion 409 maps to ConflictException (host flag off)', () async {
-      adapter.statusCode = 409;
-      adapter.responseData = {'error': 'generative_disabled'};
+    test(
+      'createSuggestion 409 maps to ConflictException (host flag off)',
+      () async {
+        adapter.statusCode = 409;
+        adapter.responseData = {'error': 'generative_disabled'};
 
-      await expectLater(
-        repository.createSuggestion(
-          const WardrobeSuggestionCreateRequest(kind: 'outfit_idea'),
-        ),
-        throwsA(isA<ConflictException>()),
-      );
-    });
+        await expectLater(
+          repository.createSuggestion(
+            const WardrobeSuggestionCreateRequest(kind: 'outfit_idea'),
+          ),
+          throwsA(isA<ConflictException>()),
+        );
+      },
+    );
 
     test(
       'createSuggestion 422 maps to ValidationException (duplicate kind+seed)',

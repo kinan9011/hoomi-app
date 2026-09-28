@@ -160,7 +160,11 @@ class WardrobeAiRepository {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         WardrobeApiPaths.perceptionProposals,
-        queryParameters: {'item_id': ?itemId, 'status': ?status, 'limit': ?limit},
+        queryParameters: {
+          'item_id': ?itemId,
+          'status': ?status,
+          'limit': ?limit,
+        },
         cancelToken: cancelToken,
       ),
     );

@@ -7,20 +7,21 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockWardrobeAiRepository extends Mock implements WardrobeAiRepository {}
 
-WardrobeSuggestion _suggestion({String status = 'pending'}) => WardrobeSuggestion(
-  id: 's1',
-  groupId: 'g1',
-  kind: 'outfit_idea',
-  payload: const {},
-  reasoning: 'because',
-  applyKind: 'create_look',
-  status: status,
-  provider: 'codex',
-  modelVersion: 'v1',
-  manifestVersion: 'v1',
-  correlationId: 'c1',
-  createdAt: DateTime.utc(2026, 9, 28),
-);
+WardrobeSuggestion _suggestion({String status = 'pending'}) =>
+    WardrobeSuggestion(
+      id: 's1',
+      groupId: 'g1',
+      kind: 'outfit_idea',
+      payload: const {},
+      reasoning: 'because',
+      applyKind: 'create_look',
+      status: status,
+      provider: 'codex',
+      modelVersion: 'v1',
+      manifestVersion: 'v1',
+      correlationId: 'c1',
+      createdAt: DateTime.utc(2026, 9, 28),
+    );
 
 WardrobePerceptionProposal _proposal({String status = 'pending'}) =>
     WardrobePerceptionProposal(
@@ -74,24 +75,27 @@ void main() {
     expect(controller.state.proposals, hasLength(1));
   });
 
-  test(
-    'accepting a suggestion updates its status locally without re-fetching '
-    'the whole list — an explicit accept, nothing implicit',
-    () async {
-      final controller = WardrobeAiInboxController(repository);
-      await Future<void>.delayed(Duration.zero);
-      when(
-        () => repository.acceptSuggestion('s1', cancelToken: any(named: 'cancelToken')),
-      ).thenAnswer((_) async {});
+  test('accepting a suggestion updates its status locally without re-fetching '
+      'the whole list — an explicit accept, nothing implicit', () async {
+    final controller = WardrobeAiInboxController(repository);
+    await Future<void>.delayed(Duration.zero);
+    when(
+      () => repository.acceptSuggestion(
+        's1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async {});
 
-      await controller.acceptSuggestion('s1');
+    await controller.acceptSuggestion('s1');
 
-      expect(controller.state.suggestions.single.status, 'accepted');
-      verify(
-        () => repository.acceptSuggestion('s1', cancelToken: any(named: 'cancelToken')),
-      ).called(1);
-    },
-  );
+    expect(controller.state.suggestions.single.status, 'accepted');
+    verify(
+      () => repository.acceptSuggestion(
+        's1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
+  });
 
   test('rejecting a proposal, then undo, round-trips its status', () async {
     final controller = WardrobeAiInboxController(repository);
@@ -116,18 +120,21 @@ void main() {
     expect(controller.state.proposals.single.status, 'pending');
   });
 
-  test('createSuggestion surfaces a 409 as createError, without adding a row', () async {
-    final controller = WardrobeAiInboxController(repository);
-    await Future<void>.delayed(Duration.zero);
-    when(() => repository.createSuggestion(any())).thenThrow(
-      const ConflictException(message: 'generative_disabled'),
-    );
+  test(
+    'createSuggestion surfaces a 409 as createError, without adding a row',
+    () async {
+      final controller = WardrobeAiInboxController(repository);
+      await Future<void>.delayed(Duration.zero);
+      when(
+        () => repository.createSuggestion(any()),
+      ).thenThrow(const ConflictException(message: 'generative_disabled'));
 
-    final ok = await controller.createSuggestion(kind: 'outfit_idea');
+      final ok = await controller.createSuggestion(kind: 'outfit_idea');
 
-    expect(ok, isFalse);
-    expect(controller.state.createError, isA<ConflictException>());
-  });
+      expect(ok, isFalse);
+      expect(controller.state.createError, isA<ConflictException>());
+    },
+  );
 
   test('a successful createSuggestion reloads the list', () async {
     final controller = WardrobeAiInboxController(repository);
