@@ -7,6 +7,7 @@ import 'package:hoomi_app/features/items/data/item_detail_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/items/ui/item_detail_screen.dart';
+import 'package:hoomi_app/features/items/ui/widgets/item_detail_sections.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 class _FakeItemsRepository extends ItemsRepository {
@@ -75,6 +76,13 @@ void main() {
           itemDetailControllerProvider(
             state.itemId,
           ).overrideWith((ref) => controller),
+          // The "sub-items" section reads the real itemsRepositoryProvider
+          // directly and issues a live Dio GET on build; under flutter_test's
+          // fake-async zone that request never resolves, leaving a pending
+          // Timer at teardown. None of this file's tests exercise sub-items.
+          itemSubItemsProvider.overrideWith(
+            (ref, itemId) async => const <ItemSummary>[],
+          ),
         ],
         child: MaterialApp(
           theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
