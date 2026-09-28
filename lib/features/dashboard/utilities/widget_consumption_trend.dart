@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/hoomi_card.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../utilities/data/utilities_repository.dart';
 import '../../utilities/models/utilities_models.dart';
@@ -19,11 +21,12 @@ class WidgetConsumptionTrend extends ConsumerWidget {
     return _TrendCard(
       title: l10n.utilitiesWidgetTrendTitle,
       child: async.when(
-        loading: () => const SizedBox(
-          height: 120,
-          child: Center(child: CircularProgressIndicator()),
+        loading: () => const SizedBox(height: 120, child: LoadingView()),
+        error: (error, _) => ErrorView(
+          message: l10n.utilitiesErrorState,
+          onRetry: () => ref.invalidate(_consumptionTrendProvider),
+          retryLabel: l10n.retry,
         ),
-        error: (error, _) => Text(l10n.utilitiesErrorState),
         data: (rows) => rows.isEmpty
             ? Text(l10n.utilitiesEmptyHeading)
             : Column(

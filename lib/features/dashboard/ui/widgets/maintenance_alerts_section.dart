@@ -6,6 +6,7 @@ import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/section_header.dart';
@@ -50,7 +51,7 @@ class MaintenanceAlertsSection extends StatelessWidget {
           else
             const Padding(
               padding: EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-              child: Center(child: CircularProgressIndicator.adaptive()),
+              child: LoadingView(),
             ),
           if (section.isFailure && section.hasData) ...[
             const SizedBox(height: HoomiSpacing.md),

@@ -68,7 +68,7 @@ class DashboardScreen extends ConsumerWidget {
 
     // Show spinner while collection membership is being checked
     if (collectionState.groupInfo is AsyncLoading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const Scaffold(body: LoadingView());
     }
 
     // When fetch fails (e.g. user has no group / 404), show NoCollectionsScreen
