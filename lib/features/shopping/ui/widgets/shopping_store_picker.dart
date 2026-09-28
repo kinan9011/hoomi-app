@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/shopping_stores_controller.dart';
 import 'shopping_store_card.dart';
@@ -25,13 +27,7 @@ class ShoppingStorePicker extends ConsumerWidget {
         state.status == ShoppingStoresStatus.loading;
 
     if (isLoading && state.stores.isEmpty) {
-      return Center(
-        child: Semantics(
-          excludeSemantics: true,
-          label: l10n.shoppingLoadingStores,
-          child: const CircularProgressIndicator(),
-        ),
-      );
+      return LoadingView(semanticsLabel: l10n.shoppingLoadingStores);
     }
 
     if (state.stores.isEmpty) {
@@ -41,39 +37,10 @@ class ShoppingStorePicker extends ConsumerWidget {
         slivers: [
           SliverFillRemaining(
             hasScrollBody: false,
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.xl),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 480),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.storefront_outlined,
-                        size: 56,
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      const SizedBox(height: HoomiSpacing.lg),
-                      Text(
-                        l10n.shoppingTripChooseStoreTitle,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      Text(
-                        l10n.shoppingTripNoStores,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            child: EmptyStateView(
+              icon: Icons.storefront_outlined,
+              title: l10n.shoppingTripChooseStoreTitle,
+              subtitle: l10n.shoppingTripNoStores,
             ),
           ),
         ],

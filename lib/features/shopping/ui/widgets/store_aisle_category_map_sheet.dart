@@ -11,7 +11,10 @@ import '../../../food/models/food_models.dart';
 import '../../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../../data/shopping_stores_controller.dart';
 import '../../models/shopping_models.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/fold_aware_pane.dart';
+import '../../../../core/widgets/loading_view.dart';
 
 class StoreAisleCategoryMapSheet extends ConsumerStatefulWidget {
   const StoreAisleCategoryMapSheet({super.key, required this.store});
@@ -295,62 +298,28 @@ class _StoreAisleCategoryMapSheetState
     final l10n = AppLocalizations.of(context)!;
 
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
 
     if (_loadFailed) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.error_outline, size: 40, color: colors.danger),
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(
-                l10n.shoppingAisleMappingLoadFailed,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium,
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              FilledButton.tonalIcon(
-                onPressed: _loadCategories,
-                icon: const Icon(Icons.refresh),
-                label: Text(l10n.shoppingRetry),
-              ),
-            ],
-          ),
-        ),
+      return ErrorView(
+        message: l10n.shoppingAisleMappingLoadFailed,
+        onRetry: _loadCategories,
+        retryLabel: l10n.shoppingRetry,
       );
     }
 
     if (widget.store.aisles.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Text(
-            l10n.shoppingNoAislesToMap,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors.inkMuted,
-            ),
-          ),
-        ),
+      return EmptyStateView(
+        icon: Icons.location_on_outlined,
+        title: l10n.shoppingNoAislesToMap,
       );
     }
 
     if (_categories.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Text(
-            l10n.shoppingAisleCategoryMapEmpty,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors.inkMuted,
-            ),
-          ),
-        ),
+      return EmptyStateView(
+        icon: Icons.category_outlined,
+        title: l10n.shoppingAisleCategoryMapEmpty,
       );
     }
 

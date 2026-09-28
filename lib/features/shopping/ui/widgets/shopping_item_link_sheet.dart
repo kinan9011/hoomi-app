@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../food/data/food_repository.dart';
 import '../../../food/models/food_models.dart';
@@ -214,53 +217,27 @@ class _ShoppingItemLinkSheetState extends ConsumerState<ShoppingItemLinkSheet> {
 
   Widget _buildResults(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
 
     if (_loading && !_searched) {
-      return const Center(
-        key: ValueKey('loading'),
-        child: CircularProgressIndicator(),
-      );
+      return const LoadingView(key: ValueKey('loading'));
     }
 
     if (_failed) {
-      return Center(
+      return ErrorView(
         key: const ValueKey('error'),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.cloud_off_outlined,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.shoppingItemLinkSearchFailure,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            OutlinedButton.icon(
-              onPressed: () => _doSearch(_searchController.text.trim()),
-              icon: const Icon(Icons.refresh),
-              label: Text(l10n.shoppingRetry),
-            ),
-          ],
-        ),
+        message: l10n.shoppingItemLinkSearchFailure,
+        onRetry: () => _doSearch(_searchController.text.trim()),
+        retryLabel: l10n.shoppingRetry,
       );
     }
 
     if (_searched && _results.isEmpty) {
-      return Center(
+      return EmptyStateView(
         key: const ValueKey('empty'),
-        child: Text(
-          _isFood
-              ? l10n.shoppingNoFoodItemsFound
-              : l10n.shoppingNoSuppliesItemsFound,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.bodyLarge?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
+        icon: _isFood ? Icons.no_food_outlined : Icons.inventory_2_outlined,
+        title: _isFood
+            ? l10n.shoppingNoFoodItemsFound
+            : l10n.shoppingNoSuppliesItemsFound,
       );
     }
 
