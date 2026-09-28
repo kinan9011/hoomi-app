@@ -18208,6 +18208,96 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get wardrobeImportTitle => 'Importieren';
+
+  @override
+  String get wardrobeImportSourcePickerHint =>
+      'Wähle, wie Artikeldetails übernommen werden sollen.';
+
+  @override
+  String get wardrobeImportSourcePaste => 'Text einfügen';
+
+  @override
+  String get wardrobeImportSourceBarcode => 'Barcode';
+
+  @override
+  String get wardrobeImportSourceUrl => 'Produktlink';
+
+  @override
+  String get wardrobeImportPasteLabel => 'Text';
+
+  @override
+  String get wardrobeImportPasteHint =>
+      'Füge eine Angebotsbeschreibung oder einen beliebigen Text zu diesem Artikel ein';
+
+  @override
+  String get wardrobeImportUrlLabel => 'Produkt-URL';
+
+  @override
+  String get wardrobeImportUrlHint => 'https://…';
+
+  @override
+  String get wardrobeImportBarcodeLabel => 'Barcode / EAN';
+
+  @override
+  String get wardrobeImportScanBarcode => 'Barcode scannen';
+
+  @override
+  String get wardrobeImportChangeSource => 'Quelle ändern';
+
+  @override
+  String get wardrobeImportStageAction => 'Weiter';
+
+  @override
+  String get wardrobeImportApplyAction => 'Artikel hinzufügen';
+
+  @override
+  String get wardrobeImportDiscardAction => 'Verwerfen';
+
+  @override
+  String get wardrobeImportTryAgain => 'Erneut versuchen';
+
+  @override
+  String get wardrobeImportNoSourcesAvailable =>
+      'Derzeit sind keine Importquellen verfügbar.';
+
+  @override
+  String get wardrobeImportNothingStaged =>
+      'Es wurden keine verwendbaren Felder gefunden.';
+
+  @override
+  String get wardrobeImportStageError =>
+      'Das konnte nicht verarbeitet werden — bitte prüfen und erneut versuchen.';
+
+  @override
+  String get wardrobeImportApplyError =>
+      'Der Artikel konnte nicht hinzugefügt werden. Bitte erneut versuchen.';
+
+  @override
+  String get wardrobeImportUrlSparseWarning =>
+      'Auf dieser Seite wurden nur wenige Felder gefunden — bitte sorgfältig prüfen.';
+
+  @override
+  String get wardrobeImportUrlOutcomeBlocked =>
+      'Diese Seite hat die Anfrage blockiert. Füge die Details stattdessen per Text ein.';
+
+  @override
+  String get wardrobeImportUrlOutcomeUnreachable =>
+      'Diese Seite war nicht erreichbar. Prüfe den Link und versuche es erneut.';
+
+  @override
+  String get wardrobeImportUrlOutcomeNotHtml =>
+      'Dieser Link führt nicht zu einer Webseite.';
+
+  @override
+  String get wardrobeImportUrlOutcomeTooLarge =>
+      'Diese Seite ist zu groß, um sie zu lesen.';
+
+  @override
+  String get wardrobeImportUrlOutcomeRejectedTarget =>
+      'Dieser Link ist nicht zulässig.';
+
+  @override
   String get wardrobeStatsRebuildAction => 'Statistiken neu berechnen';
 
   @override

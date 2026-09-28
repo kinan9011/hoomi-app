@@ -18003,6 +18003,94 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get wardrobeImportTitle => 'Import';
+
+  @override
+  String get wardrobeImportSourcePickerHint =>
+      'Choose how to bring in item details.';
+
+  @override
+  String get wardrobeImportSourcePaste => 'Paste text';
+
+  @override
+  String get wardrobeImportSourceBarcode => 'Barcode';
+
+  @override
+  String get wardrobeImportSourceUrl => 'Product link';
+
+  @override
+  String get wardrobeImportPasteLabel => 'Text';
+
+  @override
+  String get wardrobeImportPasteHint =>
+      'Paste a listing description or any text mentioning this item';
+
+  @override
+  String get wardrobeImportUrlLabel => 'Product URL';
+
+  @override
+  String get wardrobeImportUrlHint => 'https://…';
+
+  @override
+  String get wardrobeImportBarcodeLabel => 'Barcode / EAN';
+
+  @override
+  String get wardrobeImportScanBarcode => 'Scan barcode';
+
+  @override
+  String get wardrobeImportChangeSource => 'Change source';
+
+  @override
+  String get wardrobeImportStageAction => 'Continue';
+
+  @override
+  String get wardrobeImportApplyAction => 'Add item';
+
+  @override
+  String get wardrobeImportDiscardAction => 'Discard';
+
+  @override
+  String get wardrobeImportTryAgain => 'Try again';
+
+  @override
+  String get wardrobeImportNoSourcesAvailable =>
+      'No import sources are available right now.';
+
+  @override
+  String get wardrobeImportNothingStaged => 'No usable fields were found.';
+
+  @override
+  String get wardrobeImportStageError =>
+      'Couldn\'t process that — check it and try again.';
+
+  @override
+  String get wardrobeImportApplyError => 'Couldn\'t add the item. Try again.';
+
+  @override
+  String get wardrobeImportUrlSparseWarning =>
+      'Only a few fields were found on this page — check them carefully.';
+
+  @override
+  String get wardrobeImportUrlOutcomeBlocked =>
+      'This site blocked the request. Try pasting the details instead.';
+
+  @override
+  String get wardrobeImportUrlOutcomeUnreachable =>
+      'Couldn\'t reach that page. Check the link and try again.';
+
+  @override
+  String get wardrobeImportUrlOutcomeNotHtml =>
+      'That link doesn\'t point to a web page.';
+
+  @override
+  String get wardrobeImportUrlOutcomeTooLarge =>
+      'That page is too large to read.';
+
+  @override
+  String get wardrobeImportUrlOutcomeRejectedTarget =>
+      'That link isn\'t allowed.';
+
+  @override
   String get wardrobeStatsRebuildAction => 'Rebuild stats';
 
   @override

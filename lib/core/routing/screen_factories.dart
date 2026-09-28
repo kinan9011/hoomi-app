@@ -144,6 +144,7 @@ import '../../features/wardrobe/ui/looks/wardrobe_look_detail_screen.dart';
 import '../../features/wardrobe/ui/looks/wardrobe_look_form_screen.dart';
 import '../../features/wardrobe/ui/looks/wardrobe_looks_screen.dart';
 import '../../features/wardrobe/ui/reports/wardrobe_reports_screen.dart';
+import '../../features/wardrobe/ui/transfer/wardrobe_import_screen.dart';
 import '../../features/wardrobe/ui/trips/wardrobe_trip_detail_screen.dart';
 import '../../features/wardrobe/ui/trips/wardrobe_trip_form_screen.dart';
 import '../../features/wardrobe/ui/trips/wardrobe_trips_screen.dart';
@@ -465,10 +466,13 @@ final Map<String, ScreenFactory> screenFactories = {
   'wardrobeItemNew': (c, s) => const WardrobeItemFormScreen(),
   'wardrobeItemDetail': (c, s) =>
       WardrobeItemDetailScreen(itemId: s.pathParameters['id']!),
-  'wardrobeItemEdit': (c, s) =>
-      WardrobeItemFormScreen(itemId: s.pathParameters['id']!),
+  'wardrobeItemEdit': (c, s) => WardrobeItemFormScreen(
+    itemId: s.pathParameters['id']!,
+    prefill: s.extra as Map<String, String>?,
+  ),
   'wardrobeToday': (c, s) => const WardrobeTodayScreen(),
   'wardrobeCareSearch': (c, s) => const WardrobeCareSearchScreen(),
+  'wardrobeImport': (c, s) => const WardrobeImportScreen(),
   'wardrobeLooks': (c, s) => const WardrobeLooksScreen(),
   'wardrobeLookDetail': (c, s) =>
       WardrobeLookDetailScreen(lookId: s.pathParameters['id']!),

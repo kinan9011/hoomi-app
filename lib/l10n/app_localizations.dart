@@ -32332,6 +32332,162 @@ abstract class AppLocalizations {
   /// **'{amount} per wear'**
   String wardrobeReportsCostPerWearValue(String amount);
 
+  /// No description provided for @wardrobeImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get wardrobeImportTitle;
+
+  /// No description provided for @wardrobeImportSourcePickerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to bring in item details.'**
+  String get wardrobeImportSourcePickerHint;
+
+  /// No description provided for @wardrobeImportSourcePaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste text'**
+  String get wardrobeImportSourcePaste;
+
+  /// No description provided for @wardrobeImportSourceBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get wardrobeImportSourceBarcode;
+
+  /// No description provided for @wardrobeImportSourceUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Product link'**
+  String get wardrobeImportSourceUrl;
+
+  /// No description provided for @wardrobeImportPasteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get wardrobeImportPasteLabel;
+
+  /// No description provided for @wardrobeImportPasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a listing description or any text mentioning this item'**
+  String get wardrobeImportPasteHint;
+
+  /// No description provided for @wardrobeImportUrlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Product URL'**
+  String get wardrobeImportUrlLabel;
+
+  /// No description provided for @wardrobeImportUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'https://…'**
+  String get wardrobeImportUrlHint;
+
+  /// No description provided for @wardrobeImportBarcodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode / EAN'**
+  String get wardrobeImportBarcodeLabel;
+
+  /// No description provided for @wardrobeImportScanBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get wardrobeImportScanBarcode;
+
+  /// No description provided for @wardrobeImportChangeSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Change source'**
+  String get wardrobeImportChangeSource;
+
+  /// No description provided for @wardrobeImportStageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get wardrobeImportStageAction;
+
+  /// No description provided for @wardrobeImportApplyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get wardrobeImportApplyAction;
+
+  /// No description provided for @wardrobeImportDiscardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get wardrobeImportDiscardAction;
+
+  /// No description provided for @wardrobeImportTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get wardrobeImportTryAgain;
+
+  /// No description provided for @wardrobeImportNoSourcesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No import sources are available right now.'**
+  String get wardrobeImportNoSourcesAvailable;
+
+  /// No description provided for @wardrobeImportNothingStaged.
+  ///
+  /// In en, this message translates to:
+  /// **'No usable fields were found.'**
+  String get wardrobeImportNothingStaged;
+
+  /// No description provided for @wardrobeImportStageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t process that — check it and try again.'**
+  String get wardrobeImportStageError;
+
+  /// No description provided for @wardrobeImportApplyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the item. Try again.'**
+  String get wardrobeImportApplyError;
+
+  /// No description provided for @wardrobeImportUrlSparseWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a few fields were found on this page — check them carefully.'**
+  String get wardrobeImportUrlSparseWarning;
+
+  /// No description provided for @wardrobeImportUrlOutcomeBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This site blocked the request. Try pasting the details instead.'**
+  String get wardrobeImportUrlOutcomeBlocked;
+
+  /// No description provided for @wardrobeImportUrlOutcomeUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach that page. Check the link and try again.'**
+  String get wardrobeImportUrlOutcomeUnreachable;
+
+  /// No description provided for @wardrobeImportUrlOutcomeNotHtml.
+  ///
+  /// In en, this message translates to:
+  /// **'That link doesn\'t point to a web page.'**
+  String get wardrobeImportUrlOutcomeNotHtml;
+
+  /// No description provided for @wardrobeImportUrlOutcomeTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That page is too large to read.'**
+  String get wardrobeImportUrlOutcomeTooLarge;
+
+  /// No description provided for @wardrobeImportUrlOutcomeRejectedTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'That link isn\'t allowed.'**
+  String get wardrobeImportUrlOutcomeRejectedTarget;
+
   /// No description provided for @wardrobeStatsRebuildAction.
   ///
   /// In en, this message translates to:

@@ -39,7 +39,13 @@ import 'items/widgets/wardrobe_unknown_locations_sheet.dart';
 
 enum _WardrobeViewMode { list, grid }
 
-enum _WardrobeMenuAction { savedViews, careSearch, dedupSettings, rebuildStats }
+enum _WardrobeMenuAction {
+  savedViews,
+  careSearch,
+  import,
+  dedupSettings,
+  rebuildStats,
+}
 
 class WardrobeHomeScreen extends ConsumerStatefulWidget {
   const WardrobeHomeScreen({super.key});
@@ -275,6 +281,8 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
         );
       case _WardrobeMenuAction.careSearch:
         context.push(Routes.wardrobeCareSearch_);
+      case _WardrobeMenuAction.import:
+        context.push(Routes.wardrobeImport_);
       case _WardrobeMenuAction.dedupSettings:
         showModalBottomSheet<void>(
           context: context,
@@ -359,6 +367,11 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
                         value: _WardrobeMenuAction.careSearch,
                         child: Text(l10n.wardrobeCareSearchTitle),
                       ),
+                      if (capabilities.canManageItems)
+                        PopupMenuItem(
+                          value: _WardrobeMenuAction.import,
+                          child: Text(l10n.wardrobeImportTitle),
+                        ),
                       if (capabilities.canManageItems)
                         PopupMenuItem(
                           value: _WardrobeMenuAction.dedupSettings,

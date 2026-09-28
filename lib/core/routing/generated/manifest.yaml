@@ -1574,6 +1574,14 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: wardrobeImport
+    path: /wardrobe/import
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeImportScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
 
   - id: wardrobeLooks
     path: /wardrobe/looks

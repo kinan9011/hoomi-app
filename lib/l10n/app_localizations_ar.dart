@@ -18067,6 +18067,95 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get wardrobeImportTitle => 'استيراد';
+
+  @override
+  String get wardrobeImportSourcePickerHint =>
+      'اختر طريقة إحضار تفاصيل القطعة.';
+
+  @override
+  String get wardrobeImportSourcePaste => 'لصق نص';
+
+  @override
+  String get wardrobeImportSourceBarcode => 'باركود';
+
+  @override
+  String get wardrobeImportSourceUrl => 'رابط المنتج';
+
+  @override
+  String get wardrobeImportPasteLabel => 'نص';
+
+  @override
+  String get wardrobeImportPasteHint =>
+      'الصق وصف الإعلان أو أي نص يذكر هذه القطعة';
+
+  @override
+  String get wardrobeImportUrlLabel => 'رابط المنتج';
+
+  @override
+  String get wardrobeImportUrlHint => 'https://…';
+
+  @override
+  String get wardrobeImportBarcodeLabel => 'باركود / EAN';
+
+  @override
+  String get wardrobeImportScanBarcode => 'مسح الباركود';
+
+  @override
+  String get wardrobeImportChangeSource => 'تغيير المصدر';
+
+  @override
+  String get wardrobeImportStageAction => 'متابعة';
+
+  @override
+  String get wardrobeImportApplyAction => 'إضافة القطعة';
+
+  @override
+  String get wardrobeImportDiscardAction => 'تجاهل';
+
+  @override
+  String get wardrobeImportTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get wardrobeImportNoSourcesAvailable =>
+      'لا توجد مصادر استيراد متاحة حاليًا.';
+
+  @override
+  String get wardrobeImportNothingStaged =>
+      'لم يتم العثور على حقول قابلة للاستخدام.';
+
+  @override
+  String get wardrobeImportStageError =>
+      'تعذّرت معالجة ذلك — تحقق منه وحاول مرة أخرى.';
+
+  @override
+  String get wardrobeImportApplyError => 'تعذّرت إضافة القطعة. حاول مرة أخرى.';
+
+  @override
+  String get wardrobeImportUrlSparseWarning =>
+      'تم العثور على حقول قليلة فقط في هذه الصفحة — تحقق منها بعناية.';
+
+  @override
+  String get wardrobeImportUrlOutcomeBlocked =>
+      'حظر هذا الموقع الطلب. جرّب لصق التفاصيل بدلاً من ذلك.';
+
+  @override
+  String get wardrobeImportUrlOutcomeUnreachable =>
+      'تعذّر الوصول إلى هذه الصفحة. تحقق من الرابط وحاول مرة أخرى.';
+
+  @override
+  String get wardrobeImportUrlOutcomeNotHtml =>
+      'هذا الرابط لا يشير إلى صفحة ويب.';
+
+  @override
+  String get wardrobeImportUrlOutcomeTooLarge =>
+      'هذه الصفحة كبيرة جدًا ليتم قراءتها.';
+
+  @override
+  String get wardrobeImportUrlOutcomeRejectedTarget =>
+      'هذا الرابط غير مسموح به.';
+
+  @override
   String get wardrobeStatsRebuildAction => 'إعادة بناء الإحصاءات';
 
   @override

@@ -561,4 +561,35 @@ void main() {
     expect(rebuildCalled, isTrue);
     expect(find.text('Rebuilt stats for 1 item'), findsOneWidget);
   });
+
+  // ─── Import (Wave 6) ────────────────────────────────────────────────────
+
+  testWidgets('an owner sees the import menu item', (tester) async {
+    await pumpHome(tester, itemsState: loadedItemsState());
+
+    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Import'), findsOneWidget);
+  });
+
+  testWidgets('a member has no import menu item', (tester) async {
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState(),
+      capabilities: const WardrobeCapabilities(
+        canRead: true,
+        canManageItems: false,
+        canManageLifecycle: false,
+        canManagePlanning: false,
+        canManageSharing: false,
+        canManageAI: false,
+      ),
+    );
+
+    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Import'), findsNothing);
+  });
 }
