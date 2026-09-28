@@ -197,6 +197,14 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: pantryLocations
+    path: /pantry/food/locations
+    module: pantry
+    parent: pantryFood
+    screen: FoodByLocationScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
   - id: pantryFoodDetail
     path: /pantry/food/:id
     module: pantry
@@ -204,14 +212,6 @@ routes:
     screen: FoodItemDetailScreen
     params:
       id: uuid
-    show_in_drawer: false
-    show_drawer: false
-    show_back_button: true
-  - id: pantryLocations
-    path: /pantry/food/locations
-    module: pantry
-    parent: pantryFood
-    screen: FoodByLocationScreen
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
