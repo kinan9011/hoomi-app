@@ -221,13 +221,41 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       eventLoader: _eventLoader,
       calendarBuilders: CalendarBuilders<CalendarEvent>(
         markerBuilder: _markerBuilder,
+        // table_calendar's default header title is a GestureDetector sized
+        // to the text (~24dp tall) but still exposed as a tap/long-press
+        // semantics node — under the 48dp minimum touch target. Format
+        // cycling is disabled here (formatButtonVisible: false,
+        // onFormatChanged: null) so the header tap/long-press has no effect
+        // anyway; replace it with a plain, min-height label.
+        headerTitleBuilder: (context, day) => ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Align(
+            alignment: Alignment.center,
+            child: Text(
+              DateFormat.yMMMM(Localizations.localeOf(context).toString())
+                  .format(day),
+              style: textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
       ),
       headerStyle: HeaderStyle(
         formatButtonVisible: false,
         titleCentered: true,
         titleTextStyle: textTheme.titleMedium!,
-        leftChevronIcon: Icon(Icons.chevron_left, color: colors.onSurface),
-        rightChevronIcon: Icon(Icons.chevron_right, color: colors.onSurface),
+        // table_calendar's CustomIconButton is a bare InkWell with no
+        // semantic label of its own — wrap with the framework's own
+        // previous/next-month tooltip strings (already localized) so the
+        // chevrons pass labeledTapTargetGuideline.
+        leftChevronIcon: Tooltip(
+          message: MaterialLocalizations.of(context).previousMonthTooltip,
+          child: Icon(Icons.chevron_left, color: colors.onSurface),
+        ),
+        rightChevronIcon: Tooltip(
+          message: MaterialLocalizations.of(context).nextMonthTooltip,
+          child: Icon(Icons.chevron_right, color: colors.onSurface),
+        ),
         decoration: BoxDecoration(color: colors.surfaceVariant),
       ),
       calendarStyle: CalendarStyle(
