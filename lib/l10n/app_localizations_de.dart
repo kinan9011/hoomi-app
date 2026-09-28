@@ -18208,6 +18208,59 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get wardrobeStyleProfileHeading => 'Stilprofil';
+
+  @override
+  String get wardrobeStyleProfileRecomputeAction => 'Neu berechnen';
+
+  @override
+  String get wardrobeStyleProfileLoadError =>
+      'Stilprofil konnte nicht geladen werden';
+
+  @override
+  String get wardrobeStyleProfileEmpty =>
+      'Noch kein Stilprofil – tippe auf „Neu berechnen“, um eines aus deinen Artikeln zu erstellen.';
+
+  @override
+  String wardrobeStyleProfileTotalItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel',
+      one: '1 Artikel',
+    );
+    return '$_temp0 erfasst';
+  }
+
+  @override
+  String get wardrobeStyleProfileTopCategoriesLabel => 'Top-Kategorien';
+
+  @override
+  String get wardrobeStyleProfileTopColorsLabel => 'Top-Farben';
+
+  @override
+  String wardrobeStyleProfileUnused30dLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel seit 30 Tagen ungetragen',
+      one: '1 Artikel seit 30 Tagen ungetragen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeStyleProfileUnused90dLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel seit 90 Tagen ungetragen',
+      one: '1 Artikel seit 90 Tagen ungetragen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get wardrobeTripsAction => 'Reisen';
 
   @override

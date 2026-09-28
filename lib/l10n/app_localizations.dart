@@ -32332,6 +32332,60 @@ abstract class AppLocalizations {
   /// **'{amount} per wear'**
   String wardrobeReportsCostPerWearValue(String amount);
 
+  /// No description provided for @wardrobeStyleProfileHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Style profile'**
+  String get wardrobeStyleProfileHeading;
+
+  /// No description provided for @wardrobeStyleProfileRecomputeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Recompute'**
+  String get wardrobeStyleProfileRecomputeAction;
+
+  /// No description provided for @wardrobeStyleProfileLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your style profile'**
+  String get wardrobeStyleProfileLoadError;
+
+  /// No description provided for @wardrobeStyleProfileEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No style profile yet — tap Recompute to build one from your items.'**
+  String get wardrobeStyleProfileEmpty;
+
+  /// No description provided for @wardrobeStyleProfileTotalItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item} other {{count} items}} tracked'**
+  String wardrobeStyleProfileTotalItems(int count);
+
+  /// No description provided for @wardrobeStyleProfileTopCategoriesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Top categories'**
+  String get wardrobeStyleProfileTopCategoriesLabel;
+
+  /// No description provided for @wardrobeStyleProfileTopColorsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Top colors'**
+  String get wardrobeStyleProfileTopColorsLabel;
+
+  /// No description provided for @wardrobeStyleProfileUnused30dLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item unworn in 30 days} other {{count} items unworn in 30 days}}'**
+  String wardrobeStyleProfileUnused30dLabel(int count);
+
+  /// No description provided for @wardrobeStyleProfileUnused90dLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item unworn in 90 days} other {{count} items unworn in 90 days}}'**
+  String wardrobeStyleProfileUnused90dLabel(int count);
+
   /// No description provided for @wardrobeTripsAction.
   ///
   /// In en, this message translates to:

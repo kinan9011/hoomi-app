@@ -4710,6 +4710,15 @@
       "amount": { "type": "String" }
     }
   },
+  "wardrobeStyleProfileHeading": "Stilprofil",
+  "wardrobeStyleProfileRecomputeAction": "Neu berechnen",
+  "wardrobeStyleProfileLoadError": "Stilprofil konnte nicht geladen werden",
+  "wardrobeStyleProfileEmpty": "Noch kein Stilprofil – tippe auf „Neu berechnen“, um eines aus deinen Artikeln zu erstellen.",
+  "wardrobeStyleProfileTotalItems": "{count, plural, =1 {1 Artikel} other {{count} Artikel}} erfasst",
+  "wardrobeStyleProfileTopCategoriesLabel": "Top-Kategorien",
+  "wardrobeStyleProfileTopColorsLabel": "Top-Farben",
+  "wardrobeStyleProfileUnused30dLabel": "{count, plural, =1 {1 Artikel seit 30 Tagen ungetragen} other {{count} Artikel seit 30 Tagen ungetragen}}",
+  "wardrobeStyleProfileUnused90dLabel": "{count, plural, =1 {1 Artikel seit 90 Tagen ungetragen} other {{count} Artikel seit 90 Tagen ungetragen}}",
   "wardrobeTripsAction": "Reisen",
   "wardrobeTripsDestinationSubtitle": "Packen und Outfits für anstehende Reisen planen.",
   "wardrobeTripsTitle": "Reisen & Packen",

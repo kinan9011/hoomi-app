@@ -12334,6 +12334,30 @@
       "amount": { "type": "String" }
     }
   },
+  "wardrobeStyleProfileHeading": "Style profile",
+  "wardrobeStyleProfileRecomputeAction": "Recompute",
+  "wardrobeStyleProfileLoadError": "Couldn't load your style profile",
+  "wardrobeStyleProfileEmpty": "No style profile yet — tap Recompute to build one from your items.",
+  "wardrobeStyleProfileTotalItems": "{count, plural, =1 {1 item} other {{count} items}} tracked",
+  "@wardrobeStyleProfileTotalItems": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeStyleProfileTopCategoriesLabel": "Top categories",
+  "wardrobeStyleProfileTopColorsLabel": "Top colors",
+  "wardrobeStyleProfileUnused30dLabel": "{count, plural, =1 {1 item unworn in 30 days} other {{count} items unworn in 30 days}}",
+  "@wardrobeStyleProfileUnused30dLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeStyleProfileUnused90dLabel": "{count, plural, =1 {1 item unworn in 90 days} other {{count} items unworn in 90 days}}",
+  "@wardrobeStyleProfileUnused90dLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "wardrobeTripsAction": "Trips",
   "wardrobeTripsDestinationSubtitle": "Pack and plan outfits for upcoming trips.",
   "wardrobeTripsTitle": "Trips & Packing",

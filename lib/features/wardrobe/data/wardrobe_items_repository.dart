@@ -497,6 +497,36 @@ class WardrobeItemsRepository {
     return WardrobeRebuildStatsResponse.fromJson(response.data ?? const {});
   }
 
+  // ─── Style profile (owner-only) ──────────────────────────────────────────────
+
+  /// GET /style-profile — a deterministic aggregation (no LLM). Returns
+  /// `{empty: true}` with no `display` when nothing has been computed yet.
+  Future<WardrobeStyleProfileResponse> fetchStyleProfile({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        WardrobeApiPaths.styleProfile,
+        cancelToken: cancelToken,
+      ),
+    );
+    return WardrobeStyleProfileResponse.fromJson(response.data ?? const {});
+  }
+
+  /// POST /style-profile/recompute — a 30s server-side cooldown returns the
+  /// cached profile with a plain 200, not a 429; no special-casing needed.
+  Future<WardrobeStyleProfileResponse> recomputeStyleProfile({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        WardrobeApiPaths.styleProfileRecompute,
+        cancelToken: cancelToken,
+      ),
+    );
+    return WardrobeStyleProfileResponse.fromJson(response.data ?? const {});
+  }
+
   Future<WardrobeCostPerWearDashboard> fetchCostPerWearDashboard({
     String? sort,
     String? order,

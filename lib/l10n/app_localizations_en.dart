@@ -18003,6 +18003,59 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get wardrobeStyleProfileHeading => 'Style profile';
+
+  @override
+  String get wardrobeStyleProfileRecomputeAction => 'Recompute';
+
+  @override
+  String get wardrobeStyleProfileLoadError =>
+      'Couldn\'t load your style profile';
+
+  @override
+  String get wardrobeStyleProfileEmpty =>
+      'No style profile yet — tap Recompute to build one from your items.';
+
+  @override
+  String wardrobeStyleProfileTotalItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0 tracked';
+  }
+
+  @override
+  String get wardrobeStyleProfileTopCategoriesLabel => 'Top categories';
+
+  @override
+  String get wardrobeStyleProfileTopColorsLabel => 'Top colors';
+
+  @override
+  String wardrobeStyleProfileUnused30dLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items unworn in 30 days',
+      one: '1 item unworn in 30 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeStyleProfileUnused90dLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items unworn in 90 days',
+      one: '1 item unworn in 90 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get wardrobeTripsAction => 'Trips';
 
   @override

@@ -7326,6 +7326,15 @@
       "amount": { "type": "String" }
     }
   },
+  "wardrobeStyleProfileHeading": "ملف النمط",
+  "wardrobeStyleProfileRecomputeAction": "إعادة الحساب",
+  "wardrobeStyleProfileLoadError": "تعذّر تحميل ملف النمط",
+  "wardrobeStyleProfileEmpty": "لا يوجد ملف نمط بعد — اضغط على «إعادة الحساب» لإنشاء واحد من قطعك.",
+  "wardrobeStyleProfileTotalItems": "{count, plural, =1 {قطعة واحدة} other {{count} قطعة}} مُتتبَّعة",
+  "wardrobeStyleProfileTopCategoriesLabel": "أهم الفئات",
+  "wardrobeStyleProfileTopColorsLabel": "أهم الألوان",
+  "wardrobeStyleProfileUnused30dLabel": "{count, plural, =1 {قطعة واحدة لم تُرتدَ منذ 30 يومًا} other {{count} قطعة لم تُرتدَ منذ 30 يومًا}}",
+  "wardrobeStyleProfileUnused90dLabel": "{count, plural, =1 {قطعة واحدة لم تُرتدَ منذ 90 يومًا} other {{count} قطعة لم تُرتدَ منذ 90 يومًا}}",
   "wardrobeTripsAction": "الرحلات",
   "wardrobeTripsDestinationSubtitle": "تجهيز الحقائب وتنسيق الإطلالات للرحلات القادمة.",
   "wardrobeTripsTitle": "الرحلات والحقائب",

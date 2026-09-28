@@ -18067,6 +18067,58 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get wardrobeStyleProfileHeading => 'ملف النمط';
+
+  @override
+  String get wardrobeStyleProfileRecomputeAction => 'إعادة الحساب';
+
+  @override
+  String get wardrobeStyleProfileLoadError => 'تعذّر تحميل ملف النمط';
+
+  @override
+  String get wardrobeStyleProfileEmpty =>
+      'لا يوجد ملف نمط بعد — اضغط على «إعادة الحساب» لإنشاء واحد من قطعك.';
+
+  @override
+  String wardrobeStyleProfileTotalItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قطعة',
+      one: 'قطعة واحدة',
+    );
+    return '$_temp0 مُتتبَّعة';
+  }
+
+  @override
+  String get wardrobeStyleProfileTopCategoriesLabel => 'أهم الفئات';
+
+  @override
+  String get wardrobeStyleProfileTopColorsLabel => 'أهم الألوان';
+
+  @override
+  String wardrobeStyleProfileUnused30dLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قطعة لم تُرتدَ منذ 30 يومًا',
+      one: 'قطعة واحدة لم تُرتدَ منذ 30 يومًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeStyleProfileUnused90dLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قطعة لم تُرتدَ منذ 90 يومًا',
+      one: 'قطعة واحدة لم تُرتدَ منذ 90 يومًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get wardrobeTripsAction => 'الرحلات';
 
   @override

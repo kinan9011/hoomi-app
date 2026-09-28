@@ -824,6 +824,43 @@ void main() {
     });
   });
 
+  group('Style profile (Wave 5)', () {
+    test('fetchStyleProfile hits GET /style-profile', () async {
+      adapter.responseData = {
+        'profile': <String, dynamic>{},
+        'schema_version': '1.0.0',
+        'empty': true,
+      };
+
+      final response = await repository.fetchStyleProfile();
+
+      expect(adapter.lastRequest?.method, 'GET');
+      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/style-profile');
+      expect(response.empty, isTrue);
+    });
+
+    test('recomputeStyleProfile POSTs /style-profile/recompute', () async {
+      adapter.responseData = {
+        'profile': {
+          'counts': {
+            'by_category': {'outerwear': 5},
+          },
+        },
+        'schema_version': '1.0.0',
+        'empty': false,
+      };
+
+      final response = await repository.recomputeStyleProfile();
+
+      expect(adapter.lastRequest?.method, 'POST');
+      expect(
+        adapter.lastRequest?.path,
+        '/api/v1/wardrobe/style-profile/recompute',
+      );
+      expect(response.empty, isFalse);
+    });
+  });
+
   test(
     'a cancellation DioException is rethrown, never mapped to AppException',
     () {
