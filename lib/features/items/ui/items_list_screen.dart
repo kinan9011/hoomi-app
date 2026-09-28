@@ -174,6 +174,7 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
               _searchFocusNode.unfocus();
             }
           },
+          excludeFromSemantics: true,
           child: Scaffold(
             // Smoothly hide FAB when in Selection Mode to avoid UI clutter
             floatingActionButton: AnimatedScale(
