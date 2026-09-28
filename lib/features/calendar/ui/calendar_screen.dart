@@ -344,20 +344,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     // Day empty, but month has events on other days — inline text.
     if (events.isEmpty) {
       return SliverFillRemaining(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.lg,
-          ),
-          child: Center(
-            child: Text(
+        child: EmptyStateView(
+          icon: Icons.event_busy,
+          title:
               'No events on ${DateFormat('MMMM d, y').format(_selectedDay)}',
-              style: textTheme.bodySmall?.copyWith(
-                color: colors.onSurfaceVariant,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ),
         ),
       );
     }

@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/notification_route.dart';
 import '../controllers/notifications_controller.dart';
@@ -150,27 +152,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 300),
             child: state.notifications.when(
-              loading: () => const Center(
-                key: ValueKey('loading'),
-                child: CircularProgressIndicator.adaptive(),
-              ),
+              loading: () => const LoadingView(key: ValueKey('loading')),
               error: (e, stackTrace) {
                 printLog('[NotificationsScreen] Load error: $e\n$stackTrace');
-                return Center(
+                return ErrorView(
                   key: const ValueKey('error'),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(l10n.notifLoadError),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      TextButton(
-                        onPressed: () => ref
-                            .read(notificationsControllerProvider.notifier)
-                            .load(),
-                        child: const Text('Retry'),
-                      ),
-                    ],
-                  ),
+                  message: l10n.notifLoadError,
                 );
               },
               data: (notifications) {
