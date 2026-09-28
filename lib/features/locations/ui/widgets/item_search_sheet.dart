@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../items/data/items_repository.dart';
 import '../../../items/models/item_models.dart';
@@ -106,16 +108,14 @@ class _ItemSearchSheetContentState
           if (_loading)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-              child: Center(child: CircularProgressIndicator()),
+              child: LoadingView(),
             )
           else if (_results.isEmpty && _query.isNotEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-              child: Center(
-                child: Text(
-                  l10n.locationsItemSearchEmpty,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+              child: EmptyStateView(
+                icon: Icons.search_off,
+                title: l10n.locationsItemSearchEmpty,
               ),
             )
           else
