@@ -7326,6 +7326,11 @@
       "amount": { "type": "String" }
     }
   },
+  "wardrobeStatsRebuildAction": "إعادة بناء الإحصاءات",
+  "wardrobeStatsRebuildConfirmTitle": "إعادة بناء إحصاءات الارتداء؟",
+  "wardrobeStatsRebuildConfirmBody": "يعيد حساب عدد مرات الارتداء والتكلفة لكل ارتداء لكل قطعة من سجل الارتداء. قد يستغرق ذلك وقتًا لخزانة كبيرة.",
+  "wardrobeStatsRebuildSuccess": "{count, plural, =1 {تمت إعادة بناء إحصاءات قطعة واحدة} other {تمت إعادة بناء إحصاءات {count} قطعة}}",
+  "wardrobeStatsRebuildError": "تعذّرت إعادة بناء الإحصاءات",
   "wardrobeStyleProfileHeading": "ملف النمط",
   "wardrobeStyleProfileRecomputeAction": "إعادة الحساب",
   "wardrobeStyleProfileLoadError": "تعذّر تحميل ملف النمط",

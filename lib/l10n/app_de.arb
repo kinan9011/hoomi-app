@@ -4710,6 +4710,11 @@
       "amount": { "type": "String" }
     }
   },
+  "wardrobeStatsRebuildAction": "Statistiken neu berechnen",
+  "wardrobeStatsRebuildConfirmTitle": "Trage-Statistiken neu berechnen?",
+  "wardrobeStatsRebuildConfirmBody": "Berechnet Trage-Häufigkeit und Kosten pro Tragen für jeden Artikel aus dem Trage-Protokoll neu. Das kann bei einer großen Garderobe etwas dauern.",
+  "wardrobeStatsRebuildSuccess": "{count, plural, =1 {Statistik für 1 Artikel neu berechnet} other {Statistik für {count} Artikel neu berechnet}}",
+  "wardrobeStatsRebuildError": "Statistiken konnten nicht neu berechnet werden",
   "wardrobeStyleProfileHeading": "Stilprofil",
   "wardrobeStyleProfileRecomputeAction": "Neu berechnen",
   "wardrobeStyleProfileLoadError": "Stilprofil konnte nicht geladen werden",

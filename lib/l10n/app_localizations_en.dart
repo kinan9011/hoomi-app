@@ -18003,6 +18003,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get wardrobeStatsRebuildAction => 'Rebuild stats';
+
+  @override
+  String get wardrobeStatsRebuildConfirmTitle => 'Rebuild wear stats?';
+
+  @override
+  String get wardrobeStatsRebuildConfirmBody =>
+      'Recomputes times-worn and cost-per-wear for every item from the wear log. This can take a moment for a large wardrobe.';
+
+  @override
+  String wardrobeStatsRebuildSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rebuilt stats for $count items',
+      one: 'Rebuilt stats for 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeStatsRebuildError => 'Couldn\'t rebuild stats';
+
+  @override
   String get wardrobeStyleProfileHeading => 'Style profile';
 
   @override

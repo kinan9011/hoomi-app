@@ -12334,6 +12334,16 @@
       "amount": { "type": "String" }
     }
   },
+  "wardrobeStatsRebuildAction": "Rebuild stats",
+  "wardrobeStatsRebuildConfirmTitle": "Rebuild wear stats?",
+  "wardrobeStatsRebuildConfirmBody": "Recomputes times-worn and cost-per-wear for every item from the wear log. This can take a moment for a large wardrobe.",
+  "wardrobeStatsRebuildSuccess": "{count, plural, =1 {Rebuilt stats for 1 item} other {Rebuilt stats for {count} items}}",
+  "@wardrobeStatsRebuildSuccess": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeStatsRebuildError": "Couldn't rebuild stats",
   "wardrobeStyleProfileHeading": "Style profile",
   "wardrobeStyleProfileRecomputeAction": "Recompute",
   "wardrobeStyleProfileLoadError": "Couldn't load your style profile",

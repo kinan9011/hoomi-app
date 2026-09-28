@@ -18067,6 +18067,30 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get wardrobeStatsRebuildAction => 'إعادة بناء الإحصاءات';
+
+  @override
+  String get wardrobeStatsRebuildConfirmTitle => 'إعادة بناء إحصاءات الارتداء؟';
+
+  @override
+  String get wardrobeStatsRebuildConfirmBody =>
+      'يعيد حساب عدد مرات الارتداء والتكلفة لكل ارتداء لكل قطعة من سجل الارتداء. قد يستغرق ذلك وقتًا لخزانة كبيرة.';
+
+  @override
+  String wardrobeStatsRebuildSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت إعادة بناء إحصاءات $count قطعة',
+      one: 'تمت إعادة بناء إحصاءات قطعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeStatsRebuildError => 'تعذّرت إعادة بناء الإحصاءات';
+
+  @override
   String get wardrobeStyleProfileHeading => 'ملف النمط';
 
   @override

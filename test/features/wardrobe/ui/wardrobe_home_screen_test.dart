@@ -17,12 +17,20 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 /// `wardrobeUnknownLocationCountProvider` (which watches the repository
 /// provider directly, not the items controller) has something safe to call.
 class _FakeWardrobeItemsRepository extends WardrobeItemsRepository {
-  _FakeWardrobeItemsRepository() : super(Dio());
+  _FakeWardrobeItemsRepository({this.onRebuildStats}) : super(Dio());
+
+  final WardrobeRebuildStatsResponse Function()? onRebuildStats;
 
   @override
   Future<WardrobeUnknownLocationsResponse> fetchUnknownLocations({
     CancelToken? cancelToken,
   }) async => const WardrobeUnknownLocationsResponse();
+
+  @override
+  Future<WardrobeRebuildStatsResponse> rebuildStats({
+    CancelToken? cancelToken,
+  }) async =>
+      onRebuildStats?.call() ?? const WardrobeRebuildStatsResponse(stats: []);
 }
 
 class _ScreenItemsController extends WardrobeItemsController {
@@ -103,6 +111,7 @@ void main() {
     Locale locale = const Locale('en'),
     double textScale = 1,
     WardrobeBulkResult? Function(String op, List<String> itemIds)? onBulkApply,
+    WardrobeRebuildStatsResponse Function()? onRebuildStats,
   }) async {
     // The home screen is a single long CustomScrollView (status card, quick
     // actions, unknown-location banner, search/filter toolbar, item list,
@@ -137,7 +146,7 @@ void main() {
           ),
           wardrobeCapabilitiesProvider.overrideWithValue(capabilities),
           wardrobeItemsRepositoryProvider.overrideWithValue(
-            _FakeWardrobeItemsRepository(),
+            _FakeWardrobeItemsRepository(onRebuildStats: onRebuildStats),
           ),
         ],
         child: MaterialApp(
@@ -526,4 +535,30 @@ void main() {
       expect(find.text('1 item selected'), findsNothing);
     },
   );
+
+  testWidgets('owner confirms rebuild stats and sees the result snackbar', (
+    tester,
+  ) async {
+    var rebuildCalled = false;
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState(),
+      onRebuildStats: () {
+        rebuildCalled = true;
+        return const WardrobeRebuildStatsResponse(
+          stats: [WardrobeProfileStats(profileId: 'p1')],
+        );
+      },
+    );
+
+    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Rebuild stats').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Rebuild stats').last);
+    await tester.pumpAndSettle();
+
+    expect(rebuildCalled, isTrue);
+    expect(find.text('Rebuilt stats for 1 item'), findsOneWidget);
+  });
 }

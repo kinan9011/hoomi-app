@@ -18208,6 +18208,32 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get wardrobeStatsRebuildAction => 'Statistiken neu berechnen';
+
+  @override
+  String get wardrobeStatsRebuildConfirmTitle =>
+      'Trage-Statistiken neu berechnen?';
+
+  @override
+  String get wardrobeStatsRebuildConfirmBody =>
+      'Berechnet Trage-Häufigkeit und Kosten pro Tragen für jeden Artikel aus dem Trage-Protokoll neu. Das kann bei einer großen Garderobe etwas dauern.';
+
+  @override
+  String wardrobeStatsRebuildSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Statistik für $count Artikel neu berechnet',
+      one: 'Statistik für 1 Artikel neu berechnet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeStatsRebuildError =>
+      'Statistiken konnten nicht neu berechnet werden';
+
+  @override
   String get wardrobeStyleProfileHeading => 'Stilprofil';
 
   @override

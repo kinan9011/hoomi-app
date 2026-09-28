@@ -32332,6 +32332,36 @@ abstract class AppLocalizations {
   /// **'{amount} per wear'**
   String wardrobeReportsCostPerWearValue(String amount);
 
+  /// No description provided for @wardrobeStatsRebuildAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuild stats'**
+  String get wardrobeStatsRebuildAction;
+
+  /// No description provided for @wardrobeStatsRebuildConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuild wear stats?'**
+  String get wardrobeStatsRebuildConfirmTitle;
+
+  /// No description provided for @wardrobeStatsRebuildConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Recomputes times-worn and cost-per-wear for every item from the wear log. This can take a moment for a large wardrobe.'**
+  String get wardrobeStatsRebuildConfirmBody;
+
+  /// No description provided for @wardrobeStatsRebuildSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Rebuilt stats for 1 item} other {Rebuilt stats for {count} items}}'**
+  String wardrobeStatsRebuildSuccess(int count);
+
+  /// No description provided for @wardrobeStatsRebuildError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t rebuild stats'**
+  String get wardrobeStatsRebuildError;
+
   /// No description provided for @wardrobeStyleProfileHeading.
   ///
   /// In en, this message translates to:

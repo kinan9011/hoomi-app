@@ -27,6 +27,7 @@ import '../controllers/wardrobe_items_controller.dart';
 import '../controllers/wardrobe_mutation_status.dart';
 import '../controllers/wardrobe_unknown_locations_controller.dart';
 import '../data/wardrobe_capabilities_provider.dart';
+import '../data/wardrobe_items_repository.dart';
 import '../models/wardrobe_core_models.dart';
 import 'items/wardrobe_item_format.dart';
 import 'items/widgets/wardrobe_dedup_settings_sheet.dart';
@@ -38,7 +39,7 @@ import 'items/widgets/wardrobe_unknown_locations_sheet.dart';
 
 enum _WardrobeViewMode { list, grid }
 
-enum _WardrobeMenuAction { savedViews, careSearch, dedupSettings }
+enum _WardrobeMenuAction { savedViews, careSearch, dedupSettings, rebuildStats }
 
 class WardrobeHomeScreen extends ConsumerStatefulWidget {
   const WardrobeHomeScreen({super.key});
@@ -222,6 +223,48 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
     _exitSelection();
   }
 
+  Future<void> _confirmRebuildStats(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.wardrobeStatsRebuildConfirmTitle),
+        content: Text(l10n.wardrobeStatsRebuildConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.wardrobeStatsRebuildAction),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final result = await ref
+          .read(wardrobeItemsRepositoryProvider)
+          .rebuildStats();
+      await Future.wait([
+        ref.read(wardrobeItemsControllerProvider.notifier).refresh(),
+        ref.read(wardrobeDashboardControllerProvider.notifier).refresh(),
+      ]);
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(l10n.wardrobeStatsRebuildSuccess(result.stats.length)),
+        ),
+      );
+    } catch (_) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.wardrobeStatsRebuildError)),
+      );
+    }
+  }
+
   void _handleMenuAction(BuildContext context, _WardrobeMenuAction action) {
     switch (action) {
       case _WardrobeMenuAction.savedViews:
@@ -238,6 +281,8 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
           isScrollControlled: true,
           builder: (_) => const WardrobeDedupSettingsSheet(),
         );
+      case _WardrobeMenuAction.rebuildStats:
+        _confirmRebuildStats(context);
     }
   }
 
@@ -318,6 +363,11 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
                         PopupMenuItem(
                           value: _WardrobeMenuAction.dedupSettings,
                           child: Text(l10n.wardrobeDedupSettingsHeading),
+                        ),
+                      if (capabilities.canManageItems)
+                        PopupMenuItem(
+                          value: _WardrobeMenuAction.rebuildStats,
+                          child: Text(l10n.wardrobeStatsRebuildAction),
                         ),
                     ],
                   ),
