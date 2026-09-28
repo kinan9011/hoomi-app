@@ -1,13 +1,13 @@
 # Wardrobe Backend Contract — Incremental Freeze
 
 Status: living contract artifact, extended per wave as new capability groups ship.
-Produced by: Phase 0 of `docs/wardrobe-flutter-module-implementation-plan.md` ("Freeze the real backend contract"); extended by Wave 5 (bulk/style-profile) and Wave 6 (import/export/sharing) of `docs/plans/2026-09-27-module-journey-waves.md`.
+Produced by: Phase 0 of `docs/wardrobe-flutter-module-implementation-plan.md` ("Freeze the real backend contract"); extended by Wave 5 (bulk/style-profile), Wave 6 (import/export/sharing) and Wave 7 (outbox acknowledgement/AI) of `docs/plans/2026-09-27-module-journey-waves.md`.
 
 - **hoomi_app HEAD (Phase 0 freeze):** `e8e27df8ef91c9d72b6843e8ca1244dd2f0b252f`
 - **Wardrobe backend HEAD (Phase 0 freeze):** `9a049aadcacc69ae38f07a3c51f476b934990ae4` (differs from the plan doc's recorded snapshot `eef2acb9`; everything in this ledger was re-verified against this HEAD, not the doc's stale details)
 - **Wave 6 re-check:** `backend/handlers/routes_host.go` was renamed to `backend/app/api/routes_wardrobe.go` (commit `0253808`, "wave 3") since the Phase 0 freeze; the installed host symlinks the same file. Route behavior for the Phase 0–5 capability groups below was not re-audited at Wave 6 — only Import/Export/Sharing were freshly verified.
 - **Backend source:** `/home/kinan/Other/Develope/Hoomi-Modules/wardrobe` (read-only reference — never edited to produce this freeze)
-- **Scope:** Phase 0's freeze covered only Core MVP + Lifecycle + Planning (63 routes). Phase 5 (trips/wishlist/resale/dedup) and the Wave 5 additions (bulk, style-profile) were fixture-frozen at the time but never folded into this master document — folded in now. Phase 6 (import/export/sharing) is frozen for the first time below. Offline and AI routes remain **out of scope**.
+- **Scope:** Phase 0's freeze covered only Core MVP + Lifecycle + Planning (63 routes). Phase 5 (trips/wishlist/resale/dedup) and the Wave 5 additions (bulk, style-profile) were fixture-frozen at the time but never folded into this master document — folded in now. Phase 6 (import/export/sharing) was frozen at Wave 6. **Phase 7 (outbox acknowledgement + AI settings/perception/suggestions) is frozen for the first time below (Wave 7)** — the offline outbox's underlying mutation endpoints (items/wear/move/status) are *not* re-audited here since Phase 0 already froze them; only the new `outbox/ack` route and the AI capability group are new to this freeze.
 
 ## Contract authority order (do not violate)
 
@@ -67,7 +67,10 @@ One fixture per capability group under `test/features/wardrobe/fixtures/contract
 | `export.md` | Synchronous CSV export (Wave 6) | 1 |
 | `shares.md` | Owner share create/list/revoke + public redacted viewer (Wave 6) | 6 |
 | **Wave 6 subtotal** | | **15** |
-| **Total** | | **118** |
+| `outbox.md` | Outbox acknowledgement (record-keeping, not mutation replay) (Wave 7) | 1 |
+| `ai.md` | AI settings, per-group flags, perception, generative suggestions, audit (Wave 7) | 21 |
+| **Wave 7 subtotal** | | **22** |
+| **Total** | | **140** |
 
 Each fixture states, per route: absolute path (`/api/v1` + the `routes_host.go` path), the handler function and file:line, the actual auth enforcement verified in code (not assumed from `module.json`'s `auth` field), success/failure status codes, and a sanitized JSON example for at least one success and one meaningful failure. All example data uses fake UUIDs (`00000000-...` pattern), fake names/dates, and no real tokens, measurements, or user data.
 
@@ -281,6 +284,59 @@ Each fixture states, per route: absolute path (`/api/v1` + the `routes_host.go` 
 | GET | /wardrobe/shares/{token}/items | **public, no middleware** | 200 | 400, 404, 410 | **yes** |
 | GET | /wardrobe/shares/{token}/items/{id} | **public, no middleware** | 200 | 400, 404, 410 | **yes** |
 
+### Outbox acknowledgement (`outbox.md`, Wave 7)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| POST | /wardrobe/outbox/ack | global `User.IsOwner` (not active-group role — see blockers) | 200 | 400, 401, 403, 409, 422 |
+
+Record-keeping only — does not replay a mutation. No mutation endpoint
+itself is idempotent (no `Idempotency-Key`/client-id/version anywhere in
+the backend); see `outbox.md` for the exact double-send effect of every
+mutation the app may replay.
+
+### AI: settings (`ai.md`, Wave 7)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| GET | /wardrobe/ai/settings | any authenticated | 200 | — | no |
+| PUT | /wardrobe/ai/settings | owner | 200 | 400, 422, 503 | no |
+| POST | /wardrobe/ai/settings/test | owner | 200 (ready) / 422 (not ready) | 400 | no |
+
+PUT is a full replace of the settings resource (omitted fields are zeroed,
+except the stored API key when `api_key` is omitted).
+
+### AI: perception (`ai.md`, Wave 7)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| GET | /wardrobe/perception/flag | any authenticated | 200 | — | no |
+| PUT | /wardrobe/perception/flag | owner | 200 | 400, 422 | no |
+| POST | /wardrobe/perception/proposals | owner | **always 503** (nil runner) | 400, 409 | no |
+| GET | /wardrobe/perception/proposals | any authenticated | 200 | — | no |
+| GET | /wardrobe/perception/proposals/{id} | any authenticated | 200 | 404 | no |
+| POST | /wardrobe/perception/proposals/{id}/accept | owner | 200 | 404, 409 | no |
+| POST | /wardrobe/perception/proposals/{id}/reject | owner | 200 | 404, 409 | no |
+| POST | /wardrobe/perception/proposals/{id}/undo | owner | 200 | 404, 409 | no |
+| GET | /wardrobe/perception/batches | any authenticated | 200 | — | no |
+| POST | /wardrobe/vision/ocr | owner | 200 (always `unavailable:true`) | 409 | no |
+
+The route mounter wires `NewWardrobePerception(db, nil, aiSettings)` — the
+run callback is nil, so submit always 503s on the installed host.
+
+### AI: generative suggestions (`ai.md`, Wave 7)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| GET | /wardrobe/suggestions/flag | any authenticated | 200 | — | no |
+| PUT | /wardrobe/suggestions/flag | owner | 200 | 400, 422 | no |
+| POST | /wardrobe/suggestions | owner | 202 | 400, 409, 422 | no |
+| GET | /wardrobe/suggestions | any authenticated | 200 | — | no |
+| GET | /wardrobe/suggestions/{id} | any authenticated | 200 | 404 | no |
+| POST | /wardrobe/suggestions/{id}/accept | owner | 200 | 404, 409 | no |
+| POST | /wardrobe/suggestions/{id}/reject | owner | 200 (200 if already rejected) | 404 | no |
+| GET | /wardrobe/suggestions/audit | any authenticated | 200 | — | no |
+
+The create-side gate reads a **global** `AppSetting` key that no route ever
+writes (independent of the per-group flag above) — 409 in practice on the
+installed host regardless of what the flag reports.
+
 ## Enum ledger (exact strings, from code, not assumption)
 
 - **Item**: `wardrobe_type` (7 values); `attributes.category` (15); `.pattern` (9); `.size_system` (6); `.fit` (6); `.usage_frequency` (6); `purchase.return_status` (5); `purchase.currency` free-form (regex-validated, not an enum); per-type `long_tail` attribute-key allowlist. — `items.md`
@@ -366,11 +422,42 @@ Tagged **resolved** (confirmed fixed at current HEAD, safe to build against), **
 - Sharing: the public share routes carry no rate limiting at all (confirmed: they're mounted with an empty middleware chain, and `tierLimiter` only lives inside `userMW`) — a token is brute-forceable with no backend throttling. Not a client-side fix; flag for backend.
 - Sharing: `frontend/test/e2e/wardrobe-route-load-mobile.spec.ts:37-75` (the web app's own e2e suite) has stale mocks expecting 401 for an unknown share token; the real backend returns 400 (non-UUID) or 404 (unknown UUID). Not this app's bug — flagged for the web team, not actioned here.
 
+### Blocked — Wave 7 additions (outbox/AI)
+- **No mutation endpoint honors an idempotency key.** A replayed wear
+  double-logs, a replayed move writes an extra history row, a replayed
+  status change 422s (no-op), a replayed create makes a duplicate item.
+  `outbox/ack` only records that a replay happened after the fact — it does
+  not make the replay itself safe. The Flutter offline design must not
+  treat wear/move as safely replayable; see `outbox.md`.
+- Outbox ack is gated on the legacy global `User.IsOwner` claim, not
+  `requireWardrobeOwner` like every real mutation — a genuine group Owner
+  without that global flag can mutate successfully and then get 403 acking
+  it.
+- Outbox ack is not transactional with the mutation it records, despite an
+  internal code comment implying otherwise.
+- Perception submit is unconditionally 503 (`NewWardrobePerception(db, nil, aiSettings)`)
+  — no photo/OCR proposal can ever be created on the installed host.
+- `RawProposal` (perception submit body) has no `json:` tags — the wire
+  format is capitalized Go field names, not snake_case.
+- Suggestion/perception **create** gates read a global `AppSetting` key no
+  route writes, while the flag GET/PUT surface reads/writes a different,
+  per-group setting — a flag showing `enabled:true` does not predict
+  whether create will succeed.
+- AI settings PUT accepts and stores `request_timeout_seconds: 0` literally
+  instead of clamping to a default.
+- AI settings test rejects `run_live_prompt:true` with a field error when
+  the draft `api_key` is blank, even though a saved key would be used.
+- Duplicate suggestion creation (same kind+seed) is a 422 unique-constraint
+  failure, not the graceful suppress an internal comment implies.
+- Perception/suggestion audit and flag-GET routes' code comments claim
+  owner/admin gating that is not actually enforced — any authenticated
+  group member can read them today.
+
 ### Deferred-out-of-scope (real, but not this milestone's problem)
 - Care/wash/damage/lending/borrowing writes do not check whether the referenced item is soft-deleted — a client could log history against a deleted item's ID with no distinct error. New observation from this freeze (not in the historical 18-site soft-delete audit); recommend a backend follow-up, but not a Phase 0-4 blocker since it's a data-integrity edge case, not a broken happy path.
 - No way to clear an already-set Care enum back to "unset" via `PUT /care` (only "leave unchanged" or "set new value") — acceptable for Phase 4 forms that simply don't expose a clear action; file a ticket if product later needs one.
 - **Superseded by Wave 6 — see "Blocked — Wave 6 additions" above.** This freeze originally deferred import/export/sharing entirely, on the assumption (per the plan doc) that the assisted-import providers, async export runner, and perception runner were all mounted with nil dependencies. Re-verified at Wave 6: the import orchestrator (`importsvc.New(db, items.Service(), nil, nil, nil, nil, nil)`) and perception runner are indeed still nil-backed (screenshot/invoice/receipt import correctly report `unavailable`; AI/perception remains fully out of scope). **The async export runner is not nil** — `exportjobsvc.RunJob` is wired — but its output is broken in a different way (see the Wave 6 blockers above), which is why the app still doesn't use it. Public share routes are genuinely unauthenticated at the router level, confirmed against `routes_wardrobe.go:271-275` (zero middleware arguments on the three public routes vs. `userMW...` on every owner route) — this is now load-bearing for the Wave 6 public viewer, not just a historical note.
-- `WardrobeStyleProfile`'s duplicate group-scoping index and the historical "18 unfiltered soft-delete read sites" claim from `WARDROBE_RECOVERY_PLAN.md` were **not independently re-audited** in this freeze — out of scope (style-profile is an AI-phase capability); flag for whoever picks up that phase.
+- `WardrobeStyleProfile`'s duplicate group-scoping index and the historical "18 unfiltered soft-delete read sites" claim from `WARDROBE_RECOVERY_PLAN.md` were **not independently re-audited** in this freeze (or at Wave 7) — still out of scope; flag for whoever next touches style-profile internals.
 
 ## Handoff note for Phase 1 (contract-drift test)
 

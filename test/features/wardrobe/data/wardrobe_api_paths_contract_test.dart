@@ -3,7 +3,7 @@
 // cross-checked against every per-capability fixture under
 // `test/features/wardrobe/fixtures/contracts/*.md`). Fails if
 // `WardrobeApiPaths` is missing a frozen route OR exposes an extra route
-// beyond the frozen 118 — per the plan's anti-pattern guard, no capability
+// beyond the frozen 140 — per the plan's anti-pattern guard, no capability
 // group may be added to `WardrobeApiPaths` without repeating the
 // contract-freeze process first.
 
@@ -12,7 +12,7 @@ import 'package:hoomi_app/core/api/wardrobe_api_paths.dart';
 
 void main() {
   test(
-    'WardrobeApiPaths exposes exactly the 118 frozen routes (Phase 0-5 + Wave 6)',
+    'WardrobeApiPaths exposes exactly the 140 frozen routes (Phase 0-5 + Wave 6-7)',
     () {
       const id = '{id}';
       const photoId = '{photoID}';
@@ -167,14 +167,40 @@ void main() {
         ('GET', '/api/v1/wardrobe/shares/$token'),
         ('GET', '/api/v1/wardrobe/shares/$token/items'),
         ('GET', '/api/v1/wardrobe/shares/$token/items/$id'),
+        // Outbox acknowledgement (outbox.md, Wave 7)
+        ('POST', '/api/v1/wardrobe/outbox/ack'),
+        // AI settings (ai.md, Wave 7)
+        ('GET', '/api/v1/wardrobe/ai/settings'),
+        ('PUT', '/api/v1/wardrobe/ai/settings'),
+        ('POST', '/api/v1/wardrobe/ai/settings/test'),
+        // AI perception (ai.md, Wave 7)
+        ('GET', '/api/v1/wardrobe/perception/flag'),
+        ('PUT', '/api/v1/wardrobe/perception/flag'),
+        ('POST', '/api/v1/wardrobe/perception/proposals'),
+        ('GET', '/api/v1/wardrobe/perception/proposals'),
+        ('GET', '/api/v1/wardrobe/perception/proposals/$id'),
+        ('POST', '/api/v1/wardrobe/perception/proposals/$id/accept'),
+        ('POST', '/api/v1/wardrobe/perception/proposals/$id/reject'),
+        ('POST', '/api/v1/wardrobe/perception/proposals/$id/undo'),
+        ('GET', '/api/v1/wardrobe/perception/batches'),
+        ('POST', '/api/v1/wardrobe/vision/ocr'),
+        // AI generative suggestions (ai.md, Wave 7)
+        ('GET', '/api/v1/wardrobe/suggestions/flag'),
+        ('PUT', '/api/v1/wardrobe/suggestions/flag'),
+        ('POST', '/api/v1/wardrobe/suggestions'),
+        ('GET', '/api/v1/wardrobe/suggestions'),
+        ('GET', '/api/v1/wardrobe/suggestions/$id'),
+        ('POST', '/api/v1/wardrobe/suggestions/$id/accept'),
+        ('POST', '/api/v1/wardrobe/suggestions/$id/reject'),
+        ('GET', '/api/v1/wardrobe/suggestions/audit'),
       };
 
       expect(
         expected.length,
-        118,
+        140,
         reason:
             'the transcribed expectation itself must list exactly the '
-            'frozen 118 routes — update this test only after repeating the '
+            'frozen 140 routes — update this test only after repeating the '
             'contract-freeze process for a new capability group',
       );
 
@@ -322,11 +348,37 @@ void main() {
         ('GET', WardrobeApiPaths.publicShare(token)),
         ('GET', WardrobeApiPaths.publicShareItems(token)),
         ('GET', WardrobeApiPaths.publicShareItem(token, id)),
+
+        ('POST', WardrobeApiPaths.outboxAck),
+
+        ('GET', WardrobeApiPaths.aiSettings),
+        ('PUT', WardrobeApiPaths.aiSettings),
+        ('POST', WardrobeApiPaths.aiSettingsTest),
+
+        ('GET', WardrobeApiPaths.perceptionFlag),
+        ('PUT', WardrobeApiPaths.perceptionFlag),
+        ('POST', WardrobeApiPaths.perceptionProposals),
+        ('GET', WardrobeApiPaths.perceptionProposals),
+        ('GET', WardrobeApiPaths.perceptionProposal(id)),
+        ('POST', WardrobeApiPaths.perceptionProposalAccept(id)),
+        ('POST', WardrobeApiPaths.perceptionProposalReject(id)),
+        ('POST', WardrobeApiPaths.perceptionProposalUndo(id)),
+        ('GET', WardrobeApiPaths.perceptionBatches),
+        ('POST', WardrobeApiPaths.visionOcr),
+
+        ('GET', WardrobeApiPaths.suggestionsFlag),
+        ('PUT', WardrobeApiPaths.suggestionsFlag),
+        ('POST', WardrobeApiPaths.suggestions),
+        ('GET', WardrobeApiPaths.suggestions),
+        ('GET', WardrobeApiPaths.suggestion(id)),
+        ('POST', WardrobeApiPaths.suggestionAccept(id)),
+        ('POST', WardrobeApiPaths.suggestionReject(id)),
+        ('GET', WardrobeApiPaths.suggestionsAudit),
       };
 
       expect(
         actual.length,
-        118,
+        140,
         reason:
             'WardrobeApiPaths must expose exactly one method+path pair per '
             'frozen route — an unexpected duplicate collapsed in the Set',
@@ -343,7 +395,7 @@ void main() {
       expect(
         extra,
         isEmpty,
-        reason: 'WardrobeApiPaths exposes routes beyond the frozen 118: $extra',
+        reason: 'WardrobeApiPaths exposes routes beyond the frozen 140: $extra',
       );
     },
   );
@@ -373,6 +425,10 @@ void main() {
       WardrobeApiPaths.calendar,
       WardrobeApiPaths.plans,
       WardrobeApiPaths.reports('keep'),
+      WardrobeApiPaths.outboxAck,
+      WardrobeApiPaths.aiSettings,
+      WardrobeApiPaths.perceptionProposals,
+      WardrobeApiPaths.suggestions,
     ];
 
     for (final path in samplePaths) {
