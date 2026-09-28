@@ -166,10 +166,10 @@ void main() {
       adapter.responseData = {
         'findings': [
           {
-            'Severity': 'warning',
-            'RuleID': 'weather_mismatch',
-            'SubjectSummary': 'Raincoat recommended',
-            'Explanation': 'Rain expected in destination',
+            'severity': 'warning',
+            'rule_id': 'weather_mismatch',
+            'subject_summary': 'Raincoat recommended',
+            'explanation': 'Rain expected in destination',
           },
         ],
       };

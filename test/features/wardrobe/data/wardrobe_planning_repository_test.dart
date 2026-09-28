@@ -156,11 +156,11 @@ void main() {
         'message': 'save blocked by rule; pass force_save=true to override',
         'blocks': [
           {
-            'Severity': 'block',
-            'RuleID': 'rule-1',
-            'SubjectSummary': 'summary',
-            'Explanation': 'explanation',
-            'Forced': false,
+            'severity': 'block',
+            'rule_id': 'rule-1',
+            'subject_summary': 'summary',
+            'explanation': 'explanation',
+            'forced': false,
           },
         ],
       });

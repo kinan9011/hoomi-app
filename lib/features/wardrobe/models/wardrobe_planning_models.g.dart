@@ -51,21 +51,21 @@ Map<String, dynamic> _$$WardrobeLookItemInputImplToJson(
 _$WardrobeRuleFindingImpl _$$WardrobeRuleFindingImplFromJson(
   Map<String, dynamic> json,
 ) => _$WardrobeRuleFindingImpl(
-  severity: json['Severity'] as String,
-  ruleId: json['RuleID'] as String,
-  subjectSummary: json['SubjectSummary'] as String?,
-  explanation: json['Explanation'] as String?,
-  forced: json['Forced'] as bool? ?? false,
+  severity: json['severity'] as String,
+  ruleId: json['rule_id'] as String?,
+  subjectSummary: json['subject_summary'] as String?,
+  explanation: json['explanation'] as String?,
+  forced: json['forced'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$$WardrobeRuleFindingImplToJson(
   _$WardrobeRuleFindingImpl instance,
 ) => <String, dynamic>{
-  'Severity': instance.severity,
-  'RuleID': instance.ruleId,
-  'SubjectSummary': instance.subjectSummary,
-  'Explanation': instance.explanation,
-  'Forced': instance.forced,
+  'severity': instance.severity,
+  'rule_id': instance.ruleId,
+  'subject_summary': instance.subjectSummary,
+  'explanation': instance.explanation,
+  'forced': instance.forced,
 };
 
 _$WardrobeLookWriteRequestImpl _$$WardrobeLookWriteRequestImplFromJson(

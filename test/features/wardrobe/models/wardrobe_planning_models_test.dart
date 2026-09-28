@@ -24,11 +24,11 @@ void main() {
         'warnings': [],
         'blocks': [
           {
-            'Severity': 'block',
-            'RuleID': 'ee000001-0000-4000-8000-000000000001',
-            'SubjectSummary': 'formal vs activewear',
-            'Explanation': "these don't pair",
-            'Forced': false,
+            'severity': 'block',
+            'rule_id': 'ee000001-0000-4000-8000-000000000001',
+            'subject_summary': 'formal vs activewear',
+            'explanation': "these don't pair",
+            'forced': false,
           },
         ],
       });
@@ -49,11 +49,11 @@ void main() {
       expect(json.containsKey('items'), isTrue);
       // The nested Finding stays PascalCase on the way back out too.
       expect((json['blocks'] as List).single, {
-        'Severity': 'block',
-        'RuleID': 'ee000001-0000-4000-8000-000000000001',
-        'SubjectSummary': 'formal vs activewear',
-        'Explanation': "these don't pair",
-        'Forced': false,
+        'severity': 'block',
+        'rule_id': 'ee000001-0000-4000-8000-000000000001',
+        'subject_summary': 'formal vs activewear',
+        'explanation': "these don't pair",
+        'forced': false,
       });
     });
 
@@ -113,11 +113,11 @@ void main() {
         'message': 'save blocked by rule; pass force_save=true to override',
         'blocks': [
           {
-            'Severity': 'block',
-            'RuleID': 'ee000001-0000-4000-8000-000000000001',
-            'SubjectSummary': 'summary',
-            'Explanation': 'explanation',
-            'Forced': false,
+            'severity': 'block',
+            'rule_id': 'ee000001-0000-4000-8000-000000000001',
+            'subject_summary': 'summary',
+            'explanation': 'explanation',
+            'forced': false,
           },
         ],
       });

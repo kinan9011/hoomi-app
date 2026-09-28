@@ -101,20 +101,18 @@ class WardrobeLookItemInput with _$WardrobeLookItemInput {
       _$WardrobeLookItemInputFromJson(json);
 }
 
-/// A rule-evaluation finding. NOTE (looks.md blocker): the backend
-/// `Finding` struct has NO `json:` tags at all, so it serializes as
-/// PascalCase Go field names — this is genuinely inconsistent with every
-/// other snake_case response in the Wardrobe API. Do not "fix" this to
-/// snake_case; it must match the wire exactly.
+/// A rule-evaluation finding. The backend `looksvc.Finding` struct now
+/// carries snake_case `json:` tags (`severity`, `rule_id`, `subject_summary`,
+/// `explanation`, `forced`); `rule_id` is a nullable uuid.
 @freezed
 class WardrobeRuleFinding with _$WardrobeRuleFinding {
-  @JsonSerializable(explicitToJson: true)
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeRuleFinding({
-    @JsonKey(name: 'Severity') required String severity,
-    @JsonKey(name: 'RuleID') required String ruleId,
-    @JsonKey(name: 'SubjectSummary') String? subjectSummary,
-    @JsonKey(name: 'Explanation') String? explanation,
-    @JsonKey(name: 'Forced') @Default(false) bool forced,
+    required String severity,
+    String? ruleId,
+    String? subjectSummary,
+    String? explanation,
+    @Default(false) bool forced,
   }) = _WardrobeRuleFinding;
 
   factory WardrobeRuleFinding.fromJson(Map<String, dynamic> json) =>
@@ -150,7 +148,7 @@ class WardrobeLookWriteRequest with _$WardrobeLookWriteRequest {
 /// typed `any` server-side — its nested shape was not independently
 /// confirmed by Phase 0, so it is kept as a raw JSON value here rather than
 /// a strict model. `warnings`/`blocks` carry [WardrobeRuleFinding] rows
-/// (PascalCase), even though this wrapper's own keys are lowercase.
+/// (snake_case, per `looksvc.Finding`'s current `json:` tags).
 @freezed
 class WardrobeLookSaveResult with _$WardrobeLookSaveResult {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
