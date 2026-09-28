@@ -7,6 +7,8 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/security_controller.dart';
@@ -64,17 +66,12 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
     switch (state.totpStep) {
       case TotpStep.idle:
         return state.status.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.securityLoadError),
-              TextButton(
-                onPressed: () =>
-                    ref.read(securityControllerProvider.notifier).load(),
-                child: Text(l10n.securityLoadRetry),
-              ),
-            ],
+          loading: () => const LoadingView(),
+          error: (e, _) => ErrorView(
+            message: l10n.securityLoadError,
+            onRetry: () =>
+                ref.read(securityControllerProvider.notifier).load(),
+            retryLabel: l10n.securityLoadRetry,
           ),
           data: (status) => status.totpEnabled
               ? _buildEnabledCard(context, l10n, colors, status)
@@ -88,12 +85,17 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
         return _buildQrView(context, l10n, state);
 
       case TotpStep.verify:
-        return const Center(child: CircularProgressIndicator());
+        return const LoadingView();
 
       case TotpStep.enabled:
         return state.status.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Text(l10n.securityLoadError),
+          loading: () => const LoadingView(),
+          error: (e, _) => ErrorView(
+            message: l10n.securityLoadError,
+            onRetry: () =>
+                ref.read(securityControllerProvider.notifier).load(),
+            retryLabel: l10n.securityLoadRetry,
+          ),
           data: (status) => _buildEnabledCard(context, l10n, colors, status),
         );
     }
@@ -266,7 +268,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final pendingSetup = state.pendingSetup;
     if (pendingSetup == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
     return HoomiOneUiInteractionBlock(
       child: Column(

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../core/widgets/settings_card.dart';
 import '../../../../core/widgets/settings_tile.dart';
@@ -40,7 +41,7 @@ class _SecurityAuthLinksSectionState
         state.authLinks.when(
           loading: () => const Padding(
             padding: EdgeInsets.all(HoomiSpacing.lg),
-            child: Center(child: CircularProgressIndicator()),
+            child: LoadingView(),
           ),
           error: (_, _) => HoomiInlineErrorBanner(
             message: l10n.securityLoadError,

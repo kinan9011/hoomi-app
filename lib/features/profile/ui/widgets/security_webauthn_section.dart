@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/security_controller.dart';
@@ -20,9 +22,13 @@ class SecurityWebAuthnSection extends ConsumerWidget {
     return state.status.when(
       loading: () => const Padding(
         padding: EdgeInsets.all(HoomiSpacing.lg),
-        child: Center(child: CircularProgressIndicator()),
+        child: LoadingView(),
       ),
-      error: (_, _) => Text(l10n.securityLoadError),
+      error: (_, _) => ErrorView(
+        message: l10n.securityLoadError,
+        onRetry: () => ref.read(securityControllerProvider.notifier).load(),
+        retryLabel: l10n.securityLoadRetry,
+      ),
       data: (status) => _buildCard(context, colors, status),
     );
   }

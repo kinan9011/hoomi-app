@@ -4,7 +4,9 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/meta_chip.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../core/widgets/settings_card.dart';
@@ -94,9 +96,9 @@ class _SecuritySessionsSectionState
               data: (items) {
                 if (!_loaded) return const SizedBox.shrink();
                 if (items.isEmpty) {
-                  return _SectionMessage(
+                  return EmptyStateView(
                     icon: Icons.devices_other_outlined,
-                    message: l10n.securityNoActiveSessions,
+                    title: l10n.securityNoActiveSessions,
                   );
                 }
                 return Column(
@@ -185,28 +187,7 @@ class _SectionProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Padding(
       padding: EdgeInsets.all(HoomiSpacing.lg),
-      child: Center(child: CircularProgressIndicator()),
-    );
-  }
-}
-
-class _SectionMessage extends StatelessWidget {
-  const _SectionMessage({required this.icon, required this.message});
-
-  final IconData icon;
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(HoomiSpacing.lg),
-      child: Column(
-        children: [
-          Icon(icon, color: Theme.of(context).colorScheme.onSurfaceVariant),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(message, textAlign: TextAlign.center),
-        ],
-      ),
+      child: LoadingView(),
     );
   }
 }
