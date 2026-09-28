@@ -3,6 +3,8 @@
 // Manages single wishlist item, price event history, purchase advice,
 // updates, and fulfillment with cross-feature invalidation.
 
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,7 +17,13 @@ import 'wardrobe_items_controller.dart';
 import 'wardrobe_mutation_status.dart';
 import 'wardrobe_wishlist_controller.dart';
 
-enum WardrobeWishlistDetailStatus { initial, loading, loaded, notFound, failure }
+enum WardrobeWishlistDetailStatus {
+  initial,
+  loading,
+  loaded,
+  notFound,
+  failure,
+}
 
 class WardrobeWishlistDetailState {
   const WardrobeWishlistDetailState({
@@ -238,10 +246,19 @@ class WardrobeWishlistDetailController
         cancelToken: _cancelToken,
       );
       if (!mounted) return true;
+      // The backend returns price events oldest-first (observed_at asc);
+      // keep the local list in that order rather than just prepending the
+      // new one, so the chart doesn't need to re-sort.
+      final sortedEvents = [event, ...state.priceEvents]
+        ..sort((a, b) => a.observedAt.compareTo(b.observedAt));
       state = state.copyWith(
         addPriceEventStatus: WardrobeMutationStatus.success,
-        priceEvents: [event, ...state.priceEvents],
+        priceEvents: sortedEvents,
       );
+      // A new price observation can flip the deterministic advice checks
+      // (e.g. "price dropped below target") — refetch rather than let the
+      // advice section go stale.
+      unawaited(_refetchAdvice());
       return true;
     } catch (error) {
       if (!mounted) return false;
@@ -255,6 +272,32 @@ class WardrobeWishlistDetailController
         addPriceEventError: error,
       );
       return false;
+    }
+  }
+
+  Future<void> _refetchAdvice() async {
+    try {
+      final response = await _repository.fetchAdvice(
+        wishlistItemId,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      state = state.copyWith(advice: response.advice);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      // Non-fatal — the price event itself already succeeded; a stale
+      // advice list is a minor cosmetic issue, not worth surfacing an error.
+      printError(
+        e,
+        null,
+        '[WardrobeWishlistDetailController] _refetchAdvice failed',
+      );
+    } catch (error) {
+      printError(
+        error,
+        null,
+        '[WardrobeWishlistDetailController] _refetchAdvice failed',
+      );
     }
   }
 

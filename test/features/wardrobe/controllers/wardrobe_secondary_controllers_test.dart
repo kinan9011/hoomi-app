@@ -18,8 +18,12 @@ import 'package:hoomi_app/features/wardrobe/models/wardrobe_secondary_models.dar
 import 'package:mocktail/mocktail.dart';
 
 class MockTripsRepository extends Mock implements WardrobeTripsRepository {}
-class MockWishlistRepository extends Mock implements WardrobeWishlistRepository {}
+
+class MockWishlistRepository extends Mock
+    implements WardrobeWishlistRepository {}
+
 class MockResaleRepository extends Mock implements WardrobeResaleRepository {}
+
 class MockDedupRepository extends Mock implements WardrobeDedupRepository {}
 
 void main() {
@@ -32,9 +36,15 @@ void main() {
       ),
     );
     registerFallbackValue(const WardrobeAddPackItemRequest(itemId: 'fallback'));
-    registerFallbackValue(const WardrobeUpdatePackItemStateRequest(state: 'planned'));
-    registerFallbackValue(const WardrobeWishlistWriteRequest(product: 'fallback'));
-    registerFallbackValue(const WardrobeWishlistFulfillRequest(sourceItemId: 'fallback'));
+    registerFallbackValue(
+      const WardrobeUpdatePackItemStateRequest(state: 'planned'),
+    );
+    registerFallbackValue(
+      const WardrobeWishlistWriteRequest(product: 'fallback'),
+    );
+    registerFallbackValue(
+      const WardrobeWishlistFulfillRequest(sourceItemId: 'fallback'),
+    );
     registerFallbackValue(
       const WardrobeAddPriceEventRequest(
         priceMinor: 1000,
@@ -55,8 +65,12 @@ void main() {
         reason: 'drop',
       ),
     );
-    registerFallbackValue(const WardrobeResaleMarkSoldRequest(salePriceMinor: 1000));
-    registerFallbackValue(const WardrobeDedupCompareRequest(itemId: 'fallback'));
+    registerFallbackValue(
+      const WardrobeResaleMarkSoldRequest(salePriceMinor: 1000),
+    );
+    registerFallbackValue(
+      const WardrobeDedupCompareRequest(itemId: 'fallback'),
+    );
     registerFallbackValue(
       const WardrobeDedupDismissRequest(
         sourceItemId: 'fallback',
@@ -81,8 +95,9 @@ void main() {
     tearDown(() => container.dispose());
 
     test('loads trips successfully', () async {
-      when(() => mockRepo.fetchTrips(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer(
+      when(
+        () => mockRepo.fetchTrips(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
         (_) async => WardrobeTripsListResponse(
           trips: [
             WardrobeTrip(
@@ -98,7 +113,9 @@ void main() {
         ),
       );
 
-      final controller = container.read(wardrobeTripsControllerProvider.notifier);
+      final controller = container.read(
+        wardrobeTripsControllerProvider.notifier,
+      );
       await controller.refresh();
 
       final state = container.read(wardrobeTripsControllerProvider);
@@ -108,10 +125,13 @@ void main() {
     });
 
     test('createTrip sets createStatus and adds to list', () async {
-      when(() => mockRepo.fetchTrips(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const WardrobeTripsListResponse(trips: []));
-      when(() => mockRepo.createTrip(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer(
+      when(
+        () => mockRepo.fetchTrips(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const WardrobeTripsListResponse(trips: []));
+      when(
+        () =>
+            mockRepo.createTrip(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
         (_) async => WardrobeTrip(
           id: 't-2',
           groupId: 'g-1',
@@ -123,7 +143,9 @@ void main() {
         ),
       );
 
-      final controller = container.read(wardrobeTripsControllerProvider.notifier);
+      final controller = container.read(
+        wardrobeTripsControllerProvider.notifier,
+      );
       final id = await controller.createTrip(
         WardrobeTripWriteRequest(
           destination: 'Paris',
@@ -164,8 +186,9 @@ void main() {
         updatedAt: DateTime.utc(2026, 8, 1),
       );
 
-      when(() => mockRepo.fetchTrip('t-1', cancelToken: any(named: 'cancelToken')))
-          .thenAnswer(
+      when(
+        () => mockRepo.fetchTrip('t-1', cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
         (_) async => WardrobeTripDetailResponse(
           trip: initialTrip,
           items: const [],
@@ -188,8 +211,9 @@ void main() {
         ),
       );
 
-      final controller =
-          container.read(wardrobeTripDetailControllerProvider('t-1').notifier);
+      final controller = container.read(
+        wardrobeTripDetailControllerProvider('t-1').notifier,
+      );
       await controller.refresh();
 
       final ok = await controller.addPackItem(
@@ -213,8 +237,9 @@ void main() {
         updatedAt: DateTime.utc(2026, 8, 1),
       );
 
-      when(() => mockRepo.fetchTrip('t-1', cancelToken: any(named: 'cancelToken')))
-          .thenAnswer(
+      when(
+        () => mockRepo.fetchTrip('t-1', cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
         (_) async => WardrobeTripDetailResponse(
           trip: initialTrip,
           items: const [],
@@ -238,8 +263,9 @@ void main() {
         ),
       );
 
-      final controller =
-          container.read(wardrobeTripDetailControllerProvider('t-1').notifier);
+      final controller = container.read(
+        wardrobeTripDetailControllerProvider('t-1').notifier,
+      );
       await controller.refresh();
 
       final ok = await controller.evaluateWarnings();
@@ -283,8 +309,9 @@ void main() {
         ),
       );
 
-      final controller =
-          container.read(wardrobeWishlistControllerProvider.notifier);
+      final controller = container.read(
+        wardrobeWishlistControllerProvider.notifier,
+      );
       await controller.refresh();
 
       final state = container.read(wardrobeWishlistControllerProvider);
@@ -343,18 +370,123 @@ void main() {
         ),
       );
 
-      final controller = container
-          .read(wardrobeWishlistDetailControllerProvider('w-1').notifier);
+      final controller = container.read(
+        wardrobeWishlistDetailControllerProvider('w-1').notifier,
+      );
       await controller.refresh();
 
       final ok = await controller.fulfillItem('item-88');
       expect(ok, isTrue);
 
-      final state =
-          container.read(wardrobeWishlistDetailControllerProvider('w-1'));
+      final state = container.read(
+        wardrobeWishlistDetailControllerProvider('w-1'),
+      );
       expect(state.item?.fulfilledAt, isNotNull);
       expect(state.item?.sourceFulfillmentItemId, 'item-88');
     });
+
+    test(
+      'addPriceEvent keeps the price log oldest-first and refetches advice',
+      () async {
+        final initialItem = WardrobeWishlistItem(
+          id: 'w-1',
+          groupId: 'g-1',
+          product: 'Overcoat',
+          createdAt: DateTime.utc(2026, 5, 1),
+          updatedAt: DateTime.utc(2026, 5, 1),
+        );
+        final oldEvent = WardrobePriceEvent(
+          id: 'pe-1',
+          wishlistItemId: 'w-1',
+          priceMinor: 12000,
+          currency: 'EUR',
+          source: 'manual',
+          observedAt: DateTime.utc(2026, 5, 1),
+        );
+        final newEvent = WardrobePriceEvent(
+          id: 'pe-2',
+          wishlistItemId: 'w-1',
+          priceMinor: 9000,
+          currency: 'EUR',
+          source: 'manual',
+          observedAt: DateTime.utc(2026, 5, 10),
+        );
+
+        when(
+          () => mockRepo.fetchWishlistItem(
+            'w-1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => WardrobeWishlistDetailResponse(
+            item: initialItem,
+            priceLog: [oldEvent],
+            advice: const [],
+          ),
+        );
+        when(
+          () => mockRepo.addPriceEvent(
+            'w-1',
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => newEvent);
+        when(
+          () => mockRepo.fetchAdvice(
+            'w-1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => const WardrobeWishlistAdviceResponse(
+            advice: [
+              WardrobeRuleFinding(
+                severity: 'warning',
+                subjectSummary: 'Price dropped below target',
+              ),
+            ],
+          ),
+        );
+
+        // autoDispose tears the controller down as soon as nothing is
+        // listening — the `await Future.delayed` below (for the
+        // fire-and-forget _refetchAdvice call) is enough of a gap for that
+        // to happen, so hold a keep-alive listener for the test's duration.
+        container.listen(
+          wardrobeWishlistDetailControllerProvider('w-1'),
+          (_, _) {},
+        );
+        final controller = container.read(
+          wardrobeWishlistDetailControllerProvider('w-1').notifier,
+        );
+        await controller.refresh();
+
+        final ok = await controller.addPriceEvent(
+          const WardrobeAddPriceEventRequest(
+            priceMinor: 9000,
+            currency: 'EUR',
+            source: 'manual',
+          ),
+        );
+        expect(ok, isTrue);
+
+        // _refetchAdvice is fire-and-forget (unawaited) — let it settle.
+        await Future<void>.delayed(Duration.zero);
+
+        // Read via the held controller, not another container.read() — the
+        // provider is autoDispose and the extra await above is enough of a
+        // gap for it to tear down and recreate between reads otherwise.
+        final state = controller.state;
+        expect(
+          state.priceEvents.map((e) => e.id),
+          ['pe-1', 'pe-2'],
+          reason: 'oldest (May 1) before newest (May 10)',
+        );
+        expect(
+          state.advice.single.subjectSummary,
+          'Price dropped below target',
+        );
+      },
+    );
   });
 
   group('WardrobeResaleController', () {
@@ -415,8 +547,9 @@ void main() {
         ),
       );
 
-      final controller =
-          container.read(wardrobeResaleControllerProvider('item-1').notifier);
+      final controller = container.read(
+        wardrobeResaleControllerProvider('item-1').notifier,
+      );
       await controller.refresh();
 
       final ok = await controller.markSold(
@@ -428,8 +561,7 @@ void main() {
       );
 
       expect(ok, isFalse);
-      final state =
-          container.read(wardrobeResaleControllerProvider('item-1'));
+      final state = container.read(wardrobeResaleControllerProvider('item-1'));
       expect(state.pendingWarning, isNotNull);
       expect(state.pendingWarning?.code, 'below_floor');
     });
@@ -470,8 +602,9 @@ void main() {
         ),
       );
 
-      final controller =
-          container.read(wardrobeResaleControllerProvider('item-1').notifier);
+      final controller = container.read(
+        wardrobeResaleControllerProvider('item-1').notifier,
+      );
       await controller.refresh();
 
       final ok = await controller.markSold(
@@ -483,8 +616,7 @@ void main() {
       );
 
       expect(ok, isTrue);
-      final state =
-          container.read(wardrobeResaleControllerProvider('item-1'));
+      final state = container.read(wardrobeResaleControllerProvider('item-1'));
       expect(state.listing?.status, 'sold');
       expect(state.pendingWarning, isNull);
     });
@@ -507,10 +639,7 @@ void main() {
 
     test('compare loads duplicate matches', () async {
       when(
-        () => mockRepo.compare(
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () => mockRepo.compare(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
         (_) async => [
           WardrobeDedupMatch(
@@ -522,12 +651,14 @@ void main() {
         ],
       );
 
-      final controller = container
-          .read(wardrobeDedupCompareControllerProvider('item-1').notifier);
+      final controller = container.read(
+        wardrobeDedupCompareControllerProvider('item-1').notifier,
+      );
       await controller.compare();
 
-      final state =
-          container.read(wardrobeDedupCompareControllerProvider('item-1'));
+      final state = container.read(
+        wardrobeDedupCompareControllerProvider('item-1'),
+      );
       expect(state.status, WardrobeDedupCompareStatus.loaded);
       expect(state.matches.length, 1);
       expect(state.matches.first.candidateName, 'Navy Blazer');
@@ -535,10 +666,7 @@ void main() {
 
     test('dismissMatch marks candidate dismissed in state', () async {
       when(
-        () => mockRepo.compare(
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () => mockRepo.compare(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
         (_) async => [
           WardrobeDedupMatch(
@@ -551,21 +679,20 @@ void main() {
         ],
       );
       when(
-        () => mockRepo.dismiss(
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () => mockRepo.dismiss(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => true);
 
-      final controller = container
-          .read(wardrobeDedupCompareControllerProvider('item-1').notifier);
+      final controller = container.read(
+        wardrobeDedupCompareControllerProvider('item-1').notifier,
+      );
       await controller.compare();
 
       final ok = await controller.dismissMatch(candidateItemId: 'item-2');
       expect(ok, isTrue);
 
-      final state =
-          container.read(wardrobeDedupCompareControllerProvider('item-1'));
+      final state = container.read(
+        wardrobeDedupCompareControllerProvider('item-1'),
+      );
       expect(state.matches.first.isDismissed, isTrue);
     });
   });

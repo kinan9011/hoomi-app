@@ -17,22 +17,22 @@ import '../../controllers/wardrobe_items_controller.dart';
 import '../../controllers/wardrobe_wishlist_detail_controller.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../../models/wardrobe_secondary_models.dart';
+import 'widgets/wardrobe_wishlist_price_chart.dart';
 
 class WardrobeWishlistDetailScreen extends ConsumerWidget {
-  const WardrobeWishlistDetailScreen({
-    super.key,
-    required this.wishlistItemId,
-  });
+  const WardrobeWishlistDetailScreen({super.key, required this.wishlistItemId});
 
   final String wishlistItemId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final state =
-        ref.watch(wardrobeWishlistDetailControllerProvider(wishlistItemId));
-    final controller = ref
-        .read(wardrobeWishlistDetailControllerProvider(wishlistItemId).notifier);
+    final state = ref.watch(
+      wardrobeWishlistDetailControllerProvider(wishlistItemId),
+    );
+    final controller = ref.read(
+      wardrobeWishlistDetailControllerProvider(wishlistItemId).notifier,
+    );
     final capabilities = ref.watch(wardrobeCapabilitiesProvider);
     final canManage = capabilities.canManageItems;
 
@@ -44,69 +44,71 @@ class WardrobeWishlistDetailScreen extends ConsumerWidget {
         child: switch (state.status) {
           WardrobeWishlistDetailStatus.initial ||
           WardrobeWishlistDetailStatus.loading => Center(
-              child: LoadingView(message: l10n.wardrobeWishlistLoadError),
-            ),
+            child: LoadingView(message: l10n.wardrobeWishlistLoadError),
+          ),
           WardrobeWishlistDetailStatus.notFound => Center(
-              child: EmptyStateView(
-                icon: Icons.favorite_border_rounded,
-                title: l10n.wardrobeWishlistEmptyTitle,
-                subtitle: l10n.wardrobeWishlistEmptyBody,
-              ),
+            child: EmptyStateView(
+              icon: Icons.favorite_border_rounded,
+              title: l10n.wardrobeWishlistEmptyTitle,
+              subtitle: l10n.wardrobeWishlistEmptyBody,
             ),
+          ),
           WardrobeWishlistDetailStatus.failure => Center(
-              child: ErrorView(
-                message: l10n.wardrobeWishlistLoadError,
-                retryLabel: l10n.retry,
-                onRetry: controller.refresh,
-              ),
+            child: ErrorView(
+              message: l10n.wardrobeWishlistLoadError,
+              retryLabel: l10n.retry,
+              onRetry: controller.refresh,
             ),
-          WardrobeWishlistDetailStatus.loaded => state.item == null
-              ? Center(
-                  child: EmptyStateView(
-                    icon: Icons.favorite_border_rounded,
-                    title: l10n.wardrobeWishlistEmptyTitle,
-                    subtitle: l10n.wardrobeWishlistEmptyBody,
-                  ),
-                )
-              : RefreshIndicator(
-                  onRefresh: controller.refresh,
-                  child: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _WishlistHeaderCard(
-                          item: state.item!,
-                          isOwner: canManage,
-                          onFulfill: () => _showFulfillDialog(
-                            context,
-                            ref,
-                            controller,
-                            state.item!,
-                          ),
-                        ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        if (state.advice.isNotEmpty) ...[
-                          _AdviceSection(advice: state.advice),
-                          const SizedBox(height: HoomiSpacing.md),
-                        ],
-                        _PriceHistorySection(
-                          priceLog: state.priceEvents,
-                          isOwner: canManage,
-                          onAddPriceEvent: (priceMinor, currency, source) =>
-                              controller.addPriceEvent(
-                            WardrobeAddPriceEventRequest(
-                              priceMinor: priceMinor,
-                              currency: currency,
-                              source: source,
+          ),
+          WardrobeWishlistDetailStatus.loaded =>
+            state.item == null
+                ? Center(
+                    child: EmptyStateView(
+                      icon: Icons.favorite_border_rounded,
+                      title: l10n.wardrobeWishlistEmptyTitle,
+                      subtitle: l10n.wardrobeWishlistEmptyBody,
+                    ),
+                  )
+                : RefreshIndicator(
+                    onRefresh: controller.refresh,
+                    child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.all(HoomiSpacing.md),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _WishlistHeaderCard(
+                            item: state.item!,
+                            isOwner: canManage,
+                            onFulfill: () => _showFulfillDialog(
+                              context,
+                              ref,
+                              controller,
+                              state.item!,
                             ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: HoomiSpacing.md),
+                          if (state.advice.isNotEmpty) ...[
+                            _AdviceSection(advice: state.advice),
+                            const SizedBox(height: HoomiSpacing.md),
+                          ],
+                          _PriceHistorySection(
+                            priceLog: state.priceEvents,
+                            targetPriceMinor: state.item!.targetPriceMinor,
+                            isOwner: canManage,
+                            onAddPriceEvent: (priceMinor, currency, source) =>
+                                controller.addPriceEvent(
+                                  WardrobeAddPriceEventRequest(
+                                    priceMinor: priceMinor,
+                                    currency: currency,
+                                    source: source,
+                                  ),
+                                ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
         },
       ),
     );
@@ -185,8 +187,9 @@ class _WishlistHeaderCard extends StatelessWidget {
                     item.product,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w700,
-                      decoration:
-                          isFulfilled ? TextDecoration.lineThrough : null,
+                      decoration: isFulfilled
+                          ? TextDecoration.lineThrough
+                          : null,
                     ),
                   ),
                 ),
@@ -273,9 +276,9 @@ class _AdviceSection extends StatelessWidget {
                 const SizedBox(width: HoomiSpacing.xs),
                 Text(
                   l10n.wardrobeWishlistAdviceHeading,
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ],
             ),
@@ -284,6 +287,14 @@ class _AdviceSection extends StatelessWidget {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 dense: true,
+                leading: Icon(
+                  finding.severity == 'block'
+                      ? Icons.error_outline
+                      : Icons.info_outline,
+                  color: finding.severity == 'block'
+                      ? colors.danger
+                      : colors.warning,
+                ),
                 title: Text(finding.subjectSummary ?? ''),
                 subtitle: finding.explanation != null
                     ? Text(finding.explanation!)
@@ -299,17 +310,16 @@ class _AdviceSection extends StatelessWidget {
 class _PriceHistorySection extends StatefulWidget {
   const _PriceHistorySection({
     required this.priceLog,
+    required this.targetPriceMinor,
     required this.isOwner,
     required this.onAddPriceEvent,
   });
 
   final List<WardrobePriceEvent> priceLog;
+  final int targetPriceMinor;
   final bool isOwner;
-  final Future<bool> Function(
-    int priceMinor,
-    String currency,
-    String source,
-  ) onAddPriceEvent;
+  final Future<bool> Function(int priceMinor, String currency, String source)
+  onAddPriceEvent;
 
   @override
   State<_PriceHistorySection> createState() => _PriceHistorySectionState();
@@ -345,6 +355,11 @@ class _PriceHistorySectionState extends State<_PriceHistorySection> {
               ],
             ),
             const SizedBox(height: HoomiSpacing.sm),
+            if (widget.priceLog.length >= 2)
+              WardrobeWishlistPriceChart(
+                priceLog: widget.priceLog,
+                targetPriceMinor: widget.targetPriceMinor,
+              ),
             if (widget.priceLog.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
@@ -361,10 +376,12 @@ class _PriceHistorySectionState extends State<_PriceHistorySection> {
                 separatorBuilder: (_, _) => const Divider(height: 1),
                 itemBuilder: (context, index) {
                   final event = widget.priceLog[index];
-                  final formattedPrice =
-                      (event.priceMinor / 100).toStringAsFixed(2);
-                  final dateStr =
-                      event.observedAt.toIso8601String().split('T').first;
+                  final formattedPrice = (event.priceMinor / 100)
+                      .toStringAsFixed(2);
+                  final dateStr = event.observedAt
+                      .toIso8601String()
+                      .split('T')
+                      .first;
 
                   return ListTile(
                     contentPadding: EdgeInsets.zero,
@@ -398,7 +415,9 @@ class _PriceHistorySectionState extends State<_PriceHistorySection> {
           children: [
             TextField(
               controller: priceController,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               decoration: InputDecoration(
                 labelText: l10n.wardrobeWishlistPriceEventPriceLabel,
                 hintText: '119.99',
@@ -430,7 +449,11 @@ class _PriceHistorySectionState extends State<_PriceHistorySection> {
       final raw = double.tryParse(priceController.text.trim()) ?? 0.0;
       final minor = (raw * 100).round();
       if (minor > 0) {
-        await widget.onAddPriceEvent(minor, 'EUR', sourceController.text.trim());
+        await widget.onAddPriceEvent(
+          minor,
+          'EUR',
+          sourceController.text.trim(),
+        );
       }
     }
   }
