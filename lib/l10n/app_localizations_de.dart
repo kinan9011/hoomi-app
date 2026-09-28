@@ -18420,6 +18420,42 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get wardrobeSharedViewerTitle => 'Geteilte Garderobe';
+
+  @override
+  String wardrobeSharedViewerSubtitle(String label) {
+    return 'Geteilt von $label';
+  }
+
+  @override
+  String get wardrobeSharedViewerEmpty =>
+      'Diese Freigabe enthält keine Artikel.';
+
+  @override
+  String get wardrobeSharedViewerExpiredTitle =>
+      'Dieser Link ist nicht mehr verfügbar';
+
+  @override
+  String get wardrobeSharedViewerExpiredBody =>
+      'Er wurde widerrufen oder ist abgelaufen.';
+
+  @override
+  String get wardrobeSharedViewerNotFoundTitle => 'Link nicht gefunden';
+
+  @override
+  String get wardrobeSharedViewerNotFoundBody =>
+      'Prüfe, ob du den vollständigen Link hast.';
+
+  @override
+  String get wardrobeSharedViewerLoadError =>
+      'Diese geteilte Garderobe konnte nicht geladen werden.';
+
+  @override
+  String wardrobeSharedViewerAddedOn(String date) {
+    return 'Hinzugefügt am $date';
+  }
+
+  @override
   String get wardrobeStatsRebuildAction => 'Statistiken neu berechnen';
 
   @override

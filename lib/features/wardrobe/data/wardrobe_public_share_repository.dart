@@ -107,3 +107,14 @@ final wardrobePublicShareRepositoryProvider =
       final baseUrl = ref.watch(currentBaseUrlProvider);
       return WardrobePublicShareRepository(baseUrl: baseUrl);
     });
+
+/// One load per token — the viewer screen watches this directly rather than
+/// driving its own controller, since there is nothing to mutate here.
+final wardrobePublicShareViewProvider = FutureProvider.autoDispose
+    .family<WardrobePublicShareView, String>((ref, token) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ref
+          .watch(wardrobePublicShareRepositoryProvider)
+          .load(token, cancelToken: cancelToken);
+    });

@@ -27,6 +27,7 @@ import '../../features/onboarding/ui/onboarding_screen.dart';
 import '../../features/onboarding/ui/splash_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
 import '../../features/shared/ui/shared_item_viewer_screen.dart';
+import '../../features/wardrobe/ui/sharing/wardrobe_public_share_screen.dart';
 import 'generated/manifest.dart';
 import 'screen_factories.dart';
 
@@ -232,6 +233,15 @@ final ShellRoute adminShellRoute = ShellRoute(
       builder: (context, state) => const AdminMcpConfigScreen(),
     ),
   ],
+);
+
+// Public wardrobe share viewer — outside auth shell, no login required.
+// Nested under /shared so `auth_redirect.dart`'s existing `/shared` bypass
+// covers it with no redirect-logic changes.
+final GoRoute wardrobePublicShareRoute = GoRoute(
+  path: '${Routes.sharedView_}/wardrobe/:token',
+  builder: (context, state) =>
+      WardrobePublicShareScreen(token: state.pathParameters['token']!),
 );
 
 // Public shared-item viewer — outside auth shell, no login required

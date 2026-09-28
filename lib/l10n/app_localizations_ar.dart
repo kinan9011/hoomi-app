@@ -18274,6 +18274,39 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get wardrobeSharedViewerTitle => 'خزانة ملابس مشتركة';
+
+  @override
+  String wardrobeSharedViewerSubtitle(String label) {
+    return 'شاركها $label';
+  }
+
+  @override
+  String get wardrobeSharedViewerEmpty => 'لا تحتوي هذه المشاركة على أي قطع.';
+
+  @override
+  String get wardrobeSharedViewerExpiredTitle => 'هذا الرابط لم يعد متاحًا';
+
+  @override
+  String get wardrobeSharedViewerExpiredBody => 'تم إلغاؤه أو انتهت صلاحيته.';
+
+  @override
+  String get wardrobeSharedViewerNotFoundTitle => 'الرابط غير موجود';
+
+  @override
+  String get wardrobeSharedViewerNotFoundBody =>
+      'تحقق من أن لديك الرابط كاملاً.';
+
+  @override
+  String get wardrobeSharedViewerLoadError =>
+      'تعذّر تحميل خزانة الملابس المشتركة هذه.';
+
+  @override
+  String wardrobeSharedViewerAddedOn(String date) {
+    return 'أُضيفت في $date';
+  }
+
+  @override
   String get wardrobeStatsRebuildAction => 'إعادة بناء الإحصاءات';
 
   @override

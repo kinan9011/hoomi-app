@@ -7410,6 +7410,25 @@
       "label": { "type": "String" }
     }
   },
+  "wardrobeSharedViewerTitle": "خزانة ملابس مشتركة",
+  "wardrobeSharedViewerSubtitle": "شاركها {label}",
+  "@wardrobeSharedViewerSubtitle": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
+  "wardrobeSharedViewerEmpty": "لا تحتوي هذه المشاركة على أي قطع.",
+  "wardrobeSharedViewerExpiredTitle": "هذا الرابط لم يعد متاحًا",
+  "wardrobeSharedViewerExpiredBody": "تم إلغاؤه أو انتهت صلاحيته.",
+  "wardrobeSharedViewerNotFoundTitle": "الرابط غير موجود",
+  "wardrobeSharedViewerNotFoundBody": "تحقق من أن لديك الرابط كاملاً.",
+  "wardrobeSharedViewerLoadError": "تعذّر تحميل خزانة الملابس المشتركة هذه.",
+  "wardrobeSharedViewerAddedOn": "أُضيفت في {date}",
+  "@wardrobeSharedViewerAddedOn": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
   "wardrobeStatsRebuildAction": "إعادة بناء الإحصاءات",
   "wardrobeStatsRebuildConfirmTitle": "إعادة بناء إحصاءات الارتداء؟",
   "wardrobeStatsRebuildConfirmBody": "يعيد حساب عدد مرات الارتداء والتكلفة لكل ارتداء لكل قطعة من سجل الارتداء. قد يستغرق ذلك وقتًا لخزانة كبيرة.",

@@ -144,6 +144,17 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
         final token = uri.pathSegments.first;
         router.go('${Routes.sharedView_}/$token');
 
+      case 'wardrobe':
+        // hoomi://wardrobe/shares/<token> — routed under /shared so the
+        // existing unauthenticated-route bypass in auth_redirect.dart
+        // covers it with no changes there.
+        if (uri.pathSegments.length < 2 || uri.pathSegments[0] != 'shares') {
+          printLog('[App] unhandled wardrobe deep link path: ${uri.path}');
+          return;
+        }
+        final token = uri.pathSegments[1];
+        router.go('${Routes.sharedView_}/wardrobe/$token');
+
       default:
         printLog('[App] unhandled deep link host: ${uri.host}');
     }

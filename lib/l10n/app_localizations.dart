@@ -32650,6 +32650,60 @@ abstract class AppLocalizations {
   /// **'\"{label}\" will no longer be able to view these items.'**
   String wardrobeShareRevokeConfirmBody(String label);
 
+  /// No description provided for @wardrobeSharedViewerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared wardrobe'**
+  String get wardrobeSharedViewerTitle;
+
+  /// No description provided for @wardrobeSharedViewerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by {label}'**
+  String wardrobeSharedViewerSubtitle(String label);
+
+  /// No description provided for @wardrobeSharedViewerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This share has no items.'**
+  String get wardrobeSharedViewerEmpty;
+
+  /// No description provided for @wardrobeSharedViewerExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This link is no longer available'**
+  String get wardrobeSharedViewerExpiredTitle;
+
+  /// No description provided for @wardrobeSharedViewerExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It was revoked or has expired.'**
+  String get wardrobeSharedViewerExpiredBody;
+
+  /// No description provided for @wardrobeSharedViewerNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link not found'**
+  String get wardrobeSharedViewerNotFoundTitle;
+
+  /// No description provided for @wardrobeSharedViewerNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that you have the full link.'**
+  String get wardrobeSharedViewerNotFoundBody;
+
+  /// No description provided for @wardrobeSharedViewerLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this shared wardrobe.'**
+  String get wardrobeSharedViewerLoadError;
+
+  /// No description provided for @wardrobeSharedViewerAddedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {date}'**
+  String wardrobeSharedViewerAddedOn(String date);
+
   /// No description provided for @wardrobeStatsRebuildAction.
   ///
   /// In en, this message translates to:

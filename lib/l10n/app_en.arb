@@ -12418,6 +12418,25 @@
       "label": { "type": "String" }
     }
   },
+  "wardrobeSharedViewerTitle": "Shared wardrobe",
+  "wardrobeSharedViewerSubtitle": "Shared by {label}",
+  "@wardrobeSharedViewerSubtitle": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
+  "wardrobeSharedViewerEmpty": "This share has no items.",
+  "wardrobeSharedViewerExpiredTitle": "This link is no longer available",
+  "wardrobeSharedViewerExpiredBody": "It was revoked or has expired.",
+  "wardrobeSharedViewerNotFoundTitle": "Link not found",
+  "wardrobeSharedViewerNotFoundBody": "Check that you have the full link.",
+  "wardrobeSharedViewerLoadError": "Couldn't load this shared wardrobe.",
+  "wardrobeSharedViewerAddedOn": "Added {date}",
+  "@wardrobeSharedViewerAddedOn": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
   "wardrobeStatsRebuildAction": "Rebuild stats",
   "wardrobeStatsRebuildConfirmTitle": "Rebuild wear stats?",
   "wardrobeStatsRebuildConfirmBody": "Recomputes times-worn and cost-per-wear for every item from the wear log. This can take a moment for a large wardrobe.",

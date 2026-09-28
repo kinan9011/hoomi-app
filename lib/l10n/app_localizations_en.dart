@@ -18210,6 +18210,41 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get wardrobeSharedViewerTitle => 'Shared wardrobe';
+
+  @override
+  String wardrobeSharedViewerSubtitle(String label) {
+    return 'Shared by $label';
+  }
+
+  @override
+  String get wardrobeSharedViewerEmpty => 'This share has no items.';
+
+  @override
+  String get wardrobeSharedViewerExpiredTitle =>
+      'This link is no longer available';
+
+  @override
+  String get wardrobeSharedViewerExpiredBody =>
+      'It was revoked or has expired.';
+
+  @override
+  String get wardrobeSharedViewerNotFoundTitle => 'Link not found';
+
+  @override
+  String get wardrobeSharedViewerNotFoundBody =>
+      'Check that you have the full link.';
+
+  @override
+  String get wardrobeSharedViewerLoadError =>
+      'Couldn\'t load this shared wardrobe.';
+
+  @override
+  String wardrobeSharedViewerAddedOn(String date) {
+    return 'Added $date';
+  }
+
+  @override
   String get wardrobeStatsRebuildAction => 'Rebuild stats';
 
   @override
