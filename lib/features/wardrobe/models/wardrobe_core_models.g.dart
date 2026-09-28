@@ -843,8 +843,8 @@ _$WardrobeCoverageImpl _$$WardrobeCoverageImplFromJson(
   wornAtLeastOnce: (json['worn_at_least_once'] as num?)?.toInt() ?? 0,
   neverWorn: (json['never_worn'] as num?)?.toInt() ?? 0,
   daysSinceFirstLog: (json['days_since_first_log'] as num?)?.toInt() ?? 0,
-  wearsLast30Days: (json['wears_last30_days'] as num?)?.toInt() ?? 0,
-  gapsInLast90: (json['gaps_in_last90'] as num?)?.toInt() ?? 0,
+  wearsLast30Days: (json['wears_last_30_days'] as num?)?.toInt() ?? 0,
+  gapsInLast90: (json['gaps_in_last_90'] as num?)?.toInt() ?? 0,
   stale: json['stale'] as bool? ?? false,
   loggedFraction: (json['logged_fraction'] as num?)?.toDouble() ?? 0.0,
 );
@@ -855,8 +855,8 @@ Map<String, dynamic> _$$WardrobeCoverageImplToJson(
   'worn_at_least_once': instance.wornAtLeastOnce,
   'never_worn': instance.neverWorn,
   'days_since_first_log': instance.daysSinceFirstLog,
-  'wears_last30_days': instance.wearsLast30Days,
-  'gaps_in_last90': instance.gapsInLast90,
+  'wears_last_30_days': instance.wearsLast30Days,
+  'gaps_in_last_90': instance.gapsInLast90,
   'stale': instance.stale,
   'logged_fraction': instance.loggedFraction,
 };

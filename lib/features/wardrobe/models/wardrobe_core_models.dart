@@ -795,8 +795,12 @@ class WardrobeCoverage with _$WardrobeCoverage {
     @Default(0) int wornAtLeastOnce,
     @Default(0) int neverWorn,
     @Default(0) int daysSinceFirstLog,
-    @Default(0) int wearsLast30Days,
-    @Default(0) int gapsInLast90,
+    // FieldRename.snake mis-renders the digit boundary as wears_last30_days /
+    // gaps_in_last90; the backend (statsvc/service.go) sends
+    // wears_last_30_days / gaps_in_last_90 — pin explicitly (same bug class
+    // fixed for WardrobeSuggestionKindStat.total30d in Wave 7).
+    @Default(0) @JsonKey(name: 'wears_last_30_days') int wearsLast30Days,
+    @Default(0) @JsonKey(name: 'gaps_in_last_90') int gapsInLast90,
     @Default(false) bool stale,
     @Default(0.0) double loggedFraction,
   }) = _WardrobeCoverage;

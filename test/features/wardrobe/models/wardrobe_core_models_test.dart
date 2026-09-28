@@ -332,6 +332,12 @@ void main() {
 
       expect(coverage.loggedFraction, 0.83);
       expect(coverage.toJson()['logged_fraction'], 0.83);
+      // Digit-boundary regression: FieldRename.snake alone renders these as
+      // wears_last30_days / gaps_in_last90, silently defaulting both to 0.
+      expect(coverage.wearsLast30Days, 27);
+      expect(coverage.gapsInLast90, 3);
+      expect(coverage.toJson()['wears_last_30_days'], 27);
+      expect(coverage.toJson()['gaps_in_last_90'], 3);
     });
   });
 

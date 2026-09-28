@@ -10385,8 +10385,14 @@ WardrobeCoverage _$WardrobeCoverageFromJson(Map<String, dynamic> json) {
 mixin _$WardrobeCoverage {
   int get wornAtLeastOnce => throw _privateConstructorUsedError;
   int get neverWorn => throw _privateConstructorUsedError;
-  int get daysSinceFirstLog => throw _privateConstructorUsedError;
+  int get daysSinceFirstLog =>
+      throw _privateConstructorUsedError; // FieldRename.snake mis-renders the digit boundary as wears_last30_days /
+  // gaps_in_last90; the backend (statsvc/service.go) sends
+  // wears_last_30_days / gaps_in_last_90 — pin explicitly (same bug class
+  // fixed for WardrobeSuggestionKindStat.total30d in Wave 7).
+  @JsonKey(name: 'wears_last_30_days')
   int get wearsLast30Days => throw _privateConstructorUsedError;
+  @JsonKey(name: 'gaps_in_last_90')
   int get gapsInLast90 => throw _privateConstructorUsedError;
   bool get stale => throw _privateConstructorUsedError;
   double get loggedFraction => throw _privateConstructorUsedError;
@@ -10412,8 +10418,8 @@ abstract class $WardrobeCoverageCopyWith<$Res> {
     int wornAtLeastOnce,
     int neverWorn,
     int daysSinceFirstLog,
-    int wearsLast30Days,
-    int gapsInLast90,
+    @JsonKey(name: 'wears_last_30_days') int wearsLast30Days,
+    @JsonKey(name: 'gaps_in_last_90') int gapsInLast90,
     bool stale,
     double loggedFraction,
   });
@@ -10491,8 +10497,8 @@ abstract class _$$WardrobeCoverageImplCopyWith<$Res>
     int wornAtLeastOnce,
     int neverWorn,
     int daysSinceFirstLog,
-    int wearsLast30Days,
-    int gapsInLast90,
+    @JsonKey(name: 'wears_last_30_days') int wearsLast30Days,
+    @JsonKey(name: 'gaps_in_last_90') int gapsInLast90,
     bool stale,
     double loggedFraction,
   });
@@ -10563,8 +10569,8 @@ class _$WardrobeCoverageImpl implements _WardrobeCoverage {
     this.wornAtLeastOnce = 0,
     this.neverWorn = 0,
     this.daysSinceFirstLog = 0,
-    this.wearsLast30Days = 0,
-    this.gapsInLast90 = 0,
+    @JsonKey(name: 'wears_last_30_days') this.wearsLast30Days = 0,
+    @JsonKey(name: 'gaps_in_last_90') this.gapsInLast90 = 0,
     this.stale = false,
     this.loggedFraction = 0.0,
   });
@@ -10581,11 +10587,15 @@ class _$WardrobeCoverageImpl implements _WardrobeCoverage {
   @override
   @JsonKey()
   final int daysSinceFirstLog;
+  // FieldRename.snake mis-renders the digit boundary as wears_last30_days /
+  // gaps_in_last90; the backend (statsvc/service.go) sends
+  // wears_last_30_days / gaps_in_last_90 — pin explicitly (same bug class
+  // fixed for WardrobeSuggestionKindStat.total30d in Wave 7).
   @override
-  @JsonKey()
+  @JsonKey(name: 'wears_last_30_days')
   final int wearsLast30Days;
   @override
-  @JsonKey()
+  @JsonKey(name: 'gaps_in_last_90')
   final int gapsInLast90;
   @override
   @JsonKey()
@@ -10654,8 +10664,8 @@ abstract class _WardrobeCoverage implements WardrobeCoverage {
     final int wornAtLeastOnce,
     final int neverWorn,
     final int daysSinceFirstLog,
-    final int wearsLast30Days,
-    final int gapsInLast90,
+    @JsonKey(name: 'wears_last_30_days') final int wearsLast30Days,
+    @JsonKey(name: 'gaps_in_last_90') final int gapsInLast90,
     final bool stale,
     final double loggedFraction,
   }) = _$WardrobeCoverageImpl;
@@ -10668,10 +10678,15 @@ abstract class _WardrobeCoverage implements WardrobeCoverage {
   @override
   int get neverWorn;
   @override
-  int get daysSinceFirstLog;
+  int get daysSinceFirstLog; // FieldRename.snake mis-renders the digit boundary as wears_last30_days /
+  // gaps_in_last90; the backend (statsvc/service.go) sends
+  // wears_last_30_days / gaps_in_last_90 — pin explicitly (same bug class
+  // fixed for WardrobeSuggestionKindStat.total30d in Wave 7).
   @override
+  @JsonKey(name: 'wears_last_30_days')
   int get wearsLast30Days;
   @override
+  @JsonKey(name: 'gaps_in_last_90')
   int get gapsInLast90;
   @override
   bool get stale;
