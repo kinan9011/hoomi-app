@@ -18365,6 +18365,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Marketplace description copied to clipboard';
 
   @override
+  String get wardrobeResaleExportAction => 'Export package';
+
+  @override
+  String get wardrobeResaleExportNoPhotos =>
+      'No exportable photos on this item yet.';
+
+  @override
+  String get wardrobeResaleExportError => 'Couldn\'t export this listing';
+
+  @override
   String get wardrobeDedupHeading => 'Duplicate & similarity check';
 
   @override

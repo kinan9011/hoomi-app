@@ -294,7 +294,11 @@ class WardrobeItemDetailScreen extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: HoomiSpacing.md),
-              WardrobeResaleSection(itemId: itemId, isOwner: canManage),
+              WardrobeResaleSection(
+                itemId: itemId,
+                isOwner: canManage,
+                photos: state.photos,
+              ),
               const SizedBox(height: HoomiSpacing.md),
               WardrobeDedupSection(itemId: itemId, isOwner: canManage),
               const SizedBox(height: HoomiSpacing.xl),

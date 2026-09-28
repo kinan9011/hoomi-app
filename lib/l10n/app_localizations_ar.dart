@@ -18428,6 +18428,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeResaleCopiedSnackbar => 'تم نسخ وصف المنصة إلى الحافظة';
 
   @override
+  String get wardrobeResaleExportAction => 'تصدير الحزمة';
+
+  @override
+  String get wardrobeResaleExportNoPhotos =>
+      'لا توجد صور قابلة للتصدير لهذه القطعة بعد.';
+
+  @override
+  String get wardrobeResaleExportError => 'تعذّر تصدير هذا العرض';
+
+  @override
   String get wardrobeDedupHeading => 'فحص التطابق والتشابه';
 
   @override

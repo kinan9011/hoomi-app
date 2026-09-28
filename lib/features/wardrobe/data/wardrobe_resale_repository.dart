@@ -3,6 +3,8 @@
 // Manages resale listing lifecycle (draft, listed, price reductions, below-floor
 // confirmation, sold, unmark, delist), photos, and platform description previews.
 
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,10 +14,11 @@ import '../../../core/api/wardrobe_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/wardrobe_secondary_models.dart';
 
-final wardrobeResaleRepositoryProvider =
-    Provider<WardrobeResaleRepository>((ref) {
-      return WardrobeResaleRepository(ref.watch(dioProvider));
-    });
+final wardrobeResaleRepositoryProvider = Provider<WardrobeResaleRepository>((
+  ref,
+) {
+  return WardrobeResaleRepository(ref.watch(dioProvider));
+});
 
 class WardrobeResaleRepository {
   const WardrobeResaleRepository(this._dio);
@@ -167,6 +170,27 @@ class WardrobeResaleRepository {
       ),
     );
     return true;
+  }
+
+  /// GET .../resale/export?shape=&photo_ids=... — a ZIP (description.txt,
+  /// item specifics, EXIF-stripped photos). `photoIds` must already be
+  /// linked via [addPhoto] — the backend intersects the requested ids with
+  /// the listing's linked photos, silently dropping anything else.
+  Future<Uint8List> exportPackage(
+    String itemId, {
+    required String shape,
+    required List<String> photoIds,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<int>>(
+        WardrobeApiPaths.itemResaleExport(itemId),
+        queryParameters: {'shape': shape, 'photo_ids': photoIds.join(',')},
+        options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
+      ),
+    );
+    return Uint8List.fromList(response.data ?? const []);
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

@@ -33028,6 +33028,24 @@ abstract class AppLocalizations {
   /// **'Marketplace description copied to clipboard'**
   String get wardrobeResaleCopiedSnackbar;
 
+  /// No description provided for @wardrobeResaleExportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export package'**
+  String get wardrobeResaleExportAction;
+
+  /// No description provided for @wardrobeResaleExportNoPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No exportable photos on this item yet.'**
+  String get wardrobeResaleExportNoPhotos;
+
+  /// No description provided for @wardrobeResaleExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t export this listing'**
+  String get wardrobeResaleExportError;
+
   /// No description provided for @wardrobeDedupHeading.
   ///
   /// In en, this message translates to:

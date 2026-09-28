@@ -4,25 +4,37 @@
 // price reductions, marketplace formatted descriptions, and mark sold with
 // below-floor confirmation handling.
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../../../../../core/api/app_exception.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/hoomi_card.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_resale_controller.dart';
+import '../../../models/wardrobe_core_models.dart';
 import '../../../models/wardrobe_secondary_models.dart';
+
+/// Resale export "shapes" the backend supports — also the export ZIP's
+/// filename shape segment (`GET .../resale/export?shape=...`).
+const List<String> kWardrobeResaleShapes = ['kleinanzeigen', 'vinted', 'ebay'];
 
 class WardrobeResaleSection extends ConsumerWidget {
   const WardrobeResaleSection({
     required this.itemId,
     required this.isOwner,
+    required this.photos,
     super.key,
   });
 
   final String itemId;
   final bool isOwner;
+  final List<WardrobePhoto> photos;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -69,7 +81,8 @@ class WardrobeResaleSection extends ConsumerWidget {
                 FilledButton.icon(
                   icon: const Icon(Icons.add, size: 16),
                   label: Text(l10n.wardrobeResaleCreateAction),
-                  onPressed: () => _showCreateListingDialog(context, controller),
+                  onPressed: () =>
+                      _showCreateListingDialog(context, controller),
                 ),
               ],
             ] else ...[
@@ -81,6 +94,7 @@ class WardrobeResaleSection extends ConsumerWidget {
                   listing: listing,
                   state: state,
                   controller: controller,
+                  photos: photos,
                 ),
             ],
           ],
@@ -171,8 +185,7 @@ class WardrobeResaleSection extends ConsumerWidget {
                       ? 'Listing'
                       : titleCtrl.text.trim(),
                   initialAskingPriceMinor: (askingVal * 100).round(),
-                  minPriceMinor:
-                      minVal != null ? (minVal * 100).round() : null,
+                  minPriceMinor: minVal != null ? (minVal * 100).round() : null,
                   platform: platformCtrl.text.trim(),
                   customDescription: descCtrl.text.trim(),
                 ),
@@ -194,8 +207,9 @@ class _ListingInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final askingStr =
-        (listing.currentAskingPriceMinor / 100).toStringAsFixed(2);
+    final askingStr = (listing.currentAskingPriceMinor / 100).toStringAsFixed(
+      2,
+    );
     final minStr = listing.minPriceMinor != null
         ? (listing.minPriceMinor! / 100).toStringAsFixed(2)
         : null;
@@ -206,9 +220,9 @@ class _ListingInfo extends StatelessWidget {
         if (listing.title != null && listing.title!.isNotEmpty)
           Text(
             listing.title!,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
         const SizedBox(height: 2),
         Text(
@@ -227,50 +241,81 @@ class _ListingInfo extends StatelessWidget {
   }
 }
 
-class _ResaleActions extends StatelessWidget {
+class _ResaleActions extends StatefulWidget {
   const _ResaleActions({
     required this.itemId,
     required this.listing,
     required this.state,
     required this.controller,
+    required this.photos,
   });
 
   final String itemId;
   final WardrobeResaleListing listing;
   final WardrobeResaleState state;
   final WardrobeResaleController controller;
+  final List<WardrobePhoto> photos;
+
+  @override
+  State<_ResaleActions> createState() => _ResaleActionsState();
+}
+
+class _ResaleActionsState extends State<_ResaleActions> {
+  String _shape = kWardrobeResaleShapes.first;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final listing = widget.listing;
+    final controller = widget.controller;
     final isSold = listing.status == WardrobeResaleStatus.sold;
 
-    return Wrap(
-      spacing: HoomiSpacing.xs,
-      runSpacing: HoomiSpacing.xs,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (!isSold) ...[
-          OutlinedButton(
-            onPressed: () => _showReducePriceDialog(context),
-            child: Text(l10n.wardrobeResaleReducePriceAction),
-          ),
-          OutlinedButton(
-            onPressed: () => _showMarkSoldDialog(context),
-            child: Text(l10n.wardrobeResaleMarkSoldAction),
-          ),
-          OutlinedButton(
-            onPressed: controller.delist,
-            child: Text(l10n.wardrobeResaleDelistAction),
-          ),
-        ] else
-          OutlinedButton(
-            onPressed: controller.unmarkSold,
-            child: Text(l10n.wardrobeResaleUnmarkSoldAction),
-          ),
-        OutlinedButton.icon(
-          icon: const Icon(Icons.copy, size: 16),
-          label: Text(l10n.wardrobeResaleCopyDescriptionAction),
-          onPressed: () => _copyDescription(context),
+        SegmentedButton<String>(
+          segments: [
+            for (final shape in kWardrobeResaleShapes)
+              ButtonSegment(value: shape, label: Text(shape)),
+          ],
+          selected: {_shape},
+          onSelectionChanged: (selection) =>
+              setState(() => _shape = selection.first),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+        Wrap(
+          spacing: HoomiSpacing.xs,
+          runSpacing: HoomiSpacing.xs,
+          children: [
+            if (!isSold) ...[
+              OutlinedButton(
+                onPressed: () => _showReducePriceDialog(context),
+                child: Text(l10n.wardrobeResaleReducePriceAction),
+              ),
+              OutlinedButton(
+                onPressed: () => _showMarkSoldDialog(context),
+                child: Text(l10n.wardrobeResaleMarkSoldAction),
+              ),
+              OutlinedButton(
+                onPressed: controller.delist,
+                child: Text(l10n.wardrobeResaleDelistAction),
+              ),
+            ] else
+              OutlinedButton(
+                onPressed: controller.unmarkSold,
+                child: Text(l10n.wardrobeResaleUnmarkSoldAction),
+              ),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.copy, size: 16),
+              label: Text(l10n.wardrobeResaleCopyDescriptionAction),
+              onPressed: () => _copyDescription(context),
+            ),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.ios_share, size: 16),
+              label: Text(l10n.wardrobeResaleExportAction),
+              onPressed: () => _showExportSheet(context),
+            ),
+          ],
         ),
       ],
     );
@@ -278,13 +323,25 @@ class _ResaleActions extends StatelessWidget {
 
   Future<void> _copyDescription(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
-    final text = await controller.fetchDescription('kleinanzeigen');
+    final text = await widget.controller.fetchDescription(_shape);
     await Clipboard.setData(ClipboardData(text: text));
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.wardrobeResaleCopiedSnackbar)),
       );
     }
+  }
+
+  void _showExportSheet(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => _ExportSheet(
+        controller: widget.controller,
+        photos: widget.photos,
+        initialShape: _shape,
+      ),
+    );
   }
 
   void _showReducePriceDialog(BuildContext context) {
@@ -328,7 +385,7 @@ class _ResaleActions extends StatelessWidget {
               final val = double.tryParse(priceCtrl.text.trim()) ?? 0.0;
               final minor = (val * 100).round();
               if (minor > 0) {
-                controller.reducePrice(minor, reasonCtrl.text.trim());
+                widget.controller.reducePrice(minor, reasonCtrl.text.trim());
                 Navigator.of(ctx).pop();
               }
             },
@@ -415,11 +472,11 @@ class _ResaleActions extends StatelessWidget {
                 forceSell: false,
               );
 
-              final success = await controller.markSold(req);
+              final success = await widget.controller.markSold(req);
               if (!ctx.mounted) return;
               Navigator.of(ctx).pop();
 
-              if (!success && state.pendingWarning != null) {
+              if (!success && widget.state.pendingWarning != null) {
                 // Show below-floor confirmation dialog
                 _showBelowFloorWarningDialog(context, req);
               }
@@ -448,7 +505,7 @@ class _ResaleActions extends StatelessWidget {
           ),
           FilledButton(
             onPressed: () {
-              controller.markSold(originalReq.copyWith(forceSell: true));
+              widget.controller.markSold(originalReq.copyWith(forceSell: true));
               Navigator.of(ctx).pop();
             },
             child: Text(l10n.wardrobeResaleForceSellAction),
@@ -456,5 +513,157 @@ class _ResaleActions extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Export-package sheet: pick a shape + which of the item's photos to
+/// include, then share the resulting ZIP. The listing GET doesn't say
+/// which photos are already linked, and `addPhoto` has no unique index (see
+/// the Wave 5 plan doc), so this always reconciles from scratch — remove
+/// every currently-eligible photo, then re-add only the selected ones. Only
+/// non-private, exportable photos are offered (private/imported photos are
+/// rejected server-side anyway).
+class _ExportSheet extends StatefulWidget {
+  const _ExportSheet({
+    required this.controller,
+    required this.photos,
+    required this.initialShape,
+  });
+
+  final WardrobeResaleController controller;
+  final List<WardrobePhoto> photos;
+  final String initialShape;
+
+  @override
+  State<_ExportSheet> createState() => _ExportSheetState();
+}
+
+class _ExportSheetState extends State<_ExportSheet> {
+  late String _shape = widget.initialShape;
+  late final Set<String> _selected = {
+    for (final photo in _eligiblePhotos) photo.id,
+  };
+  bool _busy = false;
+
+  List<WardrobePhoto> get _eligiblePhotos =>
+      widget.photos.where((p) => !p.private && p.exportable).toList();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final eligible = _eligiblePhotos;
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: EdgeInsets.only(
+          left: HoomiSpacing.lg,
+          right: HoomiSpacing.lg,
+          top: HoomiSpacing.lg,
+          bottom: HoomiSpacing.lg + MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.wardrobeResaleExportAction,
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            SegmentedButton<String>(
+              segments: [
+                for (final shape in kWardrobeResaleShapes)
+                  ButtonSegment(value: shape, label: Text(shape)),
+              ],
+              selected: {_shape},
+              onSelectionChanged: (selection) =>
+                  setState(() => _shape = selection.first),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            if (eligible.isEmpty)
+              Text(
+                l10n.wardrobeResaleExportNoPhotos,
+                style: Theme.of(context).textTheme.bodySmall,
+              )
+            else
+              Wrap(
+                spacing: HoomiSpacing.xs,
+                runSpacing: HoomiSpacing.xs,
+                children: [
+                  for (final photo in eligible)
+                    FilterChip(
+                      label: Text(photo.photoType),
+                      selected: _selected.contains(photo.id),
+                      onSelected: _busy
+                          ? null
+                          : (value) => setState(() {
+                              if (value) {
+                                _selected.add(photo.id);
+                              } else {
+                                _selected.remove(photo.id);
+                              }
+                            }),
+                    ),
+                ],
+              ),
+            const SizedBox(height: HoomiSpacing.lg),
+            FilledButton(
+              onPressed: (_busy || _selected.isEmpty) ? null : _export,
+              child: _busy
+                  ? const SizedBox.square(
+                      dimension: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                  : Text(l10n.wardrobeResaleExportAction),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _export() async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    File? exportFile;
+    try {
+      final eligibleIds = _eligiblePhotos.map((p) => p.id).toSet();
+      for (final id in eligibleIds) {
+        if (_selected.contains(id)) {
+          await widget.controller.addPhoto(id);
+        } else {
+          await widget.controller.removePhoto(id);
+        }
+      }
+      final bytes = await widget.controller.exportPackage(
+        shape: _shape,
+        photoIds: _selected.toList(),
+      );
+      if (!mounted) return;
+      final dir = await getTemporaryDirectory();
+      exportFile = File('${dir.path}/wardrobe-resale-$_shape.zip');
+      await exportFile.writeAsBytes(bytes, flush: true);
+      if (!mounted) return;
+      await Share.shareXFiles([XFile(exportFile.path)]);
+      if (!mounted) return;
+      Navigator.of(context).pop();
+    } catch (error) {
+      if (!mounted) return;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            userErrorMessage(error, l10n.wardrobeResaleExportError),
+          ),
+        ),
+      );
+      setState(() => _busy = false);
+    }
   }
 }

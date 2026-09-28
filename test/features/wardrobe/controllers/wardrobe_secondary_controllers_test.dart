@@ -60,6 +60,9 @@ void main() {
     );
     registerFallbackValue(const WardrobeResaleUpdateListingRequest());
     registerFallbackValue(
+      const WardrobeResaleAddPhotoRequest(photoMetaId: 'fallback'),
+    );
+    registerFallbackValue(
       const WardrobeResaleReducePriceRequest(
         newAskingPriceMinor: 1000,
         reason: 'drop',
@@ -619,6 +622,82 @@ void main() {
       final state = container.read(wardrobeResaleControllerProvider('item-1'));
       expect(state.listing?.status, 'sold');
       expect(state.pendingWarning, isNull);
+    });
+
+    test('addPhoto posts photoMetaId and reports success', () async {
+      when(
+        () => mockRepo.fetchListing(
+          'item-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const WardrobeResaleGetListingResponse(priceHistory: []),
+      );
+      when(
+        () => mockRepo.addPhoto(
+          'item-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => true);
+
+      final controller = container.read(
+        wardrobeResaleControllerProvider('item-1').notifier,
+      );
+      await controller.refresh();
+
+      final ok = await controller.addPhoto('photo-1');
+
+      expect(ok, isTrue);
+      final sent =
+          verify(
+                () => mockRepo.addPhoto(
+                  'item-1',
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as WardrobeResaleAddPhotoRequest;
+      expect(sent.photoMetaId, 'photo-1');
+      expect(
+        container
+            .read(wardrobeResaleControllerProvider('item-1'))
+            .addPhotoStatus,
+        WardrobeMutationStatus.success,
+      );
+    });
+
+    test('removePhoto reports failure without throwing', () async {
+      when(
+        () => mockRepo.fetchListing(
+          'item-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const WardrobeResaleGetListingResponse(priceHistory: []),
+      );
+      when(
+        () => mockRepo.removePhoto(
+          'item-1',
+          'photo-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(Exception('boom'));
+
+      final controller = container.read(
+        wardrobeResaleControllerProvider('item-1').notifier,
+      );
+      await controller.refresh();
+
+      final ok = await controller.removePhoto('photo-1');
+
+      expect(ok, isFalse);
+      expect(
+        container
+            .read(wardrobeResaleControllerProvider('item-1'))
+            .removePhotoStatus,
+        WardrobeMutationStatus.failure,
+      );
     });
   });
 

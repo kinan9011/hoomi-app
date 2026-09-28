@@ -18578,6 +18578,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Marktplatz-Beschreibung in Zwischenablage kopiert';
 
   @override
+  String get wardrobeResaleExportAction => 'Paket exportieren';
+
+  @override
+  String get wardrobeResaleExportNoPhotos =>
+      'Für diesen Artikel gibt es noch keine exportierbaren Fotos.';
+
+  @override
+  String get wardrobeResaleExportError =>
+      'Dieses Angebot konnte nicht exportiert werden';
+
+  @override
   String get wardrobeDedupHeading => 'Duplikat- & Ähnlichkeitsprüfung';
 
   @override

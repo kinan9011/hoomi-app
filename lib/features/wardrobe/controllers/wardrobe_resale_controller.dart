@@ -3,6 +3,8 @@
 // Manages item resale listing lifecycle, price reductions, below-floor
 // confirmation warnings, sold/unmark state, and marketplace description previews.
 
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -266,7 +268,11 @@ class WardrobeResaleController extends StateNotifier<WardrobeResaleState> {
       return true;
     } catch (error) {
       if (!mounted) return false;
-      printError(error, null, '[WardrobeResaleController] createListing failed');
+      printError(
+        error,
+        null,
+        '[WardrobeResaleController] createListing failed',
+      );
       state = state.copyWith(
         createStatus: WardrobeMutationStatus.failure,
         createError: error,
@@ -295,7 +301,11 @@ class WardrobeResaleController extends StateNotifier<WardrobeResaleState> {
       return true;
     } catch (error) {
       if (!mounted) return false;
-      printError(error, null, '[WardrobeResaleController] updateListing failed');
+      printError(
+        error,
+        null,
+        '[WardrobeResaleController] updateListing failed',
+      );
       state = state.copyWith(
         updateStatus: WardrobeMutationStatus.failure,
         updateError: error,
@@ -437,6 +447,64 @@ class WardrobeResaleController extends StateNotifier<WardrobeResaleState> {
     return _repository.fetchDescription(
       itemId,
       shape: shape,
+      cancelToken: _cancelToken,
+    );
+  }
+
+  Future<bool> addPhoto(String photoMetaId) async {
+    state = state.copyWith(
+      addPhotoStatus: WardrobeMutationStatus.submitting,
+      clearAddPhotoError: true,
+    );
+    try {
+      await _repository.addPhoto(
+        itemId,
+        WardrobeResaleAddPhotoRequest(photoMetaId: photoMetaId),
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return true;
+      state = state.copyWith(addPhotoStatus: WardrobeMutationStatus.success);
+      return true;
+    } catch (error) {
+      if (!mounted) return false;
+      printError(error, null, '[WardrobeResaleController] addPhoto failed');
+      state = state.copyWith(
+        addPhotoStatus: WardrobeMutationStatus.failure,
+        addPhotoError: error,
+      );
+      return false;
+    }
+  }
+
+  Future<bool> removePhoto(String photoId) async {
+    state = state.copyWith(
+      removePhotoStatus: WardrobeMutationStatus.submitting,
+      clearRemovePhotoError: true,
+    );
+    try {
+      await _repository.removePhoto(itemId, photoId, cancelToken: _cancelToken);
+      if (!mounted) return true;
+      state = state.copyWith(removePhotoStatus: WardrobeMutationStatus.success);
+      return true;
+    } catch (error) {
+      if (!mounted) return false;
+      printError(error, null, '[WardrobeResaleController] removePhoto failed');
+      state = state.copyWith(
+        removePhotoStatus: WardrobeMutationStatus.failure,
+        removePhotoError: error,
+      );
+      return false;
+    }
+  }
+
+  Future<Uint8List> exportPackage({
+    required String shape,
+    required List<String> photoIds,
+  }) {
+    return _repository.exportPackage(
+      itemId,
+      shape: shape,
+      photoIds: photoIds,
       cancelToken: _cancelToken,
     );
   }
