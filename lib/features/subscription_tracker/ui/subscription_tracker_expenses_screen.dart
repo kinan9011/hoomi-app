@@ -466,15 +466,11 @@ class _SubscriptionList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (subscriptions.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.xl),
-          child: Text(
-            AppLocalizations.of(context)!.subTrackerNoSubscriptions,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
-          ),
+      return Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.xl),
+        child: EmptyStateView(
+          icon: Icons.subscriptions_outlined,
+          title: AppLocalizations.of(context)!.subTrackerNoSubscriptions,
         ),
       );
     }

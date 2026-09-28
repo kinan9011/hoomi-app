@@ -7,6 +7,7 @@ import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/subscription_tracker_stats_provider.dart';
 import '../../models/subscription_tracker_models.dart';
@@ -27,10 +28,7 @@ class SubscriptionTrackerWidget extends ConsumerWidget {
     // Loading state
     if (statsAsync.isLoading) {
       return HoomiCard(
-        child: const SizedBox(
-          height: 120,
-          child: Center(child: CircularProgressIndicator()),
-        ),
+        child: const SizedBox(height: 120, child: LoadingView()),
       );
     }
 

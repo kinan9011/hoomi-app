@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/utils/subscription_http_url.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/subscription_tracker_detail_controller.dart';
 import '../../data/export_helper.dart';
@@ -27,7 +29,6 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final async = ref.watch(
       subscriptionTrackerDocumentsProvider(subscriptionId),
     );
@@ -47,11 +48,9 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
               data: (docs) => SizedBox(
                 height: 320,
                 child: docs.isEmpty
-                    ? Center(
-                        child: Text(
-                          l10n.subTrackerDocumentsEmpty,
-                          style: TextStyle(color: colors.inkMuted),
-                        ),
+                    ? EmptyStateView(
+                        icon: Icons.description_outlined,
+                        title: l10n.subTrackerDocumentsEmpty,
                       )
                     : ListView.builder(
                         itemCount: docs.length,
@@ -68,8 +67,14 @@ class SubscriptionDocumentsSheet extends ConsumerWidget {
                         },
                       ),
               ),
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Text(l10n.subTrackerDocumentsError),
+              loading: () => const LoadingView(),
+              error: (e, _) => ErrorView(
+                message: l10n.subTrackerDocumentsError,
+                onRetry: () => ref.invalidate(
+                  subscriptionTrackerDocumentsProvider(subscriptionId),
+                ),
+                retryLabel: l10n.retry,
+              ),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             FilledButton.icon(
@@ -306,7 +311,6 @@ class SubscriptionSavedViewsSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -326,16 +330,16 @@ class SubscriptionSavedViewsSheet extends ConsumerWidget {
                 if (snap.connectionState != ConnectionState.done) {
                   return const Padding(
                     padding: EdgeInsets.all(HoomiSpacing.md),
-                    child: Center(child: CircularProgressIndicator()),
+                    child: LoadingView(),
                   );
                 }
                 final views = snap.data ?? const <SubscriptionSavedView>[];
                 if (views.isEmpty) {
-                  return Padding(
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: Text(
-                      'No saved views',
-                      style: TextStyle(color: colors.inkMuted),
+                  return const Padding(
+                    padding: EdgeInsets.all(HoomiSpacing.md),
+                    child: EmptyStateView(
+                      icon: Icons.bookmark_border_outlined,
+                      title: 'No saved views',
                     ),
                   );
                 }
