@@ -7,6 +7,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/wardrobe_dashboard_summary_provider.dart';
 import '../../models/wardrobe_core_models.dart' show WardrobeCostPerWearRow;
@@ -51,10 +52,7 @@ class WardrobeDashboardCard extends ConsumerWidget {
           const SizedBox(height: HoomiSpacing.sm),
           async.when(
             data: (summary) => _Content(summary: summary, colors: colors),
-            loading: () => const SizedBox(
-              height: 96,
-              child: Center(child: CircularProgressIndicator()),
-            ),
+            loading: () => const SizedBox(height: 96, child: LoadingView()),
             error: (e, st) => HoomiInlineErrorBanner(
               message: l10n.wardrobeDashboardLoadError,
               retryLabel: l10n.retry,

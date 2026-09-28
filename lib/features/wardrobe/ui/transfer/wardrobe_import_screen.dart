@@ -21,7 +21,10 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_import_controller.dart';
@@ -120,16 +123,16 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
       case WardrobeImportStage.input:
         return _buildInput(l10n, state);
       case WardrobeImportStage.staging:
-        return const Center(child: CircularProgressIndicator());
+        return const LoadingView();
       case WardrobeImportStage.preview:
       case WardrobeImportStage.applying:
         return _buildPreview(l10n, state);
       case WardrobeImportStage.done:
-        return const Center(child: CircularProgressIndicator());
+        return const LoadingView();
       case WardrobeImportStage.spreadsheetMapping:
         return _buildSpreadsheetMapping(l10n, state);
       case WardrobeImportStage.spreadsheetUploading:
-        return const Center(child: CircularProgressIndicator());
+        return const LoadingView();
       case WardrobeImportStage.spreadsheetResult:
         return _buildSpreadsheetResult(l10n, state);
     }
@@ -138,7 +141,7 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
   Widget _buildSourcePicker(AppLocalizations l10n, WardrobeImportState state) {
     final caps = state.capabilities;
     if (caps == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
 
     final chips = <Widget>[
@@ -169,7 +172,10 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
     ];
 
     if (chips.isEmpty) {
-      return Center(child: Text(l10n.wardrobeImportNoSourcesAvailable));
+      return EmptyStateView(
+        icon: Icons.source_outlined,
+        title: l10n.wardrobeImportNoSourcesAvailable,
+      );
     }
 
     return Column(
@@ -464,13 +470,10 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            child: Center(
-              child: Text(
-                preview.unavailable
-                    ? preview.unavailableReason
-                    : _urlOutcomeMessage(l10n, preview.urlDiagnostics?.outcome),
-                textAlign: TextAlign.center,
-              ),
+            child: ErrorView(
+              message: preview.unavailable
+                  ? preview.unavailableReason
+                  : _urlOutcomeMessage(l10n, preview.urlDiagnostics?.outcome),
             ),
           ),
           OutlinedButton(
@@ -494,7 +497,10 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
         ],
         Expanded(
           child: preview.fields.isEmpty
-              ? Center(child: Text(l10n.wardrobeImportNothingStaged))
+              ? EmptyStateView(
+                  icon: Icons.inbox_outlined,
+                  title: l10n.wardrobeImportNothingStaged,
+                )
               : ListView.builder(
                   itemCount: preview.fields.length,
                   itemBuilder: (context, index) {

@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/empty_state_view.dart';
+import '../../../../../core/widgets/loading_view.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_items_controller.dart';
 import '../../../data/wardrobe_capabilities_provider.dart';
@@ -56,9 +58,12 @@ class WardrobeSavedViewsSheet extends ConsumerWidget {
                 ),
               Expanded(
                 child: state.savedViewsLoading && state.savedViews.isEmpty
-                    ? const Center(child: CircularProgressIndicator())
+                    ? const LoadingView()
                     : state.savedViews.isEmpty
-                    ? Center(child: Text(l10n.wardrobeSavedViewEmptyBody))
+                    ? EmptyStateView(
+                        icon: Icons.bookmark_border_rounded,
+                        title: l10n.wardrobeSavedViewEmptyBody,
+                      )
                     : ReorderableListView.builder(
                         scrollController: scrollController,
                         itemCount: state.savedViews.length,

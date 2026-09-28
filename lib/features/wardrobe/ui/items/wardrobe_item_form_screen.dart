@@ -12,6 +12,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/api/app_exception.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_item_detail_controller.dart';
@@ -199,7 +200,7 @@ class _WardrobeItemFormScreenState
       } else if (detail.status == WardrobeItemDetailStatus.loading) {
         return Scaffold(
           appBar: AppBar(title: Text(l10n.wardrobeEditItemTitle)),
-          body: const Center(child: CircularProgressIndicator()),
+          body: const LoadingView(),
         );
       }
     }

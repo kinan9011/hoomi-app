@@ -322,11 +322,9 @@ class _PackListSection extends ConsumerWidget {
             if (items.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-                child: Center(
-                  child: Text(
-                    l10n.wardrobeTripPackItemEmpty,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
+                child: EmptyStateView(
+                  icon: Icons.luggage_outlined,
+                  title: l10n.wardrobeTripPackItemEmpty,
                 ),
               )
             else

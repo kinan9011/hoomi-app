@@ -10,6 +10,8 @@ import 'package:intl/intl.dart';
 
 import '../../../../../core/api/app_exception.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/error_view.dart';
+import '../../../../../core/widgets/loading_view.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_dedup_controller.dart';
 import '../../../data/wardrobe_dedup_repository.dart';
@@ -57,13 +59,16 @@ class WardrobeDedupSettingsSheet extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(
                     vertical: HoomiSpacing.lg,
                   ),
-                  child: Center(
-                    child: Text(l10n.wardrobeDedupSettingsLoadError),
+                  child: ErrorView(
+                    message: l10n.wardrobeDedupSettingsLoadError,
+                    retryLabel: l10n.retry,
+                    onRetry: () =>
+                        ref.invalidate(wardrobeDedupFlagStatusProvider),
                   ),
                 ),
                 loading: () => const Padding(
                   padding: EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-                  child: Center(child: CircularProgressIndicator()),
+                  child: LoadingView(),
                 ),
               ),
             ],

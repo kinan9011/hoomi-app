@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/hoomi_card.dart';
+import '../../../../../core/widgets/loading_view.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../data/wardrobe_items_repository.dart';
 import '../../../models/wardrobe_core_models.dart';
@@ -132,7 +133,7 @@ class _WardrobeStyleProfileCardState
             switch (_status) {
               _StyleProfileStatus.loading => const Padding(
                 padding: EdgeInsets.all(HoomiSpacing.md),
-                child: Center(child: CircularProgressIndicator()),
+                child: LoadingView(),
               ),
               _StyleProfileStatus.failure => Text(
                 l10n.wardrobeStyleProfileLoadError,

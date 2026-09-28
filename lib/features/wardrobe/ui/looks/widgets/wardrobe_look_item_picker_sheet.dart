@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../core/theme/hoomi_spacing.dart';
+import '../../../../../core/widgets/empty_state_view.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_items_controller.dart';
 import '../../../models/wardrobe_planning_models.dart';
@@ -97,7 +98,10 @@ class _WardrobeLookItemPickerSheetState
             const SizedBox(height: HoomiSpacing.sm),
             Expanded(
               child: items.isEmpty
-                  ? Center(child: Text(l10n.wardrobeLookItemPickerEmpty))
+                  ? EmptyStateView(
+                      icon: Icons.checkroom_outlined,
+                      title: l10n.wardrobeLookItemPickerEmpty,
+                    )
                   : RadioGroup<String>(
                       groupValue: _selectedItemId,
                       onChanged: (value) =>

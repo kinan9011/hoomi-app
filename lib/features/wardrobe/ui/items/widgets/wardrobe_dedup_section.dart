@@ -10,6 +10,7 @@ import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/hoomi_card.dart';
 import '../../../../../core/widgets/inline_error_banner.dart';
+import '../../../../../core/widgets/loading_view.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_dedup_controller.dart';
 import '../../../models/wardrobe_secondary_models.dart';
@@ -66,11 +67,9 @@ class WardrobeDedupSection extends ConsumerWidget {
                 onPressed: controller.compare,
               ),
             ] else if (state.status == WardrobeDedupCompareStatus.loading) ...[
-              const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: CircularProgressIndicator(),
-                ),
+              const Padding(
+                padding: EdgeInsets.all(HoomiSpacing.md),
+                child: LoadingView(),
               ),
             ] else if (state.status == WardrobeDedupCompareStatus.failure) ...[
               HoomiInlineErrorBanner(
