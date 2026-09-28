@@ -222,14 +222,24 @@ Backend already live; transport already written — mostly UI.
 
 ---
 
-## Wave 7 — Wardrobe: offline + AI (port Phase 7)  ☐
+## Wave 7 — Wardrobe: offline + AI (port Phase 7)  ✅
 **Start here:** plan §13; `lib/core/offline/` pattern from items pilot.
 
-- [ ] Cached reads (list/detail) namespaced by `groupIdHash`.
-- [ ] Outbox replay adapters for core mutations (wear, move, status, item edit) + `outbox/ack` + 409 → conflict review.
-- [ ] AI (only if `/ai/settings` reports provider available): flags, owner settings, consent sheet, proposals inbox with accept/reject/undo, audit view. Hidden otherwise.
+- [x] Cached reads (list/detail) namespaced by `groupIdHash`.
+- [x] Outbox replay adapters for core mutations (wear, move, status, item edit) + `outbox/ack` + 409 → conflict review.
+- [x] AI (only if `/ai/settings` reports provider available): flags, owner settings, consent sheet, proposals inbox with accept/reject/undo, audit view. Hidden otherwise.
 
 **Exit gate:** offline tests (restart, reconnect, duplicate replay, group switch, logout purge, 409).
+
+**Result (2026-09-28):** Four commits on `wave-7-wardrobe-offline-ai` (branched off `wave-6-wardrobe-transfer`):
+- **Contract freeze:** froze the two Phase 7 capability groups against the installed backend before writing client code — `outbox.md` (140th route total) and `ai.md`. Headline finding that shaped everything downstream: `POST /outbox/ack` is audit-only, not mutation replay, and **no Wardrobe mutation endpoint is idempotent** (no `Idempotency-Key`/client-id/version anywhere) — a replayed wear/move genuinely double-writes, a replayed status change 422s, a replayed create duplicates. AI reality: settings/flags work; perception submit is unconditionally 503 (nil run callback in the route mounter); suggestion create typically 409s because its gate reads a *global* `AppSetting` key the per-group flag PUT can never write.
+- **Cached reads + outbox replay:** `CachedWardrobeItemsRepository` (composition over the base repo via an `inner` field, not `super.xxx()`, so it stays mockable like every other `Cached*Repository`) caches `fetchItems`/`fetchItem` write-through, using the shared `CachedReadDecorator` mixin for the first time — every other Tier 1 decorator had hand-rolled the same helpers. `logWear`/`moveItem`/`changeStatus`/`updateItem` queue to the outbox and throw `WardrobeQueuedOfflineException` only on a connection that never reached the server (`connectionError`/`connectionTimeout`) — a send/receive timeout is left unqueued since it's ambiguous and nothing here is safely replayable. `updateItem` gets no baseline-conflict check at all: `WardrobeItem` carries no `updated_at` field, so a replayed `PUT` is just an online-equivalent full-replacement. `SyncEngine` gained a `wardrobe_item` dispatch case plus a whole parallel AppException-based transient/permanent/session classification path (`_handleAppExceptionFailure`), since `WardrobeItemsRepository` throws its own already-mapped exceptions rather than the raw `DioException` every other Tier's repository throws. A successful replay acks via sha256 payload/response hashes; a 409 records a new `ConflictKind.idempotencyConflict` trace but still marks the row synced (the mutation already succeeded); any other ack failure is swallowed for the same reason. create/delete are deliberately not queued (no local id to key a create on; delete-offline is rare enough that the existing plain-error ceiling is acceptable).
+- **AI typed transport:** full repository for settings/test/flags/perception/suggestions/audit, wired even where the host always fails, so the app shows an honest unavailable state instead of hiding the action. `WardrobeRawProposal` is the one model with **no** snake_case rename — the backend struct has zero json tags, so the wire format is literally capitalized Go field names. `logging_interceptor.dart` now redacts `api_key` from debug logs.
+- **AI UI:** settings screen (owner writes, member read-only, honest `credential_storage_available`/last-check states), a consent sheet shown before every submission (never persisted — the backend has no consent endpoint at all), an inbox (`/wardrobe/ai`) with Suggestions/Photo-proposals tabs whose whole body is gated on `wardrobeAiAvailabilityProvider.providerReady` (an honest "not configured" empty state otherwise, not a blank list), and a read-only audit screen. Fixed a real `FieldRename.snake` digit-boundary bug caught by the repository's own contract test: `WardrobeSuggestionKindStat.total30d` would have decoded the backend's actual `total_30d` key as always-missing. Deliberately did **not** build an item-detail "analyze photos" action — perception submit takes a client-supplied `proposals` array the backend doesn't compute from photo bytes via this route, and the app has no OCR/vision source to populate one; building that button would mean simulating a capability that doesn't exist.
+- Every commit: `flutter analyze` 0 errors/0 warnings, info held at 348-352 (2 new `overrideWithProvider` deprecation infos from the main.dart wiring — pre-existing project-wide pattern, not fixed here); `flutter test test/features/wardrobe test/core/offline test/core/api test/routing` (717 tests) green except the same pre-existing `pantry_subroute_collision_test.dart` bug carried since Wave 5.
+- **Found, not fixed:**
+  - `test/features/items/{item_detail_screen,items_list_screen,item_media}_test.dart` fail with a "pending timer"/network-image error in this sandbox — confirmed present on this branch's parent commit (`wave-6-wardrobe-transfer` HEAD) with zero wardrobe edits, so pre-existing and unrelated; a `HoomiNetworkImage` widget test tries a real Dio call inside `fakeAsync`.
+  - Backend asks #21–#30 below.
 
 ---
 
@@ -267,6 +277,16 @@ Backend already live; transport already written — mostly UI.
 18. Sharing: `GET /shares` (list) always reports `item_count: 0` for every share — only the create response's count is correct.
 19. Sharing: only `GET /shares/{token}` writes the access-audit row; `.../items` and `.../items/{id}` don't, so viewers that only call `/items` (as this app does) are under-counted.
 20. Sharing: the public share routes carry no rate limiting at all — a token is brute-forceable with no backend throttling.
+21. Outbox: no mutation endpoint (item/wear/move/status) honors an idempotency key, client id, or version — a replayed wear/move genuinely double-writes and a replayed status change 422s; `POST /outbox/ack` is record-keeping only and cannot make a replay safe.
+22. Outbox: `POST /outbox/ack` is gated on the legacy global `IsOwner` claim, not the active-group role every real mutation uses — a genuine group Owner without that global flag can mutate successfully and then get 403 acking it.
+23. Outbox: the ack is not transactional with the mutation it records, despite an internal code comment implying otherwise.
+24. AI: perception submit is unconditionally 503 — the route mounter wires `NewWardrobePerception(db, nil, aiSettings)` with a nil run callback.
+25. AI: `RawProposal` (perception submit's proposal array) has no `json:` tags at all — the wire format is capitalized Go field names, not snake_case.
+26. AI: suggestion/perception **create** gates read a global `AppSetting` key no route ever writes, while the flag GET/PUT surface reads/writes a different, per-group setting — a flag showing `enabled:true` does not predict whether create will succeed.
+27. AI: settings PUT accepts and stores `request_timeout_seconds: 0` literally instead of clamping to a default, and rejects `run_live_prompt:true` with a field error when the draft `api_key` is blank even though a saved key would be used.
+28. AI: duplicate suggestion creation (same kind+seed) is a 422 unique-constraint failure, not the graceful suppress an internal comment implies.
+29. AI: perception/suggestion audit and flag-GET routes' code comments claim owner/admin gating that isn't actually enforced — any authenticated group member can read them today.
+30. AI: `GET /suggestions/flag`'s `per_kind` stats are always-zeroed placeholders server-side; there's nothing to build a real "below threshold" UI against yet.
 
 ## Progress log
 | Wave | Status | Commit | Notes |
@@ -278,5 +298,5 @@ Backend already live; transport already written — mostly UI.
 | 4 | ✅ 2026-09-28 | branch `wave-4-connections` | cross-module links, module-gated search/quick-create/calendar, wardrobe lending notifications + tap routing |
 | 5 | ✅ 2026-09-28 | branch `wave-5-wardrobe-features` | saved views, bulk select/move/delete+undo, Today loop, care search, wishlist chart, resale export, dedup settings, style profile, stats rebuild |
 | 6 | ✅ 2026-09-28 | branch `wave-6-wardrobe-transfer` | contract freeze (Phase 5+6, 99→118 routes), staged import (paste/barcode/url/spreadsheet), CSV export, owner shares, public share viewer + deep link |
-| 7 | ☐ | | |
+| 7 | ✅ 2026-09-28 | branch `wave-7-wardrobe-offline-ai` | contract freeze (outbox+AI, 118→140 routes), cached reads + outbox replay/ack for wear/move/status/update, AI settings/flags/consent/inbox/audit |
 | 8 | ☐ | | |
