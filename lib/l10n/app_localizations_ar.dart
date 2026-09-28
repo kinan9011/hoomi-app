@@ -14677,6 +14677,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tagsMenuEdit => 'تعديل العلامة';
 
   @override
+  String tagsMoreActions(String name) {
+    return 'المزيد من الإجراءات لـ$name';
+  }
+
+  @override
   String get tagsNewTag => 'علامة جديدة';
 
   @override

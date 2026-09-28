@@ -14616,6 +14616,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagsMenuEdit => 'Edit tag';
 
   @override
+  String tagsMoreActions(String name) {
+    return 'More actions for $name';
+  }
+
+  @override
   String get tagsNewTag => 'New tag';
 
   @override

@@ -9865,6 +9865,13 @@
   "@tagsMenuEdit": {
     "description": "Tooltip / menu label to edit a tag from the tags list"
   },
+  "tagsMoreActions": "More actions for {name}",
+  "@tagsMoreActions": {
+    "description": "Accessible label for the per-tag overflow menu button on the tags list",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
   "tagsNewTag": "New tag",
   "@tagsNewTag": {
     "description": "Label for the new-tag FAB on the tags list"

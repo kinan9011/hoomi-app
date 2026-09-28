@@ -5750,6 +5750,7 @@
   "tabMaintenance": "الصيانة",
   "tagsMenuDelete": "حذف العلامة",
   "tagsMenuEdit": "تعديل العلامة",
+  "tagsMoreActions": "المزيد من الإجراءات لـ{name}",
   "tagsNewTag": "علامة جديدة",
   "templatesCreateAction": "إنشاء قالب",
   "templatesCreatedSnackbar": "تم إنشاء القالب",

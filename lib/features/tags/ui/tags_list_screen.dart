@@ -73,7 +73,7 @@ class _TagsListScreenState extends ConsumerState<TagsListScreen> {
                 title: Text(tag.name, style: theme.textTheme.bodyLarge),
                 subtitle: Text('${tag.itemCount ?? 0} items'),
                 trailing: PopupMenuButton<_TagAction>(
-                  tooltip: '',
+                  tooltip: l10n.tagsMoreActions(tag.name),
                   icon: Icon(Icons.more_vert, color: colors.inkSoft),
                   onSelected: (action) =>
                       _handleAction(context, ref, action, tag),

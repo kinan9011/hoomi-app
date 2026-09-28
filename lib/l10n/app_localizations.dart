@@ -26224,6 +26224,12 @@ abstract class AppLocalizations {
   /// **'Edit tag'**
   String get tagsMenuEdit;
 
+  /// Accessible label for the per-tag overflow menu button on the tags list
+  ///
+  /// In en, this message translates to:
+  /// **'More actions for {name}'**
+  String tagsMoreActions(String name);
+
   /// Label for the new-tag FAB on the tags list
   ///
   /// In en, this message translates to:
