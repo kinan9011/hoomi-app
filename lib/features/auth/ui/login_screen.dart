@@ -192,6 +192,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: 4),
                 TextFormField(
+                  key: const Key('login.server'),
                   controller: _serverController,
                   style: TextStyle(
                     fontSize: 14,
@@ -273,6 +274,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: 4),
                 TextFormField(
+                  key: const Key('login.email'),
                   controller: _emailController,
                   style: TextStyle(
                     fontSize: 14,
@@ -311,6 +313,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: 4),
                 TextFormField(
+                  key: const Key('login.password'),
                   controller: _passwordController,
                   style: TextStyle(
                     fontSize: 14,
@@ -382,6 +385,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               width: double.infinity,
               height: 44,
               child: FilledButton(
+                key: const Key('login.submit'),
                 onPressed: _cooldownSeconds > 0 || isSubmitting
                     ? null
                     : _submit,
