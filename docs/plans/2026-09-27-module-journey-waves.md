@@ -243,16 +243,27 @@ Backend already live; transport already written — mostly UI.
 
 ---
 
-## Wave 8 — App-wide polish & release (port Phase 8 + all modules)  ☐
-**Start here:** `grep -rl CircularProgressIndicator lib/features | wc -l` (193 files)
+## Wave 8 — App-wide polish & release (port Phase 8 + all modules)  ◐ in progress
+**Start here (resume):** Step 1 — state-widget sweep (see Result below for exact scope/batches). Branch `wave-8-polish` off `wave-7-wardrobe-offline-ai`, 7 commits in so far.
 
-- [ ] Replace raw `CircularProgressIndicator` / ad-hoc empty states with `LoadingView` / `EmptyStateView` / `ErrorView` (per-module sweep, one commit each).
-- [ ] RTL + width matrix (320/390/600/768/1024) + 200% text scale on every module root.
-- [ ] 48dp targets, semantics labels, focus order, reduced motion.
-- [ ] Integration test: onboarding → enable all modules → visit each module root → create one record each.
+- [x] Step 0 — carried bugs from earlier waves (see Result).
+- [ ] Step 1: Replace raw `CircularProgressIndicator` / ad-hoc empty states with `LoadingView` / `EmptyStateView` / `ErrorView` (per-module sweep, one commit each).
+- [ ] Step 2: RTL + width matrix (320/390/600/768/1024) + 200% text scale on every module root; a11y (tooltips, tap targets).
+- [ ] Step 3: AR translations (475 missing keys) + DE partial (~300 keys: calendar/dashboard/maintenance/items/etc — see plan file for full list).
+- [ ] Step 4: Live journey `integration_test/` (onboarding → enable all modules → visit each root → create one record) — user runs on device with a test account.
 - [ ] Analyzer: 0 warnings, info count reduced on touched trees.
 
 **Exit gate:** full plan §14 command list green; integration test passes on device.
+
+**Result (2026-09-28, Step 0 only):** Seven commits on `wave-8-polish` (branched off `wave-7-wardrobe-offline-ai`) clearing every item Waves 0/5/6/7 had parked "for Wave 8", plus one new security fix found while there:
+- `integration_test/helpers/pantry_test_config.dart` shipped a real test-account email+password as compiled-in `String.fromEnvironment` defaults (landing in every build regardless of dart-define) — cleared; `tool/run_pantry_integration.sh` had the same password as a shell fallback, now requires the env var like the printing/expenses smoke scripts already do. **The password is still in prior commits' history and `.planning/` docs — rotate the test account separately.**
+- `WardrobeCoverage.wearsLast30Days`/`gapsInLast90` (Wave 5 finding, deferred pending contract check): confirmed against backend `statsvc/service.go` and pinned `@JsonKey(name: 'wears_last_30_days'/'gaps_in_last_90')` — both fields decoded as always-0 before this, silently, because the existing round-trip test used the right fixture keys but never asserted the two fields.
+- Real, live production bug found via the pantry-collision test's stale assertion: `/pantry/food/locations` (`food_dashboard_screen.dart`'s "By location" tile) was shadowed by `/pantry/food/:id` because `pantryLocations` was declared after `pantryFoodDetail` in `manifest.yaml` — reordered (matching categories/audit/new, already declared first), regenerated `manifest.dart`, fixed the test's stale expected path (`/pantry/food/by-location`, which per `git log` was never a real route) to the real one.
+- `MaintenanceAlertsSection`'s due-date chip 200%-text-scale overflow (tracked since Wave 3, dashboard test excluded maintenance rather than fixing it): `Flexible` + ellipsis on the chip and its call site; maintenance now included in the 200%+RTL dashboard test.
+- Wave 0's 19 stale-assertion failures, fully cleared: `food_item_detail_screen_test` (6 — all UI-drift: stepper icons `add_circle_outline`→`add`, and the stock-actions card starts below the 844-tall test viewport for this fixture, needing `skipOffstage:false`+`ensureVisible`, not `find.text()` defaults), `item_detail_screen_test` (4 — real bug: `itemSubItemsProvider` calls the unmocked `itemsRepositoryProvider.fetchItems()` directly on build, a live Dio GET hanging forever under fake-async; overridden), `shopping_analytics_screen_test` (3 — renamed section title, changed error copy + button type, per-section independent loading spinners now 4 not 1, BarChart→ranked-row list, DataTable only at `_AnalyticsWindowClass.expanded` width).
+- Also fixed along the way, same bug class, not on the original list: `items_list_screen_test`/`item_media_test` (Wave 7's "found, not fixed" — `flutter_cache_manager` hangs on path_provider's unmocked MethodChannel before ever reaching the HTTP fetch flutter_test already fakes; new shared `test/helpers/fake_network_image_http.dart` `FakePathProviderPlatform`, matching the pattern from wardrobe's CSV export tests) plus 2 genuinely unrelated bugs found in the same file (a bare `MaterialApp.router` with no `theme:` → `HoomiColors` null-check crash; an assertion checking shell-chrome text on a screen pumped without the shell).
+- Every commit: `flutter analyze` 0 errors/0 warnings, info held at 352 (Wave 7 baseline). Full regression run across `test/features/{food,items,shopping,wardrobe,dashboard}`, `test/routing`, `test/core` (~1322 tests): 1272 pass, 42 fail — spot-checked the failures against a scratch worktree of `wave-7-wardrobe-offline-ai` HEAD (e.g. `module_drawer_test.dart` "footer renders settings before sign out") and confirmed identical, pre-existing failures, not introduced by this wave.
+- **Not started:** Steps 1-4 (state-widget sweep, a11y/responsive matrix, translations, journey integration test) — large enough to warrant their own session(s); scope and batch plan recorded in the plan file above.
 
 ---
 
@@ -299,4 +310,4 @@ Backend already live; transport already written — mostly UI.
 | 5 | ✅ 2026-09-28 | branch `wave-5-wardrobe-features` | saved views, bulk select/move/delete+undo, Today loop, care search, wishlist chart, resale export, dedup settings, style profile, stats rebuild |
 | 6 | ✅ 2026-09-28 | branch `wave-6-wardrobe-transfer` | contract freeze (Phase 5+6, 99→118 routes), staged import (paste/barcode/url/spreadsheet), CSV export, owner shares, public share viewer + deep link |
 | 7 | ✅ 2026-09-28 | branch `wave-7-wardrobe-offline-ai` | contract freeze (outbox+AI, 118→140 routes), cached reads + outbox replay/ack for wear/move/status/update, AI settings/flags/consent/inbox/audit |
-| 8 | ☐ | | |
+| 8 | ◐ 2026-09-28 | branch `wave-8-polish` | Step 0 done (7 commits): credential leak, WardrobeCoverage keys, live pantry-route bug, dashboard chip overflow, 19+ stale test assertions across food/items/shopping. Steps 1-4 (spinner/empty/error sweep, a11y/responsive matrix, AR+DE translations, journey integration test) not started. |
