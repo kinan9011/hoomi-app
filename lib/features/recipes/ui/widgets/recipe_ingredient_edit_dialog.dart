@@ -9,6 +9,8 @@ import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/pantry/widgets/pantry_unit_dropdown.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../features/food/data/food_repository.dart';
 import '../../../../features/food/models/food_models.dart';
 import '../../../../features/supplies/data/supplies_repository.dart';
@@ -745,29 +747,20 @@ class _LinkSearchSheetState extends ConsumerState<_LinkSearchSheet> {
 
   Widget _buildResults(BuildContext context, AppLocalizations l10n) {
     if (_loading) {
-      return Center(
-        child: Semantics(
-          label: l10n.recipeIngredientLinkSearching,
-          child: const CircularProgressIndicator(),
-        ),
-      );
+      return LoadingView(semanticsLabel: l10n.recipeIngredientLinkSearching);
     }
 
     if (!_hasSearched) {
-      return Center(
-        child: Text(
-          l10n.recipeIngredientLinkSearchPrompt,
-          textAlign: TextAlign.center,
-        ),
+      return EmptyStateView(
+        icon: Icons.search_rounded,
+        title: l10n.recipeIngredientLinkSearchPrompt,
       );
     }
 
     if (_results.isEmpty) {
-      return Center(
-        child: Text(
-          l10n.recipeIngredientLinkNoMatches,
-          textAlign: TextAlign.center,
-        ),
+      return EmptyStateView(
+        icon: Icons.search_off_rounded,
+        title: l10n.recipeIngredientLinkNoMatches,
       );
     }
 

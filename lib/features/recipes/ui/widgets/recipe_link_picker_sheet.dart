@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/recipe_detail_controller.dart';
 import '../../data/recipes_repository.dart';
@@ -258,31 +260,20 @@ class _RecipeLinkPickerSheetState
 
   Widget _buildResults(BuildContext context, AppLocalizations l10n) {
     if (_loading) {
-      return Center(
-        child: Semantics(
-          label: l10n.recipeLinksSearching,
-          child: const CircularProgressIndicator(),
-        ),
-      );
+      return LoadingView(semanticsLabel: l10n.recipeLinksSearching);
     }
 
     if (!_hasSearched) {
-      return Center(
-        child: Text(
-          l10n.recipeLinksSearchPrompt,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
+      return EmptyStateView(
+        icon: Icons.search_rounded,
+        title: l10n.recipeLinksSearchPrompt,
       );
     }
 
     if (_results.isEmpty) {
-      return Center(
-        child: Text(
-          l10n.recipeLinksEmpty,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
+      return EmptyStateView(
+        icon: Icons.search_off_rounded,
+        title: l10n.recipeLinksEmpty,
       );
     }
 
