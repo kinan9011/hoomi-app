@@ -9,8 +9,9 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/logging/logs.dart';
-import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_repository.dart';
 
@@ -60,7 +61,6 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return SafeArea(
       child: Padding(
@@ -82,26 +82,12 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
                 future: _fetchFuture,
                 builder: (ctx, snap) {
                   if (snap.connectionState != ConnectionState.done) {
-                    return Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const CircularProgressIndicator(),
-                          const SizedBox(height: HoomiSpacing.sm),
-                          Text(l10n.printingSpoolLabelLoading),
-                        ],
-                      ),
-                    );
+                    return LoadingView(message: l10n.printingSpoolLabelLoading);
                   }
                   if (snap.hasError ||
                       snap.data == null ||
                       snap.data!.isEmpty) {
-                    return Center(
-                      child: Text(
-                        l10n.printingSpoolLabelLoadError,
-                        style: TextStyle(color: colors.danger),
-                      ),
-                    );
+                    return ErrorView(message: l10n.printingSpoolLabelLoadError);
                   }
                   return InteractiveViewer(
                     minScale: 0.5,

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_filaments_controller.dart';
 import '../../models/printing_models.dart';
@@ -83,11 +84,9 @@ class _PrintingFilamentPickerSheetState
     if (filaments.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Center(
-          child: Text(
-            l10n.printingFilamentPickerEmpty,
-            style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
-          ),
+        child: EmptyStateView(
+          icon: Icons.category_outlined,
+          title: l10n.printingFilamentPickerEmpty,
         ),
       );
     }

@@ -9,6 +9,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_spools_controller.dart';
 import '../../models/printing_models.dart';
@@ -43,10 +44,7 @@ class PrintingSpoolsWidget extends ConsumerWidget {
         (state.status == PrintingSpoolsStatus.loading &&
             activeSpools.isEmpty)) {
       return const HoomiCard(
-        child: SizedBox(
-          height: 140,
-          child: Center(child: CircularProgressIndicator()),
-        ),
+        child: SizedBox(height: 140, child: LoadingView()),
       );
     }
 
