@@ -31444,6 +31444,30 @@ abstract class AppLocalizations {
   /// **'Professional care'**
   String get wardrobeCareProfessionalCareLabel;
 
+  /// No description provided for @wardrobeCareSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Care search'**
+  String get wardrobeCareSearchTitle;
+
+  /// No description provided for @wardrobeCareSearchAnyOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get wardrobeCareSearchAnyOption;
+
+  /// No description provided for @wardrobeCareSearchSubmitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get wardrobeCareSearchSubmitAction;
+
+  /// No description provided for @wardrobeCareSearchLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Care search failed'**
+  String get wardrobeCareSearchLoadError;
+
   /// No description provided for @wardrobeCareIntervalDaysLabel.
   ///
   /// In en, this message translates to:

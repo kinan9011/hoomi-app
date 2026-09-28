@@ -17727,6 +17727,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wardrobeCareProfessionalCareLabel => 'Professionelle Reinigung';
 
   @override
+  String get wardrobeCareSearchTitle => 'Pflegesuche';
+
+  @override
+  String get wardrobeCareSearchAnyOption => 'Beliebig';
+
+  @override
+  String get wardrobeCareSearchSubmitAction => 'Suchen';
+
+  @override
+  String get wardrobeCareSearchLoadError => 'Pflegesuche fehlgeschlagen';
+
+  @override
   String get wardrobeCareIntervalDaysLabel => 'Waschintervall (Tage)';
 
   @override

@@ -17598,6 +17598,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeCareProfessionalCareLabel => 'العناية المتخصصة';
 
   @override
+  String get wardrobeCareSearchTitle => 'بحث العناية';
+
+  @override
+  String get wardrobeCareSearchAnyOption => 'أي';
+
+  @override
+  String get wardrobeCareSearchSubmitAction => 'بحث';
+
+  @override
+  String get wardrobeCareSearchLoadError => 'فشل بحث العناية';
+
+  @override
   String get wardrobeCareIntervalDaysLabel => 'فاصل الغسيل (بالأيام)';
 
   @override

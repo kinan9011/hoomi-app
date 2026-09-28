@@ -12144,6 +12144,10 @@
   "wardrobeCareDryLabel": "Drying",
   "wardrobeCareIronLabel": "Ironing",
   "wardrobeCareProfessionalCareLabel": "Professional care",
+  "wardrobeCareSearchTitle": "Care search",
+  "wardrobeCareSearchAnyOption": "Any",
+  "wardrobeCareSearchSubmitAction": "Search",
+  "wardrobeCareSearchLoadError": "Care search failed",
   "wardrobeCareIntervalDaysLabel": "Wash interval (days)",
   "wardrobeCareIntervalDaysValue": "Every {days} days",
   "@wardrobeCareIntervalDaysValue": {

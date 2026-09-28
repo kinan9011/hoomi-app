@@ -1566,6 +1566,15 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: wardrobeCareSearch
+    path: /wardrobe/care/search
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeCareSearchScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+
   - id: wardrobeLooks
     path: /wardrobe/looks
     module: wardrobe

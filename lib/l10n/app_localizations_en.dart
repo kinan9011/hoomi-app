@@ -17535,6 +17535,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wardrobeCareProfessionalCareLabel => 'Professional care';
 
   @override
+  String get wardrobeCareSearchTitle => 'Care search';
+
+  @override
+  String get wardrobeCareSearchAnyOption => 'Any';
+
+  @override
+  String get wardrobeCareSearchSubmitAction => 'Search';
+
+  @override
+  String get wardrobeCareSearchLoadError => 'Care search failed';
+
+  @override
   String get wardrobeCareIntervalDaysLabel => 'Wash interval (days)';
 
   @override

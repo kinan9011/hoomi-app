@@ -4520,6 +4520,10 @@
   "wardrobeCareDryLabel": "Trocknen",
   "wardrobeCareIronLabel": "Bügeln",
   "wardrobeCareProfessionalCareLabel": "Professionelle Reinigung",
+  "wardrobeCareSearchTitle": "Pflegesuche",
+  "wardrobeCareSearchAnyOption": "Beliebig",
+  "wardrobeCareSearchSubmitAction": "Suchen",
+  "wardrobeCareSearchLoadError": "Pflegesuche fehlgeschlagen",
   "wardrobeCareIntervalDaysLabel": "Waschintervall (Tage)",
   "wardrobeCareIntervalDaysValue": "Alle {days} Tage",
   "@wardrobeCareIntervalDaysValue": {

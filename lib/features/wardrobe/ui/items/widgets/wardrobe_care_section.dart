@@ -19,27 +19,31 @@ import '../../../../../l10n/app_localizations.dart';
 import '../../../models/wardrobe_lifecycle_models.dart';
 import '../wardrobe_item_format.dart';
 
-const List<String> _kWashTemps = [
+const List<String> kWardrobeWashTemps = [
   'wash_cold',
   'wash_30',
   'wash_40',
   'wash_60',
   'wash_95',
 ];
-const List<String> _kWashProcesses = [
+const List<String> kWardrobeWashProcesses = [
   'wash_gentle',
   'wash_normal',
   'wash_hand',
 ];
-const List<String> _kBleach = ['bleach_none', 'bleach_any', 'bleach_only'];
-const List<String> _kDry = ['dry_tumble', 'dry_natural', 'dry_both'];
-const List<String> _kIron = [
+const List<String> kWardrobeBleach = [
+  'bleach_none',
+  'bleach_any',
+  'bleach_only',
+];
+const List<String> kWardrobeDry = ['dry_tumble', 'dry_natural', 'dry_both'];
+const List<String> kWardrobeIron = [
   'iron_none',
   'iron_low',
   'iron_medium',
   'iron_high',
 ];
-const List<String> _kProfessionalCare = ['prof_clean', 'prof_none'];
+const List<String> kWardrobeProfessionalCare = ['prof_clean', 'prof_none'];
 
 class WardrobeCareSection extends StatelessWidget {
   const WardrobeCareSection({
@@ -452,42 +456,42 @@ class _EditCareDialogState extends State<_EditCareDialog> {
             _dropdown(
               label: l10n.wardrobeCareWashTempLabel,
               value: _washTemp,
-              options: _kWashTemps,
+              options: kWardrobeWashTemps,
               onChanged: (v) => setState(() => _washTemp = v),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             _dropdown(
               label: l10n.wardrobeCareWashProcessLabel,
               value: _washProcess,
-              options: _kWashProcesses,
+              options: kWardrobeWashProcesses,
               onChanged: (v) => setState(() => _washProcess = v),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             _dropdown(
               label: l10n.wardrobeCareBleachLabel,
               value: _bleach,
-              options: _kBleach,
+              options: kWardrobeBleach,
               onChanged: (v) => setState(() => _bleach = v),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             _dropdown(
               label: l10n.wardrobeCareDryLabel,
               value: _dry,
-              options: _kDry,
+              options: kWardrobeDry,
               onChanged: (v) => setState(() => _dry = v),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             _dropdown(
               label: l10n.wardrobeCareIronLabel,
               value: _iron,
-              options: _kIron,
+              options: kWardrobeIron,
               onChanged: (v) => setState(() => _iron = v),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             _dropdown(
               label: l10n.wardrobeCareProfessionalCareLabel,
               value: _professionalCare,
-              options: _kProfessionalCare,
+              options: kWardrobeProfessionalCare,
               onChanged: (v) => setState(() => _professionalCare = v),
             ),
             const SizedBox(height: HoomiSpacing.sm),

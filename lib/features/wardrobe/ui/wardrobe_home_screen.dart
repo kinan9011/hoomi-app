@@ -37,7 +37,7 @@ import 'items/widgets/wardrobe_unknown_locations_sheet.dart';
 
 enum _WardrobeViewMode { list, grid }
 
-enum _WardrobeMenuAction { savedViews }
+enum _WardrobeMenuAction { savedViews, careSearch }
 
 class WardrobeHomeScreen extends ConsumerStatefulWidget {
   const WardrobeHomeScreen({super.key});
@@ -229,6 +229,8 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
           isScrollControlled: true,
           builder: (_) => const WardrobeSavedViewsSheet(),
         );
+      case _WardrobeMenuAction.careSearch:
+        context.push(Routes.wardrobeCareSearch_);
     }
   }
 
@@ -300,6 +302,10 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
                       PopupMenuItem(
                         value: _WardrobeMenuAction.savedViews,
                         child: Text(l10n.wardrobeSavedViewsHeading),
+                      ),
+                      PopupMenuItem(
+                        value: _WardrobeMenuAction.careSearch,
+                        child: Text(l10n.wardrobeCareSearchTitle),
                       ),
                     ],
                   ),

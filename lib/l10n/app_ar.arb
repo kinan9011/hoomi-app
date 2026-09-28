@@ -7136,6 +7136,10 @@
   "wardrobeCareDryLabel": "التجفيف",
   "wardrobeCareIronLabel": "الكي",
   "wardrobeCareProfessionalCareLabel": "العناية المتخصصة",
+  "wardrobeCareSearchTitle": "بحث العناية",
+  "wardrobeCareSearchAnyOption": "أي",
+  "wardrobeCareSearchSubmitAction": "بحث",
+  "wardrobeCareSearchLoadError": "فشل بحث العناية",
   "wardrobeCareIntervalDaysLabel": "فاصل الغسيل (بالأيام)",
   "wardrobeCareIntervalDaysValue": "كل {days} يوم",
   "@wardrobeCareIntervalDaysValue": {
