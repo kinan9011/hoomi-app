@@ -18210,6 +18210,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get wardrobeExportCsvAction => 'تصدير CSV';
+
+  @override
+  String get wardrobeExportCsvError => 'تعذّر التصدير. حاول مرة أخرى.';
+
+  @override
   String get wardrobeStatsRebuildAction => 'إعادة بناء الإحصاءات';
 
   @override

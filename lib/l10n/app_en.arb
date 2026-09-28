@@ -12390,6 +12390,8 @@
       "column": { "type": "String" }
     }
   },
+  "wardrobeExportCsvAction": "Export CSV",
+  "wardrobeExportCsvError": "Couldn't export. Try again.",
   "wardrobeStatsRebuildAction": "Rebuild stats",
   "wardrobeStatsRebuildConfirmTitle": "Rebuild wear stats?",
   "wardrobeStatsRebuildConfirmBody": "Recomputes times-worn and cost-per-wear for every item from the wear log. This can take a moment for a large wardrobe.",

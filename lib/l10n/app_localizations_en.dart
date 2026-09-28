@@ -18145,6 +18145,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get wardrobeExportCsvAction => 'Export CSV';
+
+  @override
+  String get wardrobeExportCsvError => 'Couldn\'t export. Try again.';
+
+  @override
   String get wardrobeStatsRebuildAction => 'Rebuild stats';
 
   @override

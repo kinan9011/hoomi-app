@@ -4766,6 +4766,8 @@
       "column": { "type": "String" }
     }
   },
+  "wardrobeExportCsvAction": "CSV exportieren",
+  "wardrobeExportCsvError": "Export fehlgeschlagen. Bitte erneut versuchen.",
   "wardrobeStatsRebuildAction": "Statistiken neu berechnen",
   "wardrobeStatsRebuildConfirmTitle": "Trage-Statistiken neu berechnen?",
   "wardrobeStatsRebuildConfirmBody": "Berechnet Trage-Häufigkeit und Kosten pro Tragen für jeden Artikel aus dem Trage-Protokoll neu. Das kann bei einer großen Garderobe etwas dauern.",

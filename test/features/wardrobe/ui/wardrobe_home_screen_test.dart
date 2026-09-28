@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,10 +10,13 @@ import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_items_controlle
 import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_mutation_status.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_capabilities_provider.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_items_repository.dart';
+import 'package:hoomi_app/features/wardrobe/data/wardrobe_transfer_repository.dart';
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_core_models.dart';
 import 'package:hoomi_app/features/wardrobe/ui/items/widgets/wardrobe_item_card.dart';
 import 'package:hoomi_app/features/wardrobe/ui/wardrobe_home_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:share_plus_platform_interface/share_plus_platform_interface.dart';
 
 /// Never hits a real Dio adapter — only exists so
 /// `wardrobeUnknownLocationCountProvider` (which watches the repository
@@ -31,6 +36,48 @@ class _FakeWardrobeItemsRepository extends WardrobeItemsRepository {
     CancelToken? cancelToken,
   }) async =>
       onRebuildStats?.call() ?? const WardrobeRebuildStatsResponse(stats: []);
+}
+
+/// path_provider has no platform side under `flutter_test` (its default
+/// `MethodChannelPathProvider` hangs forever waiting for a native reply
+/// that never comes) — fake the platform directly, the way the plugin's
+/// own tests do.
+class _FakePathProviderPlatform extends PathProviderPlatform {
+  @override
+  Future<String?> getTemporaryPath() async => Directory.systemTemp.path;
+}
+
+/// Same rationale as [_FakePathProviderPlatform] — share_plus's
+/// `MethodChannelShare` has no native side under `flutter_test` either.
+class _FakeSharePlatform extends SharePlatform {
+  List<XFile>? lastSharedFiles;
+
+  @override
+  Future<ShareResult> shareXFiles(
+    List<XFile> files, {
+    String? subject,
+    String? text,
+    Rect? sharePositionOrigin,
+    List<String>? fileNameOverrides,
+  }) async {
+    lastSharedFiles = files;
+    return const ShareResult('ok', ShareResultStatus.success);
+  }
+}
+
+class _FakeWardrobeTransferRepository extends WardrobeTransferRepository {
+  _FakeWardrobeTransferRepository() : super(Dio());
+
+  String? lastExportPath;
+
+  @override
+  Future<File> exportCsvToFile(
+    String savePath, {
+    CancelToken? cancelToken,
+  }) async {
+    lastExportPath = savePath;
+    return File(savePath);
+  }
 }
 
 class _ScreenItemsController extends WardrobeItemsController {
@@ -96,6 +143,10 @@ const _blazer = WardrobeItem(
 );
 
 void main() {
+  PathProviderPlatform.instance = _FakePathProviderPlatform();
+  final fakeSharePlatform = _FakeSharePlatform();
+  SharePlatform.instance = fakeSharePlatform;
+
   Future<void> pumpHome(
     WidgetTester tester, {
     required WardrobeItemsState itemsState,
@@ -112,6 +163,7 @@ void main() {
     double textScale = 1,
     WardrobeBulkResult? Function(String op, List<String> itemIds)? onBulkApply,
     WardrobeRebuildStatsResponse Function()? onRebuildStats,
+    _FakeWardrobeTransferRepository? transferRepository,
   }) async {
     // The home screen is a single long CustomScrollView (status card, quick
     // actions, unknown-location banner, search/filter toolbar, item list,
@@ -147,6 +199,9 @@ void main() {
           wardrobeCapabilitiesProvider.overrideWithValue(capabilities),
           wardrobeItemsRepositoryProvider.overrideWithValue(
             _FakeWardrobeItemsRepository(onRebuildStats: onRebuildStats),
+          ),
+          wardrobeTransferRepositoryProvider.overrideWithValue(
+            transferRepository ?? _FakeWardrobeTransferRepository(),
           ),
         ],
         child: MaterialApp(
@@ -573,6 +628,29 @@ void main() {
     expect(find.text('Import'), findsOneWidget);
   });
 
+  testWidgets(
+    'export CSV streams to a temp file and hands it to the share sheet',
+    (tester) async {
+      final transferRepository = _FakeWardrobeTransferRepository();
+      await pumpHome(
+        tester,
+        itemsState: loadedItemsState(),
+        transferRepository: transferRepository,
+      );
+
+      await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Export CSV'));
+      await tester.pumpAndSettle();
+
+      expect(transferRepository.lastExportPath, endsWith('.csv'));
+      expect(
+        fakeSharePlatform.lastSharedFiles?.single.path,
+        transferRepository.lastExportPath,
+      );
+    },
+  );
+
   testWidgets('a member has no import menu item', (tester) async {
     await pumpHome(
       tester,
@@ -591,5 +669,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Import'), findsNothing);
+    expect(find.text('Export CSV'), findsNothing);
   });
 }

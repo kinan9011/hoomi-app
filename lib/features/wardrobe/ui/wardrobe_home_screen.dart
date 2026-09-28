@@ -9,7 +9,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
@@ -28,6 +31,7 @@ import '../controllers/wardrobe_mutation_status.dart';
 import '../controllers/wardrobe_unknown_locations_controller.dart';
 import '../data/wardrobe_capabilities_provider.dart';
 import '../data/wardrobe_items_repository.dart';
+import '../data/wardrobe_transfer_repository.dart';
 import '../models/wardrobe_core_models.dart';
 import 'items/wardrobe_item_format.dart';
 import 'items/widgets/wardrobe_dedup_settings_sheet.dart';
@@ -43,6 +47,7 @@ enum _WardrobeMenuAction {
   savedViews,
   careSearch,
   import,
+  exportCsv,
   dedupSettings,
   rebuildStats,
 }
@@ -271,6 +276,31 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
     }
   }
 
+  /// Streams `POST /export` to a temp file, then hands it to the platform
+  /// share sheet. Cells are already formula-escaped server-side (export.md)
+  /// — the file is shared byte-for-byte, never re-encoded.
+  Future<void> _exportCsv(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final dir = await getTemporaryDirectory();
+      final date = DateTime.now().toUtc().toIso8601String().split('T').first;
+      final path = '${dir.path}/wardrobe-export-$date.csv';
+      final file = await ref
+          .read(wardrobeTransferRepositoryProvider)
+          .exportCsvToFile(path);
+      if (!context.mounted) return;
+      await Share.shareXFiles([XFile(file.path, mimeType: 'text/csv')]);
+    } catch (error) {
+      if (!context.mounted) return;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(userErrorMessage(error, l10n.wardrobeExportCsvError)),
+        ),
+      );
+    }
+  }
+
   void _handleMenuAction(BuildContext context, _WardrobeMenuAction action) {
     switch (action) {
       case _WardrobeMenuAction.savedViews:
@@ -283,6 +313,8 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
         context.push(Routes.wardrobeCareSearch_);
       case _WardrobeMenuAction.import:
         context.push(Routes.wardrobeImport_);
+      case _WardrobeMenuAction.exportCsv:
+        _exportCsv(context);
       case _WardrobeMenuAction.dedupSettings:
         showModalBottomSheet<void>(
           context: context,
@@ -371,6 +403,11 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
                         PopupMenuItem(
                           value: _WardrobeMenuAction.import,
                           child: Text(l10n.wardrobeImportTitle),
+                        ),
+                      if (capabilities.canManageItems)
+                        PopupMenuItem(
+                          value: _WardrobeMenuAction.exportCsv,
+                          child: Text(l10n.wardrobeExportCsvAction),
                         ),
                       if (capabilities.canManageItems)
                         PopupMenuItem(

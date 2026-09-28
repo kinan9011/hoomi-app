@@ -32542,6 +32542,18 @@ abstract class AppLocalizations {
   /// **'Row {row}, column {column}'**
   String wardrobeImportSpreadsheetRowError(int row, String column);
 
+  /// No description provided for @wardrobeExportCsvAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get wardrobeExportCsvAction;
+
+  /// No description provided for @wardrobeExportCsvError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t export. Try again.'**
+  String get wardrobeExportCsvError;
+
   /// No description provided for @wardrobeStatsRebuildAction.
   ///
   /// In en, this message translates to:

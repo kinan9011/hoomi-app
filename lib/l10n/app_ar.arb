@@ -7382,6 +7382,8 @@
       "column": { "type": "String" }
     }
   },
+  "wardrobeExportCsvAction": "تصدير CSV",
+  "wardrobeExportCsvError": "تعذّر التصدير. حاول مرة أخرى.",
   "wardrobeStatsRebuildAction": "إعادة بناء الإحصاءات",
   "wardrobeStatsRebuildConfirmTitle": "إعادة بناء إحصاءات الارتداء؟",
   "wardrobeStatsRebuildConfirmBody": "يعيد حساب عدد مرات الارتداء والتكلفة لكل ارتداء لكل قطعة من سجل الارتداء. قد يستغرق ذلك وقتًا لخزانة كبيرة.",
