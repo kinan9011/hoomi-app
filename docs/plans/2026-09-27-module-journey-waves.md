@@ -160,22 +160,39 @@ Newly-compiling test files expose 19 stale-assertion failures (UI changed after 
 
 ---
 
-## Wave 5 — Wardrobe: finish built-but-unused features  ☐
+## Wave 5 — Wardrobe: finish built-but-unused features  ✅
 **Start here:** `lib/features/wardrobe/data/wardrobe_items_repository.dart` (saved views)
 Backend already live; transport already written — mostly UI.
 
-- [ ] Saved views on home: list, apply, pin, reorder, edit.
-- [ ] Bulk select on home grid: move / soft-delete + undo snackbar (`POST /bulk`, `/bulk/{undoID}/undo`) — new repo methods.
-- [ ] "At the closet" Today loop: one-tap wear, move to laundry basket, snap photo (per PRODUCT.md journey).
-- [ ] Care search screen (`care/search`).
-- [ ] Wishlist detail: price history chart + advice.
-- [ ] Resale: photos add/remove, export package (add repo method for `itemResaleExport`, platform share sheet).
-- [ ] Dedup: owner flag toggle; precision feedback.
-- [ ] Style profile card + recompute.
-- [ ] Stats rebuild action (owner, settings overflow).
-- [ ] Sets: **skip** (backend stub) — keep transport, no UI.
+- [x] Saved views on home: list, apply, pin, reorder, edit.
+- [x] Bulk select on home grid: move / soft-delete + undo snackbar (`POST /bulk`, `/bulk/{undoID}/undo`) — new repo methods.
+- [x] "At the closet" Today loop: one-tap wear, move to laundry basket, snap photo (per PRODUCT.md journey).
+- [x] Care search screen (`care/search`).
+- [x] Wishlist detail: price history chart + advice.
+- [x] Resale: photos add/remove, export package (add repo method for `itemResaleExport`, platform share sheet).
+- [x] Dedup: owner flag toggle; precision feedback.
+- [x] Style profile card + recompute.
+- [x] Stats rebuild action (owner, tools menu).
+- [x] Sets: **skipped** (backend stub) — kept transport, no UI.
 
 **Exit gate:** `flutter test test/features/wardrobe` green; member-role tests confirm owner-only actions hidden.
+
+**Result (2026-09-28):** Ten commits on `wave-5-wardrobe-features` (branched off `wave-4-connections`), one per checklist item plus a prep fix:
+- **Prep fix:** `looksvc.Finding` gained real snake_case `json:` tags on the backend since Phase 0 — `WardrobeRuleFinding` still parsed PascalCase, so wishlist advice and look warnings/blocks threw whenever non-empty. Fixed the model + the three PascalCase test fixtures + the stale looks.md contract note.
+- **Saved views:** `createSavedView` now captures the active type filter + query as a `filterSpec` (was creating empty views); added `updateSavedView`/`pinSavedView`/`reorderSavedViews`; fixed `isSearching` to cover an applied view (its hits never rendered before) and `loadMoreSearchResults` to resend the view's `filterSpec` past the first cursor-less `/apply` response. New AppBar tools menu + pinned-views chip row.
+- **Bulk:** new `WardrobeBulkRequest/Result/Issue` models (`hasUndo` guards the backend's zero-value undo token), `bulk`/`undoBulk` repo+controller methods, owner-only long-press selection mode on Home (pattern copied from `printing_dashboard_screen.dart`) with move/delete + undo snackbar.
+- **Today loop:** owner one-tap wear/laundry/photo actions; fixed a real bug where `timesWorn` (lifetime) was mislabeled "times today"; photo upload gained a camera/gallery choice sheet.
+- **Care search:** new `/wardrobe/care/search` route + screen resolving bare ids against the items snapshot (no per-hit fetch); made the six care value lists public. Found and fixed a pre-existing off-by-one in `manifest_validation_test.dart` (hardcoded `-1 module` while there are 2).
+- **Wishlist:** new `fl_chart` price-history chart (target price as a dashed line) shown at 2+ observations; `addPriceEvent` now sorts oldest-first and refetches advice.
+- **Resale:** `addPhoto`/`removePhoto`/`exportPackage` (byte download) wired up; persistent shape selector drives both "Copy description" (was hardcoded to kleinanzeigen) and a new export sheet (photo checkboxes, reconciles link state from scratch since the listing GET doesn't report linked photos and `AddPhoto` has no unique index) → ZIP → `Share.shareXFiles`.
+- **Dedup:** new settings sheet (last measurement, enable switch gated on `qualifiesToEnable`, precision/recall computed by a pure unit-tested function before submit); fixed the compare section showing every failure as "No duplicate items found".
+- **Style profile:** no transport existed at all; added repo methods + a card on Reports (owner-only, matching the backend's owner-only GET) — total items, top-3 categories/colors, unused-30d/90d counts, recompute.
+- **Stats rebuild:** confirm dialog → `wear/rebuild` → refreshes items + dashboard.
+- Every commit: `flutter analyze` 0 errors/0 warnings, info held at the Wave 4 baseline (346); `flutter test test/features/wardrobe` (329 tests) and `test/routing` green except one pre-existing, unrelated failure (below).
+- **Found, not fixed:**
+  - `test/routing/pantry_subroute_collision_test.dart` — a real route-shadowing bug (`/pantry/food/by-location` resolves to the dynamic `/pantry/food/:id`), confirmed present on `wave-4-connections` HEAD too, outside wardrobe scope.
+  - `WardrobeCoverage.wearsLast30Days`/`gapsInLast90` have the same `fieldRename: snake` digit-boundary bug the style-profile models briefly had — they generate `wears_last30_days`/`gaps_in_last90` instead of the likely `wears_last_30_days`/`gaps_in_last_90`. Needs a live contract check before fixing (it's read in the Reports coverage card and the cost-per-wear dashboard today, so a wrong fix could be a regression, not an improvement).
+  - Backend: bulk move-undo genuinely reverses the move but lists every item under `errors` anyway (worked around client-side, not fixed server-side); resale listing GET doesn't report which photos are already linked; `resale_listing_photo` has no unique index (duplicate links possible); dedup enable is double owner-checked (group role AND global `IsOwner`), so a group owner who isn't the account owner gets a 403.
 
 ---
 
@@ -225,6 +242,9 @@ Backend already live; transport already written — mostly UI.
 6. `DefaultEnabled()` for wardrobe in host kernel.
 7. Register notification formatters per topic (titles/bodies are raw topic strings) and include entity ids (`item_id`, `food_id`, …) in event payloads so taps can deep-link.
 8. Add `GET care/due` (or similar) — a list endpoint for care reminders due soon, matching `lending/active`'s shape. Without it, wardrobe care reminders can't be scheduled client-side (Wave 4 shipped lending-due reminders only).
+9. Bulk move-undo (`POST /bulk/{undoID}/undo`) genuinely reverses the move but reports every item under `errors` instead of `applied` — worked around client-side (Wave 5), but the response itself is wrong.
+10. Resale listing GET doesn't report which photos are already linked (no `photos`/`photo_ids` field), and `resale_listing_photo` has no unique index — the app can't tell what's linked without tracking it itself, and duplicate links are possible.
+11. Dedup enable is double owner-checked (`requireWardrobeOwner` group role AND the global JWT `IsOwner` claim) — a group owner who isn't the account owner gets a 403 even though the app's own capability check passes.
 
 ## Progress log
 | Wave | Status | Commit | Notes |
@@ -234,7 +254,7 @@ Backend already live; transport already written — mostly UI.
 | 2 | ✅ 2026-09-27 | branch `wave-2-discoverability` | drawer + More modules, push/go fix, reachability test |
 | 3 | ✅ 2026-09-27 | branch `wave-3-dashboard` | dashboard hub (upcoming/expenses/wardrobe sections, customisable layout), analytics → Reports, onboarding module descriptions |
 | 4 | ✅ 2026-09-28 | branch `wave-4-connections` | cross-module links, module-gated search/quick-create/calendar, wardrobe lending notifications + tap routing |
-| 5 | ☐ | | |
+| 5 | ✅ 2026-09-28 | branch `wave-5-wardrobe-features` | saved views, bulk select/move/delete+undo, Today loop, care search, wishlist chart, resale export, dedup settings, style profile, stats rebuild |
 | 6 | ☐ | | |
 | 7 | ☐ | | |
 | 8 | ☐ | | |
