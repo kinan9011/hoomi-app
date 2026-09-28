@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/offline/conflict_record_store.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import 'conflict_review_providers.dart';
 
@@ -51,13 +53,9 @@ class ConflictReviewSheet extends ConsumerWidget {
                     ),
                   );
                 },
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Text(
-                  l10n.conflictReviewSheetError,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(color: colors.danger),
-                ),
+                loading: () => const LoadingView(),
+                error: (e, _) =>
+                    ErrorView(message: l10n.conflictReviewSheetError),
               ),
             ),
           ],

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../core/widgets/empty_state_view.dart';
 import '../../../../../core/widgets/error_view.dart';
+import '../../../../../core/widgets/loading_view.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../data/condition_history_tab_controller.dart';
 import '../condition_entry_tile.dart';
@@ -51,7 +52,7 @@ class _ConditionHistoryTabViewState
     // Full-screen loading on first load.
     if (state.status == ConditionHistoryTabStatus.loading &&
         state.entries.isEmpty) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
 
     // Error state.

@@ -13,6 +13,8 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/api/dio_provider.dart';
 import '../../../../core/logging/logs.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// Vue `LabelMaker` parity — dialog with two tabs:
@@ -242,13 +244,12 @@ class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog>
       return Center(child: Image.memory(bytes, fit: BoxFit.contain));
     }
     if (_labelError != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: Text(l10n.labelMakerLoadError, textAlign: TextAlign.center),
-        ),
+      return ErrorView(
+        message: l10n.labelMakerLoadError,
+        onRetry: _loadLabel,
+        retryLabel: l10n.commonRetry,
       );
     }
-    return const Center(child: CircularProgressIndicator());
+    return const LoadingView();
   }
 }

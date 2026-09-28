@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../data/trash_bin_controller.dart';
@@ -28,7 +29,7 @@ class TrashBinScreen extends ConsumerWidget {
               child: RefreshIndicator(
                 onRefresh: () async => notifier.load(),
                 child: state.data.when(
-                  loading: () => const Center(child: CircularProgressIndicator()),
+                  loading: () => const LoadingView(),
                   error: (e, _) => Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
