@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
 
@@ -18,7 +19,10 @@ class ExpensesAssetTrendsLineChart extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     if (rows.isEmpty) {
-      return _EmptyLabel(text: l10n.expensesStatisticsAssetTrendsEmpty);
+      return EmptyStateView(
+        icon: Icons.show_chart,
+        title: l10n.expensesStatisticsAssetTrendsEmpty,
+      );
     }
 
     final palette = _accountPalette(rows.map((r) => r.accountId).toSet());
@@ -45,7 +49,10 @@ class ExpensesAssetTrendsLineChart extends StatelessWidget {
       );
     }
     if (lines.isEmpty) {
-      return _EmptyLabel(text: l10n.expensesStatisticsAssetTrendsEmpty);
+      return EmptyStateView(
+        icon: Icons.show_chart,
+        title: l10n.expensesStatisticsAssetTrendsEmpty,
+      );
     }
     double minY = double.infinity;
     double maxY = -double.infinity;
@@ -155,25 +162,4 @@ Map<String, Color> _accountPalette(Set<String> accountIds) {
   return <String, Color>{
     for (var i = 0; i < sorted.length; i++) sorted[i]: base[i % base.length],
   };
-}
-
-class _EmptyLabel extends StatelessWidget {
-  const _EmptyLabel({required this.text});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-      child: Center(
-        child: Text(
-          text,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
-      ),
-    );
-  }
 }

@@ -9,6 +9,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../items/models/item_models.dart';
 // import '../data/expenses_template_detail_controller.dart';
 import '../../templates/data/template_detail_controller.dart';
@@ -144,11 +145,7 @@ class TemplateDetailScreen extends ConsumerWidget {
       case TemplateDetailStatus.initial:
       case TemplateDetailStatus.loading:
         return [
-          SliverFillRemaining(
-            child: Center(
-              child: CircularProgressIndicator(color: colors.accent),
-            ),
-          ),
+          const SliverFillRemaining(child: LoadingView()),
         ];
       case TemplateDetailStatus.notFound:
         return [

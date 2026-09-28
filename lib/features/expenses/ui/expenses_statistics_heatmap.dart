@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
 
@@ -17,7 +18,10 @@ class ExpensesHeatmapChart extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     if (rows.isEmpty) {
-      return _EmptyLabel(text: l10n.expensesStatisticsHeatmapEmpty);
+      return EmptyStateView(
+        icon: Icons.grid_on_outlined,
+        title: l10n.expensesStatisticsHeatmapEmpty,
+      );
     }
 
     final sorted = <HeatmapDayRow>[...rows]
@@ -31,7 +35,10 @@ class ExpensesHeatmapChart extends StatelessWidget {
     final firstDate = _parseDate(sorted.first.date);
     final lastDate = _parseDate(sorted.last.date);
     if (firstDate == null || lastDate == null) {
-      return _EmptyLabel(text: l10n.expensesStatisticsHeatmapEmpty);
+      return EmptyStateView(
+        icon: Icons.grid_on_outlined,
+        title: l10n.expensesStatisticsHeatmapEmpty,
+      );
     }
     final days = lastDate.difference(firstDate).inDays;
     final weeks = (days ~/ 7) + 1;
@@ -142,27 +149,6 @@ class _WeekdayLabel extends StatelessWidget {
       label,
       style: theme.textTheme.bodySmall?.copyWith(
         color: theme.colorScheme.onSurfaceVariant,
-      ),
-    );
-  }
-}
-
-class _EmptyLabel extends StatelessWidget {
-  const _EmptyLabel({required this.text});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-      child: Center(
-        child: Text(
-          text,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
       ),
     );
   }

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/explorers_list_controller.dart';
@@ -246,9 +247,7 @@ class _ExpensesExplorerFormScreenState
     if (_loadingExisting) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.expensesExplorerFormEditTitle)),
-        body: const SafeArea(
-          child: Center(child: CircularProgressIndicator()),
-        ),
+        body: const SafeArea(child: LoadingView()),
       );
     }
 

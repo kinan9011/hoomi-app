@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/budget_list_controller.dart';
@@ -40,7 +42,7 @@ class ExpensesBudgetDetailScreen extends ConsumerWidget {
           : null,
       body: SafeArea(
         child: budget == null
-            ? const Center(child: CircularProgressIndicator())
+            ? const LoadingView()
             : HoomiOneUiResponsiveContent(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(
@@ -113,18 +115,16 @@ class _ProgressBlock extends StatelessWidget {
     
     switch (progressState.status) {
       case BudgetProgressStatus.loading:
-        return HoomiOneUiFocusBlock(
-          child: const Center(child: CircularProgressIndicator()),
-        );
+        return const HoomiOneUiFocusBlock(child: LoadingView());
       case BudgetProgressStatus.error:
         return HoomiOneUiFocusBlock(
-          child: Text(l10n.expensesBudgetSaveError, style: TextStyle(color: colors.danger)),
+          child: ErrorView(message: l10n.expensesBudgetSaveError),
         );
       case BudgetProgressStatus.loaded:
         final p = progressState.progress;
         if (p == null) {
           return HoomiOneUiFocusBlock(
-            child: Text(l10n.expensesBudgetSaveError, style: TextStyle(color: colors.danger)),
+            child: ErrorView(message: l10n.expensesBudgetSaveError),
           );
         }
         
