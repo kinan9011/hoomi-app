@@ -552,9 +552,12 @@ class _UtilitiesDashboardScreenState
                           ),
                           sliver: SliverGrid(
                             gridDelegate:
-                                const SliverGridDelegateWithMaxCrossAxisExtent(
+                                SliverGridDelegateWithMaxCrossAxisExtent(
                                   maxCrossAxisExtent: 400,
-                                  mainAxisExtent: 130,
+                                  mainAxisExtent:
+                                      HoomiOneUi.isLargeText(context)
+                                      ? 200
+                                      : 130,
                                   mainAxisSpacing: HoomiSpacing.sm,
                                   crossAxisSpacing: HoomiSpacing.sm,
                                 ),

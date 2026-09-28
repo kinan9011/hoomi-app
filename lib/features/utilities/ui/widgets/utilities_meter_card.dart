@@ -153,6 +153,8 @@ class UtilitiesMeterCard extends ConsumerWidget {
                           fontWeight: FontWeight.w600,
                           color: colors.ink,
                         ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: HoomiSpacing.xs),
                       Row(
@@ -165,6 +167,8 @@ class UtilitiesMeterCard extends ConsumerWidget {
                                 fontWeight: FontWeight.w500,
                                 color: colors.inkSoft,
                               ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           if (statsLoading)
@@ -174,6 +178,8 @@ class UtilitiesMeterCard extends ConsumerWidget {
                                 fontSize: 12,
                                 color: colors.inkMuted,
                               ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             )
                           else if (stats != null)
                             Text(
@@ -185,6 +191,8 @@ class UtilitiesMeterCard extends ConsumerWidget {
                                 fontSize: 12,
                                 color: colors.inkMuted,
                               ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                         ],
                       ),
@@ -249,6 +257,8 @@ class UtilitiesMeterCard extends ConsumerWidget {
                             fontSize: 11,
                             color: colors.inkMuted,
                           ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ],
