@@ -107,26 +107,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: Text(l10n.notifScreenTitle),
+        title: Text(
+          l10n.notifScreenTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
-          DropdownButton<String?>(
-            value: state.typeFilter,
-            icon: const Icon(Icons.filter_list_outlined),
-            underline: const SizedBox(),
-            onChanged: (value) => ref
-                .read(notificationsControllerProvider.notifier)
-                .setTypeFilter(value),
-            items: const [
-              DropdownMenuItem(value: null, child: Text('All')),
-              DropdownMenuItem(
-                value: 'maintenance',
-                child: Text('Maintenance'),
-              ),
-              DropdownMenuItem(value: 'warranty', child: Text('Warranty')),
-              DropdownMenuItem(value: 'lending', child: Text('Lending')),
-              DropdownMenuItem(value: 'label', child: Text('Label')),
-            ],
-          ),
           IconButton(
             icon: const Icon(Icons.done_all),
             tooltip: l10n.notifMarkAllRead,
@@ -144,6 +130,48 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             },
           ),
         ],
+        // The type filter lives in its own row below the title/actions so it
+        // never has to compete for horizontal space with them: at 320/ar@2x
+        // the dropdown's scaled label text alone was enough to overflow the
+        // single-row AppBar by ~154px.
+        bottom: PreferredSize(
+          preferredSize: Size.fromHeight(
+            56 * MediaQuery.textScalerOf(context).scale(1),
+          ),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            // DropdownButton sizes itself to its widest item (measured
+            // offstage across ALL items, not just the selected one), so at
+            // ar@2x its intrinsic width can exceed even a dedicated row's
+            // width at 320px. Scrolling horizontally keeps that width from
+            // ever overflowing the row instead of clipping/crashing.
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiSpacing.md,
+                vertical: HoomiSpacing.xs,
+              ),
+              child: DropdownButton<String?>(
+                value: state.typeFilter,
+                icon: const Icon(Icons.filter_list_outlined),
+                underline: const SizedBox(),
+                onChanged: (value) => ref
+                    .read(notificationsControllerProvider.notifier)
+                    .setTypeFilter(value),
+                items: const [
+                  DropdownMenuItem(value: null, child: Text('All')),
+                  DropdownMenuItem(
+                    value: 'maintenance',
+                    child: Text('Maintenance'),
+                  ),
+                  DropdownMenuItem(value: 'warranty', child: Text('Warranty')),
+                  DropdownMenuItem(value: 'lending', child: Text('Lending')),
+                  DropdownMenuItem(value: 'label', child: Text('Label')),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
       body: SafeArea(
         child: RefreshIndicator(
