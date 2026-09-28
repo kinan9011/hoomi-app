@@ -18252,6 +18252,200 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get wardrobeAiTitle => 'AI';
+
+  @override
+  String get wardrobeAiSettingsTitle => 'AI settings';
+
+  @override
+  String get wardrobeAiSettingsLoadError => 'Couldn\'t load AI settings';
+
+  @override
+  String get wardrobeAiCredentialStorageUnavailable =>
+      'This server has no secure credential storage configured — the API key field is disabled until an administrator sets one up.';
+
+  @override
+  String get wardrobeAiSettingsBaseUrl => 'Provider base URL';
+
+  @override
+  String get wardrobeAiSettingsModel => 'Model';
+
+  @override
+  String get wardrobeAiSettingsTimeout => 'Request timeout (seconds)';
+
+  @override
+  String get wardrobeAiSettingsApiKey => 'API key';
+
+  @override
+  String get wardrobeAiSettingsApiKeyConfigured => 'API key (configured)';
+
+  @override
+  String get wardrobeAiSettingsClearApiKey => 'Clear API key';
+
+  @override
+  String get wardrobeAiSettingsProviderEnabled => 'Provider enabled';
+
+  @override
+  String get wardrobeAiSettingsGenerativeEnabled => 'Suggestions enabled';
+
+  @override
+  String get wardrobeAiSettingsPerceptionEnabled => 'Photo proposals enabled';
+
+  @override
+  String get wardrobeAiSettingsTestConnection => 'Test connection';
+
+  @override
+  String get wardrobeAiSettingsSave => 'Save';
+
+  @override
+  String get wardrobeAiSettingsSaveSuccess => 'AI settings saved';
+
+  @override
+  String get wardrobeAiSettingsSaveError => 'Couldn\'t save AI settings';
+
+  @override
+  String get wardrobeAiSettingsTimeoutInvalid =>
+      'Timeout must be between 5 and 600 seconds';
+
+  @override
+  String get wardrobeAiLastCheckReady => 'Last check: ready';
+
+  @override
+  String get wardrobeAiLastCheckNever => 'Connection never tested';
+
+  @override
+  String wardrobeAiLastCheckError(String code) {
+    return 'Last check failed: $code';
+  }
+
+  @override
+  String get wardrobeAiTestReady => 'Connection ready';
+
+  @override
+  String wardrobeAiTestError(String code) {
+    return 'Connection failed: $code';
+  }
+
+  @override
+  String get wardrobeAiConsentTitle => 'Send to AI provider?';
+
+  @override
+  String wardrobeAiConsentProvider(String provider) {
+    return 'This will be sent to $provider.';
+  }
+
+  @override
+  String get wardrobeAiConsentSend => 'Send';
+
+  @override
+  String get wardrobeAiConsentSuggestionItems =>
+      'Item names, types, attributes, and purchase details for your wardrobe';
+
+  @override
+  String get wardrobeAiConsentSuggestionMeasurementsWithheld =>
+      'Measurements are always withheld';
+
+  @override
+  String get wardrobeAiTabSuggestions => 'Suggestions';
+
+  @override
+  String get wardrobeAiTabProposals => 'Photo proposals';
+
+  @override
+  String get wardrobeAiAuditAction => 'Audit log';
+
+  @override
+  String get wardrobeAiUnavailable => 'Couldn\'t check AI availability';
+
+  @override
+  String get wardrobeAiNotConfiguredTitle => 'AI isn\'t set up yet';
+
+  @override
+  String get wardrobeAiNotConfiguredBody =>
+      'An owner needs to configure an AI provider before suggestions or photo proposals are available.';
+
+  @override
+  String get wardrobeAiOpenSettings => 'Open AI settings';
+
+  @override
+  String get wardrobeAiSuggestionRequested => 'Suggestion requested';
+
+  @override
+  String get wardrobeAiSuggestionDisabledByHost =>
+      'Suggestions are disabled on this server';
+
+  @override
+  String get wardrobeAiSuggestionAlreadyRequested =>
+      'This suggestion was already requested';
+
+  @override
+  String get wardrobeAiSuggestionCreateError =>
+      'Couldn\'t request a suggestion';
+
+  @override
+  String get wardrobeAiNewSuggestionTitle => 'New suggestion';
+
+  @override
+  String get wardrobeAiKindLabel => 'Kind';
+
+  @override
+  String get wardrobeAiHintLabel => 'Hint (optional)';
+
+  @override
+  String get wardrobeAiContinueAction => 'Continue';
+
+  @override
+  String get wardrobeAiKindOutfitIdea => 'Outfit idea';
+
+  @override
+  String get wardrobeAiKindGapAnalysis => 'Wardrobe gap analysis';
+
+  @override
+  String get wardrobeAiKindResaleCopy => 'Resale listing copy';
+
+  @override
+  String get wardrobeAiKindPackingList => 'Packing list';
+
+  @override
+  String get wardrobeAiKindCapsuleWardrobe => 'Capsule wardrobe';
+
+  @override
+  String get wardrobeAiInboxLoadError => 'Couldn\'t load AI suggestions';
+
+  @override
+  String get wardrobeAiSuggestionsEmpty => 'No suggestions yet';
+
+  @override
+  String get wardrobeAiProposalsEmpty => 'No photo proposals yet';
+
+  @override
+  String get wardrobeAiReject => 'Reject';
+
+  @override
+  String get wardrobeAiAccept => 'Accept';
+
+  @override
+  String get wardrobeAiUndo => 'Undo';
+
+  @override
+  String get wardrobeAiAuditTitle => 'AI audit log';
+
+  @override
+  String get wardrobeAiAuditLoadError => 'Couldn\'t load the audit log';
+
+  @override
+  String get wardrobeAiAuditEmpty => 'No AI activity yet';
+
+  @override
+  String get wardrobeAiAuditSuggestionsHeader => 'Suggestions';
+
+  @override
+  String get wardrobeAiAuditPerceptionHeader => 'Photo proposal batches';
+
+  @override
+  String get wardrobeAiAuditAccepted => 'accepted';
+
+  @override
   String get wardrobeStatsRebuildAction => 'Rebuild stats';
 
   @override

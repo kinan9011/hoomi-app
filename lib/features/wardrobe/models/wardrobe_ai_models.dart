@@ -167,7 +167,11 @@ class WardrobeSuggestionKindStat with _$WardrobeSuggestionKindStat {
   const factory WardrobeSuggestionKindStat({
     required String kind,
     required double acceptRate,
-    required int total30d,
+    // `FieldRename.snake` has a known digit-boundary bug (no prior
+    // uppercase before the digit means no split): it would otherwise emit
+    // `total30d`, not the backend's actual `total_30d` (ai.md). Explicit
+    // override, same fix already applied to the style-profile models.
+    @JsonKey(name: 'total_30d') required int total30d,
     required bool belowThreshold,
   }) = _WardrobeSuggestionKindStat;
 

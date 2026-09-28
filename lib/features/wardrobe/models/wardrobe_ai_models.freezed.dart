@@ -2058,7 +2058,12 @@ WardrobeSuggestionKindStat _$WardrobeSuggestionKindStatFromJson(
 /// @nodoc
 mixin _$WardrobeSuggestionKindStat {
   String get kind => throw _privateConstructorUsedError;
-  double get acceptRate => throw _privateConstructorUsedError;
+  double get acceptRate =>
+      throw _privateConstructorUsedError; // `FieldRename.snake` has a known digit-boundary bug (no prior
+  // uppercase before the digit means no split): it would otherwise emit
+  // `total30d`, not the backend's actual `total_30d` (ai.md). Explicit
+  // override, same fix already applied to the style-profile models.
+  @JsonKey(name: 'total_30d')
   int get total30d => throw _privateConstructorUsedError;
   bool get belowThreshold => throw _privateConstructorUsedError;
 
@@ -2086,7 +2091,7 @@ abstract class $WardrobeSuggestionKindStatCopyWith<$Res> {
   $Res call({
     String kind,
     double acceptRate,
-    int total30d,
+    @JsonKey(name: 'total_30d') int total30d,
     bool belowThreshold,
   });
 }
@@ -2150,7 +2155,7 @@ abstract class _$$WardrobeSuggestionKindStatImplCopyWith<$Res>
   $Res call({
     String kind,
     double acceptRate,
-    int total30d,
+    @JsonKey(name: 'total_30d') int total30d,
     bool belowThreshold,
   });
 }
@@ -2208,7 +2213,7 @@ class _$WardrobeSuggestionKindStatImpl implements _WardrobeSuggestionKindStat {
   const _$WardrobeSuggestionKindStatImpl({
     required this.kind,
     required this.acceptRate,
-    required this.total30d,
+    @JsonKey(name: 'total_30d') required this.total30d,
     required this.belowThreshold,
   });
 
@@ -2220,7 +2225,12 @@ class _$WardrobeSuggestionKindStatImpl implements _WardrobeSuggestionKindStat {
   final String kind;
   @override
   final double acceptRate;
+  // `FieldRename.snake` has a known digit-boundary bug (no prior
+  // uppercase before the digit means no split): it would otherwise emit
+  // `total30d`, not the backend's actual `total_30d` (ai.md). Explicit
+  // override, same fix already applied to the style-profile models.
   @override
+  @JsonKey(name: 'total_30d')
   final int total30d;
   @override
   final bool belowThreshold;
@@ -2271,7 +2281,7 @@ abstract class _WardrobeSuggestionKindStat
   const factory _WardrobeSuggestionKindStat({
     required final String kind,
     required final double acceptRate,
-    required final int total30d,
+    @JsonKey(name: 'total_30d') required final int total30d,
     required final bool belowThreshold,
   }) = _$WardrobeSuggestionKindStatImpl;
 
@@ -2281,8 +2291,12 @@ abstract class _WardrobeSuggestionKindStat
   @override
   String get kind;
   @override
-  double get acceptRate;
+  double get acceptRate; // `FieldRename.snake` has a known digit-boundary bug (no prior
+  // uppercase before the digit means no split): it would otherwise emit
+  // `total30d`, not the backend's actual `total_30d` (ai.md). Explicit
+  // override, same fix already applied to the style-profile models.
   @override
+  @JsonKey(name: 'total_30d')
   int get total30d;
   @override
   bool get belowThreshold;

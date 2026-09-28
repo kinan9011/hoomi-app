@@ -1590,6 +1590,30 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: wardrobeAi
+    path: /wardrobe/ai
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeAiScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeAiSettings
+    path: /wardrobe/ai/settings
+    module: wardrobe
+    parent: wardrobeAi
+    screen: WardrobeAiSettingsScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
+  - id: wardrobeAiAudit
+    path: /wardrobe/ai/audit
+    module: wardrobe
+    parent: wardrobeAi
+    screen: WardrobeAiAuditScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
 
   - id: wardrobeLooks
     path: /wardrobe/looks

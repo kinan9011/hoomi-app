@@ -18463,6 +18463,206 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get wardrobeAiTitle => 'KI';
+
+  @override
+  String get wardrobeAiSettingsTitle => 'KI-Einstellungen';
+
+  @override
+  String get wardrobeAiSettingsLoadError =>
+      'KI-Einstellungen konnten nicht geladen werden';
+
+  @override
+  String get wardrobeAiCredentialStorageUnavailable =>
+      'Auf diesem Server ist kein sicherer Anmeldedatenspeicher eingerichtet — das API-Schlüsselfeld ist deaktiviert, bis eine Administratorin das einrichtet.';
+
+  @override
+  String get wardrobeAiSettingsBaseUrl => 'Basis-URL des Anbieters';
+
+  @override
+  String get wardrobeAiSettingsModel => 'Modell';
+
+  @override
+  String get wardrobeAiSettingsTimeout => 'Zeitlimit (Sekunden)';
+
+  @override
+  String get wardrobeAiSettingsApiKey => 'API-Schlüssel';
+
+  @override
+  String get wardrobeAiSettingsApiKeyConfigured =>
+      'API-Schlüssel (eingerichtet)';
+
+  @override
+  String get wardrobeAiSettingsClearApiKey => 'API-Schlüssel löschen';
+
+  @override
+  String get wardrobeAiSettingsProviderEnabled => 'Anbieter aktiviert';
+
+  @override
+  String get wardrobeAiSettingsGenerativeEnabled => 'Vorschläge aktiviert';
+
+  @override
+  String get wardrobeAiSettingsPerceptionEnabled => 'Foto-Vorschläge aktiviert';
+
+  @override
+  String get wardrobeAiSettingsTestConnection => 'Verbindung testen';
+
+  @override
+  String get wardrobeAiSettingsSave => 'Speichern';
+
+  @override
+  String get wardrobeAiSettingsSaveSuccess => 'KI-Einstellungen gespeichert';
+
+  @override
+  String get wardrobeAiSettingsSaveError =>
+      'KI-Einstellungen konnten nicht gespeichert werden';
+
+  @override
+  String get wardrobeAiSettingsTimeoutInvalid =>
+      'Zeitlimit muss zwischen 5 und 600 Sekunden liegen';
+
+  @override
+  String get wardrobeAiLastCheckReady => 'Letzte Prüfung: bereit';
+
+  @override
+  String get wardrobeAiLastCheckNever => 'Verbindung nie getestet';
+
+  @override
+  String wardrobeAiLastCheckError(String code) {
+    return 'Letzte Prüfung fehlgeschlagen: $code';
+  }
+
+  @override
+  String get wardrobeAiTestReady => 'Verbindung bereit';
+
+  @override
+  String wardrobeAiTestError(String code) {
+    return 'Verbindung fehlgeschlagen: $code';
+  }
+
+  @override
+  String get wardrobeAiConsentTitle => 'An KI-Anbieter senden?';
+
+  @override
+  String wardrobeAiConsentProvider(String provider) {
+    return 'Dies wird an $provider gesendet.';
+  }
+
+  @override
+  String get wardrobeAiConsentSend => 'Senden';
+
+  @override
+  String get wardrobeAiConsentSuggestionItems =>
+      'Artikelnamen, -typen, -attribute und Kaufdetails deiner Garderobe';
+
+  @override
+  String get wardrobeAiConsentSuggestionMeasurementsWithheld =>
+      'Maße werden immer zurückgehalten';
+
+  @override
+  String get wardrobeAiTabSuggestions => 'Vorschläge';
+
+  @override
+  String get wardrobeAiTabProposals => 'Foto-Vorschläge';
+
+  @override
+  String get wardrobeAiAuditAction => 'Prüfprotokoll';
+
+  @override
+  String get wardrobeAiUnavailable =>
+      'KI-Verfügbarkeit konnte nicht geprüft werden';
+
+  @override
+  String get wardrobeAiNotConfiguredTitle => 'KI ist noch nicht eingerichtet';
+
+  @override
+  String get wardrobeAiNotConfiguredBody =>
+      'Eine Eigentümerin muss einen KI-Anbieter einrichten, bevor Vorschläge oder Foto-Vorschläge verfügbar sind.';
+
+  @override
+  String get wardrobeAiOpenSettings => 'KI-Einstellungen öffnen';
+
+  @override
+  String get wardrobeAiSuggestionRequested => 'Vorschlag angefragt';
+
+  @override
+  String get wardrobeAiSuggestionDisabledByHost =>
+      'Vorschläge sind auf diesem Server deaktiviert';
+
+  @override
+  String get wardrobeAiSuggestionAlreadyRequested =>
+      'Dieser Vorschlag wurde bereits angefragt';
+
+  @override
+  String get wardrobeAiSuggestionCreateError =>
+      'Vorschlag konnte nicht angefragt werden';
+
+  @override
+  String get wardrobeAiNewSuggestionTitle => 'Neuer Vorschlag';
+
+  @override
+  String get wardrobeAiKindLabel => 'Art';
+
+  @override
+  String get wardrobeAiHintLabel => 'Hinweis (optional)';
+
+  @override
+  String get wardrobeAiContinueAction => 'Weiter';
+
+  @override
+  String get wardrobeAiKindOutfitIdea => 'Outfit-Idee';
+
+  @override
+  String get wardrobeAiKindGapAnalysis => 'Garderobenlücken-Analyse';
+
+  @override
+  String get wardrobeAiKindResaleCopy => 'Wiederverkaufstext';
+
+  @override
+  String get wardrobeAiKindPackingList => 'Packliste';
+
+  @override
+  String get wardrobeAiKindCapsuleWardrobe => 'Capsule Wardrobe';
+
+  @override
+  String get wardrobeAiInboxLoadError =>
+      'KI-Vorschläge konnten nicht geladen werden';
+
+  @override
+  String get wardrobeAiSuggestionsEmpty => 'Noch keine Vorschläge';
+
+  @override
+  String get wardrobeAiProposalsEmpty => 'Noch keine Foto-Vorschläge';
+
+  @override
+  String get wardrobeAiReject => 'Ablehnen';
+
+  @override
+  String get wardrobeAiAccept => 'Annehmen';
+
+  @override
+  String get wardrobeAiUndo => 'Rückgängig';
+
+  @override
+  String get wardrobeAiAuditTitle => 'KI-Prüfprotokoll';
+
+  @override
+  String get wardrobeAiAuditLoadError =>
+      'Prüfprotokoll konnte nicht geladen werden';
+
+  @override
+  String get wardrobeAiAuditEmpty => 'Noch keine KI-Aktivität';
+
+  @override
+  String get wardrobeAiAuditSuggestionsHeader => 'Vorschläge';
+
+  @override
+  String get wardrobeAiAuditPerceptionHeader => 'Foto-Vorschlagsstapel';
+
+  @override
+  String get wardrobeAiAuditAccepted => 'angenommen';
+
+  @override
   String get wardrobeStatsRebuildAction => 'Statistiken neu berechnen';
 
   @override

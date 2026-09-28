@@ -32716,6 +32716,366 @@ abstract class AppLocalizations {
   /// **'Added {date}'**
   String wardrobeSharedViewerAddedOn(String date);
 
+  /// No description provided for @wardrobeAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get wardrobeAiTitle;
+
+  /// No description provided for @wardrobeAiSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI settings'**
+  String get wardrobeAiSettingsTitle;
+
+  /// No description provided for @wardrobeAiSettingsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load AI settings'**
+  String get wardrobeAiSettingsLoadError;
+
+  /// No description provided for @wardrobeAiCredentialStorageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This server has no secure credential storage configured — the API key field is disabled until an administrator sets one up.'**
+  String get wardrobeAiCredentialStorageUnavailable;
+
+  /// No description provided for @wardrobeAiSettingsBaseUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider base URL'**
+  String get wardrobeAiSettingsBaseUrl;
+
+  /// No description provided for @wardrobeAiSettingsModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get wardrobeAiSettingsModel;
+
+  /// No description provided for @wardrobeAiSettingsTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Request timeout (seconds)'**
+  String get wardrobeAiSettingsTimeout;
+
+  /// No description provided for @wardrobeAiSettingsApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get wardrobeAiSettingsApiKey;
+
+  /// No description provided for @wardrobeAiSettingsApiKeyConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'API key (configured)'**
+  String get wardrobeAiSettingsApiKeyConfigured;
+
+  /// No description provided for @wardrobeAiSettingsClearApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear API key'**
+  String get wardrobeAiSettingsClearApiKey;
+
+  /// No description provided for @wardrobeAiSettingsProviderEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider enabled'**
+  String get wardrobeAiSettingsProviderEnabled;
+
+  /// No description provided for @wardrobeAiSettingsGenerativeEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions enabled'**
+  String get wardrobeAiSettingsGenerativeEnabled;
+
+  /// No description provided for @wardrobeAiSettingsPerceptionEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo proposals enabled'**
+  String get wardrobeAiSettingsPerceptionEnabled;
+
+  /// No description provided for @wardrobeAiSettingsTestConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get wardrobeAiSettingsTestConnection;
+
+  /// No description provided for @wardrobeAiSettingsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get wardrobeAiSettingsSave;
+
+  /// No description provided for @wardrobeAiSettingsSaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'AI settings saved'**
+  String get wardrobeAiSettingsSaveSuccess;
+
+  /// No description provided for @wardrobeAiSettingsSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save AI settings'**
+  String get wardrobeAiSettingsSaveError;
+
+  /// No description provided for @wardrobeAiSettingsTimeoutInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeout must be between 5 and 600 seconds'**
+  String get wardrobeAiSettingsTimeoutInvalid;
+
+  /// No description provided for @wardrobeAiLastCheckReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Last check: ready'**
+  String get wardrobeAiLastCheckReady;
+
+  /// No description provided for @wardrobeAiLastCheckNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection never tested'**
+  String get wardrobeAiLastCheckNever;
+
+  /// No description provided for @wardrobeAiLastCheckError.
+  ///
+  /// In en, this message translates to:
+  /// **'Last check failed: {code}'**
+  String wardrobeAiLastCheckError(String code);
+
+  /// No description provided for @wardrobeAiTestReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection ready'**
+  String get wardrobeAiTestReady;
+
+  /// No description provided for @wardrobeAiTestError.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed: {code}'**
+  String wardrobeAiTestError(String code);
+
+  /// No description provided for @wardrobeAiConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to AI provider?'**
+  String get wardrobeAiConsentTitle;
+
+  /// No description provided for @wardrobeAiConsentProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'This will be sent to {provider}.'**
+  String wardrobeAiConsentProvider(String provider);
+
+  /// No description provided for @wardrobeAiConsentSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get wardrobeAiConsentSend;
+
+  /// No description provided for @wardrobeAiConsentSuggestionItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Item names, types, attributes, and purchase details for your wardrobe'**
+  String get wardrobeAiConsentSuggestionItems;
+
+  /// No description provided for @wardrobeAiConsentSuggestionMeasurementsWithheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements are always withheld'**
+  String get wardrobeAiConsentSuggestionMeasurementsWithheld;
+
+  /// No description provided for @wardrobeAiTabSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get wardrobeAiTabSuggestions;
+
+  /// No description provided for @wardrobeAiTabProposals.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo proposals'**
+  String get wardrobeAiTabProposals;
+
+  /// No description provided for @wardrobeAiAuditAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get wardrobeAiAuditAction;
+
+  /// No description provided for @wardrobeAiUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check AI availability'**
+  String get wardrobeAiUnavailable;
+
+  /// No description provided for @wardrobeAiNotConfiguredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI isn\'t set up yet'**
+  String get wardrobeAiNotConfiguredTitle;
+
+  /// No description provided for @wardrobeAiNotConfiguredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An owner needs to configure an AI provider before suggestions or photo proposals are available.'**
+  String get wardrobeAiNotConfiguredBody;
+
+  /// No description provided for @wardrobeAiOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AI settings'**
+  String get wardrobeAiOpenSettings;
+
+  /// No description provided for @wardrobeAiSuggestionRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion requested'**
+  String get wardrobeAiSuggestionRequested;
+
+  /// No description provided for @wardrobeAiSuggestionDisabledByHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions are disabled on this server'**
+  String get wardrobeAiSuggestionDisabledByHost;
+
+  /// No description provided for @wardrobeAiSuggestionAlreadyRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'This suggestion was already requested'**
+  String get wardrobeAiSuggestionAlreadyRequested;
+
+  /// No description provided for @wardrobeAiSuggestionCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t request a suggestion'**
+  String get wardrobeAiSuggestionCreateError;
+
+  /// No description provided for @wardrobeAiNewSuggestionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New suggestion'**
+  String get wardrobeAiNewSuggestionTitle;
+
+  /// No description provided for @wardrobeAiKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get wardrobeAiKindLabel;
+
+  /// No description provided for @wardrobeAiHintLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint (optional)'**
+  String get wardrobeAiHintLabel;
+
+  /// No description provided for @wardrobeAiContinueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get wardrobeAiContinueAction;
+
+  /// No description provided for @wardrobeAiKindOutfitIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit idea'**
+  String get wardrobeAiKindOutfitIdea;
+
+  /// No description provided for @wardrobeAiKindGapAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe gap analysis'**
+  String get wardrobeAiKindGapAnalysis;
+
+  /// No description provided for @wardrobeAiKindResaleCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Resale listing copy'**
+  String get wardrobeAiKindResaleCopy;
+
+  /// No description provided for @wardrobeAiKindPackingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing list'**
+  String get wardrobeAiKindPackingList;
+
+  /// No description provided for @wardrobeAiKindCapsuleWardrobe.
+  ///
+  /// In en, this message translates to:
+  /// **'Capsule wardrobe'**
+  String get wardrobeAiKindCapsuleWardrobe;
+
+  /// No description provided for @wardrobeAiInboxLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load AI suggestions'**
+  String get wardrobeAiInboxLoadError;
+
+  /// No description provided for @wardrobeAiSuggestionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No suggestions yet'**
+  String get wardrobeAiSuggestionsEmpty;
+
+  /// No description provided for @wardrobeAiProposalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo proposals yet'**
+  String get wardrobeAiProposalsEmpty;
+
+  /// No description provided for @wardrobeAiReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get wardrobeAiReject;
+
+  /// No description provided for @wardrobeAiAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get wardrobeAiAccept;
+
+  /// No description provided for @wardrobeAiUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get wardrobeAiUndo;
+
+  /// No description provided for @wardrobeAiAuditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI audit log'**
+  String get wardrobeAiAuditTitle;
+
+  /// No description provided for @wardrobeAiAuditLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the audit log'**
+  String get wardrobeAiAuditLoadError;
+
+  /// No description provided for @wardrobeAiAuditEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No AI activity yet'**
+  String get wardrobeAiAuditEmpty;
+
+  /// No description provided for @wardrobeAiAuditSuggestionsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get wardrobeAiAuditSuggestionsHeader;
+
+  /// No description provided for @wardrobeAiAuditPerceptionHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo proposal batches'**
+  String get wardrobeAiAuditPerceptionHeader;
+
+  /// No description provided for @wardrobeAiAuditAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'accepted'**
+  String get wardrobeAiAuditAccepted;
+
   /// No description provided for @wardrobeStatsRebuildAction.
   ///
   /// In en, this message translates to:

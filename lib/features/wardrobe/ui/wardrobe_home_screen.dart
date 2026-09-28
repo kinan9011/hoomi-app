@@ -53,6 +53,8 @@ enum _WardrobeMenuAction {
   sharedLinks,
   dedupSettings,
   rebuildStats,
+  ai,
+  aiSettings,
 }
 
 class WardrobeHomeScreen extends ConsumerStatefulWidget {
@@ -341,6 +343,10 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
         );
       case _WardrobeMenuAction.rebuildStats:
         _confirmRebuildStats(context);
+      case _WardrobeMenuAction.ai:
+        context.push(Routes.wardrobeAi_);
+      case _WardrobeMenuAction.aiSettings:
+        context.push(Routes.wardrobeAiSettings_);
     }
   }
 
@@ -448,6 +454,15 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
                         PopupMenuItem(
                           value: _WardrobeMenuAction.rebuildStats,
                           child: Text(l10n.wardrobeStatsRebuildAction),
+                        ),
+                      PopupMenuItem(
+                        value: _WardrobeMenuAction.ai,
+                        child: Text(l10n.wardrobeAiTitle),
+                      ),
+                      if (capabilities.canManageAI)
+                        PopupMenuItem(
+                          value: _WardrobeMenuAction.aiSettings,
+                          child: Text(l10n.wardrobeAiSettingsTitle),
                         ),
                     ],
                   ),

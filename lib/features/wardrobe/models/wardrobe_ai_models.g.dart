@@ -176,7 +176,7 @@ _$WardrobeSuggestionKindStatImpl _$$WardrobeSuggestionKindStatImplFromJson(
 ) => _$WardrobeSuggestionKindStatImpl(
   kind: json['kind'] as String,
   acceptRate: (json['accept_rate'] as num).toDouble(),
-  total30d: (json['total30d'] as num).toInt(),
+  total30d: (json['total_30d'] as num).toInt(),
   belowThreshold: json['below_threshold'] as bool,
 );
 
@@ -185,7 +185,7 @@ Map<String, dynamic> _$$WardrobeSuggestionKindStatImplToJson(
 ) => <String, dynamic>{
   'kind': instance.kind,
   'accept_rate': instance.acceptRate,
-  'total30d': instance.total30d,
+  'total_30d': instance.total30d,
   'below_threshold': instance.belowThreshold,
 };
 

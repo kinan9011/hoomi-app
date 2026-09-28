@@ -18314,6 +18314,203 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get wardrobeAiTitle => 'الذكاء الاصطناعي';
+
+  @override
+  String get wardrobeAiSettingsTitle => 'إعدادات الذكاء الاصطناعي';
+
+  @override
+  String get wardrobeAiSettingsLoadError =>
+      'تعذّر تحميل إعدادات الذكاء الاصطناعي';
+
+  @override
+  String get wardrobeAiCredentialStorageUnavailable =>
+      'لا يوجد تخزين آمن لبيانات الاعتماد على هذا الخادم — حقل مفتاح API معطّل حتى يقوم المسؤول بإعداده.';
+
+  @override
+  String get wardrobeAiSettingsBaseUrl => 'عنوان URL الأساسي لمزوّد الخدمة';
+
+  @override
+  String get wardrobeAiSettingsModel => 'النموذج';
+
+  @override
+  String get wardrobeAiSettingsTimeout => 'مهلة الطلب (ثوانٍ)';
+
+  @override
+  String get wardrobeAiSettingsApiKey => 'مفتاح API';
+
+  @override
+  String get wardrobeAiSettingsApiKeyConfigured => 'مفتاح API (تم إعداده)';
+
+  @override
+  String get wardrobeAiSettingsClearApiKey => 'مسح مفتاح API';
+
+  @override
+  String get wardrobeAiSettingsProviderEnabled => 'مزوّد الخدمة مفعّل';
+
+  @override
+  String get wardrobeAiSettingsGenerativeEnabled => 'الاقتراحات مفعّلة';
+
+  @override
+  String get wardrobeAiSettingsPerceptionEnabled => 'اقتراحات الصور مفعّلة';
+
+  @override
+  String get wardrobeAiSettingsTestConnection => 'اختبار الاتصال';
+
+  @override
+  String get wardrobeAiSettingsSave => 'حفظ';
+
+  @override
+  String get wardrobeAiSettingsSaveSuccess => 'تم حفظ إعدادات الذكاء الاصطناعي';
+
+  @override
+  String get wardrobeAiSettingsSaveError =>
+      'تعذّر حفظ إعدادات الذكاء الاصطناعي';
+
+  @override
+  String get wardrobeAiSettingsTimeoutInvalid =>
+      'يجب أن تكون المهلة بين 5 و600 ثانية';
+
+  @override
+  String get wardrobeAiLastCheckReady => 'آخر فحص: جاهز';
+
+  @override
+  String get wardrobeAiLastCheckNever => 'لم يتم اختبار الاتصال مطلقًا';
+
+  @override
+  String wardrobeAiLastCheckError(String code) {
+    return 'فشل آخر فحص: $code';
+  }
+
+  @override
+  String get wardrobeAiTestReady => 'الاتصال جاهز';
+
+  @override
+  String wardrobeAiTestError(String code) {
+    return 'فشل الاتصال: $code';
+  }
+
+  @override
+  String get wardrobeAiConsentTitle => 'الإرسال إلى مزوّد الذكاء الاصطناعي؟';
+
+  @override
+  String wardrobeAiConsentProvider(String provider) {
+    return 'سيُرسل هذا إلى $provider.';
+  }
+
+  @override
+  String get wardrobeAiConsentSend => 'إرسال';
+
+  @override
+  String get wardrobeAiConsentSuggestionItems =>
+      'أسماء القطع وأنواعها وخصائصها وتفاصيل الشراء في خزانتك';
+
+  @override
+  String get wardrobeAiConsentSuggestionMeasurementsWithheld =>
+      'يتم دائمًا حجب المقاسات';
+
+  @override
+  String get wardrobeAiTabSuggestions => 'الاقتراحات';
+
+  @override
+  String get wardrobeAiTabProposals => 'اقتراحات الصور';
+
+  @override
+  String get wardrobeAiAuditAction => 'سجل التدقيق';
+
+  @override
+  String get wardrobeAiUnavailable => 'تعذّر التحقق من توفر الذكاء الاصطناعي';
+
+  @override
+  String get wardrobeAiNotConfiguredTitle =>
+      'لم يتم إعداد الذكاء الاصطناعي بعد';
+
+  @override
+  String get wardrobeAiNotConfiguredBody =>
+      'يجب على المالك إعداد مزوّد ذكاء اصطناعي قبل توفر الاقتراحات أو اقتراحات الصور.';
+
+  @override
+  String get wardrobeAiOpenSettings => 'فتح إعدادات الذكاء الاصطناعي';
+
+  @override
+  String get wardrobeAiSuggestionRequested => 'تم طلب الاقتراح';
+
+  @override
+  String get wardrobeAiSuggestionDisabledByHost =>
+      'الاقتراحات معطّلة على هذا الخادم';
+
+  @override
+  String get wardrobeAiSuggestionAlreadyRequested =>
+      'تم طلب هذا الاقتراح مسبقًا';
+
+  @override
+  String get wardrobeAiSuggestionCreateError => 'تعذّر طلب اقتراح';
+
+  @override
+  String get wardrobeAiNewSuggestionTitle => 'اقتراح جديد';
+
+  @override
+  String get wardrobeAiKindLabel => 'النوع';
+
+  @override
+  String get wardrobeAiHintLabel => 'تلميح (اختياري)';
+
+  @override
+  String get wardrobeAiContinueAction => 'متابعة';
+
+  @override
+  String get wardrobeAiKindOutfitIdea => 'فكرة إطلالة';
+
+  @override
+  String get wardrobeAiKindGapAnalysis => 'تحليل نواقص الخزانة';
+
+  @override
+  String get wardrobeAiKindResaleCopy => 'نص إعلان إعادة البيع';
+
+  @override
+  String get wardrobeAiKindPackingList => 'قائمة التعبئة';
+
+  @override
+  String get wardrobeAiKindCapsuleWardrobe => 'خزانة كبسولية';
+
+  @override
+  String get wardrobeAiInboxLoadError =>
+      'تعذّر تحميل اقتراحات الذكاء الاصطناعي';
+
+  @override
+  String get wardrobeAiSuggestionsEmpty => 'لا توجد اقتراحات بعد';
+
+  @override
+  String get wardrobeAiProposalsEmpty => 'لا توجد اقتراحات صور بعد';
+
+  @override
+  String get wardrobeAiReject => 'رفض';
+
+  @override
+  String get wardrobeAiAccept => 'قبول';
+
+  @override
+  String get wardrobeAiUndo => 'تراجع';
+
+  @override
+  String get wardrobeAiAuditTitle => 'سجل تدقيق الذكاء الاصطناعي';
+
+  @override
+  String get wardrobeAiAuditLoadError => 'تعذّر تحميل سجل التدقيق';
+
+  @override
+  String get wardrobeAiAuditEmpty => 'لا يوجد نشاط ذكاء اصطناعي بعد';
+
+  @override
+  String get wardrobeAiAuditSuggestionsHeader => 'الاقتراحات';
+
+  @override
+  String get wardrobeAiAuditPerceptionHeader => 'دفعات اقتراحات الصور';
+
+  @override
+  String get wardrobeAiAuditAccepted => 'مقبول';
+
+  @override
   String get wardrobeStatsRebuildAction => 'إعادة بناء الإحصاءات';
 
   @override
