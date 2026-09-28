@@ -648,16 +648,10 @@ void main() {
   testWidgets('200% text scale + RTL locale renders without exceptions', (
     tester,
   ) async {
-    // Maintenance excluded: MaintenanceAlertsSection's due-date chip already
-    // overflows at 200% scale pre-Wave-3 — tracked for the accessibility
-    // pass, not this wave's scope.
     await pumpDashboard(
       tester,
       state: loadedState,
-      enabledModules: HoomiModule.values
-          .where((m) => m != HoomiModule.maintenance)
-          .map((m) => m.id)
-          .toSet(),
+      enabledModules: HoomiModule.values.map((m) => m.id).toSet(),
       locale: const Locale('ar'),
       textScale: 2.0,
     );

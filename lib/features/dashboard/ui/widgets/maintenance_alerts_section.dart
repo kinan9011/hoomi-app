@@ -144,13 +144,15 @@ class _MaintenanceAlertsList extends StatelessWidget {
                               ],
                             ),
                           ),
-                          _DueChip(
-                            dateText: alert.scheduledDate == null
-                                ? '--'
-                                : dateFormat.format(alert.scheduledDate!),
-                            isOverdue: isOverdue,
-                            foregroundColor: chipForeground,
-                            backgroundColor: chipBackground,
+                          Flexible(
+                            child: _DueChip(
+                              dateText: alert.scheduledDate == null
+                                  ? '--'
+                                  : dateFormat.format(alert.scheduledDate!),
+                              isOverdue: isOverdue,
+                              foregroundColor: chipForeground,
+                              backgroundColor: chipBackground,
+                            ),
                           ),
                         ],
                       ),
@@ -206,11 +208,15 @@ class _DueChip extends StatelessWidget {
             color: foregroundColor,
           ),
           const SizedBox(width: HoomiSpacing.xs),
-          Text(
-            dateText,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: foregroundColor,
-              fontWeight: isOverdue ? FontWeight.w600 : FontWeight.normal,
+          Flexible(
+            child: Text(
+              dateText,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: foregroundColor,
+                fontWeight: isOverdue ? FontWeight.w600 : FontWeight.normal,
+              ),
             ),
           ),
         ],
