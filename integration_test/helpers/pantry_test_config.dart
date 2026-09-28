@@ -22,14 +22,10 @@ class PantryTestConfig {
     defaultValue: 'https://hoomi-backend.kinan.me',
   );
 
-  static const String email = String.fromEnvironment(
-    'PANTRY_TEST_EMAIL',
-    defaultValue: 'kinan@kinan.online',
-  );
+  static const String email = String.fromEnvironment('PANTRY_TEST_EMAIL');
 
   static const String password = String.fromEnvironment(
     'PANTRY_TEST_PASSWORD',
-    defaultValue: '2EkUYKVHSL-zTh@JubNVVLXweoJ3LEi#FPmJ-7z7',
   );
 
   /// True when the test was launched with all three dart-defines overridden
