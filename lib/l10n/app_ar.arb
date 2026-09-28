@@ -496,7 +496,6 @@
   "email": "البريد الإلكتروني",
   "emailAddressLabel": "البريد الإلكتروني",
   "emailInvalidFormat": "أدخل عنوان بريد إلكتروني صالح",
-  "emailReadOnlyCaption": "لا يمكن تغيير البريد الإلكتروني من هنا.",
   "emptyInventoryScreensBody": "الأساس جاهز. ستظهر شاشات الميزات في المراحل التالية.",
   "emptyInventoryScreensTitle": "لا توجد شاشات مخزون بعد",
   "equipmentModule": "المعدات",
@@ -900,9 +899,8 @@
   "expensesImportJobStalled": "تعطّل الاستيراد — الخادم لا يُحرز تقدماً. حاول مجدداً.",
   "expensesImportJobRetry": "إعادة المحاولة",
   "expensesImportJobProgress": "تمت معالجة {rowsProcessed}/{totalRows} · مُدرج {inserted}، تم التخطي {skipped}، فشل {failed}",
-  "commonCancel": "إلغاء",
-  "expensesImportRollback": "تراجع",
-  "expensesImportRollbackConfirm": "هل تريد التراجع عن هذه الدفعة؟ سيتم حذف كل المعاملات المستوردة.",
+  "expensesImportRollback": "استعادة",
+  "expensesImportRollbackConfirm": "هل تريد التراجع عن دفعة الاستيراد هذه؟",
   "expensesImportRollbackDone": "تم التراجع عن {count} معاملة.",
   "expensesImportRuleCancel": "إلغاء",
   "expensesImportRuleCategoryLabel": "معرّف التصنيف (اختياري)",
@@ -955,8 +953,6 @@
   "expensesImportRuleDetails": "التصنيف: {category} · الأولوية {priority}",
   "expensesImportTemplateReady": "القالب جاهز ({length} حرف)",
   "expensesImportTemplateEmpty": "قالب فارغ",
-  "expensesImportRollback": "استعادة",
-  "expensesImportRollbackConfirm": "هل تريد التراجع عن دفعة الاستيراد هذه؟",
   "expensesImportRollbackSuccess": "تم التراجع عن دفعة الاستيراد",
   "expensesImportDismiss": "إغلاق",
   "expensesImportRetry": "إعادة المحاولة",
@@ -1200,7 +1196,6 @@
   "expensesWalletStatusArchived": "مؤرشفة",
   "expensesWalletStatusClosed": "مغلقة",
   "expensesWalletTypeLabel": "النوع",
-  "expensesWalletsTitle": "المحافظ",
   "expensesWalletUnarchivedSuccess": "تم إلغاء أرشفة المحفظة",
   "expensesWalletUpdatedSuccess": "تم حفظ التغييرات",
   "expiry": "تاريخ الانتهاء",
@@ -6300,13 +6295,17 @@
   "wardrobeItemCountLabel": "{count} قطعة في خزانة ملابسك",
   "@wardrobeItemCountLabel": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "wardrobeTodayWornCountLabel": "{count} قطعة ارتديتها اليوم",
   "@wardrobeTodayWornCountLabel": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "wardrobeDashboardLoadError": "تعذّر تحميل نظرة عامة على خزانة الملابس",
@@ -6314,7 +6313,9 @@
   "wardrobeUnknownLocationBannerTitle": "{count} قطعة تحتاج إلى مكان",
   "@wardrobeUnknownLocationBannerTitle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "wardrobeUnknownLocationBannerBody": "بعض قطعك ليس لها مكان محدد بعد.",
@@ -6463,7 +6464,9 @@
   "wardrobeDetailWearTodayCount": "{count} مرة اليوم",
   "@wardrobeDetailWearTodayCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "wardrobeDetailWearLogSuccess": "تم تسجيل الارتداء",
@@ -6497,7 +6500,9 @@
   "wardrobeTodayLastWorn": "آخر ارتداء في {date}",
   "@wardrobeTodayLastWorn": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
   "wardrobeTodayWornLifetimeCount": "{count, plural, =1 {ارتُدي مرة واحدة} other {ارتُدي {count} مرة}}",
@@ -7148,7 +7153,9 @@
   "wardrobeCareIntervalDaysValue": "كل {days} يوم",
   "@wardrobeCareIntervalDaysValue": {
     "placeholders": {
-      "days": { "type": "int" }
+      "days": {
+        "type": "int"
+      }
     }
   },
   "wardrobeCareLastWashedAtLabel": "آخر غسلة",
@@ -7174,7 +7181,9 @@
   "wardrobeItemRuleChipLabel": "قاعدة: {kind}",
   "@wardrobeItemRuleChipLabel": {
     "placeholders": {
-      "kind": { "type": "String" }
+      "kind": {
+        "type": "String"
+      }
     }
   },
   "wardrobeLendingLoadError": "تعذّر تحميل الإعارة والاستعارة",
@@ -7188,25 +7197,33 @@
   "wardrobeLendingOverdueSince": "متأخر منذ {date}",
   "@wardrobeLendingOverdueSince": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
   "wardrobeLendingDueOn": "مستحق في {date}",
   "@wardrobeLendingDueOn": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
   "wardrobeLendingConditionBeforeValue": "الحالة قبل الإعارة: {condition}",
   "@wardrobeLendingConditionBeforeValue": {
     "placeholders": {
-      "condition": { "type": "String" }
+      "condition": {
+        "type": "String"
+      }
     }
   },
   "wardrobeBorrowingFromLabel": "من {lender}",
   "@wardrobeBorrowingFromLabel": {
     "placeholders": {
-      "lender": { "type": "String" }
+      "lender": {
+        "type": "String"
+      }
     }
   },
   "wardrobeBorrowingLenderNameLabel": "اسم المُعير",
@@ -7271,9 +7288,15 @@
   "wardrobeRuleSummary": "{kind}: {subject} مقابل {target}",
   "@wardrobeRuleSummary": {
     "placeholders": {
-      "kind": { "type": "String" },
-      "subject": { "type": "String" },
-      "target": { "type": "String" }
+      "kind": {
+        "type": "String"
+      },
+      "subject": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
     }
   },
   "wardrobeRuleDisabledBadge": "معطّلة",
@@ -7327,7 +7350,9 @@
   "wardrobeReportsCostPerWearValue": "{amount} لكل ارتداء",
   "@wardrobeReportsCostPerWearValue": {
     "placeholders": {
-      "amount": { "type": "String" }
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "wardrobeImportTitle": "استيراد",
@@ -7363,27 +7388,37 @@
   "wardrobeImportSpreadsheetUploadAction": "{count, plural, =1 {استيراد عمود واحد} other {استيراد {count} أعمدة}}",
   "@wardrobeImportSpreadsheetUploadAction": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "wardrobeImportSpreadsheetDoneAction": "تم",
   "wardrobeImportSpreadsheetResultCount": "{count, plural, =1 {تم استيراد قطعة واحدة} other {تم استيراد {count} قطعة}}",
   "@wardrobeImportSpreadsheetResultCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "wardrobeImportSpreadsheetResultErrors": "{count, plural, =1 {كان لدى صف واحد مشكلة} other {كان لدى {count} صفوف مشكلة}}",
   "@wardrobeImportSpreadsheetResultErrors": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "wardrobeImportSpreadsheetRowError": "الصف {row}، العمود {column}",
   "@wardrobeImportSpreadsheetRowError": {
     "placeholders": {
-      "row": { "type": "int" },
-      "column": { "type": "String" }
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "String"
+      }
     }
   },
   "wardrobeExportCsvAction": "تصدير CSV",
@@ -7395,7 +7430,9 @@
   "wardrobeShareCreateTitle": "{count, plural, =1 {مشاركة قطعة واحدة} other {مشاركة {count} قطعة}}",
   "@wardrobeShareCreateTitle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "wardrobeShareRecipientLabel": "لمن هذا؟",
@@ -7411,14 +7448,18 @@
   "wardrobeShareRevokeConfirmBody": "لن يتمكن \"{label}\" بعد ذلك من عرض هذه القطع.",
   "@wardrobeShareRevokeConfirmBody": {
     "placeholders": {
-      "label": { "type": "String" }
+      "label": {
+        "type": "String"
+      }
     }
   },
   "wardrobeSharedViewerTitle": "خزانة ملابس مشتركة",
   "wardrobeSharedViewerSubtitle": "شاركها {label}",
   "@wardrobeSharedViewerSubtitle": {
     "placeholders": {
-      "label": { "type": "String" }
+      "label": {
+        "type": "String"
+      }
     }
   },
   "wardrobeSharedViewerEmpty": "لا تحتوي هذه المشاركة على أي قطع.",
@@ -7430,7 +7471,9 @@
   "wardrobeSharedViewerAddedOn": "أُضيفت في {date}",
   "@wardrobeSharedViewerAddedOn": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
   "wardrobeAiTitle": "الذكاء الاصطناعي",
@@ -7456,21 +7499,27 @@
   "wardrobeAiLastCheckError": "فشل آخر فحص: {code}",
   "@wardrobeAiLastCheckError": {
     "placeholders": {
-      "code": { "type": "String" }
+      "code": {
+        "type": "String"
+      }
     }
   },
   "wardrobeAiTestReady": "الاتصال جاهز",
   "wardrobeAiTestError": "فشل الاتصال: {code}",
   "@wardrobeAiTestError": {
     "placeholders": {
-      "code": { "type": "String" }
+      "code": {
+        "type": "String"
+      }
     }
   },
   "wardrobeAiConsentTitle": "الإرسال إلى مزوّد الذكاء الاصطناعي؟",
   "wardrobeAiConsentProvider": "سيُرسل هذا إلى {provider}.",
   "@wardrobeAiConsentProvider": {
     "placeholders": {
-      "provider": { "type": "String" }
+      "provider": {
+        "type": "String"
+      }
     }
   },
   "wardrobeAiConsentSend": "إرسال",
@@ -7704,5 +7753,480 @@
   "dashboardCustomizeDone": "تم",
   "dashboardDiscoverTitle": "اكتشف المزيد من الوحدات",
   "dashboardDiscoverBody": "لديك {count} وحدات إضافية يمكنك تفعيلها.",
-  "dashboardDiscoverBrowse": "تصفح الوحدات"
+  "dashboardDiscoverBrowse": "تصفح الوحدات",
+  "activeShoppingListEmpty": "لا توجد قائمة تسوق نشطة",
+  "activeShoppingListTitle": "قائمة التسوق",
+  "appearanceCustomAccentDefault": "اللوحة الافتراضية",
+  "appearanceCustomAccentReset": "إعادة تعيين",
+  "appearanceCustomAccentTitle": "لون تمييز مخصص",
+  "blockedDeniedBody": "تم رفض طلبك: {reason}\n\nيمكنك إرسال طلب جديد أدناه.",
+  "blockedDeniedTitle": "تم رفض الطلب",
+  "blockedPendingBody": "طلب رفع الحظر الخاص بك قيد المراجعة. سنُعلمك فور اتخاذ القرار.",
+  "blockedPendingTitle": "تم إرسال الطلب",
+  "commonMore": "المزيد",
+  "confirmPasswordLabel": "تأكيد كلمة المرور",
+  "conflictKindAdditiveMerge": "دمج إضافي",
+  "conflictKindIdempotencyConflict": "تم تسجيل المزامنة بشكل مختلف",
+  "conflictKindLocalDeletedServerEdited": "محذوف محلياً، معدَّل على الخادم",
+  "conflictKindLwwLocalNewer": "النسخة المحلية أحدث",
+  "conflictKindLwwServerNewer": "نسخة الخادم أحدث",
+  "conflictKindServerDeletedLocalEdited": "محذوف من الخادم، معدَّل محلياً",
+  "conflictResolvedBadge": "تم حل التعارض",
+  "conflictReviewLocalLabel": "محلي",
+  "conflictReviewMarkReviewed": "وضع علامة تمت المراجعة",
+  "conflictReviewOutboxKeyLabel": "مفتاح الصادر",
+  "conflictReviewResolvedLabel": "تم الحل",
+  "conflictReviewServerLabel": "الخادم",
+  "conflictReviewSheetEmptyBody": "المزامنة محدّثة. لا يوجد جديد.",
+  "conflictReviewSheetEmptyTitle": "لا توجد تعارضات غير مراجَعة",
+  "conflictReviewSheetError": "تعذّر تحميل التعارضات. أعد الفتح للمحاولة مجدداً.",
+  "conflictReviewSheetTitle": "مراجعة التعارضات",
+  "conflictReviewShowMore": "عرض المزيد",
+  "conflictReviewSnapshotDialogTitle": "تتبع التعارض",
+  "conflictReviewWinnerLabel": "الفائز",
+  "copyItemLinkTooltip": "نسخ رابط العنصر",
+  "createdAt": "تم الإنشاء",
+  "error": "خطأ",
+  "expensesBudgetsEmpty": "لا توجد ميزانيات نشطة.",
+  "expensesBudgetsManage": "إدارة",
+  "expensesBudgetsTitle": "الميزانيات",
+  "expensesDashboardActiveBudgets": "الميزانيات",
+  "expensesDashboardEmpty": "لا توجد مصروفات بعد — اضغط + لإضافة معاملة.",
+  "expensesDashboardLowestBalance": "أدنى رصيد",
+  "expensesDashboardNetThisMonth": "هذا الشهر",
+  "expensesDashboardRetry": "إعادة المحاولة",
+  "expensesDashboardSeeAll": "عرض الكل",
+  "expensesDashboardTitle": "المصروفات",
+  "expensesLowBalanceTitle": "رصيد منخفض",
+  "expensesPictureDeleteBody": "سيتم حذف هذه الصورة نهائيًا.",
+  "expensesPictureDeleteCancel": "إلغاء",
+  "expensesPictureDeleteConfirm": "حذف",
+  "expensesPictureDeleteError": "تعذّر حذف الصورة. حاول مجدداً.",
+  "expensesPictureDeleteTitle": "إزالة الصورة",
+  "expensesPicturesAddCamera": "التقاط صورة",
+  "expensesPicturesAddGallery": "إضافة من المعرض",
+  "expensesPicturesEmpty": "لا توجد صور بعد",
+  "expensesPicturesLoadError": "تعذّر تحميل الصور. حاول مجدداً.",
+  "expensesPicturesTitle": "الصور",
+  "expensesPictureUploadError": "تعذّر رفع الصورة. حاول مجدداً.",
+  "expensesReceiptScan": "مسح الإيصال",
+  "expensesReceiptScanError": "تعذّر قراءة الإيصال. حاول مجدداً.",
+  "expensesReceiptScanned": "تم تعبئة حقول الإيصال مسبقًا",
+  "expensesReceiptScanning": "جارٍ قراءة الإيصال…",
+  "expensesRecentEmpty": "لا توجد معاملات بعد.",
+  "expensesRecentTitle": "الأخيرة",
+  "foodBarcodeScanning": "وجّه الكاميرا نحو الباركود",
+  "foodConsumeCancel": "الاحتفاظ بالدفعة",
+  "foodConsumeCta": "تأكيد الاستهلاك",
+  "foodConsumeQuantityLabel": "الكمية المراد استهلاكها",
+  "foodConsumeTitle": "استهلاك الدفعة",
+  "foodConsumeValidationError": "أدخل كمية بين 1 و{available}.",
+  "foodDeleteItemMenu": "حذف العنصر",
+  "foodRecentItems": "العناصر الحديثة",
+  "foodWarningViewAll": "عرض الكل ({count})",
+  "forgotPasswordEmailInvalid": "أدخل عنوان بريد إلكتروني صالح",
+  "forgotPasswordEmailRequired": "البريد الإلكتروني مطلوب",
+  "imageViewerCloseTooltip": "إغلاق",
+  "imageViewerDownloaded": "تم الحفظ في المعرض",
+  "imageViewerDownloadFailed": "تعذر حفظ الصورة",
+  "imageViewerDownloadTooltip": "حفظ في الجهاز",
+  "imageViewerEditConfirm": "تم",
+  "imageViewerEditFailed": "تعذر فتح المحرر",
+  "imageViewerEditTooltip": "قص / تدوير",
+  "imageViewerPageLabel": "الصورة {index} من {total}",
+  "itemCreatedAt": "تم الإنشاء في {dateTime}",
+  "itemQrCardPrintButton": "طباعة",
+  "itemsAddCustomFieldFilter": "إضافة عامل تصفية للحقل",
+  "itemsBulkExportSelected": "تصدير العناصر المحددة",
+  "itemsCustomFieldName": "حقل مخصص",
+  "itemsCustomFieldValue": "القيمة",
+  "itemsExcludeSelectedTags": "استبعاد الوسوم المحددة",
+  "itemUpdatedAt": "تم التحديث في {dateTime}",
+  "labelMakerDialogDescription": "عاين الملصق، ثم نزّله أو اطبعه.",
+  "labelMakerDialogTitle": "طباعة الملصق",
+  "labelMakerDownloadAction": "تنزيل PNG",
+  "labelMakerDownloadError": "تعذّر حفظ الملصق.",
+  "labelMakerDownloadSuccess": "تم حفظ الملصق.",
+  "labelMakerLoadError": "تعذّر تحميل الملصق.",
+  "labelMakerLoading": "جارٍ تحميل الملصق…",
+  "labelMakerPrintAction": "طباعة",
+  "labelMakerServerPrintAction": "إرسال إلى الطابعة",
+  "labelMakerServerPrintError": "تعذّر الإرسال إلى الطابعة.",
+  "labelMakerServerPrintSuccess": "تم الإرسال إلى الطابعة.",
+  "loginEmailInvalid": "أدخل عنوان بريد إلكتروني صالح",
+  "loginEmailRequired": "البريد الإلكتروني مطلوب",
+  "loginPasswordRequired": "كلمة المرور مطلوبة",
+  "noSubItems": "لا توجد عناصر فرعية",
+  "pantryExpiryEmpty": "لا توجد عناصر تنتهي قريبًا",
+  "pantryExpiryWidgetTitle": "تنتهي قريبًا",
+  "pantrySnapshotTitle": "لقطة المؤن",
+  "pantrySuppliesCreateBatchSection": "إضافة المخزون الأولي (اختياري)",
+  "pantrySuppliesExpiryLabel": "تاريخ الانتهاء",
+  "pantrySuppliesFilterSortBy": "الترتيب حسب",
+  "pantrySuppliesFilterSortCategory": "الفئة",
+  "pantrySuppliesFilterSortExpiry": "تاريخ الانتهاء",
+  "pantrySuppliesFilterSortLastRestocked": "آخر إعادة تخزين",
+  "pantrySuppliesFilterSortName": "الاسم",
+  "pantrySuppliesFilterSortPrice": "السعر",
+  "pantrySuppliesFilterSortQuantity": "الكمية",
+  "pantrySuppliesPriceLabel": "السعر",
+  "payActivating": "جارٍ تفعيل اشتراكك…",
+  "printingBulkDeleteDescription": "{count, plural, =1{هل تريد حذف هذه البكرة نهائياً؟ لا يمكن التراجع عن هذا الإجراء.} other{هل تريد حذف هذه البكرات البالغ عددها {count} نهائياً؟ لا يمكن التراجع عن هذا الإجراء.}}",
+  "printingCatalogBrowseSemantic": "تصفّح الكتالوج",
+  "printingCatalogBulkImportFailed": "فشل الاستيراد الجماعي: {error}",
+  "printingCatalogClearSelection": "مسح التحديد",
+  "printingCatalogColumns": "الأعمدة",
+  "printingCatalogDiameterAny": "أي قطر",
+  "printingCatalogEmptyFilterBody": "لم يُرجع البحث عن {q} أي نتائج في الكتالوج.",
+  "printingCatalogEmptyFilterTitle": "لا توجد نتائج",
+  "printingCatalogEmptyInitialBody": "الكتالوج الخارجي المخزّن مؤقتاً فارغ. اسحب للتحديث ثم أعد المحاولة.",
+  "printingCatalogEmptyInitialTitle": "لا توجد عناصر في الكتالوج بعد",
+  "printingCatalogError": "تعذّر تحميل الكتالوج. اسحب للتحديث أو أعد المحاولة.",
+  "printingCatalogFilterApply": "تطبيق الفلاتر",
+  "printingCatalogFilterClear": "مسح الفلاتر",
+  "printingCatalogFilterDiameter": "القطر (مم)",
+  "printingCatalogFilterManufacturer": "الشركة المصنعة",
+  "printingCatalogFilterMaterial": "المادة",
+  "printingCatalogFilterTitle": "فلترة الكتالوج",
+  "printingCatalogLoading": "جارٍ تحميل الكتالوج…",
+  "printingCatalogNoFilters": "لا توجد فلاتر مفعّلة",
+  "printingCatalogPageIndicator": "الصفحة {page} من {totalPages}",
+  "printingCatalogPaginationNext": "الصفحة التالية",
+  "printingCatalogPaginationPrev": "الصفحة السابقة",
+  "printingCatalogRefreshSemantic": "تحديث الكتالوج",
+  "printingCatalogSearchClear": "مسح البحث",
+  "printingCatalogSearchHint": "ابحث عن فتائل أو مواد",
+  "printingCatalogSelectAll": "تحديد كل الظاهر",
+  "printingCatalogTitle": "الكتالوج الخارجي",
+  "printingCatalogViewGrid": "عرض شبكي",
+  "printingCatalogViewList": "عرض قائمة",
+  "printingCatalogViewTable": "عرض جدول",
+  "printingDashboardOverviewDescription": "أدر مخزون البكرات، وراقب استهلاك المواد، وصل إلى أدوات الطباعة من مكان واحد.",
+  "printingEditSpoolTitle": "تعديل البكرة",
+  "printingImportDuplicateCta": "عرض المادة الحالية",
+  "printingImportDuplicateProblem": "عنصر الكتالوج هذا مرتبط بالفعل بمادة",
+  "printingImportDuplicateSolution": "افتح المادة الحالية أو اختر عنصراً آخر من الكتالوج.",
+  "printingImportFromCatalog": "استيراد من الكتالوج",
+  "printingImportNameConflictBody": "يحمل عنصر الكتالوج هذا نفس اسم مادة موجودة. افتح المادة الحالية أو استورد هذا العنصر باسم مختلف.",
+  "printingImportNameConflictImportAsNew": "استيراد كعنصر جديد",
+  "printingImportNameConflictOpenExisting": "فتح الموجود",
+  "printingImportNameConflictTitle": "{existingName} موجودة بالفعل في هذه المجموعة",
+  "printingImportSheetCancel": "تجاهل الاستيراد",
+  "printingImportSheetColorHelper": "استبدل لون الكتالوج — اتركه فارغاً للاحتفاظ به",
+  "printingImportSheetOverrideHeader": "تجاوز القيم الافتراضية",
+  "printingImportSheetOverrideHelper": "اترك الحقول فارغة للاحتفاظ بقيم الكتالوج",
+  "printingImportSheetPreviewLabel": "معاينة الكتالوج",
+  "printingImportSheetSubmit": "استيراد المادة",
+  "printingImportSheetSubmitting": "جارٍ استيراد المادة…",
+  "printingImportSheetSubtitle": "من {manufacturer} · {material}",
+  "printingImportSheetTitle": "استيراد مادة",
+  "printingImportStaleCta": "تحديث الكتالوج",
+  "printingImportStaleProblem": "لم يعد عنصر الكتالوج هذا متاحاً",
+  "printingImportStaleSolution": "حدّث الكتالوج واختر العنصر مجدداً قبل الاستيراد.",
+  "printingImportSuccessSnackbar": "تم استيراد {name}",
+  "printingJobStatusInProgress": "قيد التنفيذ",
+  "printingKanbanFilter": "فلترة",
+  "printingKanbanSearchHint": "ابحث عن المواقع والعناصر...",
+  "printingLabelPresetColumns": "الأعمدة",
+  "printingLabelPresetCustomDimsRequired": "العرض والارتفاع مطلوبان لحجم الورق المخصص.",
+  "printingLabelPresetDeleteBody": "سيتم إزالة هذا القالب لجميع أعضاء هذه المجموعة. لا يمكن التراجع عن هذا الإجراء.",
+  "printingLabelPresetDeleteCta": "حذف القالب",
+  "printingLabelPresetDeleteTitle": "حذف القالب؟",
+  "printingLabelPresetEdit": "تعديل القالب",
+  "printingLabelPresetHeightMm": "الارتفاع (مم)",
+  "printingLabelPresetMarginBottom": "الهامش السفلي (مم)",
+  "printingLabelPresetMarginLeft": "الهامش الأيسر (مم)",
+  "printingLabelPresetMarginRequired": "يجب أن يكون الهامش ≥ 0.",
+  "printingLabelPresetMarginRight": "الهامش الأيمن (مم)",
+  "printingLabelPresetMarginTop": "الهامش العلوي (مم)",
+  "printingLabelPresetNameLabel": "الاسم",
+  "printingLabelPresetNameRequired": "الاسم مطلوب.",
+  "printingLabelPresetPaperSize62mm": "62 مم",
+  "printingLabelPresetPaperSizeA4": "A4",
+  "printingLabelPresetPaperSizeCustom": "مخصص",
+  "printingLabelPresetPaperSizeLabel": "حجم الورق",
+  "printingLabelPresetPaperSizeLetter": "Letter",
+  "printingLabelPresetPerItemCopies": "عدد النسخ لكل عنصر",
+  "printingLabelPresetQrModeBoth": "كلاهما",
+  "printingLabelPresetQrModeLabel": "وضع عرض رمز QR",
+  "printingLabelPresetQrModeNone": "بلا",
+  "printingLabelPresetQrModeUrl": "URL",
+  "printingLabelPresetQrModeWebscheme": "مخطط الويب",
+  "printingLabelPresetRows": "الصفوف",
+  "printingLabelPresetSaveError": "تعذّر حفظ القالب.",
+  "printingLabelPresetsCreated": "تم إنشاء القالب.",
+  "printingLabelPresetsDeleted": "تم حذف القالب.",
+  "printingLabelPresetsListEmpty": "لا توجد قوالب بعد — أنشئ واحداً للبدء.",
+  "printingLabelPresetsListError": "تعذّر تحميل قوالب الملصقات.",
+  "printingLabelPresetsNew": "قالب جديد",
+  "printingLabelPresetsSettingsLink": "قوالب الملصقات",
+  "printingLabelPresetsTitle": "قوالب الملصقات",
+  "printingLabelPresetsUpdated": "تم تحديث القالب.",
+  "printingLabelPresetTemplate": "القالب",
+  "printingLabelPresetTemplateTooLong": "يجب ألا يتجاوز اسم القالب 50 حرفاً.",
+  "printingLabelPresetWidthMm": "العرض (مم)",
+  "printingLocationPickerClear": "مسح الموقع",
+  "printingLocationPickerEmpty": "لا توجد مواقع بعد",
+  "printingLocationPickerTitle": "اختر موقعاً",
+  "printingPartialErrorMessage": "تعذّر تحديث بعض بيانات الطباعة. لا تزال المعلومات المحمّلة سابقاً معروضة.",
+  "printingQrMissingBaseUrl": "اضبط رابط الخادم في الإعدادات لعرض رمز QR هذا.",
+  "printingQuickActionsSection": "إجراءات سريعة",
+  "printingRefreshTooltip": "تحديث لوحة الطباعة",
+  "printingScanSpoolCloseSemantic": "إغلاق الماسح",
+  "printingScanSpoolDesktopHelper": "الصق بيانات رمز QR لبكرة Hoomi — `WEB+HOOMI:S-{id}` أو رابط /printing/spools/{id}",
+  "printingScanSpoolDesktopTitle": "بحث يدوي عن بكرة",
+  "printingScanSpoolFabTooltip": "مسح بكرة",
+  "printingScanSpoolFallbackAction": "ابحث عن بكرة Hoomi",
+  "printingScanSpoolInstruction": "وجّه الكاميرا نحو ملصق بكرة Hoomi",
+  "printingScanSpoolInvalidCode": "هذا الرمز لا يشير إلى بكرة Hoomi",
+  "printingScanSpoolInvalidCta": "مسح بكرة أخرى",
+  "printingScanSpoolManualHint": "أو الصق رابط بكرة",
+  "printingScanSpoolManualSubmit": "البحث عن البكرة",
+  "printingScanSpoolTitle": "مسح رمز QR للبكرة",
+  "printingSelectionModeSemantics": "{count, plural, =1{وضع التحديد. تم تحديد بكرة واحدة.} other{وضع التحديد. تم تحديد {count} بكرة.}}",
+  "printingSettingsCatalogToggleHelper": "عند التفعيل، قد يقوم الخادم بتحديث الكتالوج المخزّن مؤقتاً. يظل التصفح والاستيراد يعملان عند التعطيل.",
+  "printingSettingsCatalogToggleLabel": "مزامنة الكتالوج الخارجي",
+  "printingSpoolEditMenu": "تعديل البكرة",
+  "printingSpoolEditTooltip": "تعديل هذه البكرة",
+  "printingSpoolUpdatedSnackbar": "تم تحديث البكرة",
+  "printLabelTooltip": "طباعة الملصق",
+  "printQrTooltip": "طباعة ملصق QR",
+  "qrPrintError": "تعذر فتح نافذة الطباعة. حاول مرة أخرى.",
+  "quantityPatchError": "تعذر تحديث الكمية. تم التراجع عن التغييرات.",
+  "recipeCoverageLabel": "{percent}% في المؤن",
+  "recipeDetailIngredientLinkFood": "مرتبط بعنصر غذائي",
+  "recipeDetailIngredientLinkSupplies": "مرتبط بعنصر من المستلزمات",
+  "recipeIngredientsShort": "{n} عناصر",
+  "recipeListClearSearch": "مسح البحث",
+  "recipeListEmpty": "لا توجد وصفات بعد",
+  "recipeListEmptyBody": "أضف أول وصفة لك للبدء.",
+  "recipeListEmptyCta": "إضافة وصفة",
+  "recipeListFilterApply": "تطبيق",
+  "recipeListFilterApplyFailed": "تعذّر تطبيق عوامل التصفية. حاول مجدداً.",
+  "recipeListFilterApplying": "جارٍ التطبيق…",
+  "recipeListFilterCategoriesFailed": "تعذّر تحميل الفئات.",
+  "recipeListFilterCategoriesLoading": "جارٍ تحميل الفئات…",
+  "recipeListFilterCategory": "الفئة",
+  "recipeListFilterCategoryAll": "جميع الفئات",
+  "recipeListFilterClose": "إغلاق عوامل التصفية",
+  "recipeListFilteredEmpty": "لا توجد نتائج مطابقة",
+  "recipeListFilteredEmptyBody": "جرّب تغيير البحث أو عوامل التصفية.",
+  "recipeListFilteredEmptyCta": "مسح البحث وعوامل التصفية",
+  "recipeListFilterFavorites": "المفضلة فقط",
+  "recipeListFilterReadiness": "الجاهزية",
+  "recipeListFilterReadinessAll": "جميع مستويات الجاهزية",
+  "recipeListFilterReset": "إعادة تعيين",
+  "recipeListFilterSort": "ترتيب",
+  "recipeListFilterSortRecent": "الأحدث",
+  "recipeListFilterSortStocked": "الأكثر توفرًا",
+  "recipeListFilterTagsEmpty": "لا توجد وسوم متاحة.",
+  "recipeListFilterTagsFailed": "تعذّر تحميل الوسوم.",
+  "recipeListFilterTagsLoading": "جارٍ تحميل الوسوم…",
+  "recipeListFilterTitle": "تصفية الوصفات",
+  "recipeListLoadFailed": "تعذّر تحميل الوصفات. تحقق من اتصالك وحاول مجدداً.",
+  "recipeListLoading": "جارٍ تحميل الوصفات…",
+  "recipeListMealPlanTooltip": "فتح خطة الوجبات",
+  "recipeListQueryFailed": "تعذّر تحديث البحث أو عوامل التصفية.",
+  "recipeListRefreshFailed": "تعذّر تحديث الوصفات. لا تزال النتائج السابقة معروضة.",
+  "recipeListRefreshing": "جارٍ تحديث الوصفات…",
+  "recipeListResultsCount": "{count, plural, =0{لا توجد وصفات} =1{وصفة واحدة} other{{count} وصفة}}",
+  "recipeListSearchHint": "البحث عن وصفات…",
+  "recipeListSubtitle": "ابحث عن وصفة، خطط مسبقًا، وابدأ الطهي.",
+  "recipeListTagsTooltip": "إدارة وسوم الوصفات",
+  "recipeListTitle": "الوصفات",
+  "recipeListViewGrid": "عرض شبكي",
+  "recipeListViewList": "عرض قائمة",
+  "recipeMissingLabel": "{count, plural, =0{لا يوجد مفقود} =1{عنصر واحد مفقود} other{{count} عنصر مفقود}}",
+  "recipeServingsShort": "{n} حصة",
+  "recipeSourceImport": "مستورد",
+  "recipeSourceManual": "يدوي",
+  "recipeSourceUrl": "من URL",
+  "recipeStepsShort": "{n} خطوات",
+  "registerConfirmPasswordRequired": "يرجى تأكيد كلمة المرور",
+  "registerEmailInvalid": "أدخل عنوان بريد إلكتروني صالح",
+  "registerEmailRequired": "البريد الإلكتروني مطلوب",
+  "registerNameRequired": "الاسم مطلوب",
+  "registerPasswordMismatch": "كلمتا المرور غير متطابقتين",
+  "registerPasswordRequired": "كلمة المرور مطلوبة",
+  "registerTermsLabel": "أوافق على شروط الخدمة",
+  "registerTermsPrefix": "أوافق على ",
+  "registerTermsRequired": "يجب قبول شروط الخدمة للمتابعة",
+  "securityDaysAgo": "قبل {days} يوم",
+  "securityHoursAgo": "قبل {hours} ساعة",
+  "securityManagePasskeys": "إدارة مفاتيح المرور",
+  "securityManagePasskeysComingSoon": "تتطلب إدارة مفاتيح المرور الفردية سرد بيانات الاعتماد — الدعم الكامل قادم في إصدار مستقبلي.",
+  "securityMinutesAgo": "قبل {minutes} دقيقة",
+  "securityRegisterPasskey": "تسجيل مفتاح مرور",
+  "securityRegisterPasskeyComingSoon": "يتطلب تسجيل مفتاح المرور القياسات الحيوية للجهاز — الدعم الكامل قادم في إصدار مستقبلي.",
+  "settingsMenuNotificationChannels": "قنوات الإشعارات",
+  "settingsMenuNotificationLog": "سجل الإشعارات",
+  "shoppingActionRetry": "إعادة المحاولة",
+  "shoppingFilterStore": "المتجر",
+  "shoppingLoadingRecipes": "جارٍ تحميل الوصفات…",
+  "shoppingMoveDown": "نقل لأسفل",
+  "shoppingMoveUp": "نقل لأعلى",
+  "shoppingShareReady": "{format} جاهز ({chars} حرف)",
+  "subItemsSectionLabel": "العناصر الفرعية",
+  "subTrackerBudgetLimit": "الحد",
+  "subTrackerBudgetSpent": "المُنفَق",
+  "subTrackerCalendarEmpty": "لا توجد تجديدات هذا الشهر",
+  "subTrackerClearCustomDaysNote": "إيقاف الدورة المخصصة — غيّر دورة الفوترة أيضاً",
+  "subTrackerContractsEndingHeader": "العقود المنتهية",
+  "subTrackerDue": "مستحق",
+  "subTrackerDue30d": "الأيام الـ30 القادمة",
+  "subTrackerDue7d": "الأيام الـ7 القادمة",
+  "subTrackerDueNone": "أي وقت",
+  "subTrackerExportScopeSelected": "المحدد",
+  "subTrackerImportFieldRow": "الحقل",
+  "subTrackerImportHeaderRow": "عمود CSV",
+  "subTrackerImportRowError": "الصف {row}: {message}",
+  "subTrackerInsightsHeader": "الرؤى",
+  "subTrackerSavedViewsApply": "تطبيق",
+  "subTrackerSavedViewsSaveAs": "حفظ الحالي باسم…",
+  "subTrackerTagAdd": "إضافة وسم",
+  "subTrackerTags": "الوسوم",
+  "subTrackerVisibilityHidden": "مخفي",
+  "subTrackerVisibilityHome": "الرئيسية",
+  "subTrackerVisibilityShared": "مشترك",
+  "toolsBackupExportFailed": "فشل تصدير النسخة الاحتياطية.",
+  "toolsContinue": "متابعة",
+  "toolsDeselectAll": "إلغاء تحديد الكل",
+  "toolsExport": "تصدير",
+  "toolsImportFailed": "فشل الاستيراد.",
+  "toolsImportStrategy": "استراتيجية الاستيراد",
+  "toolsImportStrategyMerge": "دمج — إضافة الجديد والاحتفاظ بالموجود",
+  "toolsImportStrategyReplace": "استبدال — الكتابة فوق جميع البيانات",
+  "toolsImportStrategySkip": "تخطي المكررات — إضافة الجديد فقط",
+  "toolsOperationDone": "تم.",
+  "toolsOperationFailed": "فشلت العملية.",
+  "toolsSelectAll": "تحديد الكل",
+  "toolsSelectModules": "تحديد الوحدات",
+  "toolsWipeFailed": "فشل المسح.",
+  "toolsWipeInventory": "تم مسح المخزون.",
+  "twoFactorCodeRequired": "يرجى إدخال رمز المصادقة",
+  "unreviewedConflictsBanner": "{count, plural, =1{تعارض واحد غير مُراجَع} other{{count} تعارضات غير مُراجَعة}}",
+  "updatedAt": "تم التحديث",
+  "utilitiesCardBalance": "الرصيد {value}",
+  "utilitiesCardBalanceOk": "ضمن المسار",
+  "utilitiesCardBalanceShortfall": "عجز",
+  "utilitiesCardBalanceUnknown": "—",
+  "utilitiesCardBalanceWarning": "منخفض",
+  "utilitiesCardConsumed": "{value} {unit}",
+  "utilitiesCardCostToDate": "التكلفة {value}",
+  "utilitiesCardLoadingStats": "جارٍ تحميل الإحصائيات…",
+  "utilitiesClearFilters": "مسح عوامل التصفية",
+  "utilitiesClearSearchTooltip": "مسح البحث",
+  "utilitiesColorPickerTitle": "اختر لوناً",
+  "utilitiesComparisonDelta": "{percent}",
+  "utilitiesContractsEmptyInline": "لا توجد عقود مرتبطة بهذا العدّاد.",
+  "utilitiesContractsManageCta": "إدارة العقود",
+  "utilitiesContractsNoContractSelected": "لم يُحدَّد عقد — التعديلات والدفعات غير متاحة حتى تُرفق عقداً.",
+  "utilitiesContractsSectionTitle": "العقود",
+  "utilitiesCsvImportCancelAction": "إلغاء",
+  "utilitiesCsvImportDownloadTemplate": "تنزيل القالب",
+  "utilitiesCsvImportFailure": "تعذّر استيراد CSV. حاول مجدداً.",
+  "utilitiesCsvImportHeaderMissing": "يفتقد رأس الجدول إلى العمود (الأعمدة) المطلوبة: {columns}",
+  "utilitiesCsvImportHeaderValid": "رأس الجدول سليم",
+  "utilitiesCsvImportHint": "الصق CSV مع صف الترويسة: readingAt,value,readingType,source,deviceId,note",
+  "utilitiesCsvImportParsing": "جارٍ التحقق…",
+  "utilitiesCsvImportPasteLabel": "لصق CSV",
+  "utilitiesCsvImportPreviewTitle": "معاينة (أول 10 صفوف)",
+  "utilitiesCsvImportResultErrorsTitle": "الأخطاء",
+  "utilitiesCsvImportResultFailed": "{count, plural, =0{لا توجد صفوف فاشلة} =1{صف واحد فاشل} other{{count} صف فاشل}}",
+  "utilitiesCsvImportResultImported": "{count, plural, =0{لم تُستورد أي صفوف} =1{تم استيراد صف واحد} other{تم استيراد {count} صف}}",
+  "utilitiesCsvImportRowSummary": "{total, plural, =0{لا صفوف} =1{صف واحد} other{{total} صف}}",
+  "utilitiesCsvImportSubmitAction": "استيراد",
+  "utilitiesCsvImportSubmitting": "جارٍ الاستيراد…",
+  "utilitiesCsvImportSuccess": "تم استيراد القراءات",
+  "utilitiesCsvImportTitle": "استيراد قراءات CSV",
+  "utilitiesDetailLoading": "جارٍ التحميل…",
+  "utilitiesDevicesEmptyInline": "لا توجد أجهزة بعد — ستظهر الأجهزة بمجرد إضافتها.",
+  "utilitiesDevicesSectionTitle": "الأجهزة",
+  "utilitiesDownloadCsvAction": "تنزيل CSV",
+  "utilitiesEditMeterLabel": "تعديل",
+  "utilitiesFilterByType": "تصفية حسب النوع",
+  "utilitiesFilterTooltip": "تصفية المرافق",
+  "utilitiesIconOverrideHint": "رمز تعبيري أو مفتاح أيقونة",
+  "utilitiesIconOverrideLabel": "تجاوز الأيقونة",
+  "utilitiesImportCsvAction": "استيراد CSV",
+  "utilitiesInlineAddAction": "إضافة",
+  "utilitiesInlineAmountLabel": "المبلغ",
+  "utilitiesInlineCancelAction": "إلغاء",
+  "utilitiesInlineDateLabel": "التاريخ",
+  "utilitiesInlineDeleteTooltip": "حذف",
+  "utilitiesInlineEditTooltip": "تعديل",
+  "utilitiesInlineNoteLabel": "ملاحظة",
+  "utilitiesMeterColorLabel": "لون العدّاد",
+  "utilitiesMeterDeleteBody": "سيتم حذف هذا العدّاد نهائياً مع جميع قراءاته وعقوده وأجهزته ودفعاته المقدمة ومدفوعاته.",
+  "utilitiesMeterEmojiPickerTitle": "اختر رمزاً تعبيرياً",
+  "utilitiesMeterHeaderDelete": "حذف العدّاد",
+  "utilitiesMeterHeaderDeleteTitle": "حذف {name}؟",
+  "utilitiesMeterIconHelp": "اختر أيقونة أو رمزاً تعبيرياً لهذا العدّاد",
+  "utilitiesMeterNumberErrorLength": "يجب ألا يتجاوز رقم العدّاد 64 حرفاً",
+  "utilitiesMeterNumberHint": "مثال: E-123456",
+  "utilitiesMeterNumberLabel": "رقم العدّاد",
+  "utilitiesMeterSelectColor": "اختيار اللون",
+  "utilitiesMeterSelectIcon": "اختيار الأيقونة",
+  "utilitiesNoMatchesBody": "جرّب مسح عوامل التصفية أو تعديل بحثك.",
+  "utilitiesNoMatchesTitle": "لا توجد عدّادات مطابقة",
+  "utilitiesPaymentAddCta": "إضافة دفعة",
+  "utilitiesPaymentAddError": "تعذّرت إضافة الدفعة. حاول مجدداً.",
+  "utilitiesPaymentDeleteError": "تعذّرت إزالة الدفعة. حاول مجدداً.",
+  "utilitiesPaymentDeleteSuccess": "تمت إزالة الدفعة",
+  "utilitiesPaymentEmptyInline": "لا توجد دفعات يدوية بعد.",
+  "utilitiesPaymentLogExpenseTooltip": "تسجيل كمصروف",
+  "utilitiesPaymentSectionTitle": "الدفعات اليدوية",
+  "utilitiesPaymentTotalLabel": "الإجمالي",
+  "utilitiesPaymentUpdateError": "تعذّر تحديث الدفعة. حاول مجدداً.",
+  "utilitiesPrepaymentAddCta": "إضافة تعديل",
+  "utilitiesPrepaymentAddError": "تعذّرت إضافة التعديل. حاول مجدداً.",
+  "utilitiesPrepaymentDeleteError": "تعذّرت إزالة التعديل. حاول مجدداً.",
+  "utilitiesPrepaymentDeleteSuccess": "تمت إزالة التعديل",
+  "utilitiesPrepaymentEmptyInline": "لا توجد تعديلات دفع مسبق بعد.",
+  "utilitiesPrepaymentSectionTitle": "تعديلات الدفع المسبق",
+  "utilitiesPrepaymentUpdateError": "تعذّر تحديث التعديل. حاول مجدداً.",
+  "utilitiesPriorPeriodStripTitle": "مقارنة بالفترة السابقة",
+  "utilitiesReadingDeleteBody": "ستُحذف قيمة القراءة {value} بتاريخ {date} نهائياً.",
+  "utilitiesReadingDeleteError": "تعذّر حذف القراءة. حاول مجدداً.",
+  "utilitiesReadingDeleteSuccess": "تم حذف القراءة",
+  "utilitiesReadingDeleteTitle": "حذف هذه القراءة؟",
+  "utilitiesReadingEditError": "تعذّر تحديث القراءة. حاول مجدداً.",
+  "utilitiesReadingEditTitle": "تعديل القراءة",
+  "utilitiesReadingRowDeleteTooltip": "حذف القراءة",
+  "utilitiesReadingRowEditTooltip": "تعديل القراءة",
+  "utilitiesReadingSaveChanges": "حفظ التغييرات",
+  "utilitiesReadingsEmptyInline": "لم تُسجَّل أي قراءات بعد لهذا العدّاد.",
+  "utilitiesReadingSourceApi": "API",
+  "utilitiesReadingSourceHomeAssistant": "HomeAssistant",
+  "utilitiesReadingSourceImport": "استيراد",
+  "utilitiesReadingSourceManual": "يدوي",
+  "utilitiesReadingsPageNext": "التالي",
+  "utilitiesReadingsPagePrev": "السابق",
+  "utilitiesReadingsPagination": "الصفحة {page} من {pages}",
+  "utilitiesReadingsSectionTitle": "القراءات",
+  "utilitiesRefreshAction": "تحديث المرافق",
+  "utilitiesSearchHint": "البحث في العدّادات",
+  "utilitiesSortAscending": "تصاعدي",
+  "utilitiesSortBy": "ترتيب المرافق",
+  "utilitiesStatsAnomalyPlusMinus": "±",
+  "utilitiesStatsAnomalySigma": "σ",
+  "utilitiesStatsBalanceTile": "رصيد الدفع المسبق",
+  "utilitiesStatsConsumedTile": "المستهلك",
+  "utilitiesStatsFilterTitle": "إعدادات الرسم البياني",
+  "utilitiesStatsGranularityAuto": "تلقائي",
+  "utilitiesStatsInstructionCompare": "فعّل «المقارنة بالفترة السابقة» لمعرفة كيف يُقارَن استهلاكك وتكاليفك الحالية بالفترة الزمنية السابقة.",
+  "utilitiesStatsInstructionCost": "فعّل «إظهار التكلفة» لعرض تكلفتك التقديرية إلى جانب استهلاكك.",
+  "utilitiesStatsInstructionCumulative": "اعرض إجمالياً تراكمياً يزداد باستمرار، بدلاً من قفزات الفروق.",
+  "utilitiesStatsInstructionGranularity": "اضبط فترة الرسم البياني وتجميع البيانات (الدقة). يؤدي تعديل الدقة إلى تغيير طريقة تجميع البيانات (مثل الأعمدة اليومية مقابل الشهرية).",
+  "utilitiesStatsIsCumulative": "رسم بياني تراكمي",
+  "utilitiesStatsMtdCostTile": "تكلفة الشهر حتى تاريخه",
+  "utilitiesStatsPrepaidTile": "المدفوع مسبقاً حتى تاريخه",
+  "utilitiesStatsProjectionTile": "التسوية المتوقعة",
+  "utilitiesStatsSectionTitle": "الإحصائيات",
+  "utilitiesTableBalance": "الرصيد",
+  "utilitiesTableConsumed": "المستهلك",
+  "utilitiesTableCost": "التكلفة",
+  "utilitiesTypeLabel": "النوع",
+  "utilitiesUsageSectionTitle": "الاستهلاك",
+  "viewAllFoodItems": "عرض جميع العناصر الغذائية"
 }
