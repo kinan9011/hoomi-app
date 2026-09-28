@@ -196,16 +196,29 @@ Backend already live; transport already written — mostly UI.
 
 ---
 
-## Wave 6 — Wardrobe: import, export, sharing (port Phase 6)  ☐
+## Wave 6 — Wardrobe: import, export, sharing (port Phase 6)  ✅
 **Start here:** `docs/wardrobe-flutter-module-implementation-plan.md` §12; probe `GET /import/capabilities` on live host first.
 
-- [ ] Contract freeze for Phase 5–6 routes in `docs/wardrobe/CONTRACT.md` (Phase 5 never frozen).
-- [ ] Staged import: source → input → preview → per-field accept/reject → apply. Sources: paste + barcode first; spreadsheet next; screenshot/receipt/invoice/email/URL only when capability probe says available.
-- [ ] Sync CSV export via platform share; async jobs only if host runner proven.
-- [ ] Owner shares: create (label, redaction, expiry) / list / revoke.
-- [ ] Public viewer: standalone unauthenticated Dio (pattern `features/shared`), redacted DTO only, deep link `hoomi://wardrobe/shares/:token`.
+- [x] Contract freeze for Phase 5–6 routes in `docs/wardrobe/CONTRACT.md` (Phase 5 never frozen).
+- [x] Staged import: source → input → preview → per-field accept/reject → apply. Sources: paste + barcode first; spreadsheet next; screenshot/receipt/invoice/email/URL only when capability probe says available.
+- [x] Sync CSV export via platform share; async jobs only if host runner proven.
+- [x] Owner shares: create (label, redaction, expiry) / list / revoke.
+- [x] Public viewer: standalone unauthenticated Dio (pattern `features/shared`), redacted DTO only, deep link `hoomi://wardrobe/shares/:token`.
 
 **Exit gate:** tests per plan §12 verification (no auth header on public calls, preview non-mutating, CSV formula-safe).
+
+**Result (2026-09-28):** Seven commits on `wave-6-wardrobe-transfer` (branched off `wave-5-wardrobe-features`), one per plan item plus a contract-freeze prep commit:
+- **Contract freeze:** re-verified the backend at its current HEAD — `backend/handlers/routes_host.go` was renamed to `backend/app/api/routes_wardrobe.go` (commit `0253808`) since the Phase 0 freeze. Added `import.md`/`export.md`/`shares.md` fixtures and folded the previously-frozen-but-never-indexed Phase 5 (trips/wishlist/resale/dedup) and Wave 5 (bulk/style-profile) fixtures into `CONTRACT.md`'s master inventory alongside the new Wave 6 ones. `WardrobeApiPaths` grew from 99 to 118 routes; the contract-drift test was also missing `bulk`/`bulkUndo`/`styleProfile*` entirely (a Wave 5 gap), fixed here.
+- **Transfer models + repositories:** `WardrobeTransferRepository` (authenticated: capabilities, stage paste/barcode/url, preview, apply, reject, spreadsheet import, CSV export via `Dio.download` so bytes stream to disk without buffering, share create/list/revoke) and `WardrobePublicShareRepository` (standalone Dio, no interceptors — mirrors `features/shared/data/shared_view_repository.dart`). `WardrobeImportCapabilities` forces `email: false` regardless of the server's report (it always 422s in practice).
+- **Staged import (paste/barcode/url):** new `/wardrobe/import` screen — source picker (capability-gated) → input → preview (per-field accept/reject, all checked by default) → apply/discard. Apply only persists `ean`/`sku` server-side, so it `pushReplacement`s to the item edit form with a `prefill` extra built from the accepted preview fields; the form gained an optional `prefill` param applied once after hydration. Discard, and controller dispose without ever applying, both reject the staged source so it doesn't sit in its 90-day retention window unused. Barcode entry uses a small self-contained `MobileScanner` sheet, deliberately not the items-module `ScannerScreen` (which resolves scans against item/hoomi-match APIs and navigates on its own).
+- **Spreadsheet import:** a fourth source chip with no capability gate (the route is always mounted). Unlike the other three, the backend commits immediately with no preview step, so this flow goes file pick → column-mapping (auto-mapped by header name or the backend's `HB.field.<key>` convention, via a pure `autoMapImportColumn` function) → result summary, with no apply/discard.
+- **CSV export:** tools-menu action streams `POST /export` straight to a temp file via `exportCsvToFile`, then hands it to `Share.shareXFiles` — same flow as the existing resale export. Testing it required faking `PathProviderPlatform.instance`/`SharePlatform.instance` (added `path_provider_platform_interface`/`share_plus_platform_interface` as dev deps): their default `MethodChannel` implementations have no native side under `flutter_test` and hang forever rather than throwing, unlike most other platform-channel calls in this codebase.
+- **Owner shares:** wired `WardrobeCapabilities.canManageSharing` (reserved since Wave 5, unused until now) to a "Share" action in home bulk-selection mode; always sends a strict/all-true policy except the one user-facing toggle ("show date added" → `redact_exact_timestamps`), since the backend has no server-side default-deny. New `/wardrobe/shares` screen: status computed client-side (active/expired/revoked — the backend has no status field), copy-link for any reader, revoke gated to `canManageSharing`. `item_count` is deliberately not shown since the list response always reports 0 for it.
+- **Public viewer + deep link:** `/shared/wardrobe/:token` (nested under `/shared` specifically so the existing auth-redirect bypass covers it with zero changes there) — redacted item grid, tap for a details sheet, distinct expired-vs-not-found states via `WardrobeShareExpiredException` vs `NotFoundException`. `hoomi://wardrobe/shares/:token` maps to it in `app.dart`; Android got a matching intent filter (iOS needs none, the whole scheme is already registered).
+- Every commit: `flutter analyze` 0 errors/0 warnings, info held at the Wave 3 baseline (346); `flutter test test/features/wardrobe` and `test/routing` green except the same pre-existing, unrelated pantry-collision failure carried since Wave 5.
+- **Found, not fixed:**
+  - `test/core/routing/app_router_test.dart` is flaky under `flutter_test` in this sandbox independent of this wave's changes (confirmed: every test in that file fails the same way — real socket/websocket exceptions — on `wave-5-wardrobe-features` HEAD with no wardrobe edits at all). The Wave 6 public-share route test lives in its own file with a minimal `GoRouter`, not that harness.
+  - Nine more backend defects discovered while freezing the import/export/shares contract — see the blockers ledger below (#12–#20) and `CONTRACT.md`'s "Blocked — Wave 6 additions" section for full detail.
 
 ---
 
@@ -245,6 +258,15 @@ Backend already live; transport already written — mostly UI.
 9. Bulk move-undo (`POST /bulk/{undoID}/undo`) genuinely reverses the move but reports every item under `errors` instead of `applied` — worked around client-side (Wave 5), but the response itself is wrong.
 10. Resale listing GET doesn't report which photos are already linked (no `photos`/`photo_ids` field), and `resale_listing_photo` has no unique index — the app can't tell what's linked without tracking it itself, and duplicate links are possible.
 11. Dedup enable is double owner-checked (`requireWardrobeOwner` group role AND the global JWT `IsOwner` claim) — a group owner who isn't the account owner gets a 403 even though the app's own capability check passes.
+12. Import: `GET /import/capabilities` reports `email:true` but `StageEmail` always fails 422 (nil crypto dependency) — either fix the capability report or wire crypto.
+13. Import: `POST /import/apply` only ever writes `ean`/`sku` to the item; every other accepted field is discarded (worked around client-side in Wave 6 by prefilling the edit form after apply).
+14. Export: a malformed `POST /export` body returns HTTP 500, not 400 (`newHTTPError` isn't recognized by the host's error middleware).
+15. Export: async export jobs produce a broken payload (manifest JSON served as `application/zip`, item names are raw UUIDs, `*_count` fields always 0, `payload_path` leaks a server filesystem path) — the app doesn't use async export jobs until this is fixed.
+16. Sharing: `POST /shares`'s `Policy` has no server-side default-deny — an omitted flag defaults to `false`, so the client must send every flag explicitly.
+17. Sharing: only `redact_exact_timestamps` and `redact_private_photos` have any effect on `RedactedItemView` — the other five policy flags exist in the request DTO but nothing reads them.
+18. Sharing: `GET /shares` (list) always reports `item_count: 0` for every share — only the create response's count is correct.
+19. Sharing: only `GET /shares/{token}` writes the access-audit row; `.../items` and `.../items/{id}` don't, so viewers that only call `/items` (as this app does) are under-counted.
+20. Sharing: the public share routes carry no rate limiting at all — a token is brute-forceable with no backend throttling.
 
 ## Progress log
 | Wave | Status | Commit | Notes |
@@ -255,6 +277,6 @@ Backend already live; transport already written — mostly UI.
 | 3 | ✅ 2026-09-27 | branch `wave-3-dashboard` | dashboard hub (upcoming/expenses/wardrobe sections, customisable layout), analytics → Reports, onboarding module descriptions |
 | 4 | ✅ 2026-09-28 | branch `wave-4-connections` | cross-module links, module-gated search/quick-create/calendar, wardrobe lending notifications + tap routing |
 | 5 | ✅ 2026-09-28 | branch `wave-5-wardrobe-features` | saved views, bulk select/move/delete+undo, Today loop, care search, wishlist chart, resale export, dedup settings, style profile, stats rebuild |
-| 6 | ☐ | | |
+| 6 | ✅ 2026-09-28 | branch `wave-6-wardrobe-transfer` | contract freeze (Phase 5+6, 99→118 routes), staged import (paste/barcode/url/spreadsheet), CSV export, owner shares, public share viewer + deep link |
 | 7 | ☐ | | |
 | 8 | ☐ | | |
