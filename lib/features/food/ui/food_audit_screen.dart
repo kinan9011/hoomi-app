@@ -1155,43 +1155,15 @@ class _FilteredEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.manage_search_outlined,
-                size: 56,
-                color: colors.inkMuted,
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                l10n.foodAuditFilteredEmptyTitle,
-                textAlign: TextAlign.center,
-                style: textTheme.titleLarge,
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(
-                l10n.foodAuditFilteredEmptyBody,
-                textAlign: TextAlign.center,
-                style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              FilledButton.icon(
-                onPressed: onClear,
-                icon: const Icon(Icons.filter_alt_off_outlined),
-                label: Text(l10n.foodAuditClearFilters),
-              ),
-            ],
-          ),
-        ),
+    return EmptyStateView(
+      icon: Icons.manage_search_outlined,
+      title: l10n.foodAuditFilteredEmptyTitle,
+      subtitle: l10n.foodAuditFilteredEmptyBody,
+      action: FilledButton.icon(
+        onPressed: onClear,
+        icon: const Icon(Icons.filter_alt_off_outlined),
+        label: Text(l10n.foodAuditClearFilters),
       ),
     );
   }

@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../core/pantry/widgets/pantry_batch_form_sheet.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/inline_error_banner.dart';
@@ -1333,54 +1334,17 @@ class _EmptyBatchesState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 88,
-                height: 88,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: colors.surfaceAlt,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.inventory_2_outlined,
-                  size: 42,
-                  color: colors.inkMuted,
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              Text(
-                l10n.pantryBatchesEmptyTitle,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(
-                l10n.pantryBatchesEmptyBody,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: HoomiSpacing.lg),
-              FilledButton.icon(
-                onPressed: onAdd,
-                icon: const Icon(Icons.add_rounded),
-                label: Text(l10n.pantryBatchesEmptyCta),
-              ),
-            ],
-          ),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(HoomiSpacing.lg),
+      child: EmptyStateView(
+        icon: Icons.inventory_2_outlined,
+        title: l10n.pantryBatchesEmptyTitle,
+        subtitle: l10n.pantryBatchesEmptyBody,
+        action: FilledButton.icon(
+          onPressed: onAdd,
+          icon: const Icon(Icons.add_rounded),
+          label: Text(l10n.pantryBatchesEmptyCta),
         ),
       ),
     );
@@ -1395,37 +1359,15 @@ class _NoResultsState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.search_off_rounded, size: 56, color: colors.inkMuted),
-            const SizedBox(height: HoomiSpacing.md),
-            Text(
-              l10n.pantryBatchesNoResultsTitle,
-              style: Theme.of(context).textTheme.titleLarge,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.pantryBatchesNoResultsBody,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            OutlinedButton.icon(
-              onPressed: onClear,
-              icon: const Icon(Icons.filter_alt_off_outlined),
-              label: Text(l10n.pantryBatchesClearFilters),
-            ),
-          ],
-        ),
+    return EmptyStateView(
+      icon: Icons.search_off_rounded,
+      title: l10n.pantryBatchesNoResultsTitle,
+      subtitle: l10n.pantryBatchesNoResultsBody,
+      action: OutlinedButton.icon(
+        onPressed: onClear,
+        icon: const Icon(Icons.filter_alt_off_outlined),
+        label: Text(l10n.pantryBatchesClearFilters),
       ),
     );
   }

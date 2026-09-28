@@ -6,6 +6,9 @@ import 'package:intl/intl.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/food_by_location_provider.dart';
 
@@ -118,16 +121,11 @@ class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
         ],
       ),
       body: asyncGroups.when(
-        loading: () => _ScreenState(
-          icon: Icons.place_outlined,
-          title: l10n.foodByLocationLoading,
-          loading: true,
-        ),
-        error: (_, __) => _ScreenState(
-          icon: Icons.cloud_off_outlined,
-          title: l10n.foodByLocationError,
-          actionLabel: l10n.foodByLocationRetry,
-          onAction: _refresh,
+        loading: () => LoadingView(message: l10n.foodByLocationLoading),
+        error: (_, __) => ErrorView(
+          message: l10n.foodByLocationError,
+          onRetry: _refresh,
+          retryLabel: l10n.foodByLocationRetry,
         ),
         data: (groups) {
           final buckets = groups
