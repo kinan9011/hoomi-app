@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/settings_card.dart';
@@ -173,7 +174,7 @@ class ToolsScreen extends ConsumerWidget {
           if (state.isSubmitting)
             const Padding(
               padding: EdgeInsets.all(16),
-              child: Center(child: CircularProgressIndicator()),
+              child: LoadingView(),
             ),
           const SizedBox(height: HoomiSpacing.xl),
         ],
@@ -224,7 +225,7 @@ class ToolsScreen extends ConsumerWidget {
     showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => const Center(child: CircularProgressIndicator()),
+      builder: (_) => const LoadingView(),
     );
 
     final ok = await ref

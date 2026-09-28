@@ -7,6 +7,8 @@ import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../controllers/api_keys_controller.dart';
@@ -54,20 +56,11 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
             )
           : null,
       body: state.apiKeys.when(
-        loading: () =>
-            const Center(child: CircularProgressIndicator.adaptive()),
-        error: (e, _) => Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(l10n.apiKeyLoadError),
-              TextButton(
-                onPressed: () =>
-                    ref.read(apiKeysControllerProvider.notifier).load(),
-                child: Text(l10n.retry),
-              ),
-            ],
-          ),
+        loading: () => const LoadingView(),
+        error: (e, _) => ErrorView(
+          message: l10n.apiKeyLoadError,
+          onRetry: () => ref.read(apiKeysControllerProvider.notifier).load(),
+          retryLabel: l10n.retry,
         ),
         data: (keys) => keys.isEmpty
             ? EmptyStateView(

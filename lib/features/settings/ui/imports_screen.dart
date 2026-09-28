@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../core/logging/logs.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../items/data/items_controller.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class ImportsScreen extends ConsumerStatefulWidget {
@@ -58,7 +59,7 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
             ),
             if (_busy) ...[
               const SizedBox(height: 24),
-              const Center(child: CircularProgressIndicator()),
+              const LoadingView(),
             ],
             const SizedBox(height: 12),
             Text(

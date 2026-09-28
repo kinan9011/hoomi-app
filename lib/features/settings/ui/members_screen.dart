@@ -8,6 +8,8 @@ import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/members_controller.dart';
 import 'widgets/member_list_tile.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class MembersScreen extends ConsumerStatefulWidget {
@@ -71,7 +73,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
             child: RefreshIndicator(
               onRefresh: () async => notifier.load(),
               child: state.members.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const LoadingView(),
                 error: (_, _) =>
                     AuthErrorBanner(message: l10n.membersLoadError),
                 data: (_) {
@@ -102,31 +104,10 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
     ThemeData theme,
     ColorScheme colorScheme,
   ) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.group_off_outlined,
-            size: 48,
-            color: colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            AppLocalizations.of(context)!.membersEmpty,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-          Text(
-            AppLocalizations.of(context)!.membersEmptyHint,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
+    return EmptyStateView(
+      icon: Icons.group_off_outlined,
+      title: AppLocalizations.of(context)!.membersEmpty,
+      subtitle: AppLocalizations.of(context)!.membersEmptyHint,
     );
   }
 }

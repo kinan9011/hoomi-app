@@ -7,6 +7,8 @@ import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/notifiers_controller.dart';
 import '../models/settings_models.dart';
 import 'widgets/notifier_list_tile.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class NotifiersScreen extends ConsumerWidget {
@@ -45,7 +47,7 @@ class NotifiersScreen extends ConsumerWidget {
             child: RefreshIndicator(
               onRefresh: () async => controller.load(),
               child: state.notifiers.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const LoadingView(),
                 error: (_, _) => Center(
                   child: AuthErrorBanner(message: l10n.notifiersLoadError),
                 ),
@@ -81,30 +83,10 @@ class NotifiersScreen extends ConsumerWidget {
     ColorScheme colorScheme,
   ) {
     final l10n = AppLocalizations.of(context)!;
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.webhook_outlined,
-            size: 48,
-            color: colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            l10n.notifiersEmpty,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-          Text(
-            l10n.notifiersEmptyHint,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
+    return EmptyStateView(
+      icon: Icons.webhook_outlined,
+      title: l10n.notifiersEmpty,
+      subtitle: l10n.notifiersEmptyHint,
     );
   }
 
