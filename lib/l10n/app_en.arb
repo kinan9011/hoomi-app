@@ -428,6 +428,10 @@
   "@conflictKindAdditiveMerge": {
     "description": "User-facing label for ConflictKind.additiveMerge."
   },
+  "conflictKindIdempotencyConflict": "Sync recorded differently",
+  "@conflictKindIdempotencyConflict": {
+    "description": "User-facing label for ConflictKind.idempotencyConflict."
+  },
   "conflictKindLocalDeletedServerEdited": "Local deleted, server edited",
   "@conflictKindLocalDeletedServerEdited": {
     "description": "User-facing label for ConflictKind.localDeletedServerEdited."
@@ -12095,6 +12099,7 @@
   "wardrobeDetailMoveSubmit": "Save location",
   "wardrobeDetailMoveSuccess": "Location updated",
   "wardrobeDetailMoveError": "Couldn't update location",
+  "wardrobeQueuedOffline": "No connection — saved, will sync automatically",
   "wardrobeDetailWearOccasionLabel": "Occasion",
   "wardrobeDetailWearNotesLabel": "Notes",
   "wardrobeDetailWearRatingLabel": "Rating (1-5)",
@@ -13102,11 +13107,13 @@
   "syncDiagnosticsEntityMaintenance": "Maintenance",
   "syncDiagnosticsEntityRecipe": "Recipe",
   "syncDiagnosticsEntityTemplate": "Template",
+  "syncDiagnosticsEntityWardrobeItem": "Wardrobe item",
   "syncDiagnosticsConflictServerNewer": "server newer",
   "syncDiagnosticsConflictLocalNewer": "local newer",
   "syncDiagnosticsConflictServerRemoved": "server removed",
   "syncDiagnosticsConflictLocalRemoved": "local removed",
   "syncDiagnosticsConflictMerged": "merged",
+  "syncDiagnosticsConflictIdempotency": "sync recorded differently",
   "syncDiagnosticsJustNow": "just now",
   "syncDiagnosticsMinutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
   "@syncDiagnosticsMinutesAgo": {

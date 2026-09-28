@@ -1005,6 +1005,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get conflictKindAdditiveMerge => 'Additive merge';
 
   @override
+  String get conflictKindIdempotencyConflict => 'Sync recorded differently';
+
+  @override
   String get conflictKindLocalDeletedServerEdited =>
       'Local deleted, server edited';
 
@@ -17470,6 +17473,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeDetailMoveError => 'تعذّر تحديث المكان';
 
   @override
+  String get wardrobeQueuedOffline =>
+      'لا يوجد اتصال — تم الحفظ وستتم المزامنة تلقائيًا';
+
+  @override
   String get wardrobeDetailWearOccasionLabel => 'المناسبة';
 
   @override
@@ -19766,6 +19773,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get syncDiagnosticsEntityTemplate => 'قالب';
 
   @override
+  String get syncDiagnosticsEntityWardrobeItem => 'قطعة ملابس';
+
+  @override
   String get syncDiagnosticsConflictServerNewer => 'نسخة الخادم أحدث';
 
   @override
@@ -19779,6 +19789,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get syncDiagnosticsConflictMerged => 'مدمج';
+
+  @override
+  String get syncDiagnosticsConflictIdempotency =>
+      'تم تسجيل المزامنة بشكل مختلف';
 
   @override
   String get syncDiagnosticsJustNow => 'الآن';

@@ -1020,6 +1020,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get conflictKindAdditiveMerge => 'Additive merge';
 
   @override
+  String get conflictKindIdempotencyConflict => 'Sync recorded differently';
+
+  @override
   String get conflictKindLocalDeletedServerEdited =>
       'Local deleted, server edited';
 
@@ -17593,6 +17596,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wardrobeDetailMoveError => 'Ort konnte nicht aktualisiert werden';
 
   @override
+  String get wardrobeQueuedOffline =>
+      'Keine Verbindung — gespeichert, wird automatisch synchronisiert';
+
+  @override
   String get wardrobeDetailWearOccasionLabel => 'Anlass';
 
   @override
@@ -19940,6 +19947,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get syncDiagnosticsEntityTemplate => 'Vorlage';
 
   @override
+  String get syncDiagnosticsEntityWardrobeItem => 'Kleidungsstück';
+
+  @override
   String get syncDiagnosticsConflictServerNewer => 'Serverversion neuer';
 
   @override
@@ -19953,6 +19963,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get syncDiagnosticsConflictMerged => 'zusammengeführt';
+
+  @override
+  String get syncDiagnosticsConflictIdempotency =>
+      'Synchronisierung unterschiedlich erfasst';
 
   @override
   String get syncDiagnosticsJustNow => 'gerade eben';

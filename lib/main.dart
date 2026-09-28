@@ -49,6 +49,8 @@ import 'features/templates/data/cached_templates_repository_provider.dart';
 import 'features/templates/data/templates_repository.dart';
 import 'features/calendar/data/cached_calendar_repository_provider.dart';
 import 'features/calendar/data/calendar_repository.dart';
+import 'features/wardrobe/data/cached_wardrobe_items_repository_provider.dart';
+import 'features/wardrobe/data/wardrobe_items_repository.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
@@ -197,6 +199,10 @@ Future<void> main() async {
                 calendarRepositoryProvider.overrideWithProvider(
                   cachedCalendarRepositoryProvider,
                 ),
+                // Wave 7: Wardrobe cached reads + outbox write queue.
+                wardrobeItemsRepositoryProvider.overrideWithProvider(
+                  cachedWardrobeItemsRepositoryProvider,
+                ),
               ],
               child: const HoomiApp(),
             ),
@@ -252,6 +258,10 @@ Future<void> main() async {
               ),
               calendarRepositoryProvider.overrideWithProvider(
                 cachedCalendarRepositoryProvider,
+              ),
+              // Wave 7: Wardrobe cached reads + outbox write queue.
+              wardrobeItemsRepositoryProvider.overrideWithProvider(
+                cachedWardrobeItemsRepositoryProvider,
               ),
             ],
             child: const HoomiApp(),

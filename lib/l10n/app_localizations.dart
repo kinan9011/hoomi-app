@@ -2008,6 +2008,12 @@ abstract class AppLocalizations {
   /// **'Additive merge'**
   String get conflictKindAdditiveMerge;
 
+  /// User-facing label for ConflictKind.idempotencyConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync recorded differently'**
+  String get conflictKindIdempotencyConflict;
+
   /// User-facing label for ConflictKind.localDeletedServerEdited.
   ///
   /// In en, this message translates to:
@@ -31210,6 +31216,12 @@ abstract class AppLocalizations {
   /// **'Couldn\'t update location'**
   String get wardrobeDetailMoveError;
 
+  /// No description provided for @wardrobeQueuedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection — saved, will sync automatically'**
+  String get wardrobeQueuedOffline;
+
   /// No description provided for @wardrobeDetailWearOccasionLabel.
   ///
   /// In en, this message translates to:
@@ -35152,6 +35164,12 @@ abstract class AppLocalizations {
   /// **'Template'**
   String get syncDiagnosticsEntityTemplate;
 
+  /// No description provided for @syncDiagnosticsEntityWardrobeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe item'**
+  String get syncDiagnosticsEntityWardrobeItem;
+
   /// No description provided for @syncDiagnosticsConflictServerNewer.
   ///
   /// In en, this message translates to:
@@ -35181,6 +35199,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'merged'**
   String get syncDiagnosticsConflictMerged;
+
+  /// No description provided for @syncDiagnosticsConflictIdempotency.
+  ///
+  /// In en, this message translates to:
+  /// **'sync recorded differently'**
+  String get syncDiagnosticsConflictIdempotency;
 
   /// No description provided for @syncDiagnosticsJustNow.
   ///

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:developer' as developer;
 import 'dart:math';
 
+import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/foundation.dart';
@@ -17,6 +18,10 @@ import '../../features/recipes/models/recipe_models.dart';
 import '../../features/templates/data/templates_repository.dart';
 import '../../features/utilities/data/utilities_repository.dart';
 import '../../features/utilities/models/utilities_models.dart';
+import '../../features/wardrobe/data/wardrobe_items_repository.dart';
+import '../../features/wardrobe/models/wardrobe_core_models.dart';
+import '../../features/wardrobe/models/wardrobe_offline_models.dart';
+import '../api/app_exception.dart';
 import '../utils/backoff.dart';
 import 'conflict_record_store.dart';
 import 'conflict_resolver.dart';
@@ -71,6 +76,7 @@ class SyncEngine {
     MaintenanceRepository? maintenanceRepository,
     RecipesRepository? recipesRepository,
     TemplatesRepository? templatesRepository,
+    WardrobeItemsRepository? wardrobeItemsRepository,
     DateTime Function()? clock,
     Random? random,
   }) : clock = clock ?? DateTime.now,
@@ -81,6 +87,7 @@ class SyncEngine {
        _maintenanceRepository = maintenanceRepository,
        _recipesRepository = recipesRepository,
        _templatesRepository = templatesRepository,
+       _wardrobeItemsRepository = wardrobeItemsRepository,
        _db = db;
 
   final ItemsRepository itemsRepository;
@@ -94,6 +101,7 @@ class SyncEngine {
   final MaintenanceRepository? _maintenanceRepository;
   final RecipesRepository? _recipesRepository;
   final TemplatesRepository? _templatesRepository;
+  final WardrobeItemsRepository? _wardrobeItemsRepository;
   final SyncReconciler _reconciler;
   final AppDatabase _db;
 
@@ -174,6 +182,14 @@ class SyncEngine {
         } on DioException catch (e) {
           final shouldContinue = await _handleDispatchFailure(record, e);
           if (!shouldContinue) break;
+        } on AppException catch (e) {
+          // Wardrobe dispatches through repositories that already map
+          // DioException -> AppException themselves (see
+          // WardrobeItemsRepository._guard) rather than throwing the raw
+          // DioException every other Tier's repository does. Classify by
+          // exception subtype instead of HTTP status code.
+          final shouldContinue = await _handleAppExceptionFailure(record, e);
+          if (!shouldContinue) break;
         }
       }
     } catch (error, stackTrace) {
@@ -230,6 +246,38 @@ class SyncEngine {
     return true;
   }
 
+  /// Same three-way classification as [_handleDispatchFailure], for
+  /// repositories (currently only Wardrobe) that throw the already-mapped
+  /// [AppException] rather than a raw [DioException].
+  Future<bool> _handleAppExceptionFailure(
+    OutboxRecord record,
+    AppException e,
+  ) async {
+    lastError.value = e;
+
+    if (e is NetworkException || e is ServerException) {
+      // Transient: no response, or a 5xx (ServerException also covers the
+      // rare unmapped-status catch-all in ApiErrorMapper — treated the
+      // same as a 5xx here, since it's never a client-side rejection).
+      await outbox.incrementAttempts(record.id);
+      final attempts = record.attempts + 1;
+      final delaySeconds = computeBackoff(attempts, maxDelaySeconds: 30);
+      Timer(Duration(seconds: delaySeconds), flushOutbox);
+      return false;
+    }
+
+    if (e is SessionExpiredException) {
+      // Same as a 401 surviving AuthInterceptor's refresh — stop without
+      // marking the row failed or synced.
+      return false;
+    }
+
+    // ValidationException, ForbiddenException, NotFoundException,
+    // ConflictException: permanent rejection, mark failed and continue.
+    await outbox.markFailed(record.id);
+    return true;
+  }
+
   Future<void> _dispatch(OutboxRecord record) async {
     switch (record.entityType) {
       case 'spool_use':
@@ -244,6 +292,8 @@ class SyncEngine {
         await _dispatchRecipe(record);
       case 'template':
         await _dispatchTemplate(record);
+      case 'wardrobe_item':
+        await _dispatchWardrobe(record);
       case 'item':
       default:
         await _dispatchItem(record);
@@ -343,6 +393,138 @@ class SyncEngine {
         await repo.deleteTemplate(payload['id'] as String);
     }
   }
+
+  /// Dispatch for Wardrobe (Wave 7 offline). No conflict resolution: `wear`/
+  /// `move`/`status` have no meaningful baseline to compare against, and
+  /// `update` has none either — `WardrobeItem` carries no `updated_at` field
+  /// at all, so a replayed `PUT` is just a full-replacement last-write-wins,
+  /// same as an online one (see `CachedWardrobeItemsRepository`'s doc
+  /// comment). After a successful replay, acks the mutation via
+  /// `POST /outbox/ack` — record-keeping only, never re-attempted and never
+  /// allowed to undo the `markSynced` that follows a successful mutation
+  /// (outbox.md).
+  Future<void> _dispatchWardrobe(OutboxRecord record) async {
+    final repo = _wardrobeItemsRepository;
+    if (repo == null) {
+      throw StateError(
+        'SyncEngine cannot dispatch wardrobe_item without wardrobeItemsRepository',
+      );
+    }
+    final payload = record.payload;
+    final id = payload['id'] as String;
+    final kind = payload['kind'] as String? ?? 'update';
+    final requestJson = payload['request'] as Map<String, dynamic>;
+
+    final Map<String, dynamic> responseJson;
+    switch (kind) {
+      case 'wear':
+        final result = await repo.logWear(
+          id,
+          WardrobeWearRequest.fromJson(requestJson),
+        );
+        responseJson = {
+          'idempotent': result.idempotent,
+          if (result.event != null) 'event': result.event!.toJson(),
+        };
+      case 'move':
+        final result = await repo.moveItem(
+          id,
+          WardrobeMoveRequest.fromJson(requestJson),
+        );
+        responseJson = result.toJson();
+      case 'status':
+        final result = await repo.changeStatus(
+          id,
+          WardrobeStatusChangeRequest.fromJson(requestJson),
+        );
+        responseJson = result.toJson();
+      case 'update':
+      default:
+        final result = await repo.updateItem(
+          id,
+          WardrobeItemWriteRequest.fromJson(requestJson),
+        );
+        responseJson = result.toJson();
+    }
+
+    await _ackWardrobeOutbox(
+      repo: repo,
+      record: record,
+      kind: kind,
+      requestJson: requestJson,
+      responseJson: responseJson,
+    );
+  }
+
+  /// Best-effort ack — the mutation above already succeeded, so nothing
+  /// here may throw back into the flush loop (that would leave a row that
+  /// was actually applied stuck retrying forever).
+  Future<void> _ackWardrobeOutbox({
+    required WardrobeItemsRepository repo,
+    required OutboxRecord record,
+    required String kind,
+    required Map<String, dynamic> requestJson,
+    required Map<String, dynamic> responseJson,
+  }) async {
+    try {
+      await repo.ackOutbox(
+        WardrobeOutboxAckRequest(
+          idempotencyKey: record.idempotencyKey,
+          operation: kind,
+          payloadHash: _sha256Hex(requestJson),
+          responseStatus: 200,
+          responseBodyHash: _sha256Hex(responseJson),
+          source: 'offline_replay',
+        ),
+      );
+    } on ConflictException catch (e) {
+      // outbox.md: 409 idempotency_conflict — this key was already acked
+      // with a different payload hash. The mutation above already
+      // succeeded; record it for manual review, never block on it.
+      await _recordWardrobeAckConflict(
+        record: record,
+        kind: kind,
+        requestJson: requestJson,
+        error: e,
+      );
+    } catch (e) {
+      // Ack is audit-only. A 403 (the ack's legacy IsOwner gate can reject
+      // a genuine group Owner — outbox.md) or any other ack failure must
+      // never undo a mutation that already succeeded.
+      developer.log('wardrobe outbox ack failed: $e', name: 'SyncEngine');
+    }
+  }
+
+  Future<void> _recordWardrobeAckConflict({
+    required OutboxRecord record,
+    required String kind,
+    required Map<String, dynamic> requestJson,
+    required ConflictException error,
+  }) async {
+    try {
+      await conflictStore.recordConflict(
+        record: ConflictRecordData(
+          id: 'cr-${record.id}',
+          groupId: record.groupId,
+          entityType: record.entityType,
+          entityId: record.entityId,
+          kind: ConflictKind.idempotencyConflict,
+          winner: 'both',
+          localSnapshotJson: jsonEncode({'kind': kind, 'request': requestJson}),
+          serverSnapshotJson: jsonEncode({'error': error.message}),
+          resolvedSnapshotJson: null,
+          resolvedAt: clock(),
+          outboxOpId: record.id,
+          outboxIdempotencyKey: record.idempotencyKey,
+        ),
+      );
+    } catch (e) {
+      developer.log('wardrobe ack conflict trace write failed', error: e);
+    }
+  }
+
+  String _sha256Hex(Object? value) =>
+      sha256.convert(utf8.encode(jsonEncode(value))).toString();
 
   Future<void> _dispatchItem(OutboxRecord record) async {
     final groupId = record.groupId;

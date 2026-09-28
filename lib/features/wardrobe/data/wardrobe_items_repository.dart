@@ -15,6 +15,7 @@ import '../../../core/api/dio_provider.dart';
 import '../../../core/api/wardrobe_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/wardrobe_core_models.dart';
+import '../models/wardrobe_offline_models.dart';
 
 final wardrobeItemsRepositoryProvider = Provider<WardrobeItemsRepository>((
   ref,
@@ -540,6 +541,29 @@ class WardrobeItemsRepository {
       ),
     );
     return WardrobeCostPerWearDashboard.fromJson(response.data ?? const {});
+  }
+
+  // ─── Outbox acknowledgement ───────────────────────────────────────────────────
+
+  /// POST /outbox/ack — record-keeping only, does NOT replay a mutation.
+  /// The caller must already have replayed the original mutation itself;
+  /// this only logs that the replay happened. A 409 (`ConflictException`)
+  /// means this idempotency key was previously acked with a *different*
+  /// payload hash — see outbox.md. Owner-gated on the installed host via
+  /// the legacy global `IsOwner` claim, not the active-group role like
+  /// every other write in this repository (outbox.md blocker).
+  Future<WardrobeOutboxAckResult> ackOutbox(
+    WardrobeOutboxAckRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        WardrobeApiPaths.outboxAck,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return WardrobeOutboxAckResult.fromJson(response.data ?? const {});
   }
 
   // ─── Guard ────────────────────────────────────────────────────────────────────

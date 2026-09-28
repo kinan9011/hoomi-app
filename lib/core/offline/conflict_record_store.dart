@@ -8,7 +8,8 @@ enum ConflictKind {
   lwwLocalNewer,
   serverDeletedLocalEdited,
   localDeletedServerEdited,
-  additiveMerge;
+  additiveMerge,
+  idempotencyConflict;
 
   /// Wire form stored in `ConflictRecords.kind`. The resolver and the
   /// sync engine compare this string against the canonical spellings —
@@ -19,6 +20,12 @@ enum ConflictKind {
         ConflictKind.serverDeletedLocalEdited => 'serverDeletedLocalEdited',
         ConflictKind.localDeletedServerEdited => 'localDeletedServerEdited',
         ConflictKind.additiveMerge => 'additiveMerge',
+        // Wave 7: `POST /outbox/ack` returned 409 (outbox.md) — the same
+        // idempotency key was previously acked with a different payload
+        // hash. The mutation itself already succeeded server-side by the
+        // time this fires; this only flags that the client's own bookkeeping
+        // disagrees with a prior ack, for manual review.
+        ConflictKind.idempotencyConflict => 'idempotencyConflict',
       };
 
   static ConflictKind? fromStorageValue(String value) {

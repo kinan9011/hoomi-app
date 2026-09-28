@@ -121,6 +121,8 @@ class _ConflictRow extends ConsumerWidget {
       ConflictKind.localDeletedServerEdited =>
         l10n.conflictKindLocalDeletedServerEdited,
       ConflictKind.additiveMerge => l10n.conflictKindAdditiveMerge,
+      ConflictKind.idempotencyConflict =>
+        l10n.conflictKindIdempotencyConflict,
     };
   }
 

@@ -22,6 +22,7 @@ import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/wardrobe_capabilities_provider.dart';
 import '../../data/wardrobe_items_repository.dart';
+import '../../data/wardrobe_offline_exceptions.dart';
 import '../../models/wardrobe_core_models.dart';
 
 enum _WardrobeTodayStatus { loading, loaded, failure }
@@ -93,6 +94,13 @@ class _WardrobeTodayScreenState extends ConsumerState<WardrobeTodayScreen> {
             ? l10n.wardrobeDetailWearLogIdempotent
             : l10n.wardrobeDetailWearLogSuccess,
       );
+    } on WardrobeQueuedOfflineException {
+      if (!mounted) return;
+      setState(() {
+        _loggedToday.add(itemId);
+        _busyItemIds.remove(itemId);
+      });
+      _showSnackbar(l10n.wardrobeQueuedOffline);
     } catch (_) {
       if (!mounted) return;
       setState(() => _busyItemIds.remove(itemId));
@@ -119,6 +127,13 @@ class _WardrobeTodayScreenState extends ConsumerState<WardrobeTodayScreen> {
       });
       _showSnackbar(l10n.wardrobeDetailMoveSuccess);
       unawaited(_load());
+    } on WardrobeQueuedOfflineException {
+      if (!mounted) return;
+      setState(() {
+        _loggedToday.add(itemId);
+        _busyItemIds.remove(itemId);
+      });
+      _showSnackbar(l10n.wardrobeQueuedOffline);
     } catch (_) {
       if (!mounted) return;
       setState(() => _busyItemIds.remove(itemId));
