@@ -1,11 +1,12 @@
 // Wardrobe module REST API path constants.
 //
-// Source of truth: `docs/wardrobe/CONTRACT.md` (Phase 0 freeze) and the
-// per-capability fixtures under `test/features/wardrobe/fixtures/contracts/`.
-// Every path below begins with `/api/v1/wardrobe` and corresponds to exactly
-// one of the 63 routes frozen in Phase 0. Do not add routes here without
-// repeating the Phase 0 contract-freeze process for the new capability first
-// (see CONTRACT.md's handoff note).
+// Source of truth: `docs/wardrobe/CONTRACT.md` (frozen incrementally per
+// wave) and the per-capability fixtures under
+// `test/features/wardrobe/fixtures/contracts/`. Every path below begins with
+// `/api/v1/wardrobe` and corresponds to exactly one of the 118 routes frozen
+// through Wave 6. Do not add routes here without repeating the
+// contract-freeze process for the new capability first (see CONTRACT.md's
+// handoff note).
 
 // ignore_for_file: prefer_single_quotes
 
@@ -285,4 +286,61 @@ abstract final class WardrobeApiPaths {
 
   /// POST recompute the style profile (owner-only, 30s cooldown server-side).
   static const String styleProfileRecompute = '$_base/style-profile/recompute';
+
+  // --- Import (import.md, Wave 6 addition; paste/barcode/url/spreadsheet
+  // only — screenshot/invoice/receipt/email are unavailable or broken on
+  // the installed host, see CONTRACT.md blockers ledger) ---
+
+  /// GET which import sources the installed host actually supports.
+  static const String importCapabilities = '$_base/import/capabilities';
+
+  /// POST stage a pasted-text import source (201 Preview).
+  static const String importPaste = '$_base/import/paste';
+
+  /// POST stage a barcode/EAN import source (201 Preview).
+  static const String importBarcode = '$_base/import/barcode';
+
+  /// POST stage a URL import source (200 Preview; failed fetch is still 200
+  /// with a zero source_id and `url_diagnostics.outcome` set).
+  static const String importUrl = '$_base/import/url';
+
+  /// GET a staged source's current field state (pure read).
+  static String importPreview(String sourceId) =>
+      '$_base/import/preview/$sourceId';
+
+  /// POST apply per-field decisions for a staged source (only `ean`/`sku`
+  /// are actually written to the item — see CONTRACT.md blockers ledger).
+  static const String importApply = '$_base/import/apply';
+
+  /// POST reject (hard-delete) a staged source.
+  static const String importReject = '$_base/import/reject';
+
+  /// POST spreadsheet batch import (multipart `file` + `meta`; commits
+  /// immediately, no preview step).
+  static const String importSpreadsheet = '$_base/import/spreadsheet';
+
+  // --- Export (export.md, Wave 6 addition; synchronous CSV only — async
+  // export jobs are skipped, see CONTRACT.md blockers ledger) ---
+
+  /// POST synchronous export (owner-only; streams `text/csv`).
+  static const String export = '$_base/export';
+
+  // --- Sharing (shares.md, Wave 6 addition) ---
+
+  /// GET (list, any member) / POST (create, owner-only) owner shares.
+  static const String shares = '$_base/shares';
+
+  /// DELETE revoke an owner share by share id (owner-only).
+  static String share(String id) => '$_base/shares/$id';
+
+  /// GET a public share's metadata by token — unauthenticated, no
+  /// Authorization/X-Group-Id header; use a standalone Dio.
+  static String publicShare(String token) => '$_base/shares/$token';
+
+  /// GET the redacted item list for a public share token — unauthenticated.
+  static String publicShareItems(String token) => '$_base/shares/$token/items';
+
+  /// GET a single redacted item within a public share — unauthenticated.
+  static String publicShareItem(String token, String id) =>
+      '$_base/shares/$token/items/$id';
 }

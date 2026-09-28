@@ -1,12 +1,13 @@
-# Wardrobe Backend Contract — Phase 0 Freeze
+# Wardrobe Backend Contract — Incremental Freeze
 
-Status: planning/contract artifact only — no Wardrobe Flutter feature code exists yet.
-Produced by: Phase 0 of `docs/wardrobe-flutter-module-implementation-plan.md` ("Freeze the real backend contract").
+Status: living contract artifact, extended per wave as new capability groups ship.
+Produced by: Phase 0 of `docs/wardrobe-flutter-module-implementation-plan.md` ("Freeze the real backend contract"); extended by Wave 5 (bulk/style-profile) and Wave 6 (import/export/sharing) of `docs/plans/2026-09-27-module-journey-waves.md`.
 
-- **hoomi_app HEAD:** `e8e27df8ef91c9d72b6843e8ca1244dd2f0b252f`
-- **Wardrobe backend HEAD:** `9a049aadcacc69ae38f07a3c51f476b934990ae4` (differs from the plan doc's recorded snapshot `eef2acb9`; everything in this ledger was re-verified against this HEAD, not the doc's stale details)
+- **hoomi_app HEAD (Phase 0 freeze):** `e8e27df8ef91c9d72b6843e8ca1244dd2f0b252f`
+- **Wardrobe backend HEAD (Phase 0 freeze):** `9a049aadcacc69ae38f07a3c51f476b934990ae4` (differs from the plan doc's recorded snapshot `eef2acb9`; everything in this ledger was re-verified against this HEAD, not the doc's stale details)
+- **Wave 6 re-check:** `backend/handlers/routes_host.go` was renamed to `backend/app/api/routes_wardrobe.go` (commit `0253808`, "wave 3") since the Phase 0 freeze; the installed host symlinks the same file. Route behavior for the Phase 0–5 capability groups below was not re-audited at Wave 6 — only Import/Export/Sharing were freshly verified.
 - **Backend source:** `/home/kinan/Other/Develope/Hoomi-Modules/wardrobe` (read-only reference — never edited to produce this freeze)
-- **Scope:** only the routes needed for release slices through Phase 4 — **Core MVP** (items, search/saved-views, media, location, status/timeline, wear, cost-per-wear) + **Lifecycle** (care/wash/damage, lending, borrowing) + **Planning** (looks, rules, sets, calendar/plans, reports). Travel/commerce, import/export/sharing, offline, and AI routes are explicitly **out of scope** for this freeze (later phases per the plan's release-slice table).
+- **Scope:** Phase 0's freeze covered only Core MVP + Lifecycle + Planning (63 routes). Phase 5 (trips/wishlist/resale/dedup) and the Wave 5 additions (bulk, style-profile) were fixture-frozen at the time but never folded into this master document — folded in now. Phase 6 (import/export/sharing) is frozen for the first time below. Offline and AI routes remain **out of scope**.
 
 ## Contract authority order (do not violate)
 
@@ -53,7 +54,20 @@ One fixture per capability group under `test/features/wardrobe/fixtures/contract
 | `sets.md` | Sets (list/move/wear only — see blockers) | 3 |
 | `calendar.md` | Month calendar + plans | 4 |
 | `reports.md` | Decision reports (keep/repair/sell/donate/replace/buy) | 1 |
-| **Total** | | **63** |
+| **Phase 0 subtotal** | | **63** |
+| `trips.md` | Trip CRUD + packing + warnings (Phase 5) | 11 |
+| `wishlist.md` | Wishlist CRUD + price events + advice + fulfill (Phase 5) | 9 |
+| `resale.md` | Resale lifecycle + photos + export (Phase 5) | 11 |
+| `dedup.md` | Duplicate/similarity detection (Phase 5) | 5 |
+| **Phase 5 subtotal** | | **36** |
+| bulk ops (`WardrobeApiPaths.bulk*`, no dedicated fixture file — see items.md's Wave 5 note) | Bulk move/soft-delete + undo | 2 |
+| style profile (`WardrobeApiPaths.styleProfile*`, no dedicated fixture file) | Deterministic style profile + recompute | 2 |
+| **Wave 5 subtotal** | | **4** |
+| `import.md` | Staged import: paste/barcode/url/spreadsheet (Wave 6) | 8 |
+| `export.md` | Synchronous CSV export (Wave 6) | 1 |
+| `shares.md` | Owner share create/list/revoke + public redacted viewer (Wave 6) | 6 |
+| **Wave 6 subtotal** | | **15** |
+| **Total** | | **118** |
 
 Each fixture states, per route: absolute path (`/api/v1` + the `routes_host.go` path), the handler function and file:line, the actual auth enforcement verified in code (not assumed from `module.json`'s `auth` field), success/failure status codes, and a sanitized JSON example for at least one success and one meaningful failure. All example data uses fake UUIDs (`00000000-...` pattern), fake names/dates, and no real tokens, measurements, or user data.
 
@@ -176,6 +190,97 @@ Each fixture states, per route: absolute path (`/api/v1` + the `routes_host.go` 
 |---|---|---|---|---|---|
 | GET | /wardrobe/reports/{verb} | any authenticated (never owner-gated) | 200 | 400, 422 | **yes** |
 
+### Trips / packing (`trips.md`, Phase 5)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| POST | /wardrobe/trips | owner | 201 | 400, 403, 422 | no |
+| GET | /wardrobe/trips | any authenticated | 200 | — | no |
+| GET | /wardrobe/trips/{id} | any authenticated | 200 | 400, 404 | no |
+| PUT | /wardrobe/trips/{id} | owner | 200 | 400, 403, 404, 422 | no |
+| DELETE | /wardrobe/trips/{id} | owner | 200 | 400, 403, 404 | no |
+| POST | /wardrobe/trips/{id}/items | owner | 201 | 400, 403, 404, 422 | no |
+| DELETE | /wardrobe/trips/{id}/items/{packItemID} | owner | 200 | 400, 403, 404 | no |
+| PATCH | /wardrobe/trips/{id}/items/{packItemID}/state | owner | 200 | 400, 403, 404, 422 | no |
+| POST | /wardrobe/trips/{id}/items/from-look | owner | 201 | 400, 403, 404, 422 | no |
+| POST | /wardrobe/trips/{id}/warnings | any authenticated | 200 | 400, 404 | no |
+| POST | /wardrobe/trips/{id}/warnings/dismiss | owner | 200 | 400, 403, 404, 422 | no |
+
+### Wishlist (`wishlist.md`, Phase 5)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| POST | /wardrobe/wishlist | owner | 201 | 400, 403, 422 | no |
+| GET | /wardrobe/wishlist | any authenticated | 200 | — | no |
+| GET | /wardrobe/wishlist/{id} | any authenticated | 200 | 400, 404 | no |
+| PUT | /wardrobe/wishlist/{id} | owner | 200 | 400, 403, 404, 422 | no |
+| DELETE | /wardrobe/wishlist/{id} | owner | 200 | 400, 403, 404 | no |
+| POST | /wardrobe/wishlist/{id}/price-events | owner | 201 | 400, 403, 404, 422 | no |
+| GET | /wardrobe/wishlist/{id}/price-events | any authenticated | 200 | 400, 404 | no |
+| GET | /wardrobe/wishlist/{id}/advice | any authenticated | 200 | 400, 404 | no |
+| POST | /wardrobe/wishlist/{id}/fulfill | owner | 200 | 400, 403, 404, 422 | no |
+
+### Resale (`resale.md`, Phase 5)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| GET | /wardrobe/items/{id}/resale | any authenticated | 200 | 400, 404 | no |
+| POST | /wardrobe/items/{id}/resale | owner | 201 | 400, 403, 404, 422 | no |
+| PUT | /wardrobe/items/{id}/resale | owner | 200 | 400, 403, 404, 422 | no |
+| DELETE | /wardrobe/items/{id}/resale | owner | 200 | 400, 403, 404 | no |
+| POST | /wardrobe/items/{id}/resale/reduce | owner | 200 | 400, 403, 404, 422 | no |
+| POST | /wardrobe/items/{id}/resale/sold | owner | 200 | 400, 403, 404, 409 (below-floor without force) | no |
+| POST | /wardrobe/items/{id}/resale/unmark | owner | 200 | 400, 403, 404, 409 | no |
+| GET | /wardrobe/items/{id}/resale/description | any authenticated | 200 (text/plain) | 400, 404 | no |
+| GET | /wardrobe/items/{id}/resale/export | any authenticated | 200 (zip bytes) | 400, 404 | **yes** |
+| POST | /wardrobe/items/{id}/resale/photos | owner | 201 | 400, 403, 404, 422 | no |
+| DELETE | /wardrobe/items/{id}/resale/photos/{photoID} | owner | 200 | 400, 403, 404 | no |
+
+### Duplicate & similarity detection (`dedup.md`, Phase 5)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| POST | /wardrobe/dedup/compare | any authenticated | 200 | 400, 422 | no |
+| POST | /wardrobe/dedup/dismiss | owner | 200 | 400, 403, 422 | no |
+| GET | /wardrobe/dedup/flag | any authenticated | 200 | 422 | no |
+| PUT | /wardrobe/dedup/flag | owner | 200 | 400, 403, 409, 422 | no |
+| POST | /wardrobe/dedup/precision | owner | 201 | 400, 403, 422 | no |
+
+### Bulk operations (no dedicated fixture — Wave 5 addition)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| POST | /wardrobe/bulk | owner | 200 | 400, 403, 422 | no |
+| POST | /wardrobe/bulk/{id}/undo | owner | 200 | 400, 403, 404, 409 | no |
+
+### Style profile (no dedicated fixture — Wave 5 addition)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| GET | /wardrobe/style-profile | owner | 200 | 403 | no |
+| POST | /wardrobe/style-profile/recompute | owner | 200 (30s cooldown returns cached profile silently, not 429) | 403 | no |
+
+### Import (`import.md`, Wave 6)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| GET | /wardrobe/import/capabilities | any authenticated | 200 | — | **yes** |
+| POST | /wardrobe/import/paste | owner | 201 | 400, 422 | **yes** |
+| POST | /wardrobe/import/barcode | owner | 201 | 400, 422 | **yes** |
+| POST | /wardrobe/import/url | owner | 200 (200 even on fetch failure — see import.md) | 400, 422 | **yes** |
+| GET | /wardrobe/import/preview/{source_id} | any authenticated | 200 | 400, 404 | **yes** |
+| POST | /wardrobe/import/apply | owner | 200 | 400, 422 | **yes** |
+| POST | /wardrobe/import/reject | owner | 204 | 400, 422 | **yes** |
+| POST | /wardrobe/import/spreadsheet | owner | 201 | 400, 422 | **yes** |
+
+### Export (`export.md`, Wave 6)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| POST | /wardrobe/export | owner | 200 (streamed CSV) | 500 (see blockers — bad input is 500, not 400) | no |
+
+### Sharing (`shares.md`, Wave 6)
+| Method | Path | Auth | Success | Failure | module.json |
+|---|---|---|---|---|---|
+| POST | /wardrobe/shares | owner | 201 | 400, 403, 422 | **yes** |
+| GET | /wardrobe/shares | any authenticated | 200 | — | **yes** |
+| DELETE | /wardrobe/shares/{id} | owner | 200 | 400, 404 | **yes** |
+| GET | /wardrobe/shares/{token} | **public, no middleware** | 200 | 400, 404, 410 | **yes** |
+| GET | /wardrobe/shares/{token}/items | **public, no middleware** | 200 | 400, 404, 410 | **yes** |
+| GET | /wardrobe/shares/{token}/items/{id} | **public, no middleware** | 200 | 400, 404, 410 | **yes** |
+
 ## Enum ledger (exact strings, from code, not assumption)
 
 - **Item**: `wardrobe_type` (7 values); `attributes.category` (15); `.pattern` (9); `.size_system` (6); `.fit` (6); `.usage_frequency` (6); `purchase.return_status` (5); `purchase.currency` free-form (regex-validated, not an enum); per-type `long_tail` attribute-key allowlist. — `items.md`
@@ -249,13 +354,24 @@ Tagged **resolved** (confirmed fixed at current HEAD, safe to build against), **
 - Lending: not-found lookups on `lending_detail_id`/borrowing `id` in both "return" routes surface as **422, not 404** (ent's not-found error isn't special-cased) — the Flutter repository layer must not treat 422 as exclusively "bad state"; it can also mean "doesn't exist" for these two routes specifically.
 - Lending: `PostReturnBorrow` silently swallows JSON decode errors and skips `DisallowUnknownFields()`, unlike every sibling write route — a backend inconsistency; do not replicate this leniency in the Dart request encoder (always send well-formed, fully-typed bodies).
 
+### Blocked — Wave 6 additions (import/export/sharing)
+- Import: `GET /import/capabilities` reports `email:true`, but `StageEmail` always fails 422 because the orchestrator's crypto dependency is nil (`orchestrator.go:215-217`) — the Flutter capability model hardcodes `email` to `false` regardless of the server's report; file a backend ticket to fix the capability report or wire crypto.
+- Import: `POST /import/apply` only ever writes `ean`/`sku` to the target item (`apply.go:142-160`) — every other accepted field (`name`, `brand`, `color`, `price`, `size`, …) is recorded as a decision but never persisted, and a staged `name` only names a brand-new draft item. Worked around client-side (Wave 6) by opening the item edit form prefilled from the accepted preview fields after apply, rather than trusting apply to have saved them.
+- Export: a malformed export request body returns **HTTP 500** `{"error":"Unknown Error"}`, not 400 — `newHTTPError` (`handlers/wardrobe_bulk.go:39`) returns a private error type the host's error middleware doesn't recognize. The client must not branch on 400 for export validation errors.
+- Export: async export jobs are wired with a non-nil runner (unlike the Phase 0 freeze's assumption) but the *output* is broken — the "zip" payload is actually manifest JSON served with `Content-Type: application/zip`, item names in the manifest are raw UUIDs (`manifest.go:269`), all three `*_count` fields are always 0, and the job response leaks a server filesystem path via `payload_path`. Wave 6 deliberately does not wire async export jobs into the app until this is fixed.
+- Sharing: `POST /shares`'s `Policy` has no server-side default-deny — every flag the client omits defaults to `false`, contrary to what the code comments imply. The client must send every flag explicitly.
+- Sharing: only `redact_exact_timestamps` and `redact_private_photos` have any observable effect on `RedactedItemView` — the other five policy flags exist in the request DTO but nothing in the redaction path reads them; e.g. `description` is always returned regardless of `redact_internal_notes`.
+- Sharing: `GET /shares` (list) always reports `item_count: 0` for every share — only the create response's `item_count` is correct.
+- Sharing: only `GET /shares/{token}` (resolve) writes the access-audit row; `GET /shares/{token}/items` and `.../items/{id}` do not, so viewer visits that only ever call the `/items` endpoint (as the app does) are under-counted in analytics.
+- Sharing: the public share routes carry no rate limiting at all (confirmed: they're mounted with an empty middleware chain, and `tierLimiter` only lives inside `userMW`) — a token is brute-forceable with no backend throttling. Not a client-side fix; flag for backend.
+- Sharing: `frontend/test/e2e/wardrobe-route-load-mobile.spec.ts:37-75` (the web app's own e2e suite) has stale mocks expecting 401 for an unknown share token; the real backend returns 400 (non-UUID) or 404 (unknown UUID). Not this app's bug — flagged for the web team, not actioned here.
+
 ### Deferred-out-of-scope (real, but not this milestone's problem)
 - Care/wash/damage/lending/borrowing writes do not check whether the referenced item is soft-deleted — a client could log history against a deleted item's ID with no distinct error. New observation from this freeze (not in the historical 18-site soft-delete audit); recommend a backend follow-up, but not a Phase 0-4 blocker since it's a data-integrity edge case, not a broken happy path.
 - No way to clear an already-set Care enum back to "unset" via `PUT /care` (only "leave unchanged" or "set new value") — acceptable for Phase 4 forms that simply don't expose a clear action; file a ticket if product later needs one.
-- Assisted import providers, async export runner, and perception runner are mounted with nil callbacks/dependencies in `routes_host.go` (`importOrchestrator := importsvc.New(db, items.Service(), nil, nil, nil, nil, nil)` at line 57; `wardrobehandlers.NewWardrobeExportJob(db, nil)` at line 111; `wardrobehandlers.NewWardrobePerception(db, nil, aiSettings)` at line 280) — confirmed still true at current HEAD. **Entirely out of scope for this freeze** (Import/Export/AI are later phases per the plan); noted here only because the plan doc explicitly calls it out as a "mandatory backend blocker to resolve or explicitly defer" — it is explicitly deferred, not resolved, and must be re-verified when Phase 6/7 begins.
-- Public share routes (`/wardrobe/shares/{token}...`) are mounted without `userMW` (genuinely unauthenticated at the router level, confirmed by direct inspection of `routes_host.go:270-272`) — out of scope for this freeze (Sharing is a later phase); flagged here only to note the plan's specific concern ("described as unauthenticated but mounted with `userMW`... prove installed host behavior") is **already resolved by inspection** — the three public viewer routes are registered with zero middleware arguments, unlike every owner-only share-management route above them which does pass `userMW...`. Re-verify against an actual running host before Phase 6, since this was checked by reading the router registration only, not by hitting a live server.
+- **Superseded by Wave 6 — see "Blocked — Wave 6 additions" above.** This freeze originally deferred import/export/sharing entirely, on the assumption (per the plan doc) that the assisted-import providers, async export runner, and perception runner were all mounted with nil dependencies. Re-verified at Wave 6: the import orchestrator (`importsvc.New(db, items.Service(), nil, nil, nil, nil, nil)`) and perception runner are indeed still nil-backed (screenshot/invoice/receipt import correctly report `unavailable`; AI/perception remains fully out of scope). **The async export runner is not nil** — `exportjobsvc.RunJob` is wired — but its output is broken in a different way (see the Wave 6 blockers above), which is why the app still doesn't use it. Public share routes are genuinely unauthenticated at the router level, confirmed against `routes_wardrobe.go:271-275` (zero middleware arguments on the three public routes vs. `userMW...` on every owner route) — this is now load-bearing for the Wave 6 public viewer, not just a historical note.
 - `WardrobeStyleProfile`'s duplicate group-scoping index and the historical "18 unfiltered soft-delete read sites" claim from `WARDROBE_RECOVERY_PLAN.md` were **not independently re-audited** in this freeze — out of scope (style-profile is an AI-phase capability); flag for whoever picks up that phase.
 
 ## Handoff note for Phase 1 (contract-drift test)
 
-Phase 1 will add a Dart contract-drift test that compares `WardrobeApiPaths` against this fixture set once that class exists. Each fixture's route-inventory table row (method + absolute path) is written as a stable, greppable table so that test can enumerate expected paths without re-parsing prose. Do not add new capability groups to `WardrobeApiPaths` beyond what is frozen here (63 routes across 13 files) without repeating this Phase 0 process for the new group first — per the plan's anti-pattern guard, no Dart model may be based solely on a UI assumption or on `docs/plan.md`.
+Phase 1 added `test/features/wardrobe/data/wardrobe_api_paths_contract_test.dart`, a Dart contract-drift test that compares `WardrobeApiPaths` against this fixture set. Each fixture's route-inventory table row (method + absolute path) is written as a stable, greppable table so that test can enumerate expected paths without re-parsing prose. As of Wave 6 the frozen total is **118 routes across 20 fixture files** (13 Phase 0 + 4 Phase 5 + 2 Wave 5 additions with no dedicated fixture file + 3 Wave 6). Do not add new capability groups to `WardrobeApiPaths` beyond what is frozen here without repeating this contract-freeze process for the new group first — per the plan's anti-pattern guard, no Dart model may be based solely on a UI assumption or on `docs/plan.md`.
