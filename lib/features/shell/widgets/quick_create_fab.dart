@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../_shared/module_definitions.dart';
 import '../../_shared/providers.dart';
 import '../../auth/auth_controller.dart';
@@ -26,6 +27,7 @@ class QuickCreateFab extends ConsumerWidget {
 
     return FloatingActionButton(
       heroTag: null,
+      tooltip: AppLocalizations.of(context)!.quickCreateTitle,
       onPressed: () => _showQuickCreate(context, flags),
       child: const Icon(Icons.add),
     );
