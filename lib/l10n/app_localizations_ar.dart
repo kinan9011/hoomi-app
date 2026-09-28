@@ -17010,6 +17010,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeSavedViewApplyError => 'تعذّر فتح هذا العرض';
 
   @override
+  String get wardrobeSavedViewClearTooltip => 'مسح هذا العرض المحفوظ';
+
+  @override
+  String get wardrobeSavedViewEmptyBody =>
+      'لا توجد عروض محفوظة بعد. احفظ بحثك أو عوامل التصفية الحالية للعثور عليها بسرعة لاحقًا.';
+
+  @override
+  String get wardrobeSavedViewPinTooltip => 'تثبيت في الأعلى';
+
+  @override
+  String get wardrobeSavedViewUnpinTooltip => 'إلغاء التثبيت';
+
+  @override
+  String get wardrobeSavedViewBuiltinBadge => 'مدمج';
+
+  @override
+  String get wardrobeSavedViewRenameTitle => 'إعادة تسمية العرض المحفوظ';
+
+  @override
+  String get wardrobeToolsMenuTooltip => 'أدوات خزانة الملابس';
+
+  @override
   String get wardrobeDeleteItemTitle => 'حذف هذه القطعة؟';
 
   @override

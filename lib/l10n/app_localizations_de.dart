@@ -17121,6 +17121,29 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Ansicht konnte nicht geöffnet werden';
 
   @override
+  String get wardrobeSavedViewClearTooltip =>
+      'Diese gespeicherte Ansicht löschen';
+
+  @override
+  String get wardrobeSavedViewEmptyBody =>
+      'Noch keine gespeicherten Ansichten. Speichere deine aktuelle Suche oder deinen Filter, um sie schnell wiederzufinden.';
+
+  @override
+  String get wardrobeSavedViewPinTooltip => 'Oben anheften';
+
+  @override
+  String get wardrobeSavedViewUnpinTooltip => 'Lösen';
+
+  @override
+  String get wardrobeSavedViewBuiltinBadge => 'Integriert';
+
+  @override
+  String get wardrobeSavedViewRenameTitle => 'Gespeicherte Ansicht umbenennen';
+
+  @override
+  String get wardrobeToolsMenuTooltip => 'Garderoben-Werkzeuge';
+
+  @override
   String get wardrobeDeleteItemTitle => 'Diesen Artikel löschen?';
 
   @override

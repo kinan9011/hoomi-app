@@ -30,9 +30,13 @@ import '../data/wardrobe_capabilities_provider.dart';
 import '../models/wardrobe_core_models.dart';
 import 'items/wardrobe_item_format.dart';
 import 'items/widgets/wardrobe_item_card.dart';
+import 'items/widgets/wardrobe_saved_views_bar.dart';
+import 'items/widgets/wardrobe_saved_views_sheet.dart';
 import 'items/widgets/wardrobe_unknown_locations_sheet.dart';
 
 enum _WardrobeViewMode { list, grid }
+
+enum _WardrobeMenuAction { savedViews }
 
 class WardrobeHomeScreen extends ConsumerStatefulWidget {
   const WardrobeHomeScreen({super.key});
@@ -52,12 +56,27 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
   void initState() {
     super.initState();
     _searchController = TextEditingController();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(wardrobeItemsControllerProvider.notifier).loadSavedViews();
+    });
   }
 
   @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _handleMenuAction(BuildContext context, _WardrobeMenuAction action) {
+    switch (action) {
+      case _WardrobeMenuAction.savedViews:
+        showModalBottomSheet<void>(
+          context: context,
+          isScrollControlled: true,
+          builder: (_) => const WardrobeSavedViewsSheet(),
+        );
+    }
   }
 
   @override
@@ -79,7 +98,21 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
     });
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.wardrobeModule)),
+      appBar: AppBar(
+        title: Text(l10n.wardrobeModule),
+        actions: [
+          PopupMenuButton<_WardrobeMenuAction>(
+            tooltip: l10n.wardrobeToolsMenuTooltip,
+            onSelected: (action) => _handleMenuAction(context, action),
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                value: _WardrobeMenuAction.savedViews,
+                child: Text(l10n.wardrobeSavedViewsHeading),
+              ),
+            ],
+          ),
+        ],
+      ),
       floatingActionButton: capabilities.canManageItems
           ? FloatingActionButton(
               tooltip: l10n.wardrobeAddItemAction,
@@ -141,6 +174,7 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
                               SectionHeader(
                                 label: l10n.wardrobeYourItemsHeading,
                               ),
+                              const WardrobeSavedViewsBar(),
                               _ItemsToolbar(
                                 searchController: _searchController,
                                 viewMode: _viewMode,

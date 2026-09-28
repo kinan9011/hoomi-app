@@ -16947,6 +16947,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wardrobeSavedViewApplyError => 'Couldn\'t open this saved view';
 
   @override
+  String get wardrobeSavedViewClearTooltip => 'Clear this saved view';
+
+  @override
+  String get wardrobeSavedViewEmptyBody =>
+      'No saved views yet. Save your current search or filter to find it again quickly.';
+
+  @override
+  String get wardrobeSavedViewPinTooltip => 'Pin to the top';
+
+  @override
+  String get wardrobeSavedViewUnpinTooltip => 'Unpin';
+
+  @override
+  String get wardrobeSavedViewBuiltinBadge => 'Built-in';
+
+  @override
+  String get wardrobeSavedViewRenameTitle => 'Rename saved view';
+
+  @override
+  String get wardrobeToolsMenuTooltip => 'Wardrobe tools';
+
+  @override
   String get wardrobeDeleteItemTitle => 'Delete this item?';
 
   @override

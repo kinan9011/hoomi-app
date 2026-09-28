@@ -90,7 +90,8 @@ class WardrobeItemsState {
   final Object? savedViewError;
   final String? appliedSavedViewId;
 
-  bool get isSearching => searchQuery.trim().isNotEmpty;
+  bool get isSearching =>
+      searchQuery.trim().isNotEmpty || appliedSavedViewId != null;
 
   bool get hasMoreSearchResults => searchCursor != null;
 
@@ -421,12 +422,19 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
     final requestId = _searchRequestId;
     state = state.copyWith(isSearchingMore: true);
     try {
+      // `/saved-views/{id}/apply` takes no cursor — paging through an
+      // applied view means resending its filter spec to `/search` with the
+      // cursor attached.
+      final appliedId = state.appliedSavedViewId;
+      final request = appliedId != null
+          ? _searchRequestForAppliedView(appliedId, cursor: cursor)
+          : WardrobeSearchRequest(
+              query: state.searchQuery.trim(),
+              limit: 25,
+              cursor: cursor,
+            );
       final result = await _repository.search(
-        WardrobeSearchRequest(
-          query: state.searchQuery.trim(),
-          limit: 25,
-          cursor: cursor,
-        ),
+        request,
         cancelToken: _searchCancelToken,
       );
       if (requestId != _searchRequestId || !mounted) return;
@@ -454,6 +462,27 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
       );
       state = state.copyWith(isSearchingMore: false, searchError: error);
     }
+  }
+
+  /// A saved view's `filterSpec` is a search-request body verbatim
+  /// (`viewsvc.Apply` marshals it straight into `searchsvc.SearchInput`) —
+  /// reuse it here to page an applied view past its first, cursor-less
+  /// `/apply` response.
+  WardrobeSearchRequest _searchRequestForAppliedView(
+    String viewId, {
+    required String cursor,
+  }) {
+    WardrobeSavedView? view;
+    for (final v in state.savedViews) {
+      if (v.id == viewId) {
+        view = v;
+        break;
+      }
+    }
+    final spec = Map<String, dynamic>.from(view?.filterSpec ?? const {});
+    spec['cursor'] = cursor;
+    spec['limit'] = 25;
+    return WardrobeSearchRequest.fromJson(spec);
   }
 
   void clearSearch() {
@@ -500,6 +529,22 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
     }
   }
 
+  /// Builds the currently-active filter spec (type filter + free-text query)
+  /// so a saved view actually captures what the user is looking at, rather
+  /// than an empty view that matches everything.
+  Map<String, dynamic>? _currentFilterSpec() {
+    final filters = <String, dynamic>{};
+    if (state.typeFilter != null) {
+      filters['item_type'] = {'op': 'eq', 'value': state.typeFilter};
+    }
+    final spec = <String, dynamic>{};
+    if (state.searchQuery.trim().isNotEmpty) {
+      spec['query'] = state.searchQuery.trim();
+    }
+    if (filters.isNotEmpty) spec['filters'] = filters;
+    return spec.isEmpty ? null : spec;
+  }
+
   Future<bool> createSavedView(String name) async {
     state = state.copyWith(
       savedViewMutationStatus: WardrobeMutationStatus.submitting,
@@ -507,7 +552,10 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
     );
     try {
       final created = await _repository.createSavedView(
-        WardrobeSavedViewCreateRequest(name: name),
+        WardrobeSavedViewCreateRequest(
+          name: name,
+          filterSpec: _currentFilterSpec(),
+        ),
         cancelToken: _cancelToken,
       );
       if (!mounted) return true;
@@ -567,6 +615,108 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
       savedViewMutationStatus: WardrobeMutationStatus.idle,
       clearSavedViewError: true,
     );
+  }
+
+  Future<bool> updateSavedView(
+    String id, {
+    String? name,
+    String? icon,
+    Map<String, dynamic>? filterSpec,
+  }) async {
+    state = state.copyWith(
+      savedViewMutationStatus: WardrobeMutationStatus.submitting,
+      clearSavedViewError: true,
+    );
+    try {
+      final updated = await _repository.updateSavedView(
+        id,
+        WardrobeSavedViewUpdateRequest(
+          name: name,
+          icon: icon,
+          filterSpec: filterSpec,
+        ),
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return true;
+      state = state.copyWith(
+        savedViews: [
+          for (final v in state.savedViews)
+            if (v.id == id) updated else v,
+        ],
+        savedViewMutationStatus: WardrobeMutationStatus.success,
+      );
+      return true;
+    } catch (error) {
+      if (!mounted) return false;
+      printError(
+        error,
+        null,
+        '[WardrobeItemsController] updateSavedView failed',
+      );
+      state = state.copyWith(
+        savedViewMutationStatus: WardrobeMutationStatus.failure,
+        savedViewError: error,
+      );
+      return false;
+    }
+  }
+
+  /// Pin cap is enforced server-side (`ErrPinLimit`, max 4) — a failure here
+  /// is most likely that limit, surfaced only as a generic error today (see
+  /// the search.md headline blocker note above).
+  Future<bool> pinSavedView(String id, bool pinned) async {
+    state = state.copyWith(
+      savedViewMutationStatus: WardrobeMutationStatus.submitting,
+      clearSavedViewError: true,
+    );
+    try {
+      await _repository.pinSavedView(id, pinned, cancelToken: _cancelToken);
+      if (!mounted) return true;
+      state = state.copyWith(
+        savedViews: [
+          for (final v in state.savedViews)
+            if (v.id == id) v.copyWith(pinned: pinned) else v,
+        ],
+        savedViewMutationStatus: WardrobeMutationStatus.success,
+      );
+      return true;
+    } catch (error) {
+      if (!mounted) return false;
+      printError(error, null, '[WardrobeItemsController] pinSavedView failed');
+      state = state.copyWith(
+        savedViewMutationStatus: WardrobeMutationStatus.failure,
+        savedViewError: error,
+      );
+      return false;
+    }
+  }
+
+  Future<bool> reorderSavedViews(List<String> ids) async {
+    final previous = state.savedViews;
+    final byId = {for (final v in previous) v.id: v};
+    final reordered = [
+      for (final id in ids)
+        if (byId[id] != null) byId[id]!,
+    ];
+    // Optimistic — the reorder bar should feel instant.
+    state = state.copyWith(savedViews: reordered, clearSavedViewError: true);
+    try {
+      await _repository.reorderSavedViews(ids, cancelToken: _cancelToken);
+      return true;
+    } catch (error) {
+      if (!mounted) return false;
+      printError(
+        error,
+        null,
+        '[WardrobeItemsController] reorderSavedViews failed',
+      );
+      state = state.copyWith(savedViews: previous, savedViewError: error);
+      return false;
+    }
+  }
+
+  void clearAppliedSavedView() {
+    clearSearch();
   }
 
   Future<void> applySavedView(String id) async {

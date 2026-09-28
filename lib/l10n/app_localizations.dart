@@ -30394,6 +30394,48 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open this saved view'**
   String get wardrobeSavedViewApplyError;
 
+  /// No description provided for @wardrobeSavedViewClearTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this saved view'**
+  String get wardrobeSavedViewClearTooltip;
+
+  /// No description provided for @wardrobeSavedViewEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved views yet. Save your current search or filter to find it again quickly.'**
+  String get wardrobeSavedViewEmptyBody;
+
+  /// No description provided for @wardrobeSavedViewPinTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin to the top'**
+  String get wardrobeSavedViewPinTooltip;
+
+  /// No description provided for @wardrobeSavedViewUnpinTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get wardrobeSavedViewUnpinTooltip;
+
+  /// No description provided for @wardrobeSavedViewBuiltinBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in'**
+  String get wardrobeSavedViewBuiltinBadge;
+
+  /// No description provided for @wardrobeSavedViewRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename saved view'**
+  String get wardrobeSavedViewRenameTitle;
+
+  /// No description provided for @wardrobeToolsMenuTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe tools'**
+  String get wardrobeToolsMenuTooltip;
+
   /// No description provided for @wardrobeDeleteItemTitle.
   ///
   /// In en, this message translates to:

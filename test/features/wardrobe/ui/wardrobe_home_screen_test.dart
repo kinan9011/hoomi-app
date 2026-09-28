@@ -41,6 +41,11 @@ class _ScreenItemsController extends WardrobeItemsController {
 
   @override
   Future<void> retry() async {}
+
+  // The screen's initState kicks off loadSavedViews() against the real
+  // repository/network — no-op it here like the other lifecycle methods.
+  @override
+  Future<void> loadSavedViews() async {}
 }
 
 class _ScreenDashboardController extends WardrobeDashboardController {
@@ -342,5 +347,89 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
+  });
+
+  // ─── Saved views (Wave 5) ──────────────────────────────────────────────────
+
+  // Named away from any `kWardrobeTypes` label (e.g. "Shoes") so the chip
+  // finder below can't collide with the type-filter chips in `_ItemsToolbar`.
+  const pinnedView = WardrobeSavedView(
+    id: 'view-1',
+    userId: 'u',
+    groupId: 'g',
+    name: 'Weekend picks',
+    pinned: true,
+  );
+
+  testWidgets('a pinned saved view renders as a chip above the toolbar', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState().copyWith(savedViews: [pinnedView]),
+    );
+
+    expect(find.widgetWithText(ChoiceChip, 'Weekend picks'), findsOneWidget);
+  });
+
+  testWidgets('the applied saved view chip shows as selected/active', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState().copyWith(
+        savedViews: [pinnedView],
+        appliedSavedViewId: 'view-1',
+      ),
+    );
+
+    final chip = tester.widget<ChoiceChip>(
+      find.widgetWithText(ChoiceChip, 'Weekend picks'),
+    );
+    expect(chip.selected, isTrue);
+  });
+
+  testWidgets('the tools menu opens the saved views sheet', (tester) async {
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState().copyWith(savedViews: [pinnedView]),
+    );
+
+    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Saved views').last);
+    await tester.pumpAndSettle();
+
+    // The sheet's own heading + the view row rendered inside it.
+    expect(find.text('Saved views'), findsWidgets);
+    expect(find.text('Weekend picks'), findsWidgets);
+  });
+
+  testWidgets('a member sees no rename/delete affordance on a saved view row', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState().copyWith(savedViews: [pinnedView]),
+      capabilities: const WardrobeCapabilities(
+        canRead: true,
+        canManageItems: false,
+        canManageLifecycle: false,
+        canManagePlanning: false,
+        canManageSharing: false,
+        canManageAI: false,
+      ),
+    );
+
+    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Saved views').last);
+    await tester.pumpAndSettle();
+
+    // The row's per-view rename/delete menu is owner-only; the sheet's
+    // "save current search" action is too. The app bar's own tools menu
+    // (already open, behind the sheet) stays visible to members.
+    expect(find.text('Rename saved view'), findsNothing);
+    expect(find.text('Save current search'), findsNothing);
   });
 }

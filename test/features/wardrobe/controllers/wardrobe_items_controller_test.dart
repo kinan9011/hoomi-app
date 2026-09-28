@@ -32,6 +32,7 @@ void main() {
     );
     registerFallbackValue(const WardrobeSearchRequest());
     registerFallbackValue(const WardrobeSavedViewCreateRequest(name: 'x'));
+    registerFallbackValue(const WardrobeSavedViewUpdateRequest());
   });
 
   late _MockWardrobeItemsRepository repository;
@@ -274,6 +275,229 @@ void main() {
         () => repository.search(any(), cancelToken: any(named: 'cancelToken')),
       );
       expect(controller.state.searchStatus, WardrobeSearchStatus.idle);
+    });
+  });
+
+  group('saved views', () {
+    const view = WardrobeSavedView(
+      id: 'view-1',
+      userId: 'u',
+      groupId: 'g',
+      name: 'Shoes',
+      pinned: true,
+      filterSpec: {
+        'filters': {
+          'item_type': {'op': 'eq', 'value': 'shoes'},
+        },
+      },
+    );
+
+    test(
+      'createSavedView captures the current type filter as a filterSpec',
+      () async {
+        when(
+          () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => const [_blazer, _shoes]);
+        await controller.load();
+        controller.setTypeFilter('shoes');
+
+        when(
+          () => repository.createSavedView(
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => view);
+
+        final ok = await controller.createSavedView('Shoes');
+
+        expect(ok, isTrue);
+        final sent =
+            verify(
+                  () => repository.createSavedView(
+                    captureAny(),
+                    cancelToken: any(named: 'cancelToken'),
+                  ),
+                ).captured.single
+                as WardrobeSavedViewCreateRequest;
+        expect(sent.filterSpec, {
+          'filters': {
+            'item_type': {'op': 'eq', 'value': 'shoes'},
+          },
+        });
+        expect(controller.state.savedViews, contains(view));
+      },
+    );
+
+    test('updateSavedView replaces the matching view in place', () async {
+      when(
+        () =>
+            repository.fetchSavedViews(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [view]);
+      await controller.loadSavedViews();
+
+      const renamed = WardrobeSavedView(
+        id: 'view-1',
+        userId: 'u',
+        groupId: 'g',
+        name: 'All shoes',
+      );
+      when(
+        () => repository.updateSavedView(
+          'view-1',
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => renamed);
+
+      final ok = await controller.updateSavedView('view-1', name: 'All shoes');
+
+      expect(ok, isTrue);
+      expect(controller.state.savedViews.single.name, 'All shoes');
+    });
+
+    test('pinSavedView flips pinned locally on success', () async {
+      const unpinned = WardrobeSavedView(
+        id: 'view-1',
+        userId: 'u',
+        groupId: 'g',
+        name: 'Shoes',
+      );
+      when(
+        () =>
+            repository.fetchSavedViews(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [unpinned]);
+      await controller.loadSavedViews();
+
+      when(
+        () => repository.pinSavedView(
+          'view-1',
+          true,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
+
+      final ok = await controller.pinSavedView('view-1', true);
+
+      expect(ok, isTrue);
+      expect(controller.state.savedViews.single.pinned, isTrue);
+    });
+
+    test(
+      'reorderSavedViews applies optimistically and rolls back on failure',
+      () async {
+        const second = WardrobeSavedView(
+          id: 'view-2',
+          userId: 'u',
+          groupId: 'g',
+          name: 'Blazers',
+        );
+        when(
+          () => repository.fetchSavedViews(
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => [view, second]);
+        await controller.loadSavedViews();
+
+        when(
+          () => repository.reorderSavedViews([
+            'view-2',
+            'view-1',
+          ], cancelToken: any(named: 'cancelToken')),
+        ).thenThrow(Exception('boom'));
+
+        final ok = await controller.reorderSavedViews(['view-2', 'view-1']);
+
+        expect(ok, isFalse);
+        // Rolled back to the original order after the request failed.
+        expect(controller.state.savedViews, [view, second]);
+      },
+    );
+
+    test(
+      'applySavedView marks isSearching so the view\'s hits render',
+      () async {
+        when(
+          () => repository.applySavedView(
+            'view-1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => const WardrobeSearchResponse(
+            hits: [WardrobeSearchHit(itemId: 'item-2', name: 'Running shoes')],
+            nextCursor: 'cursor-1',
+          ),
+        );
+
+        await controller.applySavedView('view-1');
+
+        expect(controller.state.isSearching, isTrue);
+        expect(controller.state.searchHits, isNotEmpty);
+        expect(controller.state.appliedSavedViewId, 'view-1');
+      },
+    );
+
+    test(
+      'loadMoreSearchResults on an applied view resends its filterSpec, not the (empty) query',
+      () async {
+        when(
+          () => repository.fetchSavedViews(
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => [view]);
+        await controller.loadSavedViews();
+
+        when(
+          () => repository.applySavedView(
+            'view-1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => const WardrobeSearchResponse(
+            hits: [WardrobeSearchHit(itemId: 'item-2', name: 'Running shoes')],
+            nextCursor: 'cursor-1',
+          ),
+        );
+        await controller.applySavedView('view-1');
+
+        when(
+          () => repository.search(
+            any(
+              that: predicate<WardrobeSearchRequest>(
+                (r) => r.cursor == 'cursor-1' && r.filters != null,
+              ),
+            ),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => const WardrobeSearchResponse(
+            hits: [WardrobeSearchHit(itemId: 'item-3', name: 'Boots')],
+          ),
+        );
+
+        await controller.loadMoreSearchResults();
+
+        expect(controller.state.searchHits, hasLength(2));
+      },
+    );
+
+    test('clearAppliedSavedView returns to the plain item list', () async {
+      when(
+        () => repository.applySavedView(
+          'view-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => const WardrobeSearchResponse(
+          hits: [WardrobeSearchHit(itemId: 'item-1', name: 'x')],
+        ),
+      );
+      await controller.applySavedView('view-1');
+
+      controller.clearAppliedSavedView();
+
+      expect(controller.state.appliedSavedViewId, isNull);
+      expect(controller.state.isSearching, isFalse);
+      expect(controller.state.searchHits, isEmpty);
     });
   });
 }
