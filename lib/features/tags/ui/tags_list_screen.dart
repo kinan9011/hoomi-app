@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/tags_repository.dart';
 import '../models/tag_models.dart';
@@ -54,8 +56,12 @@ class _TagsListScreenState extends ConsumerState<TagsListScreen> {
       ),
       body: SafeArea(
         child: tagsAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text(l10n.couldNotLoadTags)),
+          loading: () => const LoadingView(),
+          error: (e, _) => ErrorView(
+            message: l10n.couldNotLoadTags,
+            retryLabel: l10n.retry,
+            onRetry: () => ref.invalidate(_tagsProvider),
+          ),
           data: (tags) => ListView.separated(
             itemCount: tags.length,
             separatorBuilder: (_, i) => const Divider(height: 1),

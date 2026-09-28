@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../data/tag_detail_controller.dart';
 import '../models/tag_models.dart';
 import 'widgets/tag_delete_dialog.dart';
@@ -30,11 +31,7 @@ class TagDetailScreen extends ConsumerWidget {
         body: SafeArea(
           child: CustomScrollView(
             slivers: [
-              SliverFillRemaining(
-                child: Center(
-                  child: CircularProgressIndicator(color: colors.accent),
-                ),
-              ),
+              SliverFillRemaining(child: const LoadingView()),
             ],
           ),
         ),
