@@ -76,6 +76,7 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
+        tooltip: l10n.maintenanceAddAction,
         onPressed: () => _showItemPicker(context),
         child: const Icon(Icons.add),
       ),

@@ -142,25 +142,40 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
                   ],
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
-                // Footer row
-                Row(
+                // Footer row. Wrap (not Row) so the trailing action buttons
+                // flow onto a new line instead of overflowing horizontally
+                // at narrow widths under large text scales (e.g. ar@2x).
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: HoomiSpacing.sm,
+                  runSpacing: HoomiSpacing.xs,
                   children: [
-                    ActionChip(
-                      avatar: const Icon(Icons.inventory_2_outlined, size: 14),
-                      label: Text(
-                        entry.itemName ?? entry.itemId,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w400,
-                          color: colors.inkMuted,
-                        ),
+                    ConstrainedBox(
+                      // minHeight keeps the tap target >= 48dp; maxWidth lets
+                      // the label ellipsize instead of forcing the chip to
+                      // its full intrinsic (unbounded, in a Wrap) width.
+                      constraints: const BoxConstraints(
+                        minHeight: 48,
+                        maxWidth: 180,
                       ),
-                      backgroundColor: colors.accentSoft,
-                      onPressed: () =>
-                          context.push(Routes.itemsDetail_(id: entry.itemId)),
-                      visualDensity: VisualDensity.compact,
+                      child: ActionChip(
+                        avatar: const Icon(Icons.inventory_2_outlined, size: 14),
+                        label: Text(
+                          entry.itemName ?? entry.itemId,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w400,
+                            color: colors.inkMuted,
+                          ),
+                        ),
+                        backgroundColor: colors.accentSoft,
+                        onPressed: () =>
+                            context.push(Routes.itemsDetail_(id: entry.itemId)),
+                      ),
                     ),
-                    const Spacer(),
                     // Mark complete (scheduled only)
                     if (_isScheduled)
                       state.isSubmitting
