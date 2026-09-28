@@ -632,10 +632,19 @@ class _DashboardHero extends StatelessWidget {
                 icon: const Icon(Icons.refresh),
               ),
               const SizedBox(width: HoomiSpacing.sm),
-              FilledButton.icon(
-                onPressed: onAdd,
-                icon: const Icon(Icons.add),
-                label: Text(l10n.addFoodItemTooltip),
+              // Flexible so the button shrinks (label ellipsizes) instead of
+              // forcing the Row wider than available space: at 600w/ar@2x
+              // the localized label alone overflowed the hero row by ~18px.
+              Flexible(
+                child: FilledButton.icon(
+                  onPressed: onAdd,
+                  icon: const Icon(Icons.add),
+                  label: Text(
+                    l10n.addFoodItemTooltip,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ),
             ],
           ],
