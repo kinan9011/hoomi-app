@@ -1,12 +1,19 @@
 // `/wardrobe/import` (Wave 6) — staged import journey: source -> input ->
-// preview (per-field accept/reject) -> apply/discard. Only sources the
-// installed host actually supports are offered (see import.md); spreadsheet
-// has its own chip in a later commit. On apply, the backend only persists
-// `ean`/`sku` to the created/matched item — every other accepted field is
-// carried forward as a `prefill` into the item edit form so the user can
-// review and save what the backend itself drops (see CONTRACT.md's Wave 6
-// blockers).
+// preview (per-field accept/reject) -> apply/discard. Only paste/barcode/url
+// sources the installed host actually supports are offered (see import.md);
+// spreadsheet has no capability flag (the route is always mounted) so its
+// chip always shows, but it skips preview entirely — the backend commits a
+// spreadsheet batch immediately, so that flow goes straight from a column
+// mapping step to a result summary. On paste/barcode/url apply, the backend
+// only persists `ean`/`sku` to the created/matched item — every other
+// accepted field is carried forward as a `prefill` into the item edit form
+// so the user can review and save what the backend itself drops (see
+// CONTRACT.md's Wave 6 blockers).
 
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,6 +25,7 @@ import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_import_controller.dart';
+import '../../data/wardrobe_spreadsheet_mapping.dart';
 
 class WardrobeImportScreen extends ConsumerStatefulWidget {
   const WardrobeImportScreen({super.key});
@@ -118,6 +126,12 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
         return _buildPreview(l10n, state);
       case WardrobeImportStage.done:
         return const Center(child: CircularProgressIndicator());
+      case WardrobeImportStage.spreadsheetMapping:
+        return _buildSpreadsheetMapping(l10n, state);
+      case WardrobeImportStage.spreadsheetUploading:
+        return const Center(child: CircularProgressIndicator());
+      case WardrobeImportStage.spreadsheetResult:
+        return _buildSpreadsheetResult(l10n, state);
     }
   }
 
@@ -146,6 +160,12 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
           label: Text(l10n.wardrobeImportSourceUrl),
           onPressed: () => _selectSource(WardrobeImportSource.url),
         ),
+      // No capability flag — the route is always mounted (import.md).
+      ActionChip(
+        avatar: const Icon(Icons.table_chart_outlined),
+        label: Text(l10n.wardrobeImportSourceSpreadsheet),
+        onPressed: _pickSpreadsheet,
+      ),
     ];
 
     if (chips.isEmpty) {
@@ -214,7 +234,10 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
           ),
         );
         onStage = () => notifier.stageBarcode(_barcodeCtrl.text.trim());
+      case WardrobeImportSource.spreadsheet:
       case null:
+        // Spreadsheet never reaches this stage — picking a file jumps
+        // straight to spreadsheetMapping (see _pickSpreadsheet).
         field = const SizedBox.shrink();
         onStage = () {};
     }
@@ -250,9 +273,172 @@ class _WardrobeImportScreenState extends ConsumerState<WardrobeImportScreen> {
         return _urlCtrl.text.trim().isNotEmpty;
       case WardrobeImportSource.barcode:
         return _barcodeCtrl.text.trim().isNotEmpty;
+      case WardrobeImportSource.spreadsheet:
       case null:
         return false;
     }
+  }
+
+  static const int _maxSpreadsheetBytes = 10 * 1024 * 1024; // 10 MiB
+
+  Future<void> _pickSpreadsheet() async {
+    final l10n = AppLocalizations.of(context)!;
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: const ['csv', 'tsv', 'txt'],
+    );
+    if (result == null || result.files.isEmpty) return;
+    final picked = result.files.single;
+    if (picked.path == null) return;
+
+    if (picked.size > _maxSpreadsheetBytes) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.wardrobeImportSpreadsheetTooLarge)),
+      );
+      return;
+    }
+
+    final bytes = await File(picked.path!).readAsBytes();
+    final firstLine = utf8
+        .decode(bytes, allowMalformed: true)
+        .split(RegExp(r'\r\n|\r|\n'))
+        .first;
+    final delimiter = firstLine.contains('\t') ? '\t' : ',';
+    final columns = firstLine
+        .split(delimiter)
+        .map((c) => c.trim())
+        .where((c) => c.isNotEmpty)
+        .toList(growable: false);
+    if (columns.isEmpty) return;
+
+    ref
+        .read(wardrobeImportControllerProvider.notifier)
+        .pickSpreadsheet(
+          bytes: bytes,
+          filename: picked.name,
+          columns: columns,
+          hasHeader: true,
+        );
+  }
+
+  Widget _buildSpreadsheetMapping(
+    AppLocalizations l10n,
+    WardrobeImportState state,
+  ) {
+    final notifier = ref.read(wardrobeImportControllerProvider.notifier);
+    final uploading = state.stage == WardrobeImportStage.spreadsheetUploading;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextButton.icon(
+          onPressed: notifier.resetSpreadsheet,
+          icon: const Icon(Icons.arrow_back),
+          label: Text(l10n.wardrobeImportChangeSource),
+        ),
+        SwitchListTile(
+          value: state.spreadsheetHasHeader,
+          onChanged: (value) => notifier.setSpreadsheetHasHeader(value),
+          title: Text(l10n.wardrobeImportSpreadsheetHasHeader),
+        ),
+        if (state.error != null) ...[
+          _Notice(_errorMessage(state.error, l10n)),
+          const SizedBox(height: HoomiSpacing.sm),
+        ],
+        Expanded(
+          child: ListView.builder(
+            itemCount: state.spreadsheetColumns.length,
+            itemBuilder: (context, index) {
+              final column = state.spreadsheetColumns[index];
+              final mapped = state.spreadsheetMapping[column] ?? '';
+              return ListTile(
+                title: Text(column),
+                trailing: DropdownButton<String>(
+                  value: mapped,
+                  items: [
+                    DropdownMenuItem(
+                      value: '',
+                      child: Text(l10n.wardrobeImportSpreadsheetSkipColumn),
+                    ),
+                    for (final key in wardrobeImportFieldKeys)
+                      DropdownMenuItem(value: key, child: Text(key)),
+                  ],
+                  onChanged: (value) =>
+                      notifier.setSpreadsheetColumnMapping(column, value ?? ''),
+                ),
+              );
+            },
+          ),
+        ),
+        FilledButton(
+          onPressed: uploading ? null : notifier.uploadSpreadsheet,
+          child: uploading
+              ? const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(
+                  l10n.wardrobeImportSpreadsheetUploadAction(
+                    state.spreadsheetColumns.length,
+                  ),
+                ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSpreadsheetResult(
+    AppLocalizations l10n,
+    WardrobeImportState state,
+  ) {
+    final notifier = ref.read(wardrobeImportControllerProvider.notifier);
+    final result = state.spreadsheetResult;
+    if (result == null) return const SizedBox.shrink();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.wardrobeImportSpreadsheetResultCount(result.items.length),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        if (result.errors.isNotEmpty) ...[
+          const SizedBox(height: HoomiSpacing.sm),
+          _Notice(
+            l10n.wardrobeImportSpreadsheetResultErrors(result.errors.length),
+          ),
+        ],
+        const SizedBox(height: HoomiSpacing.md),
+        Expanded(
+          child: ListView(
+            children: [
+              for (final item in result.items)
+                ListTile(
+                  leading: const Icon(Icons.check_circle_outline),
+                  title: Text(item.name),
+                ),
+              for (final rowError in result.errors)
+                ListTile(
+                  leading: const Icon(Icons.error_outline),
+                  title: Text(
+                    l10n.wardrobeImportSpreadsheetRowError(
+                      rowError.row,
+                      rowError.column,
+                    ),
+                  ),
+                  subtitle: Text(rowError.reason),
+                ),
+            ],
+          ),
+        ),
+        FilledButton(
+          onPressed: notifier.resetSpreadsheet,
+          child: Text(l10n.wardrobeImportSpreadsheetDoneAction),
+        ),
+      ],
+    );
   }
 
   Future<void> _scanBarcode() async {

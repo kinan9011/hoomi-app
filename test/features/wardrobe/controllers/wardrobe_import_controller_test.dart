@@ -180,6 +180,100 @@ void main() {
     },
   );
 
+  group('spreadsheet', () {
+    test('pickSpreadsheet auto-maps recognizable headers', () {
+      controller.pickSpreadsheet(
+        bytes: [1, 2, 3],
+        filename: 'closet.csv',
+        columns: const ['Name', 'Unknown Column', 'Price'],
+        hasHeader: true,
+      );
+
+      expect(controller.state.stage, WardrobeImportStage.spreadsheetMapping);
+      expect(controller.state.spreadsheetMapping, {
+        'Name': 'name',
+        'Unknown Column': '',
+        'Price': 'price',
+      });
+    });
+
+    test('setSpreadsheetColumnMapping overrides one column', () {
+      controller.pickSpreadsheet(
+        bytes: [1],
+        filename: 'closet.csv',
+        columns: const ['Name'],
+        hasHeader: true,
+      );
+
+      controller.setSpreadsheetColumnMapping('Name', 'brand');
+
+      expect(controller.state.spreadsheetMapping, {'Name': 'brand'});
+    });
+
+    test(
+      'uploadSpreadsheet drops skipped ("") columns before sending',
+      () async {
+        controller.pickSpreadsheet(
+          bytes: [1],
+          filename: 'closet.csv',
+          columns: const ['Name', 'Junk'],
+          hasHeader: true,
+        );
+        controller.setSpreadsheetColumnMapping('Junk', '');
+
+        when(
+          () => repository.importSpreadsheet(
+            any(),
+            'closet.csv',
+            mapping: {'Name': 'name'},
+            hasHeader: true,
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => const WardrobeSpreadsheetResult(
+            importSourceId: 'src-9',
+            items: [
+              WardrobeSpreadsheetImportedItem(
+                profileId: 'p1',
+                itemId: 'i1',
+                name: 'Jacket',
+              ),
+            ],
+          ),
+        );
+
+        await controller.uploadSpreadsheet();
+
+        expect(controller.state.stage, WardrobeImportStage.spreadsheetResult);
+        expect(controller.state.spreadsheetResult?.items.single.name, 'Jacket');
+      },
+    );
+
+    test(
+      'resetSpreadsheet keeps capabilities and clears spreadsheet state',
+      () async {
+        when(
+          () => repository.capabilities(cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer(
+          (_) async => const WardrobeImportCapabilities(paste: true),
+        );
+        await controller.loadCapabilities();
+        controller.pickSpreadsheet(
+          bytes: [1],
+          filename: 'closet.csv',
+          columns: const ['Name'],
+          hasHeader: true,
+        );
+
+        controller.resetSpreadsheet();
+
+        expect(controller.state.stage, WardrobeImportStage.pickSource);
+        expect(controller.state.capabilities?.paste, isTrue);
+        expect(controller.state.spreadsheetColumns, isEmpty);
+      },
+    );
+  });
+
   test('discardIfStaged is a no-op once applied (done stage)', () async {
     when(
       () =>

@@ -10,12 +10,23 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../data/wardrobe_spreadsheet_mapping.dart';
 import '../data/wardrobe_transfer_repository.dart';
 import '../models/wardrobe_transfer_models.dart';
 
-enum WardrobeImportSource { paste, barcode, url }
+enum WardrobeImportSource { paste, barcode, url, spreadsheet }
 
-enum WardrobeImportStage { pickSource, input, staging, preview, applying, done }
+enum WardrobeImportStage {
+  pickSource,
+  input,
+  staging,
+  preview,
+  applying,
+  done,
+  spreadsheetMapping,
+  spreadsheetUploading,
+  spreadsheetResult,
+}
 
 class WardrobeImportState {
   const WardrobeImportState({
@@ -27,6 +38,12 @@ class WardrobeImportState {
     this.error,
     this.createdItemId,
     this.prefill = const {},
+    this.spreadsheetBytes,
+    this.spreadsheetFilename,
+    this.spreadsheetColumns = const [],
+    this.spreadsheetHasHeader = true,
+    this.spreadsheetMapping = const {},
+    this.spreadsheetResult,
   });
 
   const WardrobeImportState.initial()
@@ -37,7 +54,13 @@ class WardrobeImportState {
       accepted = const {},
       error = null,
       createdItemId = null,
-      prefill = const {};
+      prefill = const {},
+      spreadsheetBytes = null,
+      spreadsheetFilename = null,
+      spreadsheetColumns = const [],
+      spreadsheetHasHeader = true,
+      spreadsheetMapping = const {},
+      spreadsheetResult = null;
 
   final WardrobeImportCapabilities? capabilities;
   final WardrobeImportStage stage;
@@ -51,6 +74,15 @@ class WardrobeImportState {
   final String? createdItemId;
   final Map<String, String> prefill;
 
+  final List<int>? spreadsheetBytes;
+  final String? spreadsheetFilename;
+  final List<String> spreadsheetColumns;
+  final bool spreadsheetHasHeader;
+
+  /// column -> field_key ('' means "skip this column").
+  final Map<String, String> spreadsheetMapping;
+  final WardrobeSpreadsheetResult? spreadsheetResult;
+
   WardrobeImportState copyWith({
     WardrobeImportCapabilities? capabilities,
     WardrobeImportStage? stage,
@@ -61,6 +93,12 @@ class WardrobeImportState {
     bool clearError = false,
     String? createdItemId,
     Map<String, String>? prefill,
+    List<int>? spreadsheetBytes,
+    String? spreadsheetFilename,
+    List<String>? spreadsheetColumns,
+    bool? spreadsheetHasHeader,
+    Map<String, String>? spreadsheetMapping,
+    WardrobeSpreadsheetResult? spreadsheetResult,
   }) {
     return WardrobeImportState(
       capabilities: capabilities ?? this.capabilities,
@@ -71,6 +109,12 @@ class WardrobeImportState {
       error: clearError ? null : (error ?? this.error),
       createdItemId: createdItemId ?? this.createdItemId,
       prefill: prefill ?? this.prefill,
+      spreadsheetBytes: spreadsheetBytes ?? this.spreadsheetBytes,
+      spreadsheetFilename: spreadsheetFilename ?? this.spreadsheetFilename,
+      spreadsheetColumns: spreadsheetColumns ?? this.spreadsheetColumns,
+      spreadsheetHasHeader: spreadsheetHasHeader ?? this.spreadsheetHasHeader,
+      spreadsheetMapping: spreadsheetMapping ?? this.spreadsheetMapping,
+      spreadsheetResult: spreadsheetResult ?? this.spreadsheetResult,
     );
   }
 }
@@ -224,6 +268,86 @@ class WardrobeImportController extends StateNotifier<WardrobeImportState> {
   Future<void> discard() async {
     await discardIfStaged();
     if (!mounted) return;
+    state = WardrobeImportState.initial().copyWith(
+      capabilities: state.capabilities,
+    );
+  }
+
+  // ─── Spreadsheet ────────────────────────────────────────────────────────
+  // No preview step here — the backend commits a spreadsheet batch
+  // immediately (see import.md) — so this goes source -> mapping -> upload
+  // -> result, never through the paste/barcode/url preview stage.
+
+  void pickSpreadsheet({
+    required List<int> bytes,
+    required String filename,
+    required List<String> columns,
+    required bool hasHeader,
+  }) {
+    state = state.copyWith(
+      stage: WardrobeImportStage.spreadsheetMapping,
+      spreadsheetBytes: bytes,
+      spreadsheetFilename: filename,
+      spreadsheetColumns: columns,
+      spreadsheetHasHeader: hasHeader,
+      spreadsheetMapping: {
+        for (final column in columns) column: autoMapImportColumn(column),
+      },
+      clearError: true,
+    );
+  }
+
+  void setSpreadsheetColumnMapping(String column, String fieldKey) {
+    final next = Map<String, String>.from(state.spreadsheetMapping);
+    next[column] = fieldKey;
+    state = state.copyWith(spreadsheetMapping: next);
+  }
+
+  void setSpreadsheetHasHeader(bool hasHeader) {
+    state = state.copyWith(spreadsheetHasHeader: hasHeader);
+  }
+
+  Future<void> uploadSpreadsheet() async {
+    final bytes = state.spreadsheetBytes;
+    final filename = state.spreadsheetFilename;
+    if (bytes == null || filename == null) return;
+
+    state = state.copyWith(
+      stage: WardrobeImportStage.spreadsheetUploading,
+      clearError: true,
+    );
+    try {
+      final mapping = {
+        for (final entry in state.spreadsheetMapping.entries)
+          if (entry.value.isNotEmpty) entry.key: entry.value,
+      };
+      final result = await _repository.importSpreadsheet(
+        bytes,
+        filename,
+        mapping: mapping,
+        hasHeader: state.spreadsheetHasHeader,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      state = state.copyWith(
+        stage: WardrobeImportStage.spreadsheetResult,
+        spreadsheetResult: result,
+        clearError: true,
+      );
+    } on Object catch (error, stackTrace) {
+      if (!mounted) return;
+      printError(error, stackTrace, '[WardrobeImportController] spreadsheet');
+      state = state.copyWith(
+        stage: WardrobeImportStage.spreadsheetMapping,
+        error: error,
+      );
+    }
+  }
+
+  /// Back to the source picker after viewing a spreadsheet result — a
+  /// spreadsheet batch is already committed server-side, so there is
+  /// nothing to reject here (unlike paste/barcode/url discard).
+  void resetSpreadsheet() {
     state = WardrobeImportState.initial().copyWith(
       capabilities: state.capabilities,
     );

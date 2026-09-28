@@ -32488,6 +32488,60 @@ abstract class AppLocalizations {
   /// **'That link isn\'t allowed.'**
   String get wardrobeImportUrlOutcomeRejectedTarget;
 
+  /// No description provided for @wardrobeImportSourceSpreadsheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Spreadsheet'**
+  String get wardrobeImportSourceSpreadsheet;
+
+  /// No description provided for @wardrobeImportSpreadsheetTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is too large (10 MB max).'**
+  String get wardrobeImportSpreadsheetTooLarge;
+
+  /// No description provided for @wardrobeImportSpreadsheetHasHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'First row is a header'**
+  String get wardrobeImportSpreadsheetHasHeader;
+
+  /// No description provided for @wardrobeImportSpreadsheetSkipColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this column'**
+  String get wardrobeImportSpreadsheetSkipColumn;
+
+  /// No description provided for @wardrobeImportSpreadsheetUploadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Import 1 column} other {Import {count} columns}}'**
+  String wardrobeImportSpreadsheetUploadAction(int count);
+
+  /// No description provided for @wardrobeImportSpreadsheetDoneAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get wardrobeImportSpreadsheetDoneAction;
+
+  /// No description provided for @wardrobeImportSpreadsheetResultCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item imported} other {{count} items imported}}'**
+  String wardrobeImportSpreadsheetResultCount(int count);
+
+  /// No description provided for @wardrobeImportSpreadsheetResultErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 row had a problem} other {{count} rows had a problem}}'**
+  String wardrobeImportSpreadsheetResultErrors(int count);
+
+  /// No description provided for @wardrobeImportSpreadsheetRowError.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, column {column}'**
+  String wardrobeImportSpreadsheetRowError(int row, String column);
+
   /// No description provided for @wardrobeStatsRebuildAction.
   ///
   /// In en, this message translates to:

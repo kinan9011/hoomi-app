@@ -18156,6 +18156,60 @@ class AppLocalizationsAr extends AppLocalizations {
       'هذا الرابط غير مسموح به.';
 
   @override
+  String get wardrobeImportSourceSpreadsheet => 'جدول بيانات';
+
+  @override
+  String get wardrobeImportSpreadsheetTooLarge =>
+      'هذا الملف كبير جدًا (10 ميغابايت كحد أقصى).';
+
+  @override
+  String get wardrobeImportSpreadsheetHasHeader => 'الصف الأول هو رأس الجدول';
+
+  @override
+  String get wardrobeImportSpreadsheetSkipColumn => 'تخطي هذا العمود';
+
+  @override
+  String wardrobeImportSpreadsheetUploadAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'استيراد $count أعمدة',
+      one: 'استيراد عمود واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeImportSpreadsheetDoneAction => 'تم';
+
+  @override
+  String wardrobeImportSpreadsheetResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم استيراد $count قطعة',
+      one: 'تم استيراد قطعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetResultErrors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'كان لدى $count صفوف مشكلة',
+      one: 'كان لدى صف واحد مشكلة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetRowError(int row, String column) {
+    return 'الصف $row، العمود $column';
+  }
+
+  @override
   String get wardrobeStatsRebuildAction => 'إعادة بناء الإحصاءات';
 
   @override

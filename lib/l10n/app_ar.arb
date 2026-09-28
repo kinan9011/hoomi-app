@@ -7352,6 +7352,36 @@
   "wardrobeImportUrlOutcomeNotHtml": "هذا الرابط لا يشير إلى صفحة ويب.",
   "wardrobeImportUrlOutcomeTooLarge": "هذه الصفحة كبيرة جدًا ليتم قراءتها.",
   "wardrobeImportUrlOutcomeRejectedTarget": "هذا الرابط غير مسموح به.",
+  "wardrobeImportSourceSpreadsheet": "جدول بيانات",
+  "wardrobeImportSpreadsheetTooLarge": "هذا الملف كبير جدًا (10 ميغابايت كحد أقصى).",
+  "wardrobeImportSpreadsheetHasHeader": "الصف الأول هو رأس الجدول",
+  "wardrobeImportSpreadsheetSkipColumn": "تخطي هذا العمود",
+  "wardrobeImportSpreadsheetUploadAction": "{count, plural, =1 {استيراد عمود واحد} other {استيراد {count} أعمدة}}",
+  "@wardrobeImportSpreadsheetUploadAction": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetDoneAction": "تم",
+  "wardrobeImportSpreadsheetResultCount": "{count, plural, =1 {تم استيراد قطعة واحدة} other {تم استيراد {count} قطعة}}",
+  "@wardrobeImportSpreadsheetResultCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetResultErrors": "{count, plural, =1 {كان لدى صف واحد مشكلة} other {كان لدى {count} صفوف مشكلة}}",
+  "@wardrobeImportSpreadsheetResultErrors": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetRowError": "الصف {row}، العمود {column}",
+  "@wardrobeImportSpreadsheetRowError": {
+    "placeholders": {
+      "row": { "type": "int" },
+      "column": { "type": "String" }
+    }
+  },
   "wardrobeStatsRebuildAction": "إعادة بناء الإحصاءات",
   "wardrobeStatsRebuildConfirmTitle": "إعادة بناء إحصاءات الارتداء؟",
   "wardrobeStatsRebuildConfirmBody": "يعيد حساب عدد مرات الارتداء والتكلفة لكل ارتداء لكل قطعة من سجل الارتداء. قد يستغرق ذلك وقتًا لخزانة كبيرة.",

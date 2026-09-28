@@ -12360,6 +12360,36 @@
   "wardrobeImportUrlOutcomeNotHtml": "That link doesn't point to a web page.",
   "wardrobeImportUrlOutcomeTooLarge": "That page is too large to read.",
   "wardrobeImportUrlOutcomeRejectedTarget": "That link isn't allowed.",
+  "wardrobeImportSourceSpreadsheet": "Spreadsheet",
+  "wardrobeImportSpreadsheetTooLarge": "That file is too large (10 MB max).",
+  "wardrobeImportSpreadsheetHasHeader": "First row is a header",
+  "wardrobeImportSpreadsheetSkipColumn": "Skip this column",
+  "wardrobeImportSpreadsheetUploadAction": "{count, plural, =1 {Import 1 column} other {Import {count} columns}}",
+  "@wardrobeImportSpreadsheetUploadAction": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetDoneAction": "Done",
+  "wardrobeImportSpreadsheetResultCount": "{count, plural, =1 {1 item imported} other {{count} items imported}}",
+  "@wardrobeImportSpreadsheetResultCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetResultErrors": "{count, plural, =1 {1 row had a problem} other {{count} rows had a problem}}",
+  "@wardrobeImportSpreadsheetResultErrors": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetRowError": "Row {row}, column {column}",
+  "@wardrobeImportSpreadsheetRowError": {
+    "placeholders": {
+      "row": { "type": "int" },
+      "column": { "type": "String" }
+    }
+  },
   "wardrobeStatsRebuildAction": "Rebuild stats",
   "wardrobeStatsRebuildConfirmTitle": "Rebuild wear stats?",
   "wardrobeStatsRebuildConfirmBody": "Recomputes times-worn and cost-per-wear for every item from the wear log. This can take a moment for a large wardrobe.",

@@ -18091,6 +18091,60 @@ class AppLocalizationsEn extends AppLocalizations {
       'That link isn\'t allowed.';
 
   @override
+  String get wardrobeImportSourceSpreadsheet => 'Spreadsheet';
+
+  @override
+  String get wardrobeImportSpreadsheetTooLarge =>
+      'That file is too large (10 MB max).';
+
+  @override
+  String get wardrobeImportSpreadsheetHasHeader => 'First row is a header';
+
+  @override
+  String get wardrobeImportSpreadsheetSkipColumn => 'Skip this column';
+
+  @override
+  String wardrobeImportSpreadsheetUploadAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count columns',
+      one: 'Import 1 column',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeImportSpreadsheetDoneAction => 'Done';
+
+  @override
+  String wardrobeImportSpreadsheetResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items imported',
+      one: '1 item imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetResultErrors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows had a problem',
+      one: '1 row had a problem',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetRowError(int row, String column) {
+    return 'Row $row, column $column';
+  }
+
+  @override
   String get wardrobeStatsRebuildAction => 'Rebuild stats';
 
   @override

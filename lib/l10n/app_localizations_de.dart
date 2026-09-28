@@ -18298,6 +18298,61 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Link ist nicht zulässig.';
 
   @override
+  String get wardrobeImportSourceSpreadsheet => 'Tabelle';
+
+  @override
+  String get wardrobeImportSpreadsheetTooLarge =>
+      'Diese Datei ist zu groß (max. 10 MB).';
+
+  @override
+  String get wardrobeImportSpreadsheetHasHeader =>
+      'Erste Zeile ist eine Kopfzeile';
+
+  @override
+  String get wardrobeImportSpreadsheetSkipColumn => 'Diese Spalte überspringen';
+
+  @override
+  String wardrobeImportSpreadsheetUploadAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Spalten importieren',
+      one: '1 Spalte importieren',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeImportSpreadsheetDoneAction => 'Fertig';
+
+  @override
+  String wardrobeImportSpreadsheetResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel importiert',
+      one: '1 Artikel importiert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetResultErrors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen hatten ein Problem',
+      one: '1 Zeile hatte ein Problem',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetRowError(int row, String column) {
+    return 'Zeile $row, Spalte $column';
+  }
+
+  @override
   String get wardrobeStatsRebuildAction => 'Statistiken neu berechnen';
 
   @override

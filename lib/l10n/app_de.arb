@@ -4736,6 +4736,36 @@
   "wardrobeImportUrlOutcomeNotHtml": "Dieser Link führt nicht zu einer Webseite.",
   "wardrobeImportUrlOutcomeTooLarge": "Diese Seite ist zu groß, um sie zu lesen.",
   "wardrobeImportUrlOutcomeRejectedTarget": "Dieser Link ist nicht zulässig.",
+  "wardrobeImportSourceSpreadsheet": "Tabelle",
+  "wardrobeImportSpreadsheetTooLarge": "Diese Datei ist zu groß (max. 10 MB).",
+  "wardrobeImportSpreadsheetHasHeader": "Erste Zeile ist eine Kopfzeile",
+  "wardrobeImportSpreadsheetSkipColumn": "Diese Spalte überspringen",
+  "wardrobeImportSpreadsheetUploadAction": "{count, plural, =1 {1 Spalte importieren} other {{count} Spalten importieren}}",
+  "@wardrobeImportSpreadsheetUploadAction": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetDoneAction": "Fertig",
+  "wardrobeImportSpreadsheetResultCount": "{count, plural, =1 {1 Artikel importiert} other {{count} Artikel importiert}}",
+  "@wardrobeImportSpreadsheetResultCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetResultErrors": "{count, plural, =1 {1 Zeile hatte ein Problem} other {{count} Zeilen hatten ein Problem}}",
+  "@wardrobeImportSpreadsheetResultErrors": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetRowError": "Zeile {row}, Spalte {column}",
+  "@wardrobeImportSpreadsheetRowError": {
+    "placeholders": {
+      "row": { "type": "int" },
+      "column": { "type": "String" }
+    }
+  },
   "wardrobeStatsRebuildAction": "Statistiken neu berechnen",
   "wardrobeStatsRebuildConfirmTitle": "Trage-Statistiken neu berechnen?",
   "wardrobeStatsRebuildConfirmBody": "Berechnet Trage-Häufigkeit und Kosten pro Tragen für jeden Artikel aus dem Trage-Protokoll neu. Das kann bei einer großen Garderobe etwas dauern.",
