@@ -387,12 +387,11 @@ class _ItemPickerDialogState extends ConsumerState<_ItemPickerDialog> {
             const SizedBox(height: HoomiSpacing.xs),
             Expanded(
               child: _loading
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const LoadingView()
                   : _filtered.isEmpty
-                  ? Center(
-                      child: Text(
-                        AppLocalizations.of(context)!.maintenanceNoItemsFound,
-                      ),
+                  ? EmptyStateView(
+                      icon: Icons.search_off,
+                      title: AppLocalizations.of(context)!.maintenanceNoItemsFound,
                     )
                   : ListView.builder(
                       itemCount: _filtered.length,
