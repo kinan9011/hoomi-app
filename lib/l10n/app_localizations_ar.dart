@@ -18216,6 +18216,64 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeExportCsvError => 'تعذّر التصدير. حاول مرة أخرى.';
 
   @override
+  String get wardrobeShareAction => 'مشاركة';
+
+  @override
+  String get wardrobeSharesTitle => 'الروابط المشتركة';
+
+  @override
+  String get wardrobeSharesEmpty => 'لا توجد روابط مشتركة بعد.';
+
+  @override
+  String get wardrobeSharesLoadError => 'تعذّر تحميل الروابط المشتركة.';
+
+  @override
+  String wardrobeShareCreateTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مشاركة $count قطعة',
+      one: 'مشاركة قطعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeShareRecipientLabel => 'لمن هذا؟';
+
+  @override
+  String get wardrobeShareNoExpiry => 'بلا انتهاء صلاحية';
+
+  @override
+  String get wardrobeShareShowDateAdded => 'إظهار تاريخ الإضافة';
+
+  @override
+  String get wardrobeShareCreateAction => 'إنشاء رابط';
+
+  @override
+  String get wardrobeShareCreateError => 'تعذّر إنشاء الرابط. حاول مرة أخرى.';
+
+  @override
+  String get wardrobeShareStatusActive => 'نشط';
+
+  @override
+  String get wardrobeShareStatusExpired => 'منتهي الصلاحية';
+
+  @override
+  String get wardrobeShareStatusRevoked => 'مُلغى';
+
+  @override
+  String get wardrobeShareRevokeAction => 'إلغاء';
+
+  @override
+  String get wardrobeShareRevokeConfirmTitle => 'إلغاء هذا الرابط؟';
+
+  @override
+  String wardrobeShareRevokeConfirmBody(String label) {
+    return 'لن يتمكن \"$label\" بعد ذلك من عرض هذه القطع.';
+  }
+
+  @override
   String get wardrobeStatsRebuildAction => 'إعادة بناء الإحصاءات';
 
   @override

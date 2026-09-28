@@ -18151,6 +18151,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wardrobeExportCsvError => 'Couldn\'t export. Try again.';
 
   @override
+  String get wardrobeShareAction => 'Share';
+
+  @override
+  String get wardrobeSharesTitle => 'Shared links';
+
+  @override
+  String get wardrobeSharesEmpty => 'No shared links yet.';
+
+  @override
+  String get wardrobeSharesLoadError => 'Couldn\'t load shared links.';
+
+  @override
+  String wardrobeShareCreateTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Share $count items',
+      one: 'Share 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeShareRecipientLabel => 'Who is this for?';
+
+  @override
+  String get wardrobeShareNoExpiry => 'No expiry';
+
+  @override
+  String get wardrobeShareShowDateAdded => 'Show date added';
+
+  @override
+  String get wardrobeShareCreateAction => 'Create link';
+
+  @override
+  String get wardrobeShareCreateError =>
+      'Couldn\'t create the link. Try again.';
+
+  @override
+  String get wardrobeShareStatusActive => 'Active';
+
+  @override
+  String get wardrobeShareStatusExpired => 'Expired';
+
+  @override
+  String get wardrobeShareStatusRevoked => 'Revoked';
+
+  @override
+  String get wardrobeShareRevokeAction => 'Revoke';
+
+  @override
+  String get wardrobeShareRevokeConfirmTitle => 'Revoke this link?';
+
+  @override
+  String wardrobeShareRevokeConfirmBody(String label) {
+    return '\"$label\" will no longer be able to view these items.';
+  }
+
+  @override
   String get wardrobeStatsRebuildAction => 'Rebuild stats';
 
   @override

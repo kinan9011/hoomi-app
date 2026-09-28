@@ -32554,6 +32554,102 @@ abstract class AppLocalizations {
   /// **'Couldn\'t export. Try again.'**
   String get wardrobeExportCsvError;
 
+  /// No description provided for @wardrobeShareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get wardrobeShareAction;
+
+  /// No description provided for @wardrobeSharesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared links'**
+  String get wardrobeSharesTitle;
+
+  /// No description provided for @wardrobeSharesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No shared links yet.'**
+  String get wardrobeSharesEmpty;
+
+  /// No description provided for @wardrobeSharesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load shared links.'**
+  String get wardrobeSharesLoadError;
+
+  /// No description provided for @wardrobeShareCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Share 1 item} other {Share {count} items}}'**
+  String wardrobeShareCreateTitle(int count);
+
+  /// No description provided for @wardrobeShareRecipientLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is this for?'**
+  String get wardrobeShareRecipientLabel;
+
+  /// No description provided for @wardrobeShareNoExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'No expiry'**
+  String get wardrobeShareNoExpiry;
+
+  /// No description provided for @wardrobeShareShowDateAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Show date added'**
+  String get wardrobeShareShowDateAdded;
+
+  /// No description provided for @wardrobeShareCreateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create link'**
+  String get wardrobeShareCreateAction;
+
+  /// No description provided for @wardrobeShareCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the link. Try again.'**
+  String get wardrobeShareCreateError;
+
+  /// No description provided for @wardrobeShareStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get wardrobeShareStatusActive;
+
+  /// No description provided for @wardrobeShareStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get wardrobeShareStatusExpired;
+
+  /// No description provided for @wardrobeShareStatusRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked'**
+  String get wardrobeShareStatusRevoked;
+
+  /// No description provided for @wardrobeShareRevokeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get wardrobeShareRevokeAction;
+
+  /// No description provided for @wardrobeShareRevokeConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke this link?'**
+  String get wardrobeShareRevokeConfirmTitle;
+
+  /// No description provided for @wardrobeShareRevokeConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{label}\" will no longer be able to view these items.'**
+  String wardrobeShareRevokeConfirmBody(String label);
+
   /// No description provided for @wardrobeStatsRebuildAction.
   ///
   /// In en, this message translates to:

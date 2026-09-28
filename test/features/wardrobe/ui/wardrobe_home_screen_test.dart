@@ -522,6 +522,39 @@ void main() {
     expect(find.byType(FloatingActionButton), findsNothing);
   });
 
+  testWidgets('selection mode has no Share icon without canManageSharing '
+      '(the default fixture)', (tester) async {
+    await pumpHome(tester, itemsState: loadedItemsState());
+
+    await tester.longPress(find.text('Navy blazer'));
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.ios_share_outlined), findsNothing);
+  });
+
+  testWidgets(
+    'selection mode shows the Share icon when canManageSharing is true',
+    (tester) async {
+      await pumpHome(
+        tester,
+        itemsState: loadedItemsState(),
+        capabilities: const WardrobeCapabilities(
+          canRead: true,
+          canManageItems: true,
+          canManageLifecycle: true,
+          canManagePlanning: true,
+          canManageSharing: true,
+          canManageAI: false,
+        ),
+      );
+
+      await tester.longPress(find.text('Navy blazer'));
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.ios_share_outlined), findsOneWidget);
+    },
+  );
+
   testWidgets('a member has no long-press affordance into selection mode', (
     tester,
   ) async {
@@ -670,5 +703,10 @@ void main() {
 
     expect(find.text('Import'), findsNothing);
     expect(find.text('Export CSV'), findsNothing);
+    expect(
+      find.text('Shared links'),
+      findsOneWidget,
+      reason: 'list is readable by any member',
+    );
   });
 }

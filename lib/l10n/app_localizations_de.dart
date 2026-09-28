@@ -18360,6 +18360,66 @@ class AppLocalizationsDe extends AppLocalizations {
       'Export fehlgeschlagen. Bitte erneut versuchen.';
 
   @override
+  String get wardrobeShareAction => 'Teilen';
+
+  @override
+  String get wardrobeSharesTitle => 'Geteilte Links';
+
+  @override
+  String get wardrobeSharesEmpty => 'Noch keine geteilten Links.';
+
+  @override
+  String get wardrobeSharesLoadError =>
+      'Geteilte Links konnten nicht geladen werden.';
+
+  @override
+  String wardrobeShareCreateTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel teilen',
+      one: '1 Artikel teilen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeShareRecipientLabel => 'Für wen ist das?';
+
+  @override
+  String get wardrobeShareNoExpiry => 'Kein Ablaufdatum';
+
+  @override
+  String get wardrobeShareShowDateAdded => 'Hinzufügedatum anzeigen';
+
+  @override
+  String get wardrobeShareCreateAction => 'Link erstellen';
+
+  @override
+  String get wardrobeShareCreateError =>
+      'Der Link konnte nicht erstellt werden. Bitte erneut versuchen.';
+
+  @override
+  String get wardrobeShareStatusActive => 'Aktiv';
+
+  @override
+  String get wardrobeShareStatusExpired => 'Abgelaufen';
+
+  @override
+  String get wardrobeShareStatusRevoked => 'Widerrufen';
+
+  @override
+  String get wardrobeShareRevokeAction => 'Widerrufen';
+
+  @override
+  String get wardrobeShareRevokeConfirmTitle => 'Diesen Link widerrufen?';
+
+  @override
+  String wardrobeShareRevokeConfirmBody(String label) {
+    return '„$label“ kann diese Artikel dann nicht mehr ansehen.';
+  }
+
+  @override
   String get wardrobeStatsRebuildAction => 'Statistiken neu berechnen';
 
   @override

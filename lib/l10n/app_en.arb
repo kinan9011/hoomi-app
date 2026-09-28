@@ -12392,6 +12392,32 @@
   },
   "wardrobeExportCsvAction": "Export CSV",
   "wardrobeExportCsvError": "Couldn't export. Try again.",
+  "wardrobeShareAction": "Share",
+  "wardrobeSharesTitle": "Shared links",
+  "wardrobeSharesEmpty": "No shared links yet.",
+  "wardrobeSharesLoadError": "Couldn't load shared links.",
+  "wardrobeShareCreateTitle": "{count, plural, =1 {Share 1 item} other {Share {count} items}}",
+  "@wardrobeShareCreateTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeShareRecipientLabel": "Who is this for?",
+  "wardrobeShareNoExpiry": "No expiry",
+  "wardrobeShareShowDateAdded": "Show date added",
+  "wardrobeShareCreateAction": "Create link",
+  "wardrobeShareCreateError": "Couldn't create the link. Try again.",
+  "wardrobeShareStatusActive": "Active",
+  "wardrobeShareStatusExpired": "Expired",
+  "wardrobeShareStatusRevoked": "Revoked",
+  "wardrobeShareRevokeAction": "Revoke",
+  "wardrobeShareRevokeConfirmTitle": "Revoke this link?",
+  "wardrobeShareRevokeConfirmBody": "\"{label}\" will no longer be able to view these items.",
+  "@wardrobeShareRevokeConfirmBody": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
   "wardrobeStatsRebuildAction": "Rebuild stats",
   "wardrobeStatsRebuildConfirmTitle": "Rebuild wear stats?",
   "wardrobeStatsRebuildConfirmBody": "Recomputes times-worn and cost-per-wear for every item from the wear log. This can take a moment for a large wardrobe.",

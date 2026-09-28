@@ -1582,6 +1582,14 @@ routes:
     show_in_drawer: false
     show_drawer: false
     show_back_button: true
+  - id: wardrobeShares
+    path: /wardrobe/shares
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeSharesScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: true
 
   - id: wardrobeLooks
     path: /wardrobe/looks

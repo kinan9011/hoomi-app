@@ -13,6 +13,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/api/dio_provider.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
@@ -40,6 +41,7 @@ import 'items/widgets/wardrobe_move_location_sheet.dart';
 import 'items/widgets/wardrobe_saved_views_bar.dart';
 import 'items/widgets/wardrobe_saved_views_sheet.dart';
 import 'items/widgets/wardrobe_unknown_locations_sheet.dart';
+import 'sharing/wardrobe_share_create_sheet.dart';
 
 enum _WardrobeViewMode { list, grid }
 
@@ -48,6 +50,7 @@ enum _WardrobeMenuAction {
   careSearch,
   import,
   exportCsv,
+  sharedLinks,
   dedupSettings,
   rebuildStats,
 }
@@ -301,6 +304,19 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
     }
   }
 
+  Future<void> _shareSelected(BuildContext context) async {
+    if (_selectedIds.isEmpty) return;
+    final token = await showWardrobeShareCreateSheet(
+      context,
+      itemIds: _selectedIds.toList(growable: false),
+    );
+    if (!context.mounted || token == null) return;
+    _exitSelection();
+    final baseUrl = ref.read(dioProvider).options.baseUrl;
+    final link = '$baseUrl/wardrobe/share/$token';
+    await Share.share(link);
+  }
+
   void _handleMenuAction(BuildContext context, _WardrobeMenuAction action) {
     switch (action) {
       case _WardrobeMenuAction.savedViews:
@@ -315,6 +331,8 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
         context.push(Routes.wardrobeImport_);
       case _WardrobeMenuAction.exportCsv:
         _exportCsv(context);
+      case _WardrobeMenuAction.sharedLinks:
+        context.push(Routes.wardrobeShares_);
       case _WardrobeMenuAction.dedupSettings:
         showModalBottomSheet<void>(
           context: context,
@@ -368,6 +386,14 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
                       )
                     : null,
                 actions: [
+                  if (capabilities.canManageSharing)
+                    IconButton(
+                      tooltip: l10n.wardrobeShareAction,
+                      icon: const Icon(Icons.ios_share_outlined),
+                      onPressed: _bulkBusy
+                          ? null
+                          : () => _shareSelected(context),
+                    ),
                   IconButton(
                     tooltip: l10n.wardrobeBulkMoveAction,
                     icon: const Icon(Icons.drive_file_move_outline),
@@ -409,6 +435,10 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
                           value: _WardrobeMenuAction.exportCsv,
                           child: Text(l10n.wardrobeExportCsvAction),
                         ),
+                      PopupMenuItem(
+                        value: _WardrobeMenuAction.sharedLinks,
+                        child: Text(l10n.wardrobeSharesTitle),
+                      ),
                       if (capabilities.canManageItems)
                         PopupMenuItem(
                           value: _WardrobeMenuAction.dedupSettings,

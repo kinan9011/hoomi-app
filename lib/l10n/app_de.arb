@@ -4768,6 +4768,32 @@
   },
   "wardrobeExportCsvAction": "CSV exportieren",
   "wardrobeExportCsvError": "Export fehlgeschlagen. Bitte erneut versuchen.",
+  "wardrobeShareAction": "Teilen",
+  "wardrobeSharesTitle": "Geteilte Links",
+  "wardrobeSharesEmpty": "Noch keine geteilten Links.",
+  "wardrobeSharesLoadError": "Geteilte Links konnten nicht geladen werden.",
+  "wardrobeShareCreateTitle": "{count, plural, =1 {1 Artikel teilen} other {{count} Artikel teilen}}",
+  "@wardrobeShareCreateTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeShareRecipientLabel": "Für wen ist das?",
+  "wardrobeShareNoExpiry": "Kein Ablaufdatum",
+  "wardrobeShareShowDateAdded": "Hinzufügedatum anzeigen",
+  "wardrobeShareCreateAction": "Link erstellen",
+  "wardrobeShareCreateError": "Der Link konnte nicht erstellt werden. Bitte erneut versuchen.",
+  "wardrobeShareStatusActive": "Aktiv",
+  "wardrobeShareStatusExpired": "Abgelaufen",
+  "wardrobeShareStatusRevoked": "Widerrufen",
+  "wardrobeShareRevokeAction": "Widerrufen",
+  "wardrobeShareRevokeConfirmTitle": "Diesen Link widerrufen?",
+  "wardrobeShareRevokeConfirmBody": "„{label}“ kann diese Artikel dann nicht mehr ansehen.",
+  "@wardrobeShareRevokeConfirmBody": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
   "wardrobeStatsRebuildAction": "Statistiken neu berechnen",
   "wardrobeStatsRebuildConfirmTitle": "Trage-Statistiken neu berechnen?",
   "wardrobeStatsRebuildConfirmBody": "Berechnet Trage-Häufigkeit und Kosten pro Tragen für jeden Artikel aus dem Trage-Protokoll neu. Das kann bei einer großen Garderobe etwas dauern.",

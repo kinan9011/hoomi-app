@@ -7384,6 +7384,32 @@
   },
   "wardrobeExportCsvAction": "تصدير CSV",
   "wardrobeExportCsvError": "تعذّر التصدير. حاول مرة أخرى.",
+  "wardrobeShareAction": "مشاركة",
+  "wardrobeSharesTitle": "الروابط المشتركة",
+  "wardrobeSharesEmpty": "لا توجد روابط مشتركة بعد.",
+  "wardrobeSharesLoadError": "تعذّر تحميل الروابط المشتركة.",
+  "wardrobeShareCreateTitle": "{count, plural, =1 {مشاركة قطعة واحدة} other {مشاركة {count} قطعة}}",
+  "@wardrobeShareCreateTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeShareRecipientLabel": "لمن هذا؟",
+  "wardrobeShareNoExpiry": "بلا انتهاء صلاحية",
+  "wardrobeShareShowDateAdded": "إظهار تاريخ الإضافة",
+  "wardrobeShareCreateAction": "إنشاء رابط",
+  "wardrobeShareCreateError": "تعذّر إنشاء الرابط. حاول مرة أخرى.",
+  "wardrobeShareStatusActive": "نشط",
+  "wardrobeShareStatusExpired": "منتهي الصلاحية",
+  "wardrobeShareStatusRevoked": "مُلغى",
+  "wardrobeShareRevokeAction": "إلغاء",
+  "wardrobeShareRevokeConfirmTitle": "إلغاء هذا الرابط؟",
+  "wardrobeShareRevokeConfirmBody": "لن يتمكن \"{label}\" بعد ذلك من عرض هذه القطع.",
+  "@wardrobeShareRevokeConfirmBody": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
   "wardrobeStatsRebuildAction": "إعادة بناء الإحصاءات",
   "wardrobeStatsRebuildConfirmTitle": "إعادة بناء إحصاءات الارتداء؟",
   "wardrobeStatsRebuildConfirmBody": "يعيد حساب عدد مرات الارتداء والتكلفة لكل ارتداء لكل قطعة من سجل الارتداء. قد يستغرق ذلك وقتًا لخزانة كبيرة.",
