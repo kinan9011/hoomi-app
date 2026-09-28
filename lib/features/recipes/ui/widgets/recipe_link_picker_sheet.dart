@@ -29,7 +29,10 @@ Future<void> showRecipeLinkPickerSheet({
     ),
     builder: (_) => _RecipeLinkPickerSheet(
       recipeId: recipeId,
-      excludeIds: {recipeId, for (final recipe in detail.relatedRecipes) recipe.id},
+      excludeIds: {
+        recipeId,
+        for (final recipe in detail.relatedRecipes) recipe.id,
+      },
     ),
   );
 }
@@ -74,7 +77,7 @@ class _RecipeLinkPickerSheetState
     final query = value.trim();
     _debounce = Timer(
       const Duration(milliseconds: 300),
-          () => _runSearch(query),
+      () => _runSearch(query),
     );
   }
 
@@ -202,14 +205,14 @@ class _RecipeLinkPickerSheetState
                     suffixIcon: _searchController.text.isEmpty
                         ? null
                         : IconButton(
-                      tooltip: l10n.recipeLinksClearSearch,
-                      onPressed: () {
-                        _searchController.clear();
-                        _runSearch('');
-                        setState(() {});
-                      },
-                      icon: const Icon(Icons.clear_rounded),
-                    ),
+                            tooltip: l10n.recipeLinksClearSearch,
+                            onPressed: () {
+                              _searchController.clear();
+                              _runSearch('');
+                              setState(() {});
+                            },
+                            icon: const Icon(Icons.clear_rounded),
+                          ),
                   ),
                   onChanged: (value) {
                     _onSearchChanged(value);
@@ -291,9 +294,7 @@ class _RecipeLinkPickerSheetState
             side: BorderSide(color: colors.hairlineSoft),
           ),
           title: Text(result.name),
-          trailing: _linking
-              ? null
-              : const Icon(Icons.add_link_rounded),
+          trailing: _linking ? null : const Icon(Icons.add_link_rounded),
           onTap: () => _select(result),
         );
       },

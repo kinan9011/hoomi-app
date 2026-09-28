@@ -91,8 +91,16 @@ class _LoadedAnalyticsController extends AnalyticsController {
           start: DateTime(2026, 1),
           end: DateTime(2026, 9),
           entries: [
-            ValueOverTimeEntry(date: DateTime(2026, 1), value: 5000, name: 'Jan'),
-            ValueOverTimeEntry(date: DateTime(2026, 9), value: 6200, name: 'Sep'),
+            ValueOverTimeEntry(
+              date: DateTime(2026, 1),
+              value: 5000,
+              name: 'Jan',
+            ),
+            ValueOverTimeEntry(
+              date: DateTime(2026, 9),
+              value: 6200,
+              name: 'Sep',
+            ),
           ],
         ),
       ),
@@ -146,9 +154,7 @@ List<Override> _loadedOverrides() {
         cancelToken: cancelToken,
       ),
     ),
-    labelSheetControllerProvider.overrideWith(
-      (ref) => LabelSheetController(),
-    ),
+    labelSheetControllerProvider.overrideWith((ref) => LabelSheetController()),
     analyticsControllerProvider.overrideWith(
       (ref) => _LoadedAnalyticsController(),
     ),
@@ -168,20 +174,19 @@ void main() {
     },
   );
 
-  testWidgets(
-    'ReportsScreen meets tap-target and label guidelines at 390/en',
-    (tester) async {
-      await pumpScreenAt(
-        tester,
-        screenBuilder: () => const ReportsScreen(),
-        overrides: _loadedOverrides(),
-        width: 390,
-        height: 5000,
-        locale: kMatrixLocaleEn,
-      );
+  testWidgets('ReportsScreen meets tap-target and label guidelines at 390/en', (
+    tester,
+  ) async {
+    await pumpScreenAt(
+      tester,
+      screenBuilder: () => const ReportsScreen(),
+      overrides: _loadedOverrides(),
+      width: 390,
+      height: 5000,
+      locale: kMatrixLocaleEn,
+    );
 
-      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-    },
-  );
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+  });
 }

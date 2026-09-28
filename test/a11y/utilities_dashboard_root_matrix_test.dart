@@ -9,8 +9,11 @@ import 'package:hoomi_app/features/utilities/ui/utilities_dashboard_screen.dart'
 
 import '../helpers/screen_matrix.dart';
 
-MeterOut _meter({required String id, required String name, MeterType type = MeterType.electricity}) =>
-    MeterOut(id: id, groupId: 'g1', name: name, type: type, unit: 'kWh');
+MeterOut _meter({
+  required String id,
+  required String name,
+  MeterType type = MeterType.electricity,
+}) => MeterOut(id: id, groupId: 'g1', name: name, type: type, unit: 'kWh');
 
 void main() {
   List<Override> buildOverrides() {

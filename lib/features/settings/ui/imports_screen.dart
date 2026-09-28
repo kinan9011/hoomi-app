@@ -57,10 +57,7 @@ class _ImportsScreenState extends ConsumerState<ImportsScreen> {
               actionIcon: Icons.upload_outlined,
               onPressed: _onImport,
             ),
-            if (_busy) ...[
-              const SizedBox(height: 24),
-              const LoadingView(),
-            ],
+            if (_busy) ...[const SizedBox(height: 24), const LoadingView()],
             const SizedBox(height: 12),
             Text(
               l10n.importsHint,

@@ -58,9 +58,7 @@ void main() {
       ],
     );
 
-    return [
-      shoppingListsControllerProvider.overrideWith((ref) => controller),
-    ];
+    return [shoppingListsControllerProvider.overrideWith((ref) => controller)];
   }
 
   testWidgets(

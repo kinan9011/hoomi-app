@@ -25,10 +25,7 @@ import 'widgets/food_stats_grid.dart';
 import 'widgets/food_warning_banner.dart';
 
 class FoodDashboardScreen extends ConsumerStatefulWidget {
-  const FoodDashboardScreen({
-    super.key,
-    this.showAppBar = false,
-  });
+  const FoodDashboardScreen({super.key, this.showAppBar = false});
 
   /// Keeps the screen reusable inside both a shell route and a standalone page.
   final bool showAppBar;
@@ -69,23 +66,23 @@ class _FoodDashboardScreenState extends ConsumerState<FoodDashboardScreen> {
 
     final appBar = widget.showAppBar
         ? AppBar(
-      title: Text(l10n.foodDashboardTitle),
-      leading: IconButton(
-        tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-        onPressed: _handleBack,
-        icon: const Icon(Icons.arrow_back),
-      ),
-      actions: [
-        IconButton(
-          tooltip: l10n.foodRefreshTooltip,
-          onPressed: state.status == FoodStatus.loading
-              ? null
-              : controller.refresh,
-          icon: const Icon(Icons.refresh),
-        ),
-        const SizedBox(width: HoomiSpacing.xs),
-      ],
-    )
+            title: Text(l10n.foodDashboardTitle),
+            leading: IconButton(
+              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              onPressed: _handleBack,
+              icon: const Icon(Icons.arrow_back),
+            ),
+            actions: [
+              IconButton(
+                tooltip: l10n.foodRefreshTooltip,
+                onPressed: state.status == FoodStatus.loading
+                    ? null
+                    : controller.refresh,
+                icon: const Icon(Icons.refresh),
+              ),
+              const SizedBox(width: HoomiSpacing.xs),
+            ],
+          )
         : null;
 
     if (state.status == FoodStatus.loading && state.items.isEmpty) {
@@ -131,10 +128,11 @@ class _FoodDashboardScreenState extends ConsumerState<FoodDashboardScreen> {
       );
     }
 
-    final expiryItems = state.items
-        .where((item) => item.expiryDate != null)
-        .toList(growable: false)
-      ..sort((a, b) => a.expiryDate!.compareTo(b.expiryDate!));
+    final expiryItems =
+        state.items
+            .where((item) => item.expiryDate != null)
+            .toList(growable: false)
+          ..sort((a, b) => a.expiryDate!.compareTo(b.expiryDate!));
     final topExpiryItems = expiryItems.take(5).toList(growable: false);
     final warnings = state.items
         .expand((item) => item.warnings)
@@ -179,19 +177,17 @@ class _FoodDashboardScreenState extends ConsumerState<FoodDashboardScreen> {
           appBar: appBar,
           floatingActionButton: isCompact
               ? FloatingActionButton(
-            heroTag: null,
-            tooltip: l10n.addFoodItemTooltip,
-            onPressed: _openNewFoodItem,
-            child: const Icon(Icons.add),
-          )
+                  heroTag: null,
+                  tooltip: l10n.addFoodItemTooltip,
+                  onPressed: _openNewFoodItem,
+                  child: const Icon(Icons.add),
+                )
               : null,
           body: SafeArea(
             child: Align(
               alignment: Alignment.topCenter,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: _maxContentWidth,
-                ),
+                constraints: const BoxConstraints(maxWidth: _maxContentWidth),
                 child: RefreshIndicator(
                   semanticsLabel: l10n.foodDashboardRefreshing,
                   onRefresh: controller.refresh,
@@ -308,9 +304,7 @@ class _FoodDashboardScreenState extends ConsumerState<FoodDashboardScreen> {
                             HoomiSpacing.xl2 * 2,
                           ),
                           sliver: SliverToBoxAdapter(
-                            child: _FilteredEmptyState(
-                              onClear: _clearFilters,
-                            ),
+                            child: _FilteredEmptyState(onClear: _clearFilters),
                           ),
                         )
                       else
@@ -358,22 +352,19 @@ class _FoodDashboardScreenState extends ConsumerState<FoodDashboardScreen> {
               HoomiSpacing.xl2 * 2,
             ),
             sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                    (context, index) {
-                  if (index.isOdd) {
-                    return const SizedBox(height: HoomiSpacing.sm);
-                  }
-                  final itemIndex = index ~/ 2;
-                  return _AppearTransition(
-                    index: itemIndex,
-                    child: _InventoryListCard(
-                      item: items[itemIndex],
-                      onTap: () => _openFoodItem(items[itemIndex].id),
-                    ),
-                  );
-                },
-                childCount: items.isEmpty ? 0 : items.length * 2 - 1,
-              ),
+              delegate: SliverChildBuilderDelegate((context, index) {
+                if (index.isOdd) {
+                  return const SizedBox(height: HoomiSpacing.sm);
+                }
+                final itemIndex = index ~/ 2;
+                return _AppearTransition(
+                  index: itemIndex,
+                  child: _InventoryListCard(
+                    item: items[itemIndex],
+                    onTap: () => _openFoodItem(items[itemIndex].id),
+                  ),
+                );
+              }, childCount: items.isEmpty ? 0 : items.length * 2 - 1),
             ),
           ),
         ];
@@ -394,7 +385,7 @@ class _FoodDashboardScreenState extends ConsumerState<FoodDashboardScreen> {
                 childAspectRatio: compact ? 0.98 : 1.16,
               ),
               delegate: SliverChildBuilderDelegate(
-                    (context, index) => _AppearTransition(
+                (context, index) => _AppearTransition(
                   index: index,
                   child: _InventoryGridCard(
                     item: items[index],
@@ -416,10 +407,7 @@ class _FoodDashboardScreenState extends ConsumerState<FoodDashboardScreen> {
               HoomiSpacing.xl2 * 2,
             ),
             sliver: SliverToBoxAdapter(
-              child: _InventoryTable(
-                items: items,
-                onOpenItem: _openFoodItem,
-              ),
+              child: _InventoryTable(items: items, onOpenItem: _openFoodItem),
             ),
           ),
         ];
@@ -427,46 +415,54 @@ class _FoodDashboardScreenState extends ConsumerState<FoodDashboardScreen> {
   }
 
   List<FoodItemOut> _filterAndSort(
-      List<FoodItemOut> source, {
-        required String? selectedCategory,
-        required String? selectedLocation,
-      }) {
+    List<FoodItemOut> source, {
+    required String? selectedCategory,
+    required String? selectedLocation,
+  }) {
     final normalizedQuery = _searchQuery.toLowerCase();
-    final filtered = source.where((item) {
-      final searchableText = [
-        item.name,
-        item.category?.name ?? '',
-        item.location?.name ?? '',
-        item.unit.name,
-      ].join(' ').toLowerCase();
+    final filtered = source
+        .where((item) {
+          final searchableText = [
+            item.name,
+            item.category?.name ?? '',
+            item.location?.name ?? '',
+            item.unit.name,
+          ].join(' ').toLowerCase();
 
-      if (normalizedQuery.isNotEmpty &&
-          !searchableText.contains(normalizedQuery)) {
-        return false;
-      }
-      if (selectedCategory != null &&
-          item.category?.name != selectedCategory) {
-        return false;
-      }
-      if (selectedLocation != null &&
-          item.location?.name != selectedLocation) {
-        return false;
-      }
-      return _matchesStatus(item);
-    }).toList(growable: false);
+          if (normalizedQuery.isNotEmpty &&
+              !searchableText.contains(normalizedQuery)) {
+            return false;
+          }
+          if (selectedCategory != null &&
+              item.category?.name != selectedCategory) {
+            return false;
+          }
+          if (selectedLocation != null &&
+              item.location?.name != selectedLocation) {
+            return false;
+          }
+          return _matchesStatus(item);
+        })
+        .toList(growable: false);
 
     final sorted = filtered.toList(growable: true)
       ..sort((a, b) {
         final result = switch (_sortKey) {
           FoodSortKey.name => _compareText(a.name, b.name),
-          FoodSortKey.category =>
-              _compareText(a.category?.name, b.category?.name),
+          FoodSortKey.category => _compareText(
+            a.category?.name,
+            b.category?.name,
+          ),
           FoodSortKey.quantity => a.quantity.compareTo(b.quantity),
           FoodSortKey.price => _compareNullableNum(a.price, b.price),
-          FoodSortKey.expiry =>
-              _compareNullableDate(a.expiryDate, b.expiryDate),
-          FoodSortKey.location =>
-              _compareText(a.location?.name, b.location?.name),
+          FoodSortKey.expiry => _compareNullableDate(
+            a.expiryDate,
+            b.expiryDate,
+          ),
+          FoodSortKey.location => _compareText(
+            a.location?.name,
+            b.location?.name,
+          ),
         };
         return _sortAscending ? result : -result;
       });
@@ -566,9 +562,7 @@ class _FoodDashboardScreenState extends ConsumerState<FoodDashboardScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.foodWarningsRefreshError)),
-        );
+        ..showSnackBar(SnackBar(content: Text(l10n.foodWarningsRefreshError)));
     }
   }
 }
@@ -605,14 +599,15 @@ class _DashboardHero extends StatelessWidget {
                 children: [
                   Text(
                     l10n.foodDashboardTitle,
-                    style: (compact
-                        ? theme.textTheme.headlineLarge
-                        : theme.textTheme.displaySmall)
-                        ?.copyWith(
-                      color: theme.colorScheme.onSurface,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.8,
-                    ),
+                    style:
+                        (compact
+                                ? theme.textTheme.headlineLarge
+                                : theme.textTheme.displaySmall)
+                            ?.copyWith(
+                              color: theme.colorScheme.onSurface,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.8,
+                            ),
                   ),
                   const SizedBox(height: HoomiSpacing.xs),
                   Text(
@@ -673,15 +668,12 @@ class _ResponsiveOverview extends StatelessWidget {
         children: [
           Text(
             AppLocalizations.of(context)!.quickActionsTitle,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: HoomiSpacing.md),
-          _QuickActionsGrid(
-            breakpoint: breakpoint,
-            colors: colors,
-          ),
+          _QuickActionsGrid(breakpoint: breakpoint, colors: colors),
         ],
       ),
     );
@@ -752,8 +744,7 @@ class _ExpirySection extends StatelessWidget {
               child: Row(
                 children: [
                   for (var index = 0; index < items.length; index++) ...[
-                    if (index > 0)
-                      const SizedBox(width: HoomiSpacing.sm),
+                    if (index > 0) const SizedBox(width: HoomiSpacing.sm),
                     SizedBox(
                       width: 288,
                       child: FoodExpiryAlertRow(
@@ -864,9 +855,7 @@ class _InventoryControls extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: Padding(
-        padding: EdgeInsets.all(
-          compact ? HoomiSpacing.md : HoomiSpacing.lg,
-        ),
+        padding: EdgeInsets.all(compact ? HoomiSpacing.md : HoomiSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -899,10 +888,10 @@ class _InventoryControls extends StatelessWidget {
                       suffixIcon: searchQuery.isEmpty
                           ? null
                           : IconButton(
-                        tooltip: l10n.foodSearchClearTooltip,
-                        onPressed: onClearSearch,
-                        icon: const Icon(Icons.close),
-                      ),
+                              tooltip: l10n.foodSearchClearTooltip,
+                              onPressed: onClearSearch,
+                              icon: const Icon(Icons.close),
+                            ),
                       filled: true,
                       fillColor: theme.colorScheme.surface,
                       border: OutlineInputBorder(
@@ -942,23 +931,23 @@ class _InventoryControls extends StatelessWidget {
               curve: Curves.easeOutCubic,
               child: showFilters
                   ? Padding(
-                padding: const EdgeInsets.only(top: HoomiSpacing.md),
-                child: _FilterAndSortControls(
-                  compact: compact,
-                  categories: categories,
-                  locations: locations,
-                  selectedCategory: selectedCategory,
-                  selectedLocation: selectedLocation,
-                  statusFilter: statusFilter,
-                  sortKey: sortKey,
-                  sortAscending: sortAscending,
-                  onCategoryChanged: onCategoryChanged,
-                  onLocationChanged: onLocationChanged,
-                  onStatusChanged: onStatusChanged,
-                  onSortChanged: onSortChanged,
-                  onToggleSortDirection: onToggleSortDirection,
-                ),
-              )
+                      padding: const EdgeInsets.only(top: HoomiSpacing.md),
+                      child: _FilterAndSortControls(
+                        compact: compact,
+                        categories: categories,
+                        locations: locations,
+                        selectedCategory: selectedCategory,
+                        selectedLocation: selectedLocation,
+                        statusFilter: statusFilter,
+                        sortKey: sortKey,
+                        sortAscending: sortAscending,
+                        onCategoryChanged: onCategoryChanged,
+                        onLocationChanged: onLocationChanged,
+                        onStatusChanged: onStatusChanged,
+                        onSortChanged: onSortChanged,
+                        onToggleSortDirection: onToggleSortDirection,
+                      ),
+                    )
                   : const SizedBox.shrink(),
             ),
             const SizedBox(height: HoomiSpacing.md),
@@ -1153,9 +1142,7 @@ class _FilterAndSortControls extends StatelessWidget {
               sortAscending ? Icons.arrow_upward : Icons.arrow_downward,
             ),
             label: Text(
-              sortAscending
-                  ? l10n.foodSortAscending
-                  : l10n.foodSortDescending,
+              sortAscending ? l10n.foodSortAscending : l10n.foodSortDescending,
             ),
           ),
         ),
@@ -1210,10 +1197,7 @@ class _ViewModeSelector extends StatelessWidget {
 }
 
 class _InventoryListCard extends StatelessWidget {
-  const _InventoryListCard({
-    required this.item,
-    required this.onTap,
-  });
+  const _InventoryListCard({required this.item, required this.onTap});
 
   final FoodItemOut item;
   final VoidCallback onTap;
@@ -1268,7 +1252,8 @@ class _InventoryListCard extends StatelessWidget {
                           ),
                           _MetaLabel(
                             icon: Icons.place_outlined,
-                            label: item.location?.name ??
+                            label:
+                                item.location?.name ??
                                 l10n.foodDetailNoLocation,
                             color: colors.inkSoft,
                           ),
@@ -1312,10 +1297,7 @@ class _InventoryListCard extends StatelessWidget {
 }
 
 class _InventoryGridCard extends StatelessWidget {
-  const _InventoryGridCard({
-    required this.item,
-    required this.onTap,
-  });
+  const _InventoryGridCard({required this.item, required this.onTap});
 
   final FoodItemOut item;
   final VoidCallback onTap;
@@ -1405,10 +1387,7 @@ class _InventoryGridCard extends StatelessWidget {
 }
 
 class _InventoryTable extends StatelessWidget {
-  const _InventoryTable({
-    required this.items,
-    required this.onOpenItem,
-  });
+  const _InventoryTable({required this.items, required this.onOpenItem});
 
   final List<FoodItemOut> items;
   final ValueChanged<String> onOpenItem;
@@ -1435,7 +1414,7 @@ class _InventoryTable extends StatelessWidget {
               child: DataTable(
                 showCheckboxColumn: false,
                 headingRowColor: WidgetStateProperty.resolveWith(
-                      (_) => theme.colorScheme.surfaceContainerLow,
+                  (_) => theme.colorScheme.surfaceContainerLow,
                 ),
                 columns: [
                   DataColumn(label: Text(l10n.name)),
@@ -1457,7 +1436,9 @@ class _InventoryTable extends StatelessWidget {
                               _FoodItemAvatar(item: item, size: 36),
                               const SizedBox(width: HoomiSpacing.sm),
                               ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 220),
+                                constraints: const BoxConstraints(
+                                  maxWidth: 220,
+                                ),
                                 child: Text(
                                   item.name,
                                   maxLines: 1,
@@ -1478,13 +1459,12 @@ class _InventoryTable extends StatelessWidget {
                           Text(
                             item.price == null
                                 ? '—'
-                                : NumberFormat.simpleCurrency(locale: locale)
-                                .format(item.price),
+                                : NumberFormat.simpleCurrency(
+                                    locale: locale,
+                                  ).format(item.price),
                           ),
                         ),
-                        DataCell(
-                          _TableExpiryCell(expiryDate: item.expiryDate),
-                        ),
+                        DataCell(_TableExpiryCell(expiryDate: item.expiryDate)),
                         DataCell(
                           Text(
                             item.location?.name ?? l10n.foodDetailNoLocation,
@@ -1525,10 +1505,7 @@ class _TableExpiryCell extends StatelessWidget {
 }
 
 class _FoodItemAvatar extends StatelessWidget {
-  const _FoodItemAvatar({
-    required this.item,
-    required this.size,
-  });
+  const _FoodItemAvatar({required this.item, required this.size});
 
   final FoodItemOut item;
   final double size;
@@ -1549,12 +1526,12 @@ class _FoodItemAvatar extends StatelessWidget {
       child: item.icon.isNotEmpty
           ? Text(item.icon, style: TextStyle(fontSize: size * 0.48))
           : Text(
-        fallback.toUpperCase(),
-        style: theme.textTheme.titleMedium?.copyWith(
-          color: theme.colorScheme.onPrimaryContainer,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
+              fallback.toUpperCase(),
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.onPrimaryContainer,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
     );
   }
 }
@@ -1594,10 +1571,7 @@ class _MetaLabel extends StatelessWidget {
 }
 
 class _AppearTransition extends StatelessWidget {
-  const _AppearTransition({
-    required this.index,
-    required this.child,
-  });
+  const _AppearTransition({required this.index, required this.child});
 
   final int index;
   final Widget child;
@@ -1686,10 +1660,7 @@ class _FilteredEmptyState extends StatelessWidget {
 }
 
 class _QuickActionsGrid extends StatelessWidget {
-  const _QuickActionsGrid({
-    required this.breakpoint,
-    required this.colors,
-  });
+  const _QuickActionsGrid({required this.breakpoint, required this.colors});
 
   final LayoutBreakpoint breakpoint;
   final HoomiColors colors;
@@ -1786,10 +1757,7 @@ class _DashboardSection extends StatelessWidget {
 }
 
 class _InlineEmptyState extends StatelessWidget {
-  const _InlineEmptyState({
-    required this.icon,
-    required this.message,
-  });
+  const _InlineEmptyState({required this.icon, required this.message});
 
   final IconData icon;
   final String message;
@@ -1866,10 +1834,7 @@ class _CachedDataErrorBanner extends StatelessWidget {
                 ),
               ),
             ),
-            TextButton(
-              onPressed: onRetry,
-              child: Text(retryLabel),
-            ),
+            TextButton(onPressed: onRetry, child: Text(retryLabel)),
           ],
         ),
       ),
@@ -1893,10 +1858,7 @@ class _DashboardAction {
 
 enum _InventoryStatusFilter { all, fresh, expiring, expired }
 
-String _statusLabel(
-    AppLocalizations l10n,
-    _InventoryStatusFilter filter,
-    ) {
+String _statusLabel(AppLocalizations l10n, _InventoryStatusFilter filter) {
   return switch (filter) {
     _InventoryStatusFilter.all => l10n.foodFilterAllStatuses,
     _InventoryStatusFilter.fresh => l10n.foodFilterFresh,
@@ -1916,15 +1878,10 @@ String _sortLabel(AppLocalizations l10n, FoodSortKey key) {
   };
 }
 
-String _quantityLabel(
-    AppLocalizations l10n,
-    String locale,
-    FoodItemOut item,
-    ) {
+String _quantityLabel(AppLocalizations l10n, String locale, FoodItemOut item) {
   return '${NumberFormat.decimalPattern(locale).format(item.quantity)} '
       '${l10n.foodUnitName(item.unit.name)}';
 }
-
 
 Color _semanticTone(BuildContext context, Color tone) {
   final colors = Theme.of(context).extension<HoomiColors>()!;
@@ -1934,9 +1891,9 @@ Color _semanticTone(BuildContext context, Color tone) {
 }
 
 ({String label, Color color, IconData icon})? _expiryPresentation(
-    BuildContext context,
-    DateTime? expiryDate,
-    ) {
+  BuildContext context,
+  DateTime? expiryDate,
+) {
   if (expiryDate == null) return null;
 
   final l10n = AppLocalizations.of(context)!;
@@ -1948,37 +1905,35 @@ Color _semanticTone(BuildContext context, Color tone) {
 
   if (days < 0) {
     return (
-    label: l10n.foodBatchExpired,
-    color: _semanticTone(context, colors.danger),
-    icon: Icons.event_busy_outlined,
+      label: l10n.foodBatchExpired,
+      color: _semanticTone(context, colors.danger),
+      icon: Icons.event_busy_outlined,
     );
   }
   if (days == 0) {
     return (
-    label: l10n.foodBatchExpiresToday,
-    color: _semanticTone(context, colors.warning),
-    icon: Icons.event_outlined,
+      label: l10n.foodBatchExpiresToday,
+      color: _semanticTone(context, colors.warning),
+      icon: Icons.event_outlined,
     );
   }
   if (days == 1) {
     return (
-    label: l10n.foodBatchExpiresTomorrow,
-    color: _semanticTone(context, colors.warning),
-    icon: Icons.event_outlined,
+      label: l10n.foodBatchExpiresTomorrow,
+      color: _semanticTone(context, colors.warning),
+      icon: Icons.event_outlined,
     );
   }
   if (days <= 7) {
     return (
-    label: l10n.foodBatchExpiresInDays(days),
-    color: _semanticTone(context, colors.warning),
-    icon: Icons.event_outlined,
+      label: l10n.foodBatchExpiresInDays(days),
+      color: _semanticTone(context, colors.warning),
+      icon: Icons.event_outlined,
     );
   }
   return (
-  label: l10n.foodBatchExpiresOn(
-    DateFormat.yMMMd(locale).format(expiryDate),
-  ),
-  color: _semanticTone(context, colors.success),
-  icon: Icons.event_available_outlined,
+    label: l10n.foodBatchExpiresOn(DateFormat.yMMMd(locale).format(expiryDate)),
+    color: _semanticTone(context, colors.success),
+    icon: Icons.event_available_outlined,
   );
 }

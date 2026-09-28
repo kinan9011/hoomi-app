@@ -392,7 +392,9 @@ class _ItemPickerDialogState extends ConsumerState<_ItemPickerDialog> {
                   : _filtered.isEmpty
                   ? EmptyStateView(
                       icon: Icons.search_off,
-                      title: AppLocalizations.of(context)!.maintenanceNoItemsFound,
+                      title: AppLocalizations.of(
+                        context,
+                      )!.maintenanceNoItemsFound,
                     )
                   : ListView.builder(
                       itemCount: _filtered.length,

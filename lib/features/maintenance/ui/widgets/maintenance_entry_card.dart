@@ -160,7 +160,10 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
                         maxWidth: 180,
                       ),
                       child: ActionChip(
-                        avatar: const Icon(Icons.inventory_2_outlined, size: 14),
+                        avatar: const Icon(
+                          Icons.inventory_2_outlined,
+                          size: 14,
+                        ),
                         label: Text(
                           entry.itemName ?? entry.itemId,
                           overflow: TextOverflow.ellipsis,

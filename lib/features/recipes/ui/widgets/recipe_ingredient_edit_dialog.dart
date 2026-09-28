@@ -21,11 +21,7 @@ import '../../models/recipe_models.dart';
 enum _LinkKind { none, food, supplies }
 
 class RecipeIngredientEditDialog extends ConsumerStatefulWidget {
-  const RecipeIngredientEditDialog({
-    super.key,
-    this.initial,
-    this.onCreate,
-  });
+  const RecipeIngredientEditDialog({super.key, this.initial, this.onCreate});
 
   final RecipeIngredientOut? initial;
 
@@ -104,7 +100,6 @@ class _RecipeIngredientEditDialogState
     }
     return null;
   }
-
 
   num? _parseQuantity() {
     return _tryParseLocalizedNumber(
@@ -250,9 +245,7 @@ class _RecipeIngredientEditDialogState
         _isEdit
             ? l10n.recipeIngredientEditTitle
             : l10n.recipeIngredientAddTitle,
-        style: textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.w700,
-        ),
+        style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
       ),
       contentPadding: const EdgeInsetsDirectional.fromSTEB(
         HoomiSpacing.lg,
@@ -416,8 +409,7 @@ class _RecipeIngredientEditDialogState
                         children: [
                           Expanded(
                             child: Text(
-                              _linkedName ??
-                                  l10n.recipeIngredientNoLinkedItem,
+                              _linkedName ?? l10n.recipeIngredientNoLinkedItem,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -438,11 +430,11 @@ class _RecipeIngredientEditDialogState
                               onPressed: _submitting
                                   ? null
                                   : () {
-                                setState(() {
-                                  _linkedId = null;
-                                  _linkedName = null;
-                                });
-                              },
+                                      setState(() {
+                                        _linkedId = null;
+                                        _linkedName = null;
+                                      });
+                                    },
                               icon: const Icon(Icons.close_rounded),
                             ),
                         ],
@@ -476,14 +468,14 @@ class _RecipeIngredientEditDialogState
           onPressed: _submitting ? null : _save,
           child: _submitting
               ? const SizedBox.square(
-            dimension: 20,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          )
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
               : Text(
-            _isEdit
-                ? l10n.recipeIngredientSave
-                : l10n.recipeIngredientAdd,
-          ),
+                  _isEdit
+                      ? l10n.recipeIngredientSave
+                      : l10n.recipeIngredientAdd,
+                ),
         ),
       ],
     );
@@ -525,8 +517,8 @@ class _LinkKindChip extends StatelessWidget {
       selected: selected,
       onSelected: enabled
           ? (value) {
-        if (value) onSelected(kind);
-      }
+              if (value) onSelected(kind);
+            }
           : null,
     );
   }
@@ -584,10 +576,7 @@ class _LinkSearchSheetState extends ConsumerState<_LinkSearchSheet> {
   void _onSearchChanged(String value) {
     _debounce?.cancel();
     final query = value.trim();
-    _debounce = Timer(
-      const Duration(milliseconds: 300),
-          () => _run(query),
-    );
+    _debounce = Timer(const Duration(milliseconds: 300), () => _run(query));
   }
 
   Future<void> _run(String query) async {
@@ -614,18 +603,16 @@ class _LinkSearchSheetState extends ConsumerState<_LinkSearchSheet> {
     try {
       final List<_LinkPickResult> items;
       if (widget.kind == _LinkKind.food) {
-        final response = await ref.read(foodRepositoryProvider).fetchFoodItems(
-          FoodItemQuery(q: query, limit: 25),
-        );
+        final response = await ref
+            .read(foodRepositoryProvider)
+            .fetchFoodItems(FoodItemQuery(q: query, limit: 25));
         items = response.items
             .map((item) => _LinkPickResult(item.id, item.name))
             .toList(growable: false);
       } else {
         final response = await ref
             .read(suppliesRepositoryProvider)
-            .fetchSupplyItems(
-          SupplyItemQuery(search: query, pageSize: 25),
-        );
+            .fetchSupplyItems(SupplyItemQuery(search: query, pageSize: 25));
         items = response.items
             .map((item) => _LinkPickResult(item.id, item.name))
             .toList(growable: false);
@@ -703,14 +690,14 @@ class _LinkSearchSheetState extends ConsumerState<_LinkSearchSheet> {
                     suffixIcon: _searchController.text.isEmpty
                         ? null
                         : IconButton(
-                      tooltip: l10n.recipeLinksClearSearch,
-                      onPressed: () {
-                        _searchController.clear();
-                        _run('');
-                        setState(() {});
-                      },
-                      icon: const Icon(Icons.clear_rounded),
-                    ),
+                            tooltip: l10n.recipeLinksClearSearch,
+                            onPressed: () {
+                              _searchController.clear();
+                              _run('');
+                              setState(() {});
+                            },
+                            icon: const Icon(Icons.clear_rounded),
+                          ),
                   ),
                   onChanged: (value) {
                     _onSearchChanged(value);
@@ -730,9 +717,9 @@ class _LinkSearchSheetState extends ConsumerState<_LinkSearchSheet> {
                     action: _lastQuery.isEmpty
                         ? null
                         : TextButton(
-                      onPressed: () => _run(_lastQuery),
-                      child: Text(l10n.recipeDetailRetry),
-                    ),
+                            onPressed: () => _run(_lastQuery),
+                            child: Text(l10n.recipeDetailRetry),
+                          ),
                   ),
                 ],
                 const SizedBox(height: HoomiSpacing.md),
@@ -822,19 +809,16 @@ class _InfoMessage extends StatelessWidget {
 }
 
 Future<Object?> showRecipeIngredientEditDialog(
-    BuildContext context, {
-      RecipeIngredientOut? initial,
-      Future<bool> Function(RecipeIngredientCreate payload)? onCreate,
-    }) {
+  BuildContext context, {
+  RecipeIngredientOut? initial,
+  Future<bool> Function(RecipeIngredientCreate payload)? onCreate,
+}) {
   return showDialog<Object?>(
     context: context,
-    builder: (_) => RecipeIngredientEditDialog(
-      initial: initial,
-      onCreate: onCreate,
-    ),
+    builder: (_) =>
+        RecipeIngredientEditDialog(initial: initial, onCreate: onCreate),
   );
 }
-
 
 num? _tryParseLocalizedNumber(String raw, Locale locale) {
   final value = raw.trim();

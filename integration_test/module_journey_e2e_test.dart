@@ -150,9 +150,12 @@ void main() {
     // timer or snackbar animation never quiesces.
     for (var i = 0; i < 20; i++) {
       await tester.pump(const Duration(milliseconds: 500));
-      if (container.read(goRouterProvider).state.uri.path.startsWith(
-        '/dashboard',
-      )) {
+      if (container
+          .read(goRouterProvider)
+          .state
+          .uri
+          .path
+          .startsWith('/dashboard')) {
         break;
       }
     }
@@ -177,11 +180,7 @@ void main() {
       router.go(route);
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
-      expect(
-        tester.takeException(),
-        isNull,
-        reason: 'visiting $route threw',
-      );
+      expect(tester.takeException(), isNull, reason: 'visiting $route threw');
     }
 
     // --- 4. Create one item ---

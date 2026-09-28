@@ -152,9 +152,7 @@ Future<List<Override>> buildMoreMenuOverrides() async {
     sharedPreferencesProvider.overrideWithValue(prefs),
     authControllerProvider.overrideWith((ref) => authController),
     enabledModulesProvider.overrideWithValue(_allModuleIds),
-    settingsRepositoryProvider.overrideWith(
-      (ref) => _FakeSettingsRepository(),
-    ),
+    settingsRepositoryProvider.overrideWith((ref) => _FakeSettingsRepository()),
     serverConfigControllerProvider.overrideWith(
       (ref) => _TestServerConfigController('http://localhost:7745'),
     ),

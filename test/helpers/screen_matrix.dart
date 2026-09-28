@@ -24,7 +24,10 @@ const kMatrixLocaleArScaled = MatrixLocale(Locale('ar'), 2.0);
 
 /// EN@1x and AR@2x (RTL + 200% text) — the two locale points the plan asks
 /// every module root to survive.
-const List<MatrixLocale> kMatrixLocales = [kMatrixLocaleEn, kMatrixLocaleArScaled];
+const List<MatrixLocale> kMatrixLocales = [
+  kMatrixLocaleEn,
+  kMatrixLocaleArScaled,
+];
 
 /// Pumps `screenBuilder()` once, at [width]x[height], [locale] and
 /// [textScale], wrapped the same way `pumpDashboard` does in

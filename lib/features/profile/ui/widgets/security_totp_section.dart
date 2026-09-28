@@ -69,8 +69,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
           loading: () => const LoadingView(),
           error: (e, _) => ErrorView(
             message: l10n.securityLoadError,
-            onRetry: () =>
-                ref.read(securityControllerProvider.notifier).load(),
+            onRetry: () => ref.read(securityControllerProvider.notifier).load(),
             retryLabel: l10n.securityLoadRetry,
           ),
           data: (status) => status.totpEnabled
@@ -92,8 +91,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
           loading: () => const LoadingView(),
           error: (e, _) => ErrorView(
             message: l10n.securityLoadError,
-            onRetry: () =>
-                ref.read(securityControllerProvider.notifier).load(),
+            onRetry: () => ref.read(securityControllerProvider.notifier).load(),
             retryLabel: l10n.securityLoadRetry,
           ),
           data: (status) => _buildEnabledCard(context, l10n, colors, status),
@@ -152,8 +150,8 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
               onPressed: _isWorking
                   ? null
                   : () => _run(
-                        ref.read(securityControllerProvider.notifier).setupTotp,
-                      ),
+                      ref.read(securityControllerProvider.notifier).setupTotp,
+                    ),
               style: FilledButton.styleFrom(backgroundColor: colors.accent),
               child: Text(
                 l10n.securityTotpSetup,
@@ -235,10 +233,10 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
               onPressed: _isWorking
                   ? null
                   : () => _run(
-                        ref
-                            .read(securityControllerProvider.notifier)
-                            .regenerateRecoveryCodes,
-                      ),
+                      ref
+                          .read(securityControllerProvider.notifier)
+                          .regenerateRecoveryCodes,
+                    ),
               child: Text(l10n.securityTotpRegenerate),
             ),
           ),
@@ -246,7 +244,9 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
           SizedBox(
             width: double.infinity,
             child: FilledButton(
-              onPressed: _isWorking ? null : () => _confirmDisableTotp(context, l10n),
+              onPressed: _isWorking
+                  ? null
+                  : () => _confirmDisableTotp(context, l10n),
               style: FilledButton.styleFrom(backgroundColor: colors.danger),
               child: Text(
                 l10n.securityRemoveAuthenticator,
@@ -286,9 +286,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
           const SizedBox(height: HoomiSpacing.md),
           SelectableText(
             pendingSetup.secret,
-            style: theme.textTheme.bodySmall?.copyWith(
-              fontFamily: 'monospace',
-            ),
+            style: theme.textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: HoomiSpacing.md),
@@ -328,9 +326,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
                   textStyle: theme.textTheme.titleLarge,
                   decoration: BoxDecoration(
                     border: Border.all(color: theme.colorScheme.outline),
-                    borderRadius: BorderRadius.circular(
-                      HoomiSpacing.radiusMd,
-                    ),
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
                   ),
                 ),
                 onCompleted: (code) {
@@ -371,7 +367,8 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
             left: HoomiOneUi.minimumSideMargin,
             right: HoomiOneUi.minimumSideMargin,
             top: HoomiOneUi.sectionSpacing,
-            bottom: HoomiOneUi.sectionSpacing +
+            bottom:
+                HoomiOneUi.sectionSpacing +
                 MediaQuery.viewInsetsOf(sheetContext).bottom,
           ),
           child: Column(

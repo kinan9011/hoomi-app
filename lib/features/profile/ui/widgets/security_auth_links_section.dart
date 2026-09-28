@@ -33,9 +33,9 @@ class _SecurityAuthLinksSectionState
       children: [
         Text(
           l10n.securityLinkedAccountsSection,
-          style: HoomiOneUi.title(context)?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: HoomiOneUi.title(
+            context,
+          )?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: HoomiSpacing.sm),
         state.authLinks.when(
@@ -46,8 +46,7 @@ class _SecurityAuthLinksSectionState
           error: (_, _) => HoomiInlineErrorBanner(
             message: l10n.securityLoadError,
             retryLabel: l10n.securityLoadRetry,
-            onRetry: () =>
-                ref.read(securityControllerProvider.notifier).load(),
+            onRetry: () => ref.read(securityControllerProvider.notifier).load(),
           ),
           data: (links) => SettingsCard(
             children: [

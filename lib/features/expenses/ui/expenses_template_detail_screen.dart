@@ -144,9 +144,7 @@ class TemplateDetailScreen extends ConsumerWidget {
     switch (state.status) {
       case TemplateDetailStatus.initial:
       case TemplateDetailStatus.loading:
-        return [
-          const SliverFillRemaining(child: LoadingView()),
-        ];
+        return [const SliverFillRemaining(child: LoadingView())];
       case TemplateDetailStatus.notFound:
         return [
           SliverFillRemaining(

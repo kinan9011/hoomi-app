@@ -172,10 +172,7 @@ class ToolsScreen extends ConsumerWidget {
           ),
 
           if (state.isSubmitting)
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: LoadingView(),
-            ),
+            const Padding(padding: EdgeInsets.all(16), child: LoadingView()),
           const SizedBox(height: HoomiSpacing.xl),
         ],
       ),

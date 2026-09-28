@@ -232,8 +232,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           child: Align(
             alignment: Alignment.center,
             child: Text(
-              DateFormat.yMMMM(Localizations.localeOf(context).toString())
-                  .format(day),
+              DateFormat.yMMMM(
+                Localizations.localeOf(context).toString(),
+              ).format(day),
               style: textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
@@ -374,8 +375,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       return SliverFillRemaining(
         child: EmptyStateView(
           icon: Icons.event_busy,
-          title:
-              'No events on ${DateFormat('MMMM d, y').format(_selectedDay)}',
+          title: 'No events on ${DateFormat('MMMM d, y').format(_selectedDay)}',
         ),
       );
     }

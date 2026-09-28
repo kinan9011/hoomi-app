@@ -20,7 +20,7 @@ enum _AuditSort { newest, oldest, item, action }
 enum _AuditPeriod { all, today, lastSevenDays, lastThirtyDays }
 
 class FoodAuditScreen extends ConsumerStatefulWidget {
-  const FoodAuditScreen({super.key, this.itemId, required this.showAppBar,});
+  const FoodAuditScreen({super.key, this.itemId, required this.showAppBar});
 
   final String? itemId;
   final bool showAppBar;
@@ -42,12 +42,11 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
 
   bool get _hasFilters =>
       _query.isNotEmpty ||
-          _selectedAction != null ||
-          _period != _AuditPeriod.all;
+      _selectedAction != null ||
+      _period != _AuditPeriod.all;
 
   int get _activeFilterCount =>
-      (_selectedAction == null ? 0 : 1) +
-          (_period == _AuditPeriod.all ? 0 : 1);
+      (_selectedAction == null ? 0 : 1) + (_period == _AuditPeriod.all ? 0 : 1);
 
   @override
   void dispose() {
@@ -64,22 +63,21 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
     final entries = state.entries
         .map(
           (entry) => _AuditEntryViewData(
-        action: entry.action.toString(),
-        itemName: entry.itemName.toString(),
-        quantity: num.tryParse(entry.quantity.toString()) ?? 0,
-        unitName: entry.unit.name.toString(),
-        categoryName: entry.categoryName.toString(),
-        locationName: entry.locationName.toString(),
-        createdAt: entry.createdAt,
-      ),
-    )
+            action: entry.action.toString(),
+            itemName: entry.itemName.toString(),
+            quantity: num.tryParse(entry.quantity.toString()) ?? 0,
+            unitName: entry.unit.name.toString(),
+            categoryName: entry.categoryName.toString(),
+            locationName: entry.locationName.toString(),
+            createdAt: entry.createdAt,
+          ),
+        )
         .toList(growable: false);
     final visibleEntries = _filterAndSort(entries);
     final actions = entries.map((entry) => entry.action).toSet().toList()
       ..sort((a, b) => _actionLabel(l10n, a).compareTo(_actionLabel(l10n, b)));
 
     return Scaffold(
-
       appBar: widget.showAppBar ? _buildAppBar(context, l10n) : null,
       body: SafeArea(
         child: RefreshIndicator(
@@ -107,59 +105,59 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
                       ),
                     )
                   else ...[
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(
-                          HoomiSpacing.md,
-                          HoomiSpacing.md,
-                          HoomiSpacing.md,
-                          HoomiSpacing.sm,
-                        ),
-                        sliver: SliverToBoxAdapter(
-                          child: LayoutBuilder(
-                            builder: (context, constraints) {
-                              return _AuditToolbar(
-                                searchController: _searchController,
-                                searchFocusNode: _searchFocusNode,
-                                query: _query,
-                                onQueryChanged: _setQuery,
-                                onClearSearch: _clearSearch,
-                                viewMode: _viewMode,
-                                onViewModeChanged: (value) {
-                                  setState(() => _viewMode = value);
-                                },
-                                sort: _sort,
-                                onSortChanged: (value) {
-                                  setState(() => _sort = value);
-                                },
-                                period: _period,
-                                onPeriodChanged: (value) {
-                                  setState(() => _period = value);
-                                },
-                                actions: actions,
-                                selectedAction: _selectedAction,
-                                onActionChanged: (value) {
-                                  setState(() => _selectedAction = value);
-                                },
-                                filtersExpanded: _filtersExpanded,
-                                onFiltersExpandedChanged: (value) {
-                                  setState(() => _filtersExpanded = value);
-                                },
-                                activeFilterCount: _activeFilterCount,
-                                hasFilters: _hasFilters,
-                                onClearFilters: _clearFilters,
-                                visibleCount: visibleEntries.length,
-                                isCompact: constraints.maxWidth < 720,
-                              );
-                            },
-                          ),
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(
+                        HoomiSpacing.md,
+                        HoomiSpacing.md,
+                        HoomiSpacing.md,
+                        HoomiSpacing.sm,
+                      ),
+                      sliver: SliverToBoxAdapter(
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            return _AuditToolbar(
+                              searchController: _searchController,
+                              searchFocusNode: _searchFocusNode,
+                              query: _query,
+                              onQueryChanged: _setQuery,
+                              onClearSearch: _clearSearch,
+                              viewMode: _viewMode,
+                              onViewModeChanged: (value) {
+                                setState(() => _viewMode = value);
+                              },
+                              sort: _sort,
+                              onSortChanged: (value) {
+                                setState(() => _sort = value);
+                              },
+                              period: _period,
+                              onPeriodChanged: (value) {
+                                setState(() => _period = value);
+                              },
+                              actions: actions,
+                              selectedAction: _selectedAction,
+                              onActionChanged: (value) {
+                                setState(() => _selectedAction = value);
+                              },
+                              filtersExpanded: _filtersExpanded,
+                              onFiltersExpandedChanged: (value) {
+                                setState(() => _filtersExpanded = value);
+                              },
+                              activeFilterCount: _activeFilterCount,
+                              hasFilters: _hasFilters,
+                              onClearFilters: _clearFilters,
+                              visibleCount: visibleEntries.length,
+                              isCompact: constraints.maxWidth < 720,
+                            );
+                          },
                         ),
                       ),
-                      if (state.isLoading)
-                        const SliverToBoxAdapter(
-                          child: LinearProgressIndicator(minHeight: 2),
-                        ),
-                      if (state.error != null && entries.isNotEmpty)
-                        SliverPadding(
+                    ),
+                    if (state.isLoading)
+                      const SliverToBoxAdapter(
+                        child: LinearProgressIndicator(minHeight: 2),
+                      ),
+                    if (state.error != null && entries.isNotEmpty)
+                      SliverPadding(
                         padding: const EdgeInsets.fromLTRB(
                           HoomiOneUi.minimumSideMargin,
                           HoomiSpacing.sm,
@@ -173,53 +171,49 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
                             onRetry: controller.refresh,
                             icon: Icons.cloud_off_outlined,
                           ),
-                          ),
                         ),
-                      if (entries.isEmpty)
-                        SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: EmptyStateView(
-                            icon: Icons.history_outlined,
-                            title: l10n.foodAuditEmpty,
-                          ),
-                        )
-                      else if (visibleEntries.isEmpty)
-                        SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: _FilteredEmptyState(
-                            onClear: _clearFilters,
-                          ),
-                        )
-                      else
-                        ..._buildEntrySlivers(
-                          context,
-                          visibleEntries,
+                      ),
+                    if (entries.isEmpty)
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: EmptyStateView(
+                          icon: Icons.history_outlined,
+                          title: l10n.foodAuditEmpty,
                         ),
-                      if (entries.isNotEmpty && state.hasMore)
-                        SliverPadding(
-                          padding: const EdgeInsets.all(HoomiSpacing.lg),
-                          sliver: SliverToBoxAdapter(
-                            child: Center(
-                              child: OutlinedButton.icon(
-                                onPressed:
-                                state.isLoadingMore ? null : controller.loadMore,
-                                icon: state.isLoadingMore
-                                    ? const SizedBox.square(
-                                  dimension: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                                    : const Icon(Icons.expand_more_outlined),
-                                label: Text(l10n.foodAuditLoadMore),
-                              ),
+                      )
+                    else if (visibleEntries.isEmpty)
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: _FilteredEmptyState(onClear: _clearFilters),
+                      )
+                    else
+                      ..._buildEntrySlivers(context, visibleEntries),
+                    if (entries.isNotEmpty && state.hasMore)
+                      SliverPadding(
+                        padding: const EdgeInsets.all(HoomiSpacing.lg),
+                        sliver: SliverToBoxAdapter(
+                          child: Center(
+                            child: OutlinedButton.icon(
+                              onPressed: state.isLoadingMore
+                                  ? null
+                                  : controller.loadMore,
+                              icon: state.isLoadingMore
+                                  ? const SizedBox.square(
+                                      dimension: 18,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
+                                    )
+                                  : const Icon(Icons.expand_more_outlined),
+                              label: Text(l10n.foodAuditLoadMore),
                             ),
                           ),
                         ),
-                      const SliverToBoxAdapter(
-                        child: SizedBox(height: HoomiSpacing.lg),
                       ),
-                    ],
+                    const SliverToBoxAdapter(
+                      child: SizedBox(height: HoomiSpacing.lg),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -229,44 +223,38 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
     );
   }
 
-
-
-  PreferredSizeWidget _buildAppBar(BuildContext context,
-      AppLocalizations l10n) {
+  PreferredSizeWidget _buildAppBar(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
     return AppBar(
-        leading: const BackButton(),
+      leading: const BackButton(),
       title: Text(
-      widget.itemId == null
-          ? l10n.foodAuditTitle
-          : l10n.foodAuditItemTitle,
-    ),
+        widget.itemId == null ? l10n.foodAuditTitle : l10n.foodAuditItemTitle,
+      ),
     );
-
   }
 
   List<Widget> _buildEntrySlivers(
-      BuildContext context,
-      List<_AuditEntryViewData> entries,
-      ) {
+    BuildContext context,
+    List<_AuditEntryViewData> entries,
+  ) {
     switch (_viewMode) {
       case _AuditViewMode.list:
         return [
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
             sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                    (context, index) {
-                  if (index.isOdd) {
-                    return const SizedBox(height: HoomiSpacing.sm);
-                  }
-                  final entry = entries[index ~/ 2];
-                  return _AnimatedAuditEntry(
-                    index: index ~/ 2,
-                    child: _AuditListCard(entry: entry),
-                  );
-                },
-                childCount: entries.length * 2 - 1,
-              ),
+              delegate: SliverChildBuilderDelegate((context, index) {
+                if (index.isOdd) {
+                  return const SizedBox(height: HoomiSpacing.sm);
+                }
+                final entry = entries[index ~/ 2];
+                return _AnimatedAuditEntry(
+                  index: index ~/ 2,
+                  child: _AuditListCard(entry: entry),
+                );
+              }, childCount: entries.length * 2 - 1),
             ),
           ),
         ];
@@ -278,16 +266,18 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
               gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: 420,
                 mainAxisExtent:
-                230 +
-                    (((MediaQuery.textScalerOf(context).scale(1) - 1)
-                        .clamp(0.0, 1.0) *
-                        80)
+                    230 +
+                    (((MediaQuery.textScalerOf(context).scale(1) - 1).clamp(
+                              0.0,
+                              1.0,
+                            ) *
+                            80)
                         .toDouble()),
                 mainAxisSpacing: HoomiSpacing.md,
                 crossAxisSpacing: HoomiSpacing.md,
               ),
               delegate: SliverChildBuilderDelegate(
-                    (context, index) => _AnimatedAuditEntry(
+                (context, index) => _AnimatedAuditEntry(
                   index: index,
                   child: _AuditGridCard(entry: entries[index]),
                 ),
@@ -300,17 +290,13 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
         return [
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
-            sliver: SliverToBoxAdapter(
-              child: _AuditTable(entries: entries),
-            ),
+            sliver: SliverToBoxAdapter(child: _AuditTable(entries: entries)),
           ),
         ];
     }
   }
 
-  List<_AuditEntryViewData> _filterAndSort(
-      List<_AuditEntryViewData> entries,
-      ) {
+  List<_AuditEntryViewData> _filterAndSort(List<_AuditEntryViewData> entries) {
     final normalizedQuery = _query.trim().toLowerCase();
     final now = DateTime.now();
     final today = DateUtils.dateOnly(now);
@@ -321,24 +307,27 @@ class _FoodAuditScreenState extends ConsumerState<FoodAuditScreen> {
       _AuditPeriod.lastThirtyDays => now.subtract(const Duration(days: 30)),
     };
 
-    final filtered = entries.where((entry) {
-      if (_selectedAction != null && entry.action != _selectedAction) {
-        return false;
-      }
+    final filtered = entries
+        .where((entry) {
+          if (_selectedAction != null && entry.action != _selectedAction) {
+            return false;
+          }
 
-      if (cutoff != null) {
-        final createdAt = entry.createdAt;
-        if (createdAt == null) return false;
-        if (_period == _AuditPeriod.today) {
-          if (!DateUtils.isSameDay(createdAt.toLocal(), today)) return false;
-        } else if (createdAt.toLocal().isBefore(cutoff)) {
-          return false;
-        }
-      }
+          if (cutoff != null) {
+            final createdAt = entry.createdAt;
+            if (createdAt == null) return false;
+            if (_period == _AuditPeriod.today) {
+              if (!DateUtils.isSameDay(createdAt.toLocal(), today))
+                return false;
+            } else if (createdAt.toLocal().isBefore(cutoff)) {
+              return false;
+            }
+          }
 
-      if (normalizedQuery.isEmpty) return true;
-      return entry.searchText.contains(normalizedQuery);
-    }).toList(growable: false);
+          if (normalizedQuery.isEmpty) return true;
+          return entry.searchText.contains(normalizedQuery);
+        })
+        .toList(growable: false);
 
     final sorted = [...filtered];
     sorted.sort((a, b) {
@@ -450,10 +439,10 @@ class _AuditToolbar extends StatelessWidget {
         suffixIcon: query.isEmpty
             ? null
             : IconButton(
-          tooltip: l10n.foodAuditClearSearch,
-          onPressed: onClearSearch,
-          icon: const Icon(Icons.close_outlined),
-        ),
+                tooltip: l10n.foodAuditClearSearch,
+                onPressed: onClearSearch,
+                icon: const Icon(Icons.close_outlined),
+              ),
         filled: true,
         fillColor: colors.surfaceAlt,
         border: OutlineInputBorder(
@@ -532,13 +521,13 @@ class _AuditToolbar extends StatelessWidget {
           child: isCompact
               ? const Icon(Icons.sort_outlined, size: 20)
               : Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.sort_outlined, size: 20),
-              const SizedBox(width: HoomiSpacing.sm),
-              Text(_sortLabel(l10n, sort)),
-            ],
-          ),
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.sort_outlined, size: 20),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    Text(_sortLabel(l10n, sort)),
+                  ],
+                ),
         ),
       ),
     );
@@ -582,8 +571,7 @@ class _AuditToolbar extends StatelessWidget {
             children: [
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () =>
-                      onFiltersExpandedChanged(!filtersExpanded),
+                  onPressed: () => onFiltersExpandedChanged(!filtersExpanded),
                   icon: Badge(
                     isLabelVisible: activeFilterCount > 0,
                     label: Text('$activeFilterCount'),
@@ -610,9 +598,9 @@ class _AuditToolbar extends StatelessWidget {
             alignment: Alignment.topCenter,
             child: filtersExpanded
                 ? Padding(
-              padding: const EdgeInsets.only(top: HoomiSpacing.md),
-              child: filters,
-            )
+                    padding: const EdgeInsets.only(top: HoomiSpacing.md),
+                    child: filters,
+                  )
                 : const SizedBox.shrink(),
           ),
           const SizedBox(height: HoomiSpacing.md),
@@ -764,10 +752,7 @@ class _AuditFilters extends StatelessWidget {
     );
   }
 
-  static String _periodLabel(
-      AppLocalizations l10n,
-      _AuditPeriod value,
-      ) {
+  static String _periodLabel(AppLocalizations l10n, _AuditPeriod value) {
     return switch (value) {
       _AuditPeriod.all => l10n.foodAuditPeriodAll,
       _AuditPeriod.today => l10n.foodAuditPeriodToday,
@@ -953,10 +938,7 @@ class _AuditGridCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              _IconTextRow(
-                icon: Icons.scale_outlined,
-                text: quantity,
-              ),
+              _IconTextRow(icon: Icons.scale_outlined, text: quantity),
               const SizedBox(height: HoomiSpacing.xs),
               _IconTextRow(
                 icon: Icons.category_outlined,
@@ -1089,7 +1071,6 @@ class _ActionAvatar extends StatelessWidget {
   }
 }
 
-
 class _IconTextRow extends StatelessWidget {
   const _IconTextRow({required this.icon, required this.text});
 
@@ -1108,9 +1089,9 @@ class _IconTextRow extends StatelessWidget {
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: colors.inkSoft,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
           ),
         ),
       ],
@@ -1145,7 +1126,6 @@ class _AnimatedAuditEntry extends StatelessWidget {
     );
   }
 }
-
 
 class _FilteredEmptyState extends StatelessWidget {
   const _FilteredEmptyState({required this.onClear});

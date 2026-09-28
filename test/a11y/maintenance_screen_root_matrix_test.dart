@@ -34,8 +34,7 @@ List<Override> _loadedOverrides() {
       cancelToken: any(named: 'cancelToken'),
     ),
   ).thenAnswer(
-    (_) async =>
-        const MaintenancePage(items: [_entry], total: 1, page: 1),
+    (_) async => const MaintenancePage(items: [_entry], total: 1, page: 1),
   );
   when(
     () => repo.markComplete(

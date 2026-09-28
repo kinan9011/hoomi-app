@@ -88,12 +88,12 @@ class _ShoppingItemLinkSheetState extends ConsumerState<ShoppingItemLinkSheet> {
         results = response.items
             .map(
               (item) => _LinkCandidate(
-            id: item.id,
-            name: item.name,
-            subtitle: '${item.quantity} ${item.unit.toJson()}'.trim(),
-            isFoodItem: true,
-          ),
-        )
+                id: item.id,
+                name: item.name,
+                subtitle: '${item.quantity} ${item.unit.toJson()}'.trim(),
+                isFoodItem: true,
+              ),
+            )
             .toList(growable: false);
       } else {
         final response = await ref
@@ -102,12 +102,12 @@ class _ShoppingItemLinkSheetState extends ConsumerState<ShoppingItemLinkSheet> {
         results = response.items
             .map(
               (item) => _LinkCandidate(
-            id: item.id,
-            name: item.name,
-            subtitle: '${item.quantity} ${item.unit.toJson()}'.trim(),
-            isFoodItem: false,
-          ),
-        )
+                id: item.id,
+                name: item.name,
+                subtitle: '${item.quantity} ${item.unit.toJson()}'.trim(),
+                isFoodItem: false,
+              ),
+            )
             .toList(growable: false);
       }
 
@@ -182,16 +182,16 @@ class _ShoppingItemLinkSheetState extends ConsumerState<ShoppingItemLinkSheet> {
                     suffixIcon: _searchController.text.isEmpty
                         ? null
                         : IconButton(
-                      tooltip: l10n.shoppingClearSearch,
-                      onPressed: () {
-                        _debounce?.cancel();
-                        _searchController.clear();
-                        setState(() {});
-                        _doSearch('');
-                        _searchFocus.requestFocus();
-                      },
-                      icon: const Icon(Icons.clear),
-                    ),
+                            tooltip: l10n.shoppingClearSearch,
+                            onPressed: () {
+                              _debounce?.cancel();
+                              _searchController.clear();
+                              setState(() {});
+                              _doSearch('');
+                              _searchFocus.requestFocus();
+                            },
+                            icon: const Icon(Icons.clear),
+                          ),
                   ),
                   onChanged: _onQueryChanged,
                   onSubmitted: (value) {

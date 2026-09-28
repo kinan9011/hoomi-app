@@ -14,7 +14,11 @@ import '../models/expenses_models.dart';
 /// Create / edit a saved explorer (analysis config).
 /// Phase 109 — UI-12.
 class ExpensesExplorerFormScreen extends ConsumerStatefulWidget {
-  const ExpensesExplorerFormScreen({super.key, this.explorerId, this.showAppBar = true});
+  const ExpensesExplorerFormScreen({
+    super.key,
+    this.explorerId,
+    this.showAppBar = true,
+  });
 
   final String? explorerId;
   final bool showAppBar;
@@ -318,7 +322,9 @@ class _ExpensesExplorerFormScreenState
                           items: [
                             DropdownMenuItem(
                               value: ExplorerChartType.category,
-                              child: Text(l10n.expensesExplorerChartTypeCategory),
+                              child: Text(
+                                l10n.expensesExplorerChartTypeCategory,
+                              ),
                             ),
                             DropdownMenuItem(
                               value: ExplorerChartType.trend,
@@ -334,10 +340,13 @@ class _ExpensesExplorerFormScreenState
                             ),
                             DropdownMenuItem(
                               value: ExplorerChartType.heatmap,
-                              child: Text(l10n.expensesExplorerChartTypeHeatmap),
+                              child: Text(
+                                l10n.expensesExplorerChartTypeHeatmap,
+                              ),
                             ),
                           ],
-                          onChanged: (v) => setState(() => _chartType = v ?? _chartType),
+                          onChanged: (v) =>
+                              setState(() => _chartType = v ?? _chartType),
                         ),
                         const SizedBox(height: HoomiSpacing.md),
                         DropdownButtonFormField<TransactionType?>(

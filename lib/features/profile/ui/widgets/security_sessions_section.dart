@@ -75,9 +75,9 @@ class _SecuritySessionsSectionState
           leading: const Icon(Icons.devices_outlined),
           title: Text(
             l10n.securityActiveSessions,
-            style: HoomiOneUi.mainList(context)?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: HoomiOneUi.mainList(
+              context,
+            )?.copyWith(fontWeight: FontWeight.w600),
           ),
           onExpansionChanged: _onExpansionChanged,
           children: [
@@ -168,8 +168,8 @@ class _SessionTile extends StatelessWidget {
   }
 
   String _formatDate(BuildContext context, DateTime date) => DateFormat.yMMMd(
-        Localizations.localeOf(context).toLanguageTag(),
-      ).format(date);
+    Localizations.localeOf(context).toLanguageTag(),
+  ).format(date);
 }
 
 String _deviceLabel(UserSession session, AppLocalizations l10n) {

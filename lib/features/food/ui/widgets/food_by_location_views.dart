@@ -216,16 +216,15 @@ class _LocationListTile extends StatelessWidget {
                         bucket.displayName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: HoomiSpacing.xs),
                       Text(
                         l10n.foodByLocationItemCount(bucket.count),
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: colors.inkSoft,
-                        ),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
                       ),
                     ],
                   ),
@@ -328,9 +327,7 @@ class _LocationIcon extends StatelessWidget {
       ),
       alignment: Alignment.center,
       child: Icon(
-        bucket.hasLocation
-            ? Icons.place_outlined
-            : Icons.location_off_outlined,
+        bucket.hasLocation ? Icons.place_outlined : Icons.location_off_outlined,
         size: compact ? 20 : 26,
         color: bucket.hasLocation ? colors.accent : colors.warning,
       ),
@@ -405,6 +402,5 @@ class _LocationBucket {
       locationId!.trim().isNotEmpty &&
       locationName.trim().isNotEmpty;
 
-  String get displayName =>
-      hasLocation ? locationName.trim() : noLocationLabel;
+  String get displayName => hasLocation ? locationName.trim() : noLocationLabel;
 }

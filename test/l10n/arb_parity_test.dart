@@ -16,12 +16,12 @@ void main() {
   late Map<String, dynamic> ar;
 
   setUpAll(() {
-    en = json.decode(
-      File('lib/l10n/app_en.arb').readAsStringSync(),
-    ) as Map<String, dynamic>;
-    ar = json.decode(
-      File('lib/l10n/app_ar.arb').readAsStringSync(),
-    ) as Map<String, dynamic>;
+    en =
+        json.decode(File('lib/l10n/app_en.arb').readAsStringSync())
+            as Map<String, dynamic>;
+    ar =
+        json.decode(File('lib/l10n/app_ar.arb').readAsStringSync())
+            as Map<String, dynamic>;
   });
 
   Set<String> messageKeys(Map<String, dynamic> arb) =>
@@ -45,7 +45,8 @@ void main() {
     expect(
       missing,
       isEmpty,
-      reason: '${missing.length} EN key(s) have no AR translation:\n'
+      reason:
+          '${missing.length} EN key(s) have no AR translation:\n'
           '${missing.join('\n')}',
     );
   });
@@ -57,7 +58,8 @@ void main() {
     expect(
       orphans,
       isEmpty,
-      reason: '${orphans.length} AR key(s) do not exist in EN (dead/renamed '
+      reason:
+          '${orphans.length} AR key(s) do not exist in EN (dead/renamed '
           'keys):\n${orphans.join('\n')}',
     );
   });
@@ -76,7 +78,8 @@ void main() {
     expect(
       missing,
       isEmpty,
-      reason: '${missing.length} key(s) dropped a declared placeholder in '
+      reason:
+          '${missing.length} key(s) dropped a declared placeholder in '
           'AR:\n${missing.join('\n')}',
     );
   });

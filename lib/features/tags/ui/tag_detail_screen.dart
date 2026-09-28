@@ -30,9 +30,7 @@ class TagDetailScreen extends ConsumerWidget {
         appBar: AppBar(title: const Text('')),
         body: SafeArea(
           child: CustomScrollView(
-            slivers: [
-              SliverFillRemaining(child: const LoadingView()),
-            ],
+            slivers: [SliverFillRemaining(child: const LoadingView())],
           ),
         ),
       );
@@ -134,136 +132,138 @@ class TagDetailScreen extends ConsumerWidget {
                           children: [
                             Text(
                               state.tag?.name ?? '',
-                            style: textTheme.headlineMedium?.copyWith(
-                              color: colors.ink,
+                              style: textTheme.headlineMedium?.copyWith(
+                                color: colors.ink,
+                              ),
                             ),
-                          ),
-                          if ((state.tag?.description ?? '').isNotEmpty) ...[
-                            SizedBox(height: HoomiSpacing.xs),
+                            if ((state.tag?.description ?? '').isNotEmpty) ...[
+                              SizedBox(height: HoomiSpacing.xs),
+                              Text(
+                                state.tag!.description,
+                                style: textTheme.bodyMedium?.copyWith(
+                                  color: colors.inkSoft,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: HoomiSpacing.xs),
                             Text(
-                              state.tag!.description,
+                              '${state.tag?.itemCount ?? state.total} items tagged',
                               style: textTheme.bodyMedium?.copyWith(
                                 color: colors.inkSoft,
                               ),
                             ),
                           ],
-                          const SizedBox(height: HoomiSpacing.xs),
-                          Text(
-                            '${state.tag?.itemCount ?? state.total} items tagged',
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            // Section header "Items"
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  HoomiSpacing.md,
+                  12,
+                  HoomiSpacing.md,
+                  HoomiSpacing.sm,
+                ),
+                child: Text(
+                  'ITEMS',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colors.inkSoft,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+              ),
+            ),
+
+            // Empty state
+            if (state.status == TagDetailStatus.empty)
+              SliverFillRemaining(
+                child: EmptyStateView(
+                  icon: Icons.label_off_outlined,
+                  title: 'No items with this tag',
+                  subtitle: 'Add this tag to an item to see it here.',
+                ),
+              )
+            else ...[
+              // Item list
+              SliverList(
+                delegate: SliverChildBuilderDelegate((context, index) {
+                  final item = state.items[index];
+                  final value = item.insuranceValue ?? item.purchasePrice;
+                  return ListTile(
+                    leading: ClipRRect(
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusMd,
+                      ),
+                      child: item.thumbnailId != null || item.imageId != null
+                          ? SizedBox(
+                              width: 60,
+                              height: 60,
+                              child: Icon(
+                                Icons.image_outlined,
+                                size: 32,
+                                color: colors.inkSoft,
+                              ),
+                            )
+                          : Container(
+                              width: 60,
+                              height: 60,
+                              color: colors.surfaceAlt,
+                              child: Icon(
+                                Icons.inventory_2_outlined,
+                                size: 32,
+                                color: colors.inkSoft,
+                              ),
+                            ),
+                    ),
+                    title: Text(
+                      item.name,
+                      style: textTheme.titleMedium?.copyWith(color: colors.ink),
+                    ),
+                    subtitle: Text(
+                      item.location?.name ?? '',
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: colors.inkSoft,
+                      ),
+                    ),
+                    trailing: value != null
+                        ? Text(
+                            value.toString(),
                             style: textTheme.bodyMedium?.copyWith(
                               color: colors.inkSoft,
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-
-          // Section header "Items"
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                HoomiSpacing.md,
-                12,
-                HoomiSpacing.md,
-                HoomiSpacing.sm,
-              ),
-              child: Text(
-                'ITEMS',
-                style: textTheme.bodySmall?.copyWith(
-                  color: colors.inkSoft,
-                  letterSpacing: 0.8,
-                ),
-              ),
-            ),
-          ),
-
-          // Empty state
-          if (state.status == TagDetailStatus.empty)
-            SliverFillRemaining(
-              child: EmptyStateView(
-                icon: Icons.label_off_outlined,
-                title: 'No items with this tag',
-                subtitle: 'Add this tag to an item to see it here.',
-              ),
-            )
-          else ...[
-            // Item list
-            SliverList(
-              delegate: SliverChildBuilderDelegate((context, index) {
-                final item = state.items[index];
-                final value = item.insuranceValue ?? item.purchasePrice;
-                return ListTile(
-                  leading: ClipRRect(
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                    child: item.thumbnailId != null || item.imageId != null
-                        ? SizedBox(
-                            width: 60,
-                            height: 60,
-                            child: Icon(
-                              Icons.image_outlined,
-                              size: 32,
-                              color: colors.inkSoft,
-                            ),
                           )
-                        : Container(
-                            width: 60,
-                            height: 60,
-                            color: colors.surfaceAlt,
-                            child: Icon(
-                              Icons.inventory_2_outlined,
-                              size: 32,
-                              color: colors.inkSoft,
-                            ),
-                          ),
-                  ),
-                  title: Text(
-                    item.name,
-                    style: textTheme.titleMedium?.copyWith(color: colors.ink),
-                  ),
-                  subtitle: Text(
-                    item.location?.name ?? '',
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colors.inkSoft,
-                    ),
-                  ),
-                  trailing: value != null
-                      ? Text(
-                          value.toString(),
-                          style: textTheme.bodyMedium?.copyWith(
-                            color: colors.inkSoft,
-                          ),
-                        )
-                      : null,
-                );
-              }, childCount: state.items.length),
-            ),
-
-            // Pagination footer
-            if (state.hasMore)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: state.isLoadingMore
-                      ? LinearProgressIndicator(color: colors.accent)
-                      : Center(
-                          child: TextButton(
-                            style: TextButton.styleFrom(
-                              foregroundColor: colors.accent,
-                            ),
-                            onPressed: controller.loadMore,
-                            child: const Text('Load more items'),
-                          ),
-                        ),
-                ),
+                        : null,
+                  );
+                }, childCount: state.items.length),
               ),
+
+              // Pagination footer
+              if (state.hasMore)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: state.isLoadingMore
+                        ? LinearProgressIndicator(color: colors.accent)
+                        : Center(
+                            child: TextButton(
+                              style: TextButton.styleFrom(
+                                foregroundColor: colors.accent,
+                              ),
+                              onPressed: controller.loadMore,
+                              child: const Text('Load more items'),
+                            ),
+                          ),
+                  ),
+                ),
+            ],
           ],
-        ],
-      ),
+        ),
       ),
     );
   }

@@ -69,8 +69,16 @@ class _FakeAnalyticsController extends PrintingAnalyticsController {
       ),
       consumption: const ConsumptionResponse(
         months: [
-          ConsumptionMonth(month: '2026-07', weightUsedG: 400, volumeUsedMl: 320),
-          ConsumptionMonth(month: '2026-08', weightUsedG: 520, volumeUsedMl: 410),
+          ConsumptionMonth(
+            month: '2026-07',
+            weightUsedG: 400,
+            volumeUsedMl: 320,
+          ),
+          ConsumptionMonth(
+            month: '2026-08',
+            weightUsedG: 520,
+            volumeUsedMl: 410,
+          ),
         ],
       ),
       breakdown: const BreakdownResponse(

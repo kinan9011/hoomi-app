@@ -54,11 +54,7 @@ class SecurityWebAuthnSection extends ConsumerWidget {
                   color: colors.accentSoft,
                   borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
                 ),
-                child: Icon(
-                  Icons.fingerprint,
-                  color: colors.accent,
-                  size: 24,
-                ),
+                child: Icon(Icons.fingerprint, color: colors.accent, size: 24),
               ),
               const SizedBox(width: HoomiSpacing.md),
               Text(

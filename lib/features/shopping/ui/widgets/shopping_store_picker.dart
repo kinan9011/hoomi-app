@@ -23,7 +23,8 @@ class ShoppingStorePicker extends ConsumerWidget {
     final state = ref.watch(shoppingStoresControllerProvider);
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final isLoading = state.status == ShoppingStoresStatus.initial ||
+    final isLoading =
+        state.status == ShoppingStoresStatus.initial ||
         state.status == ShoppingStoresStatus.loading;
 
     if (isLoading && state.stores.isEmpty) {

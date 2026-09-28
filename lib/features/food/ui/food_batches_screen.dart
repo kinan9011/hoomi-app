@@ -30,8 +30,7 @@ class FoodBatchesScreen extends ConsumerStatefulWidget {
   final String itemId;
 
   @override
-  ConsumerState<FoodBatchesScreen> createState() =>
-      _FoodBatchesScreenState();
+  ConsumerState<FoodBatchesScreen> createState() => _FoodBatchesScreenState();
 }
 
 class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
@@ -70,18 +69,15 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
             ),
         ],
       ),
-      body: SafeArea(
-        top: false,
-        child: _buildBody(context, state, controller),
-      ),
+      body: SafeArea(top: false, child: _buildBody(context, state, controller)),
     );
   }
 
   Widget _buildBody(
-      BuildContext context,
-      FoodBatchesState state,
-      FoodBatchesController controller,
-      ) {
+    BuildContext context,
+    FoodBatchesState state,
+    FoodBatchesController controller,
+  ) {
     final l10n = AppLocalizations.of(context)!;
 
     if (state.status == FoodBatchesStatus.loading && state.batches.isEmpty) {
@@ -178,25 +174,19 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
               child: _NoResultsState(onClear: _clearFilters),
             )
           else
-            ..._buildResultsSlivers(
-              context,
-              filteredBatches,
-              controller,
-            ),
-          const SliverToBoxAdapter(
-            child: SizedBox(height: HoomiSpacing.xl),
-          ),
+            ..._buildResultsSlivers(context, filteredBatches, controller),
+          const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl)),
         ],
       ),
     );
   }
 
   Widget _buildToolbar(
-      BuildContext context, {
-        required int totalCount,
-        required int shownCount,
-        required FoodBatchesController controller,
-      }) {
+    BuildContext context, {
+    required int totalCount,
+    required int shownCount,
+    required FoodBatchesController controller,
+  }) {
     final l10n = AppLocalizations.of(context)!;
 
     return LayoutBuilder(
@@ -298,10 +288,10 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
   }
 
   List<Widget> _buildResultsSlivers(
-      BuildContext context,
-      List<FoodItemBatchOut> batches,
-      FoodBatchesController controller,
-      ) {
+    BuildContext context,
+    List<FoodItemBatchOut> batches,
+    FoodBatchesController controller,
+  ) {
     switch (_viewMode) {
       case _BatchViewMode.list:
         return [
@@ -315,7 +305,7 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
             sliver: SliverList.separated(
               itemCount: batches.length,
               separatorBuilder: (_, _) =>
-              const SizedBox(height: HoomiSpacing.sm),
+                  const SizedBox(height: HoomiSpacing.sm),
               itemBuilder: (context, index) {
                 final batch = batches[index];
                 return _AnimatedBatchEntry(
@@ -325,8 +315,7 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
                     compact: true,
                     onTap: () => _openEditSheet(context, controller, batch),
                     onEdit: () => _openEditSheet(context, controller, batch),
-                    onDelete: () =>
-                        _confirmDelete(context, controller, batch),
+                    onDelete: () => _confirmDelete(context, controller, batch),
                   ),
                 );
               },
@@ -359,8 +348,7 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
                     compact: false,
                     onTap: () => _openEditSheet(context, controller, batch),
                     onEdit: () => _openEditSheet(context, controller, batch),
-                    onDelete: () =>
-                        _confirmDelete(context, controller, batch),
+                    onDelete: () => _confirmDelete(context, controller, batch),
                   ),
                 );
               },
@@ -381,10 +369,8 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
                 ),
                 child: _BatchTable(
                   batches: batches,
-                  onOpen: (batch) =>
-                      _openEditSheet(context, controller, batch),
-                  onEdit: (batch) =>
-                      _openEditSheet(context, controller, batch),
+                  onOpen: (batch) => _openEditSheet(context, controller, batch),
+                  onEdit: (batch) => _openEditSheet(context, controller, batch),
                   onDelete: (batch) =>
                       _confirmDelete(context, controller, batch),
                 ),
@@ -397,26 +383,32 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
 
   List<FoodItemBatchOut> _filterAndSort(List<FoodItemBatchOut> source) {
     final query = _searchController.text.trim().toLowerCase();
-    final filtered = source.where((batch) {
-      final matchesQuery = query.isEmpty ||
-          batch.batchNumber.toLowerCase().contains(query) ||
-          batch.lotNumber.toLowerCase().contains(query) ||
-          batch.manufacturer.toLowerCase().contains(query) ||
-          batch.notes.toLowerCase().contains(query);
-      if (!matchesQuery) return false;
+    final filtered = source
+        .where((batch) {
+          final matchesQuery =
+              query.isEmpty ||
+              batch.batchNumber.toLowerCase().contains(query) ||
+              batch.lotNumber.toLowerCase().contains(query) ||
+              batch.manufacturer.toLowerCase().contains(query) ||
+              batch.notes.toLowerCase().contains(query);
+          if (!matchesQuery) return false;
 
-      final days = _daysUntilExpiry(batch.expiryDate);
-      return switch (_statusFilter) {
-        _BatchStatusFilter.all => true,
-        _BatchStatusFilter.active =>
-        batch.consumedAt == null && (days == null || days >= 0),
-        _BatchStatusFilter.expiringSoon =>
-        batch.consumedAt == null && days != null && days >= 0 && days <= 7,
-        _BatchStatusFilter.expired =>
-        batch.consumedAt == null && days != null && days < 0,
-        _BatchStatusFilter.consumed => batch.consumedAt != null,
-      };
-    }).toList(growable: false);
+          final days = _daysUntilExpiry(batch.expiryDate);
+          return switch (_statusFilter) {
+            _BatchStatusFilter.all => true,
+            _BatchStatusFilter.active =>
+              batch.consumedAt == null && (days == null || days >= 0),
+            _BatchStatusFilter.expiringSoon =>
+              batch.consumedAt == null &&
+                  days != null &&
+                  days >= 0 &&
+                  days <= 7,
+            _BatchStatusFilter.expired =>
+              batch.consumedAt == null && days != null && days < 0,
+            _BatchStatusFilter.consumed => batch.consumedAt != null,
+          };
+        })
+        .toList(growable: false);
 
     final sorted = filtered.toList(growable: true)
       ..sort((a, b) {
@@ -446,7 +438,7 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
 
   bool get _hasActiveFilters =>
       _searchController.text.isNotEmpty ||
-          _statusFilter != _BatchStatusFilter.all;
+      _statusFilter != _BatchStatusFilter.all;
 
   void _clearFilters() {
     _searchController.clear();
@@ -454,16 +446,16 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
   }
 
   Future<void> _openSortSheet(BuildContext context) async {
-    final result = await showModalBottomSheet<
-        ({_BatchSortKey key, bool ascending})>(
-      context: context,
-      showDragHandle: true,
-      useSafeArea: true,
-      builder: (context) => _BatchSortSheet(
-        initialKey: _sortKey,
-        initialAscending: _ascending,
-      ),
-    );
+    final result =
+        await showModalBottomSheet<({_BatchSortKey key, bool ascending})>(
+          context: context,
+          showDragHandle: true,
+          useSafeArea: true,
+          builder: (context) => _BatchSortSheet(
+            initialKey: _sortKey,
+            initialAscending: _ascending,
+          ),
+        );
     if (result == null || !mounted) return;
     setState(() {
       _sortKey = result.key;
@@ -471,10 +463,7 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
     });
   }
 
-  void _openAddSheet(
-      BuildContext context,
-      FoodBatchesController controller,
-      ) {
+  void _openAddSheet(BuildContext context, FoodBatchesController controller) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -500,10 +489,10 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
   }
 
   void _openEditSheet(
-      BuildContext context,
-      FoodBatchesController controller,
-      FoodItemBatchOut batch,
-      ) {
+    BuildContext context,
+    FoodBatchesController controller,
+    FoodItemBatchOut batch,
+  ) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -542,10 +531,10 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
   }
 
   Future<void> _confirmDelete(
-      BuildContext context,
-      FoodBatchesController controller,
-      FoodItemBatchOut batch,
-      ) async {
+    BuildContext context,
+    FoodBatchesController controller,
+    FoodItemBatchOut batch,
+  ) async {
     final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
@@ -571,12 +560,8 @@ class _FoodBatchesScreenState extends ConsumerState<FoodBatchesScreen> {
   }
 }
 
-
 class _BatchSummary extends StatelessWidget {
-  const _BatchSummary({
-    required this.batches,
-    required this.onFilterSelected,
-  });
+  const _BatchSummary({required this.batches, required this.onFilterSelected});
 
   final List<FoodItemBatchOut> batches;
   final ValueChanged<_BatchStatusFilter> onFilterSelected;
@@ -590,10 +575,7 @@ class _BatchSummary extends StatelessWidget {
     }).length;
     final expiring = batches.where((batch) {
       final days = _daysUntilExpiry(batch.expiryDate);
-      return batch.consumedAt == null &&
-          days != null &&
-          days >= 0 &&
-          days <= 7;
+      return batch.consumedAt == null && days != null && days >= 0 && days <= 7;
     }).length;
     final expired = batches.where((batch) {
       final days = _daysUntilExpiry(batch.expiryDate);
@@ -602,28 +584,28 @@ class _BatchSummary extends StatelessWidget {
 
     final entries = [
       (
-      label: l10n.pantryBatchesSummaryTotal,
-      value: batches.length,
-      icon: Icons.inventory_2_outlined,
-      filter: _BatchStatusFilter.all,
+        label: l10n.pantryBatchesSummaryTotal,
+        value: batches.length,
+        icon: Icons.inventory_2_outlined,
+        filter: _BatchStatusFilter.all,
       ),
       (
-      label: l10n.pantryBatchesSummaryActive,
-      value: active,
-      icon: Icons.check_circle_outline_rounded,
-      filter: _BatchStatusFilter.active,
+        label: l10n.pantryBatchesSummaryActive,
+        value: active,
+        icon: Icons.check_circle_outline_rounded,
+        filter: _BatchStatusFilter.active,
       ),
       (
-      label: l10n.pantryBatchesSummaryExpiring,
-      value: expiring,
-      icon: Icons.schedule_outlined,
-      filter: _BatchStatusFilter.expiringSoon,
+        label: l10n.pantryBatchesSummaryExpiring,
+        value: expiring,
+        icon: Icons.schedule_outlined,
+        filter: _BatchStatusFilter.expiringSoon,
       ),
       (
-      label: l10n.pantryBatchesSummaryExpired,
-      value: expired,
-      icon: Icons.event_busy_outlined,
-      filter: _BatchStatusFilter.expired,
+        label: l10n.pantryBatchesSummaryExpired,
+        value: expired,
+        icon: Icons.event_busy_outlined,
+        filter: _BatchStatusFilter.expired,
       ),
     ];
 
@@ -767,10 +749,7 @@ class _StatusFilterBar extends StatelessWidget {
     final entries = [
       (_BatchStatusFilter.all, l10n.pantryBatchesFilterAll),
       (_BatchStatusFilter.active, l10n.pantryBatchesFilterActive),
-      (
-      _BatchStatusFilter.expiringSoon,
-      l10n.pantryBatchesFilterExpiringSoon,
-      ),
+      (_BatchStatusFilter.expiringSoon, l10n.pantryBatchesFilterExpiringSoon),
       (_BatchStatusFilter.expired, l10n.pantryBatchesFilterExpired),
       (_BatchStatusFilter.consumed, l10n.pantryBatchesFilterConsumed),
     ];
@@ -828,58 +807,54 @@ class _BatchCard extends StatelessWidget {
         onTap: onTap,
         child: compact
             ? Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _BatchLeadingIcon(batch: batch),
-            const SizedBox(width: HoomiSpacing.md),
-            Expanded(child: _BatchDetails(batch: batch)),
-            const SizedBox(width: HoomiSpacing.sm),
-            _BatchActions(
-              onEdit: onEdit,
-              onDelete: onDelete,
-            ),
-          ],
-        )
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _BatchLeadingIcon(batch: batch),
+                  const SizedBox(width: HoomiSpacing.md),
+                  Expanded(child: _BatchDetails(batch: batch)),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  _BatchActions(onEdit: onEdit, onDelete: onDelete),
+                ],
+              )
             : Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _BatchLeadingIcon(batch: batch),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(
-                  child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
+                      _BatchLeadingIcon(batch: batch),
+                      const SizedBox(width: HoomiSpacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: HoomiSpacing.xs),
+                            Text(
+                              l10n.pantryBatchesQuantityValue(quantity),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.inkSoft,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Text(
-                        l10n.pantryBatchesQuantityValue(quantity),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.inkSoft,
-                        ),
-                      ),
+                      _BatchActions(onEdit: onEdit, onDelete: onDelete),
                     ],
                   ),
-                ),
-                _BatchActions(
-                  onEdit: onEdit,
-                  onDelete: onDelete,
-                ),
-              ],
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Expanded(child: _BatchDetails(batch: batch, showTitle: false)),
-          ],
-        ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  Expanded(
+                    child: _BatchDetails(batch: batch, showTitle: false),
+                  ),
+                ],
+              ),
       ),
     );
   }
@@ -1049,7 +1024,9 @@ class _BatchActions extends StatelessWidget {
             leading: Icon(Icons.delete_outline, color: colors.danger),
             title: Text(
               l10n.pantryBatchDeleteAction,
-              style: TextStyle(color: _semanticForeground(context, colors.danger)),
+              style: TextStyle(
+                color: _semanticForeground(context, colors.danger),
+              ),
             ),
           ),
         ),
@@ -1074,9 +1051,7 @@ class _ExpiryChip extends StatelessWidget {
       0 => l10n.foodBatchExpiresToday,
       1 => l10n.foodBatchExpiresTomorrow,
       <= 7 => l10n.foodBatchExpiresInDays(days),
-      _ => l10n.foodBatchExpiresOn(
-        DateFormat.yMMMd(locale).format(expiryDate),
-      ),
+      _ => l10n.foodBatchExpiresOn(DateFormat.yMMMd(locale).format(expiryDate)),
     };
     final color = days < 0
         ? colors.danger
@@ -1091,7 +1066,6 @@ class _ExpiryChip extends StatelessWidget {
     );
   }
 }
-
 
 class _BatchTable extends StatelessWidget {
   const _BatchTable({
@@ -1153,7 +1127,11 @@ class _BatchTable extends StatelessWidget {
                     ),
                   ),
                   DataCell(
-                    Text(NumberFormat.decimalPattern(locale).format(batch.quantity)),
+                    Text(
+                      NumberFormat.decimalPattern(
+                        locale,
+                      ).format(batch.quantity),
+                    ),
                   ),
                   DataCell(
                     batch.expiryDate == null
@@ -1165,8 +1143,8 @@ class _BatchTable extends StatelessWidget {
                       batch.price == null
                           ? '—'
                           : NumberFormat.simpleCurrency(
-                        locale: locale,
-                      ).format(batch.price),
+                              locale: locale,
+                            ).format(batch.price),
                     ),
                   ),
                   DataCell(
@@ -1287,10 +1265,9 @@ class _BatchSortSheetState extends State<_BatchSortSheet> {
           ),
           const SizedBox(height: HoomiSpacing.lg),
           FilledButton(
-            onPressed: () => Navigator.of(context).pop((
-            key: _selectedKey,
-            ascending: _ascending,
-            )),
+            onPressed: () => Navigator.of(
+              context,
+            ).pop((key: _selectedKey, ascending: _ascending)),
             child: Text(l10n.pantryBatchesSortApply),
           ),
         ],
@@ -1310,9 +1287,7 @@ class _AnimatedBatchEntry extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       key: ValueKey(index),
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(
-        milliseconds: 180 + (index.clamp(0, 6).toInt() * 35),
-      ),
+      duration: Duration(milliseconds: 180 + (index.clamp(0, 6).toInt() * 35)),
       curve: Curves.easeOutCubic,
       builder: (context, value, child) => Opacity(
         opacity: value,
@@ -1373,7 +1348,6 @@ class _NoResultsState extends StatelessWidget {
   }
 }
 
-
 int? _daysUntilExpiry(DateTime? value) {
   if (value == null) return null;
   final today = DateUtils.dateOnly(DateTime.now());
@@ -1389,22 +1363,14 @@ int _applySortDirection(int comparison, {required bool ascending}) {
   return ascending ? comparison : -comparison;
 }
 
-int _compareNullableDates(
-    DateTime? a,
-    DateTime? b, {
-      required bool ascending,
-    }) {
+int _compareNullableDates(DateTime? a, DateTime? b, {required bool ascending}) {
   if (a == null && b == null) return 0;
   if (a == null) return 1;
   if (b == null) return -1;
   return _applySortDirection(a.compareTo(b), ascending: ascending);
 }
 
-int _compareNullableNumbers(
-    num? a,
-    num? b, {
-      required bool ascending,
-    }) {
+int _compareNullableNumbers(num? a, num? b, {required bool ascending}) {
   if (a == null && b == null) return 0;
   if (a == null) return 1;
   if (b == null) return -1;

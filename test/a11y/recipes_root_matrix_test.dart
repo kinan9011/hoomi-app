@@ -44,19 +44,18 @@ void main() {
     },
   );
 
-  testWidgets(
-    'RecipesScreen meets tap-target and label guidelines at 390/en',
-    (tester) async {
-      await pumpScreenAt(
-        tester,
-        screenBuilder: () => const RecipesScreen(showAppBar: true),
-        overrides: buildOverrides(),
-        width: 390,
-        locale: kMatrixLocaleEn,
-      );
+  testWidgets('RecipesScreen meets tap-target and label guidelines at 390/en', (
+    tester,
+  ) async {
+    await pumpScreenAt(
+      tester,
+      screenBuilder: () => const RecipesScreen(showAppBar: true),
+      overrides: buildOverrides(),
+      width: 390,
+      locale: kMatrixLocaleEn,
+    );
 
-      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-    },
-  );
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+  });
 }

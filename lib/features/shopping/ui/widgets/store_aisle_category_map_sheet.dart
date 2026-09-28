@@ -40,8 +40,9 @@ class _StoreAisleCategoryMapSheetState
     _selected = <String, Set<String>>{
       for (final aisle in widget.store.aisles)
         if (aisle.id != null)
-          aisle.id!: (widget.store.aisleCategoryMap[aisle.id!] ?? const <String>[])
-              .toSet(),
+          aisle.id!:
+              (widget.store.aisleCategoryMap[aisle.id!] ?? const <String>[])
+                  .toSet(),
     };
     _loadCategories();
   }
@@ -74,8 +75,8 @@ class _StoreAisleCategoryMapSheetState
 
   void _toggle(String aisleId, String categoryId) {
     setState(() {
-      final isCurrentlySelected =
-      (_selected[aisleId] ?? const <String>{}).contains(categoryId);
+      final isCurrentlySelected = (_selected[aisleId] ?? const <String>{})
+          .contains(categoryId);
 
       for (final entry in _selected.entries) {
         entry.value.remove(categoryId);
@@ -104,20 +105,20 @@ class _StoreAisleCategoryMapSheetState
       await ref
           .read(shoppingStoresControllerProvider.notifier)
           .updateStore(
-        widget.store.id,
-        StoreUpdate(
-          name: widget.store.name,
-          description: widget.store.description,
-          address: widget.store.address,
-          color: widget.store.color,
-          aisles: widget.store.aisles,
-          aisleCategoryMap: mapping,
-        ),
-      );
+            widget.store.id,
+            StoreUpdate(
+              name: widget.store.name,
+              description: widget.store.description,
+              address: widget.store.address,
+              color: widget.store.color,
+              aisles: widget.store.aisles,
+              aisleCategoryMap: mapping,
+            ),
+          );
       if (!mounted) return;
       succeeded =
           ref.read(shoppingStoresControllerProvider).mutationStatus ==
-              ShoppingMutationStatus.success;
+          ShoppingMutationStatus.success;
     } catch (_) {
       succeeded = false;
     }
@@ -162,10 +163,7 @@ class _StoreAisleCategoryMapSheetState
           child: Align(
             alignment: Alignment.bottomCenter,
             child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: 760,
-                maxHeight: maxHeight,
-              ),
+              constraints: BoxConstraints(maxWidth: 760, maxHeight: maxHeight),
               child: Material(
                 color: theme.scaffoldBackgroundColor,
                 clipBehavior: Clip.antiAlias,
@@ -206,14 +204,15 @@ class _StoreAisleCategoryMapSheetState
                                     Text(
                                       l10n.shoppingAisleMappingTitle,
                                       style: theme.textTheme.headlineSmall
-                                          ?.copyWith(fontWeight: FontWeight.w700),
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                     ),
                                     const SizedBox(height: HoomiSpacing.xs),
                                     Text(
                                       l10n.shoppingAisleMappingDescription,
-                                      style: theme.textTheme.bodyMedium?.copyWith(
-                                        color: colors.inkMuted,
-                                      ),
+                                      style: theme.textTheme.bodyMedium
+                                          ?.copyWith(color: colors.inkMuted),
                                     ),
                                   ],
                                 ),
@@ -245,19 +244,20 @@ class _StoreAisleCategoryMapSheetState
                             child: Text(l10n.shoppingCancel),
                           );
                           final save = FilledButton(
-                            onPressed: _submitting ||
-                                _loading ||
-                                _loadFailed ||
-                                widget.store.aisles.isEmpty
+                            onPressed:
+                                _submitting ||
+                                    _loading ||
+                                    _loadFailed ||
+                                    widget.store.aisles.isEmpty
                                 ? null
                                 : _save,
                             child: _submitting
                                 ? const SizedBox.square(
-                              dimension: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
-                            )
+                                    dimension: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
                                 : Text(l10n.shoppingSaveMapping),
                           );
 
@@ -355,9 +355,11 @@ class _StoreAisleCategoryMapSheetState
                     for (final category in _categories)
                       FilterChip(
                         label: Text(category.name),
-                        selected: aisleId != null &&
-                            (_selected[aisleId] ?? const <String>{})
-                                .contains(category.id),
+                        selected:
+                            aisleId != null &&
+                            (_selected[aisleId] ?? const <String>{}).contains(
+                              category.id,
+                            ),
                         onSelected: aisleId == null || _submitting
                             ? null
                             : (_) => _toggle(aisleId, category.id),

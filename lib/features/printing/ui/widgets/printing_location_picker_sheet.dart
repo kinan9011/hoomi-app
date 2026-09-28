@@ -120,9 +120,7 @@ class _PrintingLocationPickerSheetState
               state.locationTree.isNotEmpty)
             const SizedBox(height: HoomiSpacing.md),
           const Divider(height: 1),
-          Flexible(
-            child: _buildList(context, l10n, state, textTheme, colors),
-          ),
+          Flexible(child: _buildList(context, l10n, state, textTheme, colors)),
         ],
       ),
     );
@@ -164,10 +162,9 @@ class _PrintingLocationPickerSheetState
           continue;
         }
 
-        final hasMatchingChildren =
-            _searchQuery.isEmpty
-                ? child.children.isNotEmpty
-                : child.children.any((c) => _matchesSearch(c, _searchQuery));
+        final hasMatchingChildren = _searchQuery.isEmpty
+            ? child.children.isNotEmpty
+            : child.children.any((c) => _matchesSearch(c, _searchQuery));
         final isExpanded =
             _expandedIds.contains(child.id) || _searchQuery.isNotEmpty;
 
@@ -263,10 +260,9 @@ class _ClearTile extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        color:
-            selected
-                ? colors.primary.withValues(alpha: 0.1)
-                : Colors.transparent,
+        color: selected
+            ? colors.primary.withValues(alpha: 0.1)
+            : Colors.transparent,
         padding: const EdgeInsets.symmetric(
           horizontal: HoomiSpacing.md,
           vertical: HoomiSpacing.sm,
@@ -320,10 +316,9 @@ class _LocationNodeRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        color:
-            selected
-                ? colors.primary.withValues(alpha: 0.1)
-                : Colors.transparent,
+        color: selected
+            ? colors.primary.withValues(alpha: 0.1)
+            : Colors.transparent,
         padding: EdgeInsets.only(
           left: HoomiSpacing.md + (node.depth * 24.0),
           right: HoomiSpacing.md,

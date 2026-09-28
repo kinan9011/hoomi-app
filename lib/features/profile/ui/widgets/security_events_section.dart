@@ -42,9 +42,9 @@ class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
           leading: const Icon(Icons.history_outlined),
           title: Text(
             l10n.securityRecentEvents,
-            style: HoomiOneUi.mainList(context)?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: HoomiOneUi.mainList(
+              context,
+            )?.copyWith(fontWeight: FontWeight.w600),
           ),
           onExpansionChanged: _onExpansionChanged,
           children: [

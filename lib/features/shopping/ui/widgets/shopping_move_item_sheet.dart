@@ -47,11 +47,15 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
     final normalizedQuery = _query.trim().toLowerCase();
     final filtered = state.items
         .where((list) => list.id != widget.currentListId)
-        .where((list) =>
-    list.status == ShoppingListStatus.active && !list.isTemplate)
-        .where((list) =>
-    normalizedQuery.isEmpty ||
-        list.name.toLowerCase().contains(normalizedQuery))
+        .where(
+          (list) =>
+              list.status == ShoppingListStatus.active && !list.isTemplate,
+        )
+        .where(
+          (list) =>
+              normalizedQuery.isEmpty ||
+              list.name.toLowerCase().contains(normalizedQuery),
+        )
         .toList(growable: false);
 
     return SafeArea(
@@ -94,13 +98,13 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
                     suffixIcon: _query.isEmpty
                         ? null
                         : IconButton(
-                      tooltip: l10n.shoppingClearSearch,
-                      onPressed: () {
-                        _searchController.clear();
-                        setState(() => _query = '');
-                      },
-                      icon: const Icon(Icons.clear),
-                    ),
+                            tooltip: l10n.shoppingClearSearch,
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _query = '');
+                            },
+                            icon: const Icon(Icons.clear),
+                          ),
                   ),
                   onChanged: (value) => setState(() => _query = value),
                 ),
@@ -174,9 +178,9 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
           subtitle: Text(l10n.shoppingListItemsCount(list.itemCount)),
           trailing: moving
               ? const SizedBox.square(
-            dimension: 20,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          )
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
               : Icon(shoppingForwardIcon(context)),
           enabled: _movingToListId == null,
           onTap: () => _move(list),
@@ -200,9 +204,9 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
       );
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.shoppingMoveItemFailure)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.shoppingMoveItemFailure)));
       setState(() => _movingToListId = null);
     }
   }

@@ -80,7 +80,8 @@ final _foodItemFixtures = <FoodItemOut>[
 
 /// Fake food controller: seeds state directly, never calls the repository.
 class _FakeFoodController extends FoodController {
-  _FakeFoodController() : super(repository: _stubRepo, cancelToken: CancelToken()) {
+  _FakeFoodController()
+    : super(repository: _stubRepo, cancelToken: CancelToken()) {
     state = const FoodState.initial().copyWith(
       items: _foodItemFixtures,
       total: _foodItemFixtures.length,
@@ -110,10 +111,8 @@ List<Override> _buildOverrides() {
       ),
     ),
     foodExpiryStatsProvider.overrideWith(
-      (ref) async => const FoodExpiryStats(
-        expiredCount: 0,
-        expiringSoonCount: 2,
-      ),
+      (ref) async =>
+          const FoodExpiryStats(expiredCount: 0, expiringSoonCount: 2),
     ),
   ];
 }

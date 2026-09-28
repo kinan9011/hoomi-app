@@ -98,20 +98,19 @@ void main() {
     },
   );
 
-  testWidgets(
-    'CalendarScreen meets tap-target size guidelines at 390/en',
-    (tester) async {
-      await pumpScreenAt(
-        tester,
-        screenBuilder: () => const CalendarScreen(),
-        overrides: _loadedOverrides(),
-        width: 390,
-        locale: kMatrixLocaleEn,
-      );
+  testWidgets('CalendarScreen meets tap-target size guidelines at 390/en', (
+    tester,
+  ) async {
+    await pumpScreenAt(
+      tester,
+      screenBuilder: () => const CalendarScreen(),
+      overrides: _loadedOverrides(),
+      width: 390,
+      locale: kMatrixLocaleEn,
+    );
 
-      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-    },
-  );
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+  });
 
   testWidgets(
     'CalendarScreen day cells are labeled for screen readers',

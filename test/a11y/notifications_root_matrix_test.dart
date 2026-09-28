@@ -57,8 +57,7 @@ List<Override> _loadedOverrides() {
       cancelToken: any(named: 'cancelToken'),
     ),
   ).thenAnswer(
-    (_) async =>
-        PaginatedNotifications(items: _notifications(), total: 2),
+    (_) async => PaginatedNotifications(items: _notifications(), total: 2),
   );
   when(
     () => mockRepo.deleteNotification(
@@ -77,9 +76,7 @@ List<Override> _loadedOverrides() {
     repository: mockRepo,
   );
 
-  return [
-    notificationsControllerProvider.overrideWith((ref) => controller),
-  ];
+  return [notificationsControllerProvider.overrideWith((ref) => controller)];
 }
 
 void main() {

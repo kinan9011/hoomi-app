@@ -14,7 +14,11 @@ import '../models/expenses_models.dart';
 
 /// Create / edit a template (Phase 104 — UI-07).
 class ExpensesTemplateFormScreen extends ConsumerStatefulWidget {
-  const ExpensesTemplateFormScreen({super.key, this.templateId, this.showAppBar = true});
+  const ExpensesTemplateFormScreen({
+    super.key,
+    this.templateId,
+    this.showAppBar = true,
+  });
 
   final String? templateId;
   final bool showAppBar;
@@ -137,14 +141,17 @@ class _ExpensesTemplateFormScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final title = _isEdit ? l10n.expensesEditTemplateCta : l10n.expensesAddTemplateCta;
+    final title = _isEdit
+        ? l10n.expensesEditTemplateCta
+        : l10n.expensesAddTemplateCta;
 
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       bottomNavigationBar: HoomiOneUiSubmitBar(
         isSubmitting: _saving,
         submitLabel: l10n.expensesTemplateSave,
-        cancelLabel: l10n.expensesTemplateDeleteCancel, // Use existing l10n for cancel
+        cancelLabel:
+            l10n.expensesTemplateDeleteCancel, // Use existing l10n for cancel
         onCancel: () => context.pop(),
         onSubmit: _saving ? null : _save,
       ),
@@ -180,7 +187,9 @@ class _ExpensesTemplateFormScreenState
                           const SizedBox(height: HoomiSpacing.md),
                           DropdownButtonFormField<TransactionType>(
                             initialValue: _transactionType,
-                            decoration: const InputDecoration(labelText: 'Type'),
+                            decoration: const InputDecoration(
+                              labelText: 'Type',
+                            ),
                             items: TransactionType.values
                                 .map(
                                   (t) => DropdownMenuItem(
