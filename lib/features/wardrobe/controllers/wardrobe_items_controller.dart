@@ -309,6 +309,62 @@ class WardrobeItemsController extends StateNotifier<WardrobeItemsState> {
     state = state.copyWith(clearDeleteError: true);
   }
 
+  // ─── Bulk (owner-gated by the caller; backend 403 is still final) ────────
+
+  /// Applies `move` or `soft_delete` to a set of items in one request, then
+  /// reloads the list. Returns `null` only on a hard failure (cancel or
+  /// exception) — a partial result (some skipped/errored) is still a
+  /// non-null [WardrobeBulkResult], since the backend applies each item
+  /// independently.
+  Future<WardrobeBulkResult?> bulkApply(
+    String op,
+    List<String> itemIds, {
+    WardrobeMoveRequest? move,
+  }) async {
+    try {
+      final result = await _repository.bulk(
+        WardrobeBulkRequest(
+          op: op,
+          itemIds: itemIds,
+          args: move != null ? {'move': move.toJson()} : null,
+        ),
+        cancelToken: _cancelToken,
+      );
+      await _loadItems(showLoading: false);
+      return result;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return null;
+      printError(e, null, '[WardrobeItemsController] bulkApply failed');
+      return null;
+    } catch (error) {
+      printError(error, null, '[WardrobeItemsController] bulkApply failed');
+      return null;
+    }
+  }
+
+  /// Undo a bulk op within its 10s window. A move-undo's response lists its
+  /// items under `errors` even though it genuinely reversed the move — a
+  /// backend bug (see the Wave 5 plan doc) — so callers should treat any
+  /// non-null return here as success and just reload, not branch on
+  /// `errors`.
+  Future<WardrobeBulkResult?> undoBulk(String undoId) async {
+    try {
+      final result = await _repository.undoBulk(
+        undoId,
+        cancelToken: _cancelToken,
+      );
+      await _loadItems(showLoading: false);
+      return result;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return null;
+      printError(e, null, '[WardrobeItemsController] undoBulk failed');
+      return null;
+    } catch (error) {
+      printError(error, null, '[WardrobeItemsController] undoBulk failed');
+      return null;
+    }
+  }
+
   // ─── Create ───────────────────────────────────────────────────────────────
 
   Future<WardrobeItem?> createItem(WardrobeItemWriteRequest request) async {

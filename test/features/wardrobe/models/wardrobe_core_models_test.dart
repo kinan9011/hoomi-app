@@ -334,4 +334,106 @@ void main() {
       expect(coverage.toJson()['logged_fraction'], 0.83);
     });
   });
+
+  group('Bulk operations (Wave 5)', () {
+    test('WardrobeBulkResult round-trips applied/skipped/errors + undo', () {
+      final result = WardrobeBulkResult.fromJson({
+        'applied': ['item-1', 'item-2'],
+        'skipped': [
+          {'item_id': 'item-3', 'reason': 'not found or deleted'},
+        ],
+        'errors': <Map<String, dynamic>>[],
+        'undo_id': 'aa000001-0000-4000-8000-000000000001',
+        'undo_expires_at': '2026-09-28T09:00:10Z',
+      });
+
+      expect(result.applied, ['item-1', 'item-2']);
+      expect(result.skipped.single.reason, 'not found or deleted');
+      expect(result.hasUndo, isTrue);
+    });
+
+    test('WardrobeBulkResult.hasUndo is false for the backend\'s zero-value '
+        'undoId (no items were applied)', () {
+      final result = WardrobeBulkResult.fromJson({
+        'applied': <String>[],
+        'skipped': <Map<String, dynamic>>[],
+        'errors': [
+          {'item_id': 'item-1', 'reason': 'boom'},
+        ],
+        'undo_id': '00000000-0000-0000-0000-000000000000',
+        'undo_expires_at': '0001-01-01T00:00:00Z',
+      });
+
+      expect(result.hasUndo, isFalse);
+    });
+
+    test('WardrobeBulkResult.hasUndo is false when undoId is absent', () {
+      final result = WardrobeBulkResult.fromJson({
+        'applied': ['item-1'],
+      });
+
+      expect(result.hasUndo, isFalse);
+    });
+
+    test('WardrobeBulkRequest serializes move args verbatim', () {
+      const request = WardrobeBulkRequest(
+        op: 'move',
+        itemIds: ['item-1', 'item-2'],
+        args: {
+          'move': {'pseudo_location': 'laundry_basket'},
+        },
+      );
+
+      expect(request.toJson(), {
+        'op': 'move',
+        'item_ids': ['item-1', 'item-2'],
+        'args': {
+          'move': {'pseudo_location': 'laundry_basket'},
+        },
+      });
+    });
+  });
+
+  group('Style profile (Wave 5)', () {
+    test('WardrobeStyleProfileResponse decodes the empty-profile shape', () {
+      final response = WardrobeStyleProfileResponse.fromJson({
+        'profile': <String, dynamic>{},
+        'schema_version': '1.0.0',
+        'empty': true,
+      });
+
+      expect(response.empty, isTrue);
+      expect(response.display, isNull);
+    });
+
+    test(
+      'WardrobeStyleProfileResponse decodes a populated profile + display',
+      () {
+        final response = WardrobeStyleProfileResponse.fromJson({
+          'profile': {
+            'counts': {
+              'by_category': {'outerwear': 3},
+            },
+          },
+          'schema_version': '1.0.0',
+          'empty': false,
+          'display': {
+            'total_items': 42,
+            'unused_30d': [
+              {'item_id': 'item-1', 'name': 'Navy blazer'},
+            ],
+            'unused_90d': <Map<String, dynamic>>[],
+          },
+        });
+
+        expect(response.empty, isFalse);
+        expect(response.display!.totalItems, 42);
+        expect(response.display!.unused30d.single.name, 'Navy blazer');
+        expect(
+          (response.profile['counts'] as Map<String, dynamic>)['by_category'],
+          {'outerwear': 3},
+        );
+      },
+    );
+  });
 }

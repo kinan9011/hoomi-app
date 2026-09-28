@@ -33,6 +33,9 @@ void main() {
     registerFallbackValue(const WardrobeSearchRequest());
     registerFallbackValue(const WardrobeSavedViewCreateRequest(name: 'x'));
     registerFallbackValue(const WardrobeSavedViewUpdateRequest());
+    registerFallbackValue(
+      const WardrobeBulkRequest(op: 'move', itemIds: <String>[]),
+    );
   });
 
   late _MockWardrobeItemsRepository repository;
@@ -498,6 +501,91 @@ void main() {
       expect(controller.state.appliedSavedViewId, isNull);
       expect(controller.state.isSearching, isFalse);
       expect(controller.state.searchHits, isEmpty);
+    });
+  });
+
+  group('bulk (Wave 5)', () {
+    test('bulkApply sends the request and reloads the item list', () async {
+      when(
+        () => repository.bulk(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const WardrobeBulkResult(applied: ['item-1']));
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const [_shoes]);
+
+      final result = await controller.bulkApply('soft_delete', ['item-1']);
+
+      expect(result?.applied, ['item-1']);
+      expect(controller.state.items, [_shoes]);
+      final sent =
+          verify(
+                () => repository.bulk(
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as WardrobeBulkRequest;
+      expect(sent.op, 'soft_delete');
+      expect(sent.itemIds, ['item-1']);
+    });
+
+    test('bulkApply with a move request nests args.move', () async {
+      when(
+        () => repository.bulk(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const WardrobeBulkResult(applied: ['item-1']));
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const []);
+
+      await controller.bulkApply('move', [
+        'item-1',
+      ], move: const WardrobeMoveRequest(pseudoLocation: 'laundry_basket'));
+
+      final sent =
+          verify(
+                () => repository.bulk(
+                  captureAny(),
+                  cancelToken: any(named: 'cancelToken'),
+                ),
+              ).captured.single
+              as WardrobeBulkRequest;
+      expect(sent.args, {
+        'move': {
+          'location_id': null,
+          'pseudo_location': 'laundry_basket',
+          'note': null,
+        },
+      });
+    });
+
+    test('bulkApply returns null and does not reload on failure', () async {
+      when(
+        () => repository.bulk(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenThrow(Exception('boom'));
+
+      final result = await controller.bulkApply('soft_delete', ['item-1']);
+
+      expect(result, isNull);
+      verifyNever(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      );
+    });
+
+    test('undoBulk reloads the item list on success', () async {
+      when(
+        () => repository.undoBulk(
+          'undo-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => const WardrobeBulkResult(applied: ['item-1']));
+      when(
+        () => repository.fetchItems(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const [_blazer]);
+
+      final result = await controller.undoBulk('undo-1');
+
+      expect(result, isNotNull);
+      expect(controller.state.items, [_blazer]);
     });
   });
 }

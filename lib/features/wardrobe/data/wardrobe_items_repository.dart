@@ -101,6 +101,41 @@ class WardrobeItemsRepository {
     );
   }
 
+  // ─── Bulk operations (owner-only) ────────────────────────────────────────────
+
+  /// POST /bulk — applies `move` or `soft_delete` to a set of items in one
+  /// request; each item is applied independently server-side, so a partial
+  /// result (some applied, some skipped/errored) is expected, not an error.
+  Future<WardrobeBulkResult> bulk(
+    WardrobeBulkRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        WardrobeApiPaths.bulk,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return WardrobeBulkResult.fromJson(response.data ?? const {});
+  }
+
+  /// POST /bulk/{undoID}/undo — only valid within the 10s undo window; a
+  /// move-undo genuinely moves items back despite listing them under
+  /// `errors` in the response (a backend bug — see the Wave 5 plan doc).
+  Future<WardrobeBulkResult> undoBulk(
+    String undoId, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        WardrobeApiPaths.bulkUndo(undoId),
+        cancelToken: cancelToken,
+      ),
+    );
+    return WardrobeBulkResult.fromJson(response.data ?? const {});
+  }
+
   // ─── Location ───────────────────────────────────────────────────────────────
 
   Future<WardrobeLocationCurrent> fetchItemLocation(

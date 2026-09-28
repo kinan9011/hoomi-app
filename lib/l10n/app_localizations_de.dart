@@ -17158,6 +17158,72 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Artikel konnte nicht gelöscht werden';
 
   @override
+  String get wardrobeBulkMoveAction => 'Verschieben';
+
+  @override
+  String get wardrobeBulkDeleteAction => 'Löschen';
+
+  @override
+  String wardrobeBulkMoveTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel verschieben',
+      one: '1 Artikel verschieben',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel löschen?',
+      one: '1 Artikel löschen?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkActionSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel aktualisiert',
+      one: '1 Artikel aktualisiert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkActionPartial(int applied, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      applied,
+      locale: localeName,
+      other: '$applied Artikel aktualisiert',
+      one: '1 Artikel aktualisiert',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped übersprungen',
+      one: '1 übersprungen',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get wardrobeBulkActionError =>
+      'Diese Aktion konnte nicht abgeschlossen werden';
+
+  @override
+  String get wardrobeBulkUndoAction => 'Rückgängig';
+
+  @override
+  String get wardrobeBulkUndoSuccess => 'Rückgängig gemacht';
+
+  @override
   String get wardrobeRefreshError =>
       'Dein Kleiderschrank konnte nicht aktualisiert werden';
 

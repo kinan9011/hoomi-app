@@ -30460,6 +30460,60 @@ abstract class AppLocalizations {
   /// **'Couldn\'t delete this item'**
   String get wardrobeDeleteItemError;
 
+  /// No description provided for @wardrobeBulkMoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get wardrobeBulkMoveAction;
+
+  /// No description provided for @wardrobeBulkDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get wardrobeBulkDeleteAction;
+
+  /// No description provided for @wardrobeBulkMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Move 1 item} other {Move {count} items}}'**
+  String wardrobeBulkMoveTitle(int count);
+
+  /// No description provided for @wardrobeBulkDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Delete 1 item?} other {Delete {count} items?}}'**
+  String wardrobeBulkDeleteTitle(int count);
+
+  /// No description provided for @wardrobeBulkActionSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item updated} other {{count} items updated}}'**
+  String wardrobeBulkActionSuccess(int count);
+
+  /// No description provided for @wardrobeBulkActionPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{applied, plural, =1 {1 item updated} other {{applied} items updated}} · {skipped, plural, =1 {1 skipped} other {{skipped} skipped}}'**
+  String wardrobeBulkActionPartial(int applied, int skipped);
+
+  /// No description provided for @wardrobeBulkActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t complete that action'**
+  String get wardrobeBulkActionError;
+
+  /// No description provided for @wardrobeBulkUndoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get wardrobeBulkUndoAction;
+
+  /// No description provided for @wardrobeBulkUndoSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get wardrobeBulkUndoSuccess;
+
   /// No description provided for @wardrobeRefreshError.
   ///
   /// In en, this message translates to:

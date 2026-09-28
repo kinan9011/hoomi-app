@@ -45,10 +45,14 @@ class WardrobeMoveLocationSheet extends ConsumerStatefulWidget {
     super.key,
     required this.current,
     required this.onSubmit,
+    this.title,
   });
 
   final WardrobeLocationCurrent? current;
   final Future<bool> Function(WardrobeMoveRequest request) onSubmit;
+
+  /// Overrides the default single-item title (e.g. for a bulk-move sheet).
+  final String? title;
 
   @override
   ConsumerState<WardrobeMoveLocationSheet> createState() =>
@@ -138,7 +142,7 @@ class _WardrobeMoveLocationSheetState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                l10n.wardrobeDetailMoveSheetTitle,
+                widget.title ?? l10n.wardrobeDetailMoveSheetTitle,
                 style: Theme.of(
                   context,
                 ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),

@@ -11934,6 +11934,46 @@
   "wardrobeDeleteItemBody": "This removes the item from your active wardrobe. Its history is preserved.",
   "wardrobeDeleteItemSuccess": "Item deleted",
   "wardrobeDeleteItemError": "Couldn't delete this item",
+  "wardrobeBulkMoveAction": "Move",
+  "wardrobeBulkDeleteAction": "Delete",
+  "wardrobeBulkMoveTitle": "{count, plural, =1 {Move 1 item} other {Move {count} items}}",
+  "@wardrobeBulkMoveTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wardrobeBulkDeleteTitle": "{count, plural, =1 {Delete 1 item?} other {Delete {count} items?}}",
+  "@wardrobeBulkDeleteTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wardrobeBulkActionSuccess": "{count, plural, =1 {1 item updated} other {{count} items updated}}",
+  "@wardrobeBulkActionSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wardrobeBulkActionPartial": "{applied, plural, =1 {1 item updated} other {{applied} items updated}} · {skipped, plural, =1 {1 skipped} other {{skipped} skipped}}",
+  "@wardrobeBulkActionPartial": {
+    "placeholders": {
+      "applied": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "wardrobeBulkActionError": "Couldn't complete that action",
+  "wardrobeBulkUndoAction": "Undo",
+  "wardrobeBulkUndoSuccess": "Undone",
   "wardrobeRefreshError": "Couldn't refresh your wardrobe",
   "wardrobeTypeClothing": "Clothing",
   "wardrobeTypeShoes": "Shoes",

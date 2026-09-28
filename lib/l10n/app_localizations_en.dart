@@ -16982,6 +16982,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wardrobeDeleteItemError => 'Couldn\'t delete this item';
 
   @override
+  String get wardrobeBulkMoveAction => 'Move';
+
+  @override
+  String get wardrobeBulkDeleteAction => 'Delete';
+
+  @override
+  String wardrobeBulkMoveTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Move $count items',
+      one: 'Move 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count items?',
+      one: 'Delete 1 item?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkActionSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items updated',
+      one: '1 item updated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkActionPartial(int applied, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      applied,
+      locale: localeName,
+      other: '$applied items updated',
+      one: '1 item updated',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped skipped',
+      one: '1 skipped',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get wardrobeBulkActionError => 'Couldn\'t complete that action';
+
+  @override
+  String get wardrobeBulkUndoAction => 'Undo';
+
+  @override
+  String get wardrobeBulkUndoSuccess => 'Undone';
+
+  @override
   String get wardrobeRefreshError => 'Couldn\'t refresh your wardrobe';
 
   @override

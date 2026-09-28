@@ -781,6 +781,49 @@ void main() {
     });
   });
 
+  group('Bulk operations (Wave 5)', () {
+    test('bulk posts op/item_ids/args and decodes applied/skipped', () async {
+      adapter.responseData = {
+        'applied': ['item-1'],
+        'skipped': [
+          {'item_id': 'item-2', 'reason': 'not found or deleted'},
+        ],
+        'errors': <Map<String, dynamic>>[],
+      };
+
+      final result = await repository.bulk(
+        const WardrobeBulkRequest(
+          op: 'move',
+          itemIds: ['item-1', 'item-2'],
+          args: {
+            'move': {'pseudo_location': 'laundry_basket'},
+          },
+        ),
+      );
+
+      expect(adapter.lastRequest?.method, 'POST');
+      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/bulk');
+      final body = adapter.lastRequest?.body as Map<String, dynamic>;
+      expect(body['op'], 'move');
+      expect(body['item_ids'], ['item-1', 'item-2']);
+      expect(result.applied, ['item-1']);
+      expect(result.skipped.single.itemId, 'item-2');
+    });
+
+    test('undoBulk posts to /bulk/{undoID}/undo', () async {
+      adapter.responseData = {
+        'applied': ['item-1'],
+        'skipped': <Map<String, dynamic>>[],
+        'errors': <Map<String, dynamic>>[],
+      };
+
+      await repository.undoBulk('undo-1');
+
+      expect(adapter.lastRequest?.method, 'POST');
+      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/bulk/undo-1/undo');
+    });
+  });
+
   test(
     'a cancellation DioException is rethrown, never mapped to AppException',
     () {

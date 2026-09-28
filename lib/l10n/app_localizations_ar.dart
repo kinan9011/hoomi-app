@@ -17045,6 +17045,71 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wardrobeDeleteItemError => 'تعذّر حذف هذه القطعة';
 
   @override
+  String get wardrobeBulkMoveAction => 'نقل';
+
+  @override
+  String get wardrobeBulkDeleteAction => 'حذف';
+
+  @override
+  String wardrobeBulkMoveTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'نقل $count قطعة',
+      one: 'نقل قطعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حذف $count قطعة؟',
+      one: 'حذف قطعة واحدة؟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkActionSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم تحديث $count قطعة',
+      one: 'تم تحديث قطعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkActionPartial(int applied, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      applied,
+      locale: localeName,
+      other: 'تم تحديث $applied قطعة',
+      one: 'تم تحديث قطعة واحدة',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: 'تم تخطي $skipped',
+      one: 'تم تخطي واحدة',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get wardrobeBulkActionError => 'تعذّر إتمام هذا الإجراء';
+
+  @override
+  String get wardrobeBulkUndoAction => 'تراجع';
+
+  @override
+  String get wardrobeBulkUndoSuccess => 'تم التراجع';
+
+  @override
   String get wardrobeRefreshError => 'تعذّر تحديث خزانة ملابسك';
 
   @override

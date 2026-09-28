@@ -186,27 +186,23 @@ abstract final class WardrobeApiPaths {
   static String itemResale(String id) => '$_base/items/$id/resale';
 
   /// POST reduce asking price for an item's resale listing.
-  static String itemResaleReduce(String id) =>
-      '$_base/items/$id/resale/reduce';
+  static String itemResaleReduce(String id) => '$_base/items/$id/resale/reduce';
 
   /// POST mark item as sold (supports below-floor confirmation).
   static String itemResaleSold(String id) => '$_base/items/$id/resale/sold';
 
   /// POST unmark sold item.
-  static String itemResaleUnmark(String id) =>
-      '$_base/items/$id/resale/unmark';
+  static String itemResaleUnmark(String id) => '$_base/items/$id/resale/unmark';
 
   /// GET formatted resale description preview (text/plain, ?shape=...).
   static String itemResaleDescription(String id) =>
       '$_base/items/$id/resale/description';
 
   /// GET export resale package as ZIP (?shape=...&photo_ids=...).
-  static String itemResaleExport(String id) =>
-      '$_base/items/$id/resale/export';
+  static String itemResaleExport(String id) => '$_base/items/$id/resale/export';
 
   /// POST add a photo to resale listing.
-  static String itemResalePhotos(String id) =>
-      '$_base/items/$id/resale/photos';
+  static String itemResalePhotos(String id) => '$_base/items/$id/resale/photos';
 
   /// DELETE remove a photo from resale listing.
   static String itemResalePhoto(String id, String photoId) =>
@@ -273,4 +269,20 @@ abstract final class WardrobeApiPaths {
 
   /// POST fulfill wishlist item with newly-acquired item.
   static String wishlistFulfill(String id) => '$_base/wishlist/$id/fulfill';
+
+  // --- Bulk operations (Wave 5 addition, not in the Phase 0 freeze) ---
+
+  /// POST bulk move/soft-delete a set of items (owner-only).
+  static const String bulk = '$_base/bulk';
+
+  /// POST undo a bulk operation within its 10s window.
+  static String bulkUndo(String id) => '$_base/bulk/$id/undo';
+
+  // --- Style profile (Wave 5 addition, not in the Phase 0 freeze) ---
+
+  /// GET the group's deterministic style profile (owner-only).
+  static const String styleProfile = '$_base/style-profile';
+
+  /// POST recompute the style profile (owner-only, 30s cooldown server-side).
+  static const String styleProfileRecompute = '$_base/style-profile/recompute';
 }

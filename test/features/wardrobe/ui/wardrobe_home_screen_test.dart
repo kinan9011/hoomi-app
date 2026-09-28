@@ -9,6 +9,7 @@ import 'package:hoomi_app/features/wardrobe/controllers/wardrobe_mutation_status
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_capabilities_provider.dart';
 import 'package:hoomi_app/features/wardrobe/data/wardrobe_items_repository.dart';
 import 'package:hoomi_app/features/wardrobe/models/wardrobe_core_models.dart';
+import 'package:hoomi_app/features/wardrobe/ui/items/widgets/wardrobe_item_card.dart';
 import 'package:hoomi_app/features/wardrobe/ui/wardrobe_home_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
@@ -46,6 +47,15 @@ class _ScreenItemsController extends WardrobeItemsController {
   // repository/network — no-op it here like the other lifecycle methods.
   @override
   Future<void> loadSavedViews() async {}
+
+  WardrobeBulkResult? Function(String op, List<String> itemIds)? onBulkApply;
+
+  @override
+  Future<WardrobeBulkResult?> bulkApply(
+    String op,
+    List<String> itemIds, {
+    WardrobeMoveRequest? move,
+  }) async => onBulkApply?.call(op, itemIds);
 }
 
 class _ScreenDashboardController extends WardrobeDashboardController {
@@ -92,6 +102,7 @@ void main() {
     Size size = const Size(800, 2400),
     Locale locale = const Locale('en'),
     double textScale = 1,
+    WardrobeBulkResult? Function(String op, List<String> itemIds)? onBulkApply,
   }) async {
     // The home screen is a single long CustomScrollView (status card, quick
     // actions, unknown-location banner, search/filter toolbar, item list,
@@ -104,7 +115,8 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final itemsController = _ScreenItemsController(initialState: itemsState);
+    final itemsController = _ScreenItemsController(initialState: itemsState)
+      ..onBulkApply = onBulkApply;
     final dashboardController = _ScreenDashboardController(
       initialState: const WardrobeDashboardState(
         status: WardrobeDashboardStatus.loaded,
@@ -432,4 +444,86 @@ void main() {
     expect(find.text('Rename saved view'), findsNothing);
     expect(find.text('Save current search'), findsNothing);
   });
+
+  // ─── Bulk selection (Wave 5) ────────────────────────────────────────────────
+
+  testWidgets('owner long-press enters selection mode', (tester) async {
+    await pumpHome(tester, itemsState: loadedItemsState());
+
+    await tester.longPress(find.text('Navy blazer'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 item selected'), findsOneWidget);
+    expect(find.byIcon(Icons.close), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsNothing);
+  });
+
+  testWidgets('a member has no long-press affordance into selection mode', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      itemsState: loadedItemsState(),
+      capabilities: const WardrobeCapabilities(
+        canRead: true,
+        canManageItems: false,
+        canManageLifecycle: false,
+        canManagePlanning: false,
+        canManageSharing: false,
+        canManageAI: false,
+      ),
+    );
+
+    // A genuine long-press with no onLongPress wired would fall through to
+    // the tap (navigate) gesture, which needs a real GoRouter — assert on
+    // the wiring directly instead of firing the gesture.
+    final card = tester.widget<WardrobeItemCard>(
+      find.byType(WardrobeItemCard).first,
+    );
+    expect(card.onLongPress, isNull);
+  });
+
+  testWidgets('tapping the only selected card again exits selection mode', (
+    tester,
+  ) async {
+    await pumpHome(tester, itemsState: loadedItemsState());
+
+    await tester.longPress(find.text('Navy blazer'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 item selected'), findsOneWidget);
+
+    await tester.tap(find.text('Navy blazer'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 item selected'), findsNothing);
+    expect(find.byType(FloatingActionButton), findsOneWidget);
+  });
+
+  testWidgets(
+    'bulk delete: confirm calls bulkApply(soft_delete) and shows the result',
+    (tester) async {
+      await pumpHome(
+        tester,
+        itemsState: loadedItemsState(),
+        onBulkApply: (op, ids) {
+          expect(op, 'soft_delete');
+          expect(ids, ['item-1']);
+          return const WardrobeBulkResult(applied: ['item-1']);
+        },
+      );
+
+      await tester.longPress(find.text('Navy blazer'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.delete_outline));
+      await tester.pumpAndSettle();
+      // Confirm dialog.
+      await tester.tap(find.text('Delete'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 item updated'), findsOneWidget);
+      // Selection mode exited afterwards.
+      expect(find.text('1 item selected'), findsNothing);
+    },
+  );
 }

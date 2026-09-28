@@ -40,12 +40,18 @@ class WardrobeItemCard extends StatelessWidget {
     required this.onTap,
     this.onDelete,
     this.isBusy = false,
+    this.onLongPress,
+    this.selectionMode = false,
+    this.selected = false,
   });
 
   final WardrobeItemCardData data;
   final VoidCallback onTap;
   final VoidCallback? onDelete;
   final bool isBusy;
+  final VoidCallback? onLongPress;
+  final bool selectionMode;
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
@@ -55,8 +61,18 @@ class WardrobeItemCard extends StatelessWidget {
 
     return HoomiCard(
       onTap: isBusy ? null : onTap,
+      onLongPress: isBusy ? null : onLongPress,
+      style: selected ? HoomiCardStyle.outlined : HoomiCardStyle.elevated,
       child: Row(
         children: [
+          if (selectionMode)
+            Padding(
+              padding: const EdgeInsets.only(right: HoomiSpacing.sm),
+              child: Icon(
+                selected ? Icons.check_circle : Icons.circle_outlined,
+                color: selected ? colors.accentDeep : colors.hairline,
+              ),
+            ),
           _TypeAvatar(wardrobeType: data.wardrobeType),
           const SizedBox(width: HoomiSpacing.md),
           Expanded(
@@ -102,7 +118,7 @@ class WardrobeItemCard extends StatelessWidget {
               dimension: 20,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
-          else if (onDelete != null)
+          else if (onDelete != null && !selectionMode)
             IconButton(
               tooltip: l10n.delete,
               icon: Icon(Icons.delete_outline, color: colors.danger),
@@ -121,12 +137,18 @@ class WardrobeItemGridCard extends StatelessWidget {
     required this.onTap,
     this.onDelete,
     this.isBusy = false,
+    this.onLongPress,
+    this.selectionMode = false,
+    this.selected = false,
   });
 
   final WardrobeItemCardData data;
   final VoidCallback onTap;
   final VoidCallback? onDelete;
   final bool isBusy;
+  final VoidCallback? onLongPress;
+  final bool selectionMode;
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
@@ -136,19 +158,28 @@ class WardrobeItemGridCard extends StatelessWidget {
 
     return HoomiCard(
       onTap: isBusy ? null : onTap,
+      onLongPress: isBusy ? null : onLongPress,
+      style: selected ? HoomiCardStyle.outlined : HoomiCardStyle.elevated,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              _TypeAvatar(wardrobeType: data.wardrobeType, size: 40),
+              if (selectionMode)
+                Icon(
+                  selected ? Icons.check_circle : Icons.circle_outlined,
+                  color: selected ? colors.accentDeep : colors.hairline,
+                  size: 20,
+                )
+              else
+                _TypeAvatar(wardrobeType: data.wardrobeType, size: 40),
               const Spacer(),
               if (isBusy)
                 const SizedBox.square(
                   dimension: 18,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              else if (onDelete != null)
+              else if (onDelete != null && !selectionMode)
                 IconButton(
                   tooltip: l10n.delete,
                   icon: Icon(
