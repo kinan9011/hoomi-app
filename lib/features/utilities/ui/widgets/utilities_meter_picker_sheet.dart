@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/utilities_meters_controller.dart';
 import '../../models/utilities_models.dart';
@@ -35,7 +36,7 @@ class UtilitiesMeterPickerSheet extends ConsumerWidget {
                   state.meters.isEmpty)
                 const Padding(
                   padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: Center(child: CircularProgressIndicator()),
+                  child: LoadingView(),
                 )
               else if (state.meters.isEmpty)
                 Padding(
