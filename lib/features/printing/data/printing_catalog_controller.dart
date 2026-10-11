@@ -104,9 +104,15 @@ class PrintingCatalogState {
   }) => PrintingCatalogState(
     status: status ?? this.status,
     query: query ?? this.query,
-    filterMaterial: clearMaterial ? null : (filterMaterial ?? this.filterMaterial),
-    filterManufacturer: clearManufacturer ? null : (filterManufacturer ?? this.filterManufacturer),
-    filterDiameter: clearDiameter ? null : (filterDiameter ?? this.filterDiameter),
+    filterMaterial: clearMaterial
+        ? null
+        : (filterMaterial ?? this.filterMaterial),
+    filterManufacturer: clearManufacturer
+        ? null
+        : (filterManufacturer ?? this.filterManufacturer),
+    filterDiameter: clearDiameter
+        ? null
+        : (filterDiameter ?? this.filterDiameter),
     page: page ?? this.page,
     pageSize: pageSize ?? this.pageSize,
     total: total ?? this.total,
@@ -195,7 +201,10 @@ class PrintingCatalogController extends StateNotifier<PrintingCatalogState> {
   /// already-normalized [ExternalFilament]s (built from the JSON preview
   /// response) so the existing row layout + checkbox machinery work
   /// unchanged.
-  void setPreviewItems(List<ExternalFilament> items, {String sourceFormat = ''}) {
+  void setPreviewItems(
+    List<ExternalFilament> items, {
+    String sourceFormat = '',
+  }) {
     state = state.copyWith(
       previewItems: items,
       previewSourceFormat: sourceFormat,

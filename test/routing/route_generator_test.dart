@@ -78,7 +78,8 @@ void main() {
   ) async {
     expect(Routes.settingsModules_, '/settings/modules');
     final route = routeManifest.singleWhere((r) => r.id == 'settingsModules');
-    expect(route.showBackButton, isTrue);
+    // ModulesScreen draws its own AppBar, so the shell adds none.
+    expect(route.showBackButton, isFalse);
     expect(route.showDrawer, isFalse);
 
     final ctx = await _pumpContext(tester);
@@ -157,7 +158,8 @@ void main() {
     expect(route.module, 'wardrobe');
     expect(route.primary, isTrue);
     expect(route.showInDrawer, isTrue);
-    expect(route.showDrawer, isTrue);
+    // WardrobeHomeScreen draws its own AppBar (menu via shellLeading).
+    expect(route.showDrawer, isFalse);
     expect(route.showBackButton, isFalse);
   });
 

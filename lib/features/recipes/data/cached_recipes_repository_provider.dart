@@ -8,7 +8,9 @@ import '../../../core/offline/pending_sync_registry_provider.dart';
 import 'cached_recipes_repository.dart';
 import 'recipes_repository.dart';
 
-final cachedRecipesRepositoryProvider = Provider<CachedRecipesRepository>((ref) {
+final cachedRecipesRepositoryProvider = Provider<CachedRecipesRepository>((
+  ref,
+) {
   final inner = RecipesRepository(ref.watch(dioProvider));
   final db = ref.read(appDatabaseProvider);
   final outbox = ref.read(outboxControllerProvider);

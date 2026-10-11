@@ -8,10 +8,7 @@ import '../../models/printing_models.dart';
 /// Result of a bulk import. Stays on the catalog screen so the user can retry
 /// just the failures; backend guarantees partial success.
 class PrintingCatalogBulkResultDialog extends StatelessWidget {
-  const PrintingCatalogBulkResultDialog({
-    super.key,
-    required this.result,
-  });
+  const PrintingCatalogBulkResultDialog({super.key, required this.result});
 
   final CatalogBulkImportResult result;
 
@@ -85,11 +82,7 @@ class PrintingCatalogBulkResultDialog extends StatelessWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({
-    required this.label,
-    required this.value,
-    required this.color,
-  });
+  const _Stat({required this.label, required this.value, required this.color});
   final String label;
   final int value;
   final Color color;
@@ -132,10 +125,7 @@ class _DetailBlock extends StatelessWidget {
           for (final row in shown)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 1),
-              child: Text(
-                row,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+              child: Text(row, style: Theme.of(context).textTheme.bodySmall),
             ),
           if (rows.length > cap)
             Text(

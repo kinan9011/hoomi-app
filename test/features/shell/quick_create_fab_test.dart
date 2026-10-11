@@ -6,12 +6,9 @@ import 'package:mocktail/mocktail.dart';
 
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
-import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/shell/widgets/quick_create_fab.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
-
-class _MockAuthRepository extends Mock implements AuthRepository {}
 
 class _MockAuthTokenStore extends Mock implements AuthTokenStore {}
 

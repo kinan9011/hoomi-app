@@ -17,7 +17,8 @@ class PrintingLowStockRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
-    final filamentName = spool.filament?.name ?? l10n.printingSpoolUnknownFilament;
+    final filamentName =
+        spool.filament?.name ?? l10n.printingSpoolUnknownFilament;
 
     return Container(
       margin: const EdgeInsets.only(bottom: HoomiSpacing.xs),
@@ -45,7 +46,9 @@ class PrintingLowStockRow extends StatelessWidget {
             ),
           ),
           Text(
-            l10n.printingLowStockAmount(spool.weightRemaining.toStringAsFixed(0)),
+            l10n.printingLowStockAmount(
+              spool.weightRemaining.toStringAsFixed(0),
+            ),
             style: TextStyle(fontSize: 13, color: colors.warning),
           ),
         ],

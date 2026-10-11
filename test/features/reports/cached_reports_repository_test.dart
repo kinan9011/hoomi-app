@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
@@ -35,13 +34,15 @@ void main() {
   group('getBomCsv', () {
     test('cache miss falls through to network and writes cache', () async {
       final fresh = Uint8List.fromList([1, 2, 3]);
-      when(() => inner.getBomCsv(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => fresh);
+      when(
+        () => inner.getBomCsv(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => fresh);
 
       final result = await cache.getBomCsv();
       expect(result, fresh);
-      verify(() => inner.getBomCsv(cancelToken: any(named: 'cancelToken')))
-          .called(1);
+      verify(
+        () => inner.getBomCsv(cancelToken: any(named: 'cancelToken')),
+      ).called(1);
 
       final rows = await db.select(db.cachedEntities).get();
       expect(rows.where((r) => r.entityType == 'report_bom'), hasLength(1));
@@ -49,7 +50,9 @@ void main() {
 
     test('cache hit returns cached bytes without network round-trip', () async {
       final cachedBytes = Uint8List.fromList([9, 9, 9]);
-      await db.into(db.cachedEntities).insert(
+      await db
+          .into(db.cachedEntities)
+          .insert(
             CachedEntitiesCompanion.insert(
               id: '1:report_bom:csv',
               groupId: 1,
@@ -59,8 +62,9 @@ void main() {
               updatedAt: 1700000000000,
             ),
           );
-      when(() => inner.getBomCsv(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => cachedBytes);
+      when(
+        () => inner.getBomCsv(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => cachedBytes);
 
       final result = await cache.getBomCsv();
       expect(result, isNotEmpty);
@@ -72,18 +76,19 @@ void main() {
   group('getInsurancePdf', () {
     test('cache miss falls through to network and writes cache', () async {
       final fresh = Uint8List.fromList([4, 5, 6]);
-      when(() => inner.getInsurancePdf(
-            locationIds: any(named: 'locationIds'),
-            tagIds: any(named: 'tagIds'),
-            insuredOnly: any(named: 'insuredOnly'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => fresh);
+      when(
+        () => inner.getInsurancePdf(
+          locationIds: any(named: 'locationIds'),
+          tagIds: any(named: 'tagIds'),
+          insuredOnly: any(named: 'insuredOnly'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => fresh);
 
       final result = await cache.getInsurancePdf();
       expect(result, fresh);
       final rows = await db.select(db.cachedEntities).get();
-      expect(rows.where((r) => r.entityType == 'report_insurance'),
-          isNotEmpty);
+      expect(rows.where((r) => r.entityType == 'report_insurance'), isNotEmpty);
     });
   });
 
@@ -94,7 +99,9 @@ void main() {
     });
 
     test('returns the timestamp of the most recent cached report', () async {
-      await db.into(db.cachedEntities).insert(
+      await db
+          .into(db.cachedEntities)
+          .insert(
             CachedEntitiesCompanion.insert(
               id: '1:report_bom:csv',
               groupId: 1,

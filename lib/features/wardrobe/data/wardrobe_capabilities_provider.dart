@@ -66,12 +66,15 @@ class WardrobeCapabilities {
   /// Reports are never owner-gated — they are covered by [canRead].
   final bool canManagePlanning;
 
-  /// Reserved for Phase 6 (owner share create/list/revoke) — not wired to
-  /// any live route yet in this Phase 1 foundation.
+  /// Gates owner share create/revoke (Wave 6).
   final bool canManageSharing;
 
-  /// Reserved for Phase 7 (AI provider settings/consent) — not wired to
-  /// any live route yet in this Phase 1 foundation.
+  /// Gates AI provider settings (owner-only PUT/test) and every AI action
+  /// that mutates data (accept/reject/undo proposals and suggestions,
+  /// submit a perception batch, create a suggestion) — Wave 7. Members
+  /// without this flag can still open the AI inbox/audit screens read-only
+  /// via [canRead] — the backend enforces no role check at all on those
+  /// GETs (ai.md), matching every other read-only Wardrobe surface.
   final bool canManageAI;
 }
 
@@ -87,7 +90,12 @@ final wardrobeCapabilitiesProvider = Provider<WardrobeCapabilities>((ref) {
     return WardrobeCapabilities.none;
   }
 
-  final bool isGroupOwner = user.groupRole == 'Owner';
+  // Backend `requireWardrobeOwner` also accepts "superuser" (instance
+  // superusers hold every permission in every group).
+  final bool isGroupOwner =
+      user.isSuperuser ||
+      user.groupRole == 'Owner' ||
+      user.groupRole == 'superuser';
   bool manage(String action) => isGroupOwner || user.can('wardrobe:$action');
 
   return WardrobeCapabilities(

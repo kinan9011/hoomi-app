@@ -67,10 +67,22 @@ class _PrintingSettingsScreenState extends State<PrintingSettingsScreen>
 
     // Tab metadata
     final tabs = [
-      _TabMeta(icon: Icons.tune_rounded, label: l10n.printingSettingsSheetSettingsEntry),
-      _TabMeta(icon: Icons.dashboard_customize_outlined, label: l10n.printingSettingsSheetDashboardEntry),
-      _TabMeta(icon: Icons.extension_outlined, label: l10n.printingSettingsExtraFieldsLabel),
-      _TabMeta(icon: Icons.backup_outlined, label: l10n.printingBackupSettingsSheetEntry),
+      _TabMeta(
+        icon: Icons.tune_rounded,
+        label: l10n.printingSettingsSheetSettingsEntry,
+      ),
+      _TabMeta(
+        icon: Icons.dashboard_customize_outlined,
+        label: l10n.printingSettingsSheetDashboardEntry,
+      ),
+      _TabMeta(
+        icon: Icons.extension_outlined,
+        label: l10n.printingSettingsExtraFieldsLabel,
+      ),
+      _TabMeta(
+        icon: Icons.backup_outlined,
+        label: l10n.printingBackupSettingsSheetEntry,
+      ),
     ];
 
     Widget body = switch (_selectedIndex) {
@@ -186,12 +198,13 @@ class _DesktopNav extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: HoomiSpacing.xs),
-            for (int i = 0; i < tabs.length; i++) _DesktopNavItem(
-              tab: tabs[i],
-              selected: selectedIndex == i,
-              colors: colors,
-              onTap: () => onSelect(i),
-            ),
+            for (int i = 0; i < tabs.length; i++)
+              _DesktopNavItem(
+                tab: tabs[i],
+                selected: selectedIndex == i,
+                colors: colors,
+                onTap: () => onSelect(i),
+              ),
           ],
         ),
       ),
@@ -216,11 +229,16 @@ class _DesktopNavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm, vertical: HoomiSpacing.xs),
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.sm,
+        vertical: HoomiSpacing.xs,
+      ),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color: selected ? colors.accent.withValues(alpha: 0.12) : Colors.transparent,
+          color: selected
+              ? colors.accent.withValues(alpha: 0.12)
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         ),
         child: Material(
@@ -229,7 +247,10 @@ class _DesktopNavItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: 10),
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiSpacing.md,
+                vertical: 10,
+              ),
               child: Row(
                 children: [
                   Icon(
@@ -242,7 +263,9 @@ class _DesktopNavItem extends StatelessWidget {
                     tab.label,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: selected ? colors.accent : colors.inkSoft,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+                      fontWeight: selected
+                          ? FontWeight.w600
+                          : FontWeight.normal,
                     ),
                   ),
                 ],
@@ -277,17 +300,19 @@ class _MobileTabBar extends StatelessWidget {
       unselectedLabelColor: colors.inkMuted,
       dividerHeight: 0,
       tabs: tabs
-          .map((t) => Tab(
-                height: 48,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(t.icon, size: 18),
-                    const SizedBox(width: HoomiSpacing.xs),
-                    Text(t.label, style: const TextStyle(fontSize: 13)),
-                  ],
-                ),
-              ))
+          .map(
+            (t) => Tab(
+              height: 48,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(t.icon, size: 18),
+                  const SizedBox(width: HoomiSpacing.xs),
+                  Text(t.label, style: const TextStyle(fontSize: 13)),
+                ],
+              ),
+            ),
+          )
           .toList(),
     );
   }
@@ -299,7 +324,8 @@ class _GeneralSettingsView extends ConsumerStatefulWidget {
   const _GeneralSettingsView();
 
   @override
-  ConsumerState<_GeneralSettingsView> createState() => _GeneralSettingsViewState();
+  ConsumerState<_GeneralSettingsView> createState() =>
+      _GeneralSettingsViewState();
 }
 
 class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
@@ -329,11 +355,13 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
     final notifier = ref.read(printingSettingsControllerProvider.notifier);
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    if (state.status == PrintingSettingsStatus.loading && state.settings == null) {
+    if (state.status == PrintingSettingsStatus.loading &&
+        state.settings == null) {
       return LoadingView(message: l10n.printingSettingsLoading);
     }
 
-    if (state.status == PrintingSettingsStatus.failure && state.settings == null) {
+    if (state.status == PrintingSettingsStatus.failure &&
+        state.settings == null) {
       return ErrorView(
         message: l10n.printingSettingsError,
         retryLabel: l10n.retry,
@@ -355,7 +383,8 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
       _seeded = true;
     }
 
-    final dirty = _threshold != settings.lowStockThreshold ||
+    final dirty =
+        _threshold != settings.lowStockThreshold ||
         _analyticsMonths != settings.analyticsWindowMonths ||
         _retentionMonths != settings.historyRetentionMonths ||
         _autoArchiveEmpty != settings.autoArchiveEmpty ||
@@ -376,7 +405,9 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
                 onSave: () => _onSubmit(l10n),
                 onDiscard: () => _discardChanges(settings),
               ),
-              crossFadeState: dirty ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+              crossFadeState: dirty
+                  ? CrossFadeState.showSecond
+                  : CrossFadeState.showFirst,
               duration: const Duration(milliseconds: 250),
             ),
           ),
@@ -406,7 +437,10 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
                           onChanged: (v) => setState(() => _threshold = v),
                           colors: colors,
                         ),
-                        Divider(color: colors.hairline, height: HoomiSpacing.xl),
+                        Divider(
+                          color: colors.hairline,
+                          height: HoomiSpacing.xl,
+                        ),
                         _ToggleRow(
                           icon: Icons.archive_outlined,
                           title: l10n.printingAutoArchiveEmpty,
@@ -414,7 +448,8 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
                           value: _autoArchiveEmpty ?? true,
                           enabled: !_submitting,
                           colors: colors,
-                          onChanged: (v) => setState(() => _autoArchiveEmpty = v),
+                          onChanged: (v) =>
+                              setState(() => _autoArchiveEmpty = v),
                         ),
                       ],
                     ),
@@ -442,8 +477,10 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
                       analyticsController: _analyticsController,
                       retentionController: _retentionController,
                       validator: _validateMonths,
-                      onAnalyticsChanged: (v) => setState(() => _analyticsMonths = v),
-                      onRetentionChanged: (v) => setState(() => _retentionMonths = v),
+                      onAnalyticsChanged: (v) =>
+                          setState(() => _analyticsMonths = v),
+                      onRetentionChanged: (v) =>
+                          setState(() => _retentionMonths = v),
                     ),
                   ),
                 ),
@@ -467,7 +504,8 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
                       value: _externalCatalogEnabled ?? false,
                       enabled: !_submitting,
                       colors: colors,
-                      onChanged: (v) => setState(() => _externalCatalogEnabled = v),
+                      onChanged: (v) =>
+                          setState(() => _externalCatalogEnabled = v),
                     ),
                   ),
                 ),
@@ -510,7 +548,6 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
                 //     ),
                 //   ),
                 // ),
-
                 const SizedBox(height: HoomiSpacing.xl),
 
                 // ── Save Button (bottom fallback for mobile) ─────────────
@@ -518,7 +555,9 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
                   Center(
                     child: Text(
                       _footerSummary(l10n, settings),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -546,7 +585,8 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
 
   String? _validateMonths(String? v) {
     final l10n = AppLocalizations.of(context)!;
-    if (v == null || v.trim().isEmpty) return l10n.printingSettingsMonthsRequired;
+    if (v == null || v.trim().isEmpty)
+      return l10n.printingSettingsMonthsRequired;
     final parsed = int.tryParse(v.trim());
     if (parsed == null || parsed < 1 || parsed > 120) {
       return l10n.printingSettingsMonthsRange;
@@ -561,7 +601,9 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
     final retention = _retentionMonths ?? 12;
     final autoArchive = _autoArchiveEmpty ?? true;
     final externalCatalogEnabled = _externalCatalogEnabled ?? false;
-    final previouslyLoaded = ref.read(printingSettingsControllerProvider).settings;
+    final previouslyLoaded = ref
+        .read(printingSettingsControllerProvider)
+        .settings;
     final previouslyEnabled = previouslyLoaded?.externalCatalogEnabled ?? false;
 
     if (!previouslyEnabled && externalCatalogEnabled) {
@@ -574,7 +616,9 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
 
     setState(() => _submitting = true);
     try {
-      await ref.read(printingSettingsControllerProvider.notifier).save(
+      await ref
+          .read(printingSettingsControllerProvider.notifier)
+          .save(
             SettingsUpdate(
               lowStockThreshold: threshold,
               analyticsWindowMonths: analytics,
@@ -586,13 +630,17 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(l10n.printingSettingsSavedSnackbar)));
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.printingSettingsSavedSnackbar)),
+        );
       if (!previouslyEnabled && externalCatalogEnabled) {
         await _triggerOptInSync(l10n);
       }
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.printingSettingsSaveError)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.printingSettingsSaveError)));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -631,7 +679,11 @@ class _GeneralSettingsViewState extends ConsumerState<_GeneralSettingsView> {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
-          SnackBar(content: Text(l10n.printingCatalogOptInSyncFailed(error.toString()))),
+          SnackBar(
+            content: Text(
+              l10n.printingCatalogOptInSyncFailed(error.toString()),
+            ),
+          ),
         );
     }
   }
@@ -666,10 +718,10 @@ class _SectionHeader extends StatelessWidget {
         Text(
           label,
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: colors.inkSoft,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.5,
-              ),
+            color: colors.inkSoft,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.5,
+          ),
         ),
       ],
     );
@@ -712,9 +764,9 @@ class _UnsavedBanner extends StatelessWidget {
             child: Text(
               l10n.printingSettingsUnsavedBanner,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: colors.accent,
-                    fontWeight: FontWeight.w600,
-                  ),
+                color: colors.accent,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
           TextButton(
@@ -733,12 +785,18 @@ class _UnsavedBanner extends StatelessWidget {
                 ? const SizedBox(
                     width: 14,
                     height: 14,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
                   )
                 : const Icon(Icons.save_rounded, size: 16),
             label: Text(l10n.printingSettingsSave),
             style: FilledButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm),
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiSpacing.md,
+                vertical: HoomiSpacing.sm,
+              ),
               visualDensity: VisualDensity.compact,
             ),
           ),
@@ -788,12 +846,16 @@ class _ToggleRow extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               const SizedBox(height: HoomiSpacing.xs),
               Text(
                 subtitle,
-                style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.inkMuted,
+                ),
               ),
             ],
           ),
@@ -836,8 +898,8 @@ class _ThresholdSlider extends StatelessWidget {
     final badgeColor = pct <= 15
         ? colors.success
         : pct <= 35
-            ? colors.warning
-            : colors.danger;
+        ? colors.warning
+        : colors.danger;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -848,11 +910,18 @@ class _ThresholdSlider extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(label, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                  Text(
+                    label,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   const SizedBox(height: HoomiSpacing.xs),
                   Text(
                     helper,
-                    style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.inkMuted,
+                    ),
                   ),
                 ],
               ),
@@ -897,9 +966,24 @@ class _ThresholdSlider extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('0%', style: theme.textTheme.labelSmall?.copyWith(color: colors.inkMuted)),
-            Text('50%', style: theme.textTheme.labelSmall?.copyWith(color: colors.inkMuted)),
-            Text('100%', style: theme.textTheme.labelSmall?.copyWith(color: colors.inkMuted)),
+            Text(
+              '0%',
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: colors.inkMuted,
+              ),
+            ),
+            Text(
+              '50%',
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: colors.inkMuted,
+              ),
+            ),
+            Text(
+              '100%',
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: colors.inkMuted,
+              ),
+            ),
           ],
         ),
       ],
@@ -1002,7 +1086,9 @@ class _MonthsField extends StatelessWidget {
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         ),
         filled: true,
-        fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+        fillColor: Theme.of(
+          context,
+        ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
         suffixText: 'mo',
       ),
       validator: validator,
@@ -1023,7 +1109,9 @@ class _DashboardConfigView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(printingDashboardConfigControllerProvider);
-    final notifier = ref.read(printingDashboardConfigControllerProvider.notifier);
+    final notifier = ref.read(
+      printingDashboardConfigControllerProvider.notifier,
+    );
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     ref.listen<PrintingDashboardConfigState>(
@@ -1034,16 +1122,20 @@ class _DashboardConfigView extends ConsumerWidget {
         if (wasClean && nowDirty && context.mounted) {
           ScaffoldMessenger.of(context)
             ..clearSnackBars()
-            ..showSnackBar(SnackBar(content: Text(l10n.printingDashboardConfigSaveError)));
+            ..showSnackBar(
+              SnackBar(content: Text(l10n.printingDashboardConfigSaveError)),
+            );
         }
       },
     );
 
-    if (state.status == PrintingDashboardConfigStatus.loading && state.widgets.isEmpty) {
+    if (state.status == PrintingDashboardConfigStatus.loading &&
+        state.widgets.isEmpty) {
       return LoadingView(message: l10n.printingDashboardConfigLoading);
     }
 
-    if (state.status == PrintingDashboardConfigStatus.failure && state.widgets.isEmpty) {
+    if (state.status == PrintingDashboardConfigStatus.failure &&
+        state.widgets.isEmpty) {
       return ErrorView(
         message: l10n.printingDashboardConfigError,
         retryLabel: l10n.retry,
@@ -1060,8 +1152,16 @@ class _DashboardConfigView extends ConsumerWidget {
       children: [
         // ── Hint banner ──────────────────────────────────────────────────
         Container(
-          margin: const EdgeInsets.fromLTRB(HoomiSpacing.md, HoomiSpacing.md, HoomiSpacing.md, 0),
-          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm),
+          margin: const EdgeInsets.fromLTRB(
+            HoomiSpacing.md,
+            HoomiSpacing.md,
+            HoomiSpacing.md,
+            0,
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: HoomiSpacing.md,
+            vertical: HoomiSpacing.sm,
+          ),
           decoration: BoxDecoration(
             color: colors.info.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
@@ -1074,7 +1174,9 @@ class _DashboardConfigView extends ConsumerWidget {
               Expanded(
                 child: Text(
                   l10n.printingSettingsDashboardHint,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.info),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: colors.info),
                 ),
               ),
             ],
@@ -1083,7 +1185,12 @@ class _DashboardConfigView extends ConsumerWidget {
 
         // ── Widget count ─────────────────────────────────────────────────
         Padding(
-          padding: const EdgeInsets.fromLTRB(HoomiSpacing.md, HoomiSpacing.md, HoomiSpacing.md, HoomiSpacing.xs),
+          padding: const EdgeInsets.fromLTRB(
+            HoomiSpacing.md,
+            HoomiSpacing.md,
+            HoomiSpacing.md,
+            HoomiSpacing.xs,
+          ),
           child: Row(
             children: [
               _SectionHeader(
@@ -1104,14 +1211,15 @@ class _DashboardConfigView extends ConsumerWidget {
         // ── Reorderable list ─────────────────────────────────────────────
         Expanded(
           child: ReorderableListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.xs),
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiSpacing.md,
+              vertical: HoomiSpacing.xs,
+            ),
             buildDefaultDragHandles: false,
             itemCount: state.widgets.length,
             onReorder: notifier.reorder,
-            proxyDecorator: (child, index, animation) => Material(
-              color: Colors.transparent,
-              child: child,
-            ),
+            proxyDecorator: (child, index, animation) =>
+                Material(color: Colors.transparent, child: child),
             itemBuilder: (context, index) {
               final widget = state.widgets[index];
               return _WidgetRow(
@@ -1133,46 +1241,74 @@ class _DashboardConfigView extends ConsumerWidget {
 
   String _widgetTitle(AppLocalizations l10n, String id) {
     switch (id) {
-      case 'stat_cards': return l10n.printingWidgetStatCardsTitle;
-      case 'consumption_chart': return l10n.printingWidgetConsumptionTitle;
-      case 'spend_chart': return l10n.printingWidgetSpendTitle;
-      case 'usage_by_type': return l10n.printingWidgetUsageByTypeTitle;
-      case 'cost_by_material': return l10n.printingWidgetCostByMaterialTitle;
-      case 'time_by_material': return l10n.printingWidgetTimeByMaterialTitle;
-      case 'time_by_printer': return l10n.printingWidgetTimeByPrinterTitle;
-      default: return id;
+      case 'stat_cards':
+        return l10n.printingWidgetStatCardsTitle;
+      case 'consumption_chart':
+        return l10n.printingWidgetConsumptionTitle;
+      case 'spend_chart':
+        return l10n.printingWidgetSpendTitle;
+      case 'usage_by_type':
+        return l10n.printingWidgetUsageByTypeTitle;
+      case 'cost_by_material':
+        return l10n.printingWidgetCostByMaterialTitle;
+      case 'time_by_material':
+        return l10n.printingWidgetTimeByMaterialTitle;
+      case 'time_by_printer':
+        return l10n.printingWidgetTimeByPrinterTitle;
+      default:
+        return id;
     }
   }
 
   String _widgetSubtitle(AppLocalizations l10n, String id) {
     switch (id) {
-      case 'stat_cards': return 'Inventory, cost, and job summary cards';
-      case 'consumption_chart': return 'Filament usage over time';
-      case 'spend_chart': return 'Spending trends';
-      case 'usage_by_type': return 'Breakdown by filament type';
-      case 'cost_by_material': return 'Cost grouped by material';
-      case 'time_by_material': return 'Print hours by material';
-      case 'time_by_printer': return 'Print hours per printer';
-      default: return id;
+      case 'stat_cards':
+        return 'Inventory, cost, and job summary cards';
+      case 'consumption_chart':
+        return 'Filament usage over time';
+      case 'spend_chart':
+        return 'Spending trends';
+      case 'usage_by_type':
+        return 'Breakdown by filament type';
+      case 'cost_by_material':
+        return 'Cost grouped by material';
+      case 'time_by_material':
+        return 'Print hours by material';
+      case 'time_by_printer':
+        return 'Print hours per printer';
+      default:
+        return id;
     }
   }
 
   IconData _widgetIcon(String id) {
     switch (id) {
-      case 'stat_cards': return Icons.grid_view_rounded;
-      case 'consumption_chart': return Icons.show_chart_rounded;
-      case 'spend_chart': return Icons.attach_money_rounded;
-      case 'usage_by_type': return Icons.donut_small_rounded;
-      case 'cost_by_material': return Icons.category_outlined;
-      case 'time_by_material': return Icons.timer_outlined;
-      case 'time_by_printer': return Icons.print_outlined;
-      default: return Icons.widgets_outlined;
+      case 'stat_cards':
+        return Icons.grid_view_rounded;
+      case 'consumption_chart':
+        return Icons.show_chart_rounded;
+      case 'spend_chart':
+        return Icons.attach_money_rounded;
+      case 'usage_by_type':
+        return Icons.donut_small_rounded;
+      case 'cost_by_material':
+        return Icons.category_outlined;
+      case 'time_by_material':
+        return Icons.timer_outlined;
+      case 'time_by_printer':
+        return Icons.print_outlined;
+      default:
+        return Icons.widgets_outlined;
     }
   }
 }
 
 class _CountBadge extends StatelessWidget {
-  const _CountBadge({required this.count, required this.total, required this.colors});
+  const _CountBadge({
+    required this.count,
+    required this.total,
+    required this.colors,
+  });
   final int count;
   final int total;
   final HoomiColors colors;
@@ -1188,9 +1324,9 @@ class _CountBadge extends StatelessWidget {
       child: Text(
         '$count / $total',
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: colors.accent,
-              fontWeight: FontWeight.w700,
-            ),
+          color: colors.accent,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }
@@ -1233,8 +1369,15 @@ class _WidgetRow extends StatelessWidget {
               ReorderableDragStartListener(
                 index: index,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm, vertical: HoomiSpacing.md),
-                  child: Icon(Icons.drag_indicator_rounded, color: colors.inkMuted, size: 20),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.sm,
+                    vertical: HoomiSpacing.md,
+                  ),
+                  child: Icon(
+                    Icons.drag_indicator_rounded,
+                    color: colors.inkMuted,
+                    size: 20,
+                  ),
                 ),
               ),
               // Icon
@@ -1247,25 +1390,35 @@ class _WidgetRow extends StatelessWidget {
                       : colors.hairlineSoft,
                   borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
                 ),
-                child: Icon(icon, size: 18, color: isVisible ? colors.accent : colors.inkMuted),
+                child: Icon(
+                  icon,
+                  size: 18,
+                  color: isVisible ? colors.accent : colors.inkMuted,
+                ),
               ),
               const SizedBox(width: HoomiSpacing.sm),
               // Title + subtitle
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: HoomiSpacing.sm,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         title,
-                        style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
                         subtitle,
-                        style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.inkMuted,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -1298,19 +1451,26 @@ class _ExtraFieldsView extends ConsumerWidget {
 
   String _label(AppLocalizations l10n, String entityType) {
     switch (entityType) {
-      case 'manufacturer': return l10n.printingExtraFieldsEntityManufacturer;
-      case 'filament': return l10n.printingExtraFieldsEntityFilament;
+      case 'manufacturer':
+        return l10n.printingExtraFieldsEntityManufacturer;
+      case 'filament':
+        return l10n.printingExtraFieldsEntityFilament;
       case 'spool':
-      default: return l10n.printingExtraFieldsEntitySpool;
+      default:
+        return l10n.printingExtraFieldsEntitySpool;
     }
   }
 
   IconData _entityIcon(String entityType) {
     switch (entityType) {
-      case 'manufacturer': return Icons.factory_outlined;
-      case 'filament': return Icons.linear_scale_rounded;
-      case 'spool': return Icons.circle_outlined;
-      default: return Icons.extension_outlined;
+      case 'manufacturer':
+        return Icons.factory_outlined;
+      case 'filament':
+        return Icons.linear_scale_rounded;
+      case 'spool':
+        return Icons.circle_outlined;
+      default:
+        return Icons.extension_outlined;
     }
   }
 
@@ -1318,15 +1478,19 @@ class _ExtraFieldsView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(printingExtraFieldDefsControllerProvider);
-    final notifier = ref.read(printingExtraFieldDefsControllerProvider.notifier);
+    final notifier = ref.read(
+      printingExtraFieldDefsControllerProvider.notifier,
+    );
     final density = ref.watch(appearanceNotifierProvider).density;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    if (state.status == PrintingExtraFieldDefsStatus.loading && state.defs.isEmpty) {
+    if (state.status == PrintingExtraFieldDefsStatus.loading &&
+        state.defs.isEmpty) {
       return LoadingView(message: l10n.printingExtraFieldsLoading);
     }
 
-    if (state.status == PrintingExtraFieldDefsStatus.failure && state.defs.isEmpty) {
+    if (state.status == PrintingExtraFieldDefsStatus.failure &&
+        state.defs.isEmpty) {
       return ErrorView(
         message: l10n.printingExtraFieldsError,
         retryLabel: l10n.retry,
@@ -1338,7 +1502,12 @@ class _ExtraFieldsView extends ConsumerWidget {
       children: [
         // ── Entity selector + Add button ─────────────────────────────────
         Padding(
-          padding: const EdgeInsets.fromLTRB(HoomiSpacing.md, HoomiSpacing.md, HoomiSpacing.md, 0),
+          padding: const EdgeInsets.fromLTRB(
+            HoomiSpacing.md,
+            HoomiSpacing.md,
+            HoomiSpacing.md,
+            0,
+          ),
           child: Row(
             children: [
               // Entity chip selector
@@ -1349,14 +1518,17 @@ class _ExtraFieldsView extends ConsumerWidget {
                     children: [
                       for (final e in _entityTypes)
                         Padding(
-                          padding: const EdgeInsets.only(right: HoomiSpacing.sm),
+                          padding: const EdgeInsets.only(
+                            right: HoomiSpacing.sm,
+                          ),
                           child: _EntityChip(
                             label: _label(l10n, e),
                             icon: _entityIcon(e),
                             selected: state.entityType == e,
                             colors: colors,
                             onTap: () {
-                              if (e != state.entityType) notifier.setEntityType(e);
+                              if (e != state.entityType)
+                                notifier.setEntityType(e);
                             },
                           ),
                         ),
@@ -1371,7 +1543,10 @@ class _ExtraFieldsView extends ConsumerWidget {
                 onPressed: () => _showCreate(context, state.entityType),
                 style: FilledButton.styleFrom(
                   visualDensity: VisualDensity.compact,
-                  padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                    vertical: HoomiSpacing.sm,
+                  ),
                 ),
               ),
             ],
@@ -1380,17 +1555,26 @@ class _ExtraFieldsView extends ConsumerWidget {
 
         // ── Field count ──────────────────────────────────────────────────
         Padding(
-          padding: const EdgeInsets.fromLTRB(HoomiSpacing.md, HoomiSpacing.md, HoomiSpacing.md, HoomiSpacing.xs),
+          padding: const EdgeInsets.fromLTRB(
+            HoomiSpacing.md,
+            HoomiSpacing.md,
+            HoomiSpacing.md,
+            HoomiSpacing.xs,
+          ),
           child: Row(
             children: [
               _SectionHeader(
                 icon: _entityIcon(state.entityType),
-                label: '${_label(l10n, state.entityType)} ${l10n.printingSettingsExtraFieldsLabel.toLowerCase()}',
+                label:
+                    '${_label(l10n, state.entityType)} ${l10n.printingSettingsExtraFieldsLabel.toLowerCase()}',
                 colors: colors,
               ),
               const Spacer(),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: colors.surfaceAlt,
                   borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
@@ -1399,9 +1583,9 @@ class _ExtraFieldsView extends ConsumerWidget {
                 child: Text(
                   l10n.printingExtraFieldsCountLabel(state.defs.length),
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: colors.inkMuted,
-                      ),
+                    fontWeight: FontWeight.w600,
+                    color: colors.inkMuted,
+                  ),
                 ),
               ),
             ],
@@ -1421,7 +1605,11 @@ class _ExtraFieldsView extends ConsumerWidget {
     );
   }
 
-  Widget _buildEmpty(BuildContext context, AppLocalizations l10n, String entityType) {
+  Widget _buildEmpty(
+    BuildContext context,
+    AppLocalizations l10n,
+    String entityType,
+  ) {
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       child: Padding(
@@ -1430,7 +1618,9 @@ class _ExtraFieldsView extends ConsumerWidget {
           child: EmptyStateView(
             icon: Icons.extension_outlined,
             title: l10n.printingExtraFieldsNoDataTitle,
-            subtitle: l10n.printingExtraFieldsNoDataSubtitle(_label(l10n, entityType).toLowerCase()),
+            subtitle: l10n.printingExtraFieldsNoDataSubtitle(
+              _label(l10n, entityType).toLowerCase(),
+            ),
             action: FilledButton.icon(
               icon: const Icon(Icons.add_rounded, size: 18),
               onPressed: () => _showCreate(context, entityType),
@@ -1517,7 +1707,9 @@ class _ExtraFieldsView extends ConsumerWidget {
       await notifier.deleteExtraFieldDef(def.id);
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.printingExtraFieldsDeleteSuccess(def.name))),
+        SnackBar(
+          content: Text(l10n.printingExtraFieldsDeleteSuccess(def.name)),
+        ),
       );
     } catch (_) {
       if (!context.mounted) return;
@@ -1548,17 +1740,24 @@ class _EntityChip extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       decoration: BoxDecoration(
-        color: selected ? colors.accent.withValues(alpha: 0.12) : colors.surfaceAlt,
+        color: selected
+            ? colors.accent.withValues(alpha: 0.12)
+            : colors.surfaceAlt,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
         border: Border.all(
-          color: selected ? colors.accent.withValues(alpha: 0.4) : colors.hairline,
+          color: selected
+              ? colors.accent.withValues(alpha: 0.4)
+              : colors.hairline,
         ),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm),
+          padding: const EdgeInsets.symmetric(
+            horizontal: HoomiSpacing.md,
+            vertical: HoomiSpacing.sm,
+          ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -1571,9 +1770,9 @@ class _EntityChip extends StatelessWidget {
               Text(
                 label,
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                      color: selected ? colors.accent : colors.inkSoft,
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.normal,
-                    ),
+                  color: selected ? colors.accent : colors.inkSoft,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.normal,
+                ),
               ),
             ],
           ),
@@ -1600,7 +1799,9 @@ class _DefRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
-    final unitSuffix = def.unit != null && def.unit!.isNotEmpty ? ' (${def.unit})' : '';
+    final unitSuffix = def.unit != null && def.unit!.isNotEmpty
+        ? ' (${def.unit})'
+        : '';
 
     return HoomiCard(
       onTap: onEdit,
@@ -1614,7 +1815,11 @@ class _DefRow extends StatelessWidget {
               color: colors.accent.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
             ),
-            child: Icon(Icons.extension_outlined, color: colors.accent, size: 20),
+            child: Icon(
+              Icons.extension_outlined,
+              color: colors.accent,
+              size: 20,
+            ),
           ),
 
           // Info
@@ -1624,16 +1829,23 @@ class _DefRow extends StatelessWidget {
               children: [
                 Text(
                   def.name,
-                  style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                  style: textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(height: HoomiSpacing.xs),
                 Wrap(
                   spacing: HoomiSpacing.sm,
                   children: [
-                    _FieldTypeBadge(label: '${def.fieldType}$unitSuffix', colors: colors),
+                    _FieldTypeBadge(
+                      label: '${def.fieldType}$unitSuffix',
+                      colors: colors,
+                    ),
                     if (def.choices.isNotEmpty)
                       _FieldTypeBadge(
-                        label: l10n.printingExtraFieldsChoicesSuffix(def.choices.length),
+                        label: l10n.printingExtraFieldsChoicesSuffix(
+                          def.choices.length,
+                        ),
                         colors: colors,
                       ),
                   ],
@@ -1645,7 +1857,9 @@ class _DefRow extends StatelessWidget {
           // Actions menu
           PopupMenuButton<_RowAction>(
             icon: Icon(Icons.more_vert_rounded, color: colors.inkMuted),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+            ),
             onSelected: (a) {
               switch (a) {
                 case _RowAction.edit:
@@ -1669,9 +1883,16 @@ class _DefRow extends StatelessWidget {
                 value: _RowAction.delete,
                 child: Row(
                   children: [
-                    Icon(Icons.delete_outline_rounded, color: colors.danger, size: 18),
+                    Icon(
+                      Icons.delete_outline_rounded,
+                      color: colors.danger,
+                      size: 18,
+                    ),
                     const SizedBox(width: HoomiSpacing.sm),
-                    Text(l10n.printingExtraFieldsDeleteAction, style: TextStyle(color: colors.danger)),
+                    Text(
+                      l10n.printingExtraFieldsDeleteAction,
+                      style: TextStyle(color: colors.danger),
+                    ),
                   ],
                 ),
               ),
@@ -1699,7 +1920,9 @@ class _FieldTypeBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: colors.inkMuted),
+        style: Theme.of(
+          context,
+        ).textTheme.labelSmall?.copyWith(color: colors.inkMuted),
       ),
     );
   }
@@ -1739,7 +1962,9 @@ class _BackupViewState extends ConsumerState<_BackupView> {
           padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xs),
           child: Text(
             l10n.printingSettingsBackupNote,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
           ),
         ),
         const SizedBox(height: HoomiSpacing.xl),
@@ -1775,9 +2000,13 @@ class _ExportCard extends ConsumerWidget {
           if (state.isExporting)
             Padding(
               padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-              child: _ProgressRow(label: l10n.printingBackupExporting, colors: colors),
+              child: _ProgressRow(
+                label: l10n.printingBackupExporting,
+                colors: colors,
+              ),
             ),
-          if (state.exportStatus == PrintingBackupExportStatus.failure && !state.isExporting)
+          if (state.exportStatus == PrintingBackupExportStatus.failure &&
+              !state.isExporting)
             Padding(
               padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
               child: _StatusBanner(
@@ -1792,7 +2021,10 @@ class _ExportCard extends ConsumerWidget {
                 ? const SizedBox(
                     width: 18,
                     height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
                   )
                 : const Icon(Icons.download_rounded, size: 20),
             label: Text(l10n.printingBackupExportButton),
@@ -1808,14 +2040,20 @@ class _ExportCard extends ConsumerWidget {
 
   Future<void> _onExport(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
-    final response = await ref.read(printingBackupControllerProvider.notifier).exportBackup();
+    final response = await ref
+        .read(printingBackupControllerProvider.notifier)
+        .exportBackup();
     if (!context.mounted || response == null) return;
 
-    final bytes = Uint8List.fromList(utf8.encode(jsonEncode(response.toJson())));
+    final bytes = Uint8List.fromList(
+      utf8.encode(jsonEncode(response.toJson())),
+    );
     final filename = _defaultFilename();
 
     try {
-      final isDesktop = !kIsWeb && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
+      final isDesktop =
+          !kIsWeb &&
+          (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
       if (isDesktop) {
         final saved = await FilePicker.platform.saveFile(
           dialogTitle: l10n.printingBackupExportButton,
@@ -1825,17 +2063,23 @@ class _ExportCard extends ConsumerWidget {
         if (!context.mounted || saved == null) return;
         ScaffoldMessenger.of(context)
           ..clearSnackBars()
-          ..showSnackBar(SnackBar(content: Text(l10n.printingBackupExportSuccess)));
+          ..showSnackBar(
+            SnackBar(content: Text(l10n.printingBackupExportSuccess)),
+          );
       } else {
         final dir = await getTemporaryDirectory();
         final tempFile = File(p.join(dir.path, filename));
         await tempFile.writeAsBytes(bytes, flush: true);
         if (!context.mounted) return;
-        await Share.shareXFiles([XFile(tempFile.path)], subject: l10n.printingBackupExportSuccess);
+        await Share.shareXFiles([
+          XFile(tempFile.path),
+        ], subject: l10n.printingBackupExportSuccess);
       }
     } catch (_) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.printingBackupExportFailed)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.printingBackupExportFailed)));
     }
   }
 
@@ -1862,9 +2106,13 @@ class _ImportCard extends ConsumerWidget {
           if (state.isImporting)
             Padding(
               padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-              child: _ProgressRow(label: l10n.printingBackupImporting, colors: colors),
+              child: _ProgressRow(
+                label: l10n.printingBackupImporting,
+                colors: colors,
+              ),
             ),
-          if (state.importStatus == PrintingBackupImportStatus.failure && !state.isImporting)
+          if (state.importStatus == PrintingBackupImportStatus.failure &&
+              !state.isImporting)
             Padding(
               padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
               child: _StatusBanner(
@@ -1875,10 +2123,15 @@ class _ImportCard extends ConsumerWidget {
             ),
 
           // Success result
-          if (state.importStatus == PrintingBackupImportStatus.success && state.lastImport != null)
+          if (state.importStatus == PrintingBackupImportStatus.success &&
+              state.lastImport != null)
             Padding(
               padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-              child: _ImportSuccessPanel(result: state.lastImport!, colors: colors, l10n: l10n),
+              child: _ImportSuccessPanel(
+                result: state.lastImport!,
+                colors: colors,
+                l10n: l10n,
+              ),
             ),
 
           // Action button
@@ -1887,7 +2140,10 @@ class _ImportCard extends ConsumerWidget {
                 ? const SizedBox(
                     width: 18,
                     height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
                   )
                 : const Icon(Icons.upload_rounded, size: 20),
             label: Text(l10n.printingBackupImportButton),
@@ -1917,11 +2173,16 @@ class _ImportCard extends ConsumerWidget {
       type: FileType.custom,
       allowedExtensions: ['json'],
     );
-    if (result == null || result.files.isEmpty || result.files.single.path == null) return;
+    if (result == null ||
+        result.files.isEmpty ||
+        result.files.single.path == null)
+      return;
     final file = File(result.files.single.path!);
     if (!context.mounted) return;
 
-    final preview = PrintingBackupController.previewFromBytes(await file.readAsBytes());
+    final preview = PrintingBackupController.previewFromBytes(
+      await file.readAsBytes(),
+    );
 
     if (!context.mounted) return;
 
@@ -1936,23 +2197,44 @@ class _ImportCard extends ConsumerWidget {
             children: [
               Text(l10n.printingBackupImportConfirmBody(preview.total)),
               const SizedBox(height: HoomiSpacing.md),
-              if (preview.filaments > 0) Text(l10n.printingBackupPreviewFilaments(preview.filaments)),
-              if (preview.spools > 0) Text(l10n.printingBackupPreviewSpools(preview.spools)),
-              if (preview.printJobs > 0) Text(l10n.printingBackupPreviewPrintJobs(preview.printJobs)),
-              if (preview.manufacturers > 0) Text(l10n.printingBackupPreviewManufacturers(preview.manufacturers)),
-              if (preview.extraFieldDefs > 0) Text(l10n.printingBackupPreviewExtraFieldDefs(preview.extraFieldDefs)),
+              if (preview.filaments > 0)
+                Text(l10n.printingBackupPreviewFilaments(preview.filaments)),
+              if (preview.spools > 0)
+                Text(l10n.printingBackupPreviewSpools(preview.spools)),
+              if (preview.printJobs > 0)
+                Text(l10n.printingBackupPreviewPrintJobs(preview.printJobs)),
+              if (preview.manufacturers > 0)
+                Text(
+                  l10n.printingBackupPreviewManufacturers(
+                    preview.manufacturers,
+                  ),
+                ),
+              if (preview.extraFieldDefs > 0)
+                Text(
+                  l10n.printingBackupPreviewExtraFieldDefs(
+                    preview.extraFieldDefs,
+                  ),
+                ),
               if (preview.hasSettings) Text(l10n.printingBackupPreviewSettings),
             ],
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.printingBackupImportCta)),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.printingBackupImportCta),
+          ),
         ],
       ),
     );
     if (confirmed != true || !context.mounted) return;
-    await ref.read(printingBackupControllerProvider.notifier).importBackup(file);
+    await ref
+        .read(printingBackupControllerProvider.notifier)
+        .importBackup(file);
   }
 }
 
@@ -1987,9 +2269,9 @@ class _ImportSuccessPanel extends StatelessWidget {
                 child: Text(
                   l10n.printingBackupImportSuccess(result.imported),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colors.success,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    color: colors.success,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],
@@ -1999,22 +2281,34 @@ class _ImportSuccessPanel extends StatelessWidget {
             if (result.skipped > 0)
               Row(
                 children: [
-                  Icon(Icons.info_outline_rounded, color: colors.inkMuted, size: 14),
+                  Icon(
+                    Icons.info_outline_rounded,
+                    color: colors.inkMuted,
+                    size: 14,
+                  ),
                   const SizedBox(width: HoomiSpacing.xs),
                   Text(
                     l10n.printingBackupImportSkipped(result.skipped),
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                   ),
                 ],
               ),
             if (result.errors.isNotEmpty)
               Row(
                 children: [
-                  Icon(Icons.error_outline_rounded, color: colors.danger, size: 14),
+                  Icon(
+                    Icons.error_outline_rounded,
+                    color: colors.danger,
+                    size: 14,
+                  ),
                   const SizedBox(width: HoomiSpacing.xs),
                   Text(
                     l10n.printingBackupImportErrors(result.errors.length),
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.danger),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: colors.danger),
                   ),
                 ],
               ),
@@ -2037,10 +2331,18 @@ class _ProgressRow extends StatelessWidget {
         SizedBox(
           width: 18,
           height: 18,
-          child: CircularProgressIndicator(strokeWidth: 2, color: colors.accent),
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: colors.accent,
+          ),
         ),
         const SizedBox(width: HoomiSpacing.sm),
-        Text(label, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.inkMuted)),
+        Text(
+          label,
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+        ),
       ],
     );
   }
@@ -2059,7 +2361,10 @@ class _StatusBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm),
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+        vertical: HoomiSpacing.sm,
+      ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
@@ -2073,9 +2378,9 @@ class _StatusBanner extends StatelessWidget {
             child: Text(
               label,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: color,
-                    fontWeight: FontWeight.w600,
-                  ),
+                color: color,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

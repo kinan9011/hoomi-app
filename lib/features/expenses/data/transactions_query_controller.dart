@@ -6,10 +6,7 @@ import '../models/transaction_query.dart';
 import 'transaction_list_controller.dart';
 
 class TransactionsQueryState {
-  const TransactionsQueryState({
-    required this.query,
-    required this.view,
-  });
+  const TransactionsQueryState({required this.query, required this.view});
 
   factory TransactionsQueryState.initial(String? accountId) =>
       TransactionsQueryState(
@@ -25,11 +22,10 @@ class TransactionsQueryState {
   TransactionsQueryState copyWith({
     TransactionQuery? query,
     TransactionView? view,
-  }) =>
-      TransactionsQueryState(
-        query: query ?? this.query,
-        view: view ?? this.view,
-      );
+  }) => TransactionsQueryState(
+    query: query ?? this.query,
+    view: view ?? this.view,
+  );
 }
 
 class TransactionsQueryController
@@ -37,16 +33,16 @@ class TransactionsQueryController
   TransactionsQueryController({
     required String? initialAccountId,
     required this.listController,
-  })  : _initialAccountId = initialAccountId,
-        super(TransactionsQueryState.initial(initialAccountId));
+  }) : _initialAccountId = initialAccountId,
+       super(TransactionsQueryState.initial(initialAccountId));
 
   final String? _initialAccountId;
   final TransactionListController listController;
 
   void _pushToList({bool isKeyword = false}) {
-    final q = state.query.copyWith(accountId: _initialAccountId).copyWith(
-      clearAccountId: _initialAccountId == null,
-    );
+    final q = state.query
+        .copyWith(accountId: _initialAccountId)
+        .copyWith(clearAccountId: _initialAccountId == null);
     listController.setQuery(q, isKeyword: isKeyword);
   }
 
@@ -66,8 +62,10 @@ class TransactionsQueryController
       ),
     );
     _pushToList(isKeyword: true);
-    _logFilterChanged('keyword',
-        hasValue: keyword != null && keyword.isNotEmpty);
+    _logFilterChanged(
+      'keyword',
+      hasValue: keyword != null && keyword.isNotEmpty,
+    );
   }
 
   void updateAccount(String? id) {
@@ -96,11 +94,7 @@ class TransactionsQueryController
 
   void updateType(TransactionType? type) {
     state = state.copyWith(
-      query: state.query.copyWith(
-        type: type,
-        clearType: type == null,
-        page: 1,
-      ),
+      query: state.query.copyWith(type: type, clearType: type == null, page: 1),
     );
     _pushToList();
     _logFilterChanged('type', hasValue: type != null);
@@ -122,11 +116,7 @@ class TransactionsQueryController
 
   void updateTags(List<String> ids, TagFilterMode mode) {
     state = state.copyWith(
-      query: state.query.copyWith(
-        tagIds: ids,
-        tagFilterMode: mode,
-        page: 1,
-      ),
+      query: state.query.copyWith(tagIds: ids, tagFilterMode: mode, page: 1),
     );
     _pushToList();
     _logFilterChanged('tags', hasValue: ids.isNotEmpty);
@@ -174,14 +164,15 @@ class TransactionsQueryController
 }
 
 final transactionsQueryControllerProvider = StateNotifierProvider.autoDispose
-    .family<TransactionsQueryController, TransactionsQueryState, String?>(
-  (ref, initialAccountId) {
-    final list = ref.read(
-      transactionListControllerProvider(initialAccountId).notifier,
-    );
-    return TransactionsQueryController(
-      initialAccountId: initialAccountId,
-      listController: list,
-    );
-  },
-);
+    .family<TransactionsQueryController, TransactionsQueryState, String?>((
+      ref,
+      initialAccountId,
+    ) {
+      final list = ref.read(
+        transactionListControllerProvider(initialAccountId).notifier,
+      );
+      return TransactionsQueryController(
+        initialAccountId: initialAccountId,
+        listController: list,
+      );
+    });

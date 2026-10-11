@@ -563,15 +563,10 @@ WardrobeRuleFinding _$WardrobeRuleFindingFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$WardrobeRuleFinding {
-  @JsonKey(name: 'Severity')
   String get severity => throw _privateConstructorUsedError;
-  @JsonKey(name: 'RuleID')
-  String get ruleId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'SubjectSummary')
+  String? get ruleId => throw _privateConstructorUsedError;
   String? get subjectSummary => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Explanation')
   String? get explanation => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Forced')
   bool get forced => throw _privateConstructorUsedError;
 
   /// Serializes this WardrobeRuleFinding to a JSON map.
@@ -592,11 +587,11 @@ abstract class $WardrobeRuleFindingCopyWith<$Res> {
   ) = _$WardrobeRuleFindingCopyWithImpl<$Res, WardrobeRuleFinding>;
   @useResult
   $Res call({
-    @JsonKey(name: 'Severity') String severity,
-    @JsonKey(name: 'RuleID') String ruleId,
-    @JsonKey(name: 'SubjectSummary') String? subjectSummary,
-    @JsonKey(name: 'Explanation') String? explanation,
-    @JsonKey(name: 'Forced') bool forced,
+    String severity,
+    String? ruleId,
+    String? subjectSummary,
+    String? explanation,
+    bool forced,
   });
 }
 
@@ -616,7 +611,7 @@ class _$WardrobeRuleFindingCopyWithImpl<$Res, $Val extends WardrobeRuleFinding>
   @override
   $Res call({
     Object? severity = null,
-    Object? ruleId = null,
+    Object? ruleId = freezed,
     Object? subjectSummary = freezed,
     Object? explanation = freezed,
     Object? forced = null,
@@ -627,10 +622,10 @@ class _$WardrobeRuleFindingCopyWithImpl<$Res, $Val extends WardrobeRuleFinding>
                 ? _value.severity
                 : severity // ignore: cast_nullable_to_non_nullable
                       as String,
-            ruleId: null == ruleId
+            ruleId: freezed == ruleId
                 ? _value.ruleId
                 : ruleId // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             subjectSummary: freezed == subjectSummary
                 ? _value.subjectSummary
                 : subjectSummary // ignore: cast_nullable_to_non_nullable
@@ -659,11 +654,11 @@ abstract class _$$WardrobeRuleFindingImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'Severity') String severity,
-    @JsonKey(name: 'RuleID') String ruleId,
-    @JsonKey(name: 'SubjectSummary') String? subjectSummary,
-    @JsonKey(name: 'Explanation') String? explanation,
-    @JsonKey(name: 'Forced') bool forced,
+    String severity,
+    String? ruleId,
+    String? subjectSummary,
+    String? explanation,
+    bool forced,
   });
 }
 
@@ -682,7 +677,7 @@ class __$$WardrobeRuleFindingImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? severity = null,
-    Object? ruleId = null,
+    Object? ruleId = freezed,
     Object? subjectSummary = freezed,
     Object? explanation = freezed,
     Object? forced = null,
@@ -693,10 +688,10 @@ class __$$WardrobeRuleFindingImplCopyWithImpl<$Res>
             ? _value.severity
             : severity // ignore: cast_nullable_to_non_nullable
                   as String,
-        ruleId: null == ruleId
+        ruleId: freezed == ruleId
             ? _value.ruleId
             : ruleId // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         subjectSummary: freezed == subjectSummary
             ? _value.subjectSummary
             : subjectSummary // ignore: cast_nullable_to_non_nullable
@@ -716,33 +711,29 @@ class __$$WardrobeRuleFindingImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-@JsonSerializable(explicitToJson: true)
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 class _$WardrobeRuleFindingImpl implements _WardrobeRuleFinding {
   const _$WardrobeRuleFindingImpl({
-    @JsonKey(name: 'Severity') required this.severity,
-    @JsonKey(name: 'RuleID') required this.ruleId,
-    @JsonKey(name: 'SubjectSummary') this.subjectSummary,
-    @JsonKey(name: 'Explanation') this.explanation,
-    @JsonKey(name: 'Forced') this.forced = false,
+    required this.severity,
+    this.ruleId,
+    this.subjectSummary,
+    this.explanation,
+    this.forced = false,
   });
 
   factory _$WardrobeRuleFindingImpl.fromJson(Map<String, dynamic> json) =>
       _$$WardrobeRuleFindingImplFromJson(json);
 
   @override
-  @JsonKey(name: 'Severity')
   final String severity;
   @override
-  @JsonKey(name: 'RuleID')
-  final String ruleId;
+  final String? ruleId;
   @override
-  @JsonKey(name: 'SubjectSummary')
   final String? subjectSummary;
   @override
-  @JsonKey(name: 'Explanation')
   final String? explanation;
   @override
-  @JsonKey(name: 'Forced')
+  @JsonKey()
   final bool forced;
 
   @override
@@ -795,30 +786,25 @@ class _$WardrobeRuleFindingImpl implements _WardrobeRuleFinding {
 
 abstract class _WardrobeRuleFinding implements WardrobeRuleFinding {
   const factory _WardrobeRuleFinding({
-    @JsonKey(name: 'Severity') required final String severity,
-    @JsonKey(name: 'RuleID') required final String ruleId,
-    @JsonKey(name: 'SubjectSummary') final String? subjectSummary,
-    @JsonKey(name: 'Explanation') final String? explanation,
-    @JsonKey(name: 'Forced') final bool forced,
+    required final String severity,
+    final String? ruleId,
+    final String? subjectSummary,
+    final String? explanation,
+    final bool forced,
   }) = _$WardrobeRuleFindingImpl;
 
   factory _WardrobeRuleFinding.fromJson(Map<String, dynamic> json) =
       _$WardrobeRuleFindingImpl.fromJson;
 
   @override
-  @JsonKey(name: 'Severity')
   String get severity;
   @override
-  @JsonKey(name: 'RuleID')
-  String get ruleId;
+  String? get ruleId;
   @override
-  @JsonKey(name: 'SubjectSummary')
   String? get subjectSummary;
   @override
-  @JsonKey(name: 'Explanation')
   String? get explanation;
   @override
-  @JsonKey(name: 'Forced')
   bool get forced;
 
   /// Create a copy of WardrobeRuleFinding

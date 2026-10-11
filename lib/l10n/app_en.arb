@@ -322,7 +322,7 @@
       }
     }
   },
-  "calendarEmptyBody": "No maintenance events are scheduled for this month",
+  "calendarEmptyBody": "No events are scheduled for this month",
   "calendarEmptyTitle": "Nothing scheduled",
   "calendarEventCompleted": "Completed",
   "calendarEventScheduled": "Scheduled",
@@ -412,6 +412,7 @@
   "commonMore": "More",
   "commonOptional": "optional",
   "commonRetry": "Retry",
+  "commonActionFailed": "Something went wrong. Try again.",
   "commonSave": "Save",
   "conditionFair": "Fair",
   "conditionGood": "Good",
@@ -426,6 +427,10 @@
   "conflictKindAdditiveMerge": "Additive merge",
   "@conflictKindAdditiveMerge": {
     "description": "User-facing label for ConflictKind.additiveMerge."
+  },
+  "conflictKindIdempotencyConflict": "Sync recorded differently",
+  "@conflictKindIdempotencyConflict": {
+    "description": "User-facing label for ConflictKind.idempotencyConflict."
   },
   "conflictKindLocalDeletedServerEdited": "Local deleted, server edited",
   "@conflictKindLocalDeletedServerEdited": {
@@ -3112,6 +3117,7 @@
   "globalSearchNoResultsBody": "Try a different search term",
   "globalSearchPlaceholder": "Search items...",
   "globalSearchRecent": "Recent",
+  "globalSearchScreensSection": "Screens",
   "globalSearchTooltip": "Search",
   "groupLoadError": "Could not load collections. Try again.",
   "@groupLoadError": {},
@@ -4330,6 +4336,7 @@
   "onboardingStepDashboardCta": "Use defaults",
   "onboardingStepDashboardSkip": "Skip",
   "onboardingStepDashboardTitle": "Your dashboard",
+  "onboardingStepDashboardWhereToFind": "Find them in the menu or in More › Modules.",
   "onboardingStepLanguageSubtitle": "We'll translate the whole app.",
   "onboardingStepLanguageTitle": "Choose your language",
   "onboardingStepModulesClear": "Clear optional",
@@ -4354,6 +4361,9 @@
   "openModuleDrawer": "Open Module Drawer",
   "openSourceLicensesLabel": "Open Source Licenses",
   "orContinueWith": "Or continue with",
+  "pantryAddToShoppingListAction": "Add to list",
+  "pantryAddToShoppingListSuccess": "Added to shopping list",
+  "pantryAddToShoppingListTitle": "Add to a shopping list",
   "pantryBatchDeleteAction": "Delete",
   "pantryBatchDeleteDescription": "This stock batch will be removed permanently.",
   "pantryBatchDeleteSuccess": "Batch deleted",
@@ -7361,12 +7371,17 @@
   "quickActionsTitle": "Quick actions",
   "quickCreateItem": "New Item",
   "quickCreateLocation": "New Location",
+  "quickCreateMeterReading": "New Meter Reading",
   "quickCreatePantryFood": "New Pantry Food",
   "quickCreatePantrySupplies": "New Pantry Supplies",
   "quickCreateRecipe": "New Recipe",
   "quickCreateShoppingList": "New Shopping List",
+  "quickCreateSpool": "New Spool",
+  "quickCreateSubscription": "New Subscription",
   "quickCreateTag": "New Tag",
   "quickCreateTitle": "Create New",
+  "quickCreateTransaction": "New Transaction",
+  "quickCreateWardrobeItem": "New Wardrobe Item",
   "recipeAddToListAction": "Add to List",
   "recipeAddToListAll": "All",
   "recipeAddToListFailure": "Could not add the ingredients. Review the values and try again.",
@@ -8981,6 +8996,7 @@
   "shoppingLoadingStore": "Loading store...",
   "shoppingLoadingStores": "Loading stores…",
   "shoppingLoadingTrip": "Loading trip…",
+  "shoppingLogExpenseAction": "Log as expense",
   "shoppingMappedCategoriesCount": "{count, plural, =0 {No categories assigned} =1 {1 category assigned} other {{count} categories assigned}}",
   "@shoppingMappedCategoriesCount": {
     "placeholders": {
@@ -9730,6 +9746,7 @@
   "subTrackerLoadingDetail": "Loading subscription...",
   "subTrackerLoadingExpenses": "Loading expenses...",
   "subTrackerLoadingSubscriptions": "Loading subscriptions...",
+  "subTrackerLogExpenseTooltip": "Log as expense",
   "subTrackerModule": "Subscription Tracker",
   "subTrackerMonthlyExpensesHeader": "Monthly Expenses",
   "subTrackerMonthlyHistory": "Monthly History",
@@ -9847,6 +9864,13 @@
   "tagsMenuEdit": "Edit tag",
   "@tagsMenuEdit": {
     "description": "Tooltip / menu label to edit a tag from the tags list"
+  },
+  "tagsMoreActions": "More actions for {name}",
+  "@tagsMoreActions": {
+    "description": "Accessible label for the per-tag overflow menu button on the tags list",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
   },
   "tagsNewTag": "New tag",
   "@tagsNewTag": {
@@ -11213,6 +11237,14 @@
   "utilitiesMeterNumberErrorLength": "Meter number must be 64 characters or less",
   "utilitiesMeterNumberHint": "e.g. E-123456",
   "utilitiesMeterNumberLabel": "Meter number",
+  "utilitiesMeterPickerEmpty": "No meters yet — add one first.",
+  "@utilitiesMeterPickerEmpty": {
+    "description": "Empty state in the quick-create meter picker sheet"
+  },
+  "utilitiesMeterPickerTitle": "Select a meter",
+  "@utilitiesMeterPickerTitle": {
+    "description": "Title of the quick-create meter picker sheet"
+  },
   "utilitiesMeterSavedSuccess": "Meter saved",
   "@utilitiesMeterSavedSuccess": {
     "description": "Snackbar after a meter is created"
@@ -11278,6 +11310,10 @@
   "utilitiesPaymentEmptyInline": "No manual payments yet.",
   "@utilitiesPaymentEmptyInline": {
     "description": "Empty state inside the payments section on the detail screen"
+  },
+  "utilitiesPaymentLogExpenseTooltip": "Log as expense",
+  "@utilitiesPaymentLogExpenseTooltip": {
+    "description": "Tooltip for the action that opens expense create prefilled with this payment"
   },
   "utilitiesPaymentSectionTitle": "Manual payments",
   "@utilitiesPaymentSectionTitle": {
@@ -11898,10 +11934,57 @@
   "wardrobeSavedViewDeleteSuccess": "Saved view deleted",
   "wardrobeSavedViewDeleteError": "Couldn't delete this saved view",
   "wardrobeSavedViewApplyError": "Couldn't open this saved view",
+  "wardrobeSavedViewClearTooltip": "Clear this saved view",
+  "wardrobeSavedViewEmptyBody": "No saved views yet. Save your current search or filter to find it again quickly.",
+  "wardrobeSavedViewPinTooltip": "Pin to the top",
+  "wardrobeSavedViewUnpinTooltip": "Unpin",
+  "wardrobeSavedViewBuiltinBadge": "Built-in",
+  "wardrobeSavedViewRenameTitle": "Rename saved view",
+  "wardrobeToolsMenuTooltip": "Wardrobe tools",
   "wardrobeDeleteItemTitle": "Delete this item?",
   "wardrobeDeleteItemBody": "This removes the item from your active wardrobe. Its history is preserved.",
   "wardrobeDeleteItemSuccess": "Item deleted",
   "wardrobeDeleteItemError": "Couldn't delete this item",
+  "wardrobeBulkMoveAction": "Move",
+  "wardrobeBulkDeleteAction": "Delete",
+  "wardrobeBulkMoveTitle": "{count, plural, =1 {Move 1 item} other {Move {count} items}}",
+  "@wardrobeBulkMoveTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wardrobeBulkDeleteTitle": "{count, plural, =1 {Delete 1 item?} other {Delete {count} items?}}",
+  "@wardrobeBulkDeleteTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wardrobeBulkActionSuccess": "{count, plural, =1 {1 item updated} other {{count} items updated}}",
+  "@wardrobeBulkActionSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wardrobeBulkActionPartial": "{applied, plural, =1 {1 item updated} other {{applied} items updated}} · {skipped, plural, =1 {1 skipped} other {{skipped} skipped}}",
+  "@wardrobeBulkActionPartial": {
+    "placeholders": {
+      "applied": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "wardrobeBulkActionError": "Couldn't complete that action",
+  "wardrobeBulkUndoAction": "Undo",
+  "wardrobeBulkUndoSuccess": "Undone",
   "wardrobeRefreshError": "Couldn't refresh your wardrobe",
   "wardrobeTypeClothing": "Clothing",
   "wardrobeTypeShoes": "Shoes",
@@ -11967,6 +12050,8 @@
   "wardrobeDetailLocationNote": "Note",
   "wardrobeDetailPhotosSection": "Photos",
   "wardrobeDetailPhotosAddAction": "Add photo",
+  "wardrobeDetailPhotoSourceCamera": "Take photo",
+  "wardrobeDetailPhotoSourceGallery": "Choose from gallery",
   "wardrobeDetailPhotosEmpty": "No photos yet",
   "wardrobeDetailPhotosStorageNotice": "Uploaded photos aren't viewable yet — this environment's backend doesn't store image files.",
   "wardrobeDetailPhotoCover": "Cover",
@@ -12021,6 +12106,8 @@
   "wardrobeDetailMoveSubmit": "Save location",
   "wardrobeDetailMoveSuccess": "Location updated",
   "wardrobeDetailMoveError": "Couldn't update location",
+  "wardrobeQueuedOffline": "No connection — saved, will sync automatically",
+  "savedOfflineWillSync": "Saved offline — will sync when you're back online",
   "wardrobeDetailWearOccasionLabel": "Occasion",
   "wardrobeDetailWearNotesLabel": "Notes",
   "wardrobeDetailWearRatingLabel": "Rating (1-5)",
@@ -12033,6 +12120,15 @@
       "date": { "type": "String" }
     }
   },
+  "wardrobeTodayWornLifetimeCount": "{count, plural, =1 {Worn 1 time} other {Worn {count} times}}",
+  "@wardrobeTodayWornLifetimeCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeTodayWearAction": "Wore it",
+  "wardrobeTodayLaundryAction": "To laundry",
+  "wardrobeTodaySnapPhotoAction": "Snap photo",
   "wardrobeDetailCareSection": "Care & maintenance",
   "wardrobeDetailLendingSection": "Lending",
   "wardrobeDetailRulesSection": "Rules affecting this item",
@@ -12061,6 +12157,10 @@
   "wardrobeCareDryLabel": "Drying",
   "wardrobeCareIronLabel": "Ironing",
   "wardrobeCareProfessionalCareLabel": "Professional care",
+  "wardrobeCareSearchTitle": "Care search",
+  "wardrobeCareSearchAnyOption": "Any",
+  "wardrobeCareSearchSubmitAction": "Search",
+  "wardrobeCareSearchLoadError": "Care search failed",
   "wardrobeCareIntervalDaysLabel": "Wash interval (days)",
   "wardrobeCareIntervalDaysValue": "Every {days} days",
   "@wardrobeCareIntervalDaysValue": {
@@ -12247,6 +12347,218 @@
       "amount": { "type": "String" }
     }
   },
+  "wardrobeImportTitle": "Import",
+  "wardrobeImportSourcePickerHint": "Choose how to bring in item details.",
+  "wardrobeImportSourcePaste": "Paste text",
+  "wardrobeImportSourceBarcode": "Barcode",
+  "wardrobeImportSourceUrl": "Product link",
+  "wardrobeImportPasteLabel": "Text",
+  "wardrobeImportPasteHint": "Paste a listing description or any text mentioning this item",
+  "wardrobeImportUrlLabel": "Product URL",
+  "wardrobeImportUrlHint": "https://…",
+  "wardrobeImportBarcodeLabel": "Barcode / EAN",
+  "wardrobeImportScanBarcode": "Scan barcode",
+  "wardrobeImportChangeSource": "Change source",
+  "wardrobeImportStageAction": "Continue",
+  "wardrobeImportApplyAction": "Add item",
+  "wardrobeImportDiscardAction": "Discard",
+  "wardrobeImportTryAgain": "Try again",
+  "wardrobeImportNoSourcesAvailable": "No import sources are available right now.",
+  "wardrobeImportNothingStaged": "No usable fields were found.",
+  "wardrobeImportStageError": "Couldn't process that — check it and try again.",
+  "wardrobeImportApplyError": "Couldn't add the item. Try again.",
+  "wardrobeImportUrlSparseWarning": "Only a few fields were found on this page — check them carefully.",
+  "wardrobeImportUrlOutcomeBlocked": "This site blocked the request. Try pasting the details instead.",
+  "wardrobeImportUrlOutcomeUnreachable": "Couldn't reach that page. Check the link and try again.",
+  "wardrobeImportUrlOutcomeNotHtml": "That link doesn't point to a web page.",
+  "wardrobeImportUrlOutcomeTooLarge": "That page is too large to read.",
+  "wardrobeImportUrlOutcomeRejectedTarget": "That link isn't allowed.",
+  "wardrobeImportSourceSpreadsheet": "Spreadsheet",
+  "wardrobeImportSpreadsheetTooLarge": "That file is too large (10 MB max).",
+  "wardrobeImportSpreadsheetHasHeader": "First row is a header",
+  "wardrobeImportSpreadsheetSkipColumn": "Skip this column",
+  "wardrobeImportSpreadsheetUploadAction": "{count, plural, =1 {Import 1 column} other {Import {count} columns}}",
+  "@wardrobeImportSpreadsheetUploadAction": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetDoneAction": "Done",
+  "wardrobeImportSpreadsheetResultCount": "{count, plural, =1 {1 item imported} other {{count} items imported}}",
+  "@wardrobeImportSpreadsheetResultCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetResultErrors": "{count, plural, =1 {1 row had a problem} other {{count} rows had a problem}}",
+  "@wardrobeImportSpreadsheetResultErrors": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeImportSpreadsheetRowError": "Row {row}, column {column}",
+  "@wardrobeImportSpreadsheetRowError": {
+    "placeholders": {
+      "row": { "type": "int" },
+      "column": { "type": "String" }
+    }
+  },
+  "wardrobeExportCsvAction": "Export CSV",
+  "wardrobeExportCsvError": "Couldn't export. Try again.",
+  "wardrobeShareAction": "Share",
+  "wardrobeSharesTitle": "Shared links",
+  "wardrobeSharesEmpty": "No shared links yet.",
+  "wardrobeSharesLoadError": "Couldn't load shared links.",
+  "wardrobeShareCreateTitle": "{count, plural, =1 {Share 1 item} other {Share {count} items}}",
+  "@wardrobeShareCreateTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeShareRecipientLabel": "Who is this for?",
+  "wardrobeShareNoExpiry": "No expiry",
+  "wardrobeShareShowDateAdded": "Show date added",
+  "wardrobeShareCreateAction": "Create link",
+  "wardrobeShareCreateError": "Couldn't create the link. Try again.",
+  "wardrobeShareStatusActive": "Active",
+  "wardrobeShareStatusExpired": "Expired",
+  "wardrobeShareStatusRevoked": "Revoked",
+  "wardrobeShareRevokeAction": "Revoke",
+  "wardrobeShareRevokeConfirmTitle": "Revoke this link?",
+  "wardrobeShareRevokeConfirmBody": "\"{label}\" will no longer be able to view these items.",
+  "@wardrobeShareRevokeConfirmBody": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
+  "wardrobeSharedViewerTitle": "Shared wardrobe",
+  "wardrobeSharedViewerSubtitle": "Shared by {label}",
+  "@wardrobeSharedViewerSubtitle": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
+  "wardrobeSharedViewerEmpty": "This share has no items.",
+  "wardrobeSharedViewerExpiredTitle": "This link is no longer available",
+  "wardrobeSharedViewerExpiredBody": "It was revoked or has expired.",
+  "wardrobeSharedViewerNotFoundTitle": "Link not found",
+  "wardrobeSharedViewerNotFoundBody": "Check that you have the full link.",
+  "wardrobeSharedViewerLoadError": "Couldn't load this shared wardrobe.",
+  "wardrobeSharedViewerAddedOn": "Added {date}",
+  "@wardrobeSharedViewerAddedOn": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "wardrobeAiTitle": "AI",
+  "wardrobeAiSettingsTitle": "AI settings",
+  "wardrobeAiSettingsLoadError": "Couldn't load AI settings",
+  "wardrobeAiCredentialStorageUnavailable": "This server has no secure credential storage configured — the API key field is disabled until an administrator sets one up.",
+  "wardrobeAiSettingsBaseUrl": "Provider base URL",
+  "wardrobeAiSettingsModel": "Model",
+  "wardrobeAiSettingsTimeout": "Request timeout (seconds)",
+  "wardrobeAiSettingsApiKey": "API key",
+  "wardrobeAiSettingsApiKeyConfigured": "API key (configured)",
+  "wardrobeAiSettingsClearApiKey": "Clear API key",
+  "wardrobeAiSettingsProviderEnabled": "Provider enabled",
+  "wardrobeAiSettingsGenerativeEnabled": "Suggestions enabled",
+  "wardrobeAiSettingsPerceptionEnabled": "Photo proposals enabled",
+  "wardrobeAiSettingsTestConnection": "Test connection",
+  "wardrobeAiSettingsSave": "Save",
+  "wardrobeAiSettingsSaveSuccess": "AI settings saved",
+  "wardrobeAiSettingsSaveError": "Couldn't save AI settings",
+  "wardrobeAiSettingsTimeoutInvalid": "Timeout must be between 5 and 600 seconds",
+  "wardrobeAiLastCheckReady": "Last check: ready",
+  "wardrobeAiLastCheckNever": "Connection never tested",
+  "wardrobeAiLastCheckError": "Last check failed: {code}",
+  "@wardrobeAiLastCheckError": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "wardrobeAiTestReady": "Connection ready",
+  "wardrobeAiTestError": "Connection failed: {code}",
+  "@wardrobeAiTestError": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "wardrobeAiConsentTitle": "Send to AI provider?",
+  "wardrobeAiConsentProvider": "This will be sent to {provider}.",
+  "@wardrobeAiConsentProvider": {
+    "placeholders": {
+      "provider": { "type": "String" }
+    }
+  },
+  "wardrobeAiConsentSend": "Send",
+  "wardrobeAiConsentSuggestionItems": "Item names, types, attributes, and purchase details for your wardrobe",
+  "wardrobeAiConsentSuggestionMeasurementsWithheld": "Measurements are always withheld",
+  "wardrobeAiTabSuggestions": "Suggestions",
+  "wardrobeAiTabProposals": "Photo proposals",
+  "wardrobeAiAuditAction": "Audit log",
+  "wardrobeAiUnavailable": "Couldn't check AI availability",
+  "wardrobeAiNotConfiguredTitle": "AI isn't set up yet",
+  "wardrobeAiNotConfiguredBody": "An owner needs to configure an AI provider before suggestions or photo proposals are available.",
+  "wardrobeAiOpenSettings": "Open AI settings",
+  "wardrobeAiSuggestionRequested": "Suggestion requested",
+  "wardrobeAiSuggestionDisabledByHost": "Suggestions are disabled on this server",
+  "wardrobeAiSuggestionAlreadyRequested": "This suggestion was already requested",
+  "wardrobeAiSuggestionCreateError": "Couldn't request a suggestion",
+  "wardrobeAiNewSuggestionTitle": "New suggestion",
+  "wardrobeAiKindLabel": "Kind",
+  "wardrobeAiHintLabel": "Hint (optional)",
+  "wardrobeAiContinueAction": "Continue",
+  "wardrobeAiKindOutfitIdea": "Outfit idea",
+  "wardrobeAiKindGapAnalysis": "Wardrobe gap analysis",
+  "wardrobeAiKindResaleCopy": "Resale listing copy",
+  "wardrobeAiKindPackingList": "Packing list",
+  "wardrobeAiKindCapsuleWardrobe": "Capsule wardrobe",
+  "wardrobeAiInboxLoadError": "Couldn't load AI suggestions",
+  "wardrobeAiSuggestionsEmpty": "No suggestions yet",
+  "wardrobeAiProposalsEmpty": "No photo proposals yet",
+  "wardrobeAiReject": "Reject",
+  "wardrobeAiAccept": "Accept",
+  "wardrobeAiUndo": "Undo",
+  "wardrobeAiAuditTitle": "AI audit log",
+  "wardrobeAiAuditLoadError": "Couldn't load the audit log",
+  "wardrobeAiAuditEmpty": "No AI activity yet",
+  "wardrobeAiAuditSuggestionsHeader": "Suggestions",
+  "wardrobeAiAuditPerceptionHeader": "Photo proposal batches",
+  "wardrobeAiAuditAccepted": "accepted",
+  "wardrobeStatsRebuildAction": "Rebuild stats",
+  "wardrobeStatsRebuildConfirmTitle": "Rebuild wear stats?",
+  "wardrobeStatsRebuildConfirmBody": "Recomputes times-worn and cost-per-wear for every item from the wear log. This can take a moment for a large wardrobe.",
+  "wardrobeStatsRebuildSuccess": "{count, plural, =1 {Rebuilt stats for 1 item} other {Rebuilt stats for {count} items}}",
+  "@wardrobeStatsRebuildSuccess": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeStatsRebuildError": "Couldn't rebuild stats",
+  "wardrobeStyleProfileHeading": "Style profile",
+  "wardrobeStyleProfileRecomputeAction": "Recompute",
+  "wardrobeStyleProfileLoadError": "Couldn't load your style profile",
+  "wardrobeStyleProfileEmpty": "No style profile yet — tap Recompute to build one from your items.",
+  "wardrobeStyleProfileTotalItems": "{count, plural, =1 {1 item} other {{count} items}} tracked",
+  "@wardrobeStyleProfileTotalItems": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeStyleProfileTopCategoriesLabel": "Top categories",
+  "wardrobeStyleProfileTopColorsLabel": "Top colors",
+  "wardrobeStyleProfileUnused30dLabel": "{count, plural, =1 {1 item unworn in 30 days} other {{count} items unworn in 30 days}}",
+  "@wardrobeStyleProfileUnused30dLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeStyleProfileUnused90dLabel": "{count, plural, =1 {1 item unworn in 90 days} other {{count} items unworn in 90 days}}",
+  "@wardrobeStyleProfileUnused90dLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "wardrobeTripsAction": "Trips",
   "wardrobeTripsDestinationSubtitle": "Pack and plan outfits for upcoming trips.",
   "wardrobeTripsTitle": "Trips & Packing",
@@ -12370,6 +12682,9 @@
   "wardrobeResaleDelistAction": "Delist",
   "wardrobeResaleCopyDescriptionAction": "Copy marketplace description",
   "wardrobeResaleCopiedSnackbar": "Marketplace description copied to clipboard",
+  "wardrobeResaleExportAction": "Export package",
+  "wardrobeResaleExportNoPhotos": "No exportable photos on this item yet.",
+  "wardrobeResaleExportError": "Couldn't export this listing",
   "wardrobeDedupHeading": "Duplicate & similarity check",
   "wardrobeDedupCheckAction": "Check duplicates",
   "wardrobeDedupNoMatches": "No duplicate items found",
@@ -12381,6 +12696,37 @@
   },
   "wardrobeDedupDismissAction": "Dismiss match",
   "wardrobeDedupDismissedBadge": "Dismissed",
+  "wardrobeDedupCompareError": "Couldn't check for duplicates",
+  "wardrobeDedupSettingsHeading": "Duplicate detection settings",
+  "wardrobeDedupSettingsLoadError": "Couldn't load duplicate detection settings",
+  "wardrobeDedupSettingsLastMeasurementHeading": "Last precision measurement",
+  "wardrobeDedupSettingsNoMeasurement": "No measurement recorded yet.",
+  "wardrobeDedupSettingsPrecisionRecall": "Precision {precision}% · Recall {recall}%",
+  "@wardrobeDedupSettingsPrecisionRecall": {
+    "placeholders": {
+      "precision": { "type": "String" },
+      "recall": { "type": "String" }
+    }
+  },
+  "wardrobeDedupSettingsCorpusThreshold": "Corpus size {corpusSize} · Threshold {threshold}",
+  "@wardrobeDedupSettingsCorpusThreshold": {
+    "placeholders": {
+      "corpusSize": { "type": "int" },
+      "threshold": { "type": "int" }
+    }
+  },
+  "wardrobeDedupSettingsEnableToggle": "Enable perceptual similarity matching",
+  "wardrobeDedupSettingsNotQualified": "Record a qualifying precision measurement first.",
+  "wardrobeDedupSettingsRecordMeasurementAction": "Record measurement",
+  "wardrobeDedupSettingsCorpusSizeLabel": "Corpus size",
+  "wardrobeDedupSettingsThresholdLabel": "dHash threshold",
+  "wardrobeDedupSettingsTruePositiveLabel": "True positives",
+  "wardrobeDedupSettingsFalsePositiveLabel": "False positives",
+  "wardrobeDedupSettingsTrueNegativeLabel": "True negatives",
+  "wardrobeDedupSettingsFalseNegativeLabel": "False negatives",
+  "wardrobeDedupSettingsSaveMeasurementAction": "Save measurement",
+  "wardrobeDedupSettingsMeasurementSaved": "Measurement saved",
+  "wardrobeDedupSettingsToggleError": "Couldn't complete that action",
   "warrantyAlertDaysLabel": "Warranty Alert Days",
   "warrantyExpiresLabel": "Expires",
   "warrantySection": "Warranty",
@@ -12844,11 +13190,13 @@
   "syncDiagnosticsEntityMaintenance": "Maintenance",
   "syncDiagnosticsEntityRecipe": "Recipe",
   "syncDiagnosticsEntityTemplate": "Template",
+  "syncDiagnosticsEntityWardrobeItem": "Wardrobe item",
   "syncDiagnosticsConflictServerNewer": "server newer",
   "syncDiagnosticsConflictLocalNewer": "local newer",
   "syncDiagnosticsConflictServerRemoved": "server removed",
   "syncDiagnosticsConflictLocalRemoved": "local removed",
   "syncDiagnosticsConflictMerged": "merged",
+  "syncDiagnosticsConflictIdempotency": "sync recorded differently",
   "syncDiagnosticsJustNow": "just now",
   "syncDiagnosticsMinutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
   "@syncDiagnosticsMinutesAgo": {
@@ -13339,5 +13687,59 @@
   "expensesTagViewModeGrid": "Grid view",
   "@expensesTagViewModeGrid": {
     "description": "Tag view mode toggle grid option"
-  }
+  },
+  "locationsLoadErrorFull": "Hoomi could not load locations. Check the connection and try again.",
+  "locationsReload": "Reload locations",
+  "maintenanceNoItemsFound": "No items found",
+  "reportsLabelReplaceMode": "Replace-Hoomi mode",
+  "reportsLabelReplaceNone": "No replacement",
+  "reportsLabelReplaceAll": "Replace all text",
+  "reportsLabelReplaceCustom": "Custom text replacement",
+  "reportsLabelReplaceRegex": "Regex replacement",
+  "moduleOffNotice": "{module} is turned off",
+  "@moduleOffNotice": {
+    "placeholders": {
+      "module": {"type": "String"}
+    }
+  },
+  "moduleOffTurnOn": "Turn on",
+  "inventoryModuleDescription": "Catalog and track everything you own, room by room.",
+  "locationsModuleDescription": "Organize storage spaces, rooms, and containers.",
+  "tagsModuleDescription": "Label and group items for fast filtering.",
+  "scannerModuleDescription": "Scan barcodes to add items in seconds.",
+  "maintenanceModuleDescription": "Track upkeep tasks and service reminders for your belongings.",
+  "calendarModuleDescription": "See maintenance, subscriptions, and other due dates in one place.",
+  "reportsModuleDescription": "Generate insurance, bill-of-materials, and label reports.",
+  "utilitiesModuleDescription": "Log meter readings and track utility costs over time.",
+  "expensesModuleDescription": "Track transactions, budgets, and spending across accounts.",
+  "printingModuleDescription": "Manage 3D printers, filament spools, and print jobs.",
+  "recipesModuleDescription": "Plan meals and organize your recipe collection.",
+  "shoppingModuleDescription": "Build shopping lists and track store trips.",
+  "subscriptionTrackerModuleDescription": "Track recurring subscriptions and upcoming renewals.",
+  "templatesModuleDescription": "Reuse item templates to speed up data entry.",
+  "wardrobeModuleDescription": "Organize your closet, plan outfits, and track wear.",
+  "wardrobeDashboardWidgetWornToday": "{count} worn today",
+  "@wardrobeDashboardWidgetWornToday": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "wardrobeDashboardWidgetLendingDue": "Lending due",
+  "wardrobeDashboardWidgetTopCostPerWear": "Best cost per wear",
+  "wardrobeDashboardWidgetEmpty": "Log a wear or lend an item to see it here",
+  "dashboardUpcomingTitle": "Upcoming",
+  "dashboardUpcomingEmpty": "Nothing due in the next 7 days",
+  "dashboardUpcomingViewCalendar": "Calendar",
+  "dashboardCustomizeTooltip": "Customize dashboard",
+  "dashboardCustomizeTitle": "Customize dashboard",
+  "dashboardCustomizeReset": "Reset to default",
+  "dashboardCustomizeDone": "Done",
+  "dashboardDiscoverTitle": "Discover more modules",
+  "dashboardDiscoverBody": "You have {count} more modules available to turn on.",
+  "@dashboardDiscoverBody": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dashboardDiscoverBrowse": "Browse modules"
 }

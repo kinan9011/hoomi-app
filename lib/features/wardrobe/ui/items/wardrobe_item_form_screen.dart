@@ -12,6 +12,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/api/app_exception.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_item_detail_controller.dart';
@@ -20,9 +21,16 @@ import '../../models/wardrobe_core_models.dart';
 import 'wardrobe_item_format.dart';
 
 class WardrobeItemFormScreen extends ConsumerStatefulWidget {
-  const WardrobeItemFormScreen({super.key, this.itemId});
+  const WardrobeItemFormScreen({super.key, this.itemId, this.prefill});
 
   final String? itemId;
+
+  /// field_key -> value from a staged import's accepted fields (Wave 6).
+  /// Backend `apply` only persists `ean`/`sku` to the item (see
+  /// CONTRACT.md's Wave 6 blockers) — every other accepted field arrives
+  /// here so the user can review and actually save it. Applied on top of
+  /// the fetched item once, after hydration.
+  final Map<String, String>? prefill;
 
   bool get isEditMode => itemId != null;
 
@@ -60,6 +68,7 @@ class _WardrobeItemFormScreenState
   DateTime? _returnDeadline;
   DateTime? _warrantyExpires;
   bool _hydrated = false;
+  bool _prefillApplied = false;
   bool _submitting = false;
   Map<String, List<String>> _fieldErrors = const {};
 
@@ -146,6 +155,32 @@ class _WardrobeItemFormScreenState
     }
   }
 
+  void _applyPrefill(Map<String, String> prefill) {
+    void set(TextEditingController controller, String key) {
+      final value = prefill[key];
+      if (value != null && value.trim().isNotEmpty) controller.text = value;
+    }
+
+    set(_nameCtrl, 'name');
+    set(_descCtrl, 'description');
+    set(_categoryCtrl, 'category');
+    set(_primaryColorCtrl, 'color');
+    set(_patternCtrl, 'pattern');
+    set(_materialsCtrl, 'material');
+    set(_sizeLabelCtrl, 'size');
+    set(_sizeSystemCtrl, 'size_system');
+    set(_fitCtrl, 'fit');
+    set(_storeCtrl, 'store');
+    set(_currencyCtrl, 'currency');
+
+    final priceMinor = int.tryParse(prefill['price'] ?? '');
+    if (priceMinor != null) {
+      _priceCtrl.text = (priceMinor / 100).toStringAsFixed(2);
+    }
+    final purchaseDate = DateTime.tryParse(prefill['purchase_date'] ?? '');
+    if (purchaseDate != null) _purchaseDate = purchaseDate;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -157,10 +192,15 @@ class _WardrobeItemFormScreenState
       if (detail.item != null) {
         _hydrated = true;
         _hydrateFrom(detail.item!);
+        final prefill = widget.prefill;
+        if (prefill != null && !_prefillApplied) {
+          _prefillApplied = true;
+          _applyPrefill(prefill);
+        }
       } else if (detail.status == WardrobeItemDetailStatus.loading) {
         return Scaffold(
           appBar: AppBar(title: Text(l10n.wardrobeEditItemTitle)),
-          body: const Center(child: CircularProgressIndicator()),
+          body: const LoadingView(),
         );
       }
     }

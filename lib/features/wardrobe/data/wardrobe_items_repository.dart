@@ -15,6 +15,7 @@ import '../../../core/api/dio_provider.dart';
 import '../../../core/api/wardrobe_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/wardrobe_core_models.dart';
+import '../models/wardrobe_offline_models.dart';
 
 final wardrobeItemsRepositoryProvider = Provider<WardrobeItemsRepository>((
   ref,
@@ -99,6 +100,41 @@ class WardrobeItemsRepository {
         cancelToken: cancelToken,
       ),
     );
+  }
+
+  // ─── Bulk operations (owner-only) ────────────────────────────────────────────
+
+  /// POST /bulk — applies `move` or `soft_delete` to a set of items in one
+  /// request; each item is applied independently server-side, so a partial
+  /// result (some applied, some skipped/errored) is expected, not an error.
+  Future<WardrobeBulkResult> bulk(
+    WardrobeBulkRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        WardrobeApiPaths.bulk,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return WardrobeBulkResult.fromJson(response.data ?? const {});
+  }
+
+  /// POST /bulk/{undoID}/undo — only valid within the 10s undo window; a
+  /// move-undo genuinely moves items back despite listing them under
+  /// `errors` in the response (a backend bug — see the Wave 5 plan doc).
+  Future<WardrobeBulkResult> undoBulk(
+    String undoId, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        WardrobeApiPaths.bulkUndo(undoId),
+        cancelToken: cancelToken,
+      ),
+    );
+    return WardrobeBulkResult.fromJson(response.data ?? const {});
   }
 
   // ─── Location ───────────────────────────────────────────────────────────────
@@ -462,6 +498,36 @@ class WardrobeItemsRepository {
     return WardrobeRebuildStatsResponse.fromJson(response.data ?? const {});
   }
 
+  // ─── Style profile (owner-only) ──────────────────────────────────────────────
+
+  /// GET /style-profile — a deterministic aggregation (no LLM). Returns
+  /// `{empty: true}` with no `display` when nothing has been computed yet.
+  Future<WardrobeStyleProfileResponse> fetchStyleProfile({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        WardrobeApiPaths.styleProfile,
+        cancelToken: cancelToken,
+      ),
+    );
+    return WardrobeStyleProfileResponse.fromJson(response.data ?? const {});
+  }
+
+  /// POST /style-profile/recompute — a 30s server-side cooldown returns the
+  /// cached profile with a plain 200, not a 429; no special-casing needed.
+  Future<WardrobeStyleProfileResponse> recomputeStyleProfile({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        WardrobeApiPaths.styleProfileRecompute,
+        cancelToken: cancelToken,
+      ),
+    );
+    return WardrobeStyleProfileResponse.fromJson(response.data ?? const {});
+  }
+
   Future<WardrobeCostPerWearDashboard> fetchCostPerWearDashboard({
     String? sort,
     String? order,
@@ -475,6 +541,29 @@ class WardrobeItemsRepository {
       ),
     );
     return WardrobeCostPerWearDashboard.fromJson(response.data ?? const {});
+  }
+
+  // ─── Outbox acknowledgement ───────────────────────────────────────────────────
+
+  /// POST /outbox/ack — record-keeping only, does NOT replay a mutation.
+  /// The caller must already have replayed the original mutation itself;
+  /// this only logs that the replay happened. A 409 (`ConflictException`)
+  /// means this idempotency key was previously acked with a *different*
+  /// payload hash — see outbox.md. Owner-gated on the installed host via
+  /// the legacy global `IsOwner` claim, not the active-group role like
+  /// every other write in this repository (outbox.md blocker).
+  Future<WardrobeOutboxAckResult> ackOutbox(
+    WardrobeOutboxAckRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        WardrobeApiPaths.outboxAck,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return WardrobeOutboxAckResult.fromJson(response.data ?? const {});
   }
 
   // ─── Guard ────────────────────────────────────────────────────────────────────

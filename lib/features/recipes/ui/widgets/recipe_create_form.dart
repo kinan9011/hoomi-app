@@ -151,15 +151,9 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
   void prefill(RecipeOut detail) {
     _nameCtrl.text = detail.name;
     _descCtrl.text = detail.description;
-    _prepTimeCtrl.text = detail.prepTime > 0
-        ? detail.prepTime.toString()
-        : '';
-    _cookTimeCtrl.text = detail.cookTime > 0
-        ? detail.cookTime.toString()
-        : '';
-    _servingsCtrl.text = detail.servings > 0
-        ? detail.servings.toString()
-        : '';
+    _prepTimeCtrl.text = detail.prepTime > 0 ? detail.prepTime.toString() : '';
+    _cookTimeCtrl.text = detail.cookTime > 0 ? detail.cookTime.toString() : '';
+    _servingsCtrl.text = detail.servings > 0 ? detail.servings.toString() : '';
     _cuisineCtrl.text = detail.cuisine ?? '';
     _caloriesCtrl.text = detail.calories?.toString() ?? '';
     _proteinCtrl.text = detail.nutrition?.protein?.toString() ?? '';
@@ -199,8 +193,9 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
     if (value.isEmpty) return null;
     final parsed = _parseLocalizedInteger(value);
     if (parsed == null || parsed <= 0) {
-      return AppLocalizations.of(context)!
-          .recipeCreateValidationPositiveWholeNumber;
+      return AppLocalizations.of(
+        context,
+      )!.recipeCreateValidationPositiveWholeNumber;
     }
     return null;
   }
@@ -210,8 +205,9 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
     if (value.isEmpty) return null;
     final parsed = _parseLocalizedInteger(value);
     if (parsed == null || parsed < 0) {
-      return AppLocalizations.of(context)!
-          .recipeCreateValidationNonNegativeWholeNumber;
+      return AppLocalizations.of(
+        context,
+      )!.recipeCreateValidationNonNegativeWholeNumber;
     }
     return null;
   }
@@ -221,8 +217,9 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
     if (value.isEmpty) return null;
     final parsed = _parseLocalizedNumber(value);
     if (parsed == null || parsed < 0) {
-      return AppLocalizations.of(context)!
-          .recipeCreateValidationNonNegativeNumber;
+      return AppLocalizations.of(
+        context,
+      )!.recipeCreateValidationNonNegativeNumber;
     }
     return null;
   }
@@ -319,9 +316,7 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
     );
   }
 
-  List<DropdownMenuItem<String?>> _categoryItems(
-      AppLocalizations l10n,
-      ) {
+  List<DropdownMenuItem<String?>> _categoryItems(AppLocalizations l10n) {
     final items = <DropdownMenuItem<String?>>[
       DropdownMenuItem<String?>(
         value: null,
@@ -329,7 +324,8 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
       ),
     ];
     final hasCurrent =
-        _categoryId == null || _categories.any((item) => item.id == _categoryId);
+        _categoryId == null ||
+        _categories.any((item) => item.id == _categoryId);
     if (!hasCurrent) {
       items.add(
         DropdownMenuItem<String?>(
@@ -343,7 +339,7 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
     }
     items.addAll(
       _categories.map(
-            (category) => DropdownMenuItem<String?>(
+        (category) => DropdownMenuItem<String?>(
           value: category.id,
           child: Text(category.name, overflow: TextOverflow.ellipsis),
         ),
@@ -487,31 +483,31 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
                       labelText: l10n.recipeCreateFieldCategory,
                       suffixIcon: _categoriesLoading
                           ? const Padding(
-                        padding: EdgeInsets.all(HoomiSpacing.sm),
-                        child: SizedBox.square(
-                          dimension: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
-                        ),
-                      )
+                              padding: EdgeInsets.all(HoomiSpacing.sm),
+                              child: SizedBox.square(
+                                dimension: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              ),
+                            )
                           : null,
                     ),
                     items: _categoryItems(l10n),
                     onChanged: _categoriesLoading
                         ? null
                         : (value) {
-                      setState(() {
-                        _categoryId = value;
-                        _categoryName = null;
-                        for (final item in _categories) {
-                          if (item.id == value) {
-                            _categoryName = item.name;
-                            break;
-                          }
-                        }
-                      });
-                    },
+                            setState(() {
+                              _categoryId = value;
+                              _categoryName = null;
+                              for (final item in _categories) {
+                                if (item.id == value) {
+                                  _categoryName = item.name;
+                                  break;
+                                }
+                              }
+                            });
+                          },
                   ),
                   if (_categoriesFailed)
                     Padding(
@@ -724,8 +720,9 @@ class _FieldLabel extends StatelessWidget {
           const SizedBox(width: HoomiSpacing.xs),
           Text(
             '*',
-            semanticsLabel: AppLocalizations.of(context)!
-                .recipeCreateRequiredFieldSemantics,
+            semanticsLabel: AppLocalizations.of(
+              context,
+            )!.recipeCreateRequiredFieldSemantics,
             style: theme.textTheme.titleSmall?.copyWith(color: colors.danger),
           ),
         ],
@@ -753,9 +750,9 @@ class _ResponsiveFieldGrid extends StatelessWidget {
         final scaledMinimum =
             minFieldWidth * textScale.clamp(1.0, 1.5).toDouble();
         final possibleColumns =
-        ((constraints.maxWidth + HoomiSpacing.sm) /
-            (scaledMinimum + HoomiSpacing.sm))
-            .floor();
+            ((constraints.maxWidth + HoomiSpacing.sm) /
+                    (scaledMinimum + HoomiSpacing.sm))
+                .floor();
         final columns = possibleColumns.clamp(1, maxColumns).toInt();
         final itemWidth =
             (constraints.maxWidth - HoomiSpacing.sm * (columns - 1)) / columns;

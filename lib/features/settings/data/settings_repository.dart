@@ -11,6 +11,7 @@ import '../../../core/api/mcp_api_paths.dart';
 import '../../../core/api/settings_api_paths.dart';
 import '../../../core/api/notifications_api_paths.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/offline/last_known_cache.dart';
 import '../../auth/models/auth_models.dart';
 import '../../_shared/currencies/currencies_models.dart';
 import '../models/mcp_models.dart';
@@ -72,14 +73,23 @@ class SettingsRepository {
   }
 
   /// Fetches the group info from GET /api/v1/groups.
-  Future<GroupInfo> fetchGroup({CancelToken? cancelToken}) async {
-    final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        SettingsApiPaths.groups,
-        cancelToken: cancelToken,
-      ),
+  /// Falls back to the last fetched group when offline so the home screen
+  /// and AppBar still render (see [fetchWithLastKnown]).
+  Future<GroupInfo> fetchGroup({CancelToken? cancelToken}) {
+    return fetchWithLastKnown(
+      key: 'group',
+      fetch: () async {
+        final r = await _guard(
+          () => _dio.get<Map<String, dynamic>>(
+            SettingsApiPaths.groups,
+            cancelToken: cancelToken,
+          ),
+        );
+        return GroupInfo.fromJson(r.data ?? {});
+      },
+      toJson: (g) => g.toJson(),
+      fromJson: GroupInfo.fromJson,
     );
-    return GroupInfo.fromJson(r.data ?? {});
   }
 
   /// Fetches all groups the user belongs to from GET /api/v1/groups/all.

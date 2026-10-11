@@ -8,6 +8,7 @@ import '../../features/payments/ui/widgets/subscription_guard.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/hoomi_spacing.dart';
 import 'generated/manifest.dart';
+import '../env.dart';
 
 const String _signOutRouteId = 'signOut';
 
@@ -237,21 +238,21 @@ class _DestinationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final label = _drawerLabel(spec.id, l10n);
+    final label = drawerLabel(spec.id, l10n);
 
     final tile = ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      leading: Icon(_drawerIcon(spec.id)),
+      leading: Icon(drawerIcon(spec.id)),
       title: Text(
         label,
         style: TextStyle(
           fontWeight: selected ? FontWeight.bold : FontWeight.normal,
         ),
       ),
-      trailing: spec.premium
+      trailing: Env.paymentsEnabled && spec.premium
           ? Icon(
               Icons.lock_outline,
               size: 18,
@@ -287,7 +288,7 @@ class _ExpandableGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final label = _drawerLabel(node.spec.id, l10n);
+    final label = drawerLabel(node.spec.id, l10n);
     final parentSelected = node.isSelected;
 
     final children = <Widget>[
@@ -330,12 +331,12 @@ class _ExpandableGroup extends StatelessWidget {
           ),
         ),
         leading: Icon(
-          _drawerIcon(node.spec.id),
+          drawerIcon(node.spec.id),
           color: parentSelected
               ? theme.colorScheme.primary
               : theme.colorScheme.onSurface,
         ),
-        trailing: node.spec.premium
+        trailing: Env.paymentsEnabled && node.spec.premium
             ? Icon(
                 Icons.lock_outline,
                 size: 18,
@@ -380,7 +381,7 @@ class _FooterTile extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      leading: Icon(_drawerIcon(spec.id)),
+      leading: Icon(drawerIcon(spec.id)),
       title: Text(
         label,
         style: TextStyle(
@@ -397,25 +398,23 @@ class _FooterTile extends StatelessWidget {
   }
 }
 
-IconData _drawerIcon(String id) {
+/// Public (Wave 4): reused by global search's "Screens" section to render
+/// each `drawerEntries()` result the same way the drawer does.
+IconData drawerIcon(String id) {
   switch (id) {
     case 'dashboard':
       return Icons.dashboard_outlined;
     case 'pantryRoot':
-      return Icons.kitchen_outlined;
-    case 'pantryRootScreen':
       return Icons.kitchen_outlined;
     case 'pantryFood':
       return Icons.restaurant_outlined;
     case 'pantrySupplies':
       return Icons.inventory_2_outlined;
     case 'shoppingRoot':
-    case 'shoppingRootScreen':
       return Icons.shopping_cart_outlined;
     case 'shoppingStores':
       return Icons.store_outlined;
     case 'recipesRoot':
-    case 'recipesRootScreen':
       return Icons.menu_book_outlined;
     case 'printingRoot':
       return Icons.precision_manufacturing_outlined;
@@ -447,10 +446,30 @@ IconData _drawerIcon(String id) {
       return Icons.tune_outlined;
     case 'expensesSettings':
       return Icons.settings_outlined;
+    case 'expensesStatistics':
+      return Icons.bar_chart_outlined;
+    case 'expensesMap':
+      return Icons.map_outlined;
+    case 'expensesClusters':
+      return Icons.hub_outlined;
+    case 'expensesEnvelopes':
+      return Icons.mail_outline;
+    case 'expensesMcp':
+      return Icons.smart_toy_outlined;
     case 'settings':
       return Icons.settings_outlined;
     case 'wardrobeRoot':
       return Icons.checkroom_outlined;
+    case 'tags':
+      return Icons.label_outline;
+    case 'maintenance':
+      return Icons.build_outlined;
+    case 'calendar':
+      return Icons.calendar_month_outlined;
+    case 'reports':
+      return Icons.assessment_outlined;
+    case 'templatesRoot':
+      return Icons.dashboard_customize_outlined;
     case _signOutRouteId:
       return Icons.logout_outlined;
     default:
@@ -458,13 +477,12 @@ IconData _drawerIcon(String id) {
   }
 }
 
-String _drawerLabel(String id, AppLocalizations l10n) {
+/// Public (Wave 4): see [drawerIcon].
+String drawerLabel(String id, AppLocalizations l10n) {
   switch (id) {
     case 'dashboard':
       return l10n.dashboardTitle;
     case 'pantryRoot':
-      return l10n.pantryModule;
-    case 'pantryRootScreen':
       return l10n.pantryModule;
     case 'pantryFood':
       return l10n.foodModule;
@@ -472,13 +490,9 @@ String _drawerLabel(String id, AppLocalizations l10n) {
       return l10n.pantrySuppliesTitle;
     case 'shoppingRoot':
       return l10n.shoppingModule;
-    case 'shoppingRootScreen':
-      return l10n.shoppingModule;
     case 'shoppingStores':
       return l10n.shoppingStoresTitle;
     case 'recipesRoot':
-      return l10n.recipesModule;
-    case 'recipesRootScreen':
       return l10n.recipesModule;
     case 'printingRoot':
       return l10n.threeDPrintingModule;
@@ -510,8 +524,30 @@ String _drawerLabel(String id, AppLocalizations l10n) {
       return l10n.drawerSubFormat;
     case 'expensesSettings':
       return l10n.expensesSettingsTitle;
+    case 'expensesStatistics':
+      return l10n.expensesStatisticsTitle;
+    case 'expensesMap':
+      return l10n.expensesMapTitle;
+    case 'expensesClusters':
+      return l10n.expensesClustersTitle;
+    case 'expensesEnvelopes':
+      return l10n.expensesEnvelopesTitle;
+    case 'expensesMcp':
+      return l10n.expensesMcpTitle;
     case 'wardrobeRoot':
       return l10n.wardrobeModule;
+    case 'tags':
+      return l10n.navTags;
+    case 'maintenance':
+      return l10n.maintenanceModule;
+    case 'calendar':
+      return l10n.calendarModule;
+    case 'reports':
+      return l10n.reportsModule;
+    case 'templatesRoot':
+      return l10n.templatesModule;
+    case 'settings':
+      return l10n.settingsTitle;
     default:
       return id;
   }

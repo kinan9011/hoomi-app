@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/pantry/widgets/pantry_batch_form_sheet.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/supplies/data/supplies_detail_controller.dart';
 import 'package:hoomi_app/features/supplies/data/supplies_repository.dart';
 import 'package:hoomi_app/features/supplies/models/supplies_models.dart';
@@ -48,8 +49,12 @@ SupplyItemOut _item() => const SupplyItemOut(
 );
 
 void main() {
-  Future<void> pumpScreen(WidgetTester tester) async {
-    final item = _item();
+  Future<void> pumpScreen(
+    WidgetTester tester, {
+    Set<String> usableModules = const {},
+    SupplyItemOut? overrideItem,
+  }) async {
+    final item = overrideItem ?? _item();
     final controller = _StubSuppliesDetailController(
       SuppliesDetailState.initial(
         item.id,
@@ -62,6 +67,10 @@ void main() {
           suppliesDetailControllerProvider(
             item.id,
           ).overrideWith((ref) => controller),
+          // Wave 4: also stops the add-to-shopping-list gating watch from
+          // falling through to a real network call for subscription status,
+          // which would leave a pending Timer at teardown.
+          usableModulesProvider.overrideWithValue(usableModules),
         ],
         child: MaterialApp(
           theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
@@ -101,5 +110,56 @@ void main() {
     expect(scrollView, findsOneWidget);
     expect(tester.getSize(scrollView).height, greaterThan(100));
     expect(find.text('Olive oil'), findsWidgets);
+  });
+
+  group('Wave 4: pantry → shopping link', () {
+    // Size(800, 1000) matches the file's other tests — the compact/mobile
+    // width collapses this screen's CustomScrollView to zero height (a
+    // pre-existing layout quirk, not exercised by any test in this file).
+    testWidgets(
+      'shows "Add to list" for a low-stock item when shopping is usable',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await pumpScreen(
+          tester,
+          usableModules: const {'shopping'},
+          overrideItem: _item().copyWith(quantity: 1), // <= lowStockThreshold 1
+        );
+
+        expect(find.text('Add to list'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'hides "Add to list" when shopping is not usable, even if low stock',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await pumpScreen(tester, overrideItem: _item().copyWith(quantity: 1));
+
+        expect(find.text('Add to list'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'hides "Add to list" when shopping is usable but stock is healthy',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await pumpScreen(tester, usableModules: const {'shopping'});
+
+        expect(find.text('Add to list'), findsNothing);
+      },
+    );
   });
 }

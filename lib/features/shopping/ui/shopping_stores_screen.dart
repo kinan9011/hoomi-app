@@ -44,61 +44,61 @@ class ShoppingStoresScreen extends ConsumerWidget {
           child: HoomiOneUiResponsiveContent(
             maxWidth: 1200,
             child: RefreshIndicator(
-                onRefresh: () =>
-                    ref.read(shoppingStoresControllerProvider.notifier).retry(),
-                child: CustomScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
+              onRefresh: () =>
+                  ref.read(shoppingStoresControllerProvider.notifier).retry(),
+              child: CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      HoomiSpacing.md,
+                      HoomiSpacing.xl,
+                      HoomiSpacing.md,
+                      HoomiSpacing.md,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: _StoresPageHeader(
+                        showTitle: true,
+                        showAction: !isCompact,
+                        onAddStore: () => _showCreateStoreSheet(context),
+                      ),
+                    ),
+                  ),
+                  if (state.status == ShoppingStoresStatus.loading &&
+                      state.stores.isNotEmpty)
+                    const SliverToBoxAdapter(
+                      child: LinearProgressIndicator(minHeight: 2),
+                    ),
+                  if (state.status == ShoppingStoresStatus.failure &&
+                      state.stores.isNotEmpty)
                     SliverPadding(
                       padding: const EdgeInsetsDirectional.fromSTEB(
                         HoomiSpacing.md,
-                        HoomiSpacing.xl,
+                        0,
                         HoomiSpacing.md,
                         HoomiSpacing.md,
                       ),
                       sliver: SliverToBoxAdapter(
-                        child: _StoresPageHeader(
-                          showTitle: true,
-                          showAction: !isCompact,
-                          onAddStore: () => _showCreateStoreSheet(context),
+                        child: HoomiInlineErrorBanner(
+                          message: l10n.shoppingStoresLoadFailure,
+                          retryLabel: l10n.shoppingRetry,
+                          onRetry: () => ref
+                              .read(shoppingStoresControllerProvider.notifier)
+                              .retry(),
                         ),
                       ),
                     ),
-                    if (state.status == ShoppingStoresStatus.loading &&
-                        state.stores.isNotEmpty)
-                      const SliverToBoxAdapter(
-                        child: LinearProgressIndicator(minHeight: 2),
-                      ),
-                    if (state.status == ShoppingStoresStatus.failure &&
-                        state.stores.isNotEmpty)
-                      SliverPadding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                          HoomiSpacing.md,
-                          0,
-                          HoomiSpacing.md,
-                          HoomiSpacing.md,
-                        ),
-                        sliver: SliverToBoxAdapter(
-                          child: HoomiInlineErrorBanner(
-                            message: l10n.shoppingStoresLoadFailure,
-                            retryLabel: l10n.shoppingRetry,
-                            onRetry: () => ref
-                                .read(shoppingStoresControllerProvider.notifier)
-                                .retry(),
-                          ),
-                        ),
-                      ),
-                    ..._buildContentSlivers(
-                      context: context,
-                      ref: ref,
-                      status: state.status,
-                      stores: state.stores,
-                    ),
-                    const SliverToBoxAdapter(
-                      child: SizedBox(height: HoomiSpacing.xl2),
-                    ),
-                  ],
-                ),
+                  ..._buildContentSlivers(
+                    context: context,
+                    ref: ref,
+                    status: state.status,
+                    stores: state.stores,
+                  ),
+                  const SliverToBoxAdapter(
+                    child: SizedBox(height: HoomiSpacing.xl2),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

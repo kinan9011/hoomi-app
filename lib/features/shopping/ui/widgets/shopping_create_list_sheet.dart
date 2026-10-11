@@ -9,12 +9,12 @@ import '../../models/shopping_models.dart';
 import 'shopping_ui_helpers.dart';
 
 final _shoppingTemplatesProvider =
-FutureProvider.autoDispose<List<ShoppingListOut>>((ref) async {
-  final lists = await ref
-      .read(shoppingRepositoryProvider)
-      .fetchLists(const ShoppingListQuery(isTemplate: true));
-  return lists.where((list) => list.isTemplate).toList(growable: false);
-});
+    FutureProvider.autoDispose<List<ShoppingListOut>>((ref) async {
+      final lists = await ref
+          .read(shoppingRepositoryProvider)
+          .fetchLists(const ShoppingListQuery(isTemplate: true));
+      return lists.where((list) => list.isTemplate).toList(growable: false);
+    });
 
 class ShoppingCreateListSheet extends ConsumerStatefulWidget {
   const ShoppingCreateListSheet({super.key, this.fromTemplate});
@@ -68,22 +68,22 @@ class _ShoppingCreateListSheetState
     final budget = budgetText.isEmpty
         ? 0
         : parseShoppingMajorAmountToMinorUnits(
-      budgetText,
-      Localizations.localeOf(context),
-    )!;
+            budgetText,
+            Localizations.localeOf(context),
+          )!;
 
     ref
         .read(shoppingListsControllerProvider.notifier)
         .createList(
-      ShoppingListCreate(
-        name: _nameController.text.trim(),
-        description: _descriptionController.text.trim(),
-        budget: budget,
-        isTemplate: false,
-        sourceTemplateId: _fromTemplate ? _selectedTemplateId : null,
-        defaultCategory: _selectedDefaultCategory ?? '',
-      ),
-    );
+          ShoppingListCreate(
+            name: _nameController.text.trim(),
+            description: _descriptionController.text.trim(),
+            budget: budget,
+            isTemplate: false,
+            sourceTemplateId: _fromTemplate ? _selectedTemplateId : null,
+            defaultCategory: _selectedDefaultCategory ?? '',
+          ),
+        );
   }
 
   @override
@@ -96,21 +96,21 @@ class _ShoppingCreateListSheetState
     final templates = ref.watch(_shoppingTemplatesProvider);
 
     ref.listen<ShoppingListsState>(shoppingListsControllerProvider, (
-        previous,
-        next,
-        ) {
+      previous,
+      next,
+    ) {
       if (previous?.createStatus != ShoppingMutationStatus.submitting) return;
       if (!mounted) return;
 
       if (next.createStatus == ShoppingMutationStatus.success) {
         Navigator.of(context).pop();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.shoppingListCreated)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.shoppingListCreated)));
       } else if (next.createStatus == ShoppingMutationStatus.failure) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.shoppingListCreateFailure)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.shoppingListCreateFailure)));
       }
     });
 
@@ -195,11 +195,11 @@ class _ShoppingCreateListSheetState
                     onChanged: isSubmitting
                         ? null
                         : (value) {
-                      setState(() {
-                        _selectedDefaultCategory =
-                        value == null || value.isEmpty ? null : value;
-                      });
-                    },
+                            setState(() {
+                              _selectedDefaultCategory =
+                                  value == null || value.isEmpty ? null : value;
+                            });
+                          },
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                   TextFormField(
@@ -235,11 +235,11 @@ class _ShoppingCreateListSheetState
                     onChanged: isSubmitting
                         ? null
                         : (value) {
-                      setState(() {
-                        _fromTemplate = value;
-                        if (!value) _selectedTemplateId = null;
-                      });
-                    },
+                            setState(() {
+                              _fromTemplate = value;
+                              if (!value) _selectedTemplateId = null;
+                            });
+                          },
                   ),
                   if (_fromTemplate) ...[
                     const SizedBox(height: HoomiSpacing.sm),
@@ -263,17 +263,16 @@ class _ShoppingCreateListSheetState
                         onChanged: isSubmitting
                             ? null
                             : (value) {
-                          setState(() => _selectedTemplateId = value);
-                        },
+                                setState(() => _selectedTemplateId = value);
+                              },
                         validator: (value) => _fromTemplate && value == null
                             ? l10n.shoppingTemplateRequired
                             : null,
                       ),
                       loading: () => const LinearProgressIndicator(),
                       error: (_, __) => _TemplatesError(
-                        onRetry: () => ref.invalidate(
-                          _shoppingTemplatesProvider,
-                        ),
+                        onRetry: () =>
+                            ref.invalidate(_shoppingTemplatesProvider),
                       ),
                     ),
                   ],
@@ -293,11 +292,11 @@ class _ShoppingCreateListSheetState
                         onPressed: isSubmitting ? null : _submit,
                         icon: isSubmitting
                             ? const SizedBox.square(
-                          dimension: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
-                        )
+                                dimension: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
                             : const Icon(Icons.add),
                         label: Text(l10n.shoppingCreateListTooltip),
                       ),
@@ -324,10 +323,7 @@ class _TemplatesError extends StatelessWidget {
     return Row(
       children: [
         Expanded(child: Text(l10n.shoppingTemplatesLoadFailure)),
-        TextButton(
-          onPressed: onRetry,
-          child: Text(l10n.shoppingRetry),
-        ),
+        TextButton(onPressed: onRetry, child: Text(l10n.shoppingRetry)),
       ],
     );
   }

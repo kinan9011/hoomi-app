@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/inline_error_banner.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -166,7 +167,11 @@ class _PreviewSection extends ConsumerWidget {
         );
       },
       loading: () => const LinearProgressIndicator(minHeight: 2),
-      error: (_, _) => const SizedBox.shrink(),
+      error: (_, _) => HoomiInlineErrorBanner(
+        message: AppLocalizations.of(context)!.analyticsSectionError,
+        retryLabel: AppLocalizations.of(context)!.commonRetry,
+        onRetry: () => ref.invalidate(shoppingListPreviewProvider(listId)),
+      ),
     );
   }
 }

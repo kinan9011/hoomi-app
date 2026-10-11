@@ -36,7 +36,9 @@ class SubscriptionCard extends StatelessWidget {
 
     final statusLabel = isCancelled
         ? l10n.subscriptionStatusCancelled
-        : (isPaused ? l10n.subscriptionStatusPaused : l10n.subscriptionStatusActive);
+        : (isPaused
+              ? l10n.subscriptionStatusPaused
+              : l10n.subscriptionStatusActive);
 
     // Currency-formatted amount with fallback for invalid currency codes.
     String formattedAmount;
@@ -51,7 +53,9 @@ class SubscriptionCard extends StatelessWidget {
     }
 
     // Next billing date string.
-    final nextBillingStr = DateFormat('MMM d, y').format(subscription.nextBilling);
+    final nextBillingStr = DateFormat(
+      'MMM d, y',
+    ).format(subscription.nextBilling);
     final nextBillingLabel = l10n.subscriptionNextBilling(nextBillingStr);
 
     final semanticsLabel =
@@ -92,9 +96,8 @@ class SubscriptionCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               subscription.name,
-                              style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                                color: colors.ink,
-                              ),
+                              style: Theme.of(context).textTheme.titleLarge!
+                                  .copyWith(color: colors.ink),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -107,9 +110,8 @@ class SubscriptionCard extends StatelessWidget {
                       if (subscription.provider.isNotEmpty)
                         Text(
                           subscription.provider,
-                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                            color: colors.inkSoft,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall!
+                              .copyWith(color: colors.inkSoft),
                         ),
                       const SizedBox(height: HoomiSpacing.sm),
                       Row(
@@ -120,10 +122,11 @@ class SubscriptionCard extends StatelessWidget {
                           const SizedBox(width: HoomiSpacing.sm),
                           Text(
                             nextBillingLabel,
-                            style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                              color: colors.inkMuted,
-                              fontWeight: FontWeight.w500,
-                            ),
+                            style: Theme.of(context).textTheme.bodySmall!
+                                .copyWith(
+                                  color: colors.inkMuted,
+                                  fontWeight: FontWeight.w500,
+                                ),
                           ),
                         ],
                       ),
@@ -138,9 +141,7 @@ class SubscriptionCard extends StatelessWidget {
                   children: [
                     Text(
                       formattedAmount,
-                      style: typo.valueFigure.copyWith(
-                        color: colors.ink,
-                      ),
+                      style: typo.valueFigure.copyWith(color: colors.ink),
                     ),
                     const SizedBox(height: HoomiSpacing.xs),
                     Icon(Icons.chevron_right, size: 20, color: colors.inkMuted),

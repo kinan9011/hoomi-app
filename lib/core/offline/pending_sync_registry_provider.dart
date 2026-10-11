@@ -1,20 +1,24 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../logging/logs.dart';
 import 'offline_database_provider.dart';
+import 'outbox_controller_provider.dart';
 import 'pending_sync_registry.dart';
 
 /// Production instance of [PendingSyncRegistry].
 ///
 /// Hydrated from the outbox on first read so the QR / print blocking
 /// layer has immediate visibility into queued mutations from a previous
-/// app session.
+/// app session, then kept in step with every outbox change.
 final pendingSyncRegistryProvider = Provider<PendingSyncRegistry>((ref) {
   final registry = PendingSyncRegistry();
   ref.onDispose(registry.dispose);
-  Future.microtask(() async {
+  var hydrated = false;
+
+  Future<void> sync() async {
     try {
       final db = ref.read(appDatabaseProvider);
       final query = db.select(db.outboxEntries)
@@ -31,10 +35,25 @@ final pendingSyncRegistryProvider = Provider<PendingSyncRegistry>((ref) {
           // hydrator or block app startup.
         }
       }
-      if (ids.isNotEmpty) registry.hydrate(ids);
+      // First pass only adds (ids marked by repos before hydration
+      // finished stay); later passes mirror the outbox exactly so a
+      // synced / failed / discarded row stops blocking QR / print.
+      if (hydrated) {
+        registry.replaceAll(ids);
+      } else {
+        hydrated = true;
+        if (ids.isNotEmpty) registry.hydrate(ids);
+      }
     } catch (e) {
-      printLog('[PendingSyncRegistry] hydrate failed: $e');
+      printLog('[PendingSyncRegistry] sync failed: $e');
     }
-  });
+  }
+
+  final outbox = ref.watch(outboxControllerProvider);
+  void onOutboxChange() => unawaited(sync());
+  outbox.addListener(onOutboxChange);
+  ref.onDispose(() => outbox.removeListener(onOutboxChange));
+
+  Future.microtask(sync);
   return registry;
 });

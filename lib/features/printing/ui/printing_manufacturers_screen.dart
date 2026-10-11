@@ -65,7 +65,9 @@ class _PrintingManufacturersScreenState
           (e) => e.name == mode,
           orElse: () => PrintingViewMode.list,
         );
-        _viewMode = loaded == PrintingViewMode.table ? PrintingViewMode.list : loaded;
+        _viewMode = loaded == PrintingViewMode.table
+            ? PrintingViewMode.list
+            : loaded;
       }
     });
   }
@@ -121,16 +123,18 @@ class _PrintingManufacturersScreenState
       await notifier.deleteManufacturer(m.id);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.printingManufacturersDeleteSuccess(m.name))),
+        SnackBar(
+          content: Text(l10n.printingManufacturersDeleteSuccess(m.name)),
+        ),
       );
     } catch (error) {
       if (!mounted) return;
       final message = error.toString().contains('linked')
           ? l10n.printingManufacturersDeleteErrorLinked
           : l10n.printingManufacturersDeleteErrorGeneric;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
@@ -199,11 +203,14 @@ class _PrintingManufacturersScreenState
                               hintText: l10n.printingManufacturersSearchHint,
                               filled: true,
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(HoomiSpacing.sm),
+                                borderRadius: BorderRadius.circular(
+                                  HoomiSpacing.sm,
+                                ),
                                 borderSide: BorderSide.none,
                               ),
                               contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: HoomiSpacing.md),
+                                horizontal: HoomiSpacing.md,
+                              ),
                             ),
                           )
                         : null,
@@ -223,16 +230,20 @@ class _PrintingManufacturersScreenState
               },
             ),
             IconButton(
-              icon: Icon(_viewMode == PrintingViewMode.list
-                  ? Icons.grid_view
-                  : Icons.view_list),
+              icon: Icon(
+                _viewMode == PrintingViewMode.list
+                    ? Icons.grid_view
+                    : Icons.view_list,
+              ),
               tooltip: _viewMode == PrintingViewMode.list
                   ? l10n.printingManufacturersViewGrid
                   : l10n.printingManufacturersViewList,
               onPressed: () {
-                _setViewMode(_viewMode == PrintingViewMode.list
-                    ? PrintingViewMode.grid
-                    : PrintingViewMode.list);
+                _setViewMode(
+                  _viewMode == PrintingViewMode.list
+                      ? PrintingViewMode.grid
+                      : PrintingViewMode.list,
+                );
               },
             ),
           ] else
@@ -262,7 +273,11 @@ class _PrintingManufacturersScreenState
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1200),
               child: _buildBody(
-                  l10n, filteredList, density, state.manufacturers.isEmpty),
+                l10n,
+                filteredList,
+                density,
+                state.manufacturers.isEmpty,
+              ),
             ),
           ),
         ),
@@ -270,8 +285,12 @@ class _PrintingManufacturersScreenState
     );
   }
 
-  Widget _buildBody(AppLocalizations l10n, List<ManufacturerOut> filtered,
-      HoomiDensity density, bool noManufacturers) {
+  Widget _buildBody(
+    AppLocalizations l10n,
+    List<ManufacturerOut> filtered,
+    HoomiDensity density,
+    bool noManufacturers,
+  ) {
     if (noManufacturers) {
       return SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -301,7 +320,9 @@ class _PrintingManufacturersScreenState
             child: EmptyStateView(
               icon: Icons.search_off,
               title: l10n.printingManufacturersEmptySearchTitle,
-              subtitle: l10n.printingManufacturersEmptySearchSubtitle(_searchQuery),
+              subtitle: l10n.printingManufacturersEmptySearchSubtitle(
+                _searchQuery,
+              ),
             ),
           ),
         ),
@@ -404,10 +425,7 @@ class _ManufacturerListRow extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-        trailing: _ManufacturerPopupMenu(
-          onEdit: onEdit,
-          onDelete: onDelete,
-        ),
+        trailing: _ManufacturerPopupMenu(onEdit: onEdit, onDelete: onDelete),
         onTap: onEdit,
       ),
     );
@@ -447,16 +465,15 @@ class _ManufacturerGridCard extends StatelessWidget {
                     backgroundColor: colors.accent.withValues(alpha: 0.15),
                     child: Icon(Icons.business_outlined, color: colors.accent),
                   ),
-                  _ManufacturerPopupMenu(
-                    onEdit: onEdit,
-                    onDelete: onDelete,
-                  ),
+                  _ManufacturerPopupMenu(onEdit: onEdit, onDelete: onDelete),
                 ],
               ),
               const SizedBox(height: HoomiSpacing.md),
               Text(
                 manufacturer.name.isEmpty ? '—' : manufacturer.name,
-                style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                style: textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -466,7 +483,8 @@ class _ManufacturerGridCard extends StatelessWidget {
                   child: Text(
                     manufacturer.comment,
                     style: textTheme.bodyMedium?.copyWith(
-                        color: colors.ink.withValues(alpha: 0.7)),
+                      color: colors.ink.withValues(alpha: 0.7),
+                    ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -481,10 +499,7 @@ class _ManufacturerGridCard extends StatelessWidget {
 }
 
 class _ManufacturerPopupMenu extends StatelessWidget {
-  const _ManufacturerPopupMenu({
-    required this.onEdit,
-    required this.onDelete,
-  });
+  const _ManufacturerPopupMenu({required this.onEdit, required this.onDelete});
 
   final VoidCallback onEdit;
   final VoidCallback onDelete;
@@ -521,8 +536,10 @@ class _ManufacturerPopupMenu extends StatelessWidget {
             children: [
               Icon(Icons.delete_outline, color: colors.danger),
               const SizedBox(width: HoomiSpacing.sm),
-              Text(l10n.printingManufacturersDelete,
-                  style: TextStyle(color: colors.danger)),
+              Text(
+                l10n.printingManufacturersDelete,
+                style: TextStyle(color: colors.danger),
+              ),
             ],
           ),
         ),

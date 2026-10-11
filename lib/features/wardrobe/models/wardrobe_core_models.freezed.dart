@@ -4255,6 +4255,695 @@ abstract class _WardrobeUnknownLocationsResponse
   get copyWith => throw _privateConstructorUsedError;
 }
 
+WardrobeBulkRequest _$WardrobeBulkRequestFromJson(Map<String, dynamic> json) {
+  return _WardrobeBulkRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WardrobeBulkRequest {
+  String get op => throw _privateConstructorUsedError;
+  List<String> get itemIds => throw _privateConstructorUsedError;
+  Map<String, dynamic>? get args => throw _privateConstructorUsedError;
+
+  /// Serializes this WardrobeBulkRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WardrobeBulkRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WardrobeBulkRequestCopyWith<WardrobeBulkRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WardrobeBulkRequestCopyWith<$Res> {
+  factory $WardrobeBulkRequestCopyWith(
+    WardrobeBulkRequest value,
+    $Res Function(WardrobeBulkRequest) then,
+  ) = _$WardrobeBulkRequestCopyWithImpl<$Res, WardrobeBulkRequest>;
+  @useResult
+  $Res call({String op, List<String> itemIds, Map<String, dynamic>? args});
+}
+
+/// @nodoc
+class _$WardrobeBulkRequestCopyWithImpl<$Res, $Val extends WardrobeBulkRequest>
+    implements $WardrobeBulkRequestCopyWith<$Res> {
+  _$WardrobeBulkRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WardrobeBulkRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? op = null,
+    Object? itemIds = null,
+    Object? args = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            op: null == op
+                ? _value.op
+                : op // ignore: cast_nullable_to_non_nullable
+                      as String,
+            itemIds: null == itemIds
+                ? _value.itemIds
+                : itemIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            args: freezed == args
+                ? _value.args
+                : args // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WardrobeBulkRequestImplCopyWith<$Res>
+    implements $WardrobeBulkRequestCopyWith<$Res> {
+  factory _$$WardrobeBulkRequestImplCopyWith(
+    _$WardrobeBulkRequestImpl value,
+    $Res Function(_$WardrobeBulkRequestImpl) then,
+  ) = __$$WardrobeBulkRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String op, List<String> itemIds, Map<String, dynamic>? args});
+}
+
+/// @nodoc
+class __$$WardrobeBulkRequestImplCopyWithImpl<$Res>
+    extends _$WardrobeBulkRequestCopyWithImpl<$Res, _$WardrobeBulkRequestImpl>
+    implements _$$WardrobeBulkRequestImplCopyWith<$Res> {
+  __$$WardrobeBulkRequestImplCopyWithImpl(
+    _$WardrobeBulkRequestImpl _value,
+    $Res Function(_$WardrobeBulkRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WardrobeBulkRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? op = null,
+    Object? itemIds = null,
+    Object? args = freezed,
+  }) {
+    return _then(
+      _$WardrobeBulkRequestImpl(
+        op: null == op
+            ? _value.op
+            : op // ignore: cast_nullable_to_non_nullable
+                  as String,
+        itemIds: null == itemIds
+            ? _value._itemIds
+            : itemIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        args: freezed == args
+            ? _value._args
+            : args // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+class _$WardrobeBulkRequestImpl implements _WardrobeBulkRequest {
+  const _$WardrobeBulkRequestImpl({
+    required this.op,
+    required final List<String> itemIds,
+    final Map<String, dynamic>? args,
+  }) : _itemIds = itemIds,
+       _args = args;
+
+  factory _$WardrobeBulkRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WardrobeBulkRequestImplFromJson(json);
+
+  @override
+  final String op;
+  final List<String> _itemIds;
+  @override
+  List<String> get itemIds {
+    if (_itemIds is EqualUnmodifiableListView) return _itemIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_itemIds);
+  }
+
+  final Map<String, dynamic>? _args;
+  @override
+  Map<String, dynamic>? get args {
+    final value = _args;
+    if (value == null) return null;
+    if (_args is EqualUnmodifiableMapView) return _args;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
+
+  @override
+  String toString() {
+    return 'WardrobeBulkRequest(op: $op, itemIds: $itemIds, args: $args)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WardrobeBulkRequestImpl &&
+            (identical(other.op, op) || other.op == op) &&
+            const DeepCollectionEquality().equals(other._itemIds, _itemIds) &&
+            const DeepCollectionEquality().equals(other._args, _args));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    op,
+    const DeepCollectionEquality().hash(_itemIds),
+    const DeepCollectionEquality().hash(_args),
+  );
+
+  /// Create a copy of WardrobeBulkRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WardrobeBulkRequestImplCopyWith<_$WardrobeBulkRequestImpl> get copyWith =>
+      __$$WardrobeBulkRequestImplCopyWithImpl<_$WardrobeBulkRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WardrobeBulkRequestImplToJson(this);
+  }
+}
+
+abstract class _WardrobeBulkRequest implements WardrobeBulkRequest {
+  const factory _WardrobeBulkRequest({
+    required final String op,
+    required final List<String> itemIds,
+    final Map<String, dynamic>? args,
+  }) = _$WardrobeBulkRequestImpl;
+
+  factory _WardrobeBulkRequest.fromJson(Map<String, dynamic> json) =
+      _$WardrobeBulkRequestImpl.fromJson;
+
+  @override
+  String get op;
+  @override
+  List<String> get itemIds;
+  @override
+  Map<String, dynamic>? get args;
+
+  /// Create a copy of WardrobeBulkRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WardrobeBulkRequestImplCopyWith<_$WardrobeBulkRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+WardrobeBulkIssue _$WardrobeBulkIssueFromJson(Map<String, dynamic> json) {
+  return _WardrobeBulkIssue.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WardrobeBulkIssue {
+  String get itemId => throw _privateConstructorUsedError;
+  String get reason => throw _privateConstructorUsedError;
+
+  /// Serializes this WardrobeBulkIssue to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WardrobeBulkIssue
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WardrobeBulkIssueCopyWith<WardrobeBulkIssue> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WardrobeBulkIssueCopyWith<$Res> {
+  factory $WardrobeBulkIssueCopyWith(
+    WardrobeBulkIssue value,
+    $Res Function(WardrobeBulkIssue) then,
+  ) = _$WardrobeBulkIssueCopyWithImpl<$Res, WardrobeBulkIssue>;
+  @useResult
+  $Res call({String itemId, String reason});
+}
+
+/// @nodoc
+class _$WardrobeBulkIssueCopyWithImpl<$Res, $Val extends WardrobeBulkIssue>
+    implements $WardrobeBulkIssueCopyWith<$Res> {
+  _$WardrobeBulkIssueCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WardrobeBulkIssue
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? itemId = null, Object? reason = null}) {
+    return _then(
+      _value.copyWith(
+            itemId: null == itemId
+                ? _value.itemId
+                : itemId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            reason: null == reason
+                ? _value.reason
+                : reason // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WardrobeBulkIssueImplCopyWith<$Res>
+    implements $WardrobeBulkIssueCopyWith<$Res> {
+  factory _$$WardrobeBulkIssueImplCopyWith(
+    _$WardrobeBulkIssueImpl value,
+    $Res Function(_$WardrobeBulkIssueImpl) then,
+  ) = __$$WardrobeBulkIssueImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String itemId, String reason});
+}
+
+/// @nodoc
+class __$$WardrobeBulkIssueImplCopyWithImpl<$Res>
+    extends _$WardrobeBulkIssueCopyWithImpl<$Res, _$WardrobeBulkIssueImpl>
+    implements _$$WardrobeBulkIssueImplCopyWith<$Res> {
+  __$$WardrobeBulkIssueImplCopyWithImpl(
+    _$WardrobeBulkIssueImpl _value,
+    $Res Function(_$WardrobeBulkIssueImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WardrobeBulkIssue
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? itemId = null, Object? reason = null}) {
+    return _then(
+      _$WardrobeBulkIssueImpl(
+        itemId: null == itemId
+            ? _value.itemId
+            : itemId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        reason: null == reason
+            ? _value.reason
+            : reason // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+class _$WardrobeBulkIssueImpl implements _WardrobeBulkIssue {
+  const _$WardrobeBulkIssueImpl({required this.itemId, required this.reason});
+
+  factory _$WardrobeBulkIssueImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WardrobeBulkIssueImplFromJson(json);
+
+  @override
+  final String itemId;
+  @override
+  final String reason;
+
+  @override
+  String toString() {
+    return 'WardrobeBulkIssue(itemId: $itemId, reason: $reason)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WardrobeBulkIssueImpl &&
+            (identical(other.itemId, itemId) || other.itemId == itemId) &&
+            (identical(other.reason, reason) || other.reason == reason));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, itemId, reason);
+
+  /// Create a copy of WardrobeBulkIssue
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WardrobeBulkIssueImplCopyWith<_$WardrobeBulkIssueImpl> get copyWith =>
+      __$$WardrobeBulkIssueImplCopyWithImpl<_$WardrobeBulkIssueImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WardrobeBulkIssueImplToJson(this);
+  }
+}
+
+abstract class _WardrobeBulkIssue implements WardrobeBulkIssue {
+  const factory _WardrobeBulkIssue({
+    required final String itemId,
+    required final String reason,
+  }) = _$WardrobeBulkIssueImpl;
+
+  factory _WardrobeBulkIssue.fromJson(Map<String, dynamic> json) =
+      _$WardrobeBulkIssueImpl.fromJson;
+
+  @override
+  String get itemId;
+  @override
+  String get reason;
+
+  /// Create a copy of WardrobeBulkIssue
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WardrobeBulkIssueImplCopyWith<_$WardrobeBulkIssueImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+WardrobeBulkResult _$WardrobeBulkResultFromJson(Map<String, dynamic> json) {
+  return _WardrobeBulkResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WardrobeBulkResult {
+  List<String> get applied => throw _privateConstructorUsedError;
+  List<WardrobeBulkIssue> get skipped => throw _privateConstructorUsedError;
+  List<WardrobeBulkIssue> get errors => throw _privateConstructorUsedError;
+  String? get undoId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get undoExpiresAt => throw _privateConstructorUsedError;
+
+  /// Serializes this WardrobeBulkResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WardrobeBulkResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WardrobeBulkResultCopyWith<WardrobeBulkResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WardrobeBulkResultCopyWith<$Res> {
+  factory $WardrobeBulkResultCopyWith(
+    WardrobeBulkResult value,
+    $Res Function(WardrobeBulkResult) then,
+  ) = _$WardrobeBulkResultCopyWithImpl<$Res, WardrobeBulkResult>;
+  @useResult
+  $Res call({
+    List<String> applied,
+    List<WardrobeBulkIssue> skipped,
+    List<WardrobeBulkIssue> errors,
+    String? undoId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? undoExpiresAt,
+  });
+}
+
+/// @nodoc
+class _$WardrobeBulkResultCopyWithImpl<$Res, $Val extends WardrobeBulkResult>
+    implements $WardrobeBulkResultCopyWith<$Res> {
+  _$WardrobeBulkResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WardrobeBulkResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? applied = null,
+    Object? skipped = null,
+    Object? errors = null,
+    Object? undoId = freezed,
+    Object? undoExpiresAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            applied: null == applied
+                ? _value.applied
+                : applied // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            skipped: null == skipped
+                ? _value.skipped
+                : skipped // ignore: cast_nullable_to_non_nullable
+                      as List<WardrobeBulkIssue>,
+            errors: null == errors
+                ? _value.errors
+                : errors // ignore: cast_nullable_to_non_nullable
+                      as List<WardrobeBulkIssue>,
+            undoId: freezed == undoId
+                ? _value.undoId
+                : undoId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            undoExpiresAt: freezed == undoExpiresAt
+                ? _value.undoExpiresAt
+                : undoExpiresAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WardrobeBulkResultImplCopyWith<$Res>
+    implements $WardrobeBulkResultCopyWith<$Res> {
+  factory _$$WardrobeBulkResultImplCopyWith(
+    _$WardrobeBulkResultImpl value,
+    $Res Function(_$WardrobeBulkResultImpl) then,
+  ) = __$$WardrobeBulkResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    List<String> applied,
+    List<WardrobeBulkIssue> skipped,
+    List<WardrobeBulkIssue> errors,
+    String? undoId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? undoExpiresAt,
+  });
+}
+
+/// @nodoc
+class __$$WardrobeBulkResultImplCopyWithImpl<$Res>
+    extends _$WardrobeBulkResultCopyWithImpl<$Res, _$WardrobeBulkResultImpl>
+    implements _$$WardrobeBulkResultImplCopyWith<$Res> {
+  __$$WardrobeBulkResultImplCopyWithImpl(
+    _$WardrobeBulkResultImpl _value,
+    $Res Function(_$WardrobeBulkResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WardrobeBulkResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? applied = null,
+    Object? skipped = null,
+    Object? errors = null,
+    Object? undoId = freezed,
+    Object? undoExpiresAt = freezed,
+  }) {
+    return _then(
+      _$WardrobeBulkResultImpl(
+        applied: null == applied
+            ? _value._applied
+            : applied // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        skipped: null == skipped
+            ? _value._skipped
+            : skipped // ignore: cast_nullable_to_non_nullable
+                  as List<WardrobeBulkIssue>,
+        errors: null == errors
+            ? _value._errors
+            : errors // ignore: cast_nullable_to_non_nullable
+                  as List<WardrobeBulkIssue>,
+        undoId: freezed == undoId
+            ? _value.undoId
+            : undoId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        undoExpiresAt: freezed == undoExpiresAt
+            ? _value.undoExpiresAt
+            : undoExpiresAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+class _$WardrobeBulkResultImpl extends _WardrobeBulkResult {
+  const _$WardrobeBulkResultImpl({
+    final List<String> applied = const <String>[],
+    final List<WardrobeBulkIssue> skipped = const <WardrobeBulkIssue>[],
+    final List<WardrobeBulkIssue> errors = const <WardrobeBulkIssue>[],
+    this.undoId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.undoExpiresAt,
+  }) : _applied = applied,
+       _skipped = skipped,
+       _errors = errors,
+       super._();
+
+  factory _$WardrobeBulkResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WardrobeBulkResultImplFromJson(json);
+
+  final List<String> _applied;
+  @override
+  @JsonKey()
+  List<String> get applied {
+    if (_applied is EqualUnmodifiableListView) return _applied;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_applied);
+  }
+
+  final List<WardrobeBulkIssue> _skipped;
+  @override
+  @JsonKey()
+  List<WardrobeBulkIssue> get skipped {
+    if (_skipped is EqualUnmodifiableListView) return _skipped;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_skipped);
+  }
+
+  final List<WardrobeBulkIssue> _errors;
+  @override
+  @JsonKey()
+  List<WardrobeBulkIssue> get errors {
+    if (_errors is EqualUnmodifiableListView) return _errors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_errors);
+  }
+
+  @override
+  final String? undoId;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? undoExpiresAt;
+
+  @override
+  String toString() {
+    return 'WardrobeBulkResult(applied: $applied, skipped: $skipped, errors: $errors, undoId: $undoId, undoExpiresAt: $undoExpiresAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WardrobeBulkResultImpl &&
+            const DeepCollectionEquality().equals(other._applied, _applied) &&
+            const DeepCollectionEquality().equals(other._skipped, _skipped) &&
+            const DeepCollectionEquality().equals(other._errors, _errors) &&
+            (identical(other.undoId, undoId) || other.undoId == undoId) &&
+            (identical(other.undoExpiresAt, undoExpiresAt) ||
+                other.undoExpiresAt == undoExpiresAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_applied),
+    const DeepCollectionEquality().hash(_skipped),
+    const DeepCollectionEquality().hash(_errors),
+    undoId,
+    undoExpiresAt,
+  );
+
+  /// Create a copy of WardrobeBulkResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WardrobeBulkResultImplCopyWith<_$WardrobeBulkResultImpl> get copyWith =>
+      __$$WardrobeBulkResultImplCopyWithImpl<_$WardrobeBulkResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WardrobeBulkResultImplToJson(this);
+  }
+}
+
+abstract class _WardrobeBulkResult extends WardrobeBulkResult {
+  const factory _WardrobeBulkResult({
+    final List<String> applied,
+    final List<WardrobeBulkIssue> skipped,
+    final List<WardrobeBulkIssue> errors,
+    final String? undoId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? undoExpiresAt,
+  }) = _$WardrobeBulkResultImpl;
+  const _WardrobeBulkResult._() : super._();
+
+  factory _WardrobeBulkResult.fromJson(Map<String, dynamic> json) =
+      _$WardrobeBulkResultImpl.fromJson;
+
+  @override
+  List<String> get applied;
+  @override
+  List<WardrobeBulkIssue> get skipped;
+  @override
+  List<WardrobeBulkIssue> get errors;
+  @override
+  String? get undoId;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get undoExpiresAt;
+
+  /// Create a copy of WardrobeBulkResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WardrobeBulkResultImplCopyWith<_$WardrobeBulkResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 WardrobeSearchFilterValue _$WardrobeSearchFilterValueFromJson(
   Map<String, dynamic> json,
 ) {
@@ -9696,8 +10385,14 @@ WardrobeCoverage _$WardrobeCoverageFromJson(Map<String, dynamic> json) {
 mixin _$WardrobeCoverage {
   int get wornAtLeastOnce => throw _privateConstructorUsedError;
   int get neverWorn => throw _privateConstructorUsedError;
-  int get daysSinceFirstLog => throw _privateConstructorUsedError;
+  int get daysSinceFirstLog =>
+      throw _privateConstructorUsedError; // FieldRename.snake mis-renders the digit boundary as wears_last30_days /
+  // gaps_in_last90; the backend (statsvc/service.go) sends
+  // wears_last_30_days / gaps_in_last_90 — pin explicitly (same bug class
+  // fixed for WardrobeSuggestionKindStat.total30d in Wave 7).
+  @JsonKey(name: 'wears_last_30_days')
   int get wearsLast30Days => throw _privateConstructorUsedError;
+  @JsonKey(name: 'gaps_in_last_90')
   int get gapsInLast90 => throw _privateConstructorUsedError;
   bool get stale => throw _privateConstructorUsedError;
   double get loggedFraction => throw _privateConstructorUsedError;
@@ -9723,8 +10418,8 @@ abstract class $WardrobeCoverageCopyWith<$Res> {
     int wornAtLeastOnce,
     int neverWorn,
     int daysSinceFirstLog,
-    int wearsLast30Days,
-    int gapsInLast90,
+    @JsonKey(name: 'wears_last_30_days') int wearsLast30Days,
+    @JsonKey(name: 'gaps_in_last_90') int gapsInLast90,
     bool stale,
     double loggedFraction,
   });
@@ -9802,8 +10497,8 @@ abstract class _$$WardrobeCoverageImplCopyWith<$Res>
     int wornAtLeastOnce,
     int neverWorn,
     int daysSinceFirstLog,
-    int wearsLast30Days,
-    int gapsInLast90,
+    @JsonKey(name: 'wears_last_30_days') int wearsLast30Days,
+    @JsonKey(name: 'gaps_in_last_90') int gapsInLast90,
     bool stale,
     double loggedFraction,
   });
@@ -9874,8 +10569,8 @@ class _$WardrobeCoverageImpl implements _WardrobeCoverage {
     this.wornAtLeastOnce = 0,
     this.neverWorn = 0,
     this.daysSinceFirstLog = 0,
-    this.wearsLast30Days = 0,
-    this.gapsInLast90 = 0,
+    @JsonKey(name: 'wears_last_30_days') this.wearsLast30Days = 0,
+    @JsonKey(name: 'gaps_in_last_90') this.gapsInLast90 = 0,
     this.stale = false,
     this.loggedFraction = 0.0,
   });
@@ -9892,11 +10587,15 @@ class _$WardrobeCoverageImpl implements _WardrobeCoverage {
   @override
   @JsonKey()
   final int daysSinceFirstLog;
+  // FieldRename.snake mis-renders the digit boundary as wears_last30_days /
+  // gaps_in_last90; the backend (statsvc/service.go) sends
+  // wears_last_30_days / gaps_in_last_90 — pin explicitly (same bug class
+  // fixed for WardrobeSuggestionKindStat.total30d in Wave 7).
   @override
-  @JsonKey()
+  @JsonKey(name: 'wears_last_30_days')
   final int wearsLast30Days;
   @override
-  @JsonKey()
+  @JsonKey(name: 'gaps_in_last_90')
   final int gapsInLast90;
   @override
   @JsonKey()
@@ -9965,8 +10664,8 @@ abstract class _WardrobeCoverage implements WardrobeCoverage {
     final int wornAtLeastOnce,
     final int neverWorn,
     final int daysSinceFirstLog,
-    final int wearsLast30Days,
-    final int gapsInLast90,
+    @JsonKey(name: 'wears_last_30_days') final int wearsLast30Days,
+    @JsonKey(name: 'gaps_in_last_90') final int gapsInLast90,
     final bool stale,
     final double loggedFraction,
   }) = _$WardrobeCoverageImpl;
@@ -9979,10 +10678,15 @@ abstract class _WardrobeCoverage implements WardrobeCoverage {
   @override
   int get neverWorn;
   @override
-  int get daysSinceFirstLog;
+  int get daysSinceFirstLog; // FieldRename.snake mis-renders the digit boundary as wears_last30_days /
+  // gaps_in_last90; the backend (statsvc/service.go) sends
+  // wears_last_30_days / gaps_in_last_90 — pin explicitly (same bug class
+  // fixed for WardrobeSuggestionKindStat.total30d in Wave 7).
   @override
+  @JsonKey(name: 'wears_last_30_days')
   int get wearsLast30Days;
   @override
+  @JsonKey(name: 'gaps_in_last_90')
   int get gapsInLast90;
   @override
   bool get stale;
@@ -10834,6 +11538,752 @@ abstract class _WardrobeCostPerWearDashboard
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$WardrobeCostPerWearDashboardImplCopyWith<
     _$WardrobeCostPerWearDashboardImpl
+  >
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+WardrobeStyleProfileUnusedItem _$WardrobeStyleProfileUnusedItemFromJson(
+  Map<String, dynamic> json,
+) {
+  return _WardrobeStyleProfileUnusedItem.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WardrobeStyleProfileUnusedItem {
+  String get itemId => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+
+  /// Serializes this WardrobeStyleProfileUnusedItem to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WardrobeStyleProfileUnusedItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WardrobeStyleProfileUnusedItemCopyWith<WardrobeStyleProfileUnusedItem>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WardrobeStyleProfileUnusedItemCopyWith<$Res> {
+  factory $WardrobeStyleProfileUnusedItemCopyWith(
+    WardrobeStyleProfileUnusedItem value,
+    $Res Function(WardrobeStyleProfileUnusedItem) then,
+  ) =
+      _$WardrobeStyleProfileUnusedItemCopyWithImpl<
+        $Res,
+        WardrobeStyleProfileUnusedItem
+      >;
+  @useResult
+  $Res call({String itemId, String name});
+}
+
+/// @nodoc
+class _$WardrobeStyleProfileUnusedItemCopyWithImpl<
+  $Res,
+  $Val extends WardrobeStyleProfileUnusedItem
+>
+    implements $WardrobeStyleProfileUnusedItemCopyWith<$Res> {
+  _$WardrobeStyleProfileUnusedItemCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WardrobeStyleProfileUnusedItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? itemId = null, Object? name = null}) {
+    return _then(
+      _value.copyWith(
+            itemId: null == itemId
+                ? _value.itemId
+                : itemId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WardrobeStyleProfileUnusedItemImplCopyWith<$Res>
+    implements $WardrobeStyleProfileUnusedItemCopyWith<$Res> {
+  factory _$$WardrobeStyleProfileUnusedItemImplCopyWith(
+    _$WardrobeStyleProfileUnusedItemImpl value,
+    $Res Function(_$WardrobeStyleProfileUnusedItemImpl) then,
+  ) = __$$WardrobeStyleProfileUnusedItemImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String itemId, String name});
+}
+
+/// @nodoc
+class __$$WardrobeStyleProfileUnusedItemImplCopyWithImpl<$Res>
+    extends
+        _$WardrobeStyleProfileUnusedItemCopyWithImpl<
+          $Res,
+          _$WardrobeStyleProfileUnusedItemImpl
+        >
+    implements _$$WardrobeStyleProfileUnusedItemImplCopyWith<$Res> {
+  __$$WardrobeStyleProfileUnusedItemImplCopyWithImpl(
+    _$WardrobeStyleProfileUnusedItemImpl _value,
+    $Res Function(_$WardrobeStyleProfileUnusedItemImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WardrobeStyleProfileUnusedItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? itemId = null, Object? name = null}) {
+    return _then(
+      _$WardrobeStyleProfileUnusedItemImpl(
+        itemId: null == itemId
+            ? _value.itemId
+            : itemId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+class _$WardrobeStyleProfileUnusedItemImpl
+    implements _WardrobeStyleProfileUnusedItem {
+  const _$WardrobeStyleProfileUnusedItemImpl({
+    required this.itemId,
+    required this.name,
+  });
+
+  factory _$WardrobeStyleProfileUnusedItemImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$WardrobeStyleProfileUnusedItemImplFromJson(json);
+
+  @override
+  final String itemId;
+  @override
+  final String name;
+
+  @override
+  String toString() {
+    return 'WardrobeStyleProfileUnusedItem(itemId: $itemId, name: $name)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WardrobeStyleProfileUnusedItemImpl &&
+            (identical(other.itemId, itemId) || other.itemId == itemId) &&
+            (identical(other.name, name) || other.name == name));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, itemId, name);
+
+  /// Create a copy of WardrobeStyleProfileUnusedItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WardrobeStyleProfileUnusedItemImplCopyWith<
+    _$WardrobeStyleProfileUnusedItemImpl
+  >
+  get copyWith =>
+      __$$WardrobeStyleProfileUnusedItemImplCopyWithImpl<
+        _$WardrobeStyleProfileUnusedItemImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WardrobeStyleProfileUnusedItemImplToJson(this);
+  }
+}
+
+abstract class _WardrobeStyleProfileUnusedItem
+    implements WardrobeStyleProfileUnusedItem {
+  const factory _WardrobeStyleProfileUnusedItem({
+    required final String itemId,
+    required final String name,
+  }) = _$WardrobeStyleProfileUnusedItemImpl;
+
+  factory _WardrobeStyleProfileUnusedItem.fromJson(Map<String, dynamic> json) =
+      _$WardrobeStyleProfileUnusedItemImpl.fromJson;
+
+  @override
+  String get itemId;
+  @override
+  String get name;
+
+  /// Create a copy of WardrobeStyleProfileUnusedItem
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WardrobeStyleProfileUnusedItemImplCopyWith<
+    _$WardrobeStyleProfileUnusedItemImpl
+  >
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+WardrobeStyleProfileDisplay _$WardrobeStyleProfileDisplayFromJson(
+  Map<String, dynamic> json,
+) {
+  return _WardrobeStyleProfileDisplay.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WardrobeStyleProfileDisplay {
+  int get totalItems =>
+      throw _privateConstructorUsedError; // `fieldRename: snake` doesn't split a letter/digit run like "30d", so
+  // these need an explicit key to hit the real `unused_30d`/`unused_90d`.
+  @JsonKey(name: 'unused_30d')
+  List<WardrobeStyleProfileUnusedItem> get unused30d =>
+      throw _privateConstructorUsedError;
+  @JsonKey(name: 'unused_90d')
+  List<WardrobeStyleProfileUnusedItem> get unused90d =>
+      throw _privateConstructorUsedError;
+
+  /// Serializes this WardrobeStyleProfileDisplay to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WardrobeStyleProfileDisplay
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WardrobeStyleProfileDisplayCopyWith<WardrobeStyleProfileDisplay>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WardrobeStyleProfileDisplayCopyWith<$Res> {
+  factory $WardrobeStyleProfileDisplayCopyWith(
+    WardrobeStyleProfileDisplay value,
+    $Res Function(WardrobeStyleProfileDisplay) then,
+  ) =
+      _$WardrobeStyleProfileDisplayCopyWithImpl<
+        $Res,
+        WardrobeStyleProfileDisplay
+      >;
+  @useResult
+  $Res call({
+    int totalItems,
+    @JsonKey(name: 'unused_30d') List<WardrobeStyleProfileUnusedItem> unused30d,
+    @JsonKey(name: 'unused_90d') List<WardrobeStyleProfileUnusedItem> unused90d,
+  });
+}
+
+/// @nodoc
+class _$WardrobeStyleProfileDisplayCopyWithImpl<
+  $Res,
+  $Val extends WardrobeStyleProfileDisplay
+>
+    implements $WardrobeStyleProfileDisplayCopyWith<$Res> {
+  _$WardrobeStyleProfileDisplayCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WardrobeStyleProfileDisplay
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? totalItems = null,
+    Object? unused30d = null,
+    Object? unused90d = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            totalItems: null == totalItems
+                ? _value.totalItems
+                : totalItems // ignore: cast_nullable_to_non_nullable
+                      as int,
+            unused30d: null == unused30d
+                ? _value.unused30d
+                : unused30d // ignore: cast_nullable_to_non_nullable
+                      as List<WardrobeStyleProfileUnusedItem>,
+            unused90d: null == unused90d
+                ? _value.unused90d
+                : unused90d // ignore: cast_nullable_to_non_nullable
+                      as List<WardrobeStyleProfileUnusedItem>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WardrobeStyleProfileDisplayImplCopyWith<$Res>
+    implements $WardrobeStyleProfileDisplayCopyWith<$Res> {
+  factory _$$WardrobeStyleProfileDisplayImplCopyWith(
+    _$WardrobeStyleProfileDisplayImpl value,
+    $Res Function(_$WardrobeStyleProfileDisplayImpl) then,
+  ) = __$$WardrobeStyleProfileDisplayImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    int totalItems,
+    @JsonKey(name: 'unused_30d') List<WardrobeStyleProfileUnusedItem> unused30d,
+    @JsonKey(name: 'unused_90d') List<WardrobeStyleProfileUnusedItem> unused90d,
+  });
+}
+
+/// @nodoc
+class __$$WardrobeStyleProfileDisplayImplCopyWithImpl<$Res>
+    extends
+        _$WardrobeStyleProfileDisplayCopyWithImpl<
+          $Res,
+          _$WardrobeStyleProfileDisplayImpl
+        >
+    implements _$$WardrobeStyleProfileDisplayImplCopyWith<$Res> {
+  __$$WardrobeStyleProfileDisplayImplCopyWithImpl(
+    _$WardrobeStyleProfileDisplayImpl _value,
+    $Res Function(_$WardrobeStyleProfileDisplayImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WardrobeStyleProfileDisplay
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? totalItems = null,
+    Object? unused30d = null,
+    Object? unused90d = null,
+  }) {
+    return _then(
+      _$WardrobeStyleProfileDisplayImpl(
+        totalItems: null == totalItems
+            ? _value.totalItems
+            : totalItems // ignore: cast_nullable_to_non_nullable
+                  as int,
+        unused30d: null == unused30d
+            ? _value._unused30d
+            : unused30d // ignore: cast_nullable_to_non_nullable
+                  as List<WardrobeStyleProfileUnusedItem>,
+        unused90d: null == unused90d
+            ? _value._unused90d
+            : unused90d // ignore: cast_nullable_to_non_nullable
+                  as List<WardrobeStyleProfileUnusedItem>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+class _$WardrobeStyleProfileDisplayImpl
+    implements _WardrobeStyleProfileDisplay {
+  const _$WardrobeStyleProfileDisplayImpl({
+    this.totalItems = 0,
+    @JsonKey(name: 'unused_30d')
+    final List<WardrobeStyleProfileUnusedItem> unused30d =
+        const <WardrobeStyleProfileUnusedItem>[],
+    @JsonKey(name: 'unused_90d')
+    final List<WardrobeStyleProfileUnusedItem> unused90d =
+        const <WardrobeStyleProfileUnusedItem>[],
+  }) : _unused30d = unused30d,
+       _unused90d = unused90d;
+
+  factory _$WardrobeStyleProfileDisplayImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$WardrobeStyleProfileDisplayImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int totalItems;
+  // `fieldRename: snake` doesn't split a letter/digit run like "30d", so
+  // these need an explicit key to hit the real `unused_30d`/`unused_90d`.
+  final List<WardrobeStyleProfileUnusedItem> _unused30d;
+  // `fieldRename: snake` doesn't split a letter/digit run like "30d", so
+  // these need an explicit key to hit the real `unused_30d`/`unused_90d`.
+  @override
+  @JsonKey(name: 'unused_30d')
+  List<WardrobeStyleProfileUnusedItem> get unused30d {
+    if (_unused30d is EqualUnmodifiableListView) return _unused30d;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_unused30d);
+  }
+
+  final List<WardrobeStyleProfileUnusedItem> _unused90d;
+  @override
+  @JsonKey(name: 'unused_90d')
+  List<WardrobeStyleProfileUnusedItem> get unused90d {
+    if (_unused90d is EqualUnmodifiableListView) return _unused90d;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_unused90d);
+  }
+
+  @override
+  String toString() {
+    return 'WardrobeStyleProfileDisplay(totalItems: $totalItems, unused30d: $unused30d, unused90d: $unused90d)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WardrobeStyleProfileDisplayImpl &&
+            (identical(other.totalItems, totalItems) ||
+                other.totalItems == totalItems) &&
+            const DeepCollectionEquality().equals(
+              other._unused30d,
+              _unused30d,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._unused90d,
+              _unused90d,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    totalItems,
+    const DeepCollectionEquality().hash(_unused30d),
+    const DeepCollectionEquality().hash(_unused90d),
+  );
+
+  /// Create a copy of WardrobeStyleProfileDisplay
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WardrobeStyleProfileDisplayImplCopyWith<_$WardrobeStyleProfileDisplayImpl>
+  get copyWith =>
+      __$$WardrobeStyleProfileDisplayImplCopyWithImpl<
+        _$WardrobeStyleProfileDisplayImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WardrobeStyleProfileDisplayImplToJson(this);
+  }
+}
+
+abstract class _WardrobeStyleProfileDisplay
+    implements WardrobeStyleProfileDisplay {
+  const factory _WardrobeStyleProfileDisplay({
+    final int totalItems,
+    @JsonKey(name: 'unused_30d')
+    final List<WardrobeStyleProfileUnusedItem> unused30d,
+    @JsonKey(name: 'unused_90d')
+    final List<WardrobeStyleProfileUnusedItem> unused90d,
+  }) = _$WardrobeStyleProfileDisplayImpl;
+
+  factory _WardrobeStyleProfileDisplay.fromJson(Map<String, dynamic> json) =
+      _$WardrobeStyleProfileDisplayImpl.fromJson;
+
+  @override
+  int get totalItems; // `fieldRename: snake` doesn't split a letter/digit run like "30d", so
+  // these need an explicit key to hit the real `unused_30d`/`unused_90d`.
+  @override
+  @JsonKey(name: 'unused_30d')
+  List<WardrobeStyleProfileUnusedItem> get unused30d;
+  @override
+  @JsonKey(name: 'unused_90d')
+  List<WardrobeStyleProfileUnusedItem> get unused90d;
+
+  /// Create a copy of WardrobeStyleProfileDisplay
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WardrobeStyleProfileDisplayImplCopyWith<_$WardrobeStyleProfileDisplayImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+WardrobeStyleProfileResponse _$WardrobeStyleProfileResponseFromJson(
+  Map<String, dynamic> json,
+) {
+  return _WardrobeStyleProfileResponse.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WardrobeStyleProfileResponse {
+  Map<String, dynamic> get profile => throw _privateConstructorUsedError;
+  String? get schemaVersion => throw _privateConstructorUsedError;
+  bool get empty => throw _privateConstructorUsedError;
+  WardrobeStyleProfileDisplay? get display =>
+      throw _privateConstructorUsedError;
+
+  /// Serializes this WardrobeStyleProfileResponse to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WardrobeStyleProfileResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WardrobeStyleProfileResponseCopyWith<WardrobeStyleProfileResponse>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WardrobeStyleProfileResponseCopyWith<$Res> {
+  factory $WardrobeStyleProfileResponseCopyWith(
+    WardrobeStyleProfileResponse value,
+    $Res Function(WardrobeStyleProfileResponse) then,
+  ) =
+      _$WardrobeStyleProfileResponseCopyWithImpl<
+        $Res,
+        WardrobeStyleProfileResponse
+      >;
+  @useResult
+  $Res call({
+    Map<String, dynamic> profile,
+    String? schemaVersion,
+    bool empty,
+    WardrobeStyleProfileDisplay? display,
+  });
+
+  $WardrobeStyleProfileDisplayCopyWith<$Res>? get display;
+}
+
+/// @nodoc
+class _$WardrobeStyleProfileResponseCopyWithImpl<
+  $Res,
+  $Val extends WardrobeStyleProfileResponse
+>
+    implements $WardrobeStyleProfileResponseCopyWith<$Res> {
+  _$WardrobeStyleProfileResponseCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WardrobeStyleProfileResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? profile = null,
+    Object? schemaVersion = freezed,
+    Object? empty = null,
+    Object? display = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            profile: null == profile
+                ? _value.profile
+                : profile // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+            schemaVersion: freezed == schemaVersion
+                ? _value.schemaVersion
+                : schemaVersion // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            empty: null == empty
+                ? _value.empty
+                : empty // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            display: freezed == display
+                ? _value.display
+                : display // ignore: cast_nullable_to_non_nullable
+                      as WardrobeStyleProfileDisplay?,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of WardrobeStyleProfileResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $WardrobeStyleProfileDisplayCopyWith<$Res>? get display {
+    if (_value.display == null) {
+      return null;
+    }
+
+    return $WardrobeStyleProfileDisplayCopyWith<$Res>(_value.display!, (value) {
+      return _then(_value.copyWith(display: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$WardrobeStyleProfileResponseImplCopyWith<$Res>
+    implements $WardrobeStyleProfileResponseCopyWith<$Res> {
+  factory _$$WardrobeStyleProfileResponseImplCopyWith(
+    _$WardrobeStyleProfileResponseImpl value,
+    $Res Function(_$WardrobeStyleProfileResponseImpl) then,
+  ) = __$$WardrobeStyleProfileResponseImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    Map<String, dynamic> profile,
+    String? schemaVersion,
+    bool empty,
+    WardrobeStyleProfileDisplay? display,
+  });
+
+  @override
+  $WardrobeStyleProfileDisplayCopyWith<$Res>? get display;
+}
+
+/// @nodoc
+class __$$WardrobeStyleProfileResponseImplCopyWithImpl<$Res>
+    extends
+        _$WardrobeStyleProfileResponseCopyWithImpl<
+          $Res,
+          _$WardrobeStyleProfileResponseImpl
+        >
+    implements _$$WardrobeStyleProfileResponseImplCopyWith<$Res> {
+  __$$WardrobeStyleProfileResponseImplCopyWithImpl(
+    _$WardrobeStyleProfileResponseImpl _value,
+    $Res Function(_$WardrobeStyleProfileResponseImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WardrobeStyleProfileResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? profile = null,
+    Object? schemaVersion = freezed,
+    Object? empty = null,
+    Object? display = freezed,
+  }) {
+    return _then(
+      _$WardrobeStyleProfileResponseImpl(
+        profile: null == profile
+            ? _value._profile
+            : profile // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+        schemaVersion: freezed == schemaVersion
+            ? _value.schemaVersion
+            : schemaVersion // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        empty: null == empty
+            ? _value.empty
+            : empty // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        display: freezed == display
+            ? _value.display
+            : display // ignore: cast_nullable_to_non_nullable
+                  as WardrobeStyleProfileDisplay?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+class _$WardrobeStyleProfileResponseImpl
+    implements _WardrobeStyleProfileResponse {
+  const _$WardrobeStyleProfileResponseImpl({
+    final Map<String, dynamic> profile = const <String, dynamic>{},
+    this.schemaVersion,
+    this.empty = false,
+    this.display,
+  }) : _profile = profile;
+
+  factory _$WardrobeStyleProfileResponseImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$WardrobeStyleProfileResponseImplFromJson(json);
+
+  final Map<String, dynamic> _profile;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get profile {
+    if (_profile is EqualUnmodifiableMapView) return _profile;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_profile);
+  }
+
+  @override
+  final String? schemaVersion;
+  @override
+  @JsonKey()
+  final bool empty;
+  @override
+  final WardrobeStyleProfileDisplay? display;
+
+  @override
+  String toString() {
+    return 'WardrobeStyleProfileResponse(profile: $profile, schemaVersion: $schemaVersion, empty: $empty, display: $display)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WardrobeStyleProfileResponseImpl &&
+            const DeepCollectionEquality().equals(other._profile, _profile) &&
+            (identical(other.schemaVersion, schemaVersion) ||
+                other.schemaVersion == schemaVersion) &&
+            (identical(other.empty, empty) || other.empty == empty) &&
+            (identical(other.display, display) || other.display == display));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_profile),
+    schemaVersion,
+    empty,
+    display,
+  );
+
+  /// Create a copy of WardrobeStyleProfileResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WardrobeStyleProfileResponseImplCopyWith<
+    _$WardrobeStyleProfileResponseImpl
+  >
+  get copyWith =>
+      __$$WardrobeStyleProfileResponseImplCopyWithImpl<
+        _$WardrobeStyleProfileResponseImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WardrobeStyleProfileResponseImplToJson(this);
+  }
+}
+
+abstract class _WardrobeStyleProfileResponse
+    implements WardrobeStyleProfileResponse {
+  const factory _WardrobeStyleProfileResponse({
+    final Map<String, dynamic> profile,
+    final String? schemaVersion,
+    final bool empty,
+    final WardrobeStyleProfileDisplay? display,
+  }) = _$WardrobeStyleProfileResponseImpl;
+
+  factory _WardrobeStyleProfileResponse.fromJson(Map<String, dynamic> json) =
+      _$WardrobeStyleProfileResponseImpl.fromJson;
+
+  @override
+  Map<String, dynamic> get profile;
+  @override
+  String? get schemaVersion;
+  @override
+  bool get empty;
+  @override
+  WardrobeStyleProfileDisplay? get display;
+
+  /// Create a copy of WardrobeStyleProfileResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WardrobeStyleProfileResponseImplCopyWith<
+    _$WardrobeStyleProfileResponseImpl
   >
   get copyWith => throw _privateConstructorUsedError;
 }

@@ -5,6 +5,9 @@ import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/collections_controller.dart';
 import '../../data/admin_repository.dart';
@@ -126,30 +129,20 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Padding(
                     padding: EdgeInsets.all(HoomiSpacing.md),
-                    child: Center(child: CircularProgressIndicator()),
+                    child: LoadingView(),
                   );
                 }
                 if (snapshot.hasError) {
                   return Padding(
                     padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: Column(
-                      children: [
-                        Text(
-                          l10n.adminCollectionMembersLoadError,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: colorScheme.error,
-                          ),
-                        ),
-                        const SizedBox(height: HoomiSpacing.sm),
-                        FilledButton.tonal(
-                          onPressed: () => setState(() {
-                            _membersFuture = ref
-                                .read(adminRepositoryProvider)
-                                .fetchCollectionMembers(widget.collection.id);
-                          }),
-                          child: Text(l10n.retry),
-                        ),
-                      ],
+                    child: ErrorView(
+                      message: l10n.adminCollectionMembersLoadError,
+                      retryLabel: l10n.retry,
+                      onRetry: () => setState(() {
+                        _membersFuture = ref
+                            .read(adminRepositoryProvider)
+                            .fetchCollectionMembers(widget.collection.id);
+                      }),
                     ),
                   );
                 }
@@ -157,8 +150,9 @@ class _CollectionListTileState extends ConsumerState<CollectionListTile> {
                 if (members.isEmpty) {
                   return Padding(
                     padding: EdgeInsets.all(HoomiSpacing.md),
-                    child: Center(
-                      child: Text(l10n.adminCollectionMembersEmpty),
+                    child: EmptyStateView(
+                      icon: Icons.people_outline,
+                      title: l10n.adminCollectionMembersEmpty,
                     ),
                   );
                 }

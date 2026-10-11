@@ -1585,7 +1585,7 @@ abstract class AppLocalizations {
   /// No description provided for @calendarEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'No maintenance events are scheduled for this month'**
+  /// **'No events are scheduled for this month'**
   String get calendarEmptyBody;
 
   /// No description provided for @calendarEmptyTitle.
@@ -1930,6 +1930,12 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get commonRetry;
 
+  /// No description provided for @commonActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get commonActionFailed;
+
   /// No description provided for @commonSave.
   ///
   /// In en, this message translates to:
@@ -2001,6 +2007,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Additive merge'**
   String get conflictKindAdditiveMerge;
+
+  /// User-facing label for ConflictKind.idempotencyConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync recorded differently'**
+  String get conflictKindIdempotencyConflict;
 
   /// User-facing label for ConflictKind.localDeletedServerEdited.
   ///
@@ -8889,6 +8901,12 @@ abstract class AppLocalizations {
   /// **'Recent'**
   String get globalSearchRecent;
 
+  /// No description provided for @globalSearchScreensSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Screens'**
+  String get globalSearchScreensSection;
+
   /// No description provided for @globalSearchTooltip.
   ///
   /// In en, this message translates to:
@@ -12387,6 +12405,12 @@ abstract class AppLocalizations {
   /// **'Your dashboard'**
   String get onboardingStepDashboardTitle;
 
+  /// No description provided for @onboardingStepDashboardWhereToFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find them in the menu or in More › Modules.'**
+  String get onboardingStepDashboardWhereToFind;
+
   /// No description provided for @onboardingStepLanguageSubtitle.
   ///
   /// In en, this message translates to:
@@ -12470,6 +12494,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Or continue with'**
   String get orContinueWith;
+
+  /// No description provided for @pantryAddToShoppingListAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to list'**
+  String get pantryAddToShoppingListAction;
+
+  /// No description provided for @pantryAddToShoppingListSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to shopping list'**
+  String get pantryAddToShoppingListSuccess;
+
+  /// No description provided for @pantryAddToShoppingListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to a shopping list'**
+  String get pantryAddToShoppingListTitle;
 
   /// No description provided for @pantryBatchDeleteAction.
   ///
@@ -18209,6 +18251,12 @@ abstract class AppLocalizations {
   /// **'New Location'**
   String get quickCreateLocation;
 
+  /// No description provided for @quickCreateMeterReading.
+  ///
+  /// In en, this message translates to:
+  /// **'New Meter Reading'**
+  String get quickCreateMeterReading;
+
   /// No description provided for @quickCreatePantryFood.
   ///
   /// In en, this message translates to:
@@ -18233,6 +18281,18 @@ abstract class AppLocalizations {
   /// **'New Shopping List'**
   String get quickCreateShoppingList;
 
+  /// No description provided for @quickCreateSpool.
+  ///
+  /// In en, this message translates to:
+  /// **'New Spool'**
+  String get quickCreateSpool;
+
+  /// No description provided for @quickCreateSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'New Subscription'**
+  String get quickCreateSubscription;
+
   /// No description provided for @quickCreateTag.
   ///
   /// In en, this message translates to:
@@ -18244,6 +18304,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create New'**
   String get quickCreateTitle;
+
+  /// No description provided for @quickCreateTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'New Transaction'**
+  String get quickCreateTransaction;
+
+  /// No description provided for @quickCreateWardrobeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'New Wardrobe Item'**
+  String get quickCreateWardrobeItem;
 
   /// No description provided for @recipeAddToListAction.
   ///
@@ -23260,6 +23332,12 @@ abstract class AppLocalizations {
   /// **'Loading trip…'**
   String get shoppingLoadingTrip;
 
+  /// No description provided for @shoppingLogExpenseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Log as expense'**
+  String get shoppingLogExpenseAction;
+
   /// No description provided for @shoppingMappedCategoriesCount.
   ///
   /// In en, this message translates to:
@@ -25612,6 +25690,12 @@ abstract class AppLocalizations {
   /// **'Loading subscriptions...'**
   String get subTrackerLoadingSubscriptions;
 
+  /// No description provided for @subTrackerLogExpenseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Log as expense'**
+  String get subTrackerLogExpenseTooltip;
+
   /// No description provided for @subTrackerModule.
   ///
   /// In en, this message translates to:
@@ -26139,6 +26223,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit tag'**
   String get tagsMenuEdit;
+
+  /// Accessible label for the per-tag overflow menu button on the tags list
+  ///
+  /// In en, this message translates to:
+  /// **'More actions for {name}'**
+  String tagsMoreActions(String name);
 
   /// Label for the new-tag FAB on the tags list
   ///
@@ -29008,6 +29098,18 @@ abstract class AppLocalizations {
   /// **'Meter number'**
   String get utilitiesMeterNumberLabel;
 
+  /// Empty state in the quick-create meter picker sheet
+  ///
+  /// In en, this message translates to:
+  /// **'No meters yet — add one first.'**
+  String get utilitiesMeterPickerEmpty;
+
+  /// Title of the quick-create meter picker sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Select a meter'**
+  String get utilitiesMeterPickerTitle;
+
   /// Snackbar after a meter is created
   ///
   /// In en, this message translates to:
@@ -29115,6 +29217,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No manual payments yet.'**
   String get utilitiesPaymentEmptyInline;
+
+  /// Tooltip for the action that opens expense create prefilled with this payment
+  ///
+  /// In en, this message translates to:
+  /// **'Log as expense'**
+  String get utilitiesPaymentLogExpenseTooltip;
 
   /// Section header for manual payments list on the detail screen
   ///
@@ -30298,6 +30406,48 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open this saved view'**
   String get wardrobeSavedViewApplyError;
 
+  /// No description provided for @wardrobeSavedViewClearTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this saved view'**
+  String get wardrobeSavedViewClearTooltip;
+
+  /// No description provided for @wardrobeSavedViewEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved views yet. Save your current search or filter to find it again quickly.'**
+  String get wardrobeSavedViewEmptyBody;
+
+  /// No description provided for @wardrobeSavedViewPinTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin to the top'**
+  String get wardrobeSavedViewPinTooltip;
+
+  /// No description provided for @wardrobeSavedViewUnpinTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get wardrobeSavedViewUnpinTooltip;
+
+  /// No description provided for @wardrobeSavedViewBuiltinBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in'**
+  String get wardrobeSavedViewBuiltinBadge;
+
+  /// No description provided for @wardrobeSavedViewRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename saved view'**
+  String get wardrobeSavedViewRenameTitle;
+
+  /// No description provided for @wardrobeToolsMenuTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe tools'**
+  String get wardrobeToolsMenuTooltip;
+
   /// No description provided for @wardrobeDeleteItemTitle.
   ///
   /// In en, this message translates to:
@@ -30321,6 +30471,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t delete this item'**
   String get wardrobeDeleteItemError;
+
+  /// No description provided for @wardrobeBulkMoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get wardrobeBulkMoveAction;
+
+  /// No description provided for @wardrobeBulkDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get wardrobeBulkDeleteAction;
+
+  /// No description provided for @wardrobeBulkMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Move 1 item} other {Move {count} items}}'**
+  String wardrobeBulkMoveTitle(int count);
+
+  /// No description provided for @wardrobeBulkDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Delete 1 item?} other {Delete {count} items?}}'**
+  String wardrobeBulkDeleteTitle(int count);
+
+  /// No description provided for @wardrobeBulkActionSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item updated} other {{count} items updated}}'**
+  String wardrobeBulkActionSuccess(int count);
+
+  /// No description provided for @wardrobeBulkActionPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{applied, plural, =1 {1 item updated} other {{applied} items updated}} · {skipped, plural, =1 {1 skipped} other {{skipped} skipped}}'**
+  String wardrobeBulkActionPartial(int applied, int skipped);
+
+  /// No description provided for @wardrobeBulkActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t complete that action'**
+  String get wardrobeBulkActionError;
+
+  /// No description provided for @wardrobeBulkUndoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get wardrobeBulkUndoAction;
+
+  /// No description provided for @wardrobeBulkUndoSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get wardrobeBulkUndoSuccess;
 
   /// No description provided for @wardrobeRefreshError.
   ///
@@ -30712,6 +30916,18 @@ abstract class AppLocalizations {
   /// **'Add photo'**
   String get wardrobeDetailPhotosAddAction;
 
+  /// No description provided for @wardrobeDetailPhotoSourceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get wardrobeDetailPhotoSourceCamera;
+
+  /// No description provided for @wardrobeDetailPhotoSourceGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get wardrobeDetailPhotoSourceGallery;
+
   /// No description provided for @wardrobeDetailPhotosEmpty.
   ///
   /// In en, this message translates to:
@@ -31006,6 +31222,18 @@ abstract class AppLocalizations {
   /// **'Couldn\'t update location'**
   String get wardrobeDetailMoveError;
 
+  /// No description provided for @wardrobeQueuedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection — saved, will sync automatically'**
+  String get wardrobeQueuedOffline;
+
+  /// No description provided for @savedOfflineWillSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved offline — will sync when you\'re back online'**
+  String get savedOfflineWillSync;
+
   /// No description provided for @wardrobeDetailWearOccasionLabel.
   ///
   /// In en, this message translates to:
@@ -31047,6 +31275,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last worn {date}'**
   String wardrobeTodayLastWorn(String date);
+
+  /// No description provided for @wardrobeTodayWornLifetimeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Worn 1 time} other {Worn {count} times}}'**
+  String wardrobeTodayWornLifetimeCount(int count);
+
+  /// No description provided for @wardrobeTodayWearAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Wore it'**
+  String get wardrobeTodayWearAction;
+
+  /// No description provided for @wardrobeTodayLaundryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'To laundry'**
+  String get wardrobeTodayLaundryAction;
+
+  /// No description provided for @wardrobeTodaySnapPhotoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap photo'**
+  String get wardrobeTodaySnapPhotoAction;
 
   /// No description provided for @wardrobeDetailCareSection.
   ///
@@ -31215,6 +31467,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Professional care'**
   String get wardrobeCareProfessionalCareLabel;
+
+  /// No description provided for @wardrobeCareSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Care search'**
+  String get wardrobeCareSearchTitle;
+
+  /// No description provided for @wardrobeCareSearchAnyOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get wardrobeCareSearchAnyOption;
+
+  /// No description provided for @wardrobeCareSearchSubmitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get wardrobeCareSearchSubmitAction;
+
+  /// No description provided for @wardrobeCareSearchLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Care search failed'**
+  String get wardrobeCareSearchLoadError;
 
   /// No description provided for @wardrobeCareIntervalDaysLabel.
   ///
@@ -32080,6 +32356,822 @@ abstract class AppLocalizations {
   /// **'{amount} per wear'**
   String wardrobeReportsCostPerWearValue(String amount);
 
+  /// No description provided for @wardrobeImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get wardrobeImportTitle;
+
+  /// No description provided for @wardrobeImportSourcePickerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to bring in item details.'**
+  String get wardrobeImportSourcePickerHint;
+
+  /// No description provided for @wardrobeImportSourcePaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste text'**
+  String get wardrobeImportSourcePaste;
+
+  /// No description provided for @wardrobeImportSourceBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get wardrobeImportSourceBarcode;
+
+  /// No description provided for @wardrobeImportSourceUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Product link'**
+  String get wardrobeImportSourceUrl;
+
+  /// No description provided for @wardrobeImportPasteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get wardrobeImportPasteLabel;
+
+  /// No description provided for @wardrobeImportPasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a listing description or any text mentioning this item'**
+  String get wardrobeImportPasteHint;
+
+  /// No description provided for @wardrobeImportUrlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Product URL'**
+  String get wardrobeImportUrlLabel;
+
+  /// No description provided for @wardrobeImportUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'https://…'**
+  String get wardrobeImportUrlHint;
+
+  /// No description provided for @wardrobeImportBarcodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode / EAN'**
+  String get wardrobeImportBarcodeLabel;
+
+  /// No description provided for @wardrobeImportScanBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get wardrobeImportScanBarcode;
+
+  /// No description provided for @wardrobeImportChangeSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Change source'**
+  String get wardrobeImportChangeSource;
+
+  /// No description provided for @wardrobeImportStageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get wardrobeImportStageAction;
+
+  /// No description provided for @wardrobeImportApplyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get wardrobeImportApplyAction;
+
+  /// No description provided for @wardrobeImportDiscardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get wardrobeImportDiscardAction;
+
+  /// No description provided for @wardrobeImportTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get wardrobeImportTryAgain;
+
+  /// No description provided for @wardrobeImportNoSourcesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No import sources are available right now.'**
+  String get wardrobeImportNoSourcesAvailable;
+
+  /// No description provided for @wardrobeImportNothingStaged.
+  ///
+  /// In en, this message translates to:
+  /// **'No usable fields were found.'**
+  String get wardrobeImportNothingStaged;
+
+  /// No description provided for @wardrobeImportStageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t process that — check it and try again.'**
+  String get wardrobeImportStageError;
+
+  /// No description provided for @wardrobeImportApplyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the item. Try again.'**
+  String get wardrobeImportApplyError;
+
+  /// No description provided for @wardrobeImportUrlSparseWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a few fields were found on this page — check them carefully.'**
+  String get wardrobeImportUrlSparseWarning;
+
+  /// No description provided for @wardrobeImportUrlOutcomeBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This site blocked the request. Try pasting the details instead.'**
+  String get wardrobeImportUrlOutcomeBlocked;
+
+  /// No description provided for @wardrobeImportUrlOutcomeUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach that page. Check the link and try again.'**
+  String get wardrobeImportUrlOutcomeUnreachable;
+
+  /// No description provided for @wardrobeImportUrlOutcomeNotHtml.
+  ///
+  /// In en, this message translates to:
+  /// **'That link doesn\'t point to a web page.'**
+  String get wardrobeImportUrlOutcomeNotHtml;
+
+  /// No description provided for @wardrobeImportUrlOutcomeTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That page is too large to read.'**
+  String get wardrobeImportUrlOutcomeTooLarge;
+
+  /// No description provided for @wardrobeImportUrlOutcomeRejectedTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'That link isn\'t allowed.'**
+  String get wardrobeImportUrlOutcomeRejectedTarget;
+
+  /// No description provided for @wardrobeImportSourceSpreadsheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Spreadsheet'**
+  String get wardrobeImportSourceSpreadsheet;
+
+  /// No description provided for @wardrobeImportSpreadsheetTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is too large (10 MB max).'**
+  String get wardrobeImportSpreadsheetTooLarge;
+
+  /// No description provided for @wardrobeImportSpreadsheetHasHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'First row is a header'**
+  String get wardrobeImportSpreadsheetHasHeader;
+
+  /// No description provided for @wardrobeImportSpreadsheetSkipColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this column'**
+  String get wardrobeImportSpreadsheetSkipColumn;
+
+  /// No description provided for @wardrobeImportSpreadsheetUploadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Import 1 column} other {Import {count} columns}}'**
+  String wardrobeImportSpreadsheetUploadAction(int count);
+
+  /// No description provided for @wardrobeImportSpreadsheetDoneAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get wardrobeImportSpreadsheetDoneAction;
+
+  /// No description provided for @wardrobeImportSpreadsheetResultCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item imported} other {{count} items imported}}'**
+  String wardrobeImportSpreadsheetResultCount(int count);
+
+  /// No description provided for @wardrobeImportSpreadsheetResultErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 row had a problem} other {{count} rows had a problem}}'**
+  String wardrobeImportSpreadsheetResultErrors(int count);
+
+  /// No description provided for @wardrobeImportSpreadsheetRowError.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, column {column}'**
+  String wardrobeImportSpreadsheetRowError(int row, String column);
+
+  /// No description provided for @wardrobeExportCsvAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get wardrobeExportCsvAction;
+
+  /// No description provided for @wardrobeExportCsvError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t export. Try again.'**
+  String get wardrobeExportCsvError;
+
+  /// No description provided for @wardrobeShareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get wardrobeShareAction;
+
+  /// No description provided for @wardrobeSharesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared links'**
+  String get wardrobeSharesTitle;
+
+  /// No description provided for @wardrobeSharesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No shared links yet.'**
+  String get wardrobeSharesEmpty;
+
+  /// No description provided for @wardrobeSharesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load shared links.'**
+  String get wardrobeSharesLoadError;
+
+  /// No description provided for @wardrobeShareCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Share 1 item} other {Share {count} items}}'**
+  String wardrobeShareCreateTitle(int count);
+
+  /// No description provided for @wardrobeShareRecipientLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is this for?'**
+  String get wardrobeShareRecipientLabel;
+
+  /// No description provided for @wardrobeShareNoExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'No expiry'**
+  String get wardrobeShareNoExpiry;
+
+  /// No description provided for @wardrobeShareShowDateAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Show date added'**
+  String get wardrobeShareShowDateAdded;
+
+  /// No description provided for @wardrobeShareCreateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create link'**
+  String get wardrobeShareCreateAction;
+
+  /// No description provided for @wardrobeShareCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the link. Try again.'**
+  String get wardrobeShareCreateError;
+
+  /// No description provided for @wardrobeShareStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get wardrobeShareStatusActive;
+
+  /// No description provided for @wardrobeShareStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get wardrobeShareStatusExpired;
+
+  /// No description provided for @wardrobeShareStatusRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked'**
+  String get wardrobeShareStatusRevoked;
+
+  /// No description provided for @wardrobeShareRevokeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get wardrobeShareRevokeAction;
+
+  /// No description provided for @wardrobeShareRevokeConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke this link?'**
+  String get wardrobeShareRevokeConfirmTitle;
+
+  /// No description provided for @wardrobeShareRevokeConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{label}\" will no longer be able to view these items.'**
+  String wardrobeShareRevokeConfirmBody(String label);
+
+  /// No description provided for @wardrobeSharedViewerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared wardrobe'**
+  String get wardrobeSharedViewerTitle;
+
+  /// No description provided for @wardrobeSharedViewerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by {label}'**
+  String wardrobeSharedViewerSubtitle(String label);
+
+  /// No description provided for @wardrobeSharedViewerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This share has no items.'**
+  String get wardrobeSharedViewerEmpty;
+
+  /// No description provided for @wardrobeSharedViewerExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This link is no longer available'**
+  String get wardrobeSharedViewerExpiredTitle;
+
+  /// No description provided for @wardrobeSharedViewerExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It was revoked or has expired.'**
+  String get wardrobeSharedViewerExpiredBody;
+
+  /// No description provided for @wardrobeSharedViewerNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link not found'**
+  String get wardrobeSharedViewerNotFoundTitle;
+
+  /// No description provided for @wardrobeSharedViewerNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that you have the full link.'**
+  String get wardrobeSharedViewerNotFoundBody;
+
+  /// No description provided for @wardrobeSharedViewerLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this shared wardrobe.'**
+  String get wardrobeSharedViewerLoadError;
+
+  /// No description provided for @wardrobeSharedViewerAddedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {date}'**
+  String wardrobeSharedViewerAddedOn(String date);
+
+  /// No description provided for @wardrobeAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get wardrobeAiTitle;
+
+  /// No description provided for @wardrobeAiSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI settings'**
+  String get wardrobeAiSettingsTitle;
+
+  /// No description provided for @wardrobeAiSettingsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load AI settings'**
+  String get wardrobeAiSettingsLoadError;
+
+  /// No description provided for @wardrobeAiCredentialStorageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This server has no secure credential storage configured — the API key field is disabled until an administrator sets one up.'**
+  String get wardrobeAiCredentialStorageUnavailable;
+
+  /// No description provided for @wardrobeAiSettingsBaseUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider base URL'**
+  String get wardrobeAiSettingsBaseUrl;
+
+  /// No description provided for @wardrobeAiSettingsModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get wardrobeAiSettingsModel;
+
+  /// No description provided for @wardrobeAiSettingsTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Request timeout (seconds)'**
+  String get wardrobeAiSettingsTimeout;
+
+  /// No description provided for @wardrobeAiSettingsApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get wardrobeAiSettingsApiKey;
+
+  /// No description provided for @wardrobeAiSettingsApiKeyConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'API key (configured)'**
+  String get wardrobeAiSettingsApiKeyConfigured;
+
+  /// No description provided for @wardrobeAiSettingsClearApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear API key'**
+  String get wardrobeAiSettingsClearApiKey;
+
+  /// No description provided for @wardrobeAiSettingsProviderEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider enabled'**
+  String get wardrobeAiSettingsProviderEnabled;
+
+  /// No description provided for @wardrobeAiSettingsGenerativeEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions enabled'**
+  String get wardrobeAiSettingsGenerativeEnabled;
+
+  /// No description provided for @wardrobeAiSettingsPerceptionEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo proposals enabled'**
+  String get wardrobeAiSettingsPerceptionEnabled;
+
+  /// No description provided for @wardrobeAiSettingsTestConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get wardrobeAiSettingsTestConnection;
+
+  /// No description provided for @wardrobeAiSettingsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get wardrobeAiSettingsSave;
+
+  /// No description provided for @wardrobeAiSettingsSaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'AI settings saved'**
+  String get wardrobeAiSettingsSaveSuccess;
+
+  /// No description provided for @wardrobeAiSettingsSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save AI settings'**
+  String get wardrobeAiSettingsSaveError;
+
+  /// No description provided for @wardrobeAiSettingsTimeoutInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeout must be between 5 and 600 seconds'**
+  String get wardrobeAiSettingsTimeoutInvalid;
+
+  /// No description provided for @wardrobeAiLastCheckReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Last check: ready'**
+  String get wardrobeAiLastCheckReady;
+
+  /// No description provided for @wardrobeAiLastCheckNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection never tested'**
+  String get wardrobeAiLastCheckNever;
+
+  /// No description provided for @wardrobeAiLastCheckError.
+  ///
+  /// In en, this message translates to:
+  /// **'Last check failed: {code}'**
+  String wardrobeAiLastCheckError(String code);
+
+  /// No description provided for @wardrobeAiTestReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection ready'**
+  String get wardrobeAiTestReady;
+
+  /// No description provided for @wardrobeAiTestError.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed: {code}'**
+  String wardrobeAiTestError(String code);
+
+  /// No description provided for @wardrobeAiConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to AI provider?'**
+  String get wardrobeAiConsentTitle;
+
+  /// No description provided for @wardrobeAiConsentProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'This will be sent to {provider}.'**
+  String wardrobeAiConsentProvider(String provider);
+
+  /// No description provided for @wardrobeAiConsentSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get wardrobeAiConsentSend;
+
+  /// No description provided for @wardrobeAiConsentSuggestionItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Item names, types, attributes, and purchase details for your wardrobe'**
+  String get wardrobeAiConsentSuggestionItems;
+
+  /// No description provided for @wardrobeAiConsentSuggestionMeasurementsWithheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements are always withheld'**
+  String get wardrobeAiConsentSuggestionMeasurementsWithheld;
+
+  /// No description provided for @wardrobeAiTabSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get wardrobeAiTabSuggestions;
+
+  /// No description provided for @wardrobeAiTabProposals.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo proposals'**
+  String get wardrobeAiTabProposals;
+
+  /// No description provided for @wardrobeAiAuditAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get wardrobeAiAuditAction;
+
+  /// No description provided for @wardrobeAiUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check AI availability'**
+  String get wardrobeAiUnavailable;
+
+  /// No description provided for @wardrobeAiNotConfiguredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI isn\'t set up yet'**
+  String get wardrobeAiNotConfiguredTitle;
+
+  /// No description provided for @wardrobeAiNotConfiguredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An owner needs to configure an AI provider before suggestions or photo proposals are available.'**
+  String get wardrobeAiNotConfiguredBody;
+
+  /// No description provided for @wardrobeAiOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AI settings'**
+  String get wardrobeAiOpenSettings;
+
+  /// No description provided for @wardrobeAiSuggestionRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion requested'**
+  String get wardrobeAiSuggestionRequested;
+
+  /// No description provided for @wardrobeAiSuggestionDisabledByHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions are disabled on this server'**
+  String get wardrobeAiSuggestionDisabledByHost;
+
+  /// No description provided for @wardrobeAiSuggestionAlreadyRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'This suggestion was already requested'**
+  String get wardrobeAiSuggestionAlreadyRequested;
+
+  /// No description provided for @wardrobeAiSuggestionCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t request a suggestion'**
+  String get wardrobeAiSuggestionCreateError;
+
+  /// No description provided for @wardrobeAiNewSuggestionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New suggestion'**
+  String get wardrobeAiNewSuggestionTitle;
+
+  /// No description provided for @wardrobeAiKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get wardrobeAiKindLabel;
+
+  /// No description provided for @wardrobeAiHintLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint (optional)'**
+  String get wardrobeAiHintLabel;
+
+  /// No description provided for @wardrobeAiContinueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get wardrobeAiContinueAction;
+
+  /// No description provided for @wardrobeAiKindOutfitIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit idea'**
+  String get wardrobeAiKindOutfitIdea;
+
+  /// No description provided for @wardrobeAiKindGapAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe gap analysis'**
+  String get wardrobeAiKindGapAnalysis;
+
+  /// No description provided for @wardrobeAiKindResaleCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Resale listing copy'**
+  String get wardrobeAiKindResaleCopy;
+
+  /// No description provided for @wardrobeAiKindPackingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing list'**
+  String get wardrobeAiKindPackingList;
+
+  /// No description provided for @wardrobeAiKindCapsuleWardrobe.
+  ///
+  /// In en, this message translates to:
+  /// **'Capsule wardrobe'**
+  String get wardrobeAiKindCapsuleWardrobe;
+
+  /// No description provided for @wardrobeAiInboxLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load AI suggestions'**
+  String get wardrobeAiInboxLoadError;
+
+  /// No description provided for @wardrobeAiSuggestionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No suggestions yet'**
+  String get wardrobeAiSuggestionsEmpty;
+
+  /// No description provided for @wardrobeAiProposalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo proposals yet'**
+  String get wardrobeAiProposalsEmpty;
+
+  /// No description provided for @wardrobeAiReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get wardrobeAiReject;
+
+  /// No description provided for @wardrobeAiAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get wardrobeAiAccept;
+
+  /// No description provided for @wardrobeAiUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get wardrobeAiUndo;
+
+  /// No description provided for @wardrobeAiAuditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI audit log'**
+  String get wardrobeAiAuditTitle;
+
+  /// No description provided for @wardrobeAiAuditLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the audit log'**
+  String get wardrobeAiAuditLoadError;
+
+  /// No description provided for @wardrobeAiAuditEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No AI activity yet'**
+  String get wardrobeAiAuditEmpty;
+
+  /// No description provided for @wardrobeAiAuditSuggestionsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get wardrobeAiAuditSuggestionsHeader;
+
+  /// No description provided for @wardrobeAiAuditPerceptionHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo proposal batches'**
+  String get wardrobeAiAuditPerceptionHeader;
+
+  /// No description provided for @wardrobeAiAuditAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'accepted'**
+  String get wardrobeAiAuditAccepted;
+
+  /// No description provided for @wardrobeStatsRebuildAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuild stats'**
+  String get wardrobeStatsRebuildAction;
+
+  /// No description provided for @wardrobeStatsRebuildConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuild wear stats?'**
+  String get wardrobeStatsRebuildConfirmTitle;
+
+  /// No description provided for @wardrobeStatsRebuildConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Recomputes times-worn and cost-per-wear for every item from the wear log. This can take a moment for a large wardrobe.'**
+  String get wardrobeStatsRebuildConfirmBody;
+
+  /// No description provided for @wardrobeStatsRebuildSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Rebuilt stats for 1 item} other {Rebuilt stats for {count} items}}'**
+  String wardrobeStatsRebuildSuccess(int count);
+
+  /// No description provided for @wardrobeStatsRebuildError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t rebuild stats'**
+  String get wardrobeStatsRebuildError;
+
+  /// No description provided for @wardrobeStyleProfileHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Style profile'**
+  String get wardrobeStyleProfileHeading;
+
+  /// No description provided for @wardrobeStyleProfileRecomputeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Recompute'**
+  String get wardrobeStyleProfileRecomputeAction;
+
+  /// No description provided for @wardrobeStyleProfileLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your style profile'**
+  String get wardrobeStyleProfileLoadError;
+
+  /// No description provided for @wardrobeStyleProfileEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No style profile yet — tap Recompute to build one from your items.'**
+  String get wardrobeStyleProfileEmpty;
+
+  /// No description provided for @wardrobeStyleProfileTotalItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item} other {{count} items}} tracked'**
+  String wardrobeStyleProfileTotalItems(int count);
+
+  /// No description provided for @wardrobeStyleProfileTopCategoriesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Top categories'**
+  String get wardrobeStyleProfileTopCategoriesLabel;
+
+  /// No description provided for @wardrobeStyleProfileTopColorsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Top colors'**
+  String get wardrobeStyleProfileTopColorsLabel;
+
+  /// No description provided for @wardrobeStyleProfileUnused30dLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item unworn in 30 days} other {{count} items unworn in 30 days}}'**
+  String wardrobeStyleProfileUnused30dLabel(int count);
+
+  /// No description provided for @wardrobeStyleProfileUnused90dLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item unworn in 90 days} other {{count} items unworn in 90 days}}'**
+  String wardrobeStyleProfileUnused90dLabel(int count);
+
   /// No description provided for @wardrobeTripsAction.
   ///
   /// In en, this message translates to:
@@ -32776,6 +33868,24 @@ abstract class AppLocalizations {
   /// **'Marketplace description copied to clipboard'**
   String get wardrobeResaleCopiedSnackbar;
 
+  /// No description provided for @wardrobeResaleExportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export package'**
+  String get wardrobeResaleExportAction;
+
+  /// No description provided for @wardrobeResaleExportNoPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No exportable photos on this item yet.'**
+  String get wardrobeResaleExportNoPhotos;
+
+  /// No description provided for @wardrobeResaleExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t export this listing'**
+  String get wardrobeResaleExportError;
+
   /// No description provided for @wardrobeDedupHeading.
   ///
   /// In en, this message translates to:
@@ -32811,6 +33921,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dismissed'**
   String get wardrobeDedupDismissedBadge;
+
+  /// No description provided for @wardrobeDedupCompareError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check for duplicates'**
+  String get wardrobeDedupCompareError;
+
+  /// No description provided for @wardrobeDedupSettingsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate detection settings'**
+  String get wardrobeDedupSettingsHeading;
+
+  /// No description provided for @wardrobeDedupSettingsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load duplicate detection settings'**
+  String get wardrobeDedupSettingsLoadError;
+
+  /// No description provided for @wardrobeDedupSettingsLastMeasurementHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Last precision measurement'**
+  String get wardrobeDedupSettingsLastMeasurementHeading;
+
+  /// No description provided for @wardrobeDedupSettingsNoMeasurement.
+  ///
+  /// In en, this message translates to:
+  /// **'No measurement recorded yet.'**
+  String get wardrobeDedupSettingsNoMeasurement;
+
+  /// No description provided for @wardrobeDedupSettingsPrecisionRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision {precision}% · Recall {recall}%'**
+  String wardrobeDedupSettingsPrecisionRecall(String precision, String recall);
+
+  /// No description provided for @wardrobeDedupSettingsCorpusThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Corpus size {corpusSize} · Threshold {threshold}'**
+  String wardrobeDedupSettingsCorpusThreshold(int corpusSize, int threshold);
+
+  /// No description provided for @wardrobeDedupSettingsEnableToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable perceptual similarity matching'**
+  String get wardrobeDedupSettingsEnableToggle;
+
+  /// No description provided for @wardrobeDedupSettingsNotQualified.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a qualifying precision measurement first.'**
+  String get wardrobeDedupSettingsNotQualified;
+
+  /// No description provided for @wardrobeDedupSettingsRecordMeasurementAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Record measurement'**
+  String get wardrobeDedupSettingsRecordMeasurementAction;
+
+  /// No description provided for @wardrobeDedupSettingsCorpusSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Corpus size'**
+  String get wardrobeDedupSettingsCorpusSizeLabel;
+
+  /// No description provided for @wardrobeDedupSettingsThresholdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'dHash threshold'**
+  String get wardrobeDedupSettingsThresholdLabel;
+
+  /// No description provided for @wardrobeDedupSettingsTruePositiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'True positives'**
+  String get wardrobeDedupSettingsTruePositiveLabel;
+
+  /// No description provided for @wardrobeDedupSettingsFalsePositiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'False positives'**
+  String get wardrobeDedupSettingsFalsePositiveLabel;
+
+  /// No description provided for @wardrobeDedupSettingsTrueNegativeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'True negatives'**
+  String get wardrobeDedupSettingsTrueNegativeLabel;
+
+  /// No description provided for @wardrobeDedupSettingsFalseNegativeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'False negatives'**
+  String get wardrobeDedupSettingsFalseNegativeLabel;
+
+  /// No description provided for @wardrobeDedupSettingsSaveMeasurementAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save measurement'**
+  String get wardrobeDedupSettingsSaveMeasurementAction;
+
+  /// No description provided for @wardrobeDedupSettingsMeasurementSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement saved'**
+  String get wardrobeDedupSettingsMeasurementSaved;
+
+  /// No description provided for @wardrobeDedupSettingsToggleError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t complete that action'**
+  String get wardrobeDedupSettingsToggleError;
 
   /// No description provided for @warrantyAlertDaysLabel.
   ///
@@ -34312,6 +35536,12 @@ abstract class AppLocalizations {
   /// **'Template'**
   String get syncDiagnosticsEntityTemplate;
 
+  /// No description provided for @syncDiagnosticsEntityWardrobeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe item'**
+  String get syncDiagnosticsEntityWardrobeItem;
+
   /// No description provided for @syncDiagnosticsConflictServerNewer.
   ///
   /// In en, this message translates to:
@@ -34341,6 +35571,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'merged'**
   String get syncDiagnosticsConflictMerged;
+
+  /// No description provided for @syncDiagnosticsConflictIdempotency.
+  ///
+  /// In en, this message translates to:
+  /// **'sync recorded differently'**
+  String get syncDiagnosticsConflictIdempotency;
 
   /// No description provided for @syncDiagnosticsJustNow.
   ///
@@ -35667,6 +36903,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grid view'**
   String get expensesTagViewModeGrid;
+
+  /// No description provided for @locationsLoadErrorFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load locations. Check the connection and try again.'**
+  String get locationsLoadErrorFull;
+
+  /// No description provided for @locationsReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload locations'**
+  String get locationsReload;
+
+  /// No description provided for @maintenanceNoItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found'**
+  String get maintenanceNoItemsFound;
+
+  /// No description provided for @reportsLabelReplaceMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace-Hoomi mode'**
+  String get reportsLabelReplaceMode;
+
+  /// No description provided for @reportsLabelReplaceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No replacement'**
+  String get reportsLabelReplaceNone;
+
+  /// No description provided for @reportsLabelReplaceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all text'**
+  String get reportsLabelReplaceAll;
+
+  /// No description provided for @reportsLabelReplaceCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom text replacement'**
+  String get reportsLabelReplaceCustom;
+
+  /// No description provided for @reportsLabelReplaceRegex.
+  ///
+  /// In en, this message translates to:
+  /// **'Regex replacement'**
+  String get reportsLabelReplaceRegex;
+
+  /// No description provided for @moduleOffNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'{module} is turned off'**
+  String moduleOffNotice(String module);
+
+  /// No description provided for @moduleOffTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get moduleOffTurnOn;
+
+  /// No description provided for @inventoryModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog and track everything you own, room by room.'**
+  String get inventoryModuleDescription;
+
+  /// No description provided for @locationsModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize storage spaces, rooms, and containers.'**
+  String get locationsModuleDescription;
+
+  /// No description provided for @tagsModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Label and group items for fast filtering.'**
+  String get tagsModuleDescription;
+
+  /// No description provided for @scannerModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcodes to add items in seconds.'**
+  String get scannerModuleDescription;
+
+  /// No description provided for @maintenanceModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Track upkeep tasks and service reminders for your belongings.'**
+  String get maintenanceModuleDescription;
+
+  /// No description provided for @calendarModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'See maintenance, subscriptions, and other due dates in one place.'**
+  String get calendarModuleDescription;
+
+  /// No description provided for @reportsModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate insurance, bill-of-materials, and label reports.'**
+  String get reportsModuleDescription;
+
+  /// No description provided for @utilitiesModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Log meter readings and track utility costs over time.'**
+  String get utilitiesModuleDescription;
+
+  /// No description provided for @expensesModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Track transactions, budgets, and spending across accounts.'**
+  String get expensesModuleDescription;
+
+  /// No description provided for @printingModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage 3D printers, filament spools, and print jobs.'**
+  String get printingModuleDescription;
+
+  /// No description provided for @recipesModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan meals and organize your recipe collection.'**
+  String get recipesModuleDescription;
+
+  /// No description provided for @shoppingModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Build shopping lists and track store trips.'**
+  String get shoppingModuleDescription;
+
+  /// No description provided for @subscriptionTrackerModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Track recurring subscriptions and upcoming renewals.'**
+  String get subscriptionTrackerModuleDescription;
+
+  /// No description provided for @templatesModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reuse item templates to speed up data entry.'**
+  String get templatesModuleDescription;
+
+  /// No description provided for @wardrobeModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize your closet, plan outfits, and track wear.'**
+  String get wardrobeModuleDescription;
+
+  /// No description provided for @wardrobeDashboardWidgetWornToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} worn today'**
+  String wardrobeDashboardWidgetWornToday(int count);
+
+  /// No description provided for @wardrobeDashboardWidgetLendingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Lending due'**
+  String get wardrobeDashboardWidgetLendingDue;
+
+  /// No description provided for @wardrobeDashboardWidgetTopCostPerWear.
+  ///
+  /// In en, this message translates to:
+  /// **'Best cost per wear'**
+  String get wardrobeDashboardWidgetTopCostPerWear;
+
+  /// No description provided for @wardrobeDashboardWidgetEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a wear or lend an item to see it here'**
+  String get wardrobeDashboardWidgetEmpty;
+
+  /// No description provided for @dashboardUpcomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get dashboardUpcomingTitle;
+
+  /// No description provided for @dashboardUpcomingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due in the next 7 days'**
+  String get dashboardUpcomingEmpty;
+
+  /// No description provided for @dashboardUpcomingViewCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get dashboardUpcomingViewCalendar;
+
+  /// No description provided for @dashboardCustomizeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize dashboard'**
+  String get dashboardCustomizeTooltip;
+
+  /// No description provided for @dashboardCustomizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize dashboard'**
+  String get dashboardCustomizeTitle;
+
+  /// No description provided for @dashboardCustomizeReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default'**
+  String get dashboardCustomizeReset;
+
+  /// No description provided for @dashboardCustomizeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get dashboardCustomizeDone;
+
+  /// No description provided for @dashboardDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover more modules'**
+  String get dashboardDiscoverTitle;
+
+  /// No description provided for @dashboardDiscoverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {count} more modules available to turn on.'**
+  String dashboardDiscoverBody(int count);
+
+  /// No description provided for @dashboardDiscoverBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse modules'**
+  String get dashboardDiscoverBrowse;
 }
 
 class _AppLocalizationsDelegate

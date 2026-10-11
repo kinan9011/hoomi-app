@@ -46,18 +46,18 @@ All 8 routes are live-not-declared in `module.json`. `requireWardrobeOwner` conf
 - Status: 201. Note: `SaveResult.Look` is typed `any` in the service (looksvc/dto.go:60) — the exact nested shape of the created look row was **not independently confirmed** in this pass beyond "some representation of the look"; treat as needing re-verification before building a strict Freezed model for this one sub-field (safe to model the rest — `items`/`warnings`/`blocks` — precisely).
 ### Failure modes
 ```json
-{ "error": "would_be_blocked", "message": "save blocked by rule; pass force_save=true to override", "blocks": [ { "Severity": "block", "RuleID": "ee000001-...", "SubjectSummary": "...", "Explanation": "...", "Forced": false } ] }
+{ "error": "would_be_blocked", "message": "save blocked by rule; pass force_save=true to override", "blocks": [ { "severity": "block", "rule_id": "ee000001-...", "subject_summary": "...", "explanation": "...", "forced": false } ] }
 ```
 - 400: malformed JSON/unknown field.
 - 401/403: not owner.
 - 422, two distinct shapes:
-  - **Rule-block shape** (`looksvc.BlockError`, service.go:513-519): when saving would commit at least one `block`-severity rule finding and `force_save` was not `true`. The handler special-cases this via `errors.As` into a **custom JSON body** `{"error": "would_be_blocked", "message": "...", "blocks": [...]}` — note this does **not** go through the standard `validate.RequestError`/field-error envelope at all; it is server.JSON'd directly with its own ad-hoc shape. **The `Finding` struct's JSON field names are PascalCase** (`Severity`, `RuleID`, `SubjectSummary`, `Explanation`, `Forced` — looksvc/dto.go:69-75 has no `json:` tags at all, so Go's default field-name-as-key applies) — this is inconsistent with every other snake_case response in the API and must be modeled as PascalCase keys in the Dart `Finding` type, not snake_case.
+  - **Rule-block shape** (`looksvc.BlockError`, service.go:513-519): when saving would commit at least one `block`-severity rule finding and `force_save` was not `true`. The handler special-cases this via `errors.As` into a **custom JSON body** `{"error": "would_be_blocked", "message": "...", "blocks": [...]}` — note this does **not** go through the standard `validate.RequestError`/field-error envelope at all; it is server.JSON'd directly with its own ad-hoc shape. **Update (Wave 5, 2026-09-28):** `looksvc.Finding` now carries snake_case `json:` tags (`severity`, `rule_id` — nullable uuid, `subject_summary`, `explanation`, `forced` — dto.go:69-75); the PascalCase note below is stale. Modeled as snake_case in the Dart `WardrobeRuleFinding` type.
   - **Generic shape**: any other service error, standard `{"error": "..."}`.
 ### Owner/member/public behavior
 Owner-only.
 ### Notes
 - Rule evaluation happens **inside** `CreateLook`/`UpdateLook` before commit — the look row and its rule findings (warnings always persisted; blocks persisted only when force-saved) are written atomically.
-- **Findings PascalCase quirk applies everywhere `Finding` appears** — also affects `warnings`/`blocks` in the normal 201/200 success body, not just the 422 block body.
+- ~~Findings PascalCase quirk applies everywhere `Finding` appears~~ — no longer true, see the Wave 5 update above; `Finding` is snake_case wherever it appears (`warnings`/`blocks` in both the normal success body and the 422 block body).
 - **Enum values, confirmed exhaustively from the ent schema (`backend/schema/wardrobe_look.go:28-45`)** — note these are enforced only as DB CHECK constraints / ent enum types; `looksvc` itself does **no** Go-level whitelist validation of these strings (unlike Items' `validateAttributes`), so an invalid value fails at the DB layer and surfaces as a generic 422, not a friendly field-specific message:
   - `occasion` (13 values incl. default): `casual`, `work`, `formal`, `athletic`, `loungewear`, `outdoor`, `wedding`, `funeral`, `date`, `party`, `travel`, `any` (default).
   - `season` (5): `spring`, `summer`, `autumn`, `winter`, `all_season` (default).

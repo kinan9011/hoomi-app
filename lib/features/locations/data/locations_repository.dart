@@ -79,9 +79,7 @@ class LocationsRepository {
         .toList(growable: false);
   }
 
-  Future<LocationCatalog> fetchCatalog({
-    CancelToken? cancelToken,
-  }) async {
+  Future<LocationCatalog> fetchCatalog({CancelToken? cancelToken}) async {
     try {
       final response = await _guard(
         () => _dio.get<Map<String, dynamic>>(

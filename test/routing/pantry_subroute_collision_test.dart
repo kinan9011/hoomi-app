@@ -35,7 +35,7 @@ void main() {
     // Must NOT resolve to `/pantry/food/:id` for any of these.
     const cases = [
       ('/pantry/food/categories', '/pantry/food/categories'),
-      ('/pantry/food/by-location', '/pantry/food/by-location'),
+      ('/pantry/food/locations', '/pantry/food/locations'),
       ('/pantry/food/audit', '/pantry/food/audit'),
       ('/pantry/food/new', '/pantry/food/new'),
       ('/scan/food', '/scan/food'),

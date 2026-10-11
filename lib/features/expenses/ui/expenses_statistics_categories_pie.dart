@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
 
@@ -20,7 +21,10 @@ class ExpensesCategoriesPieChart extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     if (rows.isEmpty) {
-      return _EmptyLabel(text: l10n.expensesStatisticsCategoriesEmpty);
+      return EmptyStateView(
+        icon: Icons.pie_chart_outline,
+        title: l10n.expensesStatisticsCategoriesEmpty,
+      );
     }
 
     final total = rows.fold<double>(0, (sum, r) => sum + r.displayAmount.abs());
@@ -107,25 +111,4 @@ Color _parseColor(String hex, ThemeData theme) {
   final value = int.tryParse('FF$cleaned', radix: 16);
   if (value == null) return theme.colorScheme.primary;
   return Color(value);
-}
-
-class _EmptyLabel extends StatelessWidget {
-  const _EmptyLabel({required this.text});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-      child: Center(
-        child: Text(
-          text,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
-      ),
-    );
-  }
 }

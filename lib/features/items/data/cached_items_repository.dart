@@ -572,15 +572,28 @@ class CachedItemsRepository implements ItemsRepository {
             (serverItem) {
               if (groupId != null) {
                 // ponytail: cache write-through is best-effort; the outbox
-                // remains the source of truth for the sync engine.
+                // remains the source of truth for the sync engine. The
+                // placeholder row is replaced by one keyed on the server id
+                // so a later pull doesn't leave a client- duplicate behind.
                 _writeJson(
                   groupId,
-                  clientId,
+                  serverItem.id,
                   _jsonCodec.encode(serverItem.toJson()),
-                ).catchError((Object e) {
+                ).then((_) => _deleteCached(groupId, clientId)).catchError((
+                  Object e,
+                ) {
                   printLog('[CachedItemsRepository] write-through failed: $e');
                 });
               }
+              // Offline edits queued against the placeholder must now hit
+              // the real row.
+              unawaited(
+                outbox.remapEntityId(clientId, serverItem.id).catchError((
+                  Object e,
+                ) {
+                  printLog('[CachedItemsRepository] remap failed: $e');
+                }),
+              );
               // This direct dispatch already resolved the mutation — mark the
               // outbox row synced now so SyncEngine.flushOutbox never replays
               // it as a duplicate create.
@@ -628,12 +641,10 @@ class CachedItemsRepository implements ItemsRepository {
     );
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
-    final result = await _inner.updateItem(
-      id,
-      request,
-      cancelToken: cancelToken,
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.updateItem(id, request, cancelToken: cancelToken),
     );
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -660,12 +671,10 @@ class CachedItemsRepository implements ItemsRepository {
     );
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
-    final result = await _inner.patchItem(
-      id,
-      request,
-      cancelToken: cancelToken,
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.patchItem(id, request, cancelToken: cancelToken),
     );
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -695,8 +704,10 @@ class CachedItemsRepository implements ItemsRepository {
     _pendingSyncRegistry?.clear(id);
     _fireLocalMutation(groupId, OutboxOperation.delete, id);
 
-    await _inner.deleteItem(id, cancelToken: cancelToken);
-    await outbox.markSynced(record.id);
+    await outbox.dispatch(
+      record,
+      () => _inner.deleteItem(id, cancelToken: cancelToken),
+    );
   }
 
   void _fireLocalMutation(int? groupId, OutboxOperation op, String entityId) {

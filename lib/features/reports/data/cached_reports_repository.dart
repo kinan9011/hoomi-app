@@ -21,8 +21,8 @@ class CachedReportsRepository implements ReportsRepository {
     required this.db,
     required this.activeGroupId,
     DateTime Function()? clock,
-  })  : _inner = inner,
-        _clock = clock ?? DateTime.now;
+  }) : _inner = inner,
+       _clock = clock ?? DateTime.now;
 
   static const _insuranceType = 'report_insurance';
   static const _bomType = 'report_bom';
@@ -37,11 +37,12 @@ class CachedReportsRepository implements ReportsRepository {
       p.entries.map((e) => '${e.key}=${e.value}').join('&').hashCode.toString();
 
   Future<Map<String, dynamic>?> _read(int g, String type, String id) async {
-    final row = await (db.select(db.cachedEntities)
-          ..where((t) => t.groupId.equals(g))
-          ..where((t) => t.entityType.equals(type))
-          ..where((t) => t.entityId.equals(id)))
-        .getSingleOrNull();
+    final row =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(g))
+              ..where((t) => t.entityType.equals(type))
+              ..where((t) => t.entityId.equals(id)))
+            .getSingleOrNull();
     if (row == null) return null;
     try {
       final v = jsonDecode(row.payloadJson);
@@ -57,7 +58,9 @@ class CachedReportsRepository implements ReportsRepository {
     String id,
     Uint8List bytes,
   ) async {
-    await db.into(db.cachedEntities).insertOnConflictUpdate(
+    await db
+        .into(db.cachedEntities)
+        .insertOnConflictUpdate(
           CachedEntitiesCompanion.insert(
             id: '$g:$type:$id',
             groupId: g,

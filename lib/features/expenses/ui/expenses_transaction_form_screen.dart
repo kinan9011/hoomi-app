@@ -77,11 +77,21 @@ class ExpensesTransactionFormScreen extends ConsumerStatefulWidget {
     super.key,
     this.accountId,
     this.transactionId,
+    this.initialAmount,
+    this.initialComment,
+    this.initialDate,
     // this.showAppBar = false,
   });
 
   final String? accountId;
   final String? transactionId;
+
+  /// Prefill values for cross-module "log as expense" entry points (Wave 4:
+  /// shopping completion, subscription renewals, utility payments). Ignored
+  /// when editing an existing transaction ([transactionId] set).
+  final double? initialAmount;
+  final String? initialComment;
+  final DateTime? initialDate;
   // Optional app bar integration placeholder:
   // final bool showAppBar;
 
@@ -155,7 +165,13 @@ class _ExpensesTransactionFormScreenState
   void initState() {
     super.initState();
     _accountId = widget.accountId;
-    _date = DateTime.now();
+    _date = widget.initialDate ?? DateTime.now();
+    if (!_isEdit && widget.initialAmount != null) {
+      _amountController.text = widget.initialAmount!.toStringAsFixed(2);
+    }
+    if (!_isEdit && widget.initialComment != null) {
+      _commentController.text = widget.initialComment!;
+    }
     _commentController.addListener(_onCommentChanged);
     if (_isEdit) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _prefill());

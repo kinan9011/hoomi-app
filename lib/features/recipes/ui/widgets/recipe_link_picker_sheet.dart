@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/recipe_detail_controller.dart';
 import '../../data/recipes_repository.dart';
@@ -27,7 +29,10 @@ Future<void> showRecipeLinkPickerSheet({
     ),
     builder: (_) => _RecipeLinkPickerSheet(
       recipeId: recipeId,
-      excludeIds: {recipeId, for (final recipe in detail.relatedRecipes) recipe.id},
+      excludeIds: {
+        recipeId,
+        for (final recipe in detail.relatedRecipes) recipe.id,
+      },
     ),
   );
 }
@@ -72,7 +77,7 @@ class _RecipeLinkPickerSheetState
     final query = value.trim();
     _debounce = Timer(
       const Duration(milliseconds: 300),
-          () => _runSearch(query),
+      () => _runSearch(query),
     );
   }
 
@@ -200,14 +205,14 @@ class _RecipeLinkPickerSheetState
                     suffixIcon: _searchController.text.isEmpty
                         ? null
                         : IconButton(
-                      tooltip: l10n.recipeLinksClearSearch,
-                      onPressed: () {
-                        _searchController.clear();
-                        _runSearch('');
-                        setState(() {});
-                      },
-                      icon: const Icon(Icons.clear_rounded),
-                    ),
+                            tooltip: l10n.recipeLinksClearSearch,
+                            onPressed: () {
+                              _searchController.clear();
+                              _runSearch('');
+                              setState(() {});
+                            },
+                            icon: const Icon(Icons.clear_rounded),
+                          ),
                   ),
                   onChanged: (value) {
                     _onSearchChanged(value);
@@ -258,31 +263,20 @@ class _RecipeLinkPickerSheetState
 
   Widget _buildResults(BuildContext context, AppLocalizations l10n) {
     if (_loading) {
-      return Center(
-        child: Semantics(
-          label: l10n.recipeLinksSearching,
-          child: const CircularProgressIndicator(),
-        ),
-      );
+      return LoadingView(semanticsLabel: l10n.recipeLinksSearching);
     }
 
     if (!_hasSearched) {
-      return Center(
-        child: Text(
-          l10n.recipeLinksSearchPrompt,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
+      return EmptyStateView(
+        icon: Icons.search_rounded,
+        title: l10n.recipeLinksSearchPrompt,
       );
     }
 
     if (_results.isEmpty) {
-      return Center(
-        child: Text(
-          l10n.recipeLinksEmpty,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
+      return EmptyStateView(
+        icon: Icons.search_off_rounded,
+        title: l10n.recipeLinksEmpty,
       );
     }
 
@@ -300,9 +294,7 @@ class _RecipeLinkPickerSheetState
             side: BorderSide(color: colors.hairlineSoft),
           ),
           title: Text(result.name),
-          trailing: _linking
-              ? null
-              : const Icon(Icons.add_link_rounded),
+          trailing: _linking ? null : const Icon(Icons.add_link_rounded),
           onTap: () => _select(result),
         );
       },

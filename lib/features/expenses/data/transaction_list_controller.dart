@@ -51,39 +51,42 @@ class TransactionListError extends TransactionListState {
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
 final transactionListControllerProvider = StateNotifierProvider.autoDispose
-    .family<TransactionListController, TransactionListState, String?>(
-  (ref, accountId) {
-    final cancelToken = CancelToken();
-    ref.onDispose(cancelToken.cancel);
-    final controller = TransactionListController(
-      repository: ref.read(expensesRepositoryProvider),
-      initialAccountId: accountId,
-      cancelToken: cancelToken,
-    );
-    controller.load();
-    return controller;
-  },
-);
+    .family<TransactionListController, TransactionListState, String?>((
+      ref,
+      accountId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final controller = TransactionListController(
+        repository: ref.read(expensesRepositoryProvider),
+        initialAccountId: accountId,
+        cancelToken: cancelToken,
+      );
+      controller.load();
+      return controller;
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
-class TransactionListController
-    extends StateNotifier<TransactionListState> {
+class TransactionListController extends StateNotifier<TransactionListState> {
   TransactionListController({
     required ExpensesRepository repository,
     required String? initialAccountId,
     required CancelToken cancelToken,
     Duration keywordDebounce = const Duration(milliseconds: 300),
     Duration fieldDebounce = const Duration(milliseconds: 120),
-  })  : _repository = repository,
-        _initialAccountId = initialAccountId,
-        _cancelToken = cancelToken,
-        _keywordDebounce = keywordDebounce,
-        _fieldDebounce = fieldDebounce,
-        super(TransactionListInitial(
-          activeQuery:
-              TransactionQuery.empty().copyWith(accountId: initialAccountId),
-        ));
+  }) : _repository = repository,
+       _initialAccountId = initialAccountId,
+       _cancelToken = cancelToken,
+       _keywordDebounce = keywordDebounce,
+       _fieldDebounce = fieldDebounce,
+       super(
+         TransactionListInitial(
+           activeQuery: TransactionQuery.empty().copyWith(
+             accountId: initialAccountId,
+           ),
+         ),
+       );
 
   final ExpensesRepository _repository;
   final String? _initialAccountId;
@@ -131,8 +134,8 @@ class TransactionListController
       if (id != _requestId || !mounted) return;
       final existingSelection = state is TransactionListReady
           ? (state as TransactionListReady).selectedIds
-              .where((id) => data.transactions.any((t) => t.id == id))
-              .toSet()
+                .where((id) => data.transactions.any((t) => t.id == id))
+                .toSet()
           : <String>{};
       state = TransactionListReady(
         activeQuery: state.activeQuery,
@@ -166,12 +169,13 @@ class TransactionListController
     bool resetPage = true,
     bool isKeyword = false,
   }) {
-    final merged = resetPage && next.page != 1 && next.page == state.activeQuery.page
+    final merged =
+        resetPage && next.page != 1 && next.page == state.activeQuery.page
         ? next.copyWith(page: 1)
         : next;
-    final query = merged.copyWith(accountId: _initialAccountId).copyWith(
-      clearAccountId: _initialAccountId == null,
-    );
+    final query = merged
+        .copyWith(accountId: _initialAccountId)
+        .copyWith(clearAccountId: _initialAccountId == null);
     _updateActiveQuery(query);
     _scheduleFetch(query, isKeyword: isKeyword);
   }
@@ -179,19 +183,24 @@ class TransactionListController
   Future<void> nextPage() async {
     final ready = state;
     if (ready is! TransactionListReady) return;
-    final totalPages =
-        (ready.data.totalCount / ready.activeQuery.pageSize).ceil().clamp(1, 9999);
+    final totalPages = (ready.data.totalCount / ready.activeQuery.pageSize)
+        .ceil()
+        .clamp(1, 9999);
     if (ready.activeQuery.page >= totalPages) return;
-    setQuery(ready.activeQuery.copyWith(page: ready.activeQuery.page + 1),
-        resetPage: false);
+    setQuery(
+      ready.activeQuery.copyWith(page: ready.activeQuery.page + 1),
+      resetPage: false,
+    );
   }
 
   Future<void> prevPage() async {
     final ready = state;
     if (ready is! TransactionListReady) return;
     if (ready.activeQuery.page <= 1) return;
-    setQuery(ready.activeQuery.copyWith(page: ready.activeQuery.page - 1),
-        resetPage: false);
+    setQuery(
+      ready.activeQuery.copyWith(page: ready.activeQuery.page - 1),
+      resetPage: false,
+    );
   }
 
   void toggleSelection(String id) {
@@ -255,7 +264,11 @@ class TransactionListController
       );
       await refresh();
     } catch (error) {
-      printError(error, null, '[TransactionListController] deleteSelected failed');
+      printError(
+        error,
+        null,
+        '[TransactionListController] deleteSelected failed',
+      );
       rethrow;
     }
   }

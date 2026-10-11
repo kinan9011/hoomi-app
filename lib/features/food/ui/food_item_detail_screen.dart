@@ -15,6 +15,9 @@ import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/meta_chip.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
+import '../../shopping/ui/widgets/add_to_shopping_list_sheet.dart';
 import '../data/food_detail_controller.dart';
 import '../models/food_models.dart';
 import 'widgets/food_batch_row.dart';
@@ -119,6 +122,9 @@ class FoodItemDetailScreen extends ConsumerWidget {
 
     final item = state.detail!;
     final compactActions = MediaQuery.sizeOf(context).width < 600;
+    final canAddToShoppingList = ref
+        .watch(usableModulesProvider)
+        .contains(HoomiModule.shopping.id);
 
     return Scaffold(
       appBar: showAppBar
@@ -134,6 +140,7 @@ class FoodItemDetailScreen extends ConsumerWidget {
               child: _Body(
                 item: item,
                 state: state,
+                canAddToShoppingList: canAddToShoppingList,
                 onRefreshWarnings: () => _refresh(context, ref),
                 onConsume: (quantity) =>
                     controller.consumeItem(ConsumeRequest(quantity: quantity)),
@@ -144,6 +151,8 @@ class FoodItemDetailScreen extends ConsumerWidget {
                 },
                 onDeleteBatch: (batch) =>
                     _showDeleteBatchSheet(context, ref, batch),
+                onAddToShoppingList: () =>
+                    _showAddToShoppingListSheet(context, item),
               ),
             ),
           ),
@@ -302,6 +311,29 @@ class FoodItemDetailScreen extends ConsumerWidget {
     return saved ?? false;
   }
 
+  Future<void> _showAddToShoppingListSheet(
+    BuildContext context,
+    FoodItemOut item,
+  ) {
+    return showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: 600),
+      useRootNavigator: true,
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => AddToShoppingListSheet(
+        name: item.name,
+        unit: item.unit.toJson(),
+        foodItemId: item.id,
+      ),
+    );
+  }
+
   void _showDeleteBatchSheet(
     BuildContext context,
     WidgetRef ref,
@@ -357,20 +389,24 @@ class _Body extends StatelessWidget {
   const _Body({
     required this.item,
     required this.state,
+    required this.canAddToShoppingList,
     required this.onRefreshWarnings,
     required this.onConsume,
     required this.onAddBatch,
     required this.onEditBatch,
     required this.onDeleteBatch,
+    required this.onAddToShoppingList,
   });
 
   final FoodItemOut item;
   final FoodDetailState state;
+  final bool canAddToShoppingList;
   final VoidCallback onRefreshWarnings;
   final Future<bool> Function(num quantity) onConsume;
   final Future<bool> Function(num quantity) onAddBatch;
   final Future<void> Function(FoodItemBatchOut batch) onEditBatch;
   final void Function(FoodItemBatchOut batch) onDeleteBatch;
+  final VoidCallback onAddToShoppingList;
 
   @override
   Widget build(BuildContext context) {
@@ -413,8 +449,10 @@ class _Body extends StatelessWidget {
               _StockActionsCard(
                 item: item,
                 state: state,
+                canAddToShoppingList: canAddToShoppingList,
                 onConsume: onConsume,
                 onAddBatch: onAddBatch,
+                onAddToShoppingList: onAddToShoppingList,
               ),
               const SizedBox(height: HoomiSpacing.xl),
               _BatchesHeader(
@@ -638,7 +676,7 @@ class _StockSnapshotCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
     final quantity = NumberFormat.decimalPattern(locale).format(item.quantity);
     final lowStock =
-        item.lowStockThreshold > 0 && item.quantity < item.lowStockThreshold;
+        item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
     final reduceMotion =
         MediaQuery.maybeOf(context)?.disableAnimations ?? false;
 
@@ -847,14 +885,26 @@ class _StockActionsCard extends StatelessWidget {
   const _StockActionsCard({
     required this.item,
     required this.state,
+    required this.canAddToShoppingList,
     required this.onConsume,
     required this.onAddBatch,
+    required this.onAddToShoppingList,
   });
 
   final FoodItemOut item;
   final FoodDetailState state;
+  final bool canAddToShoppingList;
   final Future<bool> Function(num quantity) onConsume;
   final Future<bool> Function(num quantity) onAddBatch;
+  final VoidCallback onAddToShoppingList;
+
+  bool get _needsRestock {
+    final lowStock =
+        item.lowStockThreshold > 0 && item.quantity <= item.lowStockThreshold;
+    final expired =
+        item.expiryDate != null && item.expiryDate!.isBefore(DateTime.now());
+    return lowStock || expired;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -917,6 +967,14 @@ class _StockActionsCard extends StatelessWidget {
               );
             },
           ),
+          if (canAddToShoppingList && _needsRestock) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            OutlinedButton.icon(
+              onPressed: onAddToShoppingList,
+              icon: const Icon(Icons.add_shopping_cart_outlined),
+              label: Text(l10n.pantryAddToShoppingListAction),
+            ),
+          ],
         ],
       ),
     );

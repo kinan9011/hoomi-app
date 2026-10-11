@@ -105,14 +105,9 @@ class _ExpensesTagGroupsScreenState
         } else if (filteredGroups.isEmpty) {
           sliverBody = SliverFillRemaining(
             hasScrollBody: false,
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(HoomiSpacing.lg),
-                child: Text(
-                  l10n.globalSearchNoResults,
-                  style: TextStyle(fontSize: 16, color: colors.inkMuted),
-                ),
-              ),
+            child: EmptyStateView(
+              icon: Icons.search_off,
+              title: l10n.globalSearchNoResults,
             ),
           );
         } else {

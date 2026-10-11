@@ -57,7 +57,7 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
     for (final ingredient in ingredients) {
       _quantityControllers.putIfAbsent(
         ingredient.id,
-            () => TextEditingController(text: ingredient.quantity.toString()),
+        () => TextEditingController(text: ingredient.quantity.toString()),
       );
     }
   }
@@ -81,19 +81,21 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
           quantity: _excludedIngredientIds.contains(ingredient.id)
               ? 0
               : _tryParseLocalizedNumber(
-            _quantityControllers[ingredient.id]!.text,
-            locale,
-          )!,
+                  _quantityControllers[ingredient.id]!.text,
+                  locale,
+                )!,
         ),
     ];
 
     final provider = recipeAddToListControllerProvider(widget.recipeId);
-    await ref.read(provider.notifier).submit(
-      shoppingListId: shoppingListId,
-      servings: servings,
-      mode: _mode,
-      selections: selections,
-    );
+    await ref
+        .read(provider.notifier)
+        .submit(
+          shoppingListId: shoppingListId,
+          servings: servings,
+          mode: _mode,
+          selections: selections,
+        );
 
     if (!mounted) return;
     final result = ref.read(provider);
@@ -107,11 +109,7 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
     messenger
       ..clearSnackBars()
       ..showSnackBar(
-        SnackBar(
-          content: Text(
-            l10n.recipeAddToListSummary(created, skipped),
-          ),
-        ),
+        SnackBar(content: Text(l10n.recipeAddToListSummary(created, skipped))),
       );
   }
 
@@ -130,22 +128,19 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
     final activeLists = listsState.items
         .where(
           (list) =>
-      list.status == ShoppingListStatus.active && !list.isTemplate,
-    )
+              list.status == ShoppingListStatus.active && !list.isTemplate,
+        )
         .toList(growable: false);
     final ingredients =
         detailState.detail?.ingredients ?? const <RecipeIngredientOut>[];
     _ensureQuantityControllers(ingredients);
 
-    final selectedListId = activeLists.any(
-          (list) => list.id == _selectedListId,
-    )
+    final selectedListId = activeLists.any((list) => list.id == _selectedListId)
         ? _selectedListId
         : activeLists.isEmpty
         ? null
         : activeLists.first.id;
-    final isSubmitting =
-        submitState.status == RecipeAddToListStatus.submitting;
+    final isSubmitting = submitState.status == RecipeAddToListStatus.submitting;
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final maxHeight = MediaQuery.sizeOf(context).height * 0.9;
 
@@ -189,7 +184,7 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
                   Expanded(
                     child: ListView(
                       keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
+                          ScrollViewKeyboardDismissBehavior.onDrag,
                       children: [
                         if (activeLists.isEmpty)
                           _MessagePanel(
@@ -216,8 +211,8 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
                             onChanged: isSubmitting
                                 ? null
                                 : (value) {
-                              setState(() => _selectedListId = value);
-                            },
+                                    setState(() => _selectedListId = value);
+                                  },
                           ),
                         const SizedBox(height: HoomiSpacing.md),
                         TextFormField(
@@ -244,9 +239,8 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
                         const SizedBox(height: HoomiSpacing.lg),
                         Text(
                           l10n.recipeAddToListModeLabel,
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(height: HoomiSpacing.sm),
                         Wrap(
@@ -283,17 +277,14 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
                           const SizedBox(height: HoomiSpacing.lg),
                           Text(
                             l10n.recipeAddToListIngredientsLabel,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleSmall
+                            style: Theme.of(context).textTheme.titleSmall
                                 ?.copyWith(fontWeight: FontWeight.w700),
                           ),
                           const SizedBox(height: HoomiSpacing.sm),
                           for (final ingredient in ingredients)
                             _IngredientSelectionRow(
                               ingredient: ingredient,
-                              controller:
-                              _quantityControllers[ingredient.id]!,
+                              controller: _quantityControllers[ingredient.id]!,
                               included: !_excludedIngredientIds.contains(
                                 ingredient.id,
                               ),
@@ -328,14 +319,14 @@ class _RecipeAddToListSheetState extends ConsumerState<RecipeAddToListSheet> {
                     onPressed: isSubmitting || selectedListId == null
                         ? null
                         : () => _submit(
-                      shoppingListId: selectedListId,
-                      ingredients: ingredients,
-                    ),
+                            shoppingListId: selectedListId,
+                            ingredients: ingredients,
+                          ),
                     child: isSubmitting
                         ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
                         : Text(l10n.recipeAddToListAction),
                   ),
                 ],
@@ -369,8 +360,8 @@ class _ModeChip extends StatelessWidget {
       onSelected: onSelected == null
           ? null
           : (selected) {
-        if (selected) onSelected!(value);
-      },
+              if (selected) onSelected!(value);
+            },
     );
   }
 }
@@ -398,9 +389,7 @@ class _IngredientSelectionRow extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           border: Border.all(
-            color: Theme.of(context)
-                .extension<HoomiColors>()!
-                .hairlineSoft,
+            color: Theme.of(context).extension<HoomiColors>()!.hairlineSoft,
           ),
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         ),
@@ -492,7 +481,6 @@ class _MessagePanel extends StatelessWidget {
     );
   }
 }
-
 
 num? _tryParseLocalizedNumber(String raw, Locale locale) {
   final value = raw.trim();

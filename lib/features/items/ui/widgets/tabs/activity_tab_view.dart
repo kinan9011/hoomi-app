@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/empty_state_view.dart';
 import '../../../../../core/widgets/error_view.dart';
+import '../../../../../core/widgets/loading_view.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../data/activity_tab_controller.dart';
 import '../activity_event_tile.dart';
@@ -46,7 +47,7 @@ class _ActivityTabViewState extends ConsumerState<ActivityTabView>
 
     // Full-screen loading on first load.
     if (state.status == ActivityTabStatus.loading && state.entries.isEmpty) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
 
     // Full-screen error when no data loaded yet.

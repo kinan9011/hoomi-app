@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/features/calendar/models/calendar_event.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_controller.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
@@ -43,11 +44,14 @@ void main() {
     test('loadMonth sets status to loaded on success', () async {
       final month = DateTime(2026, 5);
       final day = DateTime.utc(2026, 5, 14);
-      final entry = _makeEntry(id: 'e1', scheduledDate: day);
+      final entry = CalendarEventMaintenance(
+        _makeEntry(id: 'e1', scheduledDate: day),
+      );
 
       when(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer(
@@ -56,7 +60,7 @@ void main() {
         },
       );
 
-      await controller.loadMonth(month);
+      await controller.loadMonth(month, usableModules: const {'maintenance'});
 
       expect(controller.state.status, CalendarLoadStatus.loaded);
       expect(controller.state.eventsByDay[day], [entry]);
@@ -65,11 +69,14 @@ void main() {
     test('loadMonth caches month key and skips re-fetch', () async {
       final month = DateTime(2026, 5);
       final day = DateTime.utc(2026, 5, 14);
-      final entry = _makeEntry(id: 'e1', scheduledDate: day);
+      final entry = CalendarEventMaintenance(
+        _makeEntry(id: 'e1', scheduledDate: day),
+      );
 
       when(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer(
@@ -78,13 +85,17 @@ void main() {
         },
       );
 
-      await controller.loadMonth(month);
-      await controller.loadMonth(month); // second call — should be skipped
+      await controller.loadMonth(month, usableModules: const {'maintenance'});
+      await controller.loadMonth(
+        month,
+        usableModules: const {'maintenance'},
+      ); // second call — should be skipped
 
       // fetchMonthEvents should only be called once
       verify(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).called(1);
@@ -97,12 +108,17 @@ void main() {
       final mayDay = DateTime.utc(2026, 5, 10);
       final juneDay = DateTime.utc(2026, 6, 5);
 
-      final entryMay = _makeEntry(id: 'may', scheduledDate: mayDay);
-      final entryJune = _makeEntry(id: 'june', scheduledDate: juneDay);
+      final entryMay = CalendarEventMaintenance(
+        _makeEntry(id: 'may', scheduledDate: mayDay),
+      );
+      final entryJune = CalendarEventMaintenance(
+        _makeEntry(id: 'june', scheduledDate: juneDay),
+      );
 
       when(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer((invocation) async {
@@ -116,8 +132,8 @@ void main() {
         };
       });
 
-      await controller.loadMonth(may);
-      await controller.loadMonth(june);
+      await controller.loadMonth(may, usableModules: const {'maintenance'});
+      await controller.loadMonth(june, usableModules: const {'maintenance'});
 
       expect(controller.state.eventsByDay[mayDay], [entryMay]);
       expect(controller.state.eventsByDay[juneDay], [entryJune]);
@@ -130,11 +146,12 @@ void main() {
       when(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenThrow(Exception('network error'));
 
-      await controller.loadMonth(month);
+      await controller.loadMonth(month, usableModules: const {'maintenance'});
 
       expect(controller.state.status, CalendarLoadStatus.failure);
       expect(controller.state.error, isNotNull);
@@ -143,11 +160,14 @@ void main() {
     test('eventsForDay normalizes to UTC date key', () async {
       final month = DateTime(2026, 5);
       final utcKey = DateTime.utc(2026, 5, 14);
-      final entry = _makeEntry(id: 'e1', scheduledDate: utcKey);
+      final entry = CalendarEventMaintenance(
+        _makeEntry(id: 'e1', scheduledDate: utcKey),
+      );
 
       when(
         () => repository.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer(
@@ -156,7 +176,7 @@ void main() {
         },
       );
 
-      await controller.loadMonth(month);
+      await controller.loadMonth(month, usableModules: const {'maintenance'});
 
       // eventsForDay should normalize local DateTime to UTC key
       final result = controller.state.eventsForDay(DateTime(2026, 5, 14));

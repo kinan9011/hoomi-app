@@ -7,7 +7,6 @@ import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/food_models.dart';
 
-
 Color _semanticTone(BuildContext context, Color tone) {
   final colors = Theme.of(context).extension<HoomiColors>()!;
   return Theme.of(context).brightness == Brightness.light
@@ -86,17 +85,17 @@ class FoodExpiryAlertRow extends StatelessWidget {
   }
 
   ({String label, Color color, IconData icon}) _expiryDetails(
-      BuildContext context,
-      DateTime? expiryDate,
-      ) {
+    BuildContext context,
+    DateTime? expiryDate,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     if (expiryDate == null) {
       return (
-      label: l10n.foodNoExpiryDate,
-      color: colors.inkMuted,
-      icon: Icons.event_available_outlined,
+        label: l10n.foodNoExpiryDate,
+        color: colors.inkMuted,
+        icon: Icons.event_available_outlined,
       );
     }
 
@@ -107,38 +106,38 @@ class FoodExpiryAlertRow extends StatelessWidget {
 
     if (days < 0) {
       return (
-      label: l10n.foodBatchExpired,
-      color: _semanticTone(context, colors.danger),
-      icon: Icons.event_busy_outlined,
+        label: l10n.foodBatchExpired,
+        color: _semanticTone(context, colors.danger),
+        icon: Icons.event_busy_outlined,
       );
     }
     if (days == 0) {
       return (
-      label: l10n.foodBatchExpiresToday,
-      color: _semanticTone(context, colors.warning),
-      icon: Icons.event_outlined,
+        label: l10n.foodBatchExpiresToday,
+        color: _semanticTone(context, colors.warning),
+        icon: Icons.event_outlined,
       );
     }
     if (days == 1) {
       return (
-      label: l10n.foodBatchExpiresTomorrow,
-      color: _semanticTone(context, colors.warning),
-      icon: Icons.event_outlined,
+        label: l10n.foodBatchExpiresTomorrow,
+        color: _semanticTone(context, colors.warning),
+        icon: Icons.event_outlined,
       );
     }
     if (days <= 7) {
       return (
-      label: l10n.foodBatchExpiresInDays(days),
-      color: _semanticTone(context, colors.warning),
-      icon: Icons.event_outlined,
+        label: l10n.foodBatchExpiresInDays(days),
+        color: _semanticTone(context, colors.warning),
+        icon: Icons.event_outlined,
       );
     }
     return (
-    label: l10n.foodBatchExpiresOn(
-      DateFormat.yMMMd(locale).format(expiryDate),
-    ),
-    color: _semanticTone(context, colors.success),
-    icon: Icons.event_available_outlined,
+      label: l10n.foodBatchExpiresOn(
+        DateFormat.yMMMd(locale).format(expiryDate),
+      ),
+      color: _semanticTone(context, colors.success),
+      icon: Icons.event_available_outlined,
     );
   }
 }

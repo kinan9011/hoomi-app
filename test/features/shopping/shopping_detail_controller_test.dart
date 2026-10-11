@@ -88,9 +88,7 @@ Widget _detailScreen(
   return ProviderScope(
     overrides: [
       shoppingRepositoryProvider.overrideWithValue(repo),
-      shoppingSSEProvider(
-        'list-1',
-      ).overrideWith((ref) => const Stream.empty()),
+      shoppingSSEProvider('list-1').overrideWith((ref) => const Stream.empty()),
       appPreferencesStoreProvider.overrideWithValue(prefs),
       seasonalProvider(
         DateTime.now().month,
@@ -105,7 +103,7 @@ Widget _detailScreen(
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const ShoppingListDetailScreen(listId: 'list-1'),
+      home: const ShoppingListDetailScreen(listId: 'list-1', showAppBar: true),
     ),
   );
 }
@@ -143,9 +141,9 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             shoppingRepositoryProvider.overrideWithValue(repo),
-            shoppingSSEProvider('list-1').overrideWith(
-              (ref) => sseController.stream,
-            ),
+            shoppingSSEProvider(
+              'list-1',
+            ).overrideWith((ref) => sseController.stream),
           ],
         );
         addTearDown(container.dispose);
@@ -169,7 +167,9 @@ void main() {
           await Future<void>.delayed(Duration.zero);
         }
 
-        final state = container.read(shoppingDetailControllerProvider('list-1'));
+        final state = container.read(
+          shoppingDetailControllerProvider('list-1'),
+        );
         expect(state.isSseConnected, isTrue);
       },
     );
@@ -183,9 +183,9 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             shoppingRepositoryProvider.overrideWithValue(repo),
-            shoppingSSEProvider('list-1').overrideWith(
-              (ref) => sseController.stream,
-            ),
+            shoppingSSEProvider(
+              'list-1',
+            ).overrideWith((ref) => sseController.stream),
           ],
         );
         addTearDown(container.dispose);
@@ -197,13 +197,18 @@ void main() {
         addTearDown(controllerSub.close);
 
         sseController.add(
-          const ShoppingSSEEvent(type: ShoppingSSEEventType.connectionCount, count: 1),
+          const ShoppingSSEEvent(
+            type: ShoppingSSEEventType.connectionCount,
+            count: 1,
+          ),
         );
         for (var i = 0; i < 5; i++) {
           await Future<void>.delayed(Duration.zero);
         }
         expect(
-          container.read(shoppingDetailControllerProvider('list-1')).isSseConnected,
+          container
+              .read(shoppingDetailControllerProvider('list-1'))
+              .isSseConnected,
           isTrue,
         );
 
@@ -214,18 +219,25 @@ void main() {
           await Future<void>.delayed(Duration.zero);
         }
         expect(
-          container.read(shoppingDetailControllerProvider('list-1')).isSseConnected,
+          container
+              .read(shoppingDetailControllerProvider('list-1'))
+              .isSseConnected,
           isFalse,
         );
 
         sseController.add(
-          const ShoppingSSEEvent(type: ShoppingSSEEventType.connectionCount, count: 1),
+          const ShoppingSSEEvent(
+            type: ShoppingSSEEventType.connectionCount,
+            count: 1,
+          ),
         );
         for (var i = 0; i < 5; i++) {
           await Future<void>.delayed(Duration.zero);
         }
         expect(
-          container.read(shoppingDetailControllerProvider('list-1')).isSseConnected,
+          container
+              .read(shoppingDetailControllerProvider('list-1'))
+              .isSseConnected,
           isTrue,
         );
       },
@@ -240,9 +252,9 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             shoppingRepositoryProvider.overrideWithValue(repo),
-            shoppingSSEProvider('list-1').overrideWith(
-              (ref) => sseController.stream,
-            ),
+            shoppingSSEProvider(
+              'list-1',
+            ).overrideWith((ref) => sseController.stream),
           ],
         );
         addTearDown(container.dispose);
@@ -260,7 +272,9 @@ void main() {
           await Future<void>.delayed(Duration.zero);
         }
         expect(
-          container.read(shoppingDetailControllerProvider('list-1')).isSseConnected,
+          container
+              .read(shoppingDetailControllerProvider('list-1'))
+              .isSseConnected,
           isFalse,
           reason: 'item events alone must not imply a live stream',
         );
@@ -278,9 +292,7 @@ void main() {
     final prefs = InMemoryServerStore();
     _stubDetailRepository(repo);
 
-    Future<void> pumpScreen() => tester.pumpWidget(
-      _detailScreen(repo, prefs),
-    );
+    Future<void> pumpScreen() => tester.pumpWidget(_detailScreen(repo, prefs));
 
     await pumpScreen();
     await tester.pumpAndSettle();

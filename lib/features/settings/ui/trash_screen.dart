@@ -103,16 +103,17 @@ class TrashScreen extends ConsumerWidget {
                         ),
                         subtitle: Text(
                           item.locationName ?? _formatDate(item.deletedAt),
-                          style: HoomiOneUi.subList(context)?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                          ),
+                          style: HoomiOneUi.subList(
+                            context,
+                          )?.copyWith(color: colorScheme.onSurfaceVariant),
                         ),
                         trailing: state.isSubmitting
                             ? const SizedBox(
                                 width: 24,
                                 height: 24,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
                             : IconButton(
                                 icon: const Icon(Icons.restore),
@@ -123,7 +124,9 @@ class TrashScreen extends ConsumerWidget {
                       );
                     },
                     separatorBuilder: (context, index) {
-                      final colors = Theme.of(context).extension<HoomiColors>()!;
+                      final colors = Theme.of(
+                        context,
+                      ).extension<HoomiColors>()!;
                       return Divider(height: 1, color: colors.hairlineSoft);
                     },
                   ),

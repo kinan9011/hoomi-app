@@ -30,13 +30,11 @@ class CachedRecipesRepository implements RecipesRepository {
     LocalMutationEvent? localMutationBus,
     PendingSyncRegistry? pendingSyncRegistry,
     DateTime Function()? clock,
-    Duration refreshCooldown = const Duration(seconds: 5),
   }) : _inner = inner,
        _outbox = outbox,
        _localMutationBus = localMutationBus,
        _pendingSyncRegistry = pendingSyncRegistry,
-       _clock = clock ?? DateTime.now,
-       _refreshCooldown = refreshCooldown;
+       _clock = clock ?? DateTime.now;
 
   static const _entityType = 'recipe';
   static const _listEntityType = 'recipe_list';
@@ -48,7 +46,6 @@ class CachedRecipesRepository implements RecipesRepository {
   final LocalMutationEvent? _localMutationBus;
   final PendingSyncRegistry? _pendingSyncRegistry;
   final DateTime Function() _clock;
-  final Duration _refreshCooldown;
 
   int? _groupId() => activeGroupId();
 
@@ -237,11 +234,13 @@ class CachedRecipesRepository implements RecipesRepository {
     _pendingSyncRegistry?.markPending(clientId);
     _fireLocalMutation(groupId, OutboxOperation.create, clientId);
 
-    final result = await _inner.createRecipe(request, cancelToken: cancelToken);
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.createRecipe(request, cancelToken: cancelToken),
+    );
     if (groupId != null) {
       await _writeEntry(groupId, result);
     }
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -267,11 +266,13 @@ class CachedRecipesRepository implements RecipesRepository {
     _pendingSyncRegistry?.markPending(id);
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
-    final result = await _inner.updateRecipe(id, request, cancelToken: cancelToken);
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.updateRecipe(id, request, cancelToken: cancelToken),
+    );
     if (groupId != null) {
       await _writeEntry(groupId, result);
     }
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -298,8 +299,10 @@ class CachedRecipesRepository implements RecipesRepository {
     _pendingSyncRegistry?.clear(id);
     _fireLocalMutation(groupId, OutboxOperation.delete, id);
 
-    await _inner.deleteRecipe(id, cancelToken: cancelToken);
-    await outbox.markSynced(record.id);
+    await outbox.dispatch(
+      record,
+      () => _inner.deleteRecipe(id, cancelToken: cancelToken),
+    );
   }
 
   // ─── Sub-resource methods (pass through; not in Phase 163 scope) ────
@@ -308,30 +311,26 @@ class CachedRecipesRepository implements RecipesRepository {
   Future<RecipeOut> importRecipe(
     RecipeImportRequest request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.importRecipe(request, cancelToken: cancelToken);
+  }) => _inner.importRecipe(request, cancelToken: cancelToken);
 
   @override
   Future<RecipeScrapeResponse> scrapeRecipe(
     String url, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.scrapeRecipe(url, cancelToken: cancelToken);
+  }) => _inner.scrapeRecipe(url, cancelToken: cancelToken);
 
   @override
   Future<List<RecipeIngredientOut>> fetchIngredients(
     String recipeId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchIngredients(recipeId, cancelToken: cancelToken);
+  }) => _inner.fetchIngredients(recipeId, cancelToken: cancelToken);
 
   @override
   Future<RecipeIngredientOut> addIngredient(
     String recipeId,
     RecipeIngredientCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.addIngredient(recipeId, request, cancelToken: cancelToken);
+  }) => _inner.addIngredient(recipeId, request, cancelToken: cancelToken);
 
   @override
   Future<RecipeIngredientOut> updateIngredient(
@@ -345,31 +344,27 @@ class CachedRecipesRepository implements RecipesRepository {
   Future<void> deleteIngredient(
     String ingredientId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.deleteIngredient(ingredientId, cancelToken: cancelToken);
+  }) => _inner.deleteIngredient(ingredientId, cancelToken: cancelToken);
 
   @override
   Future<List<RecipeStepOut>> fetchSteps(
     String recipeId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchSteps(recipeId, cancelToken: cancelToken);
+  }) => _inner.fetchSteps(recipeId, cancelToken: cancelToken);
 
   @override
   Future<RecipeStepOut> createStep(
     String recipeId,
     RecipeStepCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createStep(recipeId, request, cancelToken: cancelToken);
+  }) => _inner.createStep(recipeId, request, cancelToken: cancelToken);
 
   @override
   Future<RecipeStepOut> updateStep(
     String stepId,
     RecipeStepUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateStep(stepId, request, cancelToken: cancelToken);
+  }) => _inner.updateStep(stepId, request, cancelToken: cancelToken);
 
   @override
   Future<void> deleteStep(String stepId, {CancelToken? cancelToken}) =>
@@ -380,39 +375,34 @@ class CachedRecipesRepository implements RecipesRepository {
     String recipeId,
     List<String> stepIds, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.reorderSteps(recipeId, stepIds, cancelToken: cancelToken);
+  }) => _inner.reorderSteps(recipeId, stepIds, cancelToken: cancelToken);
 
   @override
   Future<RecipeStepOut> uploadStepPhoto(
     String stepId,
     FormData formData, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.uploadStepPhoto(stepId, formData, cancelToken: cancelToken);
+  }) => _inner.uploadStepPhoto(stepId, formData, cancelToken: cancelToken);
 
   @override
   Future<List<RecipePhotoOut>> fetchPhotos(
     String recipeId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.fetchPhotos(recipeId, cancelToken: cancelToken);
+  }) => _inner.fetchPhotos(recipeId, cancelToken: cancelToken);
 
   @override
   Future<RecipePhotoOut> uploadPhoto(
     String recipeId,
     FormData formData, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.uploadPhoto(recipeId, formData, cancelToken: cancelToken);
+  }) => _inner.uploadPhoto(recipeId, formData, cancelToken: cancelToken);
 
   @override
   Future<RecipePhotoOut> updatePhoto(
     String photoId,
     RecipePhotoUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updatePhoto(photoId, request, cancelToken: cancelToken);
+  }) => _inner.updatePhoto(photoId, request, cancelToken: cancelToken);
 
   @override
   Future<void> deletePhoto(String photoId, {CancelToken? cancelToken}) =>
@@ -427,18 +417,14 @@ class CachedRecipesRepository implements RecipesRepository {
     String recipeId,
     List<String> photoIds, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.reorderPhotos(recipeId, photoIds, cancelToken: cancelToken);
+  }) => _inner.reorderPhotos(recipeId, photoIds, cancelToken: cancelToken);
 
   @override
   Future<List<TagOut>> fetchTags({CancelToken? cancelToken}) =>
       _inner.fetchTags(cancelToken: cancelToken);
 
   @override
-  Future<TagOut> createTag(
-    TagCreate request, {
-    CancelToken? cancelToken,
-  }) =>
+  Future<TagOut> createTag(TagCreate request, {CancelToken? cancelToken}) =>
       _inner.createTag(request, cancelToken: cancelToken);
 
   @override
@@ -446,8 +432,7 @@ class CachedRecipesRepository implements RecipesRepository {
     String id,
     TagUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateTag(id, request, cancelToken: cancelToken);
+  }) => _inner.updateTag(id, request, cancelToken: cancelToken);
 
   @override
   Future<void> deleteTag(String id, {CancelToken? cancelToken}) =>
@@ -458,16 +443,14 @@ class CachedRecipesRepository implements RecipesRepository {
     String recipeId,
     String tagId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.attachTag(recipeId, tagId, cancelToken: cancelToken);
+  }) => _inner.attachTag(recipeId, tagId, cancelToken: cancelToken);
 
   @override
   Future<void> detachTag(
     String recipeId,
     String tagId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.detachTag(recipeId, tagId, cancelToken: cancelToken);
+  }) => _inner.detachTag(recipeId, tagId, cancelToken: cancelToken);
 
   @override
   Future<List<FoodCategoryOut>> fetchCategories({CancelToken? cancelToken}) =>
@@ -477,16 +460,14 @@ class CachedRecipesRepository implements RecipesRepository {
   Future<FoodCategoryOut> createCategory(
     FoodCategoryCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createCategory(request, cancelToken: cancelToken);
+  }) => _inner.createCategory(request, cancelToken: cancelToken);
 
   @override
   Future<FoodCategoryOut> updateCategory(
     String id,
     FoodCategoryUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateCategory(id, request, cancelToken: cancelToken);
+  }) => _inner.updateCategory(id, request, cancelToken: cancelToken);
 
   @override
   Future<void> deleteCategory(String id, {CancelToken? cancelToken}) =>
@@ -496,32 +477,28 @@ class CachedRecipesRepository implements RecipesRepository {
   Future<RecipeOut> toggleFavorite(
     String recipeId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.toggleFavorite(recipeId, cancelToken: cancelToken);
+  }) => _inner.toggleFavorite(recipeId, cancelToken: cancelToken);
 
   @override
   Future<void> linkRelated(
     String recipeId,
     String otherRecipeId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.linkRelated(recipeId, otherRecipeId, cancelToken: cancelToken);
+  }) => _inner.linkRelated(recipeId, otherRecipeId, cancelToken: cancelToken);
 
   @override
   Future<void> unlinkRelated(
     String recipeId,
     String otherRecipeId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.unlinkRelated(recipeId, otherRecipeId, cancelToken: cancelToken);
+  }) => _inner.unlinkRelated(recipeId, otherRecipeId, cancelToken: cancelToken);
 
   @override
   Future<AddToListResponse> addToShoppingList(
     String id,
     AddToListRequest request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.addToShoppingList(id, request, cancelToken: cancelToken);
+  }) => _inner.addToShoppingList(id, request, cancelToken: cancelToken);
 
   @override
   String photoFileUrl(String photoId) => _inner.photoFileUrl(photoId);

@@ -60,61 +60,61 @@ class _GroupSwitcherSheetState extends ConsumerState<GroupSwitcherSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(height: HoomiSpacing.sm),
-          Container(
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.outlineVariant,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          Text(
-            l10n.groupSwitcherTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          if (_loading)
-            const Padding(
-              padding: EdgeInsets.all(HoomiSpacing.lg),
-              child: CircularProgressIndicator.adaptive(),
-            )
-          else if (_error != null)
-            Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Text(l10n.groupLoadError),
-            )
-          else if (_groups == null || _groups!.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(HoomiSpacing.md),
-              child: Text(l10n.groupNoOthers),
-            )
-          else
-            ..._groups!.map(
-              (group) => ListTile(
-                leading: Icon(
-                  Icons.check,
-                  color: group.id == activeGroupId
-                      ? Theme.of(context).colorScheme.primary
-                      : Colors.transparent,
-                ),
-                title: Text(group.name),
-                onTap: () {
-                  ref
-                      .read(activeGroupNotifierProvider.notifier)
-                      .setGroup(group);
-                  Navigator.of(context).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(l10n.groupSwitchedSuccess(group.name)),
-                    ),
-                  );
-                },
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.outlineVariant,
+                borderRadius: BorderRadius.circular(2),
               ),
             ),
-        ],
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              l10n.groupSwitcherTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            if (_loading)
+              const Padding(
+                padding: EdgeInsets.all(HoomiSpacing.lg),
+                child: CircularProgressIndicator.adaptive(),
+              )
+            else if (_error != null)
+              Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: Text(l10n.groupLoadError),
+              )
+            else if (_groups == null || _groups!.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.md),
+                child: Text(l10n.groupNoOthers),
+              )
+            else
+              ..._groups!.map(
+                (group) => ListTile(
+                  leading: Icon(
+                    Icons.check,
+                    color: group.id == activeGroupId
+                        ? Theme.of(context).colorScheme.primary
+                        : Colors.transparent,
+                  ),
+                  title: Text(group.name),
+                  onTap: () {
+                    ref
+                        .read(activeGroupNotifierProvider.notifier)
+                        .setGroup(group);
+                    Navigator.of(context).pop();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(l10n.groupSwitchedSuccess(group.name)),
+                      ),
+                    );
+                  },
+                ),
+              ),
+          ],
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 }

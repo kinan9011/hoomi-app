@@ -42,10 +42,8 @@ class _ShoppingAnalyticsScreenState
     _ => null,
   };
 
-  ({String period, int? months}) get _spendingArgs => (
-  period: _period,
-  months: _monthsForPeriod(_period),
-  );
+  ({String period, int? months}) get _spendingArgs =>
+      (period: _period, months: _monthsForPeriod(_period));
 
   Future<void> _reloadAll(int seasonalMonth) async {
     if (_refreshingAll) return;
@@ -87,22 +85,17 @@ class _ShoppingAnalyticsScreenState
     void reloadSpending() => ref.invalidate(spendingProvider(spendingArgs));
     void reloadFrequency() =>
         ref.invalidate(frequencyProvider(_frequencyLimit));
-    void reloadSeasonal() =>
-        ref.invalidate(seasonalProvider(seasonalMonth));
+    void reloadSeasonal() => ref.invalidate(seasonalProvider(seasonalMonth));
 
     return Scaffold(
       appBar: widget.showAppBar ? _buildAppBar(context) : null,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final pane = _AnalyticsPane.resolve(
-              context,
-              constraints.maxWidth,
-            );
+            final pane = _AnalyticsPane.resolve(context, constraints.maxWidth);
             final windowClass = _AnalyticsWindowClass.fromWidth(pane.width);
             final horizontalPadding = switch (windowClass) {
-              _AnalyticsWindowClass.compact =>
-                HoomiOneUi.minimumSideMargin,
+              _AnalyticsWindowClass.compact => HoomiOneUi.minimumSideMargin,
               _AnalyticsWindowClass.medium => HoomiSpacing.lg,
               _AnalyticsWindowClass.expanded => HoomiSpacing.xl2,
             };
@@ -116,7 +109,7 @@ class _ShoppingAnalyticsScreenState
                   child: CustomScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
+                        ScrollViewKeyboardDismissBehavior.onDrag,
                     slivers: [
                       SliverPadding(
                         padding: EdgeInsetsDirectional.fromSTEB(
@@ -136,7 +129,7 @@ class _ShoppingAnalyticsScreenState
                                 onPeriodChanged: _setPeriod,
                                 onRefresh: () => _reloadAll(seasonalMonth),
                                 isRefreshingAll:
-                                _refreshingAll ||
+                                    _refreshingAll ||
                                     spendingAsync.isLoading ||
                                     frequencyAsync.isLoading ||
                                     seasonalAsync.isLoading,
@@ -162,9 +155,7 @@ class _ShoppingAnalyticsScreenState
     );
   }
 
-  PreferredSizeWidget _buildAppBar(
-      BuildContext context
-      ) {
+  PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(leading: const BackButton());
   }
 }
@@ -181,9 +172,9 @@ class _AnalyticsPane {
       final bounds = feature.bounds;
       final splitsVertically =
           bounds.top <= 0 &&
-              bounds.bottom >= mediaQuery.size.height * 0.75 &&
-              bounds.left > 0 &&
-              bounds.right < mediaQuery.size.width;
+          bounds.bottom >= mediaQuery.size.height * 0.75 &&
+          bounds.left > 0 &&
+          bounds.right < mediaQuery.size.width;
       if (!splitsVertically) continue;
 
       final leadingPaneWidth = bounds.left
@@ -324,18 +315,15 @@ class _AnalyticsControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final selector = _PeriodSelector(
-      value: period,
-      onChanged: onPeriodChanged,
-    );
+    final selector = _PeriodSelector(value: period, onChanged: onPeriodChanged);
     final refreshButton = FilledButton.tonalIcon(
       onPressed: isRefreshing ? null : onRefresh,
       icon: isRefreshing
           ? const SizedBox(
-        width: 18,
-        height: 18,
-        child: CircularProgressIndicator(strokeWidth: 2),
-      )
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
           : const Icon(Icons.refresh),
       label: Text(AppLocalizations.of(context)!.shoppingAnalyticsRefresh),
     );
@@ -442,20 +430,14 @@ class _SpendingSection extends StatelessWidget {
         else if (isRefreshing)
           const _SectionRefreshProgress(),
         const SizedBox(height: HoomiSpacing.sm),
-        _SpendingLayout(
-          overview: overview,
-          windowClass: windowClass,
-        ),
+        _SpendingLayout(overview: overview, windowClass: windowClass),
       ],
     );
   }
 }
 
 class _SpendingLayout extends StatelessWidget {
-  const _SpendingLayout({
-    required this.overview,
-    required this.windowClass,
-  });
+  const _SpendingLayout({required this.overview, required this.windowClass});
 
   final SpendingOverview overview;
   final _AnalyticsWindowClass windowClass;
@@ -520,39 +502,37 @@ class _SpendingTrendCard extends StatelessWidget {
     final semanticsSummary = overview.totals
         .map(
           (point) => l10n.shoppingAnalyticsSemanticValue(
-        point.period,
-        formatters.amountFromMinorUnits(point.total),
-      ),
-    )
+            point.period,
+            formatters.amountFromMinorUnits(point.total),
+          ),
+        )
         .join(l10n.shoppingAnalyticsSemanticSeparator);
 
     return _AnalyticsCard(
       title: l10n.shoppingAnalyticsTotalsTitle,
       child: overview.totals.isEmpty
           ? _EmptyState(
-        icon: Icons.show_chart,
-        message: l10n.shoppingAnalyticsNoTotals,
-      )
+              icon: Icons.show_chart,
+              message: l10n.shoppingAnalyticsNoTotals,
+            )
           : SizedBox(
-        height: 260,
-        child: Semantics(
-          label: l10n.shoppingAnalyticsLineChartSemantics(
-            semanticsSummary,
-          ),
-          excludeSemantics: true,
-          child: LineChart(
-            _buildLineData(context, overview, formatters),
-          ),
-        ),
-      ),
+              height: 260,
+              child: Semantics(
+                label: l10n.shoppingAnalyticsLineChartSemantics(
+                  semanticsSummary,
+                ),
+                excludeSemantics: true,
+                child: LineChart(_buildLineData(context, overview, formatters)),
+              ),
+            ),
     );
   }
 
   LineChartData _buildLineData(
-      BuildContext context,
-      SpendingOverview overview,
-      _AnalyticsFormatters formatters,
-      ) {
+    BuildContext context,
+    SpendingOverview overview,
+    _AnalyticsFormatters formatters,
+  ) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final spots = <FlSpot>[
@@ -567,7 +547,7 @@ class _SpendingTrendCard extends StatelessWidget {
         : (overview.totals.length / 4).ceil();
     final minimumY = spots.fold<double>(
       0,
-          (minimum, spot) => spot.y < minimum ? spot.y : minimum,
+      (minimum, spot) => spot.y < minimum ? spot.y : minimum,
     );
 
     return LineChartData(
@@ -596,10 +576,10 @@ class _SpendingTrendCard extends StatelessWidget {
               final isWholeIndex = (value - index).abs() < 0.001;
               final isVisible =
                   index >= 0 &&
-                      index < overview.totals.length &&
-                      isWholeIndex &&
-                      (index % labelStep == 0 ||
-                          index == overview.totals.length - 1);
+                  index < overview.totals.length &&
+                  isWholeIndex &&
+                  (index % labelStep == 0 ||
+                      index == overview.totals.length - 1);
               if (!isVisible) return const SizedBox.shrink();
               return SideTitleWidget(
                 meta: meta,
@@ -626,26 +606,20 @@ class _SpendingTrendCard extends StatelessWidget {
               meta: meta,
               child: Text(
                 formatters.compactAmount(value),
-                style: textTheme.labelSmall?.copyWith(
-                  color: colors.inkMuted,
-                ),
+                style: textTheme.labelSmall?.copyWith(color: colors.inkMuted),
               ),
             ),
           ),
         ),
-        topTitles: const AxisTitles(
-          sideTitles: SideTitles(showTitles: false),
-        ),
+        topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
         rightTitles: const AxisTitles(
           sideTitles: SideTitles(showTitles: false),
         ),
       ),
       gridData: FlGridData(
         drawVerticalLine: false,
-        getDrawingHorizontalLine: (_) => FlLine(
-          color: colors.hairlineSoft,
-          strokeWidth: 1,
-        ),
+        getDrawingHorizontalLine: (_) =>
+            FlLine(color: colors.hairlineSoft, strokeWidth: 1),
       ),
       borderData: FlBorderData(show: false),
     );
@@ -668,42 +642,39 @@ class _StoreBreakdownCard extends StatelessWidget {
       title: l10n.shoppingAnalyticsStoreBreakdownTitle,
       child: stores.isEmpty
           ? _EmptyState(
-        icon: Icons.storefront_outlined,
-        message: l10n.shoppingAnalyticsNoStores,
-      )
+              icon: Icons.storefront_outlined,
+              message: l10n.shoppingAnalyticsNoStores,
+            )
           : Column(
-        children: [
-          if (hasChartValues) ...[
-            SizedBox(
-              height: 180,
-              child: Semantics(
-                label: l10n.shoppingAnalyticsDonutChartLabel,
-                excludeSemantics: true,
-                child: PieChart(_buildDonutData(stores, colors)),
-              ),
+              children: [
+                if (hasChartValues) ...[
+                  SizedBox(
+                    height: 180,
+                    child: Semantics(
+                      label: l10n.shoppingAnalyticsDonutChartLabel,
+                      excludeSemantics: true,
+                      child: PieChart(_buildDonutData(stores, colors)),
+                    ),
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                ],
+                for (var index = 0; index < stores.length; index++) ...[
+                  _StoreLegendRow(
+                    color: _segmentColor(index, colors),
+                    name: stores[index].storeName,
+                    amount: formatters.amountFromMinorUnits(
+                      stores[index].total,
+                    ),
+                  ),
+                  if (index != stores.length - 1)
+                    const SizedBox(height: HoomiSpacing.sm),
+                ],
+              ],
             ),
-            const SizedBox(height: HoomiSpacing.md),
-          ],
-          for (var index = 0; index < stores.length; index++) ...[
-            _StoreLegendRow(
-              color: _segmentColor(index, colors),
-              name: stores[index].storeName,
-              amount: formatters.amountFromMinorUnits(
-                stores[index].total,
-              ),
-            ),
-            if (index != stores.length - 1)
-              const SizedBox(height: HoomiSpacing.sm),
-          ],
-        ],
-      ),
     );
   }
 
-  PieChartData _buildDonutData(
-      List<StoreSpending> stores,
-      HoomiColors colors,
-      ) {
+  PieChartData _buildDonutData(List<StoreSpending> stores, HoomiColors colors) {
     return PieChartData(
       sections: List.generate(stores.length, (index) {
         final store = stores[index];
@@ -788,36 +759,33 @@ class _TopItemsCard extends StatelessWidget {
     final formatters = _AnalyticsFormatters.of(context);
     final maxValue = items.fold<double>(
       0,
-          (current, item) => item.total.toDouble() > current
-          ? item.total.toDouble()
-          : current,
+      (current, item) =>
+          item.total.toDouble() > current ? item.total.toDouble() : current,
     );
     return _AnalyticsCard(
       title: l10n.shoppingAnalyticsTopItemsTitle,
       child: items.isEmpty
           ? _EmptyState(
-        icon: Icons.shopping_basket_outlined,
-        message: l10n.shoppingAnalyticsNoTopItems,
-      )
+              icon: Icons.shopping_basket_outlined,
+              message: l10n.shoppingAnalyticsNoTopItems,
+            )
           : Column(
-        children: [
-          for (var index = 0; index < items.length; index++) ...[
-            _RankedAmountRow(
-              rank: formatters.integer(index + 1),
-              label: items[index].name,
-              amount: formatters.amountFromMinorUnits(
-                items[index].total,
-              ),
-              progress: maxValue <= 0
-                  ? 0
-                  : items[index].total.toDouble() / maxValue,
-              color: _segmentColor(index, colors),
+              children: [
+                for (var index = 0; index < items.length; index++) ...[
+                  _RankedAmountRow(
+                    rank: formatters.integer(index + 1),
+                    label: items[index].name,
+                    amount: formatters.amountFromMinorUnits(items[index].total),
+                    progress: maxValue <= 0
+                        ? 0
+                        : items[index].total.toDouble() / maxValue,
+                    color: _segmentColor(index, colors),
+                  ),
+                  if (index != items.length - 1)
+                    const SizedBox(height: HoomiSpacing.md),
+                ],
+              ],
             ),
-            if (index != items.length - 1)
-              const SizedBox(height: HoomiSpacing.md),
-          ],
-        ],
-      ),
     );
   }
 }
@@ -951,9 +919,9 @@ class _FrequencySection extends StatelessWidget {
         _AnalyticsCard(
           child: result.items.isEmpty
               ? _EmptyState(
-            icon: Icons.repeat,
-            message: l10n.shoppingAnalyticsNoFrequency,
-          )
+                  icon: Icons.repeat,
+                  message: l10n.shoppingAnalyticsNoFrequency,
+                )
               : windowClass == _AnalyticsWindowClass.expanded
               ? _FrequencyTable(result: result)
               : _FrequencyList(result: result),
@@ -1006,9 +974,7 @@ class _FrequencyList extends StatelessWidget {
                     ),
                     Text(
                       l10n.shoppingAnalyticsAverageDays(
-                        formatters.decimal(
-                          result.items[index].avgDaysBetween,
-                        ),
+                        formatters.decimal(result.items[index].avgDaysBetween),
                       ),
                       style: textTheme.bodySmall?.copyWith(
                         color: colors.inkMuted,
@@ -1107,9 +1073,9 @@ class _PredictionLabel extends StatelessWidget {
     final visibleLabel = dateOnly == null
         ? label
         : l10n.shoppingAnalyticsPredictionWithDate(
-      label,
-      formatters.date(dateOnly),
-    );
+            label,
+            formatters.date(dateOnly),
+          );
 
     return Semantics(
       label: visibleLabel,
@@ -1140,10 +1106,7 @@ class _PredictionLabel extends StatelessWidget {
 }
 
 class _SeasonalSection extends StatelessWidget {
-  const _SeasonalSection({
-    required this.asyncSeasonal,
-    required this.onRetry,
-  });
+  const _SeasonalSection({required this.asyncSeasonal, required this.onRetry});
 
   final AsyncValue<SeasonalResult> asyncSeasonal;
   final VoidCallback onRetry;
@@ -1181,29 +1144,29 @@ class _SeasonalSection extends StatelessWidget {
         _AnalyticsCard(
           child: result.suggestions.isEmpty
               ? _EmptyState(
-            icon: Icons.auto_awesome_outlined,
-            message: l10n.shoppingAnalyticsNoSeasonal,
-          )
+                  icon: Icons.auto_awesome_outlined,
+                  message: l10n.shoppingAnalyticsNoSeasonal,
+                )
               : LayoutBuilder(
-            builder: (context, constraints) {
-              final itemWidth = constraints.maxWidth >= 840
-                  ? (constraints.maxWidth - HoomiSpacing.md * 2) / 3
-                  : constraints.maxWidth >= 520
-                  ? (constraints.maxWidth - HoomiSpacing.md) / 2
-                  : constraints.maxWidth;
-              return Wrap(
-                spacing: HoomiSpacing.md,
-                runSpacing: HoomiSpacing.md,
-                children: [
-                  for (final item in result.suggestions)
-                    SizedBox(
-                      width: itemWidth,
-                      child: _SeasonalItemCard(item: item),
-                    ),
-                ],
-              );
-            },
-          ),
+                  builder: (context, constraints) {
+                    final itemWidth = constraints.maxWidth >= 840
+                        ? (constraints.maxWidth - HoomiSpacing.md * 2) / 3
+                        : constraints.maxWidth >= 520
+                        ? (constraints.maxWidth - HoomiSpacing.md) / 2
+                        : constraints.maxWidth;
+                    return Wrap(
+                      spacing: HoomiSpacing.md,
+                      runSpacing: HoomiSpacing.md,
+                      children: [
+                        for (final item in result.suggestions)
+                          SizedBox(
+                            width: itemWidth,
+                            child: _SeasonalItemCard(item: item),
+                          ),
+                      ],
+                    );
+                  },
+                ),
         ),
       ],
     );
@@ -1223,9 +1186,7 @@ class _SeasonalItemCard extends StatelessWidget {
     final formatters = _AnalyticsFormatters.of(context);
     final lastBought = item.lastBought == null
         ? l10n.shoppingAnalyticsLastBoughtUnknown
-        : l10n.shoppingAnalyticsLastBoughtOn(
-      formatters.date(item.lastBought!),
-    );
+        : l10n.shoppingAnalyticsLastBoughtOn(formatters.date(item.lastBought!));
     final yearsBought = l10n.shoppingAnalyticsYearsBought(item.yearsBought);
 
     return Container(
@@ -1260,14 +1221,9 @@ class _SeasonalItemCard extends StatelessWidget {
 }
 
 class _AnalyticsCard extends StatelessWidget {
-  const _AnalyticsCard({
-    this.title,
-    this.supportingText,
-    required this.child,
-  });
+  const _AnalyticsCard({this.title, required this.child});
 
   final String? title;
-  final String? supportingText;
   final Widget child;
 
   @override
@@ -1297,15 +1253,6 @@ class _AnalyticsCard extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              if (supportingText != null) ...[
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  supportingText!,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.inkMuted,
-                  ),
-                ),
-              ],
               const SizedBox(height: HoomiSpacing.md),
             ],
             child,
@@ -1359,9 +1306,7 @@ class _SectionLoading extends StatelessWidget {
                 Text(
                   l10n.shoppingAnalyticsLoading,
                   textAlign: TextAlign.center,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: colors.inkMuted,
-                  ),
+                  style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
                 ),
               ],
             ),
@@ -1525,18 +1470,18 @@ class _EmptyState extends StatelessWidget {
 
 class _AnalyticsFormatters {
   _AnalyticsFormatters._(String locale)
-      : _amount = NumberFormat.currency(
-    locale: locale,
-    symbol: '',
-    decimalDigits: 2,
-  ),
-        _compact = NumberFormat.compact(locale: locale),
-        _integer = NumberFormat.decimalPattern(locale),
-        _decimal = NumberFormat.decimalPatternDigits(
-          locale: locale,
-          decimalDigits: 1,
-        ),
-        _date = DateFormat.yMMMd(locale);
+    : _amount = NumberFormat.currency(
+        locale: locale,
+        symbol: '',
+        decimalDigits: 2,
+      ),
+      _compact = NumberFormat.compact(locale: locale),
+      _integer = NumberFormat.decimalPattern(locale),
+      _decimal = NumberFormat.decimalPatternDigits(
+        locale: locale,
+        decimalDigits: 1,
+      ),
+      _date = DateFormat.yMMMd(locale);
 
   factory _AnalyticsFormatters.of(BuildContext context) {
     return _AnalyticsFormatters._(

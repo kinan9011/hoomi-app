@@ -12,11 +12,13 @@ class HomePulseCard extends StatelessWidget {
     required this.stats,
     required this.maintenanceCount,
     required this.currency,
+    this.onTap,
   });
 
   final GroupStatistics? stats;
   final int maintenanceCount;
   final String currency;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -37,30 +39,34 @@ class HomePulseCard extends StatelessWidget {
         ? l10n.dashboardMaintenanceDue
         : l10n.dashboardInsuredValue;
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(HoomiSpacing.lg),
-      decoration: BoxDecoration(
-        color: colors.primary,
+    return Material(
+      color: colors.primary,
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      child: InkWell(
+        onTap: onTap,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            helper,
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: colors.onPrimary,
-            ),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(HoomiSpacing.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                helper,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: colors.onPrimary,
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              Text(
+                value,
+                style: theme.textTheme.displaySmall?.copyWith(
+                  color: colors.onPrimary,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: HoomiSpacing.md),
-          Text(
-            value,
-            style: theme.textTheme.displaySmall?.copyWith(
-              color: colors.onPrimary,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

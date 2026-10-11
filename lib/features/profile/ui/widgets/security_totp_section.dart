@@ -7,6 +7,8 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/security_controller.dart';
@@ -64,17 +66,11 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
     switch (state.totpStep) {
       case TotpStep.idle:
         return state.status.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.securityLoadError),
-              TextButton(
-                onPressed: () =>
-                    ref.read(securityControllerProvider.notifier).load(),
-                child: Text(l10n.securityLoadRetry),
-              ),
-            ],
+          loading: () => const LoadingView(),
+          error: (e, _) => ErrorView(
+            message: l10n.securityLoadError,
+            onRetry: () => ref.read(securityControllerProvider.notifier).load(),
+            retryLabel: l10n.securityLoadRetry,
           ),
           data: (status) => status.totpEnabled
               ? _buildEnabledCard(context, l10n, colors, status)
@@ -88,12 +84,16 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
         return _buildQrView(context, l10n, state);
 
       case TotpStep.verify:
-        return const Center(child: CircularProgressIndicator());
+        return const LoadingView();
 
       case TotpStep.enabled:
         return state.status.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Text(l10n.securityLoadError),
+          loading: () => const LoadingView(),
+          error: (e, _) => ErrorView(
+            message: l10n.securityLoadError,
+            onRetry: () => ref.read(securityControllerProvider.notifier).load(),
+            retryLabel: l10n.securityLoadRetry,
+          ),
           data: (status) => _buildEnabledCard(context, l10n, colors, status),
         );
     }
@@ -150,8 +150,8 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
               onPressed: _isWorking
                   ? null
                   : () => _run(
-                        ref.read(securityControllerProvider.notifier).setupTotp,
-                      ),
+                      ref.read(securityControllerProvider.notifier).setupTotp,
+                    ),
               style: FilledButton.styleFrom(backgroundColor: colors.accent),
               child: Text(
                 l10n.securityTotpSetup,
@@ -233,10 +233,10 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
               onPressed: _isWorking
                   ? null
                   : () => _run(
-                        ref
-                            .read(securityControllerProvider.notifier)
-                            .regenerateRecoveryCodes,
-                      ),
+                      ref
+                          .read(securityControllerProvider.notifier)
+                          .regenerateRecoveryCodes,
+                    ),
               child: Text(l10n.securityTotpRegenerate),
             ),
           ),
@@ -244,7 +244,9 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
           SizedBox(
             width: double.infinity,
             child: FilledButton(
-              onPressed: _isWorking ? null : () => _confirmDisableTotp(context, l10n),
+              onPressed: _isWorking
+                  ? null
+                  : () => _confirmDisableTotp(context, l10n),
               style: FilledButton.styleFrom(backgroundColor: colors.danger),
               child: Text(
                 l10n.securityRemoveAuthenticator,
@@ -266,7 +268,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final pendingSetup = state.pendingSetup;
     if (pendingSetup == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
     return HoomiOneUiInteractionBlock(
       child: Column(
@@ -284,9 +286,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
           const SizedBox(height: HoomiSpacing.md),
           SelectableText(
             pendingSetup.secret,
-            style: theme.textTheme.bodySmall?.copyWith(
-              fontFamily: 'monospace',
-            ),
+            style: theme.textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: HoomiSpacing.md),
@@ -326,9 +326,7 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
                   textStyle: theme.textTheme.titleLarge,
                   decoration: BoxDecoration(
                     border: Border.all(color: theme.colorScheme.outline),
-                    borderRadius: BorderRadius.circular(
-                      HoomiSpacing.radiusMd,
-                    ),
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
                   ),
                 ),
                 onCompleted: (code) {
@@ -369,7 +367,8 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
             left: HoomiOneUi.minimumSideMargin,
             right: HoomiOneUi.minimumSideMargin,
             top: HoomiOneUi.sectionSpacing,
-            bottom: HoomiOneUi.sectionSpacing +
+            bottom:
+                HoomiOneUi.sectionSpacing +
                 MediaQuery.viewInsetsOf(sheetContext).bottom,
           ),
           child: Column(

@@ -55,7 +55,11 @@ List<CalendarOccurrence> expandMaintenanceOccurrences({
   if (base == null) return const <CalendarOccurrence>[];
 
   final baseUtc = DateTime.utc(base.year, base.month, base.day);
-  final startUtc = DateTime.utc(rangeStart.year, rangeStart.month, rangeStart.day);
+  final startUtc = DateTime.utc(
+    rangeStart.year,
+    rangeStart.month,
+    rangeStart.day,
+  );
   final endUtc = DateTime.utc(rangeEnd.year, rangeEnd.month, rangeEnd.day);
 
   final interval = entry.recurringIntervalDays;
@@ -69,7 +73,7 @@ List<CalendarOccurrence> expandMaintenanceOccurrences({
   }
 
   final out = <CalendarOccurrence>[];
-  for (var k = 0;; k++) {
+  for (var k = 0; ; k++) {
     final occ = baseUtc.add(Duration(days: interval * k));
     if (occ.isAfter(endUtc)) break;
     if (!occ.isBefore(startUtc)) {

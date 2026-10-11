@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-
-
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
@@ -67,9 +65,8 @@ class PrintingFilamentCard extends ConsumerWidget {
                       Expanded(
                         child: Text(
                           filament.name,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                              ),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w600),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -88,7 +85,9 @@ class PrintingFilamentCard extends ConsumerWidget {
                         ),
                         decoration: BoxDecoration(
                           color: colors.accentSoft.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusXs,
+                          ),
                         ),
                         child: Text(
                           filament.material.toUpperCase(),
@@ -196,11 +195,12 @@ class FilamentColorSwatch extends StatelessWidget {
       return Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: infoColor,
+        decoration: BoxDecoration(shape: BoxShape.circle, color: infoColor),
+        child: Icon(
+          Icons.palette_outlined,
+          size: size * 0.5,
+          color: Colors.white,
         ),
-        child: Icon(Icons.palette_outlined, size: size * 0.5, color: Colors.white),
       );
     }
 
@@ -211,7 +211,9 @@ class FilamentColorSwatch extends StatelessWidget {
           : rawColor.trim();
       if (clean.length == 6 || clean.length == 8) {
         try {
-          parsedColors.add(Color(int.parse(clean.length == 6 ? 'FF$clean' : clean, radix: 16)));
+          parsedColors.add(
+            Color(int.parse(clean.length == 6 ? 'FF$clean' : clean, radix: 16)),
+          );
         } catch (_) {}
       }
     }
@@ -239,9 +241,7 @@ class FilamentColorSwatch extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(color: borderColor, width: 1.5),
-        gradient: SweepGradient(
-          colors: parsedColors,
-        ),
+        gradient: SweepGradient(colors: parsedColors),
       ),
     );
   }

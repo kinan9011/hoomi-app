@@ -11,9 +11,13 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/routing/generated/manifest.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
 import '../data/calendar_controller.dart';
 import '../models/calendar_event.dart';
 import 'widgets/calendar_event_card.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 class CalendarScreen extends ConsumerStatefulWidget {
   const CalendarScreen({super.key});
@@ -34,7 +38,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     _selectedDay = DateTime.now();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
-        ref.read(calendarControllerProvider.notifier).loadMonth(_focusedDay);
+        ref
+            .read(calendarControllerProvider.notifier)
+            .loadMonth(
+              _focusedDay,
+              usableModules: ref.read(usableModulesProvider),
+            );
       }
     });
   }
@@ -42,6 +51,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final calState = ref.watch(calendarControllerProvider);
+    final usableModules = ref.watch(usableModulesProvider);
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
 
@@ -59,11 +69,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           slivers: [
             SliverAppBar(
               pinned: true,
+              leading: shellLeading(context),
               backgroundColor: colors.surface,
               surfaceTintColor: Colors.transparent,
               elevation: 0,
               title: Text(
-                'Calendar',
+                AppLocalizations.of(context)!.calendarModule,
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w800,
@@ -79,19 +90,24 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   vertical: HoomiSpacing.sm,
                 ),
                 child: SegmentedButton<CalendarFilter>(
-                  segments: const [
-                    ButtonSegment(
+                  segments: [
+                    const ButtonSegment(
                       value: CalendarFilter.all,
                       label: Text('All'),
                     ),
-                    ButtonSegment(
+                    const ButtonSegment(
                       value: CalendarFilter.maintenance,
                       label: Text('Maintenance'),
                     ),
-                    ButtonSegment(
+                    const ButtonSegment(
                       value: CalendarFilter.subscriptions,
                       label: Text('Subscriptions'),
                     ),
+                    if (usableModules.contains(HoomiModule.wardrobe.id))
+                      const ButtonSegment(
+                        value: CalendarFilter.wardrobe,
+                        label: Text('Wardrobe'),
+                      ),
                   ],
                   selected: {calState.filter},
                   onSelectionChanged: (set) {
@@ -108,20 +124,20 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               ),
             ),
             if (isInitialLoad)
-              const SliverFillRemaining(
-                child: LoadingView(semanticsLabel: 'Loading events'),
+              SliverFillRemaining(
+                child: LoadingView(
+                  semanticsLabel: AppLocalizations.of(context)!.calendarLoading,
+                ),
               )
             else if (calState.status == CalendarLoadStatus.failure &&
                 calState.eventsByDay.isEmpty)
               SliverFillRemaining(
                 child: ErrorView(
-                  message: AppLocalizations.of(
-                    context,
-                  )!.couldNotLoadCalendarEvents,
-                  retryLabel: 'Try again',
+                  message: AppLocalizations.of(context)!.calendarLoadError,
+                  retryLabel: AppLocalizations.of(context)!.calendarRetry,
                   onRetry: () => ref
                       .read(calendarControllerProvider.notifier)
-                      .loadMonth(_focusedDay),
+                      .loadMonth(_focusedDay, usableModules: usableModules),
                 ),
               )
             else if (_isListMode) ...[
@@ -130,7 +146,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   child: LinearProgressIndicator(minHeight: 2),
                 ),
               SliverFillRemaining(
-                child: _buildMonthEventList(context, calState, colors, textTheme),
+                child: _buildMonthEventList(
+                  context,
+                  calState,
+                  colors,
+                  textTheme,
+                ),
               ),
             ] else ...[
               SliverToBoxAdapter(
@@ -202,13 +223,42 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       eventLoader: _eventLoader,
       calendarBuilders: CalendarBuilders<CalendarEvent>(
         markerBuilder: _markerBuilder,
+        // table_calendar's default header title is a GestureDetector sized
+        // to the text (~24dp tall) but still exposed as a tap/long-press
+        // semantics node — under the 48dp minimum touch target. Format
+        // cycling is disabled here (formatButtonVisible: false,
+        // onFormatChanged: null) so the header tap/long-press has no effect
+        // anyway; replace it with a plain, min-height label.
+        headerTitleBuilder: (context, day) => ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Align(
+            alignment: Alignment.center,
+            child: Text(
+              DateFormat.yMMMM(
+                Localizations.localeOf(context).toString(),
+              ).format(day),
+              style: textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
       ),
       headerStyle: HeaderStyle(
         formatButtonVisible: false,
         titleCentered: true,
         titleTextStyle: textTheme.titleMedium!,
-        leftChevronIcon: Icon(Icons.chevron_left, color: colors.onSurface),
-        rightChevronIcon: Icon(Icons.chevron_right, color: colors.onSurface),
+        // table_calendar's CustomIconButton is a bare InkWell with no
+        // semantic label of its own — wrap with the framework's own
+        // previous/next-month tooltip strings (already localized) so the
+        // chevrons pass labeledTapTargetGuideline.
+        leftChevronIcon: Tooltip(
+          message: MaterialLocalizations.of(context).previousMonthTooltip,
+          child: Icon(Icons.chevron_left, color: colors.onSurface),
+        ),
+        rightChevronIcon: Tooltip(
+          message: MaterialLocalizations.of(context).nextMonthTooltip,
+          child: Icon(Icons.chevron_right, color: colors.onSurface),
+        ),
         decoration: BoxDecoration(color: colors.surfaceVariant),
       ),
       calendarStyle: CalendarStyle(
@@ -239,7 +289,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     setState(() {
       _focusedDay = focusedDay;
     });
-    ref.read(calendarControllerProvider.notifier).loadMonth(focusedDay);
+    ref
+        .read(calendarControllerProvider.notifier)
+        .loadMonth(focusedDay, usableModules: ref.read(usableModulesProvider));
   }
 
   List<CalendarEvent> _eventLoader(DateTime day) {
@@ -254,10 +306,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     if (events.isEmpty) return null;
     final colors =
         Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
-        
+
     bool hasScheduled = false;
     bool hasCompleted = false;
     bool hasSubscription = false;
+    bool hasWardrobe = false;
 
     for (final e in events) {
       if (e is CalendarEventMaintenance) {
@@ -268,6 +321,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         }
       } else if (e is CalendarEventSubscription) {
         hasSubscription = true;
+      } else if (e is CalendarEventWardrobePlan) {
+        hasWardrobe = true;
       }
     }
 
@@ -275,15 +330,17 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     if (hasScheduled) dots.add(_dot(colors.accent));
     if (hasCompleted) dots.add(_dot(colors.success));
     if (hasSubscription) dots.add(_dot(colors.primary));
+    if (hasWardrobe) dots.add(_dot(colors.accentDeep));
 
     if (dots.isEmpty) return null;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: dots
-          .expand((w) => [w, const SizedBox(width: HoomiSpacing.xs)])
-          .toList()
-        ..removeLast(),
+      children:
+          dots
+              .expand((w) => [w, const SizedBox(width: HoomiSpacing.xs)])
+              .toList()
+            ..removeLast(),
     );
   }
 
@@ -305,11 +362,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
     // Whole month empty (loaded, no events anywhere).
     if (events.isEmpty && calState.eventsByDay.isEmpty) {
-      return const SliverFillRemaining(
+      final l10n = AppLocalizations.of(context)!;
+      return SliverFillRemaining(
         child: EmptyStateView(
           icon: Icons.calendar_today_outlined,
-          title: 'Nothing scheduled',
-          subtitle: 'No events are scheduled for this month',
+          title: l10n.calendarEmptyTitle,
+          subtitle: l10n.calendarEmptyBody,
         ),
       );
     }
@@ -317,20 +375,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     // Day empty, but month has events on other days — inline text.
     if (events.isEmpty) {
       return SliverFillRemaining(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.lg,
-          ),
-          child: Center(
-            child: Text(
-              'No events on ${DateFormat('MMMM d, y').format(_selectedDay)}',
-              style: textTheme.bodySmall?.copyWith(
-                color: colors.onSurfaceVariant,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ),
+        child: EmptyStateView(
+          icon: Icons.event_busy,
+          title: 'No events on ${DateFormat('MMMM d, y').format(_selectedDay)}',
         ),
       );
     }
@@ -350,9 +397,15 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               event: event,
               onTap: () {
                 if (event is CalendarEventMaintenance) {
-                  context.go('/items/${event.entry.itemId}');
+                  context.go(Routes.itemsDetail_(id: event.entry.itemId));
                 } else if (event is CalendarEventSubscription) {
-                  context.go('/subscriptions/${event.subscription.id}');
+                  context.go(
+                    Routes.subscriptionTrackerDetail_(
+                      id: event.subscription.id,
+                    ),
+                  );
+                } else if (event is CalendarEventWardrobePlan) {
+                  context.go(Routes.wardrobeToday_);
                 }
               },
             ),
@@ -369,10 +422,13 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     TextTheme textTheme,
   ) {
     // Filter to only the focused month, sorted by day ascending.
-    final allDays = calState.eventsByDay.keys
-        .where((d) => d.year == _focusedDay.year && d.month == _focusedDay.month)
-        .toList()
-      ..sort((a, b) => a.compareTo(b));
+    final allDays =
+        calState.eventsByDay.keys
+            .where(
+              (d) => d.year == _focusedDay.year && d.month == _focusedDay.month,
+            )
+            .toList()
+          ..sort((a, b) => a.compareTo(b));
 
     final items = <Widget>[];
     for (final day in allDays) {
@@ -409,9 +465,15 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               event: event,
               onTap: () {
                 if (event is CalendarEventMaintenance) {
-                  context.go('/items/${event.entry.itemId}');
+                  context.go(Routes.itemsDetail_(id: event.entry.itemId));
                 } else if (event is CalendarEventSubscription) {
-                  context.go('/subscriptions/${event.subscription.id}');
+                  context.go(
+                    Routes.subscriptionTrackerDetail_(
+                      id: event.subscription.id,
+                    ),
+                  );
+                } else if (event is CalendarEventWardrobePlan) {
+                  context.go(Routes.wardrobeToday_);
                 }
               },
             ),

@@ -10,6 +10,7 @@ import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/offline/last_known_cache.dart';
 import '../models/subscription_models.dart';
 import 'subscription_status_notifier.dart';
 
@@ -112,14 +113,23 @@ class PaymentRepository {
 
   Future<SubscriptionStatus> fetchSubscriptionStatus({
     CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        '/api/v1/subscription/status',
-        cancelToken: cancelToken,
-      ),
+  }) {
+    // Offline: last server-verified tier, so premium modules don't lock
+    // up without a connection. The server still enforces on every request.
+    return fetchWithLastKnown(
+      key: 'subscription_status',
+      fetch: () async {
+        final response = await _guard(
+          () => _dio.get<Map<String, dynamic>>(
+            '/api/v1/subscription/status',
+            cancelToken: cancelToken,
+          ),
+        );
+        return SubscriptionStatus.fromJson(response.data ?? const {});
+      },
+      toJson: (s) => s.toJson(),
+      fromJson: SubscriptionStatus.fromJson,
     );
-    return SubscriptionStatus.fromJson(response.data ?? const {});
   }
 
   Future<void> handlePurchaseUpdate(

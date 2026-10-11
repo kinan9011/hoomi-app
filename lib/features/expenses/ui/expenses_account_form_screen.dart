@@ -28,10 +28,7 @@ const _kBackendCategories = <String>[
   'certificate_of_deposit',
 ];
 
-const _kBackendAccountTypes = <String>[
-  'single_account',
-  'multi_sub_accounts',
-];
+const _kBackendAccountTypes = <String>['single_account', 'multi_sub_accounts'];
 
 const _kDefaultColor = '#9E9E9E';
 
@@ -192,19 +189,16 @@ class _ExpensesAccountFormScreenState
             color: commonPayload.color,
             status: commonPayload.status,
             parentAccountId: commonPayload.parentAccountId,
-            initialBalance:
-                _initialBalanceController.text.trim().isEmpty
-                    ? '0'
-                    : _initialBalanceController.text.trim(),
+            initialBalance: _initialBalanceController.text.trim().isEmpty
+                ? '0'
+                : _initialBalanceController.text.trim(),
           ),
         );
       }
 
       if (!mounted) return;
       setState(() => _submitting = false);
-      unawaited(
-        ref.read(accountListControllerProvider.notifier).load(),
-      );
+      unawaited(ref.read(accountListControllerProvider.notifier).load());
       context.pop(true);
     } catch (_) {
       if (!mounted) return;
@@ -336,10 +330,13 @@ class _ExpensesAccountFormScreenState
                     focus: false,
                     child: Consumer(
                       builder: (context, ref, _) {
-                        final currencies = ref.watch(currenciesControllerProvider);
+                        final currencies = ref.watch(
+                          currenciesControllerProvider,
+                        );
                         return DropdownButtonFormField<String>(
                           key: const Key('walletCurrencyDropdown'),
-                          initialValue: currencies.any((c) => c.code == _currency)
+                          initialValue:
+                              currencies.any((c) => c.code == _currency)
                               ? _currency
                               : null,
                           decoration: InputDecoration(

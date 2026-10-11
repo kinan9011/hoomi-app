@@ -218,14 +218,14 @@ class _WardrobeTripFormScreenState
     setState(() => _isSubmitting = false);
 
     if (tripId != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.wardrobeTripSaveSuccess)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.wardrobeTripSaveSuccess)));
       context.pop();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.wardrobeTripSaveError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.wardrobeTripSaveError)));
     }
   }
 }

@@ -36,6 +36,16 @@ class PendingSyncRegistry {
     if (changed) _controller.add(null);
   }
 
+  /// Replaces the whole set with [ids] — used to resync with the outbox
+  /// after rows are synced, failed or discarded.
+  void replaceAll(Set<String> ids) {
+    if (_ids.length == ids.length && _ids.containsAll(ids)) return;
+    _ids
+      ..clear()
+      ..addAll(ids);
+    _controller.add(null);
+  }
+
   Future<void> dispose() async {
     await _controller.close();
   }

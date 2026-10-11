@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../locations/data/taxonomy_controller.dart';
 import '../../../locations/models/location_models.dart';
@@ -118,9 +120,7 @@ class _PrintingLocationPickerSheetState
               state.locationTree.isNotEmpty)
             const SizedBox(height: HoomiSpacing.md),
           const Divider(height: 1),
-          Flexible(
-            child: _buildList(context, l10n, state, textTheme, colors),
-          ),
+          Flexible(child: _buildList(context, l10n, state, textTheme, colors)),
         ],
       ),
     );
@@ -136,20 +136,16 @@ class _PrintingLocationPickerSheetState
     if (state.locationsStatus == TaxonomyLoadStatus.loading) {
       return const Padding(
         padding: EdgeInsets.all(HoomiSpacing.lg),
-        child: Center(child: CircularProgressIndicator()),
+        child: LoadingView(),
       );
     }
     if (state.locationsStatus == TaxonomyLoadStatus.failure ||
         state.locationTree.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Center(
-          child: Text(
-            l10n.printingLocationPickerEmpty,
-            style: textTheme.bodyMedium?.copyWith(
-              color: colors.inkMuted,
-            ),
-          ),
+        child: EmptyStateView(
+          icon: Icons.location_off_outlined,
+          title: l10n.printingLocationPickerEmpty,
         ),
       );
     }
@@ -166,10 +162,9 @@ class _PrintingLocationPickerSheetState
           continue;
         }
 
-        final hasMatchingChildren =
-            _searchQuery.isEmpty
-                ? child.children.isNotEmpty
-                : child.children.any((c) => _matchesSearch(c, _searchQuery));
+        final hasMatchingChildren = _searchQuery.isEmpty
+            ? child.children.isNotEmpty
+            : child.children.any((c) => _matchesSearch(c, _searchQuery));
         final isExpanded =
             _expandedIds.contains(child.id) || _searchQuery.isNotEmpty;
 
@@ -221,11 +216,9 @@ class _PrintingLocationPickerSheetState
         if (renderList.isEmpty && _searchQuery.isNotEmpty)
           Padding(
             padding: const EdgeInsets.all(HoomiSpacing.lg),
-            child: Center(
-              child: Text(
-                l10n.noResults,
-                style: textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
-              ),
+            child: EmptyStateView(
+              icon: Icons.search_off,
+              title: l10n.noResults,
             ),
           ),
       ],
@@ -267,10 +260,9 @@ class _ClearTile extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        color:
-            selected
-                ? colors.primary.withValues(alpha: 0.1)
-                : Colors.transparent,
+        color: selected
+            ? colors.primary.withValues(alpha: 0.1)
+            : Colors.transparent,
         padding: const EdgeInsets.symmetric(
           horizontal: HoomiSpacing.md,
           vertical: HoomiSpacing.sm,
@@ -324,10 +316,9 @@ class _LocationNodeRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        color:
-            selected
-                ? colors.primary.withValues(alpha: 0.1)
-                : Colors.transparent,
+        color: selected
+            ? colors.primary.withValues(alpha: 0.1)
+            : Colors.transparent,
         padding: EdgeInsets.only(
           left: HoomiSpacing.md + (node.depth * 24.0),
           right: HoomiSpacing.md,

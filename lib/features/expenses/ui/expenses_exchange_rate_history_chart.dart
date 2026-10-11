@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
 
@@ -20,16 +21,9 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     if (history.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-        child: Center(
-          child: Text(
-            l10n.expensesExchangeRateHistoryEmpty,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ),
+      return EmptyStateView(
+        icon: Icons.show_chart,
+        title: l10n.expensesExchangeRateHistoryEmpty,
       );
     }
 
@@ -40,14 +34,9 @@ class ExpensesExchangeRateHistoryChart extends StatelessWidget {
       spots.add(FlSpot(ms.toDouble(), point.displayRate));
     }
     if (spots.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-        child: Center(
-          child: Text(
-            l10n.expensesExchangeRateHistoryEmpty,
-            style: theme.textTheme.bodyMedium,
-          ),
-        ),
+      return EmptyStateView(
+        icon: Icons.show_chart,
+        title: l10n.expensesExchangeRateHistoryEmpty,
       );
     }
     spots.sort((a, b) => a.x.compareTo(b.x));

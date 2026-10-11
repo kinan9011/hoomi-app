@@ -4,6 +4,9 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/transaction_pictures_controller.dart';
@@ -71,21 +74,13 @@ class TransactionPicturesGallery extends ConsumerWidget {
             child: LinearProgressIndicator(),
           ),
         if (state.status == TransactionPicturesStatus.loading)
-          const Center(
-            child: Padding(
-              padding: EdgeInsets.all(HoomiSpacing.lg),
-              child: CircularProgressIndicator(),
-            ),
-          )
+          const LoadingView()
         else if (state.status == TransactionPicturesStatus.error)
-          _EmptyOrError(
-            icon: Icons.error_outline,
-            message: l10n.expensesPicturesLoadError,
-          )
+          ErrorView(message: l10n.expensesPicturesLoadError)
         else if (state.pictures.isEmpty)
-          _EmptyOrError(
+          EmptyStateView(
             icon: Icons.image_outlined,
-            message: l10n.expensesPicturesEmpty,
+            title: l10n.expensesPicturesEmpty,
           )
         else
           ...state.pictures.map(
@@ -233,33 +228,6 @@ class _PictureCard extends StatelessWidget {
                   AppLocalizations.of(context)?.expensesPictureDeleteConfirm ??
                   'Delete',
               onPressed: onDelete,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _EmptyOrError extends StatelessWidget {
-  const _EmptyOrError({required this.icon, required this.message});
-
-  final IconData icon;
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-      child: Center(
-        child: Column(
-          children: [
-            Icon(icon, size: 40, color: colors.inkMuted),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              message,
-              style: HoomiOneUi.body(context)?.copyWith(color: colors.inkMuted),
             ),
           ],
         ),

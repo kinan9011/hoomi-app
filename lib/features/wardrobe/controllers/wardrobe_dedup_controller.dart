@@ -61,8 +61,7 @@ class WardrobeDedupState {
   }
 }
 
-final wardrobeDedupCompareControllerProvider = StateNotifierProvider
-    .autoDispose
+final wardrobeDedupCompareControllerProvider = StateNotifierProvider.autoDispose
     .family<WardrobeDedupController, WardrobeDedupState, String>((ref, itemId) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);

@@ -21,9 +21,9 @@ class CachedDashboardRepository implements DashboardRepository {
     required this.activeGroupId,
     DateTime Function()? clock,
     Duration refreshCooldown = const Duration(seconds: 5),
-  })  : _inner = inner,
-        _clock = clock ?? DateTime.now,
-        _refreshCooldown = refreshCooldown;
+  }) : _inner = inner,
+       _clock = clock ?? DateTime.now,
+       _refreshCooldown = refreshCooldown;
 
   static const _statsType = 'dashboard_stats';
   static const _recentType = 'dashboard_recent';
@@ -41,11 +41,12 @@ class CachedDashboardRepository implements DashboardRepository {
   int? _gid() => activeGroupId();
 
   Future<Map<String, dynamic>?> _read(int g, String type, String id) async {
-    final row = await (db.select(db.cachedEntities)
-          ..where((t) => t.groupId.equals(g))
-          ..where((t) => t.entityType.equals(type))
-          ..where((t) => t.entityId.equals(id)))
-        .getSingleOrNull();
+    final row =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(g))
+              ..where((t) => t.entityType.equals(type))
+              ..where((t) => t.entityId.equals(id)))
+            .getSingleOrNull();
     if (row == null) return null;
     try {
       final v = jsonDecode(row.payloadJson);
@@ -55,8 +56,15 @@ class CachedDashboardRepository implements DashboardRepository {
     }
   }
 
-  Future<void> _write(int g, String type, String id, Map<String, dynamic> payload) async {
-    await db.into(db.cachedEntities).insertOnConflictUpdate(
+  Future<void> _write(
+    int g,
+    String type,
+    String id,
+    Map<String, dynamic> payload,
+  ) async {
+    await db
+        .into(db.cachedEntities)
+        .insertOnConflictUpdate(
           CachedEntitiesCompanion.insert(
             id: '$g:$type:$id',
             groupId: g,
@@ -86,12 +94,9 @@ class CachedDashboardRepository implements DashboardRepository {
           await _write(g, _recentType, 'recent', fresh.toJson());
         } else if (key.startsWith('$_alertsType:item:$g:')) {
           final fresh = await _inner.fetchMaintenanceAlerts();
-          await _write(
-            g,
-            _alertsType,
-            'alerts',
-            {'items': fresh.map((a) => a.toJson()).toList(growable: false)},
-          );
+          await _write(g, _alertsType, 'alerts', {
+            'items': fresh.map((a) => a.toJson()).toList(growable: false),
+          });
         }
       } catch (e) {
         printLog('[CachedDashboardRepository] refresh $key failed: $e');
@@ -102,11 +107,12 @@ class CachedDashboardRepository implements DashboardRepository {
   Future<DateTime?> lastFetchedAtFor(String type, String entityId) async {
     final g = _gid();
     if (g == null) return null;
-    final row = await (db.select(db.cachedEntities)
-          ..where((t) => t.groupId.equals(g))
-          ..where((t) => t.entityType.equals(type))
-          ..where((t) => t.entityId.equals(entityId)))
-        .getSingleOrNull();
+    final row =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(g))
+              ..where((t) => t.entityType.equals(type))
+              ..where((t) => t.entityId.equals(entityId)))
+            .getSingleOrNull();
     if (row == null) return null;
     return DateTime.fromMillisecondsSinceEpoch(row.updatedAt, isUtc: true);
   }
@@ -116,7 +122,9 @@ class CachedDashboardRepository implements DashboardRepository {
     if (g == null) return;
     await (db.delete(db.cachedEntities)
           ..where((t) => t.groupId.equals(g))
-          ..where((t) => t.entityType.isIn([_statsType, _recentType, _alertsType])))
+          ..where(
+            (t) => t.entityType.isIn([_statsType, _recentType, _alertsType]),
+          ))
         .go();
     _trackedKeys.clear();
   }
@@ -156,7 +164,10 @@ class CachedDashboardRepository implements DashboardRepository {
   }) async {
     final g = _gid();
     if (g == null) {
-      return _inner.fetchRecentItems(pageSize: pageSize, cancelToken: cancelToken);
+      return _inner.fetchRecentItems(
+        pageSize: pageSize,
+        cancelToken: cancelToken,
+      );
     }
     const id = 'recent';
     _trackedKeys.add('$_recentType:item:$g:$id');
@@ -192,7 +203,10 @@ class CachedDashboardRepository implements DashboardRepository {
   }) async {
     final g = _gid();
     if (g == null) {
-      return _inner.fetchMaintenanceAlerts(limit: limit, cancelToken: cancelToken);
+      return _inner.fetchMaintenanceAlerts(
+        limit: limit,
+        cancelToken: cancelToken,
+      );
     }
     const id = 'alerts';
     _trackedKeys.add('$_alertsType:item:$g:$id');
@@ -215,24 +229,18 @@ class CachedDashboardRepository implements DashboardRepository {
       limit: limit,
       cancelToken: cancelToken,
     );
-    await _write(
-      g,
-      _alertsType,
-      id,
-      {'items': fresh.map((a) => a.toJson()).toList(growable: false)},
-    );
+    await _write(g, _alertsType, id, {
+      'items': fresh.map((a) => a.toJson()).toList(growable: false),
+    });
     return fresh;
   }
 
   Future<void> _maybeRefreshAlerts(int g) async {
     try {
       final fresh = await _inner.fetchMaintenanceAlerts();
-      await _write(
-        g,
-        _alertsType,
-        'alerts',
-        {'items': fresh.map((a) => a.toJson()).toList(growable: false)},
-      );
+      await _write(g, _alertsType, 'alerts', {
+        'items': fresh.map((a) => a.toJson()).toList(growable: false),
+      });
     } catch (e) {
       printLog('[CachedDashboardRepository] refresh alerts failed: $e');
     }

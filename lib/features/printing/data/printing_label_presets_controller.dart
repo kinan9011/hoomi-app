@@ -4,7 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
 
-enum PrintingLabelPresetsStatus { initial, loading, refreshing, loaded, empty, failure }
+enum PrintingLabelPresetsStatus {
+  initial,
+  loading,
+  refreshing,
+  loaded,
+  empty,
+  failure,
+}
 
 class PrintingLabelPresetsState {
   const PrintingLabelPresetsState({
@@ -14,9 +21,9 @@ class PrintingLabelPresetsState {
   });
 
   const PrintingLabelPresetsState.initial()
-      : status = PrintingLabelPresetsStatus.initial,
-        presets = const <LabelPreset>[],
-        error = null;
+    : status = PrintingLabelPresetsStatus.initial,
+      presets = const <LabelPreset>[],
+      error = null;
 
   final PrintingLabelPresetsStatus status;
   final List<LabelPreset> presets;
@@ -39,7 +46,7 @@ class PrintingLabelPresetsState {
 class PrintingLabelPresetsController
     extends StateNotifier<PrintingLabelPresetsState> {
   PrintingLabelPresetsController(this._repository)
-      : super(const PrintingLabelPresetsState.initial()) {
+    : super(const PrintingLabelPresetsState.initial()) {
     refresh();
   }
 
@@ -89,9 +96,7 @@ class PrintingLabelPresetsController
 
   Future<void> applyUpdated(LabelPreset preset) async {
     state = state.copyWith(
-      presets: [
-        for (final p in state.presets) p.id == preset.id ? preset : p,
-      ],
+      presets: [for (final p in state.presets) p.id == preset.id ? preset : p],
     );
   }
 
@@ -115,10 +120,11 @@ class PrintingLabelPresetsController
   }
 }
 
-final printingLabelPresetsControllerProvider = StateNotifierProvider<
-    PrintingLabelPresetsController, PrintingLabelPresetsState>(
-  (ref) {
-    final repo = ref.watch(printingRepositoryProvider);
-    return PrintingLabelPresetsController(repo);
-  },
-);
+final printingLabelPresetsControllerProvider =
+    StateNotifierProvider<
+      PrintingLabelPresetsController,
+      PrintingLabelPresetsState
+    >((ref) {
+      final repo = ref.watch(printingRepositoryProvider);
+      return PrintingLabelPresetsController(repo);
+    });

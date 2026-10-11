@@ -79,7 +79,7 @@ void main() {
           'tags',
           'scanner',
         });
-        expect(result, Routes.dashboard_);
+        expect(result, '${Routes.dashboard_}?moduleOff=utilities');
       },
     );
 
@@ -101,7 +101,7 @@ void main() {
           '/subscription-tracker',
           const <String>{'inventory', 'locations', 'tags', 'scanner'},
         );
-        expect(result, Routes.dashboard_);
+        expect(result, '${Routes.dashboard_}?moduleOff=subscriptionTracker');
       },
     );
 
@@ -129,7 +129,7 @@ void main() {
         '/3d-printing',
         const <String>{'inventory', 'locations', 'tags', 'scanner'},
       );
-      expect(disabledResult, Routes.dashboard_);
+      expect(disabledResult, startsWith(Routes.dashboard_));
 
       final enabledResult = moduleRedirectForPath('/3d-printing', <String>{
         'inventory',
@@ -157,7 +157,7 @@ void main() {
           '/pantry/food',
           const <String>{'inventory', 'locations', 'tags', 'scanner'},
         );
-        expect(disabledResult, Routes.dashboard_);
+        expect(disabledResult, startsWith(Routes.dashboard_));
       },
     );
 
@@ -174,7 +174,7 @@ void main() {
         'shopping',
         'supplies',
       });
-      expect(r, Routes.dashboard_);
+      expect(r, startsWith(Routes.dashboard_));
     });
 
     test('/pantry/food passes when food module is enabled', () {
@@ -196,7 +196,7 @@ void main() {
         'scanner',
         'food',
       });
-      expect(blocked, Routes.dashboard_);
+      expect(blocked, startsWith(Routes.dashboard_));
 
       final ok = moduleRedirectForPath('/pantry/supplies', <String>{
         'inventory',
@@ -215,7 +215,7 @@ void main() {
         'tags',
         'scanner',
       });
-      expect(r, Routes.dashboard_);
+      expect(r, startsWith(Routes.dashboard_));
     });
 
     test(
@@ -227,7 +227,7 @@ void main() {
           'tags',
           'scanner',
         });
-        expect(result, Routes.dashboard_);
+        expect(result, startsWith(Routes.dashboard_));
       },
     );
 
@@ -261,7 +261,7 @@ void main() {
       ]) {
         expect(
           moduleRedirectForPath(path, disabled),
-          Routes.dashboard_,
+          startsWith(Routes.dashboard_),
           reason: '$path should be blocked when wardrobe is disabled',
         );
         expect(

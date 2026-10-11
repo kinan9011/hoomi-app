@@ -177,13 +177,13 @@ class AdditiveMerge extends ConflictResolution {
   ResolutionWinner get winner => ResolutionWinner.both;
   @override
   String get resolvedSnapshotJson => jsonEncode({
-        'mergedValue': mergedValue,
-        'localValue': localValue,
-        'serverValue': serverValue,
-        'localDelta': localDelta,
-        'baselineValue': baselineValue,
-        if (idempotencyKey != null) 'idempotencyKey': idempotencyKey,
-      });
+    'mergedValue': mergedValue,
+    'localValue': localValue,
+    'serverValue': serverValue,
+    'localDelta': localDelta,
+    'baselineValue': baselineValue,
+    if (idempotencyKey != null) 'idempotencyKey': idempotencyKey,
+  });
 }
 
 class RetryNextCycle extends ConflictResolution {

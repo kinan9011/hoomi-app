@@ -5,6 +5,7 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/activity_tab_controller.dart';
 import 'widgets/activity_event_tile.dart';
@@ -78,11 +79,7 @@ class _ItemActivityScreenState extends ConsumerState<ItemActivityScreen> {
     AppLocalizations l10n,
   ) {
     if (state.status == ActivityTabStatus.loading && state.entries.isEmpty) {
-      return [
-        const SliverFillRemaining(
-          child: Center(child: CircularProgressIndicator()),
-        ),
-      ];
+      return [const SliverFillRemaining(child: LoadingView())];
     }
 
     if (state.status == ActivityTabStatus.failure && state.entries.isEmpty) {

@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
@@ -73,37 +72,40 @@ void main() {
 
   group('fetchFoodItem', () {
     test('cache miss falls through to network and writes cache', () async {
-      when(() => inner.fetchFoodItem(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleItem());
+      when(
+        () =>
+            inner.fetchFoodItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleItem());
 
       final result = await cache.fetchFoodItem('food-1');
       expect(result.id, 'food-1');
-      verify(() => inner.fetchFoodItem(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () =>
+            inner.fetchFoodItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).called(1);
 
       final rows = await db.select(db.cachedEntities).get();
       expect(rows.where((r) => r.entityType == 'food_item'), hasLength(1));
     });
 
     test('cache hit returns cached value without network round-trip', () async {
-      await db.into(db.cachedEntities).insert(
+      await db
+          .into(db.cachedEntities)
+          .insert(
             CachedEntitiesCompanion.insert(
               id: '1:food_item:food-1',
               groupId: 1,
               entityType: 'food_item',
               entityId: 'food-1',
-              payloadJson: '{"id":"food-1","name":"Cached","description":"","quantity":1,"unit":"pieces","lowStockThreshold":0,"barcode":"","notes":"","icon":"","imageURL":"","createdAt":"2026-05-01T08:30:00.000Z","updatedAt":"2026-05-02T09:45:00.000Z"}',
+              payloadJson:
+                  '{"id":"food-1","name":"Cached","description":"","quantity":1,"unit":"pieces","lowStockThreshold":0,"barcode":"","notes":"","icon":"","imageURL":"","createdAt":"2026-05-01T08:30:00.000Z","updatedAt":"2026-05-02T09:45:00.000Z"}',
               updatedAt: 1700000000000,
             ),
           );
-      when(() => inner.fetchFoodItem(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleItem());
+      when(
+        () =>
+            inner.fetchFoodItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleItem());
 
       final result = await cache.fetchFoodItem('food-1');
       expect(result.name, 'Cached');
@@ -114,13 +116,12 @@ void main() {
 
   group('fetchFoodItems', () {
     test('cache miss falls through to network and writes list cache', () async {
-      when(() => inner.fetchFoodItems(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => FoodItemPaginatedResult(
-            items: [sampleItem()],
-            total: 1,
-          ));
+      when(
+        () =>
+            inner.fetchFoodItems(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer(
+        (_) async => FoodItemPaginatedResult(items: [sampleItem()], total: 1),
+      );
 
       final result = await cache.fetchFoodItems(const FoodItemQuery());
       expect(result.items, hasLength(1));
@@ -131,23 +132,23 @@ void main() {
 
   group('fetchCategories', () {
     test('cache miss falls through to network and writes cache', () async {
-      when(() => inner.fetchCategories(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const <FoodCategoryOut>[]);
+      when(
+        () => inner.fetchCategories(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const <FoodCategoryOut>[]);
 
       final result = await cache.fetchCategories();
       expect(result, isEmpty);
       final rows = await db.select(db.cachedEntities).get();
-      expect(rows.where((r) => r.entityType == 'food_categories'),
-          isNotEmpty);
+      expect(rows.where((r) => r.entityType == 'food_categories'), isNotEmpty);
     });
   });
 
   group('mutations bypass cache', () {
     test('createFoodItem delegates to inner', () async {
-      when(() => inner.createFoodItem(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleItem(id: 'new'));
+      when(
+        () =>
+            inner.createFoodItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleItem(id: 'new'));
 
       final result = await cache.createFoodItem(
         const FoodItemCreate(

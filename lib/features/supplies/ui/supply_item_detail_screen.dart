@@ -14,6 +14,9 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/meta_chip.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
+import '../../shopping/ui/widgets/add_to_shopping_list_sheet.dart';
 import '../data/supplies_detail_controller.dart';
 import '../models/supplies_models.dart';
 import 'widgets/supplies_formatters.dart';
@@ -120,6 +123,9 @@ class SupplyItemDetailScreen extends ConsumerWidget {
     }
 
     final item = state.detail!;
+    final canAddToShoppingList = ref
+        .watch(usableModulesProvider)
+        .contains(HoomiModule.shopping.id);
 
     return Scaffold(
       appBar: showAppBar ? _buildAppBar(context, l10n, item, ref) : null,
@@ -131,6 +137,7 @@ class SupplyItemDetailScreen extends ConsumerWidget {
           child: _Body(
             item: item,
             state: state,
+            canAddToShoppingList: canAddToShoppingList,
             onShowRestockSheet: (initialQuantity) => _showRestockSheet(
               context,
               item,
@@ -141,6 +148,8 @@ class SupplyItemDetailScreen extends ConsumerWidget {
             onShowDeleteBatchSheet: (batchId) =>
                 _showDeleteBatchSheet(context, batchId),
             onShowRestockFromEmpty: () => _showRestockSheet(context, item),
+            onAddToShoppingList: () =>
+                _showAddToShoppingListSheet(context, item),
           ),
         ),
       ),
@@ -188,6 +197,29 @@ class SupplyItemDetailScreen extends ConsumerWidget {
   }
 
   // ─── Sheet helpers ────────────────────────────────────────────────────────────
+
+  Future<void> _showAddToShoppingListSheet(
+    BuildContext context,
+    SupplyItemOut item,
+  ) {
+    return showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: 600),
+      useRootNavigator: true,
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiOneUi.focusBlockRadius),
+        ),
+      ),
+      builder: (_) => AddToShoppingListSheet(
+        name: item.name,
+        unit: item.unit.toJson(),
+        suppliesItemId: item.id,
+      ),
+    );
+  }
 
   void _showDeleteItemSheet(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
@@ -331,18 +363,22 @@ class _Body extends StatelessWidget {
   const _Body({
     required this.item,
     required this.state,
+    required this.canAddToShoppingList,
     required this.onShowRestockSheet,
     required this.onShowEditBatchSheet,
     required this.onShowDeleteBatchSheet,
     required this.onShowRestockFromEmpty,
+    required this.onAddToShoppingList,
   });
 
   final SupplyItemOut item;
   final SuppliesDetailState state;
+  final bool canAddToShoppingList;
   final void Function(num initialQty) onShowRestockSheet;
   final void Function(SupplyItemBatchOut batch) onShowEditBatchSheet;
   final void Function(String batchId) onShowDeleteBatchSheet;
   final VoidCallback onShowRestockFromEmpty;
+  final VoidCallback onAddToShoppingList;
 
   @override
   Widget build(BuildContext context) {
@@ -370,7 +406,11 @@ class _Body extends StatelessWidget {
           ),
           sliver: SliverList.list(
             children: [
-              _OverviewLayout(item: item),
+              _OverviewLayout(
+                item: item,
+                canAddToShoppingList: canAddToShoppingList,
+                onAddToShoppingList: onAddToShoppingList,
+              ),
               const SizedBox(height: HoomiOneUi.largeSectionSpacing),
               _BatchesSectionHeader(
                 count: item.batches.length,
@@ -406,9 +446,15 @@ class _Body extends StatelessWidget {
 }
 
 class _OverviewLayout extends StatelessWidget {
-  const _OverviewLayout({required this.item});
+  const _OverviewLayout({
+    required this.item,
+    required this.canAddToShoppingList,
+    required this.onAddToShoppingList,
+  });
 
   final SupplyItemOut item;
+  final bool canAddToShoppingList;
+  final VoidCallback onAddToShoppingList;
 
   @override
   Widget build(BuildContext context) {
@@ -416,7 +462,11 @@ class _OverviewLayout extends StatelessWidget {
       builder: (context, constraints) {
         final useColumns = constraints.maxWidth >= 760;
         final overview = _HeroCard(item: item);
-        final stock = _StockStatusCard(item: item);
+        final stock = _StockStatusCard(
+          item: item,
+          canAddToShoppingList: canAddToShoppingList,
+          onAddToShoppingList: onAddToShoppingList,
+        );
 
         if (!useColumns) {
           return Column(
@@ -579,9 +629,15 @@ class _ItemIconBubble extends StatelessWidget {
 // ─── Stock status card ───────────────────────────────────────────────────────
 
 class _StockStatusCard extends StatelessWidget {
-  const _StockStatusCard({required this.item});
+  const _StockStatusCard({
+    required this.item,
+    required this.canAddToShoppingList,
+    required this.onAddToShoppingList,
+  });
 
   final SupplyItemOut item;
+  final bool canAddToShoppingList;
+  final VoidCallback onAddToShoppingList;
 
   @override
   Widget build(BuildContext context) {
@@ -694,6 +750,14 @@ class _StockStatusCard extends StatelessWidget {
               style: HoomiOneUi.body(
                 context,
               )?.copyWith(color: colors.ink, fontWeight: FontWeight.w700),
+            ),
+          ],
+          if (canAddToShoppingList && isLowStock) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            OutlinedButton.icon(
+              onPressed: onAddToShoppingList,
+              icon: const Icon(Icons.add_shopping_cart_outlined),
+              label: Text(l10n.pantryAddToShoppingListAction),
             ),
           ],
         ],

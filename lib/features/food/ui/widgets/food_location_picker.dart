@@ -21,7 +21,9 @@ class FoodLocationPicker extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final selected = selectedLocationId == null
         ? null
-        : locations.where((location) => location.id == selectedLocationId).firstOrNull;
+        : locations
+              .where((location) => location.id == selectedLocationId)
+              .firstOrNull;
     final name = selected?.name ?? l10n.foodLocationNone;
 
     return Semantics(
@@ -129,14 +131,14 @@ class _LocationSheetState extends State<_LocationSheet> {
     final filtered = normalizedQuery.isEmpty
         ? widget.locations
         : widget.locations
-        .where(
-          (location) =>
-      location.name.toLowerCase().contains(normalizedQuery) ||
-          (location.description ?? '').toLowerCase().contains(
-            normalizedQuery,
-          ),
-    )
-        .toList(growable: false);
+              .where(
+                (location) =>
+                    location.name.toLowerCase().contains(normalizedQuery) ||
+                    (location.description ?? '').toLowerCase().contains(
+                      normalizedQuery,
+                    ),
+              )
+              .toList(growable: false);
 
     return SafeArea(
       top: false,
@@ -194,13 +196,13 @@ class _LocationSheetState extends State<_LocationSheet> {
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
-                  tooltip: l10n.foodSearchClearTooltip,
-                  onPressed: () {
-                    _searchController.clear();
-                    setState(() => _query = '');
-                  },
-                  icon: const Icon(Icons.close),
-                ),
+                        tooltip: l10n.foodSearchClearTooltip,
+                        onPressed: () {
+                          _searchController.clear();
+                          setState(() => _query = '');
+                        },
+                        icon: const Icon(Icons.close),
+                      ),
               ),
               onChanged: (value) => setState(() => _query = value),
             ),
@@ -208,7 +210,7 @@ class _LocationSheetState extends State<_LocationSheet> {
             Expanded(
               child: ListView(
                 keyboardDismissBehavior:
-                ScrollViewKeyboardDismissBehavior.onDrag,
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 children: [
                   _LocationOption(
                     name: l10n.foodLocationNone,
@@ -234,7 +236,7 @@ class _LocationSheetState extends State<_LocationSheet> {
                         description: filtered[index].description,
                         icon: Icons.place_outlined,
                         selected:
-                        widget.selectedLocationId == filtered[index].id,
+                            widget.selectedLocationId == filtered[index].id,
                         onTap: () => _select(filtered[index].id),
                       ),
                     ],
@@ -270,7 +272,8 @@ class _LocationOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final hasDescription = description != null && description!.trim().isNotEmpty;
+    final hasDescription =
+        description != null && description!.trim().isNotEmpty;
     return ListTile(
       leading: CircleAvatar(
         backgroundColor: selected
@@ -283,20 +286,16 @@ class _LocationOption extends StatelessWidget {
       ),
       title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: hasDescription
-          ? Text(
-        description!,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-      )
+          ? Text(description!, maxLines: 2, overflow: TextOverflow.ellipsis)
           : null,
       trailing: AnimatedSwitcher(
         duration: const Duration(milliseconds: 160),
         child: selected
             ? Icon(
-          Icons.check_circle,
-          key: const ValueKey(true),
-          color: colorScheme.primary,
-        )
+                Icons.check_circle,
+                key: const ValueKey(true),
+                color: colorScheme.primary,
+              )
             : const SizedBox.shrink(key: ValueKey(false)),
       ),
       selected: selected,

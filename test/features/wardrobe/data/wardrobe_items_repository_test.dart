@@ -781,6 +781,86 @@ void main() {
     });
   });
 
+  group('Bulk operations (Wave 5)', () {
+    test('bulk posts op/item_ids/args and decodes applied/skipped', () async {
+      adapter.responseData = {
+        'applied': ['item-1'],
+        'skipped': [
+          {'item_id': 'item-2', 'reason': 'not found or deleted'},
+        ],
+        'errors': <Map<String, dynamic>>[],
+      };
+
+      final result = await repository.bulk(
+        const WardrobeBulkRequest(
+          op: 'move',
+          itemIds: ['item-1', 'item-2'],
+          args: {
+            'move': {'pseudo_location': 'laundry_basket'},
+          },
+        ),
+      );
+
+      expect(adapter.lastRequest?.method, 'POST');
+      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/bulk');
+      final body = adapter.lastRequest?.body as Map<String, dynamic>;
+      expect(body['op'], 'move');
+      expect(body['item_ids'], ['item-1', 'item-2']);
+      expect(result.applied, ['item-1']);
+      expect(result.skipped.single.itemId, 'item-2');
+    });
+
+    test('undoBulk posts to /bulk/{undoID}/undo', () async {
+      adapter.responseData = {
+        'applied': ['item-1'],
+        'skipped': <Map<String, dynamic>>[],
+        'errors': <Map<String, dynamic>>[],
+      };
+
+      await repository.undoBulk('undo-1');
+
+      expect(adapter.lastRequest?.method, 'POST');
+      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/bulk/undo-1/undo');
+    });
+  });
+
+  group('Style profile (Wave 5)', () {
+    test('fetchStyleProfile hits GET /style-profile', () async {
+      adapter.responseData = {
+        'profile': <String, dynamic>{},
+        'schema_version': '1.0.0',
+        'empty': true,
+      };
+
+      final response = await repository.fetchStyleProfile();
+
+      expect(adapter.lastRequest?.method, 'GET');
+      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/style-profile');
+      expect(response.empty, isTrue);
+    });
+
+    test('recomputeStyleProfile POSTs /style-profile/recompute', () async {
+      adapter.responseData = {
+        'profile': {
+          'counts': {
+            'by_category': {'outerwear': 5},
+          },
+        },
+        'schema_version': '1.0.0',
+        'empty': false,
+      };
+
+      final response = await repository.recomputeStyleProfile();
+
+      expect(adapter.lastRequest?.method, 'POST');
+      expect(
+        adapter.lastRequest?.path,
+        '/api/v1/wardrobe/style-profile/recompute',
+      );
+      expect(response.empty, isFalse);
+    });
+  });
+
   test(
     'a cancellation DioException is rethrown, never mapped to AppException',
     () {

@@ -5,6 +5,10 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/dashboard_expenses_provider.dart'
+    show budgetProgressProvider;
+export '../../data/dashboard_expenses_provider.dart'
+    show budgetProgressProvider;
 import 'dashboard_inline_error.dart';
 
 class BudgetProgressRow {
@@ -19,12 +23,10 @@ class BudgetProgressRow {
   final VoidCallback onTap;
 }
 
-final budgetProgressProvider =
-    StateProvider<AsyncValue<List<BudgetProgressRow>>>(
-      (ref) => const AsyncValue.loading(),
-    );
-
 /// Top 3 active budgets by proximity to limit.
+///
+/// [budgetProgressProvider] itself lives in `dashboard_expenses_provider.dart`
+/// — this file only owns the row model and the presentation widget.
 class BudgetProgressWidget extends ConsumerWidget {
   const BudgetProgressWidget({
     super.key,

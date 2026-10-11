@@ -12,9 +12,25 @@ void main() {
       final yaml = File(
         'lib/core/routing/generated/manifest.yaml',
       ).readAsStringSync();
-      final routeCount =
-          RegExp(r'^[ \t]*- id:', multiLine: true).allMatches(yaml).length -
-          1; // -1 module
+      final totalIdCount = RegExp(
+        r'^[ \t]*- id:',
+        multiLine: true,
+      ).allMatches(yaml).length;
+      // `- id:` also matches each entry under `modules:` (not just
+      // `routes:`) — subtract those rather than a hardcoded module count,
+      // so this doesn't silently drift again the next time a module is
+      // added (see Wave 5 finding: this was hardcoded `-1` while there were
+      // actually 2 modules, pantry + wardrobe).
+      final modulesSection = RegExp(
+        r'^modules:\n(.*?)^routes:',
+        multiLine: true,
+        dotAll: true,
+      ).firstMatch(yaml)!.group(1)!;
+      final moduleCount = RegExp(
+        r'^[ \t]*- id:',
+        multiLine: true,
+      ).allMatches(modulesSection).length;
+      final routeCount = totalIdCount - moduleCount;
       final drawerCount = 'show_drawer:'.allMatches(yaml).length;
       final backCount = 'show_back_button:'.allMatches(yaml).length;
 

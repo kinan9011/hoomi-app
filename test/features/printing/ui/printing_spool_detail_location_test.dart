@@ -3,14 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hoomi_app/core/routing/generated/manifest.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/printing/data/printing_locations_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/data/printing_spool_detail_controller.dart';
-import 'package:hoomi_app/features/printing/data/printing_spools_controller.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
 import 'package:hoomi_app/features/printing/ui/printing_spool_detail_screen.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
@@ -40,8 +38,10 @@ class _StubSpoolDetail extends PrintingSpoolDetailController {
 }
 
 class _StubLocations extends PrintingLocationsController {
-  _StubLocations({required LocationsRepository repository, this.stub = const []})
-    : super(repository);
+  _StubLocations({
+    required LocationsRepository repository,
+    this.stub = const [],
+  }) : super(repository);
 
   final List<LocationSummary> stub;
 
@@ -88,10 +88,10 @@ Widget _wrap({
 
   return ProviderScope(
     overrides: [
-      printingRepositoryProvider.overrideWithValue(PrintingRepository(_MockDio())),
-      printingSpoolDetailControllerProvider.overrideWith(
-        (ref, id) => detail,
+      printingRepositoryProvider.overrideWithValue(
+        PrintingRepository(_MockDio()),
       ),
+      printingSpoolDetailControllerProvider.overrideWith((ref, id) => detail),
       printingLocationsControllerProvider.overrideWith((ref) => locations),
     ],
     child: MaterialApp.router(
@@ -173,7 +173,9 @@ void main() {
         _wrap(
           detail: detail,
           locations: locations,
-          extraRoutes: [_locationDetailRoute(() => navigatedPath = '/locations/kitchen')],
+          extraRoutes: [
+            _locationDetailRoute(() => navigatedPath = '/locations/kitchen'),
+          ],
           initialLocation: '/spool/spool-x',
         ),
       );
@@ -214,12 +216,11 @@ void main() {
     },
   );
 
-  testWidgets('location cell shows "—" when locationId is null', (tester) async {
+  testWidgets('location cell shows "—" when locationId is null', (
+    tester,
+  ) async {
     final repo = PrintingRepository(_MockDio());
-    final detail = _StubSpoolDetail(
-      repository: repo,
-      spool: _spool(),
-    );
+    final detail = _StubSpoolDetail(repository: repo, spool: _spool());
     final locations = _StubLocations(
       repository: _MockLocationsRepo(),
       stub: const [],

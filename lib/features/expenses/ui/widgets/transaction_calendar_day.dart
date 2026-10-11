@@ -49,7 +49,9 @@ class TransactionCalendarDay extends StatelessWidget {
                     ).colorScheme.outlineVariant.withValues(alpha: 0.5),
               width: isToday ? 1.5 : 0.5,
             ),
-            borderRadius: BorderRadius.circular(HoomiOneUi.compactThumbnailRadius),
+            borderRadius: BorderRadius.circular(
+              HoomiOneUi.compactThumbnailRadius,
+            ),
           ),
           padding: const EdgeInsets.all(HoomiSpacing.xs),
           child: Column(

@@ -1,7 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/network/connectivity_service.dart';
+import 'active_group_notifier.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -39,12 +42,24 @@ class CollectionState {
 
 final collectionControllerProvider =
     StateNotifierProvider<CollectionController, CollectionState>((ref) {
+      // Rebuild (and reload) on login/logout and group switch; otherwise the
+      // first result sticks until app restart.
+      ref.watch(activeAuthTokenProvider);
+      ref.watch(activeGroupIdProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return CollectionController(
+      final controller = CollectionController(
         repository: ref.read(settingsRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
+      // First launch offline has no cached group: retry on reconnect so the
+      // home screen recovers without a manual Retry tap.
+      ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {
+        if (prev?.valueOrNull == false && next.valueOrNull == true) {
+          controller.reloadIfFailed();
+        }
+      });
+      return controller;
     });
 
 class CollectionController extends StateNotifier<CollectionState> {
@@ -69,6 +84,10 @@ class CollectionController extends StateNotifier<CollectionState> {
       printError(error, stack, '[CollectionController] load failed');
       state = state.copyWith(groupInfo: AsyncError(error, stack));
     }
+  }
+
+  Future<void> reloadIfFailed() async {
+    if (state.groupInfo.hasError) await load();
   }
 
   Future<void> save({

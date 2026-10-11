@@ -71,22 +71,28 @@ class BomReportCard extends ConsumerWidget {
               ),
               const SizedBox(width: HoomiSpacing.sm),
               // Action button
-              FilledButton(
-                onPressed: state.isLoading ? null : notifier.download,
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.accent,
-                  foregroundColor: colors.accentInk,
-                ),
-                child: state.isLoading
-                    ? SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: colors.accentInk,
+              Flexible(
+                child: FilledButton(
+                  onPressed: state.isLoading ? null : notifier.download,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: colors.accent,
+                    foregroundColor: colors.accentInk,
+                  ),
+                  child: state.isLoading
+                      ? SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: colors.accentInk,
+                          ),
+                        )
+                      : Text(
+                          l10n.reportsBomDownload,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
                         ),
-                      )
-                    : Text(l10n.reportsBomDownload),
+                ),
               ),
             ],
           ),

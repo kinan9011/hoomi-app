@@ -31,9 +31,11 @@ class PrintingStatsGrid extends ConsumerWidget {
         final breakpoint = constraints.breakpoint;
         final isCompact = breakpoint == LayoutBreakpoint.compact;
         final isMedium = breakpoint == LayoutBreakpoint.medium;
-        
+
         final crossAxisCount = isCompact ? 2 : (isMedium ? 3 : 5);
-        final itemWidth = (constraints.maxWidth - (crossAxisCount - 1) * density.gap) / crossAxisCount;
+        final itemWidth =
+            (constraints.maxWidth - (crossAxisCount - 1) * density.gap) /
+            crossAxisCount;
 
         return Wrap(
           spacing: density.gap,

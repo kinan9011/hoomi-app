@@ -141,32 +141,34 @@ class _MobileTableCard extends StatelessWidget {
                           }
                         },
                         itemBuilder: (context) =>
-                        <PopupMenuEntry<_TableAction>>[
-                          PopupMenuItem<_TableAction>(
-                            value: _TableAction.consume,
-                            child: ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              leading: const Icon(Icons.check_circle_outline),
-                              title: Text(l10n.markConsumed),
-                              dense: true,
-                            ),
-                          ),
-                          PopupMenuItem<_TableAction>(
-                            value: _TableAction.delete,
-                            child: ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              leading: Icon(
-                                Icons.delete_outline,
-                                color: colorScheme.error,
+                            <PopupMenuEntry<_TableAction>>[
+                              PopupMenuItem<_TableAction>(
+                                value: _TableAction.consume,
+                                child: ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  leading: const Icon(
+                                    Icons.check_circle_outline,
+                                  ),
+                                  title: Text(l10n.markConsumed),
+                                  dense: true,
+                                ),
                               ),
-                              title: Text(
-                                l10n.delete,
-                                style: TextStyle(color: colorScheme.error),
+                              PopupMenuItem<_TableAction>(
+                                value: _TableAction.delete,
+                                child: ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  leading: Icon(
+                                    Icons.delete_outline,
+                                    color: colorScheme.error,
+                                  ),
+                                  title: Text(
+                                    l10n.delete,
+                                    style: TextStyle(color: colorScheme.error),
+                                  ),
+                                  dense: true,
+                                ),
                               ),
-                              dense: true,
-                            ),
-                          ),
-                        ],
+                            ],
                       ),
                   ],
                 ),
@@ -180,7 +182,8 @@ class _MobileTableCard extends StatelessWidget {
                         _MobileField(
                           label: _columnLabel(l10n, column),
                           value: _cellText(context, item, column),
-                          isError: column == FoodTableColumn.expiry &&
+                          isError:
+                              column == FoodTableColumn.expiry &&
                               _isExpired(item.expiryDate),
                         ),
                   ],
@@ -304,36 +307,29 @@ class _DesktopTable extends StatelessWidget {
                       : (_) => onTap(item.id),
                   cells: <DataCell>[
                     for (final column in visibleColumns)
-                      DataCell(
-                        _DesktopCell(
-                          item: item,
-                          column: column,
-                        ),
-                      ),
+                      DataCell(_DesktopCell(item: item, column: column)),
                     DataCell(
                       busyItemIds.contains(item.id)
                           ? const SizedBox.square(
-                        dimension: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                              dimension: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
                           : Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          IconButton(
-                            tooltip: l10n.markConsumed,
-                            onPressed: () => onMarkConsumed(item.id),
-                            icon: const Icon(
-                              Icons.check_circle_outline,
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                IconButton(
+                                  tooltip: l10n.markConsumed,
+                                  onPressed: () => onMarkConsumed(item.id),
+                                  icon: const Icon(Icons.check_circle_outline),
+                                ),
+                                IconButton(
+                                  tooltip: l10n.delete,
+                                  color: colorScheme.error,
+                                  onPressed: () => onDelete(item.id),
+                                  icon: const Icon(Icons.delete_outline),
+                                ),
+                              ],
                             ),
-                          ),
-                          IconButton(
-                            tooltip: l10n.delete,
-                            color: colorScheme.error,
-                            onPressed: () => onDelete(item.id),
-                            icon: const Icon(Icons.delete_outline),
-                          ),
-                        ],
-                      ),
                     ),
                   ],
                 ),
@@ -354,8 +350,8 @@ class _DesktopCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final isExpiryError = column == FoodTableColumn.expiry &&
-        _isExpired(item.expiryDate);
+    final isExpiryError =
+        column == FoodTableColumn.expiry && _isExpired(item.expiryDate);
 
     if (column == FoodTableColumn.name) {
       return ConstrainedBox(
@@ -411,10 +407,10 @@ String _columnLabel(AppLocalizations l10n, FoodTableColumn column) {
 }
 
 String _cellText(
-    BuildContext context,
-    FoodItemOut item,
-    FoodTableColumn column,
-    ) {
+  BuildContext context,
+  FoodItemOut item,
+  FoodTableColumn column,
+) {
   final l10n = AppLocalizations.of(context)!;
   final locale = Localizations.localeOf(context).toString();
 
@@ -422,16 +418,18 @@ String _cellText(
     FoodTableColumn.name => item.name,
     FoodTableColumn.category => item.category?.name ?? l10n.foodNoCategory,
     FoodTableColumn.quantity =>
-    '${NumberFormat.decimalPattern(locale).format(item.quantity)} '
-        '${l10n.foodUnitName(item.unit.name)}',
-    FoodTableColumn.price => item.price == null
-        ? l10n.foodNoPrice
-        : NumberFormat.simpleCurrency(locale: locale).format(item.price),
-    FoodTableColumn.expiry => item.expiryDate == null
-        ? l10n.foodNoExpiry
-        : DateFormat.yMMMd(locale).format(item.expiryDate!),
+      '${NumberFormat.decimalPattern(locale).format(item.quantity)} '
+          '${l10n.foodUnitName(item.unit.name)}',
+    FoodTableColumn.price =>
+      item.price == null
+          ? l10n.foodNoPrice
+          : NumberFormat.simpleCurrency(locale: locale).format(item.price),
+    FoodTableColumn.expiry =>
+      item.expiryDate == null
+          ? l10n.foodNoExpiry
+          : DateFormat.yMMMd(locale).format(item.expiryDate!),
     FoodTableColumn.location =>
-    item.location?.name ?? l10n.foodDetailNoLocation,
+      item.location?.name ?? l10n.foodDetailNoLocation,
   };
 }
 
@@ -439,7 +437,7 @@ bool _isExpired(DateTime? expiryDate) {
   if (expiryDate == null) {
     return false;
   }
-  return DateUtils.dateOnly(expiryDate).isBefore(
-    DateUtils.dateOnly(DateTime.now()),
-  );
+  return DateUtils.dateOnly(
+    expiryDate,
+  ).isBefore(DateUtils.dateOnly(DateTime.now()));
 }

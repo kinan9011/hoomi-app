@@ -68,28 +68,28 @@ final unreviewedConflictCountProvider = FutureProvider.autoDispose<int>((
 /// resolution-time order. The review sheet reads from this provider.
 final unreviewedConflictsForGroupProvider =
     FutureProvider.autoDispose<List<ConflictRecordSummary>>((ref) async {
-  final groupId = ref.watch(outboxActiveGroupIdProvider);
-  if (groupId == null) return const <ConflictRecordSummary>[];
-  final store = ref.watch(conflictRecordStoreProvider);
-  final rows = await store.unreviewedForGroup(groupId: groupId);
-  return rows
-      .map(ConflictRecordSummary.fromConflictRecord)
-      .toList(growable: false);
-});
+      final groupId = ref.watch(outboxActiveGroupIdProvider);
+      if (groupId == null) return const <ConflictRecordSummary>[];
+      final store = ref.watch(conflictRecordStoreProvider);
+      final rows = await store.unreviewedForGroup(groupId: groupId);
+      return rows
+          .map(ConflictRecordSummary.fromConflictRecord)
+          .toList(growable: false);
+    });
 
 /// Per-entity unreviewed count used by the item-detail badge.
 final unreviewedConflictCountForEntityProvider = FutureProvider.autoDispose
     .family<int, ({String entityType, String entityId})>((ref, args) async {
-  final groupId = ref.watch(outboxActiveGroupIdProvider);
-  if (groupId == null) return 0;
-  final store = ref.watch(conflictRecordStoreProvider);
-  final rows = await store.unreviewedForEntity(
-    groupId: groupId,
-    entityType: args.entityType,
-    entityId: args.entityId,
-  );
-  return rows.length;
-});
+      final groupId = ref.watch(outboxActiveGroupIdProvider);
+      if (groupId == null) return 0;
+      final store = ref.watch(conflictRecordStoreProvider);
+      final rows = await store.unreviewedForEntity(
+        groupId: groupId,
+        entityType: args.entityType,
+        entityId: args.entityId,
+      );
+      return rows.length;
+    });
 
 /// Mark [id] as reviewed in the store, then invalidate every provider
 /// that depends on the store so the banner, sheet, and badge update in

@@ -11,10 +11,11 @@ _$AppNotificationImpl _$$AppNotificationImplFromJson(
 ) => _$AppNotificationImpl(
   id: json['id'] as String,
   title: json['title'] as String,
-  message: json['message'] as String,
-  isRead: json['isRead'] as bool,
+  message: json['body'] as String? ?? '',
+  isRead: json['read'] as bool? ?? false,
   createdAt: DateTime.parse(json['createdAt'] as String),
-  actionUrl: json['actionUrl'] as String?,
+  payload:
+      json['payload'] as Map<String, dynamic>? ?? const <String, dynamic>{},
   type: json['eventTopic'] as String?,
 );
 
@@ -23,10 +24,10 @@ Map<String, dynamic> _$$AppNotificationImplToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'title': instance.title,
-  'message': instance.message,
-  'isRead': instance.isRead,
+  'body': instance.message,
+  'read': instance.isRead,
   'createdAt': instance.createdAt.toIso8601String(),
-  'actionUrl': instance.actionUrl,
+  'payload': instance.payload,
   'eventTopic': instance.type,
 };
 

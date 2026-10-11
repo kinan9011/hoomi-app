@@ -6,7 +6,9 @@ import 'package:intl/intl.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/hoomi_card.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../utilities/data/utilities_repository.dart';
 import '../../utilities/models/utilities_models.dart';
@@ -22,14 +24,15 @@ class WidgetMeterSummary extends ConsumerWidget {
     return async.when(
       loading: () => _DashboardCard(
         title: l10n.utilitiesWidgetSummaryTitle,
-        child: const SizedBox(
-          height: 120,
-          child: Center(child: CircularProgressIndicator()),
-        ),
+        child: const SizedBox(height: 120, child: LoadingView()),
       ),
       error: (error, _) => _DashboardCard(
         title: l10n.utilitiesWidgetSummaryTitle,
-        child: Text(l10n.utilitiesErrorState),
+        child: ErrorView(
+          message: l10n.utilitiesErrorState,
+          onRetry: () => ref.invalidate(_meterSummaryProvider),
+          retryLabel: l10n.retry,
+        ),
       ),
       data: (rows) => _DashboardCard(
         title: l10n.utilitiesWidgetSummaryTitle,

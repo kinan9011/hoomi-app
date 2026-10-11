@@ -19,8 +19,10 @@ import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../controllers/wardrobe_reports_controller.dart';
+import '../../data/wardrobe_capabilities_provider.dart';
 import '../../models/wardrobe_planning_models.dart';
 import '../items/wardrobe_item_format.dart';
+import 'widgets/wardrobe_style_profile_card.dart';
 
 class WardrobeReportsScreen extends ConsumerStatefulWidget {
   const WardrobeReportsScreen({super.key});
@@ -62,6 +64,7 @@ class _WardrobeReportsScreenState extends ConsumerState<WardrobeReportsScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final canManage = ref.watch(wardrobeCapabilitiesProvider).canManageItems;
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.wardrobeReportsAction),
@@ -74,10 +77,27 @@ class _WardrobeReportsScreenState extends ConsumerState<WardrobeReportsScreen>
           ],
         ),
       ),
-      body: TabBarView(
-        controller: _tabController,
+      body: Column(
         children: [
-          for (final verb in kWardrobeReportVerbs) _ReportTab(verb: verb),
+          // Owner-only — the backend GET is owner-only too (style_profile.go).
+          if (canManage)
+            const Padding(
+              padding: EdgeInsets.fromLTRB(
+                HoomiSpacing.md,
+                HoomiSpacing.md,
+                HoomiSpacing.md,
+                0,
+              ),
+              child: WardrobeStyleProfileCard(),
+            ),
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: [
+                for (final verb in kWardrobeReportVerbs) _ReportTab(verb: verb),
+              ],
+            ),
+          ),
         ],
       ),
     );

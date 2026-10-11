@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/mcp_info_controller.dart';
 
@@ -32,13 +34,11 @@ class ExpensesMcpInfoScreen extends ConsumerWidget {
       ),
       body: SafeArea(
         child: switch (state.status) {
-          McpInfoStatus.loading => const Center(
-            child: CircularProgressIndicator(),
-          ),
-          McpInfoStatus.error => _ErrorBody(
+          McpInfoStatus.loading => const LoadingView(),
+          McpInfoStatus.error => ErrorView(
             message: state.error?.toString() ?? '',
             onRetry: controller.probe,
-            colors: colors,
+            retryLabel: 'Retry',
           ),
           McpInfoStatus.loaded => _LoadedBody(
             info: state.info,
@@ -218,41 +218,6 @@ class _SectionTitle extends StatelessWidget {
       style: Theme.of(
         context,
       ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-    );
-  }
-}
-
-class _ErrorBody extends StatelessWidget {
-  const _ErrorBody({
-    required this.message,
-    required this.onRetry,
-    required this.colors,
-  });
-
-  final String message;
-  final VoidCallback onRetry;
-  final HoomiColors colors;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.error_outline, size: 48, color: colors.inkSoft),
-            const SizedBox(height: HoomiSpacing.md),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: HoomiSpacing.md),
-            FilledButton.tonalIcon(
-              icon: const Icon(Icons.refresh_outlined),
-              label: const Text('Retry'),
-              onPressed: onRetry,
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

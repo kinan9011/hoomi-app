@@ -17,7 +17,7 @@ import '../models/expenses_models.dart';
 /// Budget list screen — shows all budgets with per-tile progress indicator.
 class ExpensesBudgetListScreen extends ConsumerWidget {
   const ExpensesBudgetListScreen({super.key, this.showAppBar = false});
-  
+
   final bool showAppBar;
 
   @override
@@ -81,7 +81,8 @@ class _BudgetListBody extends ConsumerWidget {
                 ),
                 child: HoomiOneUiViewingHeader(
                   title: l10n.expensesBudgetTitle,
-                  subtitle: l10n.expensesBudgetListEmptyBody, // or something appropriate
+                  subtitle: l10n
+                      .expensesBudgetListEmptyBody, // or something appropriate
                 ),
               ),
             ),
@@ -119,13 +120,16 @@ class _BudgetTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final progressState = ref.watch(budgetProgressControllerProvider(budget.id));
+    final progressState = ref.watch(
+      budgetProgressControllerProvider(budget.id),
+    );
 
     double spent = 0.0;
     double limit = budget.amount;
     double ratio = 0.0;
 
-    if (progressState.status == BudgetProgressStatus.loaded && progressState.progress != null) {
+    if (progressState.status == BudgetProgressStatus.loaded &&
+        progressState.progress != null) {
       final p = progressState.progress!;
       spent = p.displaySpent;
       limit = p.displayLimit > 0 ? p.displayLimit : budget.amount;
@@ -143,7 +147,8 @@ class _BudgetTile extends ConsumerWidget {
         vertical: HoomiSpacing.xs,
       ),
       child: HoomiOneUiFocusBlock(
-        onTap: () => context.push(Routes.expensesBudgetDetail_(budgetId: budget.id)),
+        onTap: () =>
+            context.push(Routes.expensesBudgetDetail_(budgetId: budget.id)),
         child: InkWell(
           onLongPress: () => _showDeleteDialog(context, ref, l10n, colors),
           child: Column(

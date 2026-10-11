@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
@@ -52,20 +51,31 @@ void main() {
         () => cache.fetchItemQrCode('client-abc'),
         throwsA(isA<PendingSyncException>()),
       );
-      verifyNever(() =>
-          inner.fetchItemQrCode(any(), cancelToken: any(named: 'cancelToken')));
+      verifyNever(
+        () => inner.fetchItemQrCode(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
     });
 
     test('server id delegates to inner', () async {
       final bytes = Uint8List.fromList([1, 2, 3]);
-      when(() =>
-              inner.fetchItemQrCode('item-1', cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => bytes);
+      when(
+        () => inner.fetchItemQrCode(
+          'item-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => bytes);
 
       final result = await cache.fetchItemQrCode('item-1');
       expect(result, bytes);
-      verify(() => inner.fetchItemQrCode('item-1',
-          cancelToken: any(named: 'cancelToken'))).called(1);
+      verify(
+        () => inner.fetchItemQrCode(
+          'item-1',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
     });
 
     test('server id in pending registry throws', () async {
@@ -83,15 +93,24 @@ void main() {
         () => cache.fetchAssetLabel('client-xyz'),
         throwsA(isA<PendingSyncException>()),
       );
-      verifyNever(() => inner.fetchAssetLabel(any(),
-          print: any(named: 'print'), cancelToken: any(named: 'cancelToken')));
+      verifyNever(
+        () => inner.fetchAssetLabel(
+          any(),
+          print: any(named: 'print'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      );
     });
 
     test('server id delegates to inner', () async {
       final bytes = Uint8List.fromList([0xFF]);
-      when(() => inner.fetchAssetLabel('asset-1',
-              print: any(named: 'print'), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => bytes);
+      when(
+        () => inner.fetchAssetLabel(
+          'asset-1',
+          print: any(named: 'print'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => bytes);
 
       final result = await cache.fetchAssetLabel('asset-1');
       expect(result, bytes);
@@ -108,8 +127,9 @@ void main() {
 
     test('server payload delegates to inner', () async {
       final bytes = Uint8List.fromList([0xAB]);
-      when(() => inner.fetchQrCode(any(),
-          cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => bytes);
+      when(
+        () => inner.fetchQrCode(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => bytes);
 
       final result = await cache.fetchQrCode('server-payload');
       expect(result, bytes);
@@ -139,8 +159,12 @@ void main() {
         db: db,
         activeGroupId: () => activeGroupId,
       );
-      when(() => inner.fetchItemQrCode(any(),
-          cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async => bytes);
+      when(
+        () => inner.fetchItemQrCode(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => bytes);
 
       final result = await noGuard.fetchItemQrCode('client-abc');
       expect(result, bytes);

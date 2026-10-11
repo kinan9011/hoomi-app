@@ -18,12 +18,13 @@ class FoodFilterSheet extends ConsumerStatefulWidget {
 
   final FoodItemQuery initialQuery;
   final Future<void> Function({
-  required String? categoryId,
-  bool? expired,
-  bool? expiringSoon,
-  bool? lowStock,
-  String? locationId,
-  }) onApply;
+    required String? categoryId,
+    bool? expired,
+    bool? expiringSoon,
+    bool? lowStock,
+    String? locationId,
+  })
+  onApply;
 
   @override
   ConsumerState<FoodFilterSheet> createState() => _FoodFilterSheetState();
@@ -123,34 +124,33 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                       title: l10n.foodFilterCategory,
                       child: categories.isEmpty
                           ? _InlineMessage(
-                        icon: Icons.category_outlined,
-                        message: l10n.foodFilterNoCategories,
-                      )
+                              icon: Icons.category_outlined,
+                              message: l10n.foodFilterNoCategories,
+                            )
                           : Wrap(
-                        spacing: HoomiSpacing.sm,
-                        runSpacing: HoomiSpacing.sm,
-                        children: <Widget>[
-                          FilterChip(
-                            label: Text(l10n.foodFilterAllCategories),
-                            selected: _categoryId == null,
-                            onSelected: _isSubmitting
-                                ? null
-                                : (_) => setState(
-                                  () => _categoryId = null,
+                              spacing: HoomiSpacing.sm,
+                              runSpacing: HoomiSpacing.sm,
+                              children: <Widget>[
+                                FilterChip(
+                                  label: Text(l10n.foodFilterAllCategories),
+                                  selected: _categoryId == null,
+                                  onSelected: _isSubmitting
+                                      ? null
+                                      : (_) =>
+                                            setState(() => _categoryId = null),
+                                ),
+                                for (final category in categories)
+                                  FilterChip(
+                                    label: Text(category.name),
+                                    selected: _categoryId == category.id,
+                                    onSelected: _isSubmitting
+                                        ? null
+                                        : (_) => setState(
+                                            () => _categoryId = category.id,
+                                          ),
+                                  ),
+                              ],
                             ),
-                          ),
-                          for (final category in categories)
-                            FilterChip(
-                              label: Text(category.name),
-                              selected: _categoryId == category.id,
-                              onSelected: _isSubmitting
-                                  ? null
-                                  : (_) => setState(
-                                    () => _categoryId = category.id,
-                              ),
-                            ),
-                        ],
-                      ),
                     ),
                     const SizedBox(height: HoomiSpacing.lg),
                     _FilterSection(
@@ -167,11 +167,11 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                             onSelected: _isSubmitting
                                 ? null
                                 : (selected) => setState(() {
-                              _expiringSoon = selected ? true : null;
-                              if (selected) {
-                                _expired = null;
-                              }
-                            }),
+                                    _expiringSoon = selected ? true : null;
+                                    if (selected) {
+                                      _expired = null;
+                                    }
+                                  }),
                           ),
                           FilterChip(
                             avatar: const Icon(Icons.event_busy_outlined),
@@ -180,11 +180,11 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                             onSelected: _isSubmitting
                                 ? null
                                 : (selected) => setState(() {
-                              _expired = selected ? true : null;
-                              if (selected) {
-                                _expiringSoon = null;
-                              }
-                            }),
+                                    _expired = selected ? true : null;
+                                    if (selected) {
+                                      _expiringSoon = null;
+                                    }
+                                  }),
                           ),
                           FilterChip(
                             avatar: const Icon(Icons.trending_down_outlined),
@@ -193,8 +193,8 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                             onSelected: _isSubmitting
                                 ? null
                                 : (selected) => setState(
-                                  () => _lowStock = selected ? true : null,
-                            ),
+                                    () => _lowStock = selected ? true : null,
+                                  ),
                           ),
                         ],
                       ),
@@ -222,7 +222,7 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                               action: IconButton(
                                 tooltip: l10n.retry,
                                 onPressed: () => setState(
-                                      () => _locationsFuture = _fetchLocations(),
+                                  () => _locationsFuture = _fetchLocations(),
                                 ),
                                 icon: const Icon(Icons.refresh_outlined),
                               ),
@@ -240,9 +240,7 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                                 selected: _locationId == null,
                                 onSelected: _isSubmitting
                                     ? null
-                                    : (_) => setState(
-                                      () => _locationId = null,
-                                ),
+                                    : (_) => setState(() => _locationId = null),
                               ),
                               for (final location in locations)
                                 FilterChip(
@@ -251,8 +249,8 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                                   onSelected: _isSubmitting
                                       ? null
                                       : (_) => setState(
-                                        () => _locationId = location.id,
-                                  ),
+                                          () => _locationId = location.id,
+                                        ),
                                 ),
                             ],
                           );
@@ -283,11 +281,11 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
                         onPressed: _isSubmitting ? null : _apply,
                         icon: _isSubmitting
                             ? const SizedBox.square(
-                          dimension: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
-                        )
+                                dimension: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
                             : const Icon(Icons.check),
                         label: Text(l10n.foodFilterApply),
                       );

@@ -11,8 +11,6 @@
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hoomi_app/core/api/server_config_provider.dart';
-import 'package:hoomi_app/core/api/auth_token_store.dart';
 
 const String _liveSkipReason =
     'Live integration tests require EXPENSES_EMAIL and EXPENSES_PASSWORD '

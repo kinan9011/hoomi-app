@@ -5,8 +5,11 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../utilities/ui/widgets/utilities_meter_picker_sheet.dart';
+import '../../utilities/ui/widgets/utilities_reading_form_sheet.dart';
 
-/// Bottom sheet with up to 7 quick-create options, gated by permission booleans.
+/// Bottom sheet with quick-create options, gated by permission booleans and
+/// (for optional modules) `usableModulesProvider` (via [QuickCreateFab]).
 class QuickCreateSheet extends StatelessWidget {
   const QuickCreateSheet({
     super.key,
@@ -17,6 +20,11 @@ class QuickCreateSheet extends StatelessWidget {
     this.canPantrySupplies = false,
     this.canShopping = false,
     this.canRecipes = false,
+    this.canWardrobe = false,
+    this.canExpenses = false,
+    this.canSubscriptionTracker = false,
+    this.canPrinting = false,
+    this.canUtilities = false,
   });
 
   final bool canItems;
@@ -26,6 +34,28 @@ class QuickCreateSheet extends StatelessWidget {
   final bool canPantrySupplies;
   final bool canShopping;
   final bool canRecipes;
+  final bool canWardrobe;
+  final bool canExpenses;
+  final bool canSubscriptionTracker;
+  final bool canPrinting;
+  final bool canUtilities;
+
+  Future<void> _quickCreateMeterReading(BuildContext context) async {
+    final meterId = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => const UtilitiesMeterPickerSheet(),
+    );
+    if (meterId == null || !context.mounted) return;
+    await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+        child: UtilitiesReadingFormSheet(meterId: meterId),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +94,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreateItem,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(Routes.itemsNew_);
+                      context.push(Routes.itemsNew_);
                     },
                   ),
                 if (canLocations)
@@ -73,7 +103,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreateLocation,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(Routes.locations_);
+                      context.go('${Routes.locations_}?create=1');
                     },
                   ),
                 if (canTags)
@@ -82,7 +112,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreateTag,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(Routes.locations_);
+                      context.push('${Routes.tags_}?create=1');
                     },
                   ),
                 if (canPantryFood)
@@ -91,7 +121,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreatePantryFood,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(Routes.pantryFoodNew_);
+                      context.push(Routes.pantryFoodNew_);
                     },
                   ),
                 if (canPantrySupplies)
@@ -100,7 +130,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreatePantrySupplies,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(Routes.pantrySuppliesNew_);
+                      context.push(Routes.pantrySuppliesNew_);
                     },
                   ),
                 if (canShopping)
@@ -109,7 +139,7 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreateShoppingList,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(Routes.shoppingNew_);
+                      context.push(Routes.shoppingNew_);
                     },
                   ),
                 if (canRecipes)
@@ -118,7 +148,52 @@ class QuickCreateSheet extends StatelessWidget {
                     label: l10n.quickCreateRecipe,
                     onTap: () {
                       Navigator.of(context).pop();
-                      context.go(Routes.recipesNew_);
+                      context.push(Routes.recipesNew_);
+                    },
+                  ),
+                if (canWardrobe)
+                  _QuickCell(
+                    icon: Icons.checkroom_outlined,
+                    label: l10n.quickCreateWardrobeItem,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      context.push(Routes.wardrobeItemNew_);
+                    },
+                  ),
+                if (canExpenses)
+                  _QuickCell(
+                    icon: Icons.receipt_long_outlined,
+                    label: l10n.quickCreateTransaction,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      context.push(Routes.expensesTransactionCreate_);
+                    },
+                  ),
+                if (canSubscriptionTracker)
+                  _QuickCell(
+                    icon: Icons.subscriptions_outlined,
+                    label: l10n.quickCreateSubscription,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      context.push(Routes.subscriptionTrackerCreate_);
+                    },
+                  ),
+                if (canPrinting)
+                  _QuickCell(
+                    icon: Icons.print_outlined,
+                    label: l10n.quickCreateSpool,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      context.push(Routes.printingCreate_);
+                    },
+                  ),
+                if (canUtilities)
+                  _QuickCell(
+                    icon: Icons.speed_outlined,
+                    label: l10n.quickCreateMeterReading,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      _quickCreateMeterReading(context);
                     },
                   ),
               ],

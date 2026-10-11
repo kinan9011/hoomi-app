@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/analytics/analytics_service.dart';
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
@@ -902,12 +903,10 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     // purchase price/vendor/date land in `state` BEFORE the PUT body is built.
     await _uploadQueuedMedia(created.id);
 
-    final updated = await _repository.updateItem(
+    return _putItem(
       created.id,
       _buildUpdateRequest(itemId: created.id, assetId: created.assetId),
-      cancelToken: _cancelToken,
     );
-    return updated.id;
   }
 
   Future<String> _updateThenUpload() async {
@@ -920,12 +919,25 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     // is built; otherwise OCR-derived values would be silently dropped on save.
     await _uploadQueuedMedia(itemId);
 
-    final updated = await _repository.updateItem(
-      itemId,
-      _buildUpdateRequest(itemId: itemId),
-      cancelToken: _cancelToken,
-    );
-    return updated.id;
+    return _putItem(itemId, _buildUpdateRequest(itemId: itemId));
+  }
+
+  /// PUTs [request] and returns the saved item's id. A write that was queued
+  /// in the offline outbox counts as saved: the [QueuedOfflineException] is
+  /// kept on `state.error` (alongside the success status set by [save]) so the
+  /// UI can tell the user it will sync later.
+  Future<String> _putItem(String itemId, ItemUpdateRequest request) async {
+    try {
+      final updated = await _repository.updateItem(
+        itemId,
+        request,
+        cancelToken: _cancelToken,
+      );
+      return updated.id;
+    } on QueuedOfflineException catch (e) {
+      state = state.copyWith(error: e);
+      return itemId;
+    }
   }
 
   ItemUpdateRequest _buildUpdateRequest({

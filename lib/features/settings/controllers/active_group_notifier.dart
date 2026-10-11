@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
@@ -21,11 +22,13 @@ final activeGroupIdProvider = StateProvider<String?>((ref) => null);
 /// - [init] restores the persisted group ID on app startup.
 final activeGroupNotifierProvider =
     StateNotifierProvider<ActiveGroupNotifier, GroupInfo?>((ref) {
+      // Rebuild on login/logout so a new session refetches its own group.
+      final token = ref.watch(activeAuthTokenProvider);
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       final notifier = ActiveGroupNotifier(cancelToken: cancelToken);
       notifier._ref = ref;
-      notifier.init();
+      if (token != null) notifier.init();
       return notifier;
     });
 

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../network/connectivity_service.dart';
+import '../routing/adaptive_shell.dart';
 import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_spacing.dart';
 
@@ -27,8 +29,19 @@ class RequiresConnectionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
+    // Replaces the whole screen, so it must keep a way out unless the shell
+    // already draws chrome for this route.
+    final path = GoRouter.maybeOf(
+      context,
+    )?.routerDelegate.currentConfiguration.uri.path;
+    final needsBar = path == null
+        ? ModalRoute.of(context)?.canPop ?? false
+        : !isShellRoute(path) || chromeVariantFor(path) == ChromeVariant.none;
     return Scaffold(
       backgroundColor: colors.bg,
+      appBar: needsBar
+          ? AppBar(leading: shellLeading(context), backgroundColor: colors.bg)
+          : null,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(HoomiSpacing.lg),
@@ -46,9 +59,9 @@ class RequiresConnectionScreen extends StatelessWidget {
                 const SizedBox(height: HoomiSpacing.md),
                 Text(
                   l10n.requiresConnectionBody,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: colors.inkSoft,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: HoomiSpacing.lg),

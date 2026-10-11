@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
-import 'package:hoomi_app/core/api/printing_api_paths.dart';
 import 'package:hoomi_app/features/printing/data/printing_catalog_controller.dart';
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/exceptions.dart';
@@ -17,14 +16,14 @@ Response<T> _resp<T>(T data, {int status = 200}) =>
     Response<T>(requestOptions: _options(), data: data, statusCode: status);
 
 DioException _dioError(int status, Map<String, dynamic> body) => DioException(
-      requestOptions: _options(),
-      response: Response<dynamic>(
-        requestOptions: _options(),
-        statusCode: status,
-        data: body,
-      ),
-      type: DioExceptionType.badResponse,
-    );
+  requestOptions: _options(),
+  response: Response<dynamic>(
+    requestOptions: _options(),
+    statusCode: status,
+    data: body,
+  ),
+  type: DioExceptionType.badResponse,
+);
 
 void main() {
   late _MockDio dio;
@@ -77,11 +76,7 @@ void main() {
       verify(
         () => dio.get<dynamic>(
           '/api/v1/printing/external/filaments',
-          queryParameters: {
-            'page': 1,
-            'limit': 20,
-            'q': 'pla',
-          },
+          queryParameters: {'page': 1, 'limit': 20, 'q': 'pla'},
           cancelToken: any(named: 'cancelToken'),
         ),
       ).called(1);
@@ -134,8 +129,7 @@ void main() {
       expect(page.items[1].sourceKind, isNull);
     });
 
-    test(
-        'browseCatalog with source filter still scopes the row list and '
+    test('browseCatalog with source filter still scopes the row list and '
         'captures sourceId on each item', () async {
       when(
         () => dio.get<dynamic>(
@@ -166,18 +160,13 @@ void main() {
       verify(
         () => dio.get<dynamic>(
           '/api/v1/printing/external/filaments',
-          queryParameters: {
-            'page': 1,
-            'limit': 20,
-            'sourceId': 'src-1',
-          },
+          queryParameters: {'page': 1, 'limit': 20, 'sourceId': 'src-1'},
           cancelToken: any(named: 'cancelToken'),
         ),
       ).called(1);
     });
 
-    test(
-        'browseCatalog forwards Vue facet filters (sourceId/material/'
+    test('browseCatalog forwards Vue facet filters (sourceId/material/'
         'manufacturer/diameter/densityMin/densityMax/color)', () async {
       when(
         () => dio.get<dynamic>(
@@ -258,93 +247,96 @@ void main() {
       ).called(1);
     });
 
-    test('importCatalogEntry with sourceId forwards ?sourceId on the URL',
-        () async {
-      when(
-        () => dio.post<Map<String, dynamic>>(
-          any(),
-          data: any(named: 'data'),
-          queryParameters: any(named: 'queryParameters'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (invocation) async => _resp<Map<String, dynamic>>({
-          'id': 'mat-1',
-          'name': 'Custom Name',
-          'material': 'PLA',
-          'density': 1.24,
-          'colors': <String>[],
-        }),
-      );
-
-      await repo.importCatalogEntry(
-        'a6fcff3c-db27-4cad-9d3a-701287b69e1d',
-        const ExternalFilamentImportRequest(name: 'Custom Name'),
-        sourceId: 'src-1',
-      );
-
-      final captured = verify(
-        () => dio.post<Map<String, dynamic>>(
-          captureAny(),
-          data: any(
-            named: 'data',
-            that: predicate<Map<String, dynamic>>(
-              (m) => m['name'] == 'Custom Name',
-            ),
+    test(
+      'importCatalogEntry with sourceId forwards ?sourceId on the URL',
+      () async {
+        when(
+          () => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            queryParameters: any(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
           ),
-          queryParameters: captureAny(named: 'queryParameters'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).captured;
-      expect(
-        captured.first,
-        '/api/v1/printing/external/filaments/'
-            'a6fcff3c-db27-4cad-9d3a-701287b69e1d/import',
-      );
-      final params = captured.last as Map<String, dynamic>;
-      expect(params['sourceId'], 'src-1');
-    });
+        ).thenAnswer(
+          (invocation) async => _resp<Map<String, dynamic>>({
+            'id': 'mat-1',
+            'name': 'Custom Name',
+            'material': 'PLA',
+            'density': 1.24,
+            'colors': <String>[],
+          }),
+        );
 
-    test('importCatalogEntry without sourceId omits ?sourceId (legacy path)',
-        () async {
-      when(
-        () => dio.post<Map<String, dynamic>>(
-          any(),
-          data: any(named: 'data'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (invocation) async => _resp<Map<String, dynamic>>({
-          'id': 'mat-1',
-          'name': 'Custom Name',
-          'material': 'PLA',
-        }),
-      );
+        await repo.importCatalogEntry(
+          'a6fcff3c-db27-4cad-9d3a-701287b69e1d',
+          const ExternalFilamentImportRequest(name: 'Custom Name'),
+          sourceId: 'src-1',
+        );
 
-      await repo.importCatalogEntry(
-        'ext-1',
-        const ExternalFilamentImportRequest(name: 'Custom Name'),
-      );
-
-      verify(
-        () => dio.post<Map<String, dynamic>>(
-          '/api/v1/printing/external/filaments/ext-1/import',
-          data: {'name': 'Custom Name'},
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).called(1);
-      verifyNever(
-        () => dio.post<Map<String, dynamic>>(
-          any(),
-          data: any(named: 'data'),
-          queryParameters: any(named: 'queryParameters'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      );
-    });
+        final captured = verify(
+          () => dio.post<Map<String, dynamic>>(
+            captureAny(),
+            data: any(
+              named: 'data',
+              that: predicate<Map<String, dynamic>>(
+                (m) => m['name'] == 'Custom Name',
+              ),
+            ),
+            queryParameters: captureAny(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).captured;
+        expect(
+          captured.first,
+          '/api/v1/printing/external/filaments/'
+          'a6fcff3c-db27-4cad-9d3a-701287b69e1d/import',
+        );
+        final params = captured.last as Map<String, dynamic>;
+        expect(params['sourceId'], 'src-1');
+      },
+    );
 
     test(
-        'importCatalogEntry 409 with candidate+existing throws '
+      'importCatalogEntry without sourceId omits ?sourceId (legacy path)',
+      () async {
+        when(
+          () => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (invocation) async => _resp<Map<String, dynamic>>({
+            'id': 'mat-1',
+            'name': 'Custom Name',
+            'material': 'PLA',
+          }),
+        );
+
+        await repo.importCatalogEntry(
+          'ext-1',
+          const ExternalFilamentImportRequest(name: 'Custom Name'),
+        );
+
+        verify(
+          () => dio.post<Map<String, dynamic>>(
+            '/api/v1/printing/external/filaments/ext-1/import',
+            data: {'name': 'Custom Name'},
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
+        verifyNever(
+          () => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            queryParameters: any(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        );
+      },
+    );
+
+    test('importCatalogEntry 409 with candidate+existing throws '
         'FilamentNameConflictException carrying parsed payloads', () async {
       when(
         () => dio.post<Map<String, dynamic>>(
@@ -358,7 +350,8 @@ void main() {
           'externalId': '3dxtech_asa_3dxmaxblack_1000_175_p',
           'candidate': {
             'externalId': '3dxtech_asa_3dxmaxblack_1000_175_p',
-            'manufacturerExternalId': 'spoolmandb-mfr-06c7320634c4d6876a5430a1454706d7',
+            'manufacturerExternalId':
+                'spoolmandb-mfr-06c7320634c4d6876a5430a1454706d7',
             'manufacturerName': '3DXTECH',
             'name': '3DXMAX Black',
             'material': 'ASA',
@@ -378,8 +371,7 @@ void main() {
               'id': '1670bc1e-995b-498d-bf42-e284ea6736ae',
               'name': '3DXTECH',
               'comment': '',
-              'externalId':
-                  'spoolmandb-mfr-06c7320634c4d6876a5430a1454706d7',
+              'externalId': 'spoolmandb-mfr-06c7320634c4d6876a5430a1454706d7',
             },
             'colorName': '3DXMAX Black',
             'colors': ['#000000'],
@@ -410,8 +402,7 @@ void main() {
       }
     });
 
-    test(
-        'importCatalogEntry 409 without candidate/existing falls back to '
+    test('importCatalogEntry 409 without candidate/existing falls back to '
         'generic ConflictException', () async {
       when(
         () => dio.post<Map<String, dynamic>>(
@@ -453,8 +444,7 @@ void main() {
       ).called(1);
     });
 
-    test(
-        'syncExternalCatalog parses optional skipped count and error rows '
+    test('syncExternalCatalog parses optional skipped count and error rows '
         'returned by the backend', () async {
       when(
         () => dio.post<Map<String, dynamic>>(
@@ -495,7 +485,9 @@ void main() {
         }),
       );
 
-      final preview = await repo.previewExternalJson('https://example.com/x.json');
+      final preview = await repo.previewExternalJson(
+        'https://example.com/x.json',
+      );
       expect(preview.sourceFormat, 'spoolmandb');
       expect(preview.items, isEmpty);
       expect(preview.total, 0);
@@ -508,27 +500,27 @@ void main() {
       ).called(1);
     });
 
-    test('bulkImportCatalog forwards per-row sourceId in the items body',
-        () async {
-      when(
-        () => dio.post<Map<String, dynamic>>(
-          any(),
-          data: any(named: 'data'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (invocation) async => _resp<Map<String, dynamic>>({
-          'imported': [
-            {'externalId': 'a', 'id': 'mat-a'},
-          ],
-          'skipped': <Map<String, dynamic>>[],
-          'errors': <Map<String, dynamic>>[],
-          'conflicts': <Map<String, dynamic>>[],
-        }),
-      );
+    test(
+      'bulkImportCatalog forwards per-row sourceId in the items body',
+      () async {
+        when(
+          () => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (invocation) async => _resp<Map<String, dynamic>>({
+            'imported': [
+              {'externalId': 'a', 'id': 'mat-a'},
+            ],
+            'skipped': <Map<String, dynamic>>[],
+            'errors': <Map<String, dynamic>>[],
+            'conflicts': <Map<String, dynamic>>[],
+          }),
+        );
 
-      await repo.bulkImportCatalog(
-        const [
+        await repo.bulkImportCatalog(const [
           CatalogCandidate(
             externalId: 'a',
             manufacturerExternalId: 'm',
@@ -551,25 +543,25 @@ void main() {
             colorName: 'C',
             sourceId: 'src-2',
           ),
-        ],
-      );
+        ]);
 
-      verify(
-        () => dio.post<Map<String, dynamic>>(
-          '/api/v1/printing/external/filaments/bulk-import',
-          data: any(
-            named: 'data',
-            that: predicate<Map<String, dynamic>>((m) {
-              final items = m['items'] as List;
-              return items.length == 2 &&
-                  (items.first as Map)['sourceId'] == 'src-1' &&
-                  (items.last as Map)['sourceId'] == 'src-2';
-            }),
+        verify(
+          () => dio.post<Map<String, dynamic>>(
+            '/api/v1/printing/external/filaments/bulk-import',
+            data: any(
+              named: 'data',
+              that: predicate<Map<String, dynamic>>((m) {
+                final items = m['items'] as List;
+                return items.length == 2 &&
+                    (items.first as Map)['sourceId'] == 'src-1' &&
+                    (items.last as Map)['sourceId'] == 'src-2';
+              }),
+            ),
+            cancelToken: any(named: 'cancelToken'),
           ),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).called(1);
-    });
+        ).called(1);
+      },
+    );
 
     test('bulkImportCatalog posts items and parses imported/skipped/errors/'
         'conflicts', () async {
@@ -638,7 +630,8 @@ void main() {
           data: any(
             named: 'data',
             that: predicate<Map<String, dynamic>>(
-              (m) => (m['items'] as List).length == 1 &&
+              (m) =>
+                  (m['items'] as List).length == 1 &&
                   (m['items'] as List).first is Map<String, dynamic>,
             ),
           ),
@@ -647,194 +640,199 @@ void main() {
       ).called(1);
     });
 
-    test('bulkResolveExternalFilaments POSTs resolutions to bulk-resolve',
-        () async {
-      when(
-        () => dio.post<Map<String, dynamic>>(
-          any(),
-          data: any(named: 'data'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (invocation) async => _resp<Map<String, dynamic>>({
-          'imported': [
-            {'externalId': 'a', 'id': 'mat-a'},
-          ],
-          'skipped': <Map<String, dynamic>>[],
-          'errors': <Map<String, dynamic>>[],
-          'conflicts': <Map<String, dynamic>>[],
-        }),
-      );
+    test(
+      'bulkResolveExternalFilaments POSTs resolutions to bulk-resolve',
+      () async {
+        when(
+          () => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (invocation) async => _resp<Map<String, dynamic>>({
+            'imported': [
+              {'externalId': 'a', 'id': 'mat-a'},
+            ],
+            'skipped': <Map<String, dynamic>>[],
+            'errors': <Map<String, dynamic>>[],
+            'conflicts': <Map<String, dynamic>>[],
+          }),
+        );
 
-      const resolutions = [
-        ConflictResolutionOut(
-          externalId: 'a',
-          candidate: CatalogCandidate(
+        const resolutions = [
+          ConflictResolutionOut(
             externalId: 'a',
-            manufacturerExternalId: 'm',
-            manufacturerName: 'M',
-            name: 'N',
-            material: 'PLA',
-            density: 1.24,
-            diameter: 1.75,
-            colorName: 'C',
-          ),
-          action: ConflictAction.replace,
-        ),
-      ];
-
-      final result = await repo.bulkResolveExternalFilaments(resolutions);
-      expect(result.imported.first.externalId, 'a');
-      verify(
-        () => dio.post<Map<String, dynamic>>(
-          '/api/v1/printing/external/filaments/bulk-resolve',
-          data: any(
-            named: 'data',
-            that: predicate<Map<String, dynamic>>(
-              (m) => (m['resolutions'] as List).length == 1,
+            candidate: CatalogCandidate(
+              externalId: 'a',
+              manufacturerExternalId: 'm',
+              manufacturerName: 'M',
+              name: 'N',
+              material: 'PLA',
+              density: 1.24,
+              diameter: 1.75,
+              colorName: 'C',
             ),
+            action: ConflictAction.replace,
           ),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).called(1);
-    });
+        ];
 
-    test('fetchCatalogFacets GETs /external/filaments/facets with filters',
-        () async {
-      when(
-        () => dio.get<Map<String, dynamic>>(
-          any(),
-          queryParameters: any(named: 'queryParameters'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (invocation) async => _resp<Map<String, dynamic>>({
-          'materials': ['PLA', 'PETG'],
-          'manufacturers': ['Polymaker'],
-          'diameters': [1.75, 2.85],
-          'colors': ['#ff0000'],
-        }),
-      );
+        final result = await repo.bulkResolveExternalFilaments(resolutions);
+        expect(result.imported.first.externalId, 'a');
+        verify(
+          () => dio.post<Map<String, dynamic>>(
+            '/api/v1/printing/external/filaments/bulk-resolve',
+            data: any(
+              named: 'data',
+              that: predicate<Map<String, dynamic>>(
+                (m) => (m['resolutions'] as List).length == 1,
+              ),
+            ),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
+      },
+    );
 
-      final facets = await repo.fetchCatalogFacets(
-        sourceId: 'src-1',
-        material: 'PLA',
-        manufacturer: 'Polymaker',
-        diameter: 1.75,
-        densityMin: 1.1,
-        densityMax: 1.4,
-        color: '#ff0000',
-      );
-      expect(facets.materials, ['PLA', 'PETG']);
-      expect(facets.manufacturers, ['Polymaker']);
-      expect(facets.diameters, [1.75, 2.85]);
-      expect(facets.colors, ['#ff0000']);
-      verify(
-        () => dio.get<Map<String, dynamic>>(
-          '/api/v1/printing/external/filaments/facets',
-          queryParameters: {
-            'sourceId': 'src-1',
-            'material': 'PLA',
-            'manufacturer': 'Polymaker',
-            'diameter': 1.75,
-            'densityMin': 1.1,
-            'densityMax': 1.4,
-            'color': '#ff0000',
-          },
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).called(1);
-    });
+    test(
+      'fetchCatalogFacets GETs /external/filaments/facets with filters',
+      () async {
+        when(
+          () => dio.get<Map<String, dynamic>>(
+            any(),
+            queryParameters: any(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (invocation) async => _resp<Map<String, dynamic>>({
+            'materials': ['PLA', 'PETG'],
+            'manufacturers': ['Polymaker'],
+            'diameters': [1.75, 2.85],
+            'colors': ['#ff0000'],
+          }),
+        );
+
+        final facets = await repo.fetchCatalogFacets(
+          sourceId: 'src-1',
+          material: 'PLA',
+          manufacturer: 'Polymaker',
+          diameter: 1.75,
+          densityMin: 1.1,
+          densityMax: 1.4,
+          color: '#ff0000',
+        );
+        expect(facets.materials, ['PLA', 'PETG']);
+        expect(facets.manufacturers, ['Polymaker']);
+        expect(facets.diameters, [1.75, 2.85]);
+        expect(facets.colors, ['#ff0000']);
+        verify(
+          () => dio.get<Map<String, dynamic>>(
+            '/api/v1/printing/external/filaments/facets',
+            queryParameters: {
+              'sourceId': 'src-1',
+              'material': 'PLA',
+              'manufacturer': 'Polymaker',
+              'diameter': 1.75,
+              'densityMin': 1.1,
+              'densityMax': 1.4,
+              'color': '#ff0000',
+            },
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
+      },
+    );
   });
 
   group('catalog sources — Vue parity', () {
-    test('listCatalogSources GETs /catalog/sources with optional filter',
-        () async {
-      when(
-        () => dio.get<dynamic>(
-          any(),
-          queryParameters: any(named: 'queryParameters'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (invocation) async => _resp<dynamic>({
-          'items': [
-            {
-              'id': 'src-1',
-              'name': 'Official',
-              'kind': 'builtin_spoolmandb',
-              'url': 'https://github.com/...',
-              'enabled': true,
-              'createdAt': '2026-01-01T00:00:00Z',
-              'updatedAt': '2026-01-01T00:00:00Z',
-            },
-          ],
-          'total': 1,
-          'page': 1,
-          'pageSize': 100,
-        }),
-      );
-
-      final sources = await repo.listCatalogSources(enabledOnly: true);
-      expect(sources, hasLength(1));
-      expect(sources.first.id, 'src-1');
-      expect(sources.first.kind, CatalogSourceKind.builtinSpoolmandb);
-      verify(
-        () => dio.get<dynamic>(
-          '/api/v1/printing/catalog/sources',
-          queryParameters: {
-            'enabledOnly': 'true',
-            'page': 1,
-            'limit': 100,
-          },
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).called(1);
-    });
-
-    test('createCatalogSource POSTs the source body and parses the response',
-        () async {
-      when(
-        () => dio.post<Map<String, dynamic>>(
-          any(),
-          data: any(named: 'data'),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer(
-        (invocation) async => _resp<Map<String, dynamic>>({
-          'id': 'src-2',
-          'name': 'Custom',
-          'kind': 'json_url',
-          'url': 'https://example.com/x.json',
-          'enabled': true,
-          'createdAt': '2026-01-01T00:00:00Z',
-          'updatedAt': '2026-01-01T00:00:00Z',
-        }),
-      );
-
-      final source = await repo.createCatalogSource(
-        const CatalogSourceCreate(
-          name: 'Custom',
-          kind: CatalogSourceKind.jsonUrl,
-          url: 'https://example.com/x.json',
-        ),
-      );
-      expect(source.id, 'src-2');
-      verify(
-        () => dio.post<Map<String, dynamic>>(
-          '/api/v1/printing/catalog/sources',
-          data: any(
-            named: 'data',
-            that: predicate<Map<String, dynamic>>(
-              (m) => m['name'] == 'Custom' &&
-                  m['kind'] == 'json_url' &&
-                  m['url'] == 'https://example.com/x.json',
-            ),
+    test(
+      'listCatalogSources GETs /catalog/sources with optional filter',
+      () async {
+        when(
+          () => dio.get<dynamic>(
+            any(),
+            queryParameters: any(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
           ),
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).called(1);
-    });
+        ).thenAnswer(
+          (invocation) async => _resp<dynamic>({
+            'items': [
+              {
+                'id': 'src-1',
+                'name': 'Official',
+                'kind': 'builtin_spoolmandb',
+                'url': 'https://github.com/...',
+                'enabled': true,
+                'createdAt': '2026-01-01T00:00:00Z',
+                'updatedAt': '2026-01-01T00:00:00Z',
+              },
+            ],
+            'total': 1,
+            'page': 1,
+            'pageSize': 100,
+          }),
+        );
+
+        final sources = await repo.listCatalogSources(enabledOnly: true);
+        expect(sources, hasLength(1));
+        expect(sources.first.id, 'src-1');
+        expect(sources.first.kind, CatalogSourceKind.builtinSpoolmandb);
+        verify(
+          () => dio.get<dynamic>(
+            '/api/v1/printing/catalog/sources',
+            queryParameters: {'enabledOnly': 'true', 'page': 1, 'limit': 100},
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
+      },
+    );
+
+    test(
+      'createCatalogSource POSTs the source body and parses the response',
+      () async {
+        when(
+          () => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (invocation) async => _resp<Map<String, dynamic>>({
+            'id': 'src-2',
+            'name': 'Custom',
+            'kind': 'json_url',
+            'url': 'https://example.com/x.json',
+            'enabled': true,
+            'createdAt': '2026-01-01T00:00:00Z',
+            'updatedAt': '2026-01-01T00:00:00Z',
+          }),
+        );
+
+        final source = await repo.createCatalogSource(
+          const CatalogSourceCreate(
+            name: 'Custom',
+            kind: CatalogSourceKind.jsonUrl,
+            url: 'https://example.com/x.json',
+          ),
+        );
+        expect(source.id, 'src-2');
+        verify(
+          () => dio.post<Map<String, dynamic>>(
+            '/api/v1/printing/catalog/sources',
+            data: any(
+              named: 'data',
+              that: predicate<Map<String, dynamic>>(
+                (m) =>
+                    m['name'] == 'Custom' &&
+                    m['kind'] == 'json_url' &&
+                    m['url'] == 'https://example.com/x.json',
+              ),
+            ),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).called(1);
+      },
+    );
 
     test('updateCatalogSource PUTs the source body', () async {
       when(
@@ -876,15 +874,10 @@ void main() {
 
     test('deleteCatalogSource DELETEs the source by id', () async {
       when(
-        () => dio.delete<void>(
-          any(),
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () => dio.delete<void>(any(), cancelToken: any(named: 'cancelToken')),
       ).thenAnswer(
-        (invocation) async => Response<void>(
-          requestOptions: _options(),
-          statusCode: 204,
-        ),
+        (invocation) async =>
+            Response<void>(requestOptions: _options(), statusCode: 204),
       );
 
       await repo.deleteCatalogSource('src-1');

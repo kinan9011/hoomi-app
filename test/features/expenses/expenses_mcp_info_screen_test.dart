@@ -70,15 +70,14 @@ void main() {
 }
 
 class _StubController extends McpInfoController {
-  _StubController(McpInfoState initial, this._repo)
+  _StubController(McpInfoState initial, ExpensesRepository repo)
     : super(
-        repository: _repo,
+        repository: repo,
         endpoint: '/api/v1/expenses/mcp',
         cancelToken: CancelToken(),
       ) {
     state = initial;
   }
-  final ExpensesRepository _repo;
 }
 
 class _StubRepo extends ExpensesRepository {

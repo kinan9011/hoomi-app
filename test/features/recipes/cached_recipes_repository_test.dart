@@ -1,6 +1,3 @@
-import 'dart:convert';
-
-import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
@@ -15,22 +12,26 @@ import 'package:mocktail/mocktail.dart';
 class _MockRecipesRepository extends Mock implements RecipesRepository {
   _MockRecipesRepository() {
     registerFallbackValue(const RecipeQuery());
-    registerFallbackValue(RecipeUpdate(
-      name: '',
-      description: '',
-      servings: 0,
-      prepTime: 0,
-      cookTime: 0,
-      instructions: '',
-    ));
-    registerFallbackValue(RecipeCreate(
-      name: '',
-      description: '',
-      servings: 0,
-      prepTime: 0,
-      cookTime: 0,
-      instructions: '',
-    ));
+    registerFallbackValue(
+      RecipeUpdate(
+        name: '',
+        description: '',
+        servings: 0,
+        prepTime: 0,
+        cookTime: 0,
+        instructions: '',
+      ),
+    );
+    registerFallbackValue(
+      RecipeCreate(
+        name: '',
+        description: '',
+        servings: 0,
+        prepTime: 0,
+        cookTime: 0,
+        instructions: '',
+      ),
+    );
   }
 }
 
@@ -95,8 +96,9 @@ void main() {
 
   group('fetchRecipes', () {
     test('cache miss falls through and writes through', () async {
-      when(() => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [summary(id: 'r1')]);
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [summary(id: 'r1')]);
 
       final result = await repo.fetchRecipes(const RecipeQuery());
       expect(result, hasLength(1));
@@ -105,8 +107,9 @@ void main() {
     });
 
     test('cache hit returns from cache without network', () async {
-      when(() => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [summary(id: 'r1')]);
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [summary(id: 'r1')]);
       await repo.fetchRecipes(const RecipeQuery());
       await Future<void>.delayed(Duration.zero);
       final r2 = await repo.fetchRecipes(const RecipeQuery());
@@ -115,12 +118,14 @@ void main() {
     });
 
     test('group isolation', () async {
-      when(() => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [summary(id: 'r1')]);
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [summary(id: 'r1')]);
       await repo.fetchRecipes(const RecipeQuery());
       groupId = 2;
-      when(() => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [summary(id: 'r2')]);
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [summary(id: 'r2')]);
       final r = await repo.fetchRecipes(const RecipeQuery());
       expect(r.first.id, 'r2');
     });
@@ -128,8 +133,9 @@ void main() {
 
   group('fetchRecipe', () {
     test('cache hit returns from cache', () async {
-      when(() => inner.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => detail(id: 'r1'));
+      when(
+        () => inner.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => detail(id: 'r1'));
       await repo.fetchRecipe('r1');
       await Future<void>.delayed(Duration.zero);
       final d = await repo.fetchRecipe('r1');
@@ -139,8 +145,9 @@ void main() {
 
   group('createRecipe', () {
     test('enqueues outbox row with operation=create', () async {
-      when(() => inner.createRecipe(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => detail(id: 'r1'));
+      when(
+        () => inner.createRecipe(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => detail(id: 'r1'));
 
       await repo.createRecipe(
         const RecipeCreate(
@@ -161,65 +168,82 @@ void main() {
   });
 
   group('updateRecipe', () {
-    test('enqueues outbox row with operation=update and writes cache', () async {
-      when(() => inner.updateRecipe(any(), any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((inv) async {
-        return detail(id: inv.positionalArguments.first as String);
-      });
+    test(
+      'enqueues outbox row with operation=update and writes cache',
+      () async {
+        when(
+          () => inner.updateRecipe(
+            any(),
+            any(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((inv) async {
+          return detail(id: inv.positionalArguments.first as String);
+        });
 
-      await repo.updateRecipe(
-        'r1',
-        const RecipeUpdate(
-          name: 'Updated',
-          description: '',
-          servings: 4,
-          prepTime: 10,
-          cookTime: 20,
-          instructions: '',
-        ),
-      );
+        await repo.updateRecipe(
+          'r1',
+          const RecipeUpdate(
+            name: 'Updated',
+            description: '',
+            servings: 4,
+            prepTime: 10,
+            cookTime: 20,
+            instructions: '',
+          ),
+        );
 
-      final outboxRows = await db.select(db.outboxEntries).get();
-      expect(outboxRows, hasLength(1));
-      expect(outboxRows.first.operation, 'update');
+        final outboxRows = await db.select(db.outboxEntries).get();
+        expect(outboxRows, hasLength(1));
+        expect(outboxRows.first.operation, 'update');
 
-      final cached = await (db.select(db.cachedEntities)
-            ..where((t) => t.entityType.equals('recipe'))
-            ..where((t) => t.entityId.equals('r1')))
-          .get();
-      expect(cached, hasLength(1));
-    });
+        final cached =
+            await (db.select(db.cachedEntities)
+                  ..where((t) => t.entityType.equals('recipe'))
+                  ..where((t) => t.entityId.equals('r1')))
+                .get();
+        expect(cached, hasLength(1));
+      },
+    );
   });
 
   group('deleteRecipe', () {
-    test('enqueues delete, soft-deletes cache row, marks registry clear', () async {
-      when(() => inner.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => detail(id: 'r1'));
-      await repo.fetchRecipe('r1');
-      registry.markPending('r1');
+    test(
+      'enqueues delete, soft-deletes cache row, marks registry clear',
+      () async {
+        when(
+          () =>
+              inner.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async => detail(id: 'r1'));
+        await repo.fetchRecipe('r1');
+        registry.markPending('r1');
 
-      when(() => inner.deleteRecipe(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async {});
+        when(
+          () =>
+              inner.deleteRecipe(any(), cancelToken: any(named: 'cancelToken')),
+        ).thenAnswer((_) async {});
 
-      await repo.deleteRecipe('r1');
+        await repo.deleteRecipe('r1');
 
-      final outboxRows = await db.select(db.outboxEntries).get();
-      expect(outboxRows, hasLength(1));
-      expect(outboxRows.first.operation, 'delete');
+        final outboxRows = await db.select(db.outboxEntries).get();
+        expect(outboxRows, hasLength(1));
+        expect(outboxRows.first.operation, 'delete');
 
-      final cached = await (db.select(db.cachedEntities)
-            ..where((t) => t.entityType.equals('recipe'))
-            ..where((t) => t.entityId.equals('r1')))
-          .get();
-      expect(cached, isEmpty);
-    });
+        final cached =
+            await (db.select(db.cachedEntities)
+                  ..where((t) => t.entityType.equals('recipe'))
+                  ..where((t) => t.entityId.equals('r1')))
+                .get();
+        expect(cached, isEmpty);
+      },
+    );
   });
 
   group('invalidate', () {
     test('invalidateAllRecipes clears all rows', () async {
-      when(() => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => [summary(id: 'r1'), summary(id: 'r2')]);
+      when(
+        () => inner.fetchRecipes(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => [summary(id: 'r1'), summary(id: 'r2')]);
       await repo.fetchRecipes(const RecipeQuery());
       await repo.invalidateAllRecipes();
       final rows = await db.select(db.cachedEntities).get();

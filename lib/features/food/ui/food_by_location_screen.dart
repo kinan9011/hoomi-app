@@ -6,6 +6,9 @@ import 'package:intl/intl.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/food_by_location_provider.dart';
 
@@ -29,8 +32,7 @@ class FoodByLocationScreen extends ConsumerStatefulWidget {
       _FoodByLocationScreenState();
 }
 
-class _FoodByLocationScreenState
-    extends ConsumerState<FoodByLocationScreen> {
+class _FoodByLocationScreenState extends ConsumerState<FoodByLocationScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
 
@@ -49,7 +51,8 @@ class _FoodByLocationScreenState
 
   Future<void> _refresh() async {
     try {
-      await ref.refresh(foodByLocationProvider.future);
+      ref.invalidate(foodByLocationProvider);
+      await ref.read(foodByLocationProvider.future);
     } catch (_) {
       // The provider state renders the localized error UI.
     }
@@ -73,17 +76,19 @@ class _FoodByLocationScreenState
 
   List<_LocationBucket> _filterAndSort(List<_LocationBucket> buckets) {
     final normalizedQuery = _query.trim().toLowerCase();
-    final filtered = buckets.where((bucket) {
-      final matchesQuery =
-          normalizedQuery.isEmpty ||
+    final filtered = buckets
+        .where((bucket) {
+          final matchesQuery =
+              normalizedQuery.isEmpty ||
               bucket.displayName.toLowerCase().contains(normalizedQuery);
-      final matchesFilter = switch (_filter) {
-        _LocationFilter.all => true,
-        _LocationFilter.assigned => bucket.hasLocation,
-        _LocationFilter.unassigned => !bucket.hasLocation,
-      };
-      return matchesQuery && matchesFilter;
-    }).toList(growable: false);
+          final matchesFilter = switch (_filter) {
+            _LocationFilter.all => true,
+            _LocationFilter.assigned => bucket.hasLocation,
+            _LocationFilter.unassigned => !bucket.hasLocation,
+          };
+          return matchesQuery && matchesFilter;
+        })
+        .toList(growable: false);
 
     final sorted = List<_LocationBucket>.of(filtered);
     sorted.sort((left, right) {
@@ -116,27 +121,22 @@ class _FoodByLocationScreenState
         ],
       ),
       body: asyncGroups.when(
-        loading: () => _ScreenState(
-          icon: Icons.place_outlined,
-          title: l10n.foodByLocationLoading,
-          loading: true,
-        ),
-        error: (_, __) => _ScreenState(
-          icon: Icons.cloud_off_outlined,
-          title: l10n.foodByLocationError,
-          actionLabel: l10n.foodByLocationRetry,
-          onAction: _refresh,
+        loading: () => LoadingView(message: l10n.foodByLocationLoading),
+        error: (_, __) => ErrorView(
+          message: l10n.foodByLocationError,
+          onRetry: _refresh,
+          retryLabel: l10n.foodByLocationRetry,
         ),
         data: (groups) {
           final buckets = groups
               .map(
                 (group) => _LocationBucket(
-              locationId: group.locationId,
-              locationName: group.locationName,
-              count: group.count,
-              noLocationLabel: l10n.foodByLocationNoLocation,
-            ),
-          )
+                  locationId: group.locationId,
+                  locationName: group.locationName,
+                  count: group.count,
+                  noLocationLabel: l10n.foodByLocationNoLocation,
+                ),
+              )
               .toList(growable: false);
 
           return _buildLoadedContent(context, buckets);
@@ -146,15 +146,14 @@ class _FoodByLocationScreenState
   }
 
   Widget _buildLoadedContent(
-      BuildContext context,
-      List<_LocationBucket> buckets,
-      ) {
-    final l10n = AppLocalizations.of(context)!;
+    BuildContext context,
+    List<_LocationBucket> buckets,
+  ) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final filteredBuckets = _filterAndSort(buckets);
     final totalItems = buckets.fold<int>(
       0,
-          (total, bucket) => total + bucket.count,
+      (total, bucket) => total + bucket.count,
     );
 
     return LayoutBuilder(
@@ -188,8 +187,10 @@ class _FoodByLocationScreenState
                       totalItems: totalItems,
                       onQueryChanged: (value) => setState(() => _query = value),
                       onClearSearch: _clearSearch,
-                      onFilterChanged: (value) => setState(() => _filter = value),
-                      onSortChanged: (value) => setState(() => _sortKey = value),
+                      onFilterChanged: (value) =>
+                          setState(() => _filter = value),
+                      onSortChanged: (value) =>
+                          setState(() => _sortKey = value),
                       onDirectionChanged: () =>
                           setState(() => _ascending = !_ascending),
                       onViewModeChanged: (value) =>
@@ -219,7 +220,7 @@ class _FoodByLocationScreenState
                   context,
                   key: ValueKey(
                     '${_viewMode.name}-${_filter.name}-${_sortKey.name}-'
-                        '$_ascending-$_query-${filteredBuckets.length}',
+                    '$_ascending-$_query-${filteredBuckets.length}',
                   ),
                   allBuckets: buckets,
                   filteredBuckets: filteredBuckets,
@@ -233,11 +234,11 @@ class _FoodByLocationScreenState
   }
 
   Widget _buildResults(
-      BuildContext context, {
-        required Key key,
-        required List<_LocationBucket> allBuckets,
-        required List<_LocationBucket> filteredBuckets,
-      }) {
+    BuildContext context, {
+    required Key key,
+    required List<_LocationBucket> allBuckets,
+    required List<_LocationBucket> filteredBuckets,
+  }) {
     final l10n = AppLocalizations.of(context)!;
 
     if (allBuckets.isEmpty) {

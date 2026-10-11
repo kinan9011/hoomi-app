@@ -335,6 +335,72 @@ class WardrobeUnknownLocationsResponse with _$WardrobeUnknownLocationsResponse {
   ) => _$WardrobeUnknownLocationsResponseFromJson(json);
 }
 
+// ─── Bulk operations (Wave 5 addition, not in the Phase 0 freeze) ────────────
+//
+// `POST /bulk` — owner-only. Only `move` and `soft_delete` exist server-side
+// today (`add_tag`/`remove_tag`/`set_status` are Phase 6+, per the backend's
+// own bulksvc header). `args.move` mirrors [WardrobeMoveRequest] verbatim.
+// Each item is applied independently — one item failing never blocks the
+// rest, so a partial result (some `applied`, some `skipped`/`errors`) is the
+// normal case, not an error state.
+
+@freezed
+class WardrobeBulkRequest with _$WardrobeBulkRequest {
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+  const factory WardrobeBulkRequest({
+    required String op,
+    required List<String> itemIds,
+    Map<String, dynamic>? args,
+  }) = _WardrobeBulkRequest;
+
+  factory WardrobeBulkRequest.fromJson(Map<String, dynamic> json) =>
+      _$WardrobeBulkRequestFromJson(json);
+}
+
+@freezed
+class WardrobeBulkIssue with _$WardrobeBulkIssue {
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+  const factory WardrobeBulkIssue({
+    required String itemId,
+    required String reason,
+  }) = _WardrobeBulkIssue;
+
+  factory WardrobeBulkIssue.fromJson(Map<String, dynamic> json) =>
+      _$WardrobeBulkIssueFromJson(json);
+}
+
+/// `undoId`/`undoExpiresAt` are only meaningful when at least one item was
+/// `applied` — the backend writes no undo row otherwise, but (due to Go's
+/// `omitempty` not dropping a non-pointer zero value) may still send back a
+/// zero uuid / zero time rather than omitting the fields. Treat the nil
+/// uuid (`00000000-0000-0000-0000-000000000000`) as "no undo available".
+@freezed
+class WardrobeBulkResult with _$WardrobeBulkResult {
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+  const factory WardrobeBulkResult({
+    @Default(<String>[]) List<String> applied,
+    @Default(<WardrobeBulkIssue>[]) List<WardrobeBulkIssue> skipped,
+    @Default(<WardrobeBulkIssue>[]) List<WardrobeBulkIssue> errors,
+    String? undoId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? undoExpiresAt,
+  }) = _WardrobeBulkResult;
+
+  factory WardrobeBulkResult.fromJson(Map<String, dynamic> json) =>
+      _$WardrobeBulkResultFromJson(json);
+
+  const WardrobeBulkResult._();
+
+  static const _nilUuid = '00000000-0000-0000-0000-000000000000';
+
+  /// Whether this result actually carries a usable undo token — guards
+  /// against the backend's zero-value undoId/undoExpiresAt (see above).
+  bool get hasUndo => undoId != null && undoId != _nilUuid;
+}
+
 // ─── Search + saved views ─────────────────────────────────────────────────────
 
 /// A single filter clause: `{"op": "eq"|"in", "value": ...}` or
@@ -729,8 +795,12 @@ class WardrobeCoverage with _$WardrobeCoverage {
     @Default(0) int wornAtLeastOnce,
     @Default(0) int neverWorn,
     @Default(0) int daysSinceFirstLog,
-    @Default(0) int wearsLast30Days,
-    @Default(0) int gapsInLast90,
+    // FieldRename.snake mis-renders the digit boundary as wears_last30_days /
+    // gaps_in_last90; the backend (statsvc/service.go) sends
+    // wears_last_30_days / gaps_in_last_90 — pin explicitly (same bug class
+    // fixed for WardrobeSuggestionKindStat.total30d in Wave 7).
+    @Default(0) @JsonKey(name: 'wears_last_30_days') int wearsLast30Days,
+    @Default(0) @JsonKey(name: 'gaps_in_last_90') int gapsInLast90,
     @Default(false) bool stale,
     @Default(0.0) double loggedFraction,
   }) = _WardrobeCoverage;
@@ -789,4 +859,59 @@ class WardrobeCostPerWearDashboard with _$WardrobeCostPerWearDashboard {
 
   factory WardrobeCostPerWearDashboard.fromJson(Map<String, dynamic> json) =>
       _$WardrobeCostPerWearDashboardFromJson(json);
+}
+
+// ─── Style profile (Wave 5 addition, not in the Phase 0 freeze) ─────────────
+//
+// `GET/POST /style-profile(/recompute)` — owner-only, deterministic
+// aggregation (no LLM). `profile` is kept as a raw map rather than a strict
+// model: its keys (`counts.by_category/by_color/by_brand/by_pattern/
+// by_material`, `cost_per_wear`, `wear_frequency`, `seasonal_coverage`,
+// `unused_30d`/`unused_90d`) were not independently contract-frozen, so read
+// them defensively. `display` resolves the unused-item id lists to
+// name-bearing rows for direct rendering.
+
+@freezed
+class WardrobeStyleProfileUnusedItem with _$WardrobeStyleProfileUnusedItem {
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+  const factory WardrobeStyleProfileUnusedItem({
+    required String itemId,
+    required String name,
+  }) = _WardrobeStyleProfileUnusedItem;
+
+  factory WardrobeStyleProfileUnusedItem.fromJson(Map<String, dynamic> json) =>
+      _$WardrobeStyleProfileUnusedItemFromJson(json);
+}
+
+@freezed
+class WardrobeStyleProfileDisplay with _$WardrobeStyleProfileDisplay {
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+  const factory WardrobeStyleProfileDisplay({
+    @Default(0) int totalItems,
+    // `fieldRename: snake` doesn't split a letter/digit run like "30d", so
+    // these need an explicit key to hit the real `unused_30d`/`unused_90d`.
+    @JsonKey(name: 'unused_30d')
+    @Default(<WardrobeStyleProfileUnusedItem>[])
+    List<WardrobeStyleProfileUnusedItem> unused30d,
+    @JsonKey(name: 'unused_90d')
+    @Default(<WardrobeStyleProfileUnusedItem>[])
+    List<WardrobeStyleProfileUnusedItem> unused90d,
+  }) = _WardrobeStyleProfileDisplay;
+
+  factory WardrobeStyleProfileDisplay.fromJson(Map<String, dynamic> json) =>
+      _$WardrobeStyleProfileDisplayFromJson(json);
+}
+
+@freezed
+class WardrobeStyleProfileResponse with _$WardrobeStyleProfileResponse {
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+  const factory WardrobeStyleProfileResponse({
+    @Default(<String, dynamic>{}) Map<String, dynamic> profile,
+    String? schemaVersion,
+    @Default(false) bool empty,
+    WardrobeStyleProfileDisplay? display,
+  }) = _WardrobeStyleProfileResponse;
+
+  factory WardrobeStyleProfileResponse.fromJson(Map<String, dynamic> json) =>
+      _$WardrobeStyleProfileResponseFromJson(json);
 }

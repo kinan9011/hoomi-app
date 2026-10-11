@@ -35,14 +35,14 @@ class _ShoppingCompleteSheetState extends ConsumerState<ShoppingCompleteSheet> {
           .completeList(widget.listId);
       if (!mounted) return;
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.shoppingListMarkedComplete)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.shoppingListMarkedComplete)));
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.shoppingListCompleteFailure)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.shoppingListCompleteFailure)));
       setState(() => _submitting = false);
     }
   }
@@ -83,8 +83,8 @@ class _ShoppingCompleteSheetState extends ConsumerState<ShoppingCompleteSheet> {
                   widget.uncheckedItems.isEmpty
                       ? l10n.shoppingCompleteListReady
                       : l10n.shoppingCompleteListUncheckedWarning(
-                    widget.uncheckedItems.length,
-                  ),
+                          widget.uncheckedItems.length,
+                        ),
                   style: theme.textTheme.bodyLarge?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -125,9 +125,9 @@ class _ShoppingCompleteSheetState extends ConsumerState<ShoppingCompleteSheet> {
                       onPressed: _submitting ? null : _submit,
                       icon: _submitting
                           ? const SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
                           : const Icon(Icons.task_alt_outlined),
                       label: Text(
                         widget.uncheckedItems.isEmpty

@@ -54,54 +54,50 @@ class WardrobeWishlistScreen extends ConsumerWidget {
           : null,
       body: SafeArea(
         child: switch (state.status) {
-          WardrobeWishlistStatus.initial ||
-          WardrobeWishlistStatus.loading => Center(
-              child: LoadingView(message: l10n.wardrobeWishlistLoadError),
-            ),
+          WardrobeWishlistStatus.initial || WardrobeWishlistStatus.loading =>
+            Center(child: LoadingView(message: l10n.wardrobeWishlistLoadError)),
           WardrobeWishlistStatus.failure => Center(
-              child: ErrorView(
-                message: l10n.wardrobeWishlistLoadError,
-                retryLabel: l10n.retry,
-                onRetry: controller.retry,
-              ),
+            child: ErrorView(
+              message: l10n.wardrobeWishlistLoadError,
+              retryLabel: l10n.retry,
+              onRetry: controller.retry,
             ),
+          ),
           WardrobeWishlistStatus.empty => Center(
-              child: EmptyStateView(
-                icon: Icons.favorite_border_rounded,
-                title: l10n.wardrobeWishlistEmptyTitle,
-                subtitle: l10n.wardrobeWishlistEmptyBody,
-                action: canManage
-                    ? FilledButton.icon(
-                        icon: const Icon(Icons.add),
-                        label: Text(l10n.wardrobeWishlistNewAction),
-                        onPressed: () =>
-                            context.push(Routes.wardrobeWishlistNew_),
-                      )
-                    : null,
-              ),
+            child: EmptyStateView(
+              icon: Icons.favorite_border_rounded,
+              title: l10n.wardrobeWishlistEmptyTitle,
+              subtitle: l10n.wardrobeWishlistEmptyBody,
+              action: canManage
+                  ? FilledButton.icon(
+                      icon: const Icon(Icons.add),
+                      label: Text(l10n.wardrobeWishlistNewAction),
+                      onPressed: () =>
+                          context.push(Routes.wardrobeWishlistNew_),
+                    )
+                  : null,
             ),
+          ),
           WardrobeWishlistStatus.loaded => RefreshIndicator(
-              onRefresh: controller.refresh,
-              child: ListView.separated(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                itemCount: state.items.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(height: HoomiSpacing.sm),
-                itemBuilder: (context, index) {
-                  final item = state.items[index];
-                  return _WishlistItemTile(
-                    item: item,
-                    isOwner: canManage,
-                    isDeleting: state.pendingDeleteIds.contains(item.id),
-                    onTap: () => context.push(
-                      Routes.wardrobeWishlistDetail_(id: item.id),
-                    ),
-                    onDelete: () =>
-                        _confirmDelete(context, controller, item),
-                  );
-                },
-              ),
+            onRefresh: controller.refresh,
+            child: ListView.separated(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              itemCount: state.items.length,
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: HoomiSpacing.sm),
+              itemBuilder: (context, index) {
+                final item = state.items[index];
+                return _WishlistItemTile(
+                  item: item,
+                  isOwner: canManage,
+                  isDeleting: state.pendingDeleteIds.contains(item.id),
+                  onTap: () =>
+                      context.push(Routes.wardrobeWishlistDetail_(id: item.id)),
+                  onDelete: () => _confirmDelete(context, controller, item),
+                );
+              },
             ),
+          ),
         },
       ),
     );
@@ -186,8 +182,9 @@ class _WishlistItemTile extends StatelessWidget {
                     item.product,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
-                      decoration:
-                          isFulfilled ? TextDecoration.lineThrough : null,
+                      decoration: isFulfilled
+                          ? TextDecoration.lineThrough
+                          : null,
                     ),
                   ),
                 ),
@@ -210,7 +207,9 @@ class _WishlistItemTile extends StatelessWidget {
               runSpacing: HoomiSpacing.xs,
               children: [
                 Chip(
-                  label: Text('${_formatPriority(l10n, item.priority)} priority'),
+                  label: Text(
+                    '${_formatPriority(l10n, item.priority)} priority',
+                  ),
                   visualDensity: VisualDensity.compact,
                 ),
                 if (item.targetPriceMinor > 0)

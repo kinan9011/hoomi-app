@@ -9,7 +9,6 @@ import 'package:hoomi_app/features/printing/data/printing_manufacturers_controll
 import 'package:hoomi_app/features/printing/data/printing_repository.dart';
 import 'package:hoomi_app/features/printing/models/printing_models.dart';
 import 'package:hoomi_app/features/printing/ui/printing_manufacturers_screen.dart';
-import 'package:hoomi_app/features/printing/ui/widgets/printing_manufacturer_form_dialog.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -195,7 +194,9 @@ void main() {
     expect(controller.lastDeleteId, anyOf('mfr-1', 'mfr-2'));
   });
 
-  testWidgets('Phase 149: ManufacturerFormDialog shows externalId field', (tester) async {
+  testWidgets('Phase 149: ManufacturerFormDialog shows externalId field', (
+    tester,
+  ) async {
     final controller = _StubManufacturers(
       repository: _repo(),
       cancelToken: CancelToken(),
@@ -227,4 +228,3 @@ void main() {
 }
 
 // Probe enum kept here so the test compiles even if the screen renames it.
-enum _RowActionProbe { edit, delete }

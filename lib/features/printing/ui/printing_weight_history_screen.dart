@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
@@ -62,11 +63,9 @@ class PrintingWeightHistoryScreen extends ConsumerWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(HoomiSpacing.lg),
-                      child: Center(
-                        child: Text(
-                          l10n.printingWeightHistoryEmpty,
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
+                      child: EmptyStateView(
+                        icon: Icons.history,
+                        title: l10n.printingWeightHistoryEmpty,
                       ),
                     ),
                   ],

@@ -5,14 +5,12 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
@@ -463,7 +461,6 @@ class _PrintingInventoryScreenState
     final state = ref.watch(printingSpoolsControllerProvider);
     final notifier = ref.read(printingSpoolsControllerProvider.notifier);
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final density = ref.watch(appearanceNotifierProvider).density;
 
     if (state.status == PrintingSpoolsStatus.loading &&
         state.allSpools.isEmpty) {
@@ -532,20 +529,6 @@ class _PrintingInventoryScreenState
                   .where((s) => !s.archived)
                   .length;
               final totalArchived = totalAll - totalActive;
-              final lowStockCount =
-                  (state.lowStockSpools ??
-                          state.allSpools
-                              .where(
-                                (s) =>
-                                    s.weightTotal > 0 &&
-                                    s.weightRemaining / s.weightTotal < 0.10,
-                              )
-                              .toList(growable: false))
-                      .length;
-              final remainingG = state.allSpools.fold<double>(
-                0,
-                (acc, s) => acc + s.weightRemaining,
-              );
 
               return CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -697,7 +680,10 @@ class _PrintingInventoryScreenState
                             if (_viewMode == PrintingViewMode.table)
                               IconButton(
                                 tooltip: AppLocalizations.of(context)!.columns,
-                                icon: const Icon(Icons.view_column_outlined, size: 18),
+                                icon: const Icon(
+                                  Icons.view_column_outlined,
+                                  size: 18,
+                                ),
                                 onPressed: _showColumnsSheet,
                               ),
                           ],
@@ -804,147 +790,6 @@ class _PrintingInventoryScreenState
             },
           ),
         ),
-      ),
-    );
-  }
-}
-
-// ─── Stats Strip ─────────────────────────────────────────────────────────────
-
-class _InventoryStatsStrip extends StatelessWidget {
-  const _InventoryStatsStrip({
-    required this.total,
-    required this.active,
-    required this.low,
-    required this.remainingG,
-    required this.density,
-    required this.colors,
-    required this.l10n,
-  });
-
-  final int total;
-  final int active;
-  final int low;
-  final double remainingG;
-  final HoomiDensity density;
-  final HoomiColors colors;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    final tiles = <_StatTile>[
-      _StatTile(
-        label: l10n.printingInventoryStatTotal,
-        value: '$total',
-        icon: Icons.inventory_2_outlined,
-        color: colors.ink,
-      ),
-      _StatTile(
-        label: l10n.printingInventoryStatActive,
-        value: '$active',
-        icon: Icons.check_circle_outline,
-        color: colors.success,
-      ),
-      _StatTile(
-        label: l10n.printingInventoryStatLow,
-        value: '$low',
-        icon: Icons.warning_amber_outlined,
-        color: low > 0 ? colors.warning : colors.inkMuted,
-      ),
-      _StatTile(
-        label: l10n.printingInventoryStatWeight,
-        value: '${remainingG.toStringAsFixed(0)}g',
-        icon: Icons.scale_outlined,
-        color: colors.accent,
-      ),
-    ];
-
-    if (context.isCompact) {
-      return Column(
-        children: [
-          Row(
-            children: [
-              Expanded(child: tiles[0]),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(child: tiles[1]),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Row(
-            children: [
-              Expanded(child: tiles[2]),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(child: tiles[3]),
-            ],
-          ),
-        ],
-      );
-    }
-
-    return Row(
-      children: [
-        for (var i = 0; i < tiles.length; i++) ...[
-          Expanded(child: tiles[i]),
-          if (i < tiles.length - 1) const SizedBox(width: HoomiSpacing.sm),
-        ],
-      ],
-    );
-  }
-}
-
-class _StatTile extends StatelessWidget {
-  const _StatTile({
-    required this.label,
-    required this.value,
-    required this.icon,
-    required this.color,
-  });
-
-  final String label;
-  final String value;
-  final IconData icon;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    return HoomiCard(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.md,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              Icon(icon, size: 16, color: color),
-              const SizedBox(width: HoomiSpacing.xs),
-              Expanded(
-                child: Text(
-                  label,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: colors.inkMuted,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-          Text(
-            value,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: colors.ink,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
       ),
     );
   }

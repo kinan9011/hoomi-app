@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/models/settings_models.dart';
 import '../controllers/notification_preferences_controller.dart';
@@ -42,9 +44,8 @@ class NotificationPreferencesScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.notifPreferencesTitle)),
       body: SafeArea(
         child: state.preferences.when(
-          loading: () =>
-              const Center(child: CircularProgressIndicator.adaptive()),
-          error: (e, _) => Center(child: Text(l10n.notifLoadError)),
+          loading: () => const LoadingView(),
+          error: (e, _) => ErrorView(message: l10n.notifLoadError),
           data: (prefs) => _buildBody(
             context,
             prefs,

@@ -40,7 +40,7 @@ void main() {
         '/subscription-tracker',
         _resolveEnabled(const <String>{}),
       );
-      expect(r, '/dashboard');
+      expect(r, '/dashboard?moduleOff=subscriptionTracker');
     });
 
     test(

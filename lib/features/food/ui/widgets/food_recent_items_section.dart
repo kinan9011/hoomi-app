@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../models/food_models.dart';
 import 'food_item_card.dart';
@@ -23,7 +24,6 @@ class FoodRecentItemsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,11 +36,9 @@ class FoodRecentItemsSection extends StatelessWidget {
         if (items.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-            child: Center(
-              child: Text(
-                l10n.foodItemsEmpty,
-                style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
-              ),
+            child: EmptyStateView(
+              icon: Icons.inventory_2_outlined,
+              title: l10n.foodItemsEmpty,
             ),
           )
         else

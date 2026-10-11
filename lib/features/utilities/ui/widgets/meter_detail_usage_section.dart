@@ -4,6 +4,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/utilities_models.dart';
 import '../utilities_meter_detail_screen.dart';
@@ -20,29 +23,20 @@ class MeterDetailStatsSection extends ConsumerWidget {
     final statsAsync = ref.watch(meterStatsProvider(meter.id));
 
     final body = statsAsync.when<Widget>(
-      loading: () => Padding(
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Center(
-          child: SizedBox(
-            width: 20,
-            height: 20,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          ),
-        ),
+      loading: () => const Padding(
+        padding: EdgeInsets.all(HoomiSpacing.md),
+        child: LoadingView(),
       ),
-      error: (_, _) => Center(
-        child: Text(
-          l10n.utilitiesStatsLoadError,
-          style: TextStyle(fontSize: 13, color: colors.danger),
-        ),
+      error: (_, _) => ErrorView(
+        message: l10n.utilitiesStatsLoadError,
+        onRetry: () => ref.invalidate(meterStatsProvider(meter.id)),
+        retryLabel: l10n.retry,
       ),
       data: (stats) {
         if (stats == null) {
-          return Center(
-            child: Text(
-              l10n.utilitiesStatsLoadError,
-              style: TextStyle(fontSize: 13, color: colors.inkMuted),
-            ),
+          return EmptyStateView(
+            icon: Icons.bar_chart_outlined,
+            title: l10n.utilitiesStatsLoadError,
           );
         }
         final tiles = <Widget>[
@@ -310,29 +304,18 @@ class MeterDetailUsageSection extends ConsumerWidget {
       child: statsAsync.when(
         loading: () => const Padding(
           padding: EdgeInsets.all(HoomiSpacing.md),
-          child: SizedBox(
-            height: 60,
-            child: Center(
-              child: SizedBox(
-                width: 18,
-                height: 18,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            ),
-          ),
+          child: SizedBox(height: 60, child: LoadingView()),
         ),
-        error: (_, _) => Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.sm),
-          child: Text(
-            l10n.utilitiesStatsLoadError,
-            style: TextStyle(color: colors.danger, fontSize: 13),
-          ),
+        error: (_, _) => ErrorView(
+          message: l10n.utilitiesStatsLoadError,
+          onRetry: () => ref.invalidate(meterStatsProvider(meter.id)),
+          retryLabel: l10n.retry,
         ),
         data: (stats) {
           if (stats == null) {
-            return Text(
-              l10n.utilitiesStatsLoadError,
-              style: TextStyle(color: colors.inkMuted, fontSize: 13),
+            return EmptyStateView(
+              icon: Icons.bar_chart_outlined,
+              title: l10n.utilitiesStatsLoadError,
             );
           }
           final anomalyText = l10n.utilitiesStatsAnomaliesBadge(

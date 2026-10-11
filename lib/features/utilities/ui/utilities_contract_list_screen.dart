@@ -171,15 +171,9 @@ class _UtilitiesContractListScreenState
                       physics: const AlwaysScrollableScrollPhysics(),
                       child: Padding(
                         padding: const EdgeInsets.all(HoomiSpacing.xl),
-                        child: Center(
-                          child: Text(
-                            l10n.utilitiesContractSearchEmpty,
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: colors.inkMuted,
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
+                        child: EmptyStateView(
+                          icon: Icons.search_off,
+                          title: l10n.utilitiesContractSearchEmpty,
                         ),
                       ),
                     )

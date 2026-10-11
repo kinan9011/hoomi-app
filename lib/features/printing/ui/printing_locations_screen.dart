@@ -41,17 +41,17 @@ const Map<String, IconData> _availableIcons = <String, IconData>{
 };
 
 const Map<String, MaterialColor> _availableColorSwatches =
-<String, MaterialColor>{
-  'red': Colors.red,
-  'blue': Colors.blue,
-  'green': Colors.green,
-  'orange': Colors.orange,
-  'purple': Colors.purple,
-  'teal': Colors.teal,
-  'pink': Colors.pink,
-  'brown': Colors.brown,
-  'grey': Colors.grey,
-};
+    <String, MaterialColor>{
+      'red': Colors.red,
+      'blue': Colors.blue,
+      'green': Colors.green,
+      'orange': Colors.orange,
+      'purple': Colors.purple,
+      'teal': Colors.teal,
+      'pink': Colors.pink,
+      'brown': Colors.brown,
+      'grey': Colors.grey,
+    };
 
 class PrintingLocationsScreen extends ConsumerStatefulWidget {
   const PrintingLocationsScreen({super.key});
@@ -73,7 +73,7 @@ class _PrintingLocationsScreenState
 
   bool get _hasStructuredFilters =>
       _filterType != PrintingFilterType.all ||
-          _filterStock != PrintingStockFilter.all;
+      _filterStock != PrintingStockFilter.all;
 
   int get _activeFilterCount => <bool>[
     _filterType != PrintingFilterType.all,
@@ -175,9 +175,7 @@ class _PrintingLocationsScreenState
       printingKanbanControllerProvider.notifier,
     );
     final HoomiDensity density = ref.watch(
-      appearanceNotifierProvider.select(
-            (appearance) => appearance.density,
-      ),
+      appearanceNotifierProvider.select((appearance) => appearance.density),
     );
 
     final List<PrintingLocationColumn> filteredColumns = _filterColumns(
@@ -185,19 +183,20 @@ class _PrintingLocationsScreenState
     );
     final int visibleItemCount = filteredColumns.fold<int>(
       0,
-          (int total, PrintingLocationColumn column) =>
-      total + column.spools.length,
+      (int total, PrintingLocationColumn column) =>
+          total + column.spools.length,
     );
     final bool isListView = state.viewMode == 'list';
     final bool isRefreshing =
-        state.status == PrintingKanbanStatus.loading && state.columns.isNotEmpty;
+        state.status == PrintingKanbanStatus.loading &&
+        state.columns.isNotEmpty;
 
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
         const SingleActivator(LogicalKeyboardKey.keyF, control: true):
-        _searchFocusNode.requestFocus,
+            _searchFocusNode.requestFocus,
         const SingleActivator(LogicalKeyboardKey.keyF, meta: true):
-        _searchFocusNode.requestFocus,
+            _searchFocusNode.requestFocus,
         const SingleActivator(LogicalKeyboardKey.escape): _handleEscape,
       },
       child: Focus(
@@ -252,8 +251,8 @@ class _PrintingLocationsScreenState
   }
 
   List<PrintingLocationColumn> _filterColumns(
-      List<PrintingLocationColumn> columns,
-      ) {
+    List<PrintingLocationColumn> columns,
+  ) {
     final String query = _searchController.text.trim().toLowerCase();
     final bool hasQuery = query.isNotEmpty;
     final bool hasTypeFilter = _filterType != PrintingFilterType.all;
@@ -261,37 +260,41 @@ class _PrintingLocationsScreenState
 
     return columns
         .map((PrintingLocationColumn column) {
-      final bool locationMatches =
-          hasQuery && column.location.name.toLowerCase().contains(query);
+          final bool locationMatches =
+              hasQuery && column.location.name.toLowerCase().contains(query);
 
-      final List<SpoolOut> matchingItems = column.spools.where((SpoolOut item) {
-        if (hasTypeFilter && !_matchesTypeFilter(item)) {
-          return false;
-        }
-        if (hasStockFilter && !_matchesStockFilter(item)) {
-          return false;
-        }
-        if (!hasQuery || locationMatches) {
-          return true;
-        }
-        return (item.filament?.name ?? '').toLowerCase().contains(query);
-      }).toList(growable: false);
+          final List<SpoolOut> matchingItems = column.spools
+              .where((SpoolOut item) {
+                if (hasTypeFilter && !_matchesTypeFilter(item)) {
+                  return false;
+                }
+                if (hasStockFilter && !_matchesStockFilter(item)) {
+                  return false;
+                }
+                if (!hasQuery || locationMatches) {
+                  return true;
+                }
+                return (item.filament?.name ?? '').toLowerCase().contains(
+                  query,
+                );
+              })
+              .toList(growable: false);
 
-      return column.copyWith(spools: matchingItems);
-    })
+          return column.copyWith(spools: matchingItems);
+        })
         .where((PrintingLocationColumn column) {
-      if (column.spools.isNotEmpty) {
-        return true;
-      }
+          if (column.spools.isNotEmpty) {
+            return true;
+          }
 
-      if (!hasQuery && !hasTypeFilter && !hasStockFilter) {
-        return true;
-      }
+          if (!hasQuery && !hasTypeFilter && !hasStockFilter) {
+            return true;
+          }
 
-      final bool locationMatches =
-          hasQuery && column.location.name.toLowerCase().contains(query);
-      return locationMatches && !hasTypeFilter && !hasStockFilter;
-    })
+          final bool locationMatches =
+              hasQuery && column.location.name.toLowerCase().contains(query);
+          return locationMatches && !hasTypeFilter && !hasStockFilter;
+        })
         .toList(growable: false);
   }
 
@@ -357,7 +360,8 @@ class _PrintingLocationsScreenState
 
     final bool hasNoFilteredResults = filteredColumns.isEmpty;
     final bool hasPartialFailure =
-        state.status == PrintingKanbanStatus.failure && state.columns.isNotEmpty;
+        state.status == PrintingKanbanStatus.failure &&
+        state.columns.isNotEmpty;
 
     return Column(
       children: <Widget>[
@@ -370,45 +374,41 @@ class _PrintingLocationsScreenState
         Expanded(
           child: hasNoFilteredResults
               ? _RefreshableEmptyBody(
-            onRefresh: controller.refresh,
-            child: EmptyStateView(
-              icon: Icons.search_off_outlined,
-              title: l10n.printingLocationsNoResultsTitle,
-              subtitle: l10n.printingLocationsNoResultsDescription,
-              action: FilledButton.tonalIcon(
-                onPressed: _clearSearchAndFilters,
-                icon: const Icon(Icons.filter_alt_off_outlined),
-                label: Text(l10n.printingLocationsClearFilters),
-              ),
-            ),
-          )
+                  onRefresh: controller.refresh,
+                  child: EmptyStateView(
+                    icon: Icons.search_off_outlined,
+                    title: l10n.printingLocationsNoResultsTitle,
+                    subtitle: l10n.printingLocationsNoResultsDescription,
+                    action: FilledButton.tonalIcon(
+                      onPressed: _clearSearchAndFilters,
+                      icon: const Icon(Icons.filter_alt_off_outlined),
+                      label: Text(l10n.printingLocationsClearFilters),
+                    ),
+                  ),
+                )
               : _LocationsBoard(
-            columns: filteredColumns,
-            allColumns: state.columns,
-            isListView: isListView,
-            canReorder: !_hasQuery && !_hasStructuredFilters,
-            density: density,
-            onRefresh: controller.refresh,
-            onReorder: controller.reorderColumns,
-            onMoveItem: controller.moveItem,
-            onEditLocation: (PrintingLocationColumn column) {
-              _showCustomizationDialog(
-                context,
-                column,
-                controller,
-              );
-            },
-          ),
+                  columns: filteredColumns,
+                  allColumns: state.columns,
+                  isListView: isListView,
+                  canReorder: !_hasQuery && !_hasStructuredFilters,
+                  density: density,
+                  onRefresh: controller.refresh,
+                  onReorder: controller.reorderColumns,
+                  onMoveItem: controller.moveItem,
+                  onEditLocation: (PrintingLocationColumn column) {
+                    _showCustomizationDialog(context, column, controller);
+                  },
+                ),
         ),
       ],
     );
   }
 
   Future<void> _showCustomizationDialog(
-      BuildContext context,
-      PrintingLocationColumn column,
-      PrintingKanbanController controller,
-      ) {
+    BuildContext context,
+    PrintingLocationColumn column,
+    PrintingKanbanController controller,
+  ) {
     return showDialog<void>(
       context: context,
       useSafeArea: true,
@@ -497,33 +497,26 @@ class _LocationsHeader extends StatelessWidget {
                   hintText: l10n.printingLocationsSearchHint,
                   prefixIcon: const Icon(Icons.search_outlined),
                   suffixIcon:
-                  searchController.text.isNotEmpty || searchFocusNode.hasFocus
+                      searchController.text.isNotEmpty ||
+                          searchFocusNode.hasFocus
                       ? IconButton(
-                    tooltip: l10n.printingLocationsClearSearch,
-                    onPressed: onClearSearch,
-                    icon: const Icon(Icons.close),
-                  )
+                          tooltip: l10n.printingLocationsClearSearch,
+                          onPressed: onClearSearch,
+                          icon: const Icon(Icons.close),
+                        )
                       : null,
                   filled: true,
                   fillColor: colorScheme.surfaceContainerHigh,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      HoomiSpacing.radiusXl,
-                    ),
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
                     borderSide: BorderSide.none,
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      HoomiSpacing.radiusXl,
-                    ),
-                    borderSide: BorderSide(
-                      color: colorScheme.outlineVariant,
-                    ),
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+                    borderSide: BorderSide(color: colorScheme.outlineVariant),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      HoomiSpacing.radiusXl,
-                    ),
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
                     borderSide: BorderSide(
                       color: colorScheme.primary,
                       width: 2,
@@ -671,10 +664,7 @@ class _FilterButton extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: colorScheme.primary,
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(
-                      color: colorScheme.surface,
-                      width: 2,
-                    ),
+                    border: Border.all(color: colorScheme.surface, width: 2),
                   ),
                   alignment: Alignment.center,
                   child: Text(
@@ -694,10 +684,7 @@ class _FilterButton extends StatelessWidget {
 }
 
 class _ViewModeControl extends StatelessWidget {
-  const _ViewModeControl({
-    required this.isListView,
-    required this.onChanged,
-  });
+  const _ViewModeControl({required this.isListView, required this.onChanged});
 
   final bool isListView;
   final ValueChanged<bool> onChanged;
@@ -771,35 +758,6 @@ class _ViewModeButton extends StatelessWidget {
   }
 }
 
-class _SummaryChip extends StatelessWidget {
-  const _SummaryChip({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.sm,
-        vertical: HoomiSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: colorScheme.outlineVariant),
-      ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-          color: colorScheme.onSurfaceVariant,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-}
-
 class _PartialErrorBanner extends StatelessWidget {
   const _PartialErrorBanner({
     required this.message,
@@ -859,10 +817,7 @@ class _PartialErrorBanner extends StatelessWidget {
 }
 
 class _RefreshableEmptyBody extends StatelessWidget {
-  const _RefreshableEmptyBody({
-    required this.onRefresh,
-    required this.child,
-  });
+  const _RefreshableEmptyBody({required this.onRefresh, required this.child});
 
   final Future<void> Function() onRefresh;
   final Widget child;
@@ -960,19 +915,19 @@ class _LocationsBoard extends StatelessWidget {
 
     final Widget list = canReorder
         ? ReorderableListView.builder(
-      padding: const EdgeInsets.only(top: HoomiSpacing.sm),
-      physics: const AlwaysScrollableScrollPhysics(),
-      buildDefaultDragHandles: false,
-      itemCount: columns.length,
-      onReorder: onReorder,
-      itemBuilder: buildColumn,
-    )
+            padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+            physics: const AlwaysScrollableScrollPhysics(),
+            buildDefaultDragHandles: false,
+            itemCount: columns.length,
+            onReorder: onReorder,
+            itemBuilder: buildColumn,
+          )
         : ListView.builder(
-      padding: const EdgeInsets.only(top: HoomiSpacing.sm),
-      physics: const AlwaysScrollableScrollPhysics(),
-      itemCount: columns.length,
-      itemBuilder: buildColumn,
-    );
+            padding: const EdgeInsets.only(top: HoomiSpacing.sm),
+            physics: const AlwaysScrollableScrollPhysics(),
+            itemCount: columns.length,
+            itemBuilder: buildColumn,
+          );
 
     return RefreshIndicator(onRefresh: onRefresh, child: list);
   }
@@ -985,10 +940,7 @@ class _LocationsBoard extends StatelessWidget {
             ? _mobileColumnWidthFactor
             : _desktopColumnWidthFactor;
         final double columnWidth = (constraints.maxWidth * widthFactor)
-            .clamp(
-          _minimumKanbanColumnWidth,
-          _maximumKanbanColumnWidth,
-        )
+            .clamp(_minimumKanbanColumnWidth, _maximumKanbanColumnWidth)
             .toDouble();
 
         Widget buildColumn(BuildContext context, int index) {
@@ -1014,29 +966,29 @@ class _LocationsBoard extends StatelessWidget {
 
         final Widget horizontalBoard = canReorder
             ? ReorderableListView.builder(
-          scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.fromLTRB(
-            HoomiSpacing.md,
-            HoomiSpacing.sm,
-            0,
-            HoomiSpacing.md,
-          ),
-          buildDefaultDragHandles: false,
-          itemCount: columns.length,
-          onReorder: onReorder,
-          itemBuilder: buildColumn,
-        )
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.fromLTRB(
+                  HoomiSpacing.md,
+                  HoomiSpacing.sm,
+                  0,
+                  HoomiSpacing.md,
+                ),
+                buildDefaultDragHandles: false,
+                itemCount: columns.length,
+                onReorder: onReorder,
+                itemBuilder: buildColumn,
+              )
             : ListView.builder(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            HoomiSpacing.md,
-            HoomiSpacing.sm,
-            0,
-            HoomiSpacing.md,
-          ),
-          itemCount: columns.length,
-          itemBuilder: buildColumn,
-        );
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  HoomiSpacing.md,
+                  HoomiSpacing.sm,
+                  0,
+                  HoomiSpacing.md,
+                ),
+                itemCount: columns.length,
+                itemBuilder: buildColumn,
+              );
 
         return RefreshIndicator(
           onRefresh: onRefresh,
@@ -1098,78 +1050,79 @@ class _LocationSection extends StatelessWidget {
           column.location.id,
         );
       },
-      builder: (
-          BuildContext context,
-          List<_ItemDragData?> candidateData,
-          List<dynamic> rejectedData,
+      builder:
+          (
+            BuildContext context,
+            List<_ItemDragData?> candidateData,
+            List<dynamic> rejectedData,
           ) {
-        final bool isDropTargetActive = candidateData.isNotEmpty;
+            final bool isDropTargetActive = candidateData.isNotEmpty;
 
-        return AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          curve: Curves.easeOutCubic,
-          decoration: BoxDecoration(
-            color: isDropTargetActive
-                ? colorScheme.primaryContainer.withValues(alpha: 0.72)
-                : colorScheme.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-            border: Border.all(
-              color: isDropTargetActive
-                  ? colorScheme.primary
-                  : colorScheme.outlineVariant,
-              width: isDropTargetActive ? 2 : 1,
-            ),
-            boxShadow: isDropTargetActive
-                ? <BoxShadow>[
-              BoxShadow(
-                color: colorScheme.shadow.withValues(alpha: 0.12),
-                blurRadius: 20,
-                offset: const Offset(0, 8),
-              ),
-            ]
-                : const <BoxShadow>[],
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            mainAxisSize: isKanban ? MainAxisSize.max : MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              _LocationHeader(
-                index: index,
-                isReorderable: isReorderable,
-                name: column.location.name,
-                itemCount: column.spools.length,
-                icon: locationIcon,
-                color: locationColor,
-                onEdit: onEditLocation,
-              ),
-              Divider(height: 1, color: colorScheme.outlineVariant),
-              if (isKanban)
-                Expanded(
-                  child: _KanbanLocationItems(
-                    items: column.spools,
-                    sourceLocationId: column.location.id,
-                    allColumns: allColumns,
-                    density: density,
-                    onMoveItem: onMoveItem,
-                  ),
-                )
-              else if (column.spools.isEmpty)
-                _LocationEmptyState(
-                  message: l10n.printingLocationEmptyDescription,
-                )
-              else
-                _ResponsiveItemWrap(
-                  items: column.spools,
-                  sourceLocationId: column.location.id,
-                  allColumns: allColumns,
-                  density: density,
-                  onMoveItem: onMoveItem,
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 160),
+              curve: Curves.easeOutCubic,
+              decoration: BoxDecoration(
+                color: isDropTargetActive
+                    ? colorScheme.primaryContainer.withValues(alpha: 0.72)
+                    : colorScheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+                border: Border.all(
+                  color: isDropTargetActive
+                      ? colorScheme.primary
+                      : colorScheme.outlineVariant,
+                  width: isDropTargetActive ? 2 : 1,
                 ),
-            ],
-          ),
-        );
-      },
+                boxShadow: isDropTargetActive
+                    ? <BoxShadow>[
+                        BoxShadow(
+                          color: colorScheme.shadow.withValues(alpha: 0.12),
+                          blurRadius: 20,
+                          offset: const Offset(0, 8),
+                        ),
+                      ]
+                    : const <BoxShadow>[],
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                mainAxisSize: isKanban ? MainAxisSize.max : MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  _LocationHeader(
+                    index: index,
+                    isReorderable: isReorderable,
+                    name: column.location.name,
+                    itemCount: column.spools.length,
+                    icon: locationIcon,
+                    color: locationColor,
+                    onEdit: onEditLocation,
+                  ),
+                  Divider(height: 1, color: colorScheme.outlineVariant),
+                  if (isKanban)
+                    Expanded(
+                      child: _KanbanLocationItems(
+                        items: column.spools,
+                        sourceLocationId: column.location.id,
+                        allColumns: allColumns,
+                        density: density,
+                        onMoveItem: onMoveItem,
+                      ),
+                    )
+                  else if (column.spools.isEmpty)
+                    _LocationEmptyState(
+                      message: l10n.printingLocationEmptyDescription,
+                    )
+                  else
+                    _ResponsiveItemWrap(
+                      items: column.spools,
+                      sourceLocationId: column.location.id,
+                      allColumns: allColumns,
+                      density: density,
+                      onMoveItem: onMoveItem,
+                    ),
+                ],
+              ),
+            );
+          },
     );
   }
 }
@@ -1354,18 +1307,20 @@ class _ResponsiveItemWrap extends StatelessWidget {
           return Wrap(
             spacing: density.gap,
             runSpacing: density.gap,
-            children: items.map((SpoolOut item) {
-              return SizedBox(
-                key: ValueKey<String>(item.id),
-                width: itemWidth,
-                child: _MovableItemCard(
-                  item: item,
-                  sourceLocationId: sourceLocationId,
-                  allColumns: allColumns,
-                  onMoveItem: onMoveItem,
-                ),
-              );
-            }).toList(growable: false),
+            children: items
+                .map((SpoolOut item) {
+                  return SizedBox(
+                    key: ValueKey<String>(item.id),
+                    width: itemWidth,
+                    child: _MovableItemCard(
+                      item: item,
+                      sourceLocationId: sourceLocationId,
+                      allColumns: allColumns,
+                      onMoveItem: onMoveItem,
+                    ),
+                  );
+                })
+                .toList(growable: false),
           );
         },
       ),
@@ -1489,16 +1444,14 @@ class _ItemCard extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final ColorScheme colorScheme = theme.colorScheme;
     final AppLocalizations l10n = AppLocalizations.of(context)!;
-    final String itemName =
-        item.filament?.name ?? l10n.printingUnknownMaterial;
+    final String itemName = item.filament?.name ?? l10n.printingUnknownMaterial;
     final String typeName = item.filament?.type == 'bottle'
         ? l10n.printingItemTypeBottle
         : l10n.printingItemTypeFilament;
     final double remaining = item.percentRemaining.clamp(0.0, 1.0).toDouble();
     final int remainingPercent = (remaining * 100).round();
     final bool isLowStock = remainingPercent < 20;
-    final String? filamentColorHex =
-    item.filament?.colors.isNotEmpty == true
+    final String? filamentColorHex = item.filament?.colors.isNotEmpty == true
         ? item.filament!.colors.first
         : null;
     final Color displayColor = _parseHexColor(
@@ -1508,8 +1461,8 @@ class _ItemCard extends StatelessWidget {
     final List<PrintingLocationColumn> moveTargets = allColumns
         .where(
           (PrintingLocationColumn column) =>
-      column.location.id != sourceLocationId,
-    )
+              column.location.id != sourceLocationId,
+        )
         .toList(growable: false);
 
     final Widget card = HoomiCard(
@@ -1577,23 +1530,25 @@ class _ItemCard extends StatelessWidget {
                   onMoveItem(item.id, sourceLocationId, targetLocationId);
                 },
                 itemBuilder: (BuildContext context) {
-                  return moveTargets.map((PrintingLocationColumn column) {
-                    return PopupMenuItem<String>(
-                      value: column.location.id,
-                      child: Row(
-                        children: <Widget>[
-                          const Icon(Icons.drive_file_move_outline),
-                          const SizedBox(width: HoomiSpacing.sm),
-                          Expanded(
-                            child: Text(
-                              l10n.printingItemMoveTo(column.location.name),
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                  return moveTargets
+                      .map((PrintingLocationColumn column) {
+                        return PopupMenuItem<String>(
+                          value: column.location.id,
+                          child: Row(
+                            children: <Widget>[
+                              const Icon(Icons.drive_file_move_outline),
+                              const SizedBox(width: HoomiSpacing.sm),
+                              Expanded(
+                                child: Text(
+                                  l10n.printingItemMoveTo(column.location.name),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                    );
-                  }).toList(growable: false);
+                        );
+                      })
+                      .toList(growable: false);
                 },
                 icon: const Icon(Icons.more_vert),
               ),
@@ -1692,9 +1647,9 @@ class _LocationCustomizationDialogState
     final ColorScheme colorScheme = theme.colorScheme;
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     final List<MapEntry<String, MaterialColor>> colorEntries =
-    _availableColorSwatches.entries.toList(growable: false);
-    final List<MapEntry<String, IconData>> iconEntries =
-    _availableIcons.entries.toList(growable: false);
+        _availableColorSwatches.entries.toList(growable: false);
+    final List<MapEntry<String, IconData>> iconEntries = _availableIcons.entries
+        .toList(growable: false);
 
     return AlertDialog(
       backgroundColor: colorScheme.surfaceContainerLow,
@@ -1720,10 +1675,10 @@ class _LocationCustomizationDialogState
                 spacing: HoomiSpacing.sm,
                 runSpacing: HoomiSpacing.sm,
                 children: List<Widget>.generate(colorEntries.length, (
-                    int index,
-                    ) {
+                  int index,
+                ) {
                   final MapEntry<String, MaterialColor> entry =
-                  colorEntries[index];
+                      colorEntries[index];
                   final Color optionColor = _resolveMaterialColor(
                     context,
                     entry.value,
@@ -1752,8 +1707,8 @@ class _LocationCustomizationDialogState
                 spacing: HoomiSpacing.sm,
                 runSpacing: HoomiSpacing.sm,
                 children: List<Widget>.generate(iconEntries.length, (
-                    int index,
-                    ) {
+                  int index,
+                ) {
                   final MapEntry<String, IconData> entry = iconEntries[index];
                   return _SelectableIconOption(
                     icon: entry.value,
@@ -1844,7 +1799,7 @@ class _SelectableColorOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final Color foreground =
-    ThemeData.estimateBrightnessForColor(color) == Brightness.dark
+        ThemeData.estimateBrightnessForColor(color) == Brightness.dark
         ? Colors.white
         : Colors.black;
 
@@ -1940,10 +1895,7 @@ class _SelectableIconOption extends StatelessWidget {
 
 @immutable
 class _ItemDragData {
-  const _ItemDragData({
-    required this.itemId,
-    required this.sourceLocationId,
-  });
+  const _ItemDragData({required this.itemId, required this.sourceLocationId});
 
   final String itemId;
   final String sourceLocationId;

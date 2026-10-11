@@ -1,11 +1,12 @@
 // Wardrobe module REST API path constants.
 //
-// Source of truth: `docs/wardrobe/CONTRACT.md` (Phase 0 freeze) and the
-// per-capability fixtures under `test/features/wardrobe/fixtures/contracts/`.
-// Every path below begins with `/api/v1/wardrobe` and corresponds to exactly
-// one of the 63 routes frozen in Phase 0. Do not add routes here without
-// repeating the Phase 0 contract-freeze process for the new capability first
-// (see CONTRACT.md's handoff note).
+// Source of truth: `docs/wardrobe/CONTRACT.md` (frozen incrementally per
+// wave) and the per-capability fixtures under
+// `test/features/wardrobe/fixtures/contracts/`. Every path below begins with
+// `/api/v1/wardrobe` and corresponds to exactly one of the 140 routes frozen
+// through Wave 7. Do not add routes here without repeating the
+// contract-freeze process for the new capability first (see CONTRACT.md's
+// handoff note).
 
 // ignore_for_file: prefer_single_quotes
 
@@ -186,27 +187,23 @@ abstract final class WardrobeApiPaths {
   static String itemResale(String id) => '$_base/items/$id/resale';
 
   /// POST reduce asking price for an item's resale listing.
-  static String itemResaleReduce(String id) =>
-      '$_base/items/$id/resale/reduce';
+  static String itemResaleReduce(String id) => '$_base/items/$id/resale/reduce';
 
   /// POST mark item as sold (supports below-floor confirmation).
   static String itemResaleSold(String id) => '$_base/items/$id/resale/sold';
 
   /// POST unmark sold item.
-  static String itemResaleUnmark(String id) =>
-      '$_base/items/$id/resale/unmark';
+  static String itemResaleUnmark(String id) => '$_base/items/$id/resale/unmark';
 
   /// GET formatted resale description preview (text/plain, ?shape=...).
   static String itemResaleDescription(String id) =>
       '$_base/items/$id/resale/description';
 
   /// GET export resale package as ZIP (?shape=...&photo_ids=...).
-  static String itemResaleExport(String id) =>
-      '$_base/items/$id/resale/export';
+  static String itemResaleExport(String id) => '$_base/items/$id/resale/export';
 
   /// POST add a photo to resale listing.
-  static String itemResalePhotos(String id) =>
-      '$_base/items/$id/resale/photos';
+  static String itemResalePhotos(String id) => '$_base/items/$id/resale/photos';
 
   /// DELETE remove a photo from resale listing.
   static String itemResalePhoto(String id, String photoId) =>
@@ -273,4 +270,156 @@ abstract final class WardrobeApiPaths {
 
   /// POST fulfill wishlist item with newly-acquired item.
   static String wishlistFulfill(String id) => '$_base/wishlist/$id/fulfill';
+
+  // --- Bulk operations (Wave 5 addition, not in the Phase 0 freeze) ---
+
+  /// POST bulk move/soft-delete a set of items (owner-only).
+  static const String bulk = '$_base/bulk';
+
+  /// POST undo a bulk operation within its 10s window.
+  static String bulkUndo(String id) => '$_base/bulk/$id/undo';
+
+  // --- Style profile (Wave 5 addition, not in the Phase 0 freeze) ---
+
+  /// GET the group's deterministic style profile (owner-only).
+  static const String styleProfile = '$_base/style-profile';
+
+  /// POST recompute the style profile (owner-only, 30s cooldown server-side).
+  static const String styleProfileRecompute = '$_base/style-profile/recompute';
+
+  // --- Import (import.md, Wave 6 addition; paste/barcode/url/spreadsheet
+  // only — screenshot/invoice/receipt/email are unavailable or broken on
+  // the installed host, see CONTRACT.md blockers ledger) ---
+
+  /// GET which import sources the installed host actually supports.
+  static const String importCapabilities = '$_base/import/capabilities';
+
+  /// POST stage a pasted-text import source (201 Preview).
+  static const String importPaste = '$_base/import/paste';
+
+  /// POST stage a barcode/EAN import source (201 Preview).
+  static const String importBarcode = '$_base/import/barcode';
+
+  /// POST stage a URL import source (200 Preview; failed fetch is still 200
+  /// with a zero source_id and `url_diagnostics.outcome` set).
+  static const String importUrl = '$_base/import/url';
+
+  /// GET a staged source's current field state (pure read).
+  static String importPreview(String sourceId) =>
+      '$_base/import/preview/$sourceId';
+
+  /// POST apply per-field decisions for a staged source (only `ean`/`sku`
+  /// are actually written to the item — see CONTRACT.md blockers ledger).
+  static const String importApply = '$_base/import/apply';
+
+  /// POST reject (hard-delete) a staged source.
+  static const String importReject = '$_base/import/reject';
+
+  /// POST spreadsheet batch import (multipart `file` + `meta`; commits
+  /// immediately, no preview step).
+  static const String importSpreadsheet = '$_base/import/spreadsheet';
+
+  // --- Export (export.md, Wave 6 addition; synchronous CSV only — async
+  // export jobs are skipped, see CONTRACT.md blockers ledger) ---
+
+  /// POST synchronous export (owner-only; streams `text/csv`).
+  static const String export = '$_base/export';
+
+  // --- Sharing (shares.md, Wave 6 addition) ---
+
+  /// GET (list, any member) / POST (create, owner-only) owner shares.
+  static const String shares = '$_base/shares';
+
+  /// DELETE revoke an owner share by share id (owner-only).
+  static String share(String id) => '$_base/shares/$id';
+
+  /// GET a public share's metadata by token — unauthenticated, no
+  /// Authorization/X-Group-Id header; use a standalone Dio.
+  static String publicShare(String token) => '$_base/shares/$token';
+
+  /// GET the redacted item list for a public share token — unauthenticated.
+  static String publicShareItems(String token) => '$_base/shares/$token/items';
+
+  /// GET a single redacted item within a public share — unauthenticated.
+  static String publicShareItem(String token, String id) =>
+      '$_base/shares/$token/items/$id';
+
+  // --- Outbox acknowledgement (outbox.md, Wave 7 addition) ---
+  //
+  // Record-keeping only — this does NOT replay a mutation. The client must
+  // replay the original mutation itself, then call this to log it.
+
+  /// POST acknowledge a replayed mutation (owner-only; global `IsOwner`
+  /// claim, not the active-group role — see outbox.md blockers).
+  static const String outboxAck = '$_base/outbox/ack';
+
+  // --- AI: settings (ai.md, Wave 7 addition) ---
+
+  /// GET (any member) / PUT (owner) AI provider settings. PUT is a full
+  /// replace — see ai.md.
+  static const String aiSettings = '$_base/ai/settings';
+
+  /// POST test the (draft or saved) AI provider connection (owner-only).
+  static const String aiSettingsTest = '$_base/ai/settings/test';
+
+  // --- AI: perception (ai.md, Wave 7 addition) ---
+  //
+  // Submit always 503s on the installed host (nil runner) — still wired so
+  // the app can show an honest unavailable state instead of hiding the
+  // action entirely.
+
+  /// GET / PUT the per-group perception feature flag.
+  static const String perceptionFlag = '$_base/perception/flag';
+
+  /// POST (submit, owner-only; always 503 on the installed host) / GET
+  /// (list, query `item_id`/`status`/`limit`, any member) proposals.
+  static const String perceptionProposals = '$_base/perception/proposals';
+
+  /// GET a single perception proposal.
+  static String perceptionProposal(String id) =>
+      '$_base/perception/proposals/$id';
+
+  /// POST accept a pending perception proposal (owner-only).
+  static String perceptionProposalAccept(String id) =>
+      '$_base/perception/proposals/$id/accept';
+
+  /// POST reject a pending perception proposal (owner-only).
+  static String perceptionProposalReject(String id) =>
+      '$_base/perception/proposals/$id/reject';
+
+  /// POST undo a rejected perception proposal (owner-only).
+  static String perceptionProposalUndo(String id) =>
+      '$_base/perception/proposals/$id/undo';
+
+  /// GET perception batch history (query `item_id`/`limit`).
+  static const String perceptionBatches = '$_base/perception/batches';
+
+  /// POST OCR proxy (owner-only; always reports `unavailable:true` on the
+  /// installed host — see ai.md).
+  static const String visionOcr = '$_base/vision/ocr';
+
+  // --- AI: generative suggestions (ai.md, Wave 7 addition) ---
+  //
+  // Create always 409s on the installed host (global AppSetting flag no
+  // route ever writes) — still wired for the same honest-unavailable reason.
+
+  /// GET / PUT the per-group suggestions feature flag.
+  static const String suggestionsFlag = '$_base/suggestions/flag';
+
+  /// POST (create, owner-only; typically 409 on the installed host — see
+  /// ai.md) / GET (list, query `kind`/`status`/`limit`, any member)
+  /// suggestions.
+  static const String suggestions = '$_base/suggestions';
+
+  /// GET a single suggestion.
+  static String suggestion(String id) => '$_base/suggestions/$id';
+
+  /// POST accept a pending suggestion (owner-only).
+  static String suggestionAccept(String id) => '$_base/suggestions/$id/accept';
+
+  /// POST reject a pending suggestion (owner-only).
+  static String suggestionReject(String id) => '$_base/suggestions/$id/reject';
+
+  /// GET the generative-suggestion audit log (query `kind`/`limit`).
+  static const String suggestionsAudit = '$_base/suggestions/audit';
 }

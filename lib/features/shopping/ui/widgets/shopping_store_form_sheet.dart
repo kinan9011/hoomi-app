@@ -100,8 +100,7 @@ class _ShoppingStoreFormSheetState
 
   List<StoreAisle> _renumberAisles(List<StoreAisle> aisles) {
     return <StoreAisle>[
-      for (var i = 0; i < aisles.length; i++)
-        aisles[i].copyWith(position: i),
+      for (var i = 0; i < aisles.length; i++) aisles[i].copyWith(position: i),
     ];
   }
 

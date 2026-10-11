@@ -67,7 +67,6 @@ class _RecordingRepository implements PrintingRepository {
     return const PrinterTestResult(success: true, version: 'v1.0');
   }
 
-  @override
   Dio get dio => _dio;
 
   @override

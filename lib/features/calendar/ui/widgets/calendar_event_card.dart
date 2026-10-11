@@ -24,6 +24,8 @@ class CalendarEventCard extends StatelessWidget {
       return colors.accent;
     } else if (event is CalendarEventSubscription) {
       return colors.primary;
+    } else if (event is CalendarEventWardrobePlan) {
+      return colors.accentDeep;
     }
     return colors.inkMuted;
   }
@@ -41,6 +43,8 @@ class CalendarEventCard extends StatelessWidget {
     } else if (event is CalendarEventSubscription) {
       final sub = (event as CalendarEventSubscription).subscription;
       return sub.billingCycle.toUpperCase();
+    } else if (event is CalendarEventWardrobePlan) {
+      return 'Planned';
     }
     return '';
   }
@@ -63,7 +67,9 @@ class CalendarEventCard extends StatelessWidget {
       subtitleText = entry.itemName ?? entry.itemId;
 
       final displayDate = entry.completedDate ?? entry.scheduledDate;
-      dateText = displayDate != null ? DateFormat('MMM d, y').format(displayDate) : '';
+      dateText = displayDate != null
+          ? DateFormat('MMM d, y').format(displayDate)
+          : '';
     } else if (event is CalendarEventSubscription) {
       final sub = (event as CalendarEventSubscription).subscription;
       title = sub.name;
@@ -72,6 +78,12 @@ class CalendarEventCard extends StatelessWidget {
       subtitleText = f.format(sub.amount);
 
       dateText = DateFormat('MMM d, y').format(sub.nextBilling);
+    } else if (event is CalendarEventWardrobePlan) {
+      final wardrobeEvent = event as CalendarEventWardrobePlan;
+      title = wardrobeEvent.plan.lookName ?? wardrobeEvent.plan.note ?? '';
+      subtitleIcon = 'wardrobe';
+      subtitleText = 'Wardrobe';
+      dateText = DateFormat('MMM d, y').format(wardrobeEvent.date);
     }
 
     return Semantics(
@@ -127,9 +139,11 @@ class CalendarEventCard extends StatelessWidget {
                 Row(
                   children: [
                     Icon(
-                      subtitleIcon == 'inventory'
-                          ? Icons.inventory_2_outlined
-                          : Icons.payment_outlined,
+                      switch (subtitleIcon) {
+                        'inventory' => Icons.inventory_2_outlined,
+                        'wardrobe' => Icons.checkroom_outlined,
+                        _ => Icons.payment_outlined,
+                      },
                       size: 16,
                       color: colors.inkMuted,
                     ),

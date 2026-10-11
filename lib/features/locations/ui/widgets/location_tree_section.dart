@@ -47,8 +47,12 @@ class LocationTreeSection extends ConsumerWidget {
             ),
           ] else if (tree.isEmpty) ...[
             EmptyStateView(
-              icon: isFiltered ? Icons.filter_alt_off_outlined : Icons.account_tree_outlined,
-              title: isFiltered ? 'No locations match your filter' : 'No locations yet',
+              icon: isFiltered
+                  ? Icons.filter_alt_off_outlined
+                  : Icons.account_tree_outlined,
+              title: isFiltered
+                  ? 'No locations match your filter'
+                  : 'No locations yet',
               subtitle: isFiltered
                   ? 'Adjust the catalog filter or clear it to see more locations.'
                   : 'Create the first place where inventory items can live.',

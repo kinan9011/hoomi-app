@@ -75,6 +75,11 @@ class ModuleStep extends ConsumerWidget {
                   : width > 800
                   ? 5
                   : 3;
+              // A fixed aspect ratio clips the description line added in
+              // Wave 3 at large text scales — size the tile height off the
+              // text scale instead so it grows with the text.
+              final textScale = MediaQuery.textScalerOf(context).scale(1.0);
+              final tileHeight = (128 * textScale).clamp(128.0, 260.0);
               return GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -82,7 +87,7 @@ class ModuleStep extends ConsumerWidget {
                   crossAxisCount: cols,
                   mainAxisSpacing: HoomiSpacing.sm,
                   crossAxisSpacing: HoomiSpacing.sm,
-                  childAspectRatio: 1.1,
+                  mainAxisExtent: tileHeight,
                 ),
                 itemCount: HoomiModule.values.length,
                 itemBuilder: (context, i) {

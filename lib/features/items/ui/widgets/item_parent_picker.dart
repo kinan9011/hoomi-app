@@ -6,6 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/env.dart';
 import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/items_repository.dart';
 import '../../models/item_models.dart';
@@ -145,29 +148,22 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
     ScrollController scrollController,
   ) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(strokeWidth: 2));
+      return const LoadingView();
     }
 
     if (_error.isNotEmpty) {
-      return Center(child: Text(_error));
+      return ErrorView(
+        message: _error,
+        onRetry: () => _load(_searchController.text),
+        retryLabel: l10n.itemFormSaveRetry,
+      );
     }
 
     if (_items.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l10n.itemFormParentSearchEmpty,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Text(
-              l10n.itemFormParentSearchEmptyBody,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
-        ),
+      return EmptyStateView(
+        icon: Icons.search_off,
+        title: l10n.itemFormParentSearchEmpty,
+        subtitle: l10n.itemFormParentSearchEmptyBody,
       );
     }
 

@@ -28,8 +28,9 @@ class WardrobeTripDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(wardrobeTripDetailControllerProvider(tripId));
-    final controller =
-        ref.read(wardrobeTripDetailControllerProvider(tripId).notifier);
+    final controller = ref.read(
+      wardrobeTripDetailControllerProvider(tripId).notifier,
+    );
     final capabilities = ref.watch(wardrobeCapabilitiesProvider);
     final canManage = capabilities.canManagePlanning;
 
@@ -49,64 +50,65 @@ class WardrobeTripDetailScreen extends ConsumerWidget {
         child: switch (state.status) {
           WardrobeTripDetailStatus.initial ||
           WardrobeTripDetailStatus.loading => Center(
-              child: LoadingView(message: l10n.wardrobeTripsLoadError),
-            ),
+            child: LoadingView(message: l10n.wardrobeTripsLoadError),
+          ),
           WardrobeTripDetailStatus.notFound => Center(
-              child: EmptyStateView(
-                icon: Icons.luggage_outlined,
-                title: l10n.wardrobeTripsEmptyTitle,
-                subtitle: l10n.wardrobeTripsEmptyBody,
-              ),
+            child: EmptyStateView(
+              icon: Icons.luggage_outlined,
+              title: l10n.wardrobeTripsEmptyTitle,
+              subtitle: l10n.wardrobeTripsEmptyBody,
             ),
+          ),
           WardrobeTripDetailStatus.failure => Center(
-              child: ErrorView(
-                message: l10n.wardrobeTripsLoadError,
-                retryLabel: l10n.retry,
-                onRetry: controller.refresh,
-              ),
+            child: ErrorView(
+              message: l10n.wardrobeTripsLoadError,
+              retryLabel: l10n.retry,
+              onRetry: controller.refresh,
             ),
-          WardrobeTripDetailStatus.loaded => state.trip == null
-              ? Center(
-                  child: EmptyStateView(
-                    icon: Icons.luggage_outlined,
-                    title: l10n.wardrobeTripsEmptyTitle,
-                    subtitle: l10n.wardrobeTripsEmptyBody,
-                  ),
-                )
-              : RefreshIndicator(
-                  onRefresh: controller.refresh,
-                  child: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _TripHeaderCard(trip: state.trip!),
-                        const SizedBox(height: HoomiSpacing.md),
-                        if (state.findings.isNotEmpty) ...[
-                          _FindingsSection(
-                            findings: state.findings,
-                            isOwner: canManage,
-                            onDismiss: controller.dismissFinding,
-                          ),
+          ),
+          WardrobeTripDetailStatus.loaded =>
+            state.trip == null
+                ? Center(
+                    child: EmptyStateView(
+                      icon: Icons.luggage_outlined,
+                      title: l10n.wardrobeTripsEmptyTitle,
+                      subtitle: l10n.wardrobeTripsEmptyBody,
+                    ),
+                  )
+                : RefreshIndicator(
+                    onRefresh: controller.refresh,
+                    child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.all(HoomiSpacing.md),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _TripHeaderCard(trip: state.trip!),
                           const SizedBox(height: HoomiSpacing.md),
-                        ],
-                        _PackListSection(
-                          tripId: tripId,
-                          items: state.items,
-                          isOwner: canManage,
-                          onUpdateState: controller.updatePackItemState,
-                          onRemoveItem: controller.removePackItem,
-                          onAddItem: (itemId) => controller.addPackItem(
-                            WardrobeAddPackItemRequest(itemId: itemId),
+                          if (state.findings.isNotEmpty) ...[
+                            _FindingsSection(
+                              findings: state.findings,
+                              isOwner: canManage,
+                              onDismiss: controller.dismissFinding,
+                            ),
+                            const SizedBox(height: HoomiSpacing.md),
+                          ],
+                          _PackListSection(
+                            tripId: tripId,
+                            items: state.items,
+                            isOwner: canManage,
+                            onUpdateState: controller.updatePackItemState,
+                            onRemoveItem: controller.removePackItem,
+                            onAddItem: (itemId) => controller.addPackItem(
+                              WardrobeAddPackItemRequest(itemId: itemId),
+                            ),
+                            onAddFromLook: (lookId) =>
+                                controller.addItemsFromLook(lookId),
                           ),
-                          onAddFromLook: (lookId) =>
-                              controller.addItemsFromLook(lookId),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
         },
       ),
     );
@@ -122,9 +124,7 @@ class WardrobeTripDetailScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          success
-              ? 'Packing warnings evaluated'
-              : l10n.wardrobeTripNoFindings,
+          success ? 'Packing warnings evaluated' : l10n.wardrobeTripNoFindings,
         ),
       ),
     );
@@ -194,10 +194,7 @@ class _TripHeaderCard extends StatelessWidget {
             ),
             if (trip.notes != null && trip.notes!.isNotEmpty) ...[
               const SizedBox(height: HoomiSpacing.sm),
-              Text(
-                trip.notes!,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+              Text(trip.notes!, style: Theme.of(context).textTheme.bodySmall),
             ],
           ],
         ),
@@ -237,9 +234,9 @@ class _FindingsSection extends StatelessWidget {
                 const SizedBox(width: HoomiSpacing.xs),
                 Text(
                   l10n.wardrobeTripFindingsHeading,
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ],
             ),
@@ -322,11 +319,9 @@ class _PackListSection extends ConsumerWidget {
             if (items.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-                child: Center(
-                  child: Text(
-                    l10n.wardrobeTripPackItemEmpty,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
+                child: EmptyStateView(
+                  icon: Icons.luggage_outlined,
+                  title: l10n.wardrobeTripPackItemEmpty,
                 ),
               )
             else

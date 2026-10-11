@@ -166,17 +166,20 @@ void main() {
       adapter.responseData = {
         'findings': [
           {
-            'Severity': 'warning',
-            'RuleID': 'weather_mismatch',
-            'SubjectSummary': 'Raincoat recommended',
-            'Explanation': 'Rain expected in destination',
+            'severity': 'warning',
+            'rule_id': 'weather_mismatch',
+            'subject_summary': 'Raincoat recommended',
+            'explanation': 'Rain expected in destination',
           },
         ],
       };
 
       final response = await repo.evaluateWarnings('trip-1');
       expect(adapter.lastRequest?.method, 'POST');
-      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/trips/trip-1/warnings');
+      expect(
+        adapter.lastRequest?.path,
+        '/api/v1/wardrobe/trips/trip-1/warnings',
+      );
       expect(response.findings.length, 1);
       expect(response.findings.first.ruleId, 'weather_mismatch');
     });
@@ -189,29 +192,35 @@ void main() {
       repo = WardrobeWishlistRepository(dio);
     });
 
-    test('fetchWishlist hits GET /wishlist with include_fulfilled filter', () async {
-      adapter.responseData = {
-        'items': [
-          {
-            'id': 'wish-1',
-            'group_id': 'group-123',
-            'product': 'Cashmere Scarf',
-            'target_price_minor': 8000,
-            'currency': 'GBP',
-            'priority': 'medium',
-            'created_at': '2026-05-01T00:00:00Z',
-            'updated_at': '2026-05-01T00:00:00Z',
-          },
-        ],
-      };
+    test(
+      'fetchWishlist hits GET /wishlist with include_fulfilled filter',
+      () async {
+        adapter.responseData = {
+          'items': [
+            {
+              'id': 'wish-1',
+              'group_id': 'group-123',
+              'product': 'Cashmere Scarf',
+              'target_price_minor': 8000,
+              'currency': 'GBP',
+              'priority': 'medium',
+              'created_at': '2026-05-01T00:00:00Z',
+              'updated_at': '2026-05-01T00:00:00Z',
+            },
+          ],
+        };
 
-      final response = await repo.fetchWishlist(includeFulfilled: true);
-      expect(adapter.lastRequest?.method, 'GET');
-      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/wishlist');
-      expect(adapter.lastRequest?.queryParameters['include_fulfilled'], 'true');
-      expect(response.items.length, 1);
-      expect(response.items.first.product, 'Cashmere Scarf');
-    });
+        final response = await repo.fetchWishlist(includeFulfilled: true);
+        expect(adapter.lastRequest?.method, 'GET');
+        expect(adapter.lastRequest?.path, '/api/v1/wardrobe/wishlist');
+        expect(
+          adapter.lastRequest?.queryParameters['include_fulfilled'],
+          'true',
+        );
+        expect(response.items.length, 1);
+        expect(response.items.first.product, 'Cashmere Scarf');
+      },
+    );
 
     test('markFulfilled hits POST /wishlist/{id}/fulfill', () async {
       adapter.responseData = {
@@ -230,7 +239,10 @@ void main() {
       );
 
       expect(adapter.lastRequest?.method, 'POST');
-      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/wishlist/wish-1/fulfill');
+      expect(
+        adapter.lastRequest?.path,
+        '/api/v1/wardrobe/wishlist/wish-1/fulfill',
+      );
       expect(item.sourceFulfillmentItemId, 'item-55');
     });
   });
@@ -296,9 +308,64 @@ void main() {
       );
 
       expect(adapter.lastRequest?.method, 'POST');
-      expect(adapter.lastRequest?.path, '/api/v1/wardrobe/items/item-1/resale/sold');
+      expect(
+        adapter.lastRequest?.path,
+        '/api/v1/wardrobe/items/item-1/resale/sold',
+      );
       expect(res.warnings.length, 1);
       expect(res.warnings.first.code, 'below_floor');
+    });
+
+    test(
+      'exportPackage GETs the export route with shape + comma-joined photo_ids',
+      () async {
+        adapter.responseData = 'zip-bytes';
+
+        final bytes = await repo.exportPackage(
+          'item-1',
+          shape: 'vinted',
+          photoIds: ['photo-1', 'photo-2'],
+        );
+
+        expect(adapter.lastRequest?.method, 'GET');
+        expect(
+          adapter.lastRequest?.path,
+          '/api/v1/wardrobe/items/item-1/resale/export',
+        );
+        expect(adapter.lastRequest?.queryParameters, {
+          'shape': 'vinted',
+          'photo_ids': 'photo-1,photo-2',
+        });
+        expect(bytes, isNotEmpty);
+      },
+    );
+
+    test('addPhoto posts photo_meta_id to the resale photos route', () async {
+      adapter.responseData = {'added': true};
+
+      await repo.addPhoto(
+        'item-1',
+        const WardrobeResaleAddPhotoRequest(photoMetaId: 'photo-1'),
+      );
+
+      expect(adapter.lastRequest?.method, 'POST');
+      expect(
+        adapter.lastRequest?.path,
+        '/api/v1/wardrobe/items/item-1/resale/photos',
+      );
+      expect((adapter.lastRequest?.body as Map)['photo_meta_id'], 'photo-1');
+    });
+
+    test('removePhoto calls DELETE on the specific photo', () async {
+      adapter.responseData = {'removed': true};
+
+      await repo.removePhoto('item-1', 'photo-1');
+
+      expect(adapter.lastRequest?.method, 'DELETE');
+      expect(
+        adapter.lastRequest?.path,
+        '/api/v1/wardrobe/items/item-1/resale/photos/photo-1',
+      );
     });
   });
 

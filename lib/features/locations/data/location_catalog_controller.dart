@@ -12,12 +12,11 @@ class LocationCatalogState {
     this.error,
   });
 
-  factory LocationCatalogState.initial() =>
-      const LocationCatalogState(
-        catalog: LocationCatalog(),
-        isLoading: false,
-        loaded: false,
-      );
+  factory LocationCatalogState.initial() => const LocationCatalogState(
+    catalog: LocationCatalog(),
+    isLoading: false,
+    loaded: false,
+  );
 
   final LocationCatalog catalog;
   final bool isLoading;
@@ -64,11 +63,7 @@ class LocationCatalogController extends StateNotifier<LocationCatalogState> {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
       final catalog = await _repository.fetchCatalog();
-      state = state.copyWith(
-        catalog: catalog,
-        isLoading: false,
-        loaded: true,
-      );
+      state = state.copyWith(catalog: catalog, isLoading: false, loaded: true);
     } catch (error) {
       // ponytail: catalog is non-critical for UX — degrade to empty
       // instead of surfacing an error toast. Chips hide when empty.

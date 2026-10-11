@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/theme/hoomi_colors.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/hoomi_card.dart';
+import '../../../../../core/widgets/inline_error_banner.dart';
+import '../../../../../core/widgets/loading_view.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../controllers/wardrobe_dedup_controller.dart';
 import '../../../models/wardrobe_secondary_models.dart';
@@ -65,11 +67,15 @@ class WardrobeDedupSection extends ConsumerWidget {
                 onPressed: controller.compare,
               ),
             ] else if (state.status == WardrobeDedupCompareStatus.loading) ...[
-              const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: CircularProgressIndicator(),
-                ),
+              const Padding(
+                padding: EdgeInsets.all(HoomiSpacing.md),
+                child: LoadingView(),
+              ),
+            ] else if (state.status == WardrobeDedupCompareStatus.failure) ...[
+              HoomiInlineErrorBanner(
+                message: l10n.wardrobeDedupCompareError,
+                retryLabel: l10n.retry,
+                onRetry: controller.compare,
               ),
             ] else if (matches.isEmpty) ...[
               Text(
@@ -91,12 +97,8 @@ class WardrobeDedupSection extends ConsumerWidget {
                               children: [
                                 Text(
                                   l10n.wardrobeDedupMatchFound(m.candidateName),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleSmall
-                                      ?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                  style: Theme.of(context).textTheme.titleSmall
+                                      ?.copyWith(fontWeight: FontWeight.bold),
                                 ),
                                 if (m.signalKind ==
                                     WardrobeDedupSignalKind.exact)

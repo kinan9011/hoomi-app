@@ -115,9 +115,15 @@ class WardrobeTripUpdateRequest with _$WardrobeTripUpdateRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeTripUpdateRequest({
     String? destination,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? startDate,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? endDate,
     String? weatherSnapshot,
     String? activitiesJson,
@@ -140,9 +146,15 @@ class WardrobePackListItem with _$WardrobePackListItem {
     @Default(WardrobePackSource.manual) String source,
     String? lookId,
     @Default(WardrobePackState.planned) String state,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? packedAt,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? returnedAt,
     String? note,
     @Default(0) int position,
@@ -171,9 +183,8 @@ class WardrobeAddPackItemRequest with _$WardrobeAddPackItemRequest {
 class WardrobeUpdatePackItemStateRequest
     with _$WardrobeUpdatePackItemStateRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
-  const factory WardrobeUpdatePackItemStateRequest({
-    required String state,
-  }) = _WardrobeUpdatePackItemStateRequest;
+  const factory WardrobeUpdatePackItemStateRequest({required String state}) =
+      _WardrobeUpdatePackItemStateRequest;
 
   factory WardrobeUpdatePackItemStateRequest.fromJson(
     Map<String, dynamic> json,
@@ -183,9 +194,8 @@ class WardrobeUpdatePackItemStateRequest
 @freezed
 class WardrobeAddFromLookRequest with _$WardrobeAddFromLookRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
-  const factory WardrobeAddFromLookRequest({
-    required String lookId,
-  }) = _WardrobeAddFromLookRequest;
+  const factory WardrobeAddFromLookRequest({required String lookId}) =
+      _WardrobeAddFromLookRequest;
 
   factory WardrobeAddFromLookRequest.fromJson(Map<String, dynamic> json) =>
       _$WardrobeAddFromLookRequestFromJson(json);
@@ -203,7 +213,10 @@ class WardrobePackingFinding with _$WardrobePackingFinding {
     required String subjectSummary,
     required String explanation,
     @Default(false) bool dismissed,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? dismissedAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime evaluatedAt,
@@ -264,9 +277,8 @@ class WardrobePackItemDeleteResponse with _$WardrobePackItemDeleteResponse {
 @freezed
 class WardrobeDismissFindingRequest with _$WardrobeDismissFindingRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
-  const factory WardrobeDismissFindingRequest({
-    required String findingId,
-  }) = _WardrobeDismissFindingRequest;
+  const factory WardrobeDismissFindingRequest({required String findingId}) =
+      _WardrobeDismissFindingRequest;
 
   factory WardrobeDismissFindingRequest.fromJson(Map<String, dynamic> json) =>
       _$WardrobeDismissFindingRequestFromJson(json);
@@ -331,9 +343,15 @@ class WardrobeWishlistItem with _$WardrobeWishlistItem {
     String? reason,
     @Default(0) int expectedOutfitCount,
     @Default(WardrobeWishlistAvailability.inStock) String availability,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? purchaseDeadline,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? fulfilledAt,
     String? sourceFulfillmentItemId,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
@@ -361,7 +379,10 @@ class WardrobeWishlistWriteRequest with _$WardrobeWishlistWriteRequest {
     String? reason,
     @Default(0) int expectedOutfitCount,
     @Default(WardrobeWishlistAvailability.inStock) String availability,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? purchaseDeadline,
   }) = _WardrobeWishlistWriteRequest;
 
@@ -384,7 +405,10 @@ class WardrobeWishlistUpdateRequest with _$WardrobeWishlistUpdateRequest {
     String? reason,
     int? expectedOutfitCount,
     String? availability,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? purchaseDeadline,
   }) = _WardrobeWishlistUpdateRequest;
 
@@ -416,7 +440,10 @@ class WardrobeAddPriceEventRequest with _$WardrobeAddPriceEventRequest {
     required int priceMinor,
     required String currency,
     required String source,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? observedAt,
   }) = _WardrobeAddPriceEventRequest;
 
@@ -487,9 +514,8 @@ class WardrobeWishlistAdviceResponse with _$WardrobeWishlistAdviceResponse {
 @freezed
 class WardrobeWishlistFulfillRequest with _$WardrobeWishlistFulfillRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
-  const factory WardrobeWishlistFulfillRequest({
-    required String sourceItemId,
-  }) = _WardrobeWishlistFulfillRequest;
+  const factory WardrobeWishlistFulfillRequest({required String sourceItemId}) =
+      _WardrobeWishlistFulfillRequest;
 
   factory WardrobeWishlistFulfillRequest.fromJson(Map<String, dynamic> json) =>
       _$WardrobeWishlistFulfillRequestFromJson(json);
@@ -527,7 +553,10 @@ class WardrobeResaleListing with _$WardrobeResaleListing {
     String? customDescription,
     String? platform,
     String? listingUrl,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? listingDate,
     @Default(0) int initialAskingPriceMinor,
     @Default(0) int currentAskingPriceMinor,
@@ -543,10 +572,16 @@ class WardrobeResaleListing with _$WardrobeResaleListing {
     String? buyer,
     String? tracking,
     String? paymentStatus,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? soldAt,
     @Default(false) bool forced,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? delistedAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime createdAt,
@@ -618,7 +653,10 @@ class WardrobeResaleUpdateListingRequest
     String? customDescription,
     String? platform,
     String? listingUrl,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? listingDate,
     int? minPriceMinor,
   }) = _WardrobeResaleUpdateListingRequest;
@@ -688,9 +726,8 @@ class WardrobeResaleMarkSoldResponse with _$WardrobeResaleMarkSoldResponse {
 @freezed
 class WardrobeResaleAddPhotoRequest with _$WardrobeResaleAddPhotoRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
-  const factory WardrobeResaleAddPhotoRequest({
-    required String photoMetaId,
-  }) = _WardrobeResaleAddPhotoRequest;
+  const factory WardrobeResaleAddPhotoRequest({required String photoMetaId}) =
+      _WardrobeResaleAddPhotoRequest;
 
   factory WardrobeResaleAddPhotoRequest.fromJson(Map<String, dynamic> json) =>
       _$WardrobeResaleAddPhotoRequestFromJson(json);
@@ -742,7 +779,10 @@ class WardrobeDedupMatch with _$WardrobeDedupMatch {
     required String candidateName,
     @Default(<WardrobeDedupEvidence>[]) List<WardrobeDedupEvidence> evidence,
     @Default(false) bool isDismissed,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? dismissedAt,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime detectedAt,
@@ -770,7 +810,10 @@ class WardrobeDedupFlagStatus with _$WardrobeDedupFlagStatus {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory WardrobeDedupFlagStatus({
     @Default(false) bool enabled,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? lastMeasuredAt,
     double? lastPrecision,
     double? lastRecall,
@@ -786,9 +829,8 @@ class WardrobeDedupFlagStatus with _$WardrobeDedupFlagStatus {
 @freezed
 class WardrobeDedupFlagRequest with _$WardrobeDedupFlagRequest {
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
-  const factory WardrobeDedupFlagRequest({
-    required bool enabled,
-  }) = _WardrobeDedupFlagRequest;
+  const factory WardrobeDedupFlagRequest({required bool enabled}) =
+      _WardrobeDedupFlagRequest;
 
   factory WardrobeDedupFlagRequest.fromJson(Map<String, dynamic> json) =>
       _$WardrobeDedupFlagRequestFromJson(json);

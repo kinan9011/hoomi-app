@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/expenses_models.dart';
 
@@ -19,7 +20,10 @@ class ExpensesSankeyChart extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     if (rows.isEmpty) {
-      return _EmptyLabel(text: l10n.expensesStatisticsSankeyEmpty);
+      return EmptyStateView(
+        icon: Icons.account_tree_outlined,
+        title: l10n.expensesStatisticsSankeyEmpty,
+      );
     }
 
     final sources = <String>{for (final r in rows) r.source}.toList()..sort();
@@ -158,27 +162,6 @@ class ExpensesSankeyChart extends StatelessWidget {
             ),
             const SizedBox(height: HoomiSpacing.sm),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _EmptyLabel extends StatelessWidget {
-  const _EmptyLabel({required this.text});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
-      child: Center(
-        child: Text(
-          text,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
         ),
       ),
     );

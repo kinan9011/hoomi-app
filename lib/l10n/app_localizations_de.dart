@@ -797,8 +797,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get calendarEmptyBody =>
-      'No maintenance events are scheduled for this month';
+  String get calendarEmptyBody => 'No events are scheduled for this month';
 
   @override
   String get calendarEmptyTitle => 'Nothing scheduled';
@@ -979,6 +978,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get commonRetry => 'Wiederholen';
 
   @override
+  String get commonActionFailed =>
+      'Etwas ist schiefgelaufen. Versuche es erneut.';
+
+  @override
   String get commonSave => 'Speichern';
 
   @override
@@ -1015,6 +1018,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get conflictKindAdditiveMerge => 'Additive merge';
+
+  @override
+  String get conflictKindIdempotencyConflict => 'Sync recorded differently';
 
   @override
   String get conflictKindLocalDeletedServerEdited =>
@@ -4801,6 +4807,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get globalSearchRecent => 'Recent';
 
   @override
+  String get globalSearchScreensSection => 'Screens';
+
+  @override
   String get globalSearchTooltip => 'Search';
 
   @override
@@ -6806,6 +6815,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingStepDashboardTitle => 'Dein Dashboard';
 
   @override
+  String get onboardingStepDashboardWhereToFind =>
+      'Du findest sie im Menü oder unter Mehr › Module.';
+
+  @override
   String get onboardingStepLanguageSubtitle => 'Wir übersetzen die ganze App.';
 
   @override
@@ -6850,6 +6863,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orContinueWith => 'Or continue with';
+
+  @override
+  String get pantryAddToShoppingListAction => 'Zur Liste hinzufügen';
+
+  @override
+  String get pantryAddToShoppingListSuccess => 'Zur Einkaufsliste hinzugefügt';
+
+  @override
+  String get pantryAddToShoppingListTitle =>
+      'Zu einer Einkaufsliste hinzufügen';
 
   @override
   String get pantryBatchDeleteAction => 'Löschen';
@@ -10111,6 +10134,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickCreateLocation => 'Neuer Standort';
 
   @override
+  String get quickCreateMeterReading => 'Neuer Zählerstand';
+
+  @override
   String get quickCreatePantryFood => 'Neues Vorratslebensmittel';
 
   @override
@@ -10123,10 +10149,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickCreateShoppingList => 'Neue Einkaufsliste';
 
   @override
+  String get quickCreateSpool => 'Neue Spule';
+
+  @override
+  String get quickCreateSubscription => 'Neues Abonnement';
+
+  @override
   String get quickCreateTag => 'Neuer Tag';
 
   @override
   String get quickCreateTitle => 'Create New';
+
+  @override
+  String get quickCreateTransaction => 'Neue Transaktion';
+
+  @override
+  String get quickCreateWardrobeItem => 'Neues Kleidungsstück';
 
   @override
   String get recipeAddToListAction => 'Zur Liste hinzufügen';
@@ -13068,6 +13106,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shoppingLoadingTrip => 'Einkauf wird geladen…';
 
   @override
+  String get shoppingLogExpenseAction => 'Als Ausgabe erfassen';
+
+  @override
   String shoppingMappedCategoriesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -14459,6 +14500,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subTrackerLoadingSubscriptions => 'Loading subscriptions...';
 
   @override
+  String get subTrackerLogExpenseTooltip => 'Als Ausgabe erfassen';
+
+  @override
   String get subTrackerModule => 'Abonnementverwaltung';
 
   @override
@@ -14732,6 +14776,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tagsMenuEdit => 'Edit tag';
+
+  @override
+  String tagsMoreActions(String name) {
+    return 'More actions for $name';
+  }
 
   @override
   String get tagsNewTag => 'New tag';
@@ -16353,6 +16402,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get utilitiesMeterNumberLabel => 'Meter number';
 
   @override
+  String get utilitiesMeterPickerEmpty => 'No meters yet — add one first.';
+
+  @override
+  String get utilitiesMeterPickerTitle => 'Select a meter';
+
+  @override
   String get utilitiesMeterSavedSuccess => 'Meter saved';
 
   @override
@@ -16407,6 +16462,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get utilitiesPaymentEmptyInline => 'No manual payments yet.';
+
+  @override
+  String get utilitiesPaymentLogExpenseTooltip => 'Log as expense';
 
   @override
   String get utilitiesPaymentSectionTitle => 'Manual payments';
@@ -17071,6 +17129,29 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Ansicht konnte nicht geöffnet werden';
 
   @override
+  String get wardrobeSavedViewClearTooltip =>
+      'Diese gespeicherte Ansicht löschen';
+
+  @override
+  String get wardrobeSavedViewEmptyBody =>
+      'Noch keine gespeicherten Ansichten. Speichere deine aktuelle Suche oder deinen Filter, um sie schnell wiederzufinden.';
+
+  @override
+  String get wardrobeSavedViewPinTooltip => 'Oben anheften';
+
+  @override
+  String get wardrobeSavedViewUnpinTooltip => 'Lösen';
+
+  @override
+  String get wardrobeSavedViewBuiltinBadge => 'Integriert';
+
+  @override
+  String get wardrobeSavedViewRenameTitle => 'Gespeicherte Ansicht umbenennen';
+
+  @override
+  String get wardrobeToolsMenuTooltip => 'Garderoben-Werkzeuge';
+
+  @override
   String get wardrobeDeleteItemTitle => 'Diesen Artikel löschen?';
 
   @override
@@ -17083,6 +17164,72 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get wardrobeDeleteItemError =>
       'Dieser Artikel konnte nicht gelöscht werden';
+
+  @override
+  String get wardrobeBulkMoveAction => 'Verschieben';
+
+  @override
+  String get wardrobeBulkDeleteAction => 'Löschen';
+
+  @override
+  String wardrobeBulkMoveTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel verschieben',
+      one: '1 Artikel verschieben',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel löschen?',
+      one: '1 Artikel löschen?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkActionSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel aktualisiert',
+      one: '1 Artikel aktualisiert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeBulkActionPartial(int applied, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      applied,
+      locale: localeName,
+      other: '$applied Artikel aktualisiert',
+      one: '1 Artikel aktualisiert',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped übersprungen',
+      one: '1 übersprungen',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get wardrobeBulkActionError =>
+      'Diese Aktion konnte nicht abgeschlossen werden';
+
+  @override
+  String get wardrobeBulkUndoAction => 'Rückgängig';
+
+  @override
+  String get wardrobeBulkUndoSuccess => 'Rückgängig gemacht';
 
   @override
   String get wardrobeRefreshError =>
@@ -17290,6 +17437,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wardrobeDetailPhotosAddAction => 'Foto hinzufügen';
 
   @override
+  String get wardrobeDetailPhotoSourceCamera => 'Foto aufnehmen';
+
+  @override
+  String get wardrobeDetailPhotoSourceGallery => 'Aus Galerie wählen';
+
+  @override
   String get wardrobeDetailPhotosEmpty => 'Noch keine Fotos';
 
   @override
@@ -17448,6 +17601,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wardrobeDetailMoveError => 'Ort konnte nicht aktualisiert werden';
 
   @override
+  String get wardrobeQueuedOffline =>
+      'Keine Verbindung — gespeichert, wird automatisch synchronisiert';
+
+  @override
+  String get savedOfflineWillSync =>
+      'Offline gespeichert — wird synchronisiert, sobald du wieder online bist';
+
+  @override
   String get wardrobeDetailWearOccasionLabel => 'Anlass';
 
   @override
@@ -17471,6 +17632,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String wardrobeTodayLastWorn(String date) {
     return 'Zuletzt getragen am $date';
   }
+
+  @override
+  String wardrobeTodayWornLifetimeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mal getragen',
+      one: '1 Mal getragen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeTodayWearAction => 'Getragen';
+
+  @override
+  String get wardrobeTodayLaundryAction => 'In die Wäsche';
+
+  @override
+  String get wardrobeTodaySnapPhotoAction => 'Foto aufnehmen';
 
   @override
   String get wardrobeDetailCareSection => 'Pflege & Wartung';
@@ -17560,6 +17741,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wardrobeCareProfessionalCareLabel => 'Professionelle Reinigung';
+
+  @override
+  String get wardrobeCareSearchTitle => 'Pflegesuche';
+
+  @override
+  String get wardrobeCareSearchAnyOption => 'Beliebig';
+
+  @override
+  String get wardrobeCareSearchSubmitAction => 'Suchen';
+
+  @override
+  String get wardrobeCareSearchLoadError => 'Pflegesuche fehlgeschlagen';
 
   @override
   String get wardrobeCareIntervalDaysLabel => 'Waschintervall (Tage)';
@@ -18031,6 +18224,533 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get wardrobeImportTitle => 'Importieren';
+
+  @override
+  String get wardrobeImportSourcePickerHint =>
+      'Wähle, wie Artikeldetails übernommen werden sollen.';
+
+  @override
+  String get wardrobeImportSourcePaste => 'Text einfügen';
+
+  @override
+  String get wardrobeImportSourceBarcode => 'Barcode';
+
+  @override
+  String get wardrobeImportSourceUrl => 'Produktlink';
+
+  @override
+  String get wardrobeImportPasteLabel => 'Text';
+
+  @override
+  String get wardrobeImportPasteHint =>
+      'Füge eine Angebotsbeschreibung oder einen beliebigen Text zu diesem Artikel ein';
+
+  @override
+  String get wardrobeImportUrlLabel => 'Produkt-URL';
+
+  @override
+  String get wardrobeImportUrlHint => 'https://…';
+
+  @override
+  String get wardrobeImportBarcodeLabel => 'Barcode / EAN';
+
+  @override
+  String get wardrobeImportScanBarcode => 'Barcode scannen';
+
+  @override
+  String get wardrobeImportChangeSource => 'Quelle ändern';
+
+  @override
+  String get wardrobeImportStageAction => 'Weiter';
+
+  @override
+  String get wardrobeImportApplyAction => 'Artikel hinzufügen';
+
+  @override
+  String get wardrobeImportDiscardAction => 'Verwerfen';
+
+  @override
+  String get wardrobeImportTryAgain => 'Erneut versuchen';
+
+  @override
+  String get wardrobeImportNoSourcesAvailable =>
+      'Derzeit sind keine Importquellen verfügbar.';
+
+  @override
+  String get wardrobeImportNothingStaged =>
+      'Es wurden keine verwendbaren Felder gefunden.';
+
+  @override
+  String get wardrobeImportStageError =>
+      'Das konnte nicht verarbeitet werden — bitte prüfen und erneut versuchen.';
+
+  @override
+  String get wardrobeImportApplyError =>
+      'Der Artikel konnte nicht hinzugefügt werden. Bitte erneut versuchen.';
+
+  @override
+  String get wardrobeImportUrlSparseWarning =>
+      'Auf dieser Seite wurden nur wenige Felder gefunden — bitte sorgfältig prüfen.';
+
+  @override
+  String get wardrobeImportUrlOutcomeBlocked =>
+      'Diese Seite hat die Anfrage blockiert. Füge die Details stattdessen per Text ein.';
+
+  @override
+  String get wardrobeImportUrlOutcomeUnreachable =>
+      'Diese Seite war nicht erreichbar. Prüfe den Link und versuche es erneut.';
+
+  @override
+  String get wardrobeImportUrlOutcomeNotHtml =>
+      'Dieser Link führt nicht zu einer Webseite.';
+
+  @override
+  String get wardrobeImportUrlOutcomeTooLarge =>
+      'Diese Seite ist zu groß, um sie zu lesen.';
+
+  @override
+  String get wardrobeImportUrlOutcomeRejectedTarget =>
+      'Dieser Link ist nicht zulässig.';
+
+  @override
+  String get wardrobeImportSourceSpreadsheet => 'Tabelle';
+
+  @override
+  String get wardrobeImportSpreadsheetTooLarge =>
+      'Diese Datei ist zu groß (max. 10 MB).';
+
+  @override
+  String get wardrobeImportSpreadsheetHasHeader =>
+      'Erste Zeile ist eine Kopfzeile';
+
+  @override
+  String get wardrobeImportSpreadsheetSkipColumn => 'Diese Spalte überspringen';
+
+  @override
+  String wardrobeImportSpreadsheetUploadAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Spalten importieren',
+      one: '1 Spalte importieren',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeImportSpreadsheetDoneAction => 'Fertig';
+
+  @override
+  String wardrobeImportSpreadsheetResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel importiert',
+      one: '1 Artikel importiert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetResultErrors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen hatten ein Problem',
+      one: '1 Zeile hatte ein Problem',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeImportSpreadsheetRowError(int row, String column) {
+    return 'Zeile $row, Spalte $column';
+  }
+
+  @override
+  String get wardrobeExportCsvAction => 'CSV exportieren';
+
+  @override
+  String get wardrobeExportCsvError =>
+      'Export fehlgeschlagen. Bitte erneut versuchen.';
+
+  @override
+  String get wardrobeShareAction => 'Teilen';
+
+  @override
+  String get wardrobeSharesTitle => 'Geteilte Links';
+
+  @override
+  String get wardrobeSharesEmpty => 'Noch keine geteilten Links.';
+
+  @override
+  String get wardrobeSharesLoadError =>
+      'Geteilte Links konnten nicht geladen werden.';
+
+  @override
+  String wardrobeShareCreateTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel teilen',
+      one: '1 Artikel teilen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeShareRecipientLabel => 'Für wen ist das?';
+
+  @override
+  String get wardrobeShareNoExpiry => 'Kein Ablaufdatum';
+
+  @override
+  String get wardrobeShareShowDateAdded => 'Hinzufügedatum anzeigen';
+
+  @override
+  String get wardrobeShareCreateAction => 'Link erstellen';
+
+  @override
+  String get wardrobeShareCreateError =>
+      'Der Link konnte nicht erstellt werden. Bitte erneut versuchen.';
+
+  @override
+  String get wardrobeShareStatusActive => 'Aktiv';
+
+  @override
+  String get wardrobeShareStatusExpired => 'Abgelaufen';
+
+  @override
+  String get wardrobeShareStatusRevoked => 'Widerrufen';
+
+  @override
+  String get wardrobeShareRevokeAction => 'Widerrufen';
+
+  @override
+  String get wardrobeShareRevokeConfirmTitle => 'Diesen Link widerrufen?';
+
+  @override
+  String wardrobeShareRevokeConfirmBody(String label) {
+    return '„$label“ kann diese Artikel dann nicht mehr ansehen.';
+  }
+
+  @override
+  String get wardrobeSharedViewerTitle => 'Geteilte Garderobe';
+
+  @override
+  String wardrobeSharedViewerSubtitle(String label) {
+    return 'Geteilt von $label';
+  }
+
+  @override
+  String get wardrobeSharedViewerEmpty =>
+      'Diese Freigabe enthält keine Artikel.';
+
+  @override
+  String get wardrobeSharedViewerExpiredTitle =>
+      'Dieser Link ist nicht mehr verfügbar';
+
+  @override
+  String get wardrobeSharedViewerExpiredBody =>
+      'Er wurde widerrufen oder ist abgelaufen.';
+
+  @override
+  String get wardrobeSharedViewerNotFoundTitle => 'Link nicht gefunden';
+
+  @override
+  String get wardrobeSharedViewerNotFoundBody =>
+      'Prüfe, ob du den vollständigen Link hast.';
+
+  @override
+  String get wardrobeSharedViewerLoadError =>
+      'Diese geteilte Garderobe konnte nicht geladen werden.';
+
+  @override
+  String wardrobeSharedViewerAddedOn(String date) {
+    return 'Hinzugefügt am $date';
+  }
+
+  @override
+  String get wardrobeAiTitle => 'KI';
+
+  @override
+  String get wardrobeAiSettingsTitle => 'KI-Einstellungen';
+
+  @override
+  String get wardrobeAiSettingsLoadError =>
+      'KI-Einstellungen konnten nicht geladen werden';
+
+  @override
+  String get wardrobeAiCredentialStorageUnavailable =>
+      'Auf diesem Server ist kein sicherer Anmeldedatenspeicher eingerichtet — das API-Schlüsselfeld ist deaktiviert, bis eine Administratorin das einrichtet.';
+
+  @override
+  String get wardrobeAiSettingsBaseUrl => 'Basis-URL des Anbieters';
+
+  @override
+  String get wardrobeAiSettingsModel => 'Modell';
+
+  @override
+  String get wardrobeAiSettingsTimeout => 'Zeitlimit (Sekunden)';
+
+  @override
+  String get wardrobeAiSettingsApiKey => 'API-Schlüssel';
+
+  @override
+  String get wardrobeAiSettingsApiKeyConfigured =>
+      'API-Schlüssel (eingerichtet)';
+
+  @override
+  String get wardrobeAiSettingsClearApiKey => 'API-Schlüssel löschen';
+
+  @override
+  String get wardrobeAiSettingsProviderEnabled => 'Anbieter aktiviert';
+
+  @override
+  String get wardrobeAiSettingsGenerativeEnabled => 'Vorschläge aktiviert';
+
+  @override
+  String get wardrobeAiSettingsPerceptionEnabled => 'Foto-Vorschläge aktiviert';
+
+  @override
+  String get wardrobeAiSettingsTestConnection => 'Verbindung testen';
+
+  @override
+  String get wardrobeAiSettingsSave => 'Speichern';
+
+  @override
+  String get wardrobeAiSettingsSaveSuccess => 'KI-Einstellungen gespeichert';
+
+  @override
+  String get wardrobeAiSettingsSaveError =>
+      'KI-Einstellungen konnten nicht gespeichert werden';
+
+  @override
+  String get wardrobeAiSettingsTimeoutInvalid =>
+      'Zeitlimit muss zwischen 5 und 600 Sekunden liegen';
+
+  @override
+  String get wardrobeAiLastCheckReady => 'Letzte Prüfung: bereit';
+
+  @override
+  String get wardrobeAiLastCheckNever => 'Verbindung nie getestet';
+
+  @override
+  String wardrobeAiLastCheckError(String code) {
+    return 'Letzte Prüfung fehlgeschlagen: $code';
+  }
+
+  @override
+  String get wardrobeAiTestReady => 'Verbindung bereit';
+
+  @override
+  String wardrobeAiTestError(String code) {
+    return 'Verbindung fehlgeschlagen: $code';
+  }
+
+  @override
+  String get wardrobeAiConsentTitle => 'An KI-Anbieter senden?';
+
+  @override
+  String wardrobeAiConsentProvider(String provider) {
+    return 'Dies wird an $provider gesendet.';
+  }
+
+  @override
+  String get wardrobeAiConsentSend => 'Senden';
+
+  @override
+  String get wardrobeAiConsentSuggestionItems =>
+      'Artikelnamen, -typen, -attribute und Kaufdetails deiner Garderobe';
+
+  @override
+  String get wardrobeAiConsentSuggestionMeasurementsWithheld =>
+      'Maße werden immer zurückgehalten';
+
+  @override
+  String get wardrobeAiTabSuggestions => 'Vorschläge';
+
+  @override
+  String get wardrobeAiTabProposals => 'Foto-Vorschläge';
+
+  @override
+  String get wardrobeAiAuditAction => 'Prüfprotokoll';
+
+  @override
+  String get wardrobeAiUnavailable =>
+      'KI-Verfügbarkeit konnte nicht geprüft werden';
+
+  @override
+  String get wardrobeAiNotConfiguredTitle => 'KI ist noch nicht eingerichtet';
+
+  @override
+  String get wardrobeAiNotConfiguredBody =>
+      'Eine Eigentümerin muss einen KI-Anbieter einrichten, bevor Vorschläge oder Foto-Vorschläge verfügbar sind.';
+
+  @override
+  String get wardrobeAiOpenSettings => 'KI-Einstellungen öffnen';
+
+  @override
+  String get wardrobeAiSuggestionRequested => 'Vorschlag angefragt';
+
+  @override
+  String get wardrobeAiSuggestionDisabledByHost =>
+      'Vorschläge sind auf diesem Server deaktiviert';
+
+  @override
+  String get wardrobeAiSuggestionAlreadyRequested =>
+      'Dieser Vorschlag wurde bereits angefragt';
+
+  @override
+  String get wardrobeAiSuggestionCreateError =>
+      'Vorschlag konnte nicht angefragt werden';
+
+  @override
+  String get wardrobeAiNewSuggestionTitle => 'Neuer Vorschlag';
+
+  @override
+  String get wardrobeAiKindLabel => 'Art';
+
+  @override
+  String get wardrobeAiHintLabel => 'Hinweis (optional)';
+
+  @override
+  String get wardrobeAiContinueAction => 'Weiter';
+
+  @override
+  String get wardrobeAiKindOutfitIdea => 'Outfit-Idee';
+
+  @override
+  String get wardrobeAiKindGapAnalysis => 'Garderobenlücken-Analyse';
+
+  @override
+  String get wardrobeAiKindResaleCopy => 'Wiederverkaufstext';
+
+  @override
+  String get wardrobeAiKindPackingList => 'Packliste';
+
+  @override
+  String get wardrobeAiKindCapsuleWardrobe => 'Capsule Wardrobe';
+
+  @override
+  String get wardrobeAiInboxLoadError =>
+      'KI-Vorschläge konnten nicht geladen werden';
+
+  @override
+  String get wardrobeAiSuggestionsEmpty => 'Noch keine Vorschläge';
+
+  @override
+  String get wardrobeAiProposalsEmpty => 'Noch keine Foto-Vorschläge';
+
+  @override
+  String get wardrobeAiReject => 'Ablehnen';
+
+  @override
+  String get wardrobeAiAccept => 'Annehmen';
+
+  @override
+  String get wardrobeAiUndo => 'Rückgängig';
+
+  @override
+  String get wardrobeAiAuditTitle => 'KI-Prüfprotokoll';
+
+  @override
+  String get wardrobeAiAuditLoadError =>
+      'Prüfprotokoll konnte nicht geladen werden';
+
+  @override
+  String get wardrobeAiAuditEmpty => 'Noch keine KI-Aktivität';
+
+  @override
+  String get wardrobeAiAuditSuggestionsHeader => 'Vorschläge';
+
+  @override
+  String get wardrobeAiAuditPerceptionHeader => 'Foto-Vorschlagsstapel';
+
+  @override
+  String get wardrobeAiAuditAccepted => 'angenommen';
+
+  @override
+  String get wardrobeStatsRebuildAction => 'Statistiken neu berechnen';
+
+  @override
+  String get wardrobeStatsRebuildConfirmTitle =>
+      'Trage-Statistiken neu berechnen?';
+
+  @override
+  String get wardrobeStatsRebuildConfirmBody =>
+      'Berechnet Trage-Häufigkeit und Kosten pro Tragen für jeden Artikel aus dem Trage-Protokoll neu. Das kann bei einer großen Garderobe etwas dauern.';
+
+  @override
+  String wardrobeStatsRebuildSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Statistik für $count Artikel neu berechnet',
+      one: 'Statistik für 1 Artikel neu berechnet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wardrobeStatsRebuildError =>
+      'Statistiken konnten nicht neu berechnet werden';
+
+  @override
+  String get wardrobeStyleProfileHeading => 'Stilprofil';
+
+  @override
+  String get wardrobeStyleProfileRecomputeAction => 'Neu berechnen';
+
+  @override
+  String get wardrobeStyleProfileLoadError =>
+      'Stilprofil konnte nicht geladen werden';
+
+  @override
+  String get wardrobeStyleProfileEmpty =>
+      'Noch kein Stilprofil – tippe auf „Neu berechnen“, um eines aus deinen Artikeln zu erstellen.';
+
+  @override
+  String wardrobeStyleProfileTotalItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel',
+      one: '1 Artikel',
+    );
+    return '$_temp0 erfasst';
+  }
+
+  @override
+  String get wardrobeStyleProfileTopCategoriesLabel => 'Top-Kategorien';
+
+  @override
+  String get wardrobeStyleProfileTopColorsLabel => 'Top-Farben';
+
+  @override
+  String wardrobeStyleProfileUnused30dLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel seit 30 Tagen ungetragen',
+      one: '1 Artikel seit 30 Tagen ungetragen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wardrobeStyleProfileUnused90dLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel seit 90 Tagen ungetragen',
+      one: '1 Artikel seit 90 Tagen ungetragen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get wardrobeTripsAction => 'Reisen';
 
   @override
@@ -18401,6 +19121,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Marktplatz-Beschreibung in Zwischenablage kopiert';
 
   @override
+  String get wardrobeResaleExportAction => 'Paket exportieren';
+
+  @override
+  String get wardrobeResaleExportNoPhotos =>
+      'Für diesen Artikel gibt es noch keine exportierbaren Fotos.';
+
+  @override
+  String get wardrobeResaleExportError =>
+      'Dieses Angebot konnte nicht exportiert werden';
+
+  @override
   String get wardrobeDedupHeading => 'Duplikat- & Ähnlichkeitsprüfung';
 
   @override
@@ -18419,6 +19150,74 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wardrobeDedupDismissedBadge => 'Verworfen';
+
+  @override
+  String get wardrobeDedupCompareError => 'Duplikatprüfung fehlgeschlagen';
+
+  @override
+  String get wardrobeDedupSettingsHeading =>
+      'Einstellungen zur Duplikaterkennung';
+
+  @override
+  String get wardrobeDedupSettingsLoadError =>
+      'Einstellungen zur Duplikaterkennung konnten nicht geladen werden';
+
+  @override
+  String get wardrobeDedupSettingsLastMeasurementHeading =>
+      'Letzte Präzisionsmessung';
+
+  @override
+  String get wardrobeDedupSettingsNoMeasurement =>
+      'Noch keine Messung erfasst.';
+
+  @override
+  String wardrobeDedupSettingsPrecisionRecall(String precision, String recall) {
+    return 'Präzision $precision% · Trefferquote $recall%';
+  }
+
+  @override
+  String wardrobeDedupSettingsCorpusThreshold(int corpusSize, int threshold) {
+    return 'Korpusgröße $corpusSize · Schwelle $threshold';
+  }
+
+  @override
+  String get wardrobeDedupSettingsEnableToggle =>
+      'Wahrnehmungsbasierten Abgleich aktivieren';
+
+  @override
+  String get wardrobeDedupSettingsNotQualified =>
+      'Zuerst eine qualifizierende Präzisionsmessung erfassen.';
+
+  @override
+  String get wardrobeDedupSettingsRecordMeasurementAction => 'Messung erfassen';
+
+  @override
+  String get wardrobeDedupSettingsCorpusSizeLabel => 'Korpusgröße';
+
+  @override
+  String get wardrobeDedupSettingsThresholdLabel => 'dHash-Schwelle';
+
+  @override
+  String get wardrobeDedupSettingsTruePositiveLabel => 'Richtig positiv';
+
+  @override
+  String get wardrobeDedupSettingsFalsePositiveLabel => 'Falsch positiv';
+
+  @override
+  String get wardrobeDedupSettingsTrueNegativeLabel => 'Richtig negativ';
+
+  @override
+  String get wardrobeDedupSettingsFalseNegativeLabel => 'Falsch negativ';
+
+  @override
+  String get wardrobeDedupSettingsSaveMeasurementAction => 'Messung speichern';
+
+  @override
+  String get wardrobeDedupSettingsMeasurementSaved => 'Messung gespeichert';
+
+  @override
+  String get wardrobeDedupSettingsToggleError =>
+      'Diese Aktion konnte nicht abgeschlossen werden';
 
   @override
   String get warrantyAlertDaysLabel => 'Warranty Alert Days';
@@ -19357,6 +20156,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get syncDiagnosticsEntityTemplate => 'Vorlage';
 
   @override
+  String get syncDiagnosticsEntityWardrobeItem => 'Kleidungsstück';
+
+  @override
   String get syncDiagnosticsConflictServerNewer => 'Serverversion neuer';
 
   @override
@@ -19370,6 +20172,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get syncDiagnosticsConflictMerged => 'zusammengeführt';
+
+  @override
+  String get syncDiagnosticsConflictIdempotency =>
+      'Synchronisierung unterschiedlich erfasst';
 
   @override
   String get syncDiagnosticsJustNow => 'gerade eben';
@@ -20173,4 +20979,145 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesTagViewModeGrid => 'Gitteransicht';
+
+  @override
+  String get locationsLoadErrorFull =>
+      'Hoomi konnte die Orte nicht laden. Prüfe die Verbindung und versuche es erneut.';
+
+  @override
+  String get locationsReload => 'Orte neu laden';
+
+  @override
+  String get maintenanceNoItemsFound => 'Keine Gegenstände gefunden';
+
+  @override
+  String get reportsLabelReplaceMode => 'Hoomi-Ersetzungsmodus';
+
+  @override
+  String get reportsLabelReplaceNone => 'Keine Ersetzung';
+
+  @override
+  String get reportsLabelReplaceAll => 'Gesamten Text ersetzen';
+
+  @override
+  String get reportsLabelReplaceCustom => 'Benutzerdefinierte Textersetzung';
+
+  @override
+  String get reportsLabelReplaceRegex => 'Ersetzung per Regex';
+
+  @override
+  String moduleOffNotice(String module) {
+    return '$module ist ausgeschaltet';
+  }
+
+  @override
+  String get moduleOffTurnOn => 'Einschalten';
+
+  @override
+  String get inventoryModuleDescription =>
+      'Alles, was du besitzt, Raum für Raum katalogisieren und verfolgen.';
+
+  @override
+  String get locationsModuleDescription =>
+      'Lagerorte, Räume und Behälter organisieren.';
+
+  @override
+  String get tagsModuleDescription =>
+      'Gegenstände für schnelles Filtern kennzeichnen und gruppieren.';
+
+  @override
+  String get scannerModuleDescription =>
+      'Barcodes scannen, um Gegenstände in Sekunden hinzuzufügen.';
+
+  @override
+  String get maintenanceModuleDescription =>
+      'Wartungsaufgaben und Serviceerinnerungen für deine Sachen verfolgen.';
+
+  @override
+  String get calendarModuleDescription =>
+      'Wartung, Abos und andere Termine an einem Ort sehen.';
+
+  @override
+  String get reportsModuleDescription =>
+      'Versicherungs-, Stücklisten- und Etikettenberichte erstellen.';
+
+  @override
+  String get utilitiesModuleDescription =>
+      'Zählerstände erfassen und Nebenkosten im Zeitverlauf verfolgen.';
+
+  @override
+  String get expensesModuleDescription =>
+      'Transaktionen, Budgets und Ausgaben über Konten hinweg verfolgen.';
+
+  @override
+  String get printingModuleDescription =>
+      '3D-Drucker, Filamentspulen und Druckaufträge verwalten.';
+
+  @override
+  String get recipesModuleDescription =>
+      'Mahlzeiten planen und deine Rezeptsammlung organisieren.';
+
+  @override
+  String get shoppingModuleDescription =>
+      'Einkaufslisten erstellen und Ladenbesuche verfolgen.';
+
+  @override
+  String get subscriptionTrackerModuleDescription =>
+      'Wiederkehrende Abos und anstehende Verlängerungen verfolgen.';
+
+  @override
+  String get templatesModuleDescription =>
+      'Vorlagen wiederverwenden, um die Dateneingabe zu beschleunigen.';
+
+  @override
+  String get wardrobeModuleDescription =>
+      'Deinen Kleiderschrank organisieren, Outfits planen und Tragehäufigkeit verfolgen.';
+
+  @override
+  String wardrobeDashboardWidgetWornToday(int count) {
+    return '$count heute getragen';
+  }
+
+  @override
+  String get wardrobeDashboardWidgetLendingDue => 'Ausleihen fällig';
+
+  @override
+  String get wardrobeDashboardWidgetTopCostPerWear => 'Bester Preis pro Tragen';
+
+  @override
+  String get wardrobeDashboardWidgetEmpty =>
+      'Trage etwas oder verleihe einen Gegenstand, um es hier zu sehen';
+
+  @override
+  String get dashboardUpcomingTitle => 'Anstehend';
+
+  @override
+  String get dashboardUpcomingEmpty =>
+      'In den nächsten 7 Tagen steht nichts an';
+
+  @override
+  String get dashboardUpcomingViewCalendar => 'Kalender';
+
+  @override
+  String get dashboardCustomizeTooltip => 'Dashboard anpassen';
+
+  @override
+  String get dashboardCustomizeTitle => 'Dashboard anpassen';
+
+  @override
+  String get dashboardCustomizeReset => 'Auf Standard zurücksetzen';
+
+  @override
+  String get dashboardCustomizeDone => 'Fertig';
+
+  @override
+  String get dashboardDiscoverTitle => 'Weitere Module entdecken';
+
+  @override
+  String dashboardDiscoverBody(int count) {
+    return 'Es gibt noch $count weitere Module, die du einschalten kannst.';
+  }
+
+  @override
+  String get dashboardDiscoverBrowse => 'Module durchsuchen';
 }

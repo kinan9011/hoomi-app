@@ -250,7 +250,9 @@ class _PrintingCatalogImportSheetState
       // caller (materials screen) can open the edit dialog with an up-to-date
       // dropdown list. The catalog import may have match-or-created a
       // manufacturer server-side without publishing the event.
-      await ref.read(printingManufacturersControllerProvider.notifier).refresh();
+      await ref
+          .read(printingManufacturersControllerProvider.notifier)
+          .refresh();
       if (mounted) Navigator.of(context).pop(result);
     } on FilamentNameConflictException catch (conflict) {
       if (mounted) setState(() => _conflict = conflict);
@@ -275,9 +277,10 @@ class _PrintingCatalogImportSheetState
     // edit the text field before pressing again.
     final rename = candidate.diameter != existing.diameter
         ? '${candidate.name} (${candidate.diameter.toStringAsFixed(2)}mm)'
-        : candidate.netWeight != null && candidate.netWeight != existing.netWeight
-            ? '${candidate.name} (${candidate.netWeight!.toStringAsFixed(0)}g)'
-            : null;
+        : candidate.netWeight != null &&
+              candidate.netWeight != existing.netWeight
+        ? '${candidate.name} (${candidate.netWeight!.toStringAsFixed(0)}g)'
+        : null;
     setState(() {
       if (rename != null) _name.text = rename;
       _conflict = null;
@@ -462,41 +465,51 @@ class _ConflictView extends StatelessWidget {
   List<_Diff> _diffs(CatalogCandidate candidate, FilamentOut existing) {
     final diffs = <_Diff>[];
     if (candidate.diameter != existing.diameter) {
-      diffs.add(_Diff(
-        label: 'Diameter',
-        candidateText: '${candidate.diameter.toStringAsFixed(2)} mm',
-        existingText: '${existing.diameter?.toStringAsFixed(2) ?? '—'} mm',
-      ));
+      diffs.add(
+        _Diff(
+          label: 'Diameter',
+          candidateText: '${candidate.diameter.toStringAsFixed(2)} mm',
+          existingText: '${existing.diameter?.toStringAsFixed(2) ?? '—'} mm',
+        ),
+      );
     }
     if (candidate.netWeight != null &&
         candidate.netWeight != existing.netWeight) {
-      diffs.add(_Diff(
-        label: 'Net weight',
-        candidateText: '${candidate.netWeight!.toStringAsFixed(0)} g',
-        existingText: '${existing.netWeight?.toStringAsFixed(0) ?? '—'} g',
-      ));
+      diffs.add(
+        _Diff(
+          label: 'Net weight',
+          candidateText: '${candidate.netWeight!.toStringAsFixed(0)} g',
+          existingText: '${existing.netWeight?.toStringAsFixed(0) ?? '—'} g',
+        ),
+      );
     }
     if (candidate.spoolWeight != null &&
         candidate.spoolWeight != existing.spoolWeight) {
-      diffs.add(_Diff(
-        label: 'Spool weight',
-        candidateText: '${candidate.spoolWeight!.toStringAsFixed(0)} g',
-        existingText: '${existing.spoolWeight?.toStringAsFixed(0) ?? '—'} g',
-      ));
+      diffs.add(
+        _Diff(
+          label: 'Spool weight',
+          candidateText: '${candidate.spoolWeight!.toStringAsFixed(0)} g',
+          existingText: '${existing.spoolWeight?.toStringAsFixed(0) ?? '—'} g',
+        ),
+      );
     }
     if (candidate.material != existing.material) {
-      diffs.add(_Diff(
-        label: 'Material',
-        candidateText: candidate.material,
-        existingText: existing.material,
-      ));
+      diffs.add(
+        _Diff(
+          label: 'Material',
+          candidateText: candidate.material,
+          existingText: existing.material,
+        ),
+      );
     }
     if (!_listEquals(candidate.colors, existing.colors)) {
-      diffs.add(_Diff(
-        label: 'Colors',
-        candidateText: candidate.colors.join(', '),
-        existingText: existing.colors.join(', '),
-      ));
+      diffs.add(
+        _Diff(
+          label: 'Colors',
+          candidateText: candidate.colors.join(', '),
+          existingText: existing.colors.join(', '),
+        ),
+      );
     }
     return diffs;
   }
@@ -540,7 +553,12 @@ class _DiffRow extends StatelessWidget {
         Text(label, style: Theme.of(context).textTheme.labelMedium),
         Row(
           children: [
-            Expanded(child: Text(candidate, style: const TextStyle(fontWeight: FontWeight.w500))),
+            Expanded(
+              child: Text(
+                candidate,
+                style: const TextStyle(fontWeight: FontWeight.w500),
+              ),
+            ),
             const SizedBox(width: HoomiSpacing.sm),
             Icon(Icons.arrow_forward, size: 14, color: colors.inkMuted),
             const SizedBox(width: HoomiSpacing.sm),

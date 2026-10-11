@@ -61,7 +61,9 @@ mixin CachedReadDecorator {
     DateTime? lastFetchedAt,
   }) async {
     final ts = lastFetchedAt ?? clock();
-    await db.into(db.cachedEntities).insertOnConflictUpdate(
+    await db
+        .into(db.cachedEntities)
+        .insertOnConflictUpdate(
           CachedEntitiesCompanion.insert(
             id: '$groupId:$entityType:$entityId',
             groupId: groupId,

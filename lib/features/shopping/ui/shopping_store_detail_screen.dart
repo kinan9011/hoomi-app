@@ -19,7 +19,11 @@ import 'widgets/shopping_store_header_card.dart';
 import 'widgets/store_aisle_category_map_sheet.dart';
 
 class ShoppingStoreDetailScreen extends ConsumerStatefulWidget {
-  const ShoppingStoreDetailScreen({super.key, required this.storeId, required this.showAppBar});
+  const ShoppingStoreDetailScreen({
+    super.key,
+    required this.storeId,
+    required this.showAppBar,
+  });
 
   final bool showAppBar;
   final String storeId;
@@ -66,18 +70,20 @@ class _ShoppingStoreDetailScreenState
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: widget.showAppBar ? _buildAppBar(context, l10n, state.status) : null,
+      appBar: widget.showAppBar
+          ? _buildAppBar(context, l10n, state.status)
+          : null,
       body: HoomiFoldAwarePane(
         child: SafeArea(
           top: !widget.showAppBar,
           child: HoomiOneUiResponsiveContent(
             maxWidth: 1200,
             child: RefreshIndicator(
-                onRefresh: _loadStore,
-                child: CustomScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: _buildSlivers(context, state.status, store),
-                ),
+              onRefresh: _loadStore,
+              child: CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: _buildSlivers(context, state.status, store),
+              ),
             ),
           ),
         ),
@@ -86,19 +92,18 @@ class _ShoppingStoreDetailScreenState
   }
 
   PreferredSizeWidget _buildAppBar(
-      BuildContext context,
-      AppLocalizations l10n,
-      ShoppingStoresStatus state,
-      ) {
-
+    BuildContext context,
+    AppLocalizations l10n,
+    ShoppingStoresStatus state,
+  ) {
     return AppBar(leading: const BackButton());
   }
 
   List<Widget> _buildSlivers(
-      BuildContext context,
-      ShoppingStoresStatus status,
-      StoreOut? store,
-      ) {
+    BuildContext context,
+    ShoppingStoresStatus status,
+    StoreOut? store,
+  ) {
     final l10n = AppLocalizations.of(context)!;
 
     if (status == ShoppingStoresStatus.loading && store == null) {
@@ -144,9 +149,7 @@ class _ShoppingStoreDetailScreenState
             onRetry: failed
                 ? _loadStore
                 : () => Navigator.of(context).maybePop(),
-            retryLabel: failed
-                ? l10n.shoppingRetry
-                : l10n.shoppingGoBack,
+            retryLabel: failed ? l10n.shoppingRetry : l10n.shoppingGoBack,
           ),
         ),
       ];
@@ -168,9 +171,7 @@ class _ShoppingStoreDetailScreenState
           HoomiSpacing.md,
         ),
         sliver: SliverToBoxAdapter(
-          child: ShoppingStoreHeaderCard(
-            store: store,
-          ),
+          child: ShoppingStoreHeaderCard(store: store),
         ),
       ),
       SliverPadding(
@@ -189,9 +190,7 @@ class _ShoppingStoreDetailScreenState
         ),
       ),
       if (status == ShoppingStoresStatus.loading)
-        const SliverToBoxAdapter(
-          child: LinearProgressIndicator(minHeight: 2),
-        ),
+        const SliverToBoxAdapter(child: LinearProgressIndicator(minHeight: 2)),
       if (status == ShoppingStoresStatus.failure)
         SliverPadding(
           padding: const EdgeInsetsDirectional.fromSTEB(
@@ -225,17 +224,15 @@ class _ShoppingStoreDetailScreenState
           ),
         ),
       ),
-      const SliverToBoxAdapter(
-        child: SizedBox(height: HoomiSpacing.xl2),
-      ),
+      const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
     ];
   }
 
   Future<void> _reorderAisles(
-      StoreOut store,
-      int oldIndex,
-      int newIndex,
-      ) async {
+    StoreOut store,
+    int oldIndex,
+    int newIndex,
+  ) async {
     if (_isAisleMutationInProgress) return;
     if (oldIndex < newIndex) {
       newIndex -= 1;
@@ -321,30 +318,29 @@ class _ShoppingStoreDetailScreenState
 
   List<StoreAisle> _renumberAisles(List<StoreAisle> aisles) {
     return <StoreAisle>[
-      for (var i = 0; i < aisles.length; i++)
-        aisles[i].copyWith(position: i),
+      for (var i = 0; i < aisles.length; i++) aisles[i].copyWith(position: i),
     ];
   }
 
   Future<bool> _updateStore(
-      StoreOut store, {
-        required List<StoreAisle> aisles,
-        required Map<String, List<String>> aisleCategoryMap,
-      }) async {
+    StoreOut store, {
+    required List<StoreAisle> aisles,
+    required Map<String, List<String>> aisleCategoryMap,
+  }) async {
     try {
       await ref
           .read(shoppingStoresControllerProvider.notifier)
           .updateStore(
-        store.id,
-        StoreUpdate(
-          name: store.name,
-          description: store.description,
-          address: store.address,
-          color: store.color,
-          aisles: aisles,
-          aisleCategoryMap: aisleCategoryMap,
-        ),
-      );
+            store.id,
+            StoreUpdate(
+              name: store.name,
+              description: store.description,
+              address: store.address,
+              color: store.color,
+              aisles: aisles,
+              aisleCategoryMap: aisleCategoryMap,
+            ),
+          );
       if (!mounted) return false;
       return ref.read(shoppingStoresControllerProvider).mutationStatus ==
           ShoppingMutationStatus.success;
@@ -414,8 +410,8 @@ class _ShoppingStoreDetailScreenState
       final stateAfter = ref.read(shoppingStoresControllerProvider);
       succeeded =
           stateAfter.mutationStatus == ShoppingMutationStatus.success ||
-              (stateBefore.stores.any((candidate) => candidate.id == store.id) &&
-                  !stateAfter.stores.any((candidate) => candidate.id == store.id));
+          (stateBefore.stores.any((candidate) => candidate.id == store.id) &&
+              !stateAfter.stores.any((candidate) => candidate.id == store.id));
     } catch (_) {
       succeeded = false;
     }
@@ -695,11 +691,7 @@ class _MappingPanel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Icon(
-              Icons.account_tree_outlined,
-              size: 32,
-              color: colors.accent,
-            ),
+            Icon(Icons.account_tree_outlined, size: 32, color: colors.accent),
             const SizedBox(height: HoomiSpacing.md),
             SectionHeader(label: l10n.shoppingAisleMappingTitle),
             const SizedBox(height: HoomiSpacing.xs),

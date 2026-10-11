@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/module_definitions.dart';
+import '../../../_shared/providers.dart';
+import '../../../expenses/data/expense_quick_log.dart';
 import '../../data/utilities_contract_list_controller.dart';
 import '../../data/utilities_payment_list_controller.dart';
 import '../../models/utilities_models.dart';
@@ -28,6 +32,9 @@ class MeterDetailPaymentsSection extends ConsumerWidget {
         : ref.watch(contractPaymentListControllerProvider(contractId));
 
     final total = state?.items.fold<double>(0, (a, p) => a + p.amount) ?? 0;
+    final canLogExpense = ref
+        .watch(usableModulesProvider)
+        .contains(HoomiModule.expenses.id);
 
     final children = <Widget>[];
     if (contractId == null) {
@@ -134,6 +141,15 @@ class MeterDetailPaymentsSection extends ConsumerWidget {
                 onEdit: () => _editPayment(context, ref, l10n, contractId, p),
                 onDelete: () =>
                     _deletePayment(context, ref, l10n, contractId, p),
+                onLogExpense: canLogExpense
+                    ? () => context.push(
+                        expenseCreateUri(
+                          amount: p.amount,
+                          comment: meter.name,
+                          date: p.paidAt,
+                        ),
+                      )
+                    : null,
               ),
             );
           }
@@ -365,11 +381,15 @@ class MeterDetailPaymentRow extends StatelessWidget {
     required this.payment,
     required this.onEdit,
     required this.onDelete,
+    this.onLogExpense,
   });
 
   final MeterPaymentOut payment;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
+
+  /// Wave 4 cross-module link: null when the expenses module isn't usable.
+  final VoidCallback? onLogExpense;
 
   @override
   Widget build(BuildContext context) {
@@ -413,6 +433,12 @@ class MeterDetailPaymentRow extends StatelessWidget {
               ],
             ),
           ),
+          if (onLogExpense != null)
+            IconButton(
+              tooltip: l10n.utilitiesPaymentLogExpenseTooltip,
+              icon: const Icon(Icons.receipt_long_outlined, size: 18),
+              onPressed: onLogExpense,
+            ),
           IconButton(
             tooltip: l10n.utilitiesInlineEditTooltip,
             icon: const Icon(Icons.edit_outlined, size: 18),

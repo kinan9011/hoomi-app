@@ -14,7 +14,7 @@ void main() {
     );
     expect(spec.path, '/3d-printing/label-presets');
     expect(spec.showBackButton, isTrue);
-    expect(spec.showDrawer, isTrue);
+    expect(spec.showDrawer, isFalse);
     expect(spec.parent, 'printingRoot');
   });
 }

@@ -8,8 +8,9 @@ import '../../../core/offline/pending_sync_registry_provider.dart';
 import 'cached_templates_repository.dart';
 import 'templates_repository.dart';
 
-final cachedTemplatesRepositoryProvider =
-    Provider<CachedTemplatesRepository>((ref) {
+final cachedTemplatesRepositoryProvider = Provider<CachedTemplatesRepository>((
+  ref,
+) {
   final inner = TemplatesRepository(ref.watch(dioProvider));
   final db = ref.read(appDatabaseProvider);
   final outbox = ref.read(outboxControllerProvider);
