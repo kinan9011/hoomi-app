@@ -59,11 +59,15 @@ class PrintingSpoolCard extends ConsumerWidget {
       }
     }
 
-    final filamentName = spool.filament?.name ?? AppLocalizations.of(context)!.printingSpoolUnknownFilament;
+    final filamentName =
+        spool.filament?.name ??
+        AppLocalizations.of(context)!.printingSpoolUnknownFilament;
 
     return Semantics(
       label: AppLocalizations.of(context)!.printingSpoolCardSemanticsRemaining(
-          filamentName, spool.weightRemaining.toStringAsFixed(0)),
+        filamentName,
+        spool.weightRemaining.toStringAsFixed(0),
+      ),
       child: HoomiCard(
         onTap: onTap,
         onLongPress: onLongPress,
@@ -101,8 +105,12 @@ class PrintingSpoolCard extends ConsumerWidget {
                       alignment: Alignment.centerLeft,
                       child: _ArchiveChip(
                         isAuto: spool.autoArchived && !spool.archived,
-                        autoLabel: AppLocalizations.of(context)!.printingSpoolCardAutoArchived,
-                        manualLabel: AppLocalizations.of(context)!.printingSpoolCardUserArchived,
+                        autoLabel: AppLocalizations.of(
+                          context,
+                        )!.printingSpoolCardAutoArchived,
+                        manualLabel: AppLocalizations.of(
+                          context,
+                        )!.printingSpoolCardUserArchived,
                       ),
                     ),
                   ],

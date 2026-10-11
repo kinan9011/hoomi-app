@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
@@ -51,7 +52,7 @@ class InvitesScreen extends ConsumerWidget {
             child: RefreshIndicator(
               onRefresh: () async => notifier.load(),
               child: state.invitations.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const LoadingView(),
                 error: (e, _) => Center(
                   child: AuthErrorBanner(message: l10n.invitesLoadError),
                 ),

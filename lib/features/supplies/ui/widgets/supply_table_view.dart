@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/hoomi_data_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/supplies_models.dart';
@@ -31,7 +32,6 @@ class SupplyTableView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
     final columns = <SupplyTableColumn>{
       SupplyTableColumn.name,
@@ -41,25 +41,9 @@ class SupplyTableView extends StatelessWidget {
     if (items.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(HoomiSpacing.xl),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.inventory_2_outlined,
-                size: 48,
-                color: colors.inkMuted,
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              Text(
-                l10n.pantrySuppliesEmpty,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: colors.inkMuted),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
+        child: EmptyStateView(
+          icon: Icons.inventory_2_outlined,
+          title: l10n.pantrySuppliesEmpty,
         ),
       );
     }

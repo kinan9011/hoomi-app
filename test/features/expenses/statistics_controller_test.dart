@@ -149,7 +149,6 @@ class _FakeRepo extends ExpensesRepository {
     this.heatmap = const [],
     this.amounts = const [],
     this.error,
-    this.amountsBuilder,
   }) : super(Dio());
 
   final List<CategoryStatRow> categories;
@@ -159,8 +158,6 @@ class _FakeRepo extends ExpensesRepository {
   final List<HeatmapDayRow> heatmap;
   final List<AmountsQueryRow> amounts;
   final Object? error;
-  final List<AmountsQueryRow> Function(StatsQuery, AmountsGroupBy)?
-  amountsBuilder;
 
   int amountsCalls = 0;
   AmountsGroupBy lastGroupBy = AmountsGroupBy.category;
@@ -221,11 +218,6 @@ class _FakeRepo extends ExpensesRepository {
     lastGroupBy = groupBy;
     lastAmountsQuery = query;
     if (error != null) throw error!;
-    if (amountsBuilder != null) {
-      return List<AmountsQueryRow>.unmodifiable(
-        amountsBuilder!(query, groupBy),
-      );
-    }
     return List<AmountsQueryRow>.unmodifiable(amounts);
   }
 }

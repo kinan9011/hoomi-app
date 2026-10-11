@@ -6,7 +6,7 @@
 
 - ✅ **v8.0 Offline Mode + Sync** — phases 157–164 (shipped 2026-07-25) — [archive](.planning/milestones/v8.0-ROADMAP.md)
 - ✅ **v8.1 Expenses v2.3 Alignment + Audit P0 Fixes** — phases 165–170 (shipped 2026-08-30) — [archive](.planning/milestones/v8.1-ROADMAP.md)
-- 🚧 **Next milestone** — Planning not started
+- 🚧 **Next milestone: Module Journey & Wardrobe Completion** — 9 waves, planned 2026-09-27 — [plan](../docs/plans/2026-09-27-module-journey-waves.md)
 
 ## Phases
 

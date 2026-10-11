@@ -31,7 +31,9 @@ class LanguageSelectorTile extends ConsumerWidget {
           selected: {currentCode},
           multiSelectionEnabled: false,
           onSelectionChanged: (selection) {
-            ref.read(localeNotifierProvider.notifier).setLocale(selection.first);
+            ref
+                .read(localeNotifierProvider.notifier)
+                .setLocale(selection.first);
           },
         ),
       ),

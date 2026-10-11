@@ -31,15 +31,11 @@ class ImportProgressCard extends StatelessWidget {
 
     final statusLabel = switch (state.status) {
       ImportJobPollStatus.idle => l10n.expensesImportJobQueued,
-      ImportJobPollStatus.polling =>
-        l10n.expensesImportJobProcessing,
-      ImportJobPollStatus.completed =>
-        l10n.expensesImportJobCompleted,
+      ImportJobPollStatus.polling => l10n.expensesImportJobProcessing,
+      ImportJobPollStatus.completed => l10n.expensesImportJobCompleted,
       ImportJobPollStatus.failed => l10n.expensesImportJobFailed,
-      ImportJobPollStatus.stalled =>
-        l10n.expensesImportJobStalled,
-      ImportJobPollStatus.cancelled =>
-        l10n.expensesImportJobCancelled,
+      ImportJobPollStatus.stalled => l10n.expensesImportJobStalled,
+      ImportJobPollStatus.cancelled => l10n.expensesImportJobCancelled,
     };
 
     final total = job?.totalRows ?? 0;
@@ -59,8 +55,9 @@ class ImportProgressCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     statusLabel,
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w600),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 if (state.status == ImportJobPollStatus.polling)
@@ -89,8 +86,9 @@ class ImportProgressCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   job.errorMessage,
-                  style: theme.textTheme.bodyMedium
-                      ?.copyWith(color: theme.colorScheme.error),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.error,
+                  ),
                 ),
               ],
             ],
@@ -106,8 +104,9 @@ class ImportProgressCard extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 l10n.expensesImportJobStalled,
-                style: theme.textTheme.bodyMedium
-                    ?.copyWith(color: theme.colorScheme.error),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.error,
+                ),
               ),
               const SizedBox(height: 12),
               FilledButton.icon(

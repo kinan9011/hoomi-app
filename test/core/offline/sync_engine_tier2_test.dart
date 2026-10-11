@@ -1,10 +1,6 @@
-import 'dart:async';
-import 'dart:convert';
-
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/conflict_record_store.dart';
-import 'package:hoomi_app/core/offline/conflict_record_store_provider.dart';
 import 'package:hoomi_app/core/offline/conflict_resolver.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
@@ -21,40 +17,39 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockItemsRepository extends Mock implements ItemsRepository {
   _MockItemsRepository() {
-    registerFallbackValue(const ItemCreateRequest(
-      name: '',
-      locationId: '',
-    ));
-    registerFallbackValue(const ItemUpdateRequest(
-      name: '',
-      locationId: '',
-    ));
+    registerFallbackValue(const ItemCreateRequest(name: '', locationId: ''));
+    registerFallbackValue(const ItemUpdateRequest(name: '', locationId: ''));
     registerFallbackValue(const ItemPatchRequest());
   }
 }
 
-class _MockMaintenanceRepository extends Mock implements MaintenanceRepository {}
+class _MockMaintenanceRepository extends Mock
+    implements MaintenanceRepository {}
 
 class _MockRecipesRepository extends Mock implements RecipesRepository {}
 
 class _MockTemplatesRepository extends Mock implements TemplatesRepository {
   _MockTemplatesRepository() {
-    registerFallbackValue(RecipeCreate(
-      name: '',
-      description: '',
-      servings: 0,
-      prepTime: 0,
-      cookTime: 0,
-      instructions: '',
-    ));
-    registerFallbackValue(RecipeUpdate(
-      name: '',
-      description: '',
-      servings: 0,
-      prepTime: 0,
-      cookTime: 0,
-      instructions: '',
-    ));
+    registerFallbackValue(
+      RecipeCreate(
+        name: '',
+        description: '',
+        servings: 0,
+        prepTime: 0,
+        cookTime: 0,
+        instructions: '',
+      ),
+    );
+    registerFallbackValue(
+      RecipeUpdate(
+        name: '',
+        description: '',
+        servings: 0,
+        prepTime: 0,
+        cookTime: 0,
+        instructions: '',
+      ),
+    );
     registerFallbackValue(const TemplateCreateBody(name: ''));
     registerFallbackValue(const TemplateUpdateBody(name: ''));
   }
@@ -98,27 +93,27 @@ void main() {
 
   group('Tier 2 dispatch', () {
     test('maintenance_entry markComplete dispatches to inner repo', () async {
-      when(() => maintenanceRepo.markComplete(
-            any(),
-            name: any(named: 'name'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => MaintenanceEntrySummary(
-        id: 'm1',
-        name: 'Test',
-        itemId: 'item-1',
-        itemName: 'Test',
-        itemID: 'item-1',
-      ));
+      when(
+        () => maintenanceRepo.markComplete(
+          any(),
+          name: any(named: 'name'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => MaintenanceEntrySummary(
+          id: 'm1',
+          name: 'Test',
+          itemId: 'item-1',
+          itemName: 'Test',
+          itemID: 'item-1',
+        ),
+      );
 
-      final record = await outbox.enqueue(
+      await outbox.enqueue(
         entityType: 'maintenance_entry',
         entityId: 'm1',
         operation: OutboxOperation.update,
-        payload: {
-          'id': 'm1',
-          'kind': 'markComplete',
-          'name': 'Test',
-        },
+        payload: {'id': 'm1', 'kind': 'markComplete', 'name': 'Test'},
       );
 
       await engine.flushOutbox();
@@ -129,18 +124,22 @@ void main() {
     });
 
     test('maintenance_entry snooze dispatches with newScheduledDate', () async {
-      when(() => maintenanceRepo.snoozeEntry(
-            any(),
-            name: any(named: 'name'),
-            newScheduledDate: any(named: 'newScheduledDate'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => MaintenanceEntrySummary(
-        id: 'm1',
-        name: 'Test',
-        itemId: 'item-1',
-        itemName: 'Test',
-        itemID: 'item-1',
-      ));
+      when(
+        () => maintenanceRepo.snoozeEntry(
+          any(),
+          name: any(named: 'name'),
+          newScheduledDate: any(named: 'newScheduledDate'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => MaintenanceEntrySummary(
+          id: 'm1',
+          name: 'Test',
+          itemId: 'item-1',
+          itemName: 'Test',
+          itemID: 'item-1',
+        ),
+      );
 
       await outbox.enqueue(
         entityType: 'maintenance_entry',
@@ -155,17 +154,22 @@ void main() {
       );
 
       await engine.flushOutbox();
-      verify(() => maintenanceRepo.snoozeEntry(
-            'm1',
-            name: 'Test',
-            newScheduledDate: DateTime.parse('2026-08-15T00:00:00.000Z'),
-          )).called(1);
+      verify(
+        () => maintenanceRepo.snoozeEntry(
+          'm1',
+          name: 'Test',
+          newScheduledDate: DateTime.parse('2026-08-15T00:00:00.000Z'),
+        ),
+      ).called(1);
     });
 
     test('maintenance_entry delete dispatches to inner repo', () async {
-      when(() => maintenanceRepo.deleteEntry(any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async {});
+      when(
+        () => maintenanceRepo.deleteEntry(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {});
 
       await outbox.enqueue(
         entityType: 'maintenance_entry',
@@ -179,8 +183,12 @@ void main() {
     });
 
     test('recipe create dispatches to inner repo', () async {
-      when(() => recipesRepo.createRecipe(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {
+      when(
+        () => recipesRepo.createRecipe(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {
         return RecipeOut(
           id: 'r1',
           name: 'Test',
@@ -227,9 +235,13 @@ void main() {
     });
 
     test('template update dispatches to inner repo', () async {
-      when(() => templatesRepo.updateTemplate(any(), any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((inv) async {
+      when(
+        () => templatesRepo.updateTemplate(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((inv) async {
         return ItemTemplateOut(
           id: inv.positionalArguments.first as String,
           name: 'Test',
@@ -253,19 +265,27 @@ void main() {
     });
 
     test('mixed outbox drains in FIFO order across types', () async {
-      when(() => maintenanceRepo.markComplete(
-            any(),
-            name: any(named: 'name'),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => MaintenanceEntrySummary(
-        id: 'm1',
-        name: 'Test',
-        itemId: 'item-1',
-        itemName: 'Test',
-        itemID: 'item-1',
-      ));
-      when(() => recipesRepo.createRecipe(any(),
-              cancelToken: any(named: 'cancelToken'))).thenAnswer((_) async {
+      when(
+        () => maintenanceRepo.markComplete(
+          any(),
+          name: any(named: 'name'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => MaintenanceEntrySummary(
+          id: 'm1',
+          name: 'Test',
+          itemId: 'item-1',
+          itemName: 'Test',
+          itemID: 'item-1',
+        ),
+      );
+      when(
+        () => recipesRepo.createRecipe(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async {
         return RecipeOut(
           id: 'r1',
           name: 'Test',
@@ -289,9 +309,13 @@ void main() {
           isFavorite: false,
         );
       });
-      when(() => templatesRepo.updateTemplate(any(), any(),
-              cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((inv) async {
+      when(
+        () => templatesRepo.updateTemplate(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((inv) async {
         return ItemTemplateOut(
           id: inv.positionalArguments.first as String,
           name: 'Test',

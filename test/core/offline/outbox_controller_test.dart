@@ -1,8 +1,10 @@
 import 'dart:math';
 
+import 'package:dio/dio.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
 import 'package:hoomi_app/core/offline/outbox_operation.dart';
@@ -295,6 +297,98 @@ void main() {
         db.outboxEntries,
       )..where((t) => t.id.equals(record.id))).getSingle();
       expect(row.attempts, 2);
+    });
+
+    group('dispatch', () {
+      Future<OutboxRecord> enqueue(OutboxOperation op) => controller.enqueue(
+        entityType: 'recipe',
+        entityId: 'r-1',
+        operation: op,
+        payload: {'id': 'r-1'},
+      );
+      Future<String?> statusOf(String id) async => (await (db.select(
+        db.outboxEntries,
+      )..where((t) => t.id.equals(id))).getSingleOrNull())?.status;
+      DioException dioErr(DioExceptionType type, {int? status}) => DioException(
+        requestOptions: RequestOptions(path: '/x'),
+        type: type,
+        response: status == null
+            ? null
+            : Response(
+                requestOptions: RequestOptions(path: '/x'),
+                statusCode: status,
+              ),
+      );
+
+      test('success marks the row synced', () async {
+        final r = await enqueue(OutboxOperation.update);
+        expect(await controller.dispatch(r, () async => 7), 7);
+        expect(await statusOf(r.id), 'synced');
+      });
+
+      test('offline keeps the row pending and throws queued', () async {
+        final r = await enqueue(OutboxOperation.update);
+        await expectLater(
+          controller.dispatch(
+            r,
+            () => throw dioErr(DioExceptionType.connectionError),
+          ),
+          throwsA(isA<QueuedOfflineException>()),
+        );
+        expect(await statusOf(r.id), 'pending');
+        // No longer flagged in-flight, so SyncEngine can replay it.
+        expect(await controller.pendingForActiveGroup(), hasLength(1));
+      });
+
+      test('a server rejection discards the row and rethrows', () async {
+        final r = await enqueue(OutboxOperation.update);
+        await expectLater(
+          controller.dispatch(
+            r,
+            () => throw dioErr(DioExceptionType.badResponse, status: 422),
+          ),
+          throwsA(isA<DioException>()),
+        );
+        expect(await statusOf(r.id), isNull);
+      });
+
+      test('an ambiguous timeout on create is not queued', () async {
+        final r = await enqueue(OutboxOperation.create);
+        await expectLater(
+          controller.dispatch(
+            r,
+            () => throw dioErr(DioExceptionType.receiveTimeout),
+          ),
+          throwsA(isA<DioException>()),
+        );
+        expect(await statusOf(r.id), isNull);
+      });
+
+      test('a wrapped NetworkException counts as offline', () {
+        expect(
+          OutboxController.isOfflineError(
+            NetworkException(
+              message: 'x',
+              details: dioErr(DioExceptionType.connectionTimeout),
+            ),
+          ),
+          isTrue,
+        );
+      });
+    });
+
+    test('remapEntityId repoints pending rows at the server id', () async {
+      final r = await controller.enqueue(
+        entityType: 'item',
+        entityId: 'client-1',
+        operation: OutboxOperation.update,
+        payload: {'id': 'client-1', 'kind': 'put'},
+      );
+      await controller.remapEntityId('client-1', 'srv-9');
+      final pending = await controller.pendingForActiveGroup();
+      expect(pending.single.id, r.id);
+      expect(pending.single.entityId, 'srv-9');
+      expect(pending.single.payload['kind'], 'put');
     });
   });
 }

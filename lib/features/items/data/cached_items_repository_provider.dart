@@ -23,13 +23,6 @@ import 'items_repository.dart';
 /// block QR / print / deep-link operations against client- ids via
 /// the [PendingSyncGuard].
 final cachedItemsRepositoryProvider = Provider<ItemsRepository>((ref) {
-  // Bridge the active group id into the outbox controller so mutations
-  // use the same group hash that the cache writes use.
-  ref.listen<String?>(activeGroupIdProvider, (_, next) {
-    ref.read(outboxActiveGroupIdProvider.notifier).state =
-        next == null ? null : groupIdHash(next);
-  }, fireImmediately: true);
-
   final decorator = CachedItemsRepository(
     inner: ItemsRepository(ref.watch(dioProvider)),
     db: ref.watch(appDatabaseProvider),

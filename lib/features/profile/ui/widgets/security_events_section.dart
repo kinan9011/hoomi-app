@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../core/widgets/settings_card.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -29,7 +31,6 @@ class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final events = ref.watch(
       securityControllerProvider.select((state) => state.securityEvents),
@@ -41,16 +42,16 @@ class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
           leading: const Icon(Icons.history_outlined),
           title: Text(
             l10n.securityRecentEvents,
-            style: HoomiOneUi.mainList(context)?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: HoomiOneUi.mainList(
+              context,
+            )?.copyWith(fontWeight: FontWeight.w600),
           ),
           onExpansionChanged: _onExpansionChanged,
           children: [
             events.when(
               loading: () => const Padding(
                 padding: EdgeInsets.all(HoomiSpacing.lg),
-                child: Center(child: CircularProgressIndicator()),
+                child: LoadingView(),
               ),
               error: (_, _) => Padding(
                 padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -65,21 +66,9 @@ class _SecurityEventsSectionState extends ConsumerState<SecurityEventsSection> {
               data: (items) {
                 if (!_loaded) return const SizedBox.shrink();
                 if (items.isEmpty) {
-                  return Padding(
-                    padding: const EdgeInsets.all(HoomiSpacing.lg),
-                    child: Column(
-                      children: [
-                        Icon(
-                          Icons.shield_outlined,
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                        const SizedBox(height: HoomiSpacing.sm),
-                        Text(
-                          l10n.securityNoRecentEvents,
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
+                  return EmptyStateView(
+                    icon: Icons.shield_outlined,
+                    title: l10n.securityNoRecentEvents,
                   );
                 }
                 return Column(

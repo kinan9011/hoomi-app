@@ -19,7 +19,11 @@ void main() {
   }
 
   testWidgets('renders loading skeleton', (tester) async {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [
+        budgetProgressProvider.overrideWithValue(const AsyncValue.loading()),
+      ],
+    );
     addTearDown(container.dispose);
     await tester.pumpWidget(
       wrap(
@@ -33,10 +37,14 @@ void main() {
   });
 
   testWidgets('renders empty state', (tester) async {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [
+        budgetProgressProvider.overrideWithValue(
+          const AsyncValue.data(<BudgetProgressRow>[]),
+        ),
+      ],
+    );
     addTearDown(container.dispose);
-    container.read(budgetProgressProvider.notifier).state =
-        const AsyncValue.data(<BudgetProgressRow>[]);
     await tester.pumpWidget(
       wrap(
         container: container,
@@ -48,12 +56,21 @@ void main() {
   });
 
   testWidgets('renders rows with progress', (tester) async {
-    final container = ProviderContainer();
+    final container = ProviderContainer(
+      overrides: [
+        budgetProgressProvider.overrideWithValue(
+          AsyncValue.data([
+            BudgetProgressRow(label: 'Food', percentUsed: 0.4, onTap: () {}),
+            BudgetProgressRow(
+              label: 'Transport',
+              percentUsed: 0.95,
+              onTap: () {},
+            ),
+          ]),
+        ),
+      ],
+    );
     addTearDown(container.dispose);
-    container.read(budgetProgressProvider.notifier).state = AsyncValue.data([
-      BudgetProgressRow(label: 'Food', percentUsed: 0.4, onTap: () {}),
-      BudgetProgressRow(label: 'Transport', percentUsed: 0.95, onTap: () {}),
-    ]);
     await tester.pumpWidget(
       wrap(
         container: container,
@@ -68,12 +85,14 @@ void main() {
   });
 
   testWidgets('renders error state', (tester) async {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    container.read(budgetProgressProvider.notifier).state = AsyncValue.error(
-      'boom',
-      StackTrace.current,
+    final container = ProviderContainer(
+      overrides: [
+        budgetProgressProvider.overrideWithValue(
+          AsyncValue.error('boom', StackTrace.current),
+        ),
+      ],
     );
+    addTearDown(container.dispose);
     await tester.pumpWidget(
       wrap(
         container: container,

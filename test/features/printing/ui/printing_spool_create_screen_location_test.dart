@@ -44,13 +44,8 @@ Widget _wrap({
 class _StubFilaments extends PrintingFilamentsController {
   _StubFilaments({required super.repository, required super.cancelToken});
 
-  @override
   List<FilamentOut> get filaments => const [
-    FilamentOut(
-      id: 'mat-1',
-      name: 'PLA Galaxy Black',
-      material: 'PLA',
-    ),
+    FilamentOut(id: 'mat-1', name: 'PLA Galaxy Black', material: 'PLA'),
   ];
 }
 
@@ -101,86 +96,66 @@ class _StubLocations extends PrintingLocationsController {
 }
 
 void main() {
-  testWidgets(
-    'tapping the location cell opens the location picker sheet',
-    (tester) async {
-      final repo = PrintingRepository(_MockDio());
-      final filaments = _StubFilaments(
-        repository: repo,
-        cancelToken: CancelToken(),
-      );
-      final spools = _StubSpools(
-        repository: repo,
-        cancelToken: CancelToken(),
-      );
-      final locations = _StubLocations(
-        repository: _MockLocationsRepo(),
-      );
+  testWidgets('tapping the location cell opens the location picker sheet', (
+    tester,
+  ) async {
+    final repo = PrintingRepository(_MockDio());
+    final filaments = _StubFilaments(
+      repository: repo,
+      cancelToken: CancelToken(),
+    );
+    final spools = _StubSpools(repository: repo, cancelToken: CancelToken());
+    final locations = _StubLocations(repository: _MockLocationsRepo());
 
-      await tester.pumpWidget(
-        _wrap(
-          filaments: filaments,
-          spools: spools,
-          locations: locations,
-        ),
-      );
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      _wrap(filaments: filaments, spools: spools, locations: locations),
+    );
+    await tester.pumpAndSettle();
 
-      // The location cell is an InkWell; ensure it's visible (the form
-      // is in a SingleChildScrollView) then tap it and verify the picker
-      // sheet appears.
-      final fieldFinder = find.byKey(const Key('spoolLocationField'));
-      await tester.ensureVisible(fieldFinder);
-      await tester.pumpAndSettle();
-      await tester.tap(fieldFinder, warnIfMissed: false);
-      await tester.pumpAndSettle();
+    // The location cell is an InkWell; ensure it's visible (the form
+    // is in a SingleChildScrollView) then tap it and verify the picker
+    // sheet appears.
+    final fieldFinder = find.byKey(const Key('spoolLocationField'));
+    await tester.ensureVisible(fieldFinder);
+    await tester.pumpAndSettle();
+    await tester.tap(fieldFinder, warnIfMissed: false);
+    await tester.pumpAndSettle();
 
-      expect(find.byType(PrintingLocationPickerSheet), findsOneWidget);
-    },
-  );
+    expect(find.byType(PrintingLocationPickerSheet), findsOneWidget);
+  });
 
-  testWidgets(
-    'tapping a row sets the selected location and closes the sheet',
-    (tester) async {
-      final repo = PrintingRepository(_MockDio());
-      final filaments = _StubFilaments(
-        repository: repo,
-        cancelToken: CancelToken(),
-      );
-      final spools = _StubSpools(
-        repository: repo,
-        cancelToken: CancelToken(),
-      );
-      final locations = _StubLocations(
-        repository: _MockLocationsRepo(),
-      );
+  testWidgets('tapping a row sets the selected location and closes the sheet', (
+    tester,
+  ) async {
+    final repo = PrintingRepository(_MockDio());
+    final filaments = _StubFilaments(
+      repository: repo,
+      cancelToken: CancelToken(),
+    );
+    final spools = _StubSpools(repository: repo, cancelToken: CancelToken());
+    final locations = _StubLocations(repository: _MockLocationsRepo());
 
-      await tester.pumpWidget(
-        _wrap(
-          filaments: filaments,
-          spools: spools,
-          locations: locations,
-        ),
-      );
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      _wrap(filaments: filaments, spools: spools, locations: locations),
+    );
+    await tester.pumpAndSettle();
 
-      final fieldFinder = find.byKey(const Key('spoolLocationField'));
-      await tester.ensureVisible(fieldFinder);
-      await tester.pumpAndSettle();
-      await tester.tap(fieldFinder, warnIfMissed: false);
-      await tester.pumpAndSettle();
+    final fieldFinder = find.byKey(const Key('spoolLocationField'));
+    await tester.ensureVisible(fieldFinder);
+    await tester.pumpAndSettle();
+    await tester.tap(fieldFinder, warnIfMissed: false);
+    await tester.pumpAndSettle();
 
-      // Tap the Kitchen row.
-      await tester.tap(find.text('Kitchen'));
-      await tester.pumpAndSettle();
+    // Tap the Kitchen row.
+    await tester.tap(find.text('Kitchen'));
+    await tester.pumpAndSettle();
 
-      // Sheet should be closed.
-      expect(find.byType(PrintingLocationPickerSheet), findsNothing);
+    // Sheet should be closed.
+    expect(find.byType(PrintingLocationPickerSheet), findsNothing);
 
-      // The selected location should now be shown in the cell.
-      expect(find.text('Kitchen'), findsOneWidget);
-    },
-  );
+    // The selected location should now be shown in the cell.
+    expect(find.text('Kitchen'), findsOneWidget);
+  });
 
   testWidgets(
     'submitting the form sends SpoolCreate with the selected locationId',
@@ -190,20 +165,11 @@ void main() {
         repository: repo,
         cancelToken: CancelToken(),
       );
-      final spools = _StubSpools(
-        repository: repo,
-        cancelToken: CancelToken(),
-      );
-      final locations = _StubLocations(
-        repository: _MockLocationsRepo(),
-      );
+      final spools = _StubSpools(repository: repo, cancelToken: CancelToken());
+      final locations = _StubLocations(repository: _MockLocationsRepo());
 
       await tester.pumpWidget(
-        _wrap(
-          filaments: filaments,
-          spools: spools,
-          locations: locations,
-        ),
+        _wrap(filaments: filaments, spools: spools, locations: locations),
       );
       await tester.pumpAndSettle();
 

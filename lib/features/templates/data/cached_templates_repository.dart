@@ -30,13 +30,11 @@ class CachedTemplatesRepository implements TemplatesRepository {
     LocalMutationEvent? localMutationBus,
     PendingSyncRegistry? pendingSyncRegistry,
     DateTime Function()? clock,
-    Duration refreshCooldown = const Duration(seconds: 5),
   }) : _inner = inner,
        _outbox = outbox,
        _localMutationBus = localMutationBus,
        _pendingSyncRegistry = pendingSyncRegistry,
-       _clock = clock ?? DateTime.now,
-       _refreshCooldown = refreshCooldown;
+       _clock = clock ?? DateTime.now;
 
   static const _entityType = 'template';
   static const _listEntityType = 'template_list';
@@ -48,7 +46,6 @@ class CachedTemplatesRepository implements TemplatesRepository {
   final LocalMutationEvent? _localMutationBus;
   final PendingSyncRegistry? _pendingSyncRegistry;
   final DateTime Function() _clock;
-  final Duration _refreshCooldown;
 
   int? _groupId() => activeGroupId();
 
@@ -246,12 +243,13 @@ class CachedTemplatesRepository implements TemplatesRepository {
     _pendingSyncRegistry?.markPending(clientId);
     _fireLocalMutation(groupId, OutboxOperation.create, clientId);
 
-    final result =
-        await _inner.createTemplate(request, cancelToken: cancelToken);
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.createTemplate(request, cancelToken: cancelToken),
+    );
     if (groupId != null) {
       await _writeEntry(groupId, result);
     }
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -277,12 +275,13 @@ class CachedTemplatesRepository implements TemplatesRepository {
     _pendingSyncRegistry?.markPending(id);
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
-    final result =
-        await _inner.updateTemplate(id, request, cancelToken: cancelToken);
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.updateTemplate(id, request, cancelToken: cancelToken),
+    );
     if (groupId != null) {
       await _writeEntry(groupId, result);
     }
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -309,8 +308,10 @@ class CachedTemplatesRepository implements TemplatesRepository {
     _pendingSyncRegistry?.clear(id);
     _fireLocalMutation(groupId, OutboxOperation.delete, id);
 
-    await _inner.deleteTemplate(id, cancelToken: cancelToken);
-    await outbox.markSynced(record.id);
+    await outbox.dispatch(
+      record,
+      () => _inner.deleteTemplate(id, cancelToken: cancelToken),
+    );
   }
 
   // ─── Sub-resource methods (pass through) ────────────────────────────
@@ -324,10 +325,9 @@ class CachedTemplatesRepository implements TemplatesRepository {
     String id, {
     String? locationId,
     CancelToken? cancelToken,
-  }) =>
-      _inner.createItemFromTemplate(
-        id,
-        locationId: locationId,
-        cancelToken: cancelToken,
-      );
+  }) => _inner.createItemFromTemplate(
+    id,
+    locationId: locationId,
+    cancelToken: cancelToken,
+  );
 }

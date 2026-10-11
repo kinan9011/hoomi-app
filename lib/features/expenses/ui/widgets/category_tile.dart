@@ -87,7 +87,11 @@ class CategoryTile extends ConsumerWidget {
           ),
           alignment: AlignmentDirectional.centerEnd,
           padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.lg),
-          child: Icon(Icons.delete_outline_rounded, color: colors.danger, size: 24),
+          child: Icon(
+            Icons.delete_outline_rounded,
+            color: colors.danger,
+            size: 24,
+          ),
         ),
         confirmDismiss: (_) => onDeleteConfirm(),
         child: Material(
@@ -104,7 +108,9 @@ class CategoryTile extends ConsumerWidget {
                 bottom: HoomiSpacing.sm,
               ),
               decoration: BoxDecoration(
-                color: isChild ? colors.surfaceAlt.withValues(alpha: 0.4) : colors.surface,
+                color: isChild
+                    ? colors.surfaceAlt.withValues(alpha: 0.4)
+                    : colors.surface,
                 borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
                 border: Border.all(
                   color: isChild ? colors.hairlineSoft : colors.hairline,
@@ -119,17 +125,15 @@ class CategoryTile extends ConsumerWidget {
                     height: 44,
                     decoration: BoxDecoration(
                       color: categoryColor.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusMd,
+                      ),
                       border: Border.all(
                         color: categoryColor.withValues(alpha: 0.3),
                         width: 1.5,
                       ),
                     ),
-                    child: Icon(
-                      iconData,
-                      size: 22,
-                      color: categoryColor,
-                    ),
+                    child: Icon(iconData, size: 22, color: categoryColor),
                   ),
                   const SizedBox(width: HoomiSpacing.md),
                   // Title & Badge Column
@@ -145,7 +149,9 @@ class CategoryTile extends ConsumerWidget {
                                 category.name,
                                 style: TextStyle(
                                   fontSize: 16,
-                                  fontWeight: isChild ? FontWeight.w500 : FontWeight.w600,
+                                  fontWeight: isChild
+                                      ? FontWeight.w500
+                                      : FontWeight.w600,
                                   color: colors.ink,
                                 ),
                                 maxLines: 1,
@@ -155,7 +161,9 @@ class CategoryTile extends ConsumerWidget {
                             if (!isChild && childCount > 0) ...[
                               const SizedBox(width: HoomiSpacing.xs),
                               HoomiStatusPill(
-                                label: l10n.expensesCategoryChildCount(childCount),
+                                label: l10n.expensesCategoryChildCount(
+                                  childCount,
+                                ),
                               ),
                             ],
                           ],

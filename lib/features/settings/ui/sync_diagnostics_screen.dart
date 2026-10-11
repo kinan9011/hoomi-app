@@ -807,6 +807,7 @@ String _describeEntityType(AppLocalizations l10n, String entityType) =>
       'maintenance_entry' => l10n.syncDiagnosticsEntityMaintenance,
       'recipe' => l10n.syncDiagnosticsEntityRecipe,
       'template' => l10n.syncDiagnosticsEntityTemplate,
+      'wardrobe_item' => l10n.syncDiagnosticsEntityWardrobeItem,
       _ => entityType,
     };
 
@@ -819,6 +820,8 @@ String _describeConflictKind(AppLocalizations l10n, ConflictKind kind) =>
       ConflictKind.localDeletedServerEdited =>
         l10n.syncDiagnosticsConflictLocalRemoved,
       ConflictKind.additiveMerge => l10n.syncDiagnosticsConflictMerged,
+      ConflictKind.idempotencyConflict =>
+        l10n.syncDiagnosticsConflictIdempotency,
     };
 
 String _formatRelative(BuildContext context, DateTime timestamp) {

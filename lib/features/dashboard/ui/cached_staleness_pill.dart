@@ -17,10 +17,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 /// shift the layout when toggled. Reusable for both dashboard and
 /// reports screens.
 class CachedStalenessPill extends ConsumerWidget {
-  const CachedStalenessPill({
-    super.key,
-    required this.lastFetchedAtProvider,
-  });
+  const CachedStalenessPill({super.key, required this.lastFetchedAtProvider});
 
   /// Provider that resolves to the cache row's `lastFetchedAt` (UTC),
   /// or null when no cache exists.
@@ -50,17 +47,13 @@ class CachedStalenessPill extends ConsumerWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Icons.cloud_off_outlined,
-                size: 14,
-                color: colors.warning,
-              ),
+              Icon(Icons.cloud_off_outlined, size: 14, color: colors.warning),
               const SizedBox(width: HoomiSpacing.xs),
               Text(
                 l10n.cachedDataAsOf(_formatTimestamp(ts)),
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: colors.warning,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.labelLarge?.copyWith(color: colors.warning),
               ),
             ],
           ),

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/section_header.dart';
@@ -48,7 +51,7 @@ class MaintenanceAlertsSection extends StatelessWidget {
           else
             const Padding(
               padding: EdgeInsets.symmetric(vertical: HoomiSpacing.md),
-              child: Center(child: CircularProgressIndicator.adaptive()),
+              child: LoadingView(),
             ),
           if (section.isFailure && section.hasData) ...[
             const SizedBox(height: HoomiSpacing.md),
@@ -113,48 +116,56 @@ class _MaintenanceAlertsList extends StatelessWidget {
                   alert.itemName,
                   statusStr,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                alert.name,
-                                style: theme.textTheme.titleMedium,
-                              ),
-                              const SizedBox(height: HoomiSpacing.xs),
-                              Text(
-                                alert.itemName,
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
+                button: true,
+                child: InkWell(
+                  onTap: () =>
+                      context.push(Routes.itemsDetail_(id: alert.itemId)),
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  alert.name,
+                                  style: theme.textTheme.titleMedium,
                                 ),
-                              ),
-                            ],
+                                const SizedBox(height: HoomiSpacing.xs),
+                                Text(
+                                  alert.itemName,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        _DueChip(
-                          dateText: alert.scheduledDate == null
-                              ? '--'
-                              : dateFormat.format(alert.scheduledDate!),
-                          isOverdue: isOverdue,
-                          foregroundColor: chipForeground,
-                          backgroundColor: chipBackground,
+                          Flexible(
+                            child: _DueChip(
+                              dateText: alert.scheduledDate == null
+                                  ? '--'
+                                  : dateFormat.format(alert.scheduledDate!),
+                              isOverdue: isOverdue,
+                              foregroundColor: chipForeground,
+                              backgroundColor: chipBackground,
+                            ),
+                          ),
+                        ],
+                      ),
+                      if ((alert.description ?? '').isNotEmpty) ...[
+                        const SizedBox(height: HoomiSpacing.sm),
+                        Text(
+                          alert.description!,
+                          style: theme.textTheme.bodyMedium,
                         ),
                       ],
-                    ),
-                    if ((alert.description ?? '').isNotEmpty) ...[
-                      const SizedBox(height: HoomiSpacing.sm),
-                      Text(
-                        alert.description!,
-                        style: theme.textTheme.bodyMedium,
-                      ),
                     ],
-                  ],
+                  ),
                 ),
               );
             },
@@ -198,11 +209,15 @@ class _DueChip extends StatelessWidget {
             color: foregroundColor,
           ),
           const SizedBox(width: HoomiSpacing.xs),
-          Text(
-            dateText,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: foregroundColor,
-              fontWeight: isOverdue ? FontWeight.w600 : FontWeight.normal,
+          Flexible(
+            child: Text(
+              dateText,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: foregroundColor,
+                fontWeight: isOverdue ? FontWeight.w600 : FontWeight.normal,
+              ),
             ),
           ),
         ],

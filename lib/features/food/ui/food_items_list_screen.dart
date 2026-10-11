@@ -30,10 +30,7 @@ import 'widgets/food_sort_sheet.dart';
 import 'widgets/food_table_view.dart';
 
 class FoodItemsListScreen extends ConsumerStatefulWidget {
-  const FoodItemsListScreen({
-    super.key,
-    this.showAppBar = false,
-  });
+  const FoodItemsListScreen({super.key, this.showAppBar = false});
 
   /// Keeps the screen embeddable in shells that already provide navigation.
   final bool showAppBar;
@@ -102,7 +99,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       setState(() {
         if (storedMode != null) {
           _viewMode = FoodViewMode.values.firstWhere(
-                (value) => value.name == storedMode,
+            (value) => value.name == storedMode,
             orElse: () => FoodViewMode.list,
           );
         }
@@ -140,10 +137,12 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
 
   void _persistVisibleColumns(Set<FoodTableColumn> columns) {
     try {
-      ref.read(serverPreferencesStoreProvider).setString(
-        Env.keyFoodVisibleColumns,
-        columns.map((column) => column.name).join(','),
-      );
+      ref
+          .read(serverPreferencesStoreProvider)
+          .setString(
+            Env.keyFoodVisibleColumns,
+            columns.map((column) => column.name).join(','),
+          );
     } catch (_) {
       // Preference writes are best-effort only.
     }
@@ -167,11 +166,10 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
         const SingleActivator(LogicalKeyboardKey.keyF, control: true):
-        _focusSearch,
+            _focusSearch,
         const SingleActivator(LogicalKeyboardKey.keyF, meta: true):
-        _focusSearch,
-        const SingleActivator(LogicalKeyboardKey.escape):
-        _clearOrDismissSearch,
+            _focusSearch,
+        const SingleActivator(LogicalKeyboardKey.escape): _clearOrDismissSearch,
       },
       child: FocusTraversalGroup(
         child: Scaffold(
@@ -180,23 +178,23 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
               ? null
               : showHeaderAction
               ? FloatingActionButton.extended(
-            tooltip: l10n.addFoodItemTooltip,
-            onPressed: _openCreateItem,
-            icon: const Icon(Icons.add),
-            label: Text(l10n.foodAddItem),
-          )
+                  tooltip: l10n.addFoodItemTooltip,
+                  onPressed: _openCreateItem,
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.foodAddItem),
+                )
               : FloatingActionButton(
-            tooltip: l10n.addFoodItemTooltip,
-            onPressed: _openCreateItem,
-            child: const Icon(Icons.add),
-          ),
+                  tooltip: l10n.addFoodItemTooltip,
+                  onPressed: _openCreateItem,
+                  child: const Icon(Icons.add),
+                ),
           body: SafeArea(
             top: !widget.showAppBar,
             child: RefreshIndicator.adaptive(
               onRefresh: _refresh,
               child: CustomScrollView(
                 keyboardDismissBehavior:
-                ScrollViewKeyboardDismissBehavior.onDrag,
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: <Widget>[
                   if (!widget.showAppBar)
@@ -241,9 +239,8 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
                         onClearSearch: _clearOrDismissSearch,
                         onFilterPressed: _showFilterSheet,
                         onSortPressed: _showSortSheet,
-                        onManageCategoriesPressed: () => context.push(
-                          Routes.pantryFoodCategories_,
-                        ),
+                        onManageCategoriesPressed: () =>
+                            context.push(Routes.pantryFoodCategories_),
                         onQuickFilterChanged: _applyQuickFilter,
                         onViewModeChanged: _changeViewMode,
                         onColumnsPressed: _showColumnsSheet,
@@ -364,9 +361,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
         icon: isFiltered
             ? Icons.search_off_outlined
             : Icons.inventory_2_outlined,
-        title: isFiltered
-            ? l10n.foodItemsFilteredEmpty
-            : l10n.foodItemsEmpty,
+        title: isFiltered ? l10n.foodItemsFilteredEmpty : l10n.foodItemsEmpty,
         subtitle: isFiltered
             ? l10n.foodItemsFilteredEmptyBody
             : l10n.foodItemsEmptyBody,
@@ -374,12 +369,8 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
           onPressed: isFiltered
               ? () => _clearSearchAndFilters(hasActiveFilters)
               : _openCreateItem,
-          icon: Icon(
-            isFiltered ? Icons.filter_alt_off_outlined : Icons.add,
-          ),
-          label: Text(
-            isFiltered ? l10n.foodClearFilters : l10n.foodAddItem,
-          ),
+          icon: Icon(isFiltered ? Icons.filter_alt_off_outlined : Icons.add),
+          label: Text(isFiltered ? l10n.foodClearFilters : l10n.foodAddItem),
         ),
       );
 
@@ -420,20 +411,17 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
                 crossAxisSpacing: HoomiSpacing.sm,
                 mainAxisSpacing: HoomiSpacing.sm,
               ),
-              delegate: SliverChildBuilderDelegate(
-                    (context, index) {
-                  final item = visibleItems[index];
-                  return FoodItemGridCard(
-                    key: ValueKey<String>('food-grid-${item.id}'),
-                    item: item,
-                    isBusy: _pendingItemActions.contains(item.id),
-                    onTap: () => _openItem(item.id),
-                    onMarkConsumed: () => _markConsumed(item.id),
-                    onDelete: () => _deleteItem(item.id),
-                  );
-                },
-                childCount: visibleItems.length,
-              ),
+              delegate: SliverChildBuilderDelegate((context, index) {
+                final item = visibleItems[index];
+                return FoodItemGridCard(
+                  key: ValueKey<String>('food-grid-${item.id}'),
+                  item: item,
+                  isBusy: _pendingItemActions.contains(item.id),
+                  onTap: () => _openItem(item.id),
+                  onMarkConsumed: () => _markConsumed(item.id),
+                  onDelete: () => _deleteItem(item.id),
+                );
+              }, childCount: visibleItems.length),
             ),
           ),
         ];
@@ -460,7 +448,7 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
             sliver: SliverList.separated(
               itemCount: visibleItems.length,
               separatorBuilder: (context, index) =>
-              const SizedBox(height: HoomiSpacing.sm),
+                  const SizedBox(height: HoomiSpacing.sm),
               itemBuilder: (context, index) {
                 final item = visibleItems[index];
                 return FoodItemCard(
@@ -529,13 +517,15 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
     setState(() => _isApplyingQuickFilter = true);
 
     try {
-      await ref.read(foodControllerProvider.notifier).applyFilters(
-        categoryId: query.categoryId,
-        locationId: query.locationId,
-        expired: filter == FoodQuickFilter.expired ? true : null,
-        expiringSoon: filter == FoodQuickFilter.expiring ? true : null,
-        lowStock: filter == FoodQuickFilter.lowStock ? true : null,
-      );
+      await ref
+          .read(foodControllerProvider.notifier)
+          .applyFilters(
+            categoryId: query.categoryId,
+            locationId: query.locationId,
+            expired: filter == FoodQuickFilter.expired ? true : null,
+            expiringSoon: filter == FoodQuickFilter.expiring ? true : null,
+            lowStock: filter == FoodQuickFilter.lowStock ? true : null,
+          );
     } catch (_) {
       if (mounted) {
         _showSnackBar(l10n.foodFilterApplyError, isError: true);
@@ -573,13 +563,15 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
     }
 
     try {
-      await ref.read(foodControllerProvider.notifier).applyFilters(
-        categoryId: null,
-        locationId: null,
-        expired: null,
-        expiringSoon: null,
-        lowStock: null,
-      );
+      await ref
+          .read(foodControllerProvider.notifier)
+          .applyFilters(
+            categoryId: null,
+            locationId: null,
+            expired: null,
+            expiringSoon: null,
+            lowStock: null,
+          );
     } catch (_) {
       if (mounted) {
         _showSnackBar(l10n.foodFilterClearError, isError: true);
@@ -601,11 +593,13 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       return items;
     }
 
-    return items.where((item) {
-      return item.name.toLowerCase().contains(term) ||
-          (item.category?.name.toLowerCase().contains(term) ?? false) ||
-          (item.location?.name.toLowerCase().contains(term) ?? false);
-    }).toList(growable: false);
+    return items
+        .where((item) {
+          return item.name.toLowerCase().contains(term) ||
+              (item.category?.name.toLowerCase().contains(term) ?? false) ||
+              (item.location?.name.toLowerCase().contains(term) ?? false);
+        })
+        .toList(growable: false);
   }
 
   List<FoodItemOut> _sortedItems(List<FoodItemOut> items) {
@@ -617,10 +611,10 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
     final direction = _sortAscending ? 1 : -1;
 
     int compareNullable<T>(
-        T? first,
-        T? second,
-        int Function(T first, T second) compare,
-        ) {
+      T? first,
+      T? second,
+      int Function(T first, T second) compare,
+    ) {
       if (first == null && second == null) {
         return 0;
       }
@@ -635,31 +629,30 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
 
     int compareItems(FoodItemOut first, FoodItemOut second) {
       final comparison = switch (_sortKey) {
-        FoodSortKey.name => first.name.toLowerCase().compareTo(
-          second.name.toLowerCase(),
-        ) *
-            direction,
+        FoodSortKey.name =>
+          first.name.toLowerCase().compareTo(second.name.toLowerCase()) *
+              direction,
         FoodSortKey.category => compareNullable<String>(
           first.category?.name,
           second.category?.name,
-              (a, b) => a.toLowerCase().compareTo(b.toLowerCase()),
+          (a, b) => a.toLowerCase().compareTo(b.toLowerCase()),
         ),
         FoodSortKey.quantity =>
-        first.quantity.compareTo(second.quantity) * direction,
+          first.quantity.compareTo(second.quantity) * direction,
         FoodSortKey.price => compareNullable<num>(
           first.price,
           second.price,
-              (a, b) => a.compareTo(b),
+          (a, b) => a.compareTo(b),
         ),
         FoodSortKey.expiry => compareNullable<DateTime>(
           first.expiryDate,
           second.expiryDate,
-              (a, b) => a.compareTo(b),
+          (a, b) => a.compareTo(b),
         ),
         FoodSortKey.location => compareNullable<String>(
           first.location?.name,
           second.location?.name,
-              (a, b) => a.toLowerCase().compareTo(b.toLowerCase()),
+          (a, b) => a.toLowerCase().compareTo(b.toLowerCase()),
         ),
       };
 
@@ -798,36 +791,34 @@ class _FoodItemsListScreenState extends ConsumerState<FoodItemsListScreen> {
       constraints: const BoxConstraints(maxWidth: 720),
       builder: (sheetContext) => FoodFilterSheet(
         initialQuery: currentState.query,
-        onApply: ({
-          required String? categoryId,
-          bool? expired,
-          bool? expiringSoon,
-          bool? lowStock,
-          String? locationId,
-        }) {
-          return controller.applyFilters(
-            categoryId: categoryId,
-            expired: expired,
-            expiringSoon: expiringSoon,
-            lowStock: lowStock,
-            locationId: locationId,
-          );
-        },
+        onApply:
+            ({
+              required String? categoryId,
+              bool? expired,
+              bool? expiringSoon,
+              bool? lowStock,
+              String? locationId,
+            }) {
+              return controller.applyFilters(
+                categoryId: categoryId,
+                expired: expired,
+                expiringSoon: expiringSoon,
+                lowStock: lowStock,
+                locationId: locationId,
+              );
+            },
       ),
     );
   }
 
   Future<void> _showSortSheet() async {
-    final selection =
-    await showModalBottomSheet<({FoodSortKey key, bool asc})>(
+    final selection = await showModalBottomSheet<({FoodSortKey key, bool asc})>(
       context: context,
       useSafeArea: true,
       showDragHandle: true,
       constraints: const BoxConstraints(maxWidth: 620),
-      builder: (sheetContext) => FoodSortSheet(
-        currentKey: _sortKey,
-        currentAsc: _sortAscending,
-      ),
+      builder: (sheetContext) =>
+          FoodSortSheet(currentKey: _sortKey, currentAsc: _sortAscending),
     );
 
     if (selection == null || !mounted) {
@@ -1052,13 +1043,13 @@ class _FoodItemsToolbar extends StatelessWidget {
                       duration: const Duration(milliseconds: 180),
                       child: isApplyingQuickFilter
                           ? const SizedBox.square(
-                        key: ValueKey<String>('quick-filter-loading'),
-                        dimension: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                              key: ValueKey<String>('quick-filter-loading'),
+                              dimension: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
                           : const SizedBox.shrink(
-                        key: ValueKey<String>('quick-filter-idle'),
-                      ),
+                              key: ValueKey<String>('quick-filter-idle'),
+                            ),
                     ),
                   ],
                 ),
@@ -1101,18 +1092,18 @@ class _FoodItemsToolbar extends StatelessWidget {
                               ),
                           child: viewMode == FoodViewMode.table
                               ? ActionChip(
-                            key: const ValueKey<String>('columns'),
-                            tooltip: l10n.columns,
-                            avatar: const Icon(
-                              Icons.view_column_outlined,
-                              size: 18,
-                            ),
-                            label: Text(l10n.columns),
-                            onPressed: onColumnsPressed,
-                          )
+                                  key: const ValueKey<String>('columns'),
+                                  tooltip: l10n.columns,
+                                  avatar: const Icon(
+                                    Icons.view_column_outlined,
+                                    size: 18,
+                                  ),
+                                  label: Text(l10n.columns),
+                                  onPressed: onColumnsPressed,
+                                )
                               : const SizedBox.shrink(
-                            key: ValueKey<String>('no-columns'),
-                          ),
+                                  key: ValueKey<String>('no-columns'),
+                                ),
                         ),
                       ],
                     ),
@@ -1145,14 +1136,12 @@ class _FoodItemsToolbar extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           child: showClearButton
               ? IconButton(
-            key: const ValueKey<String>('clear-search'),
-            tooltip: l10n.foodSearchClearTooltip,
-            onPressed: onClearSearch,
-            icon: const Icon(Icons.clear),
-          )
-              : const SizedBox.shrink(
-            key: ValueKey<String>('search-empty'),
-          ),
+                  key: const ValueKey<String>('clear-search'),
+                  tooltip: l10n.foodSearchClearTooltip,
+                  onPressed: onClearSearch,
+                  icon: const Icon(Icons.clear),
+                )
+              : const SizedBox.shrink(key: ValueKey<String>('search-empty')),
         ),
         filled: true,
         fillColor: colorScheme.surfaceContainerHighest,

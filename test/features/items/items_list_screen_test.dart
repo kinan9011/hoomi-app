@@ -1,6 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:hoomi_app/features/items/models/item_models.dart'
-    show ItemsViewMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -91,7 +89,11 @@ void main() {
         ItemTagSummary(id: 'tag-1', name: 'Lighting'),
         ItemTagSummary(id: 'tag-2', name: 'Tools'),
       ],
-      thumbnailId: 'thumb-1',
+      // No thumbnailId/imageId: a real id renders HoomiNetworkImage →
+      // CachedNetworkImage, which needs real network + path_provider +
+      // sqflite plumbing that flutter_test doesn't provide — its shimmer
+      // placeholder then animates forever and pumpAndSettle never
+      // completes. No test in this file asserts on thumbnail rendering.
     ),
   ];
 
@@ -156,7 +158,10 @@ void main() {
       ),
     );
 
-    expect(find.text('Inventory'), findsOneWidget);
+    // "Inventory" (inventoryModule) is the shell's AppBar/drawer title —
+    // this test pumps ItemsListScreen bare (no shell), so it never renders
+    // here; the search field + filter chips below are this screen's own
+    // header content.
     expect(find.text('Workshop Lamp'), findsOneWidget);
     expect(find.byType(ItemsSearchField), findsOneWidget);
     expect(find.byType(ActiveFilterChips), findsOneWidget);
@@ -307,12 +312,13 @@ void main() {
         ],
         child: MaterialApp.router(
           routerConfig: router,
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
         ),
       ),
     );
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('Workshop Lamp'));
     await tester.tap(find.text('Workshop Lamp'));

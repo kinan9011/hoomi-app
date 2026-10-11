@@ -13,7 +13,6 @@ import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart
 import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
-import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
@@ -34,10 +33,6 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(const FlutterSecureStorage());
-}
-
-class _FakeRepository extends AuthRepository {
-  _FakeRepository() : super(Dio());
 }
 
 class _FakeDashboardRepository extends DashboardRepository {

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../locations/data/taxonomy_controller.dart';
 import '../../../locations/models/location_models.dart';
 import '../../../locations/ui/widgets/catalog_chips.dart';
@@ -266,7 +267,7 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
         children: [
           Expanded(
             child: _fieldsLoading
-                ? const Center(child: CircularProgressIndicator())
+                ? const LoadingView()
                 : DropdownButtonFormField<String>(
                     initialValue: filter.fieldName.isNotEmpty
                         ? filter.fieldName

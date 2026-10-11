@@ -257,7 +257,8 @@ class EnvelopeForecastOutV2 with _$EnvelopeForecastOutV2 {
     @JsonKey(fromJson: _nullableDateOnlyFromJson, toJson: apiDateOnlyOrNull)
     DateTime? projectionDate,
     @JsonKey(name: 'projectedBalance') @Default('0') String projectedBalance,
-    @JsonKey(name: 'projectedStatus') @Default('on_track')
+    @JsonKey(name: 'projectedStatus')
+    @Default('on_track')
     String projectedStatus,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateTimeOrNull)
     DateTime? computedAt,

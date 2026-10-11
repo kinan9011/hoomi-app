@@ -4,18 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
 import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
-import 'package:hoomi_app/core/websocket/websocket_provider.dart';
 import 'package:hoomi_app/core/websocket/websocket_service.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_controller.dart';
 import 'package:hoomi_app/features/_shared/currencies/currencies_models.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
-import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
@@ -35,10 +32,6 @@ import 'package:shared_preferences_platform_interface/in_memory_shared_preferenc
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(FlutterSecureStorage());
-}
-
-class _FakeRepository extends AuthRepository {
-  _FakeRepository() : super(Dio());
 }
 
 class _FakeDashboardRepository extends DashboardRepository {

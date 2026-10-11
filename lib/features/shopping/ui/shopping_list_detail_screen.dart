@@ -18,6 +18,9 @@ import '../../../core/widgets/fold_aware_pane.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
+import '../../expenses/data/expense_quick_log.dart';
 import '../data/shopping_analytics_controller.dart';
 import '../data/shopping_detail_controller.dart';
 import '../data/shopping_lists_controller.dart';
@@ -257,7 +260,25 @@ class _ShoppingListDetailScreenState
       final completed = await detailController.completeList(request: request);
       if (!mounted) return;
 
-      await _showSheet<void>(ShoppingCompletionSummary(list: completed));
+      final canLogExpense = ref
+          .read(usableModulesProvider)
+          .contains(HoomiModule.expenses.id);
+      await _showSheet<void>(
+        ShoppingCompletionSummary(
+          list: completed,
+          onLogExpense: canLogExpense
+              ? () {
+                  Navigator.of(context).pop();
+                  context.push(
+                    expenseCreateUri(
+                      amount: completed.actualTotal / 100,
+                      comment: completed.name,
+                    ),
+                  );
+                }
+              : null,
+        ),
+      );
       if (!mounted) return;
 
       if (completed.sourceTemplateId != null) {

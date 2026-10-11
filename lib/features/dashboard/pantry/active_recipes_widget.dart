@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../recipes/data/recipe_list_controller.dart';
 
 class ActiveRecipesWidget extends ConsumerWidget {
@@ -16,10 +17,7 @@ class ActiveRecipesWidget extends ConsumerWidget {
     final items = state.recipes.take(3).toList();
 
     if (state.status == RecipeListStatus.loading && items.isEmpty) {
-      return const SizedBox(
-        height: 96,
-        child: Center(child: CircularProgressIndicator()),
-      );
+      return const SizedBox(height: 96, child: LoadingView());
     }
     if (state.status == RecipeListStatus.failure && items.isEmpty) {
       return EmptyStateView(

@@ -26,16 +26,17 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final effectiveDensity = density ?? ref.watch(appearanceNotifierProvider).density;
+    final effectiveDensity =
+        density ?? ref.watch(appearanceNotifierProvider).density;
 
     final currencyFmt = NumberFormat.currency(symbol: '', decimalDigits: 2);
     final formattedMonthly = currencyFmt.format(stats.monthlyTotal);
     final formattedYearly = currencyFmt.format(stats.yearlyTotal);
 
     Widget statCard({
-      required String label, 
-      required String value, 
-      required IconData icon, 
+      required String label,
+      required String value,
+      required IconData icon,
       required Color iconColor,
     }) {
       return Container(
@@ -54,7 +55,6 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
         padding: EdgeInsets.all(effectiveDensity.cardPad),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -73,15 +73,24 @@ class SubscriptionTrackerStatsGrid extends ConsumerWidget {
                 Icon(icon, size: 20, color: iconColor),
               ],
             ),
-            const SizedBox(height: HoomiSpacing.sm),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                value,
-                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                  color: colors.ink,
-                  fontWeight: FontWeight.bold,
+            const SizedBox(height: HoomiSpacing.xs),
+            // Bound the FittedBox with Expanded so it receives a finite
+            // height from the Column (a non-flex child in a Flex is given
+            // an unbounded main-axis extent, which otherwise defeats
+            // BoxFit.scaleDown at large text scales).
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    value,
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                      color: colors.ink,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
             ),

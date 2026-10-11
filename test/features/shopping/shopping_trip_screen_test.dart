@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/shopping/data/shopping_detail_controller.dart';
@@ -117,7 +118,9 @@ void main() {
         ],
         child: MaterialApp(
           theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-          home: const ShoppingTripScreen(listId: 'list-1'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ShoppingTripScreen(listId: 'list-1', showAppBar: true),
         ),
       ),
     );

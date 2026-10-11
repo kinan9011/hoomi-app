@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/shopping_detail_controller.dart';
 import '../../data/shopping_lists_controller.dart';
@@ -44,11 +47,15 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
     final normalizedQuery = _query.trim().toLowerCase();
     final filtered = state.items
         .where((list) => list.id != widget.currentListId)
-        .where((list) =>
-    list.status == ShoppingListStatus.active && !list.isTemplate)
-        .where((list) =>
-    normalizedQuery.isEmpty ||
-        list.name.toLowerCase().contains(normalizedQuery))
+        .where(
+          (list) =>
+              list.status == ShoppingListStatus.active && !list.isTemplate,
+        )
+        .where(
+          (list) =>
+              normalizedQuery.isEmpty ||
+              list.name.toLowerCase().contains(normalizedQuery),
+        )
         .toList(growable: false);
 
     return SafeArea(
@@ -91,13 +98,13 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
                     suffixIcon: _query.isEmpty
                         ? null
                         : IconButton(
-                      tooltip: l10n.shoppingClearSearch,
-                      onPressed: () {
-                        _searchController.clear();
-                        setState(() => _query = '');
-                      },
-                      icon: const Icon(Icons.clear),
-                    ),
+                            tooltip: l10n.shoppingClearSearch,
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _query = '');
+                            },
+                            icon: const Icon(Icons.clear),
+                          ),
                   ),
                   onChanged: (value) => setState(() => _query = value),
                 ),
@@ -135,44 +142,23 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
     required VoidCallback onRetry,
   }) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
 
     if (state.status == ShoppingListsStatus.loading && state.items.isEmpty) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
     if (state.status == ShoppingListsStatus.failure && state.items.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l10n.shoppingListsLoadFailure,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            OutlinedButton.icon(
-              onPressed: onRetry,
-              icon: const Icon(Icons.refresh),
-              label: Text(l10n.shoppingRetry),
-            ),
-          ],
-        ),
+      return ErrorView(
+        message: l10n.shoppingListsLoadFailure,
+        onRetry: onRetry,
+        retryLabel: l10n.shoppingRetry,
       );
     }
     if (filtered.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Text(
-            _query.trim().isEmpty
-                ? l10n.shoppingNoOtherLists
-                : l10n.shoppingNoMatchingLists,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ),
+      return EmptyStateView(
+        icon: Icons.list_alt_outlined,
+        title: _query.trim().isEmpty
+            ? l10n.shoppingNoOtherLists
+            : l10n.shoppingNoMatchingLists,
       );
     }
 
@@ -192,9 +178,9 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
           subtitle: Text(l10n.shoppingListItemsCount(list.itemCount)),
           trailing: moving
               ? const SizedBox.square(
-            dimension: 20,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          )
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
               : Icon(shoppingForwardIcon(context)),
           enabled: _movingToListId == null,
           onTap: () => _move(list),
@@ -218,9 +204,9 @@ class _ShoppingMoveItemSheetState extends ConsumerState<ShoppingMoveItemSheet> {
       );
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.shoppingMoveItemFailure)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.shoppingMoveItemFailure)));
       setState(() => _movingToListId = null);
     }
   }

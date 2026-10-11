@@ -7,6 +7,13 @@ modules:
       order: 40
       icon: kitchen_outlined
       label: pantryModule
+  - id: wardrobe
+    primary: false
+    premium: true
+    drawer:
+      order: 50
+      icon: checkroom_outlined
+      label: wardrobeModule
 routes:
   - id: dashboard
     path: /dashboard
@@ -30,7 +37,7 @@ routes:
     screen: ItemFormScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: itemsDetail
     path: /items/:id
     parent: items
@@ -39,7 +46,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: itemsEdit
     path: /items/:id/edit
     parent: itemsDetail
@@ -48,7 +55,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: itemsActivity
     path: /items/:id/activity
     parent: itemsDetail
@@ -57,7 +64,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: itemsLending
     path: /items/:id/lending
     parent: itemsDetail
@@ -66,14 +73,14 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: locations
     path: /locations
     module: locations
     screen: LocationsScreen
     primary: true
     show_in_drawer: false
-    show_drawer: true
+    show_drawer: false
     show_back_button: false
   - id: more
     path: /more
@@ -89,7 +96,7 @@ routes:
     screen: TagsListScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: locationDetail
     path: /locations/:id
     parent: locations
@@ -98,7 +105,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: locationFloorPlan
     path: /locations/:id/floor-plan
     parent: locationDetail
@@ -107,14 +114,22 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
+  - id: trash
+    path: /trash
+    module: items
+    screen: TrashBinScreen
+    primary: true
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
   - id: tags
     path: /tags
     module: tags
     screen: TagsListScreen
     primary: true
-    show_in_drawer: false
-    show_drawer: true
+    show_in_drawer: true
+    show_drawer: false
     show_back_button: false
   - id: tagDetail
     path: /tags/:id
@@ -124,7 +139,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settings
     path: /settings
     module: settings
@@ -142,23 +157,14 @@ routes:
     premium: true
     show_drawer: true
     show_back_button: false
-  - id: pantryRootScreen
-    path: /pantry
-    module: pantry
-    screen: FoodDashboardScreen
-    primary: false
-    show_in_drawer: true
-    premium: true
-    show_drawer: true
-    show_back_button: false
   - id: pantryFood
     path: /pantry/food
     module: pantry
     parent: pantryRoot
     screen: FoodItemsListScreen
     show_in_drawer: true
-    show_drawer: true
-    show_back_button: false
+    show_drawer: false
+    show_back_button: true
   - id: pantryFoodNew
     path: /pantry/food/new
     module: pantry
@@ -166,7 +172,7 @@ routes:
     screen: FoodItemCreateScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: pantryFoodCategories
     path: /pantry/food/categories
     module: pantry
@@ -174,7 +180,7 @@ routes:
     screen: FoodCategoriesScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: pantryFoodAuditGlobal
     path: /pantry/food/audit
     module: pantry
@@ -182,7 +188,15 @@ routes:
     screen: FoodAuditScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
+  - id: pantryLocations
+    path: /pantry/food/locations
+    module: pantry
+    parent: pantryFood
+    screen: FoodByLocationScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
   - id: pantryFoodDetail
     path: /pantry/food/:id
     module: pantry
@@ -192,15 +206,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
-  - id: pantryLocations
-    path: /pantry/food/locations
-    module: pantry
-    parent: pantryFood
-    screen: FoodByLocationScreen
-    show_in_drawer: false
-    show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: pantryFoodBatches
     path: /pantry/food/:id/batches
     module: pantry
@@ -210,7 +216,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: pantryFoodEdit
     path: /pantry/food/:id/edit
     module: pantry
@@ -220,7 +226,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: pantryFoodItemAudit
     path: /pantry/food/:id/audit
     module: pantry
@@ -230,7 +236,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: foodBarcodeScan
     # ponytail: lives at root navigator (fullscreen camera) so its path
     # MUST NOT start with /pantry/food/ — that prefix collides with
@@ -241,7 +247,7 @@ routes:
     screen: FoodBarcodeScanScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingScanPrinting
     # ponytail: same reasoning as foodBarcodeScan — fullscreen camera at root
     # navigator so it cannot collide with /3d-printing/:id dynamic route.
@@ -250,15 +256,15 @@ routes:
     screen: PrintingQRScanScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: pantrySupplies
     path: /pantry/supplies
     module: pantry
     parent: pantryRoot
     screen: SuppliesListScreen
     show_in_drawer: true
-    show_drawer: true
-    show_back_button: false
+    show_drawer: false
+    show_back_button: true
   - id: pantrySuppliesNew
     path: /pantry/supplies/new
     module: pantry
@@ -266,7 +272,7 @@ routes:
     screen: SupplyItemCreateScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: pantrySuppliesCategories
     path: /pantry/supplies/categories
     module: pantry
@@ -274,7 +280,7 @@ routes:
     screen: SuppliesCategoriesScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: pantrySuppliesDetail
     path: /pantry/supplies/:id
     module: pantry
@@ -284,7 +290,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: pantrySuppliesBatches
     path: /pantry/supplies/:id/batches
     module: pantry
@@ -294,7 +300,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: pantrySuppliesEdit
     path: /pantry/supplies/:id/edit
     module: pantry
@@ -304,22 +310,12 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: shoppingRoot
     path: /shopping
     module: shopping
     screen: ShoppingListsScreen
     primary: true
-    show_in_drawer: true
-    premium: true
-    show_drawer: true
-    show_back_button: false
-  - id: shoppingRootScreen
-    path: /shopping
-    module: shopping
-    parent: shoppingRoot
-    screen: ShoppingListsScreen
-    primary: false
     show_in_drawer: true
     premium: true
     show_drawer: true
@@ -338,7 +334,7 @@ routes:
     screen: ShoppingStoresScreen
     show_in_drawer: true
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: shoppingStoreNew
     path: /shopping/stores/new
     module: shopping
@@ -354,20 +350,20 @@ routes:
     params:
       id: uuid
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: shoppingAnalytics
     path: /shopping/analytics
     module: shopping
     parent: shoppingRoot
     screen: ShoppingAnalyticsScreen
-    show_drawer: true
+    show_drawer: false
     show_back_button: false
   - id: shoppingTemplates
     path: /shopping/templates
     module: shopping
     parent: shoppingRoot
     screen: ShoppingTemplatesScreen
-    show_drawer: true
+    show_drawer: false
     show_back_button: false
   - id: shoppingListDetail
     path: /shopping/:id
@@ -377,7 +373,7 @@ routes:
     params:
       id: uuid
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: shoppingListTrip
     path: /shopping/:id/trip
     module: shopping
@@ -386,21 +382,12 @@ routes:
     params:
       id: uuid
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: recipesRoot
     path: /recipes
     module: recipes
     screen: RecipesScreen
     primary: true
-    show_in_drawer: true
-    premium: true
-    show_drawer: true
-    show_back_button: false
-  - id: recipesRootScreen
-    path: /recipes
-    module: recipes
-    screen: RecipesScreen
-    primary: false
     show_in_drawer: true
     premium: true
     show_drawer: true
@@ -420,7 +407,7 @@ routes:
     screen: RecipesCategoriesPlaceholder
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: recipesTags
     path: /recipes/tags
     module: recipes
@@ -428,7 +415,7 @@ routes:
     screen: RecipeTagsScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: recipesMealPlan
     path: /recipes/meal-plan
     module: recipes
@@ -436,7 +423,7 @@ routes:
     screen: MealPlanCalendarScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: recipesDetail
     path: /recipes/:id
     module: recipes
@@ -446,7 +433,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: recipesDetailEdit
     path: /recipes/:id/edit
     module: recipes
@@ -473,7 +460,7 @@ routes:
     screen: PrintingSpoolCreateScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingMaterials
     path: /3d-printing/materials
     module: threeDPrinting
@@ -481,7 +468,7 @@ routes:
     screen: PrintingMaterialsScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingManufacturers
     path: /3d-printing/manufacturers
     module: threeDPrinting
@@ -489,7 +476,7 @@ routes:
     screen: PrintingManufacturersScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingPrinters
     path: /3d-printing/printers
     module: threeDPrinting
@@ -497,7 +484,7 @@ routes:
     screen: PrintingPrintersListScreen
     show_in_drawer: true
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingPrintersCreate
     path: /3d-printing/printers/create
     module: threeDPrinting
@@ -505,7 +492,7 @@ routes:
     screen: PrintingPrintersListScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingPrinterDetail
     path: /3d-printing/printers/:id
     module: threeDPrinting
@@ -515,7 +502,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingPrinterEdit
     path: /3d-printing/printers/:id/edit
     module: threeDPrinting
@@ -525,14 +512,14 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingSettings
     path: /3d-printing/settings
     module: threeDPrinting
     parent: printingRoot
     screen: PrintingSettingsScreen
     show_in_drawer: true
-    show_drawer: true
+    show_drawer: false
     show_back_button: false
   - id: printingInventory
     path: /3d-printing/inventory
@@ -540,7 +527,7 @@ routes:
     parent: printingRoot
     screen: PrintingInventoryPlaceholder
     show_in_drawer: true
-    show_drawer: true
+    show_drawer: false
     show_back_button: false
   - id: printingLocations
     path: /3d-printing/locations
@@ -557,7 +544,7 @@ routes:
     screen: PrintingCatalogScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
     premium: true
   - id: printingLabelPresets
     path: /3d-printing/label-presets
@@ -565,7 +552,7 @@ routes:
     parent: printingRoot
     screen: PrintingLabelPresetsScreen
     show_in_drawer: false
-    show_drawer: true
+    show_drawer: false
     show_back_button: true
   - id: printingSpoolDetail
     path: /3d-printing/:id
@@ -576,7 +563,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingSpoolEdit
     path: /3d-printing/:id/edit
     module: threeDPrinting
@@ -586,7 +573,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: printingSpoolWeightHistory
     path: /3d-printing/:id/weight-history
     module: threeDPrinting
@@ -596,7 +583,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: utilitiesRoot
     path: /utilities
     module: utilities
@@ -613,7 +600,7 @@ routes:
     screen: UtilitiesMeterFormScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: meterDetail
     path: /utilities/meters/:id
     module: utilities
@@ -623,7 +610,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: meterEdit
     path: /utilities/meters/:id/edit
     module: utilities
@@ -633,7 +620,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: meterContracts
     path: /utilities/meters/:id/contracts
     module: utilities
@@ -643,7 +630,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: meterContractCreate
     path: /utilities/meters/:id/contracts/create
     module: utilities
@@ -653,7 +640,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: meterContractEdit
     path: /utilities/meters/:id/contracts/:cid/edit
     module: utilities
@@ -664,7 +651,7 @@ routes:
       cid: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: meterReadings
     path: /utilities/meters/:id/readings
     module: utilities
@@ -674,7 +661,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: meterDevices
     path: /utilities/meters/:id/devices
     module: utilities
@@ -684,7 +671,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: meterStats
     path: /utilities/meters/:id/stats
     module: utilities
@@ -694,7 +681,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: subscriptionTrackerRoot
     path: /subscription-tracker
     module: subscriptionTracker
@@ -711,7 +698,7 @@ routes:
     screen: SubscriptionTrackerListScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: subscriptionTrackerCreate
     path: /subscription-tracker/create
     module: subscriptionTracker
@@ -719,7 +706,7 @@ routes:
     screen: SubscriptionTrackerCreateScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: subscriptionTrackerExpenses
     path: /subscription-tracker/expenses
     module: subscriptionTracker
@@ -727,7 +714,7 @@ routes:
     screen: SubscriptionTrackerExpensesScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: subscriptionTrackerCalendar
     path: /subscription-tracker/calendar
     module: subscriptionTracker
@@ -743,7 +730,7 @@ routes:
     screen: SubscriptionTrackerBudgetsScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: subscriptionTrackerImport
     path: /subscription-tracker/import
     module: subscriptionTracker
@@ -751,7 +738,7 @@ routes:
     screen: SubscriptionTrackerImportScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: subscriptionTrackerDetail
     path: /subscription-tracker/:id
     module: subscriptionTracker
@@ -761,7 +748,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: subscriptionTrackerEdit
     path: /subscription-tracker/:id/edit
     module: subscriptionTracker
@@ -771,163 +758,161 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: subscriptionsLegacy
     path: /subscriptions
     module: subscriptionTracker
-    parent: subscriptionTrackerRoot
     redirect_to: /subscription-tracker
     show_drawer: false
     show_back_button: true
   - id: subscriptionsAllLegacy
     path: /subscriptions/all
     module: subscriptionTracker
-    parent: subscriptionTrackerRoot
     redirect_to: /subscription-tracker/all
     show_drawer: false
     show_back_button: true
   - id: subscriptionsExpensesLegacy
     path: /subscriptions/expenses
     module: subscriptionTracker
-    parent: subscriptionTrackerRoot
     redirect_to: /subscription-tracker/expenses
     show_drawer: false
     show_back_button: true
   - id: settingsModules
-    path: modules
+    path: /settings/modules
     parent: settings
     module: settings
     screen: ModulesScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsChangePassword
-    path: change-password
+    path: /settings/change-password
     parent: settings
     module: settings
     screen: ChangePasswordScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsEditProfile
-    path: edit-profile
+    path: /settings/edit-profile
     parent: settings
     module: settings
     screen: EditProfileScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsAbout
-    path: about
+    path: /settings/about
     parent: settings
     module: settings
     screen: AboutScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsCollection
-    path: collection
+    path: /settings/collection
     parent: settings
     module: settings
     screen: CollectionScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsMembers
-    path: members
+    path: /settings/members
     parent: settings
     module: settings
     screen: MembersScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsInvites
-    path: invites
+    path: /settings/invites
     parent: settings
     module: settings
     screen: InvitesScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsRoles
-    path: roles
+    path: /settings/roles
     parent: settings
     module: settings
     screen: RolesScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsNotifiers
-    path: notifiers
+    path: /settings/notifiers
     parent: settings
     module: settings
     screen: NotifiersScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsShares
-    path: shares
+    path: /settings/shares
     parent: settings
     module: settings
     screen: SharesScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsTools
-    path: tools
+    path: /settings/tools
     parent: settings
     module: settings
     screen: ToolsScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsSubscription
-    path: subscription
+    path: /settings/subscription
     parent: settings
     module: settings
     screen: SubscriptionScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsTrash
-    path: trash
+    path: /settings/trash
     parent: settings
     module: settings
     screen: TrashScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsImports
-    path: imports
+    path: /settings/imports
     parent: settings
     module: settings
     screen: ImportsScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsNotificationLog
-    path: notification-log
+    path: /settings/notification-log
     parent: settings
     module: settings
     screen: NotificationLogScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: settingsNotificationChannels
-    path: notification-channels
+    path: /settings/notification-channels
     parent: settings
     module: settings
     screen: NotificationChannelSettingsScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesRoot
     path: /expenses
     module: expenses
     screen: ExpensesAccountListScreen
+    primary: true
     show_in_drawer: true
     premium: true
-    show_drawer: false
+    show_drawer: true
     show_back_button: false
   - id: expensesWallets
     path: /expenses/wallets
@@ -936,7 +921,7 @@ routes:
     screen: ExpensesAccountListScreen
     show_in_drawer: true
     show_drawer: false
-    show_back_button: false
+    show_back_button: true
   - id: expensesWalletCreate
     path: /expenses/wallets/create
     module: expenses
@@ -944,7 +929,7 @@ routes:
     screen: ExpensesAccountFormScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesWalletDetail
     path: /expenses/wallets/:id
     module: expenses
@@ -964,7 +949,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesWalletTransactions
     path: /expenses/wallets/:id/transactions
     module: expenses
@@ -981,8 +966,8 @@ routes:
     parent: expensesRoot
     screen: ExpensesCategoryListScreen
     show_in_drawer: true
-    show_drawer: true
-    show_back_button: false
+    show_drawer: false
+    show_back_button: true
   - id: expensesCategoryCreate
     path: /expenses/categories/create
     module: expenses
@@ -990,7 +975,7 @@ routes:
     screen: ExpensesCategoryFormScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesCategoryEdit
     path: /expenses/categories/:id/edit
     module: expenses
@@ -1000,7 +985,7 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesTransactionsList
     path: /expenses/transactions
     module: expenses
@@ -1009,7 +994,7 @@ routes:
     show_in_drawer: true
     premium: true
     show_drawer: false
-    show_back_button: false
+    show_back_button: true
   - id: expensesTransactionCreate
     path: /expenses/transactions/create
     module: expenses
@@ -1044,7 +1029,7 @@ routes:
     parent: expensesTransactionsList
     screen: ExpensesLocationMapPickerScreen
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesBudgets
     path: /expenses/budgets
     module: expenses
@@ -1052,7 +1037,7 @@ routes:
     screen: ExpensesBudgetListScreen
     show_in_drawer: true
     show_drawer: false
-    show_back_button: false
+    show_back_button: true
   - id: expensesBudgetCreate
     path: /expenses/budgets/create
     module: expenses
@@ -1060,7 +1045,7 @@ routes:
     screen: ExpensesBudgetFormScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesBudgetCategoriesReorder
     path: /expenses/budgets/categories/reorder
     module: expenses
@@ -1068,7 +1053,7 @@ routes:
     screen: ExpensesCategoryReorderScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesBudgetDetail
     path: /expenses/budgets/:budgetId
     module: expenses
@@ -1078,7 +1063,7 @@ routes:
       budgetId: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesBudgetEdit
     path: /expenses/budgets/:budgetId/edit
     module: expenses
@@ -1088,7 +1073,7 @@ routes:
       budgetId: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesTags
     path: /expenses/tags
     module: expenses
@@ -1096,7 +1081,7 @@ routes:
     screen: ExpensesTagsScreen
     show_in_drawer: true
     show_drawer: false
-    show_back_button: false
+    show_back_button: true
   - id: expensesTagGroups
     path: /expenses/tags/groups
     module: expenses
@@ -1130,7 +1115,7 @@ routes:
     screen: ExpensesTemplateFormScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesTemplateEdit
     path: /expenses/templates/:templateId/edit
     module: expenses
@@ -1140,28 +1125,31 @@ routes:
       templateId: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesExchangeRates
     path: /expenses/exchange-rates
     module: expenses
+    parent: expensesRoot
     screen: ExpensesExchangeRatesScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: false
+    show_back_button: true
   - id: expensesImport
     path: /expenses/import
     module: expenses
+    parent: expensesRoot
     screen: ExpensesImportScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: false
+    show_back_button: true
   - id: expensesStatistics
     path: /expenses/statistics
     module: expenses
+    parent: expensesRoot
     screen: ExpensesStatisticsScreen
-    show_in_drawer: false
+    show_in_drawer: true
     show_drawer: false
-    show_back_button: false
+    show_back_button: true
   - id: expensesFormat
     path: /expenses/format
     module: expenses
@@ -1178,18 +1166,44 @@ routes:
     show_in_drawer: true
     show_drawer: false
     show_back_button: false
+  - id: expensesClusters
+    path: /expenses/clusters
+    module: expenses
+    parent: expensesRoot
+    screen: ExpensesClustersScreen
+    show_in_drawer: true
+    show_drawer: false
+    show_back_button: false
+  - id: expensesNormalizationRules
+    path: /expenses/clusters/rules
+    module: expenses
+    parent: expensesClusters
+    screen: ExpensesNormalizationRulesScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: expensesEnvelopes
+    path: /expenses/envelopes
+    module: expenses
+    parent: expensesRoot
+    screen: ExpensesEnvelopesScreen
+    show_in_drawer: true
+    show_drawer: false
+    show_back_button: false
   - id: expensesMcp
     path: /expenses/mcp
     module: expenses
+    parent: expensesRoot
     screen: ExpensesMcpInfoScreen
-    show_in_drawer: false
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: expensesMap
     path: /expenses/map
     module: expenses
+    parent: expensesRoot
     screen: ExpensesMapScreen
-    show_in_drawer: false
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: expensesExplorers
@@ -1199,7 +1213,7 @@ routes:
     screen: ExpensesExplorersScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: false
+    show_back_button: true
   - id: expensesExplorerCreate
     path: /expenses/explorers/create
     module: expenses
@@ -1207,7 +1221,7 @@ routes:
     screen: ExpensesExplorerFormScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesExplorerEdit
     path: /expenses/explorers/:explorerId/edit
     module: expenses
@@ -1217,7 +1231,7 @@ routes:
       explorerId: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: expensesExplorerResults
     path: /expenses/explorers/:explorerId/results
     module: expenses
@@ -1227,7 +1241,7 @@ routes:
       explorerId: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: notifications
     path: /notifications
     module: notifications
@@ -1242,19 +1256,21 @@ routes:
     screen: NotificationPreferencesScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: maintenance
     path: /maintenance
     module: maintenance
     screen: MaintenanceScreen
-    show_in_drawer: false
+    primary: true
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: templatesRoot
     path: /templates
     module: templates
     screen: TemplatesScreen
-    show_in_drawer: false
+    primary: true
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: templateDetail
@@ -1266,19 +1282,21 @@ routes:
       id: uuid
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: calendar
     path: /calendar
     module: calendar
     screen: CalendarScreen
-    show_in_drawer: false
+    primary: true
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: reports
     path: /reports
     module: reports
     screen: ReportsScreen
-    show_in_drawer: false
+    primary: true
+    show_in_drawer: true
     show_drawer: false
     show_back_button: false
   - id: apiKeys
@@ -1286,7 +1304,7 @@ routes:
     module: apiKeys
     screen: ApiKeysScreen
     show_in_drawer: false
-    show_drawer: true
+    show_drawer: false
     show_back_button: false
   - id: profileRoot
     path: /profile
@@ -1302,7 +1320,7 @@ routes:
     screen: SecurityScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: appearance
     path: /appearance
     module: appearance
@@ -1315,7 +1333,7 @@ routes:
     module: billing
     screen: PaywallScreen
     show_in_drawer: false
-    show_drawer: true
+    show_drawer: false
     show_back_button: false
   - id: billingSelfHostPurchase
     path: /billing/self-host-purchase
@@ -1324,7 +1342,7 @@ routes:
     screen: SelfHostPurchaseScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
   - id: loading
     path: /loading
     module: standalone
@@ -1475,4 +1493,207 @@ routes:
     screen: SyncDiagnosticsScreen
     show_in_drawer: false
     show_drawer: false
-    show_back_button: true
+    show_back_button: false
+  # Wardrobe (Phase 2 routing/shell foundation; Phase 3 core item journey;
+  # Phase 4 lifecycle/planning — looks, calendar, lending, reports). No
+  # Sets route exists anywhere in this tree — the backend Sets capability
+  # is a non-functional stub end-to-end, see docs/wardrobe/CONTRACT.md.
+  - id: wardrobeRoot
+    path: /wardrobe
+    module: wardrobe
+    screen: WardrobeHomeScreen
+    primary: true
+    show_in_drawer: true
+    premium: true
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeItemNew
+    path: /wardrobe/items/new
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeItemFormScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeItemDetail
+    path: /wardrobe/items/:id
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeItemDetailScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeItemEdit
+    path: /wardrobe/items/:id/edit
+    module: wardrobe
+    parent: wardrobeItemDetail
+    screen: WardrobeItemFormScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeToday
+    path: /wardrobe/today
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeTodayScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeCareSearch
+    path: /wardrobe/care/search
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeCareSearchScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeImport
+    path: /wardrobe/import
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeImportScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeShares
+    path: /wardrobe/shares
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeSharesScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeAi
+    path: /wardrobe/ai
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeAiScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeAiSettings
+    path: /wardrobe/ai/settings
+    module: wardrobe
+    parent: wardrobeAi
+    screen: WardrobeAiSettingsScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeAiAudit
+    path: /wardrobe/ai/audit
+    module: wardrobe
+    parent: wardrobeAi
+    screen: WardrobeAiAuditScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+
+  - id: wardrobeLooks
+    path: /wardrobe/looks
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeLooksScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeLookDetail
+    path: /wardrobe/looks/:id
+    module: wardrobe
+    parent: wardrobeLooks
+    screen: WardrobeLookDetailScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeLookEdit
+    path: /wardrobe/looks/:id/edit
+    module: wardrobe
+    parent: wardrobeLookDetail
+    screen: WardrobeLookFormScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeCalendar
+    path: /wardrobe/calendar
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeCalendarScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeLending
+    path: /wardrobe/lending
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeLendingScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeReports
+    path: /wardrobe/reports
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeReportsScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeTrips
+    path: /wardrobe/trips
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeTripsScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeTripNew
+    path: /wardrobe/trips/new
+    module: wardrobe
+    parent: wardrobeTrips
+    screen: WardrobeTripFormScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeTripDetail
+    path: /wardrobe/trips/:id
+    module: wardrobe
+    parent: wardrobeTrips
+    screen: WardrobeTripDetailScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeWishlist
+    path: /wardrobe/wishlist
+    module: wardrobe
+    parent: wardrobeRoot
+    screen: WardrobeWishlistScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeWishlistNew
+    path: /wardrobe/wishlist/new
+    module: wardrobe
+    parent: wardrobeWishlist
+    screen: WardrobeWishlistFormScreen
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+  - id: wardrobeWishlistDetail
+    path: /wardrobe/wishlist/:id
+    module: wardrobe
+    parent: wardrobeWishlist
+    screen: WardrobeWishlistDetailScreen
+    params:
+      id: uuid
+    show_in_drawer: false
+    show_drawer: false
+    show_back_button: false
+

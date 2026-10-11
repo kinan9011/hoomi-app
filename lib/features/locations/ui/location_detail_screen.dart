@@ -11,6 +11,7 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../items/data/items_controller.dart';
 import '../../items/models/item_models.dart';
@@ -92,9 +93,7 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
       return Scaffold(
         backgroundColor: colors.bg,
         appBar: AppBar(backgroundColor: colors.bg),
-        body: const SafeArea(
-          child: Center(child: CircularProgressIndicator()),
-        ),
+        body: const SafeArea(child: LoadingView()),
       );
     }
 
@@ -356,7 +355,7 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     if (state.status == LocationDetailStatus.loading && state.items.isEmpty) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
 
     if (state.items.isEmpty) {

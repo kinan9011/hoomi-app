@@ -25,8 +25,7 @@ import 'widgets/food_icon_picker.dart';
 import 'widgets/food_location_picker.dart';
 
 class FoodItemCreateScreen extends ConsumerStatefulWidget {
-  const FoodItemCreateScreen({super.key, this.itemId,
-    this.showAppBar = true,});
+  const FoodItemCreateScreen({super.key, this.itemId, this.showAppBar = true});
 
   final String? itemId;
   final bool showAppBar;
@@ -86,7 +85,9 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     _batchNotesCtrl = TextEditingController();
 
     if (!widget.isEditMode) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _prefillFromScanner());
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _prefillFromScanner(),
+      );
     }
   }
 
@@ -121,7 +122,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       final parsed = Uri.parse(url);
       if (parsed.scheme != 'https') return false;
       return allowed.any(
-            (host) => parsed.host == host || parsed.host.endsWith('.$host'),
+        (host) => parsed.host == host || parsed.host.endsWith('.$host'),
       );
     } catch (_) {
       return false;
@@ -151,7 +152,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     final categories = ref.watch(foodCategoriesControllerProvider).categories;
     final createSubmitting = ref.watch(
       foodControllerProvider.select(
-            (state) => state.createStatus == FoodMutationStatus.submitting,
+        (state) => state.createStatus == FoodMutationStatus.submitting,
       ),
     );
 
@@ -183,16 +184,18 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     final categoryName = _selectedCategoryId == null
         ? l10n.foodCategoryNone
         : categories
-        .where((category) => category.id == _selectedCategoryId)
-        .firstOrNull
-        ?.name ??
-        l10n.foodCategoryNone;
+                  .where((category) => category.id == _selectedCategoryId)
+                  .firstOrNull
+                  ?.name ??
+              l10n.foodCategoryNone;
     final isSubmitting = widget.isEditMode
         ? _isEditSubmitting
         : createSubmitting;
 
     return Scaffold(
-      appBar: widget.showAppBar ? _buildAppBar(context, widget.isEditMode, l10n) : null,
+      appBar: widget.showAppBar
+          ? _buildAppBar(context, widget.isEditMode, l10n)
+          : null,
       body: SafeArea(
         top: !widget.showAppBar,
         child: Form(
@@ -207,7 +210,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                 child: SingleChildScrollView(
                   controller: _scrollController,
                   keyboardDismissBehavior:
-                  ScrollViewKeyboardDismissBehavior.onDrag,
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   padding: const EdgeInsets.only(
                     top: HoomiOneUi.sectionSpacing,
                     bottom: HoomiOneUi.largeSectionSpacing,
@@ -215,57 +218,51 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                   child: HoomiOneUiResponsiveContent(
                     maxWidth: _contentMaxWidth,
                     child: isWide
-                          ? Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            flex: 6,
-                            child: Column(
-                              children: [
-                                _buildProductSection(context, l10n),
-                                const SizedBox(height: HoomiSpacing.md),
-                                _buildNotesSection(context, l10n),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: HoomiSpacing.lg),
-                          Expanded(
-                            flex: 5,
-                            child: Column(
-                              children: [
-                                _buildStorageSection(
-                                  context,
-                                  l10n,
-                                  categoryName,
+                        ? Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                flex: 6,
+                                child: Column(
+                                  children: [
+                                    _buildProductSection(context, l10n),
+                                    const SizedBox(height: HoomiSpacing.md),
+                                    _buildNotesSection(context, l10n),
+                                  ],
                                 ),
-                                if (!widget.isEditMode) ...[
-                                  const SizedBox(
-                                    height: HoomiSpacing.md,
-                                  ),
-                                  _buildBatchSection(context, l10n),
-                                ],
+                              ),
+                              const SizedBox(width: HoomiSpacing.lg),
+                              Expanded(
+                                flex: 5,
+                                child: Column(
+                                  children: [
+                                    _buildStorageSection(
+                                      context,
+                                      l10n,
+                                      categoryName,
+                                    ),
+                                    if (!widget.isEditMode) ...[
+                                      const SizedBox(height: HoomiSpacing.md),
+                                      _buildBatchSection(context, l10n),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            ],
+                          )
+                        : Column(
+                            children: [
+                              _buildProductSection(context, l10n),
+                              const SizedBox(height: HoomiSpacing.md),
+                              _buildStorageSection(context, l10n, categoryName),
+                              const SizedBox(height: HoomiSpacing.md),
+                              _buildNotesSection(context, l10n),
+                              if (!widget.isEditMode) ...[
+                                const SizedBox(height: HoomiSpacing.md),
+                                _buildBatchSection(context, l10n),
                               ],
-                            ),
+                            ],
                           ),
-                        ],
-                      )
-                          : Column(
-                        children: [
-                          _buildProductSection(context, l10n),
-                          const SizedBox(height: HoomiSpacing.md),
-                          _buildStorageSection(
-                            context,
-                            l10n,
-                            categoryName,
-                          ),
-                          const SizedBox(height: HoomiSpacing.md),
-                          _buildNotesSection(context, l10n),
-                          if (!widget.isEditMode) ...[
-                            const SizedBox(height: HoomiSpacing.md),
-                            _buildBatchSection(context, l10n),
-                          ],
-                        ],
-                            ),
                   ),
                 ),
               );
@@ -285,18 +282,18 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     );
   }
 
-  PreferredSizeWidget _buildAppBar(BuildContext context, bool isEditMode, AppLocalizations l10n) {
-    return AppBar(leading: const BackButton(),
-      title: Text(
-        isEditMode ? l10n.foodEditTitle : l10n.foodCreateTitle,
-      ),
+  PreferredSizeWidget _buildAppBar(
+    BuildContext context,
+    bool isEditMode,
+    AppLocalizations l10n,
+  ) {
+    return AppBar(
+      leading: const BackButton(),
+      title: Text(isEditMode ? l10n.foodEditTitle : l10n.foodCreateTitle),
     );
   }
 
-  Widget _buildProductSection(
-      BuildContext context,
-      AppLocalizations l10n,
-      ) {
+  Widget _buildProductSection(BuildContext context, AppLocalizations l10n) {
     return HoomiOneUiFormSection(
       focus: true,
       title: l10n.foodCreateProductSectionTitle,
@@ -311,15 +308,15 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
             child: _imageURL.isEmpty
                 ? const SizedBox.shrink()
                 : Padding(
-              padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
-              child: _ImagePreviewCard(
-                imageURL: _imageURL,
-                nameListenable: _nameCtrl,
-                fallbackName: l10n.foodScannedProduct,
-                removeTooltip: l10n.foodImageRemoveTooltip,
-                onClear: () => setState(() => _imageURL = ''),
-              ),
-            ),
+                    padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
+                    child: _ImagePreviewCard(
+                      imageURL: _imageURL,
+                      nameListenable: _nameCtrl,
+                      fallbackName: l10n.foodScannedProduct,
+                      removeTooltip: l10n.foodImageRemoveTooltip,
+                      onClear: () => setState(() => _imageURL = ''),
+                    ),
+                  ),
           ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -363,10 +360,10 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
   }
 
   Widget _buildStorageSection(
-      BuildContext context,
-      AppLocalizations l10n,
-      String categoryName,
-      ) {
+    BuildContext context,
+    AppLocalizations l10n,
+    String categoryName,
+  ) {
     return HoomiOneUiFormSection(
       focus: true,
       title: l10n.foodCreateStorageSectionTitle,
@@ -405,9 +402,8 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
               final useRow = constraints.maxWidth >= 520;
               final unitField = PantryUnitDropdown(
                 value: _selectedUnit,
-                onChanged: (value) => setState(
-                      () => _selectedUnit = value ?? _selectedUnit,
-                ),
+                onChanged: (value) =>
+                    setState(() => _selectedUnit = value ?? _selectedUnit),
                 decoration: InputDecoration(labelText: l10n.foodUnitLabel),
               );
               final thresholdField = TextFormField(
@@ -453,10 +449,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     );
   }
 
-  Widget _buildNotesSection(
-      BuildContext context,
-      AppLocalizations l10n,
-      ) {
+  Widget _buildNotesSection(BuildContext context, AppLocalizations l10n) {
     return HoomiOneUiFormSection(
       title: l10n.foodCreateNotesSectionTitle,
       description: l10n.foodCreateNotesSectionBody,
@@ -473,10 +466,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     );
   }
 
-  Widget _buildBatchSection(
-      BuildContext context,
-      AppLocalizations l10n,
-      ) {
+  Widget _buildBatchSection(BuildContext context, AppLocalizations l10n) {
     final colorScheme = Theme.of(context).colorScheme;
     return Card(
       elevation: 0,
@@ -502,9 +492,9 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         ),
         title: Text(
           l10n.foodCreateBatchSection,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
         subtitle: Text(l10n.foodCreateBatchSectionBody),
         onExpansionChanged: (value) => setState(() => _batchExpanded = value),
@@ -821,22 +811,22 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     final quantity = _parseDecimal(_batchQtyCtrl.text);
     final firstBatch = _hasBatchInput && quantity != null && quantity > 0
         ? FoodItemBatchCreate(
-      quantity: quantity,
-      expiryDate: _batchExpiryDate,
-      price: _parseDecimal(_batchPriceCtrl.text),
-      batchNumber: _batchNumberCtrl.text.trim(),
-      lotNumber: _batchLotCtrl.text.trim(),
-      manufacturer: _batchManufacturerCtrl.text.trim(),
-      purchaseDate: _batchPurchaseDate,
-      notes: _batchNotesCtrl.text.trim(),
-    )
+            quantity: quantity,
+            expiryDate: _batchExpiryDate,
+            price: _parseDecimal(_batchPriceCtrl.text),
+            batchNumber: _batchNumberCtrl.text.trim(),
+            lotNumber: _batchLotCtrl.text.trim(),
+            manufacturer: _batchManufacturerCtrl.text.trim(),
+            purchaseDate: _batchPurchaseDate,
+            notes: _batchNotesCtrl.text.trim(),
+          )
         : const FoodItemBatchCreate(
-      quantity: 0,
-      batchNumber: '',
-      lotNumber: '',
-      manufacturer: '',
-      notes: '',
-    );
+            quantity: 0,
+            batchNumber: '',
+            lotNumber: '',
+            manufacturer: '',
+            notes: '',
+          );
 
     final request = FoodItemCreate(
       name: _nameCtrl.text.trim(),
@@ -864,10 +854,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
       messenger
         ..clearSnackBars()
         ..showSnackBar(
-          SnackBar(
-            content: Text(message),
-            behavior: SnackBarBehavior.floating,
-          ),
+          SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
         );
       return;
     }
@@ -896,7 +883,6 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
 final _decimalInputFormatter = FilteringTextInputFormatter.allow(
   RegExp(r'[0-9,.]'),
 );
-
 
 class _DatePickerField extends StatelessWidget {
   const _DatePickerField({
@@ -931,13 +917,15 @@ class _DatePickerField extends StatelessWidget {
             suffixIcon: onClear == null
                 ? const Icon(Icons.calendar_month_outlined)
                 : IconButton(
-              tooltip: clearTooltip,
-              onPressed: onClear,
-              icon: const Icon(Icons.close),
-            ),
+                    tooltip: clearTooltip,
+                    onPressed: onClear,
+                    icon: const Icon(Icons.close),
+                  ),
           ),
           child: Text(
-            value == null ? emptyLabel : DateFormat.yMMMd(locale).format(value!),
+            value == null
+                ? emptyLabel
+                : DateFormat.yMMMd(locale).format(value!),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

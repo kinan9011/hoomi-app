@@ -11,7 +11,10 @@ import '../../../food/models/food_models.dart';
 import '../../data/shopping_lists_controller.dart' show ShoppingMutationStatus;
 import '../../data/shopping_stores_controller.dart';
 import '../../models/shopping_models.dart';
+import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/fold_aware_pane.dart';
+import '../../../../core/widgets/loading_view.dart';
 
 class StoreAisleCategoryMapSheet extends ConsumerStatefulWidget {
   const StoreAisleCategoryMapSheet({super.key, required this.store});
@@ -37,8 +40,9 @@ class _StoreAisleCategoryMapSheetState
     _selected = <String, Set<String>>{
       for (final aisle in widget.store.aisles)
         if (aisle.id != null)
-          aisle.id!: (widget.store.aisleCategoryMap[aisle.id!] ?? const <String>[])
-              .toSet(),
+          aisle.id!:
+              (widget.store.aisleCategoryMap[aisle.id!] ?? const <String>[])
+                  .toSet(),
     };
     _loadCategories();
   }
@@ -71,8 +75,8 @@ class _StoreAisleCategoryMapSheetState
 
   void _toggle(String aisleId, String categoryId) {
     setState(() {
-      final isCurrentlySelected =
-      (_selected[aisleId] ?? const <String>{}).contains(categoryId);
+      final isCurrentlySelected = (_selected[aisleId] ?? const <String>{})
+          .contains(categoryId);
 
       for (final entry in _selected.entries) {
         entry.value.remove(categoryId);
@@ -101,20 +105,20 @@ class _StoreAisleCategoryMapSheetState
       await ref
           .read(shoppingStoresControllerProvider.notifier)
           .updateStore(
-        widget.store.id,
-        StoreUpdate(
-          name: widget.store.name,
-          description: widget.store.description,
-          address: widget.store.address,
-          color: widget.store.color,
-          aisles: widget.store.aisles,
-          aisleCategoryMap: mapping,
-        ),
-      );
+            widget.store.id,
+            StoreUpdate(
+              name: widget.store.name,
+              description: widget.store.description,
+              address: widget.store.address,
+              color: widget.store.color,
+              aisles: widget.store.aisles,
+              aisleCategoryMap: mapping,
+            ),
+          );
       if (!mounted) return;
       succeeded =
           ref.read(shoppingStoresControllerProvider).mutationStatus ==
-              ShoppingMutationStatus.success;
+          ShoppingMutationStatus.success;
     } catch (_) {
       succeeded = false;
     }
@@ -159,10 +163,7 @@ class _StoreAisleCategoryMapSheetState
           child: Align(
             alignment: Alignment.bottomCenter,
             child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: 760,
-                maxHeight: maxHeight,
-              ),
+              constraints: BoxConstraints(maxWidth: 760, maxHeight: maxHeight),
               child: Material(
                 color: theme.scaffoldBackgroundColor,
                 clipBehavior: Clip.antiAlias,
@@ -203,14 +204,15 @@ class _StoreAisleCategoryMapSheetState
                                     Text(
                                       l10n.shoppingAisleMappingTitle,
                                       style: theme.textTheme.headlineSmall
-                                          ?.copyWith(fontWeight: FontWeight.w700),
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                     ),
                                     const SizedBox(height: HoomiSpacing.xs),
                                     Text(
                                       l10n.shoppingAisleMappingDescription,
-                                      style: theme.textTheme.bodyMedium?.copyWith(
-                                        color: colors.inkMuted,
-                                      ),
+                                      style: theme.textTheme.bodyMedium
+                                          ?.copyWith(color: colors.inkMuted),
                                     ),
                                   ],
                                 ),
@@ -242,19 +244,20 @@ class _StoreAisleCategoryMapSheetState
                             child: Text(l10n.shoppingCancel),
                           );
                           final save = FilledButton(
-                            onPressed: _submitting ||
-                                _loading ||
-                                _loadFailed ||
-                                widget.store.aisles.isEmpty
+                            onPressed:
+                                _submitting ||
+                                    _loading ||
+                                    _loadFailed ||
+                                    widget.store.aisles.isEmpty
                                 ? null
                                 : _save,
                             child: _submitting
                                 ? const SizedBox.square(
-                              dimension: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
-                            )
+                                    dimension: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
                                 : Text(l10n.shoppingSaveMapping),
                           );
 
@@ -295,62 +298,28 @@ class _StoreAisleCategoryMapSheetState
     final l10n = AppLocalizations.of(context)!;
 
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      return const LoadingView();
     }
 
     if (_loadFailed) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.error_outline, size: 40, color: colors.danger),
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(
-                l10n.shoppingAisleMappingLoadFailed,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium,
-              ),
-              const SizedBox(height: HoomiSpacing.md),
-              FilledButton.tonalIcon(
-                onPressed: _loadCategories,
-                icon: const Icon(Icons.refresh),
-                label: Text(l10n.shoppingRetry),
-              ),
-            ],
-          ),
-        ),
+      return ErrorView(
+        message: l10n.shoppingAisleMappingLoadFailed,
+        onRetry: _loadCategories,
+        retryLabel: l10n.shoppingRetry,
       );
     }
 
     if (widget.store.aisles.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Text(
-            l10n.shoppingNoAislesToMap,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors.inkMuted,
-            ),
-          ),
-        ),
+      return EmptyStateView(
+        icon: Icons.location_on_outlined,
+        title: l10n.shoppingNoAislesToMap,
       );
     }
 
     if (_categories.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Text(
-            l10n.shoppingAisleCategoryMapEmpty,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors.inkMuted,
-            ),
-          ),
-        ),
+      return EmptyStateView(
+        icon: Icons.category_outlined,
+        title: l10n.shoppingAisleCategoryMapEmpty,
       );
     }
 
@@ -386,9 +355,11 @@ class _StoreAisleCategoryMapSheetState
                     for (final category in _categories)
                       FilterChip(
                         label: Text(category.name),
-                        selected: aisleId != null &&
-                            (_selected[aisleId] ?? const <String>{})
-                                .contains(category.id),
+                        selected:
+                            aisleId != null &&
+                            (_selected[aisleId] ?? const <String>{}).contains(
+                              category.id,
+                            ),
                         onSelected: aisleId == null || _submitting
                             ? null
                             : (_) => _toggle(aisleId, category.id),

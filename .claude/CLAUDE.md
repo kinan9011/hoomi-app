@@ -130,8 +130,10 @@ routes:
 - **Deep linking**: App Links auto-route URIs via manifest; test with `adb shell am start -a android.intent.action.VIEW -d "hoomi://items/123"`
 - **Chrome flags** (manifest.yaml):
   - `show_in_drawer: true` – Route appears in module drawer menu
-  - `show_drawer: true` – Show drawer AppBar + drawer icon
-  - `show_back_button: true` – Show back button (screen builds own AppBar with SliverAppBar.large or AppBar)
+  - `show_drawer: true` – The **shell** draws an AppBar with the menu button. Only for branch roots whose screen has **no** AppBar of its own
+  - `show_back_button: true` – The **shell** draws an AppBar with a back button. Only for deeper pages whose screen has **no** AppBar of its own
+  - Screen draws its own AppBar → set both to `false`, or you get two app bars. At a branch root, give that AppBar `leading: shellLeading(context)` (from `adaptive_shell.dart`) so the menu button shows. Deeper pages get Back automatically. Keep an AppBar in loading/error/empty states too, or the user is stuck
+  - `primary: true` – Route is its own shell branch (module root). Every screen route must be under a primary root or registered in `standalone_routes.dart`. `test/routing/shell_navigation_test.dart` fails otherwise
 
 ### Background Tasks
 - Workmanager periodic tasks run even when app closed (Android/iOS, not web/desktop)

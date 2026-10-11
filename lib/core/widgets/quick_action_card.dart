@@ -26,7 +26,10 @@ class QuickActionCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(HoomiSpacing.lg),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md, horizontal: HoomiSpacing.sm),
+          padding: const EdgeInsets.symmetric(
+            vertical: HoomiSpacing.md,
+            horizontal: HoomiSpacing.sm,
+          ),
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(HoomiSpacing.lg),

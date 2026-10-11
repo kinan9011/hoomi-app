@@ -291,20 +291,23 @@ class ItemCard extends ConsumerWidget {
                 ),
               ),
             if (value != null)
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.sm,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: colors.accentSoft,
-                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-                ),
-                child: Text(
-                  currencyFormat.format(value),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: colors.ink,
+              Flexible(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.sm,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.accentSoft,
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+                  ),
+                  child: Text(
+                    currencyFormat.format(value),
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: colors.ink,
+                    ),
                   ),
                 ),
               ),

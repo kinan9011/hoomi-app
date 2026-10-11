@@ -64,13 +64,16 @@ class ExpensesExplorerResultsScreen extends ConsumerWidget {
                   tooltip: l10n.expensesExplorerResultsRerun,
                   icon: const Icon(Icons.refresh),
                   onPressed: () => ref
-                      .read(explorerResultsControllerProvider(explorerId).notifier)
+                      .read(
+                        explorerResultsControllerProvider(explorerId).notifier,
+                      )
                       .load(),
                 ),
               ],
             )
           : null,
-      body: SafeArea(top: !showAppBar,
+      body: SafeArea(
+        top: !showAppBar,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -188,8 +191,7 @@ class _ResultsList extends StatelessWidget {
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
             itemCount: result.transactions.length,
-            separatorBuilder: (_, _) =>
-                const SizedBox(height: HoomiSpacing.xs),
+            separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.xs),
             itemBuilder: (context, i) =>
                 _TransactionRow(tx: result.transactions[i], colors: colors),
           ),
@@ -299,7 +301,9 @@ class _TransactionRow extends StatelessWidget {
     final fmt = NumberFormat.decimalPattern();
     final isExpense = tx.type == TransactionType.expense;
     final amountColor = isExpense ? colors.danger : colors.success;
-    final dateFmt = DateFormat.yMMMd(Localizations.localeOf(context).toString());
+    final dateFmt = DateFormat.yMMMd(
+      Localizations.localeOf(context).toString(),
+    );
     final date = tx.date;
 
     return Padding(
@@ -324,10 +328,7 @@ class _TransactionRow extends StatelessWidget {
                 if (date != null)
                   Text(
                     dateFmt.format(date),
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: colors.inkMuted,
-                    ),
+                    style: TextStyle(fontSize: 12, color: colors.inkMuted),
                   ),
               ],
             ),

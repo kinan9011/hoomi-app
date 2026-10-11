@@ -9,7 +9,8 @@ class MissingBaseUrlException implements Exception {
   final QRDisplayMode mode;
 
   @override
-  String toString() => 'MissingBaseUrlException: QR mode "$mode" requires a baseUrl';
+  String toString() =>
+      'MissingBaseUrlException: QR mode "$mode" requires a baseUrl';
 }
 
 /// Resolves the [QRDisplayMode] + [spoolId] + [baseUrl] triple to a list

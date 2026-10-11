@@ -90,7 +90,6 @@ class _RecordingRepo implements repo.PrintingRepository {
         .toList(growable: false);
   }
 
-  @override
   Dio get dio => _dio;
 
   @override

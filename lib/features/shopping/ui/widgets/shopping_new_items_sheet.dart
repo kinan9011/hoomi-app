@@ -94,16 +94,16 @@ class _ShoppingNewItemsSheetState extends ConsumerState<ShoppingNewItemsSheet> {
                         onPressed: _submitting
                             ? null
                             : () {
-                          setState(() {
-                            if (_selected.length == items.length) {
-                              _selected.clear();
-                            } else {
-                              _selected
-                                ..clear()
-                                ..addAll(items.map((item) => item.id));
-                            }
-                          });
-                        },
+                                setState(() {
+                                  if (_selected.length == items.length) {
+                                    _selected.clear();
+                                  } else {
+                                    _selected
+                                      ..clear()
+                                      ..addAll(items.map((item) => item.id));
+                                  }
+                                });
+                              },
                         child: Text(
                           _selected.length == items.length
                               ? l10n.shoppingClearSelection
@@ -127,14 +127,14 @@ class _ShoppingNewItemsSheetState extends ConsumerState<ShoppingNewItemsSheet> {
                           onChanged: _submitting
                               ? null
                               : (selected) {
-                            setState(() {
-                              if (selected ?? false) {
-                                _selected.add(item.id);
-                              } else {
-                                _selected.remove(item.id);
-                              }
-                            });
-                          },
+                                  setState(() {
+                                    if (selected ?? false) {
+                                      _selected.add(item.id);
+                                    } else {
+                                      _selected.remove(item.id);
+                                    }
+                                  });
+                                },
                         );
                       },
                     ),
@@ -158,9 +158,9 @@ class _ShoppingNewItemsSheetState extends ConsumerState<ShoppingNewItemsSheet> {
                           : _sync,
                       icon: _submitting
                           ? const SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
                           : const Icon(Icons.sync),
                       label: Text(l10n.shoppingNewItemsSync),
                     ),
@@ -185,9 +185,7 @@ class _ShoppingNewItemsSheetState extends ConsumerState<ShoppingNewItemsSheet> {
       if (!mounted) return;
       Navigator.of(context).pop();
       messenger.showSnackBar(
-        SnackBar(
-          content: Text(l10n.shoppingNewItemsSynced(_selected.length)),
-        ),
+        SnackBar(content: Text(l10n.shoppingNewItemsSynced(_selected.length))),
       );
     } catch (_) {
       if (!mounted) return;

@@ -37,119 +37,121 @@ class ShoppingListCard extends ConsumerWidget {
       ShoppingListStatus.archived => l10n.shoppingListTabArchived,
     };
 
-    return Semantics(
-      button: onTap != null,
-      label: l10n.shoppingListCardSemantics(
-        list.name,
-        statusLabel,
-        list.checkedCount,
-        list.itemCount,
-      ),
-      child: Card(
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        clipBehavior: Clip.antiAlias,
-        color: theme.colorScheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
-          side: BorderSide(color: colors.hairlineSoft),
+    return MergeSemantics(
+      child: Semantics(
+        button: onTap != null,
+        label: l10n.shoppingListCardSemantics(
+          list.name,
+          statusLabel,
+          list.checkedCount,
+          list.itemCount,
         ),
-        child: InkWell(
-          onTap: onTap,
-          hoverColor: theme.colorScheme.surfaceContainerHighest.withValues(
-            alpha: 0.45,
+        child: Card(
+          elevation: 0,
+          margin: EdgeInsets.zero,
+          clipBehavior: Clip.antiAlias,
+          color: theme.colorScheme.surfaceContainerLow,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+            side: BorderSide(color: colors.hairlineSoft),
           ),
-          focusColor: theme.colorScheme.surfaceContainerHighest.withValues(
-            alpha: 0.55,
-          ),
-          child: Padding(
-            padding: EdgeInsets.all(density.cardPad),
-            child: ExcludeSemantics(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          list.name,
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w700,
+          child: InkWell(
+            onTap: onTap,
+            hoverColor: theme.colorScheme.surfaceContainerHighest.withValues(
+              alpha: 0.45,
+            ),
+            focusColor: theme.colorScheme.surfaceContainerHighest.withValues(
+              alpha: 0.55,
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(density.cardPad),
+              child: ExcludeSemantics(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            list.name,
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                      const SizedBox(width: HoomiSpacing.sm),
-                      HoomiStatusPill(label: statusLabel, color: statusColor),
-                    ],
-                  ),
-                  if (list.description.isNotEmpty) ...[
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Text(
-                      list.description,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colors.inkMuted,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                  const Spacer(),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(
-                      HoomiSpacing.radiusFull,
-                    ),
-                    child: LinearProgressIndicator(
-                      value: progress,
-                      minHeight: 6,
-                      backgroundColor:
-                          theme.colorScheme.surfaceContainerHighest,
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        theme.colorScheme.primary,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          l10n.shoppingHeaderCheckedCount(
-                            list.checkedCount,
-                            list.itemCount,
-                          ),
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            color: colors.inkMuted,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (list.budget > 0) ...[
                         const SizedBox(width: HoomiSpacing.sm),
+                        HoomiStatusPill(label: statusLabel, color: statusColor),
+                      ],
+                    ),
+                    if (list.description.isNotEmpty) ...[
+                      const SizedBox(height: HoomiSpacing.xs),
+                      Text(
+                        list.description,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: colors.inkMuted,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                    const Spacer(),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusFull,
+                      ),
+                      child: LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 6,
+                        backgroundColor:
+                            theme.colorScheme.surfaceContainerHighest,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          theme.colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    Row(
+                      children: [
                         Flexible(
                           child: Text(
-                            l10n.shoppingBudgetPrefix(
-                              formatShoppingMinorAmount(context, list.budget),
+                            l10n.shoppingHeaderCheckedCount(
+                              list.checkedCount,
+                              list.itemCount,
                             ),
-                            style: theme.textTheme.labelMedium?.copyWith(
+                            style: theme.textTheme.labelLarge?.copyWith(
                               color: colors.inkMuted,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
+                        if (list.budget > 0) ...[
+                          const SizedBox(width: HoomiSpacing.sm),
+                          Flexible(
+                            child: Text(
+                              l10n.shoppingBudgetPrefix(
+                                formatShoppingMinorAmount(context, list.budget),
+                              ),
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: colors.inkMuted,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                        const Spacer(),
+                        Icon(
+                          shoppingForwardIcon(context),
+                          color: colors.inkMuted,
+                        ),
                       ],
-                      const Spacer(),
-                      Icon(
-                        shoppingForwardIcon(context),
-                        color: colors.inkMuted,
-                      ),
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

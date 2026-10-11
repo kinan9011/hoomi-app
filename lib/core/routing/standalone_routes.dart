@@ -27,6 +27,7 @@ import '../../features/onboarding/ui/onboarding_screen.dart';
 import '../../features/onboarding/ui/splash_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
 import '../../features/shared/ui/shared_item_viewer_screen.dart';
+import '../../features/wardrobe/ui/sharing/wardrobe_public_share_screen.dart';
 import 'generated/manifest.dart';
 import 'screen_factories.dart';
 
@@ -96,28 +97,6 @@ final List<RouteBase> standaloneTopLevelRoutes = [
     ],
   ),
   GoRoute(
-    path: Routes.maintenance_,
-    builder: (c, s) => screenFactories['maintenance']!(c, s),
-  ),
-  GoRoute(
-    path: Routes.templatesRoot_,
-    builder: (c, s) => screenFactories['templatesRoot']!(c, s),
-    routes: [
-      GoRoute(
-        path: ':id',
-        builder: (c, s) => screenFactories['templateDetail']!(c, s),
-      ),
-    ],
-  ),
-  GoRoute(
-    path: Routes.calendar_,
-    builder: (c, s) => screenFactories['calendar']!(c, s),
-  ),
-  GoRoute(
-    path: Routes.reports_,
-    builder: (c, s) => screenFactories['reports']!(c, s),
-  ),
-  GoRoute(
     path: Routes.apiKeys_,
     builder: (c, s) => screenFactories['apiKeys']!(c, s),
   ),
@@ -132,6 +111,10 @@ final List<RouteBase> standaloneTopLevelRoutes = [
     ],
   ),
   GoRoute(path: '/utilities/meters', redirect: (_, _) => Routes.utilitiesRoot_),
+  // Top-level legacy aliases declared in the manifest (e.g. /subscriptions).
+  for (final r in routeManifest)
+    if (r.redirectTo != null && r.parent == null)
+      GoRoute(path: r.path, redirect: (_, _) => r.redirectTo),
 ];
 
 final GoRoute scanRoute = GoRoute(
@@ -232,6 +215,15 @@ final ShellRoute adminShellRoute = ShellRoute(
       builder: (context, state) => const AdminMcpConfigScreen(),
     ),
   ],
+);
+
+// Public wardrobe share viewer — outside auth shell, no login required.
+// Nested under /shared so `auth_redirect.dart`'s existing `/shared` bypass
+// covers it with no redirect-logic changes.
+final GoRoute wardrobePublicShareRoute = GoRoute(
+  path: '${Routes.sharedView_}/wardrobe/:token',
+  builder: (context, state) =>
+      WardrobePublicShareScreen(token: state.pathParameters['token']!),
 );
 
 // Public shared-item viewer — outside auth shell, no login required

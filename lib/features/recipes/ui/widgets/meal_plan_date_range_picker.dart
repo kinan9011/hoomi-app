@@ -31,11 +31,12 @@ class _MealPlanDateRangePickerState
   @override
   void initState() {
     super.initState();
-    final plannedDates = widget.entries
-        .map((entry) => _tryParseDate(entry.plannedDate))
-        .whereType<DateTime>()
-        .toList(growable: false)
-      ..sort();
+    final plannedDates =
+        widget.entries
+            .map((entry) => _tryParseDate(entry.plannedDate))
+            .whereType<DateTime>()
+            .toList(growable: false)
+          ..sort();
     final today = DateUtils.dateOnly(DateTime.now());
     _from = plannedDates.isEmpty ? today : plannedDates.first;
     _to = plannedDates.isEmpty ? today : plannedDates.last;
@@ -169,7 +170,7 @@ class _MealPlanDateRangePickerState
         .where((list) => !list.isTemplate)
         .toList(growable: false);
     final selectedListStillExists = activeLists.any(
-          (list) => list.id == _selectedListId,
+      (list) => list.id == _selectedListId,
     );
     final effectiveListId = selectedListStillExists
         ? _selectedListId
@@ -187,7 +188,11 @@ class _MealPlanDateRangePickerState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.add_shopping_cart_outlined, color: colors.accent, size: 28),
+          Icon(
+            Icons.add_shopping_cart_outlined,
+            color: colors.accent,
+            size: 28,
+          ),
           const SizedBox(height: HoomiSpacing.sm),
           Text(
             l10n.mealPlanBulkTitle,
@@ -206,7 +211,9 @@ class _MealPlanDateRangePickerState
               final stackFields = constraints.maxWidth < 420;
               final fromField = _DateField(
                 label: l10n.mealPlanRangeFrom,
-                value: MaterialLocalizations.of(context).formatMediumDate(_from),
+                value: MaterialLocalizations.of(
+                  context,
+                ).formatMediumDate(_from),
                 tooltip: l10n.mealPlanPickStartDate,
                 onTap: _busy ? null : _pickFrom,
               );
@@ -261,10 +268,10 @@ class _MealPlanDateRangePickerState
               items: activeLists
                   .map(
                     (list) => DropdownMenuItem(
-                  value: list.id,
-                  child: Text(list.name, overflow: TextOverflow.ellipsis),
-                ),
-              )
+                      value: list.id,
+                      child: Text(list.name, overflow: TextOverflow.ellipsis),
+                    ),
+                  )
                   .toList(growable: false),
               onChanged: _busy
                   ? null
@@ -275,35 +282,35 @@ class _MealPlanDateRangePickerState
             duration: const Duration(milliseconds: 200),
             child: _busy
                 ? Column(
-              key: const ValueKey('bulk-progress'),
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Semantics(
-                  value: l10n.mealPlanBulkProgress(_progress, _total),
-                  child: LinearProgressIndicator(
-                    value: _total == 0 ? null : _progress / _total,
-                    minHeight: 4,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  l10n.mealPlanBulkProgress(_progress, _total),
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: colors.inkSoft,
-                  ),
-                ),
-              ],
-            )
+                    key: const ValueKey('bulk-progress'),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Semantics(
+                        value: l10n.mealPlanBulkProgress(_progress, _total),
+                        child: LinearProgressIndicator(
+                          value: _total == 0 ? null : _progress / _total,
+                          minHeight: 4,
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.xs),
+                      Text(
+                        l10n.mealPlanBulkProgress(_progress, _total),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: colors.inkSoft,
+                        ),
+                      ),
+                    ],
+                  )
                 : _MessageRow(
-              key: const ValueKey('bulk-summary'),
-              icon: recipeIds.isEmpty
-                  ? Icons.event_busy_outlined
-                  : Icons.check_circle_outline_rounded,
-              color: recipeIds.isEmpty ? colors.inkMuted : colors.success,
-              message: recipeIds.isEmpty
-                  ? l10n.mealPlanEmptyInRange
-                  : l10n.mealPlanRecipesInRange(recipeIds.length),
-            ),
+                    key: const ValueKey('bulk-summary'),
+                    icon: recipeIds.isEmpty
+                        ? Icons.event_busy_outlined
+                        : Icons.check_circle_outline_rounded,
+                    color: recipeIds.isEmpty ? colors.inkMuted : colors.success,
+                    message: recipeIds.isEmpty
+                        ? l10n.mealPlanEmptyInRange
+                        : l10n.mealPlanRecipesInRange(recipeIds.length),
+                  ),
           ),
           const SizedBox(height: HoomiSpacing.lg),
           SizedBox(
@@ -311,14 +318,12 @@ class _MealPlanDateRangePickerState
             child: FilledButton.icon(
               icon: _busy
                   ? const SizedBox(
-                width: 18,
-                height: 18,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : const Icon(Icons.add_shopping_cart_outlined),
-              onPressed: _busy ||
-                  effectiveListId == null ||
-                  recipeIds.isEmpty
+              onPressed: _busy || effectiveListId == null || recipeIds.isEmpty
                   ? null
                   : () => _submit(effectiveListId),
               label: Text(l10n.mealPlanAddToShoppingButton(recipeIds.length)),

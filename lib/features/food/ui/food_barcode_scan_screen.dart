@@ -17,8 +17,7 @@ import '../../../l10n/app_localizations.dart';
 /// with the scanned or manually entered [String], preserving a small and
 /// reusable route contract.
 class FoodBarcodeScanScreen extends ConsumerStatefulWidget {
-  const FoodBarcodeScanScreen({super.key,
-    this.showAppBar = true,});
+  const FoodBarcodeScanScreen({super.key, this.showAppBar = true});
 
   final bool showAppBar;
   @override
@@ -214,14 +213,15 @@ class _FoodBarcodeScanScreenState extends ConsumerState<FoodBarcodeScanScreen>
           ? theme.colorScheme.surface
           : const Color(0xFF050505),
       body: SafeArea(
-        child: isWide ? _buildWideLayout(context) : _buildCompactLayout(context),
+        child: isWide
+            ? _buildWideLayout(context)
+            : _buildCompactLayout(context),
       ),
     );
   }
 
   PreferredSizeWidget _buildAppBar(BuildContext context) {
-    return AppBar(leading: const BackButton(),
-    );
+    return AppBar(leading: const BackButton());
   }
 
   Widget _buildCompactLayout(BuildContext context) {
@@ -239,10 +239,7 @@ class _FoodBarcodeScanScreenState extends ConsumerState<FoodBarcodeScanScreen>
         else
           _UnsupportedCameraPanel(onManualEntry: _openManualEntry),
         if (!_cameraScanningSupported)
-          _UnsupportedTopBar(
-            processing: _processing,
-            onClose: _close,
-          ),
+          _UnsupportedTopBar(processing: _processing, onClose: _close),
         if (_cameraScanningSupported) ...[
           _TopBar(
             controller: _scannerController,
@@ -279,28 +276,28 @@ class _FoodBarcodeScanScreenState extends ConsumerState<FoodBarcodeScanScreen>
                     flex: 7,
                     child: _cameraScanningSupported
                         ? Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        _CameraViewport(
-                          controller: _scannerController,
-                          starting: _startingCamera,
-                          processing: _processing,
-                          error: _cameraError,
-                          onRetry: _startCamera,
-                        ),
-                        _TopBar(
-                          controller: _scannerController,
-                          processing: _processing,
-                          onClose: _close,
-                          onToggleTorch: _toggleTorch,
-                          onSwitchCamera: _switchCamera,
-                        ),
-                      ],
-                    )
+                            fit: StackFit.expand,
+                            children: [
+                              _CameraViewport(
+                                controller: _scannerController,
+                                starting: _startingCamera,
+                                processing: _processing,
+                                error: _cameraError,
+                                onRetry: _startCamera,
+                              ),
+                              _TopBar(
+                                controller: _scannerController,
+                                processing: _processing,
+                                onClose: _close,
+                                onToggleTorch: _toggleTorch,
+                                onSwitchCamera: _switchCamera,
+                              ),
+                            ],
+                          )
                         : _UnsupportedCameraPanel(
-                      onManualEntry: _openManualEntry,
-                      showAction: false,
-                    ),
+                            onManualEntry: _openManualEntry,
+                            showAction: false,
+                          ),
                   ),
                   SizedBox(
                     width: 360,
@@ -346,7 +343,10 @@ class _CameraViewport extends StatelessWidget {
             .min(scanWidth * 0.58, constraints.maxHeight * 0.38)
             .clamp(130.0, 280.0);
         final scanWindow = Rect.fromCenter(
-          center: Offset(constraints.maxWidth / 2, constraints.maxHeight * 0.46),
+          center: Offset(
+            constraints.maxWidth / 2,
+            constraints.maxHeight * 0.46,
+          ),
           width: scanWidth,
           height: scanHeight,
         );
@@ -530,10 +530,11 @@ class _BottomScannerPanel extends StatelessWidget {
                                 ? l10n.foodBarcodeScannerProcessing
                                 : l10n.scanInstruction,
                             textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style: Theme.of(context).textTheme.bodyLarge
+                                ?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
                           ),
                         ),
                       ],
@@ -589,10 +590,7 @@ class _WideScannerSidePanel extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(
-                Icons.qr_code_scanner_rounded,
-                color: colorScheme.primary,
-              ),
+              Icon(Icons.qr_code_scanner_rounded, color: colorScheme.primary),
               const SizedBox(width: HoomiSpacing.sm),
               Expanded(
                 child: Text(
@@ -611,12 +609,10 @@ class _WideScannerSidePanel extends StatelessWidget {
           ),
           const SizedBox(height: HoomiSpacing.lg),
           Text(
-            cameraSupported
-                ? l10n.scanInstruction
-                : l10n.desktopScannerTitle,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            cameraSupported ? l10n.scanInstruction : l10n.desktopScannerTitle,
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Text(
@@ -723,10 +719,7 @@ class _UnsupportedCameraPanel extends StatelessWidget {
 }
 
 class _UnsupportedTopBar extends StatelessWidget {
-  const _UnsupportedTopBar({
-    required this.processing,
-    required this.onClose,
-  });
+  const _UnsupportedTopBar({required this.processing, required this.onClose});
 
   final bool processing;
   final VoidCallback onClose;
@@ -792,9 +785,9 @@ class _CameraErrorPanel extends StatelessWidget {
                       ? l10n.foodBarcodeScannerPermissionBody
                       : l10n.foodBarcodeScannerCameraErrorBody,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Colors.white70,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: Colors.white70),
                 ),
                 const SizedBox(height: HoomiSpacing.lg),
                 FilledButton.icon(
@@ -1038,10 +1031,7 @@ class _ScannerOverlayPainter extends CustomPainter {
       ..fillType = PathFillType.evenOdd
       ..addRect(Offset.zero & size)
       ..addRRect(
-        RRect.fromRectAndRadius(
-          scanWindow,
-          const Radius.circular(22),
-        ),
+        RRect.fromRectAndRadius(scanWindow, const Radius.circular(22)),
       );
 
     canvas.drawPath(
@@ -1091,24 +1081,24 @@ class _ScannerOverlayPainter extends CustomPainter {
     }
 
     if (!processing) {
-      final scanY = scanWindow.top +
-          22 +
-          ((scanWindow.height - 44) * scanProgress);
+      final scanY =
+          scanWindow.top + 22 + ((scanWindow.height - 44) * scanProgress);
       final scanPaint = Paint()
-        ..shader = LinearGradient(
-          colors: [
-            accentColor.withValues(alpha: 0),
-            accentColor,
-            accentColor.withValues(alpha: 0),
-          ],
-        ).createShader(
-          Rect.fromLTWH(
-            scanWindow.left + 18,
-            scanY - 1,
-            scanWindow.width - 36,
-            2,
-          ),
-        )
+        ..shader =
+            LinearGradient(
+              colors: [
+                accentColor.withValues(alpha: 0),
+                accentColor,
+                accentColor.withValues(alpha: 0),
+              ],
+            ).createShader(
+              Rect.fromLTWH(
+                scanWindow.left + 18,
+                scanY - 1,
+                scanWindow.width - 36,
+                2,
+              ),
+            )
         ..strokeWidth = 2
         ..strokeCap = StrokeCap.round;
       canvas.drawLine(

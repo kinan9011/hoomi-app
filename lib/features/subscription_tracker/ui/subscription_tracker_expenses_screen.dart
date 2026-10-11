@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/inline_error_banner.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -374,7 +375,11 @@ class _SummaryCards extends ConsumerWidget {
         );
       },
       loading: () => const SizedBox.shrink(),
-      error: (e, st) => const SizedBox.shrink(),
+      error: (e, st) => HoomiInlineErrorBanner(
+        message: AppLocalizations.of(context)!.analyticsSectionError,
+        retryLabel: AppLocalizations.of(context)!.commonRetry,
+        onRetry: () => ref.invalidate(subscriptionTrackerStatsProvider),
+      ),
     );
   }
 }
@@ -461,15 +466,11 @@ class _SubscriptionList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (subscriptions.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.xl),
-          child: Text(
-            AppLocalizations.of(context)!.subTrackerNoSubscriptions,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
-          ),
+      return Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.xl),
+        child: EmptyStateView(
+          icon: Icons.subscriptions_outlined,
+          title: AppLocalizations.of(context)!.subTrackerNoSubscriptions,
         ),
       );
     }

@@ -37,12 +37,12 @@ class PrintingTableView extends StatelessWidget {
         showCheckboxColumn: true,
         headingRowColor: WidgetStateProperty.all(colors.surfaceAlt),
         headingTextStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: colors.ink,
-            ),
-        dataTextStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: colors.ink,
-            ),
+          fontWeight: FontWeight.bold,
+          color: colors.ink,
+        ),
+        dataTextStyle: Theme.of(
+          context,
+        ).textTheme.bodyMedium?.copyWith(color: colors.ink),
         dataRowColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return colors.accentSoft.withValues(alpha: 0.15);
@@ -76,7 +76,12 @@ class PrintingTableView extends StatelessWidget {
                         width: 16,
                         height: 16,
                         decoration: BoxDecoration(
-                          color: _parseHex(spool.filament?.colors.isNotEmpty == true ? spool.filament!.colors.first : null) ??
+                          color:
+                              _parseHex(
+                                spool.filament?.colors.isNotEmpty == true
+                                    ? spool.filament!.colors.first
+                                    : null,
+                              ) ??
                               colors.surfaceAlt,
                           shape: BoxShape.circle,
                           border: Border.all(color: colors.hairline),
@@ -84,18 +89,21 @@ class PrintingTableView extends StatelessWidget {
                       ),
                       const SizedBox(width: HoomiSpacing.sm),
                       Text(
-                        spool.filament?.name ?? l10n.printingSpoolUnknownFilament,
+                        spool.filament?.name ??
+                            l10n.printingSpoolUnknownFilament,
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
-                  onTap: () => selecting ? onToggleSelected(spool.id) : onTap(spool.id),
+                  onTap: () =>
+                      selecting ? onToggleSelected(spool.id) : onTap(spool.id),
                   onLongPress: () => onLongPress(spool.id),
                 ),
               if (visibleColumns.contains(PrintingTableColumn.material))
                 DataCell(
                   Text(spool.filament?.material ?? '-'),
-                  onTap: () => selecting ? onToggleSelected(spool.id) : onTap(spool.id),
+                  onTap: () =>
+                      selecting ? onToggleSelected(spool.id) : onTap(spool.id),
                   onLongPress: () => onLongPress(spool.id),
                 ),
               if (visibleColumns.contains(PrintingTableColumn.weight))
@@ -103,13 +111,15 @@ class PrintingTableView extends StatelessWidget {
                   Text(
                     '${spool.weightRemaining.toStringAsFixed(0)}g / ${spool.weightTotal.toStringAsFixed(0)}g',
                   ),
-                  onTap: () => selecting ? onToggleSelected(spool.id) : onTap(spool.id),
+                  onTap: () =>
+                      selecting ? onToggleSelected(spool.id) : onTap(spool.id),
                   onLongPress: () => onLongPress(spool.id),
                 ),
               if (visibleColumns.contains(PrintingTableColumn.notes))
                 DataCell(
                   Text(spool.notes.isNotEmpty ? spool.notes : '-'),
-                  onTap: () => selecting ? onToggleSelected(spool.id) : onTap(spool.id),
+                  onTap: () =>
+                      selecting ? onToggleSelected(spool.id) : onTap(spool.id),
                   onLongPress: () => onLongPress(spool.id),
                 ),
             ],

@@ -37,6 +37,7 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
     if (state.status == PrintingPrinterDetailStatus.loading &&
         state.printer == null) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: LoadingView(message: l10n.printingPrinterLoading),
         ),
@@ -45,6 +46,7 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
 
     if (state.status == PrintingPrinterDetailStatus.notFound) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: Center(
             child: ErrorView(
@@ -60,6 +62,7 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
     if (state.status == PrintingPrinterDetailStatus.failure &&
         state.printer == null) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: Center(
             child: ErrorView(
@@ -133,153 +136,158 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
                 ),
               ),
 
-            // Connection section
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SectionHeader(label: l10n.printingPrinterSectionConnection),
-                    _DetailRow(
-                      label: l10n.printingPrinterFieldUrl,
-                      value: printer.moonrakerUrl,
-                    ),
-                    _DetailRow(
-                      label: l10n.printingPrinterFieldApiKey,
-                      value: printer.hasApiKey
-                          ? l10n.printingPrinterApiKeyStored
-                          : l10n.printingPrinterApiKeyNotSet,
-                    ),
-                  ],
+              // Connection section
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SectionHeader(
+                        label: l10n.printingPrinterSectionConnection,
+                      ),
+                      _DetailRow(
+                        label: l10n.printingPrinterFieldUrl,
+                        value: printer.moonrakerUrl,
+                      ),
+                      _DetailRow(
+                        label: l10n.printingPrinterFieldApiKey,
+                        value: printer.hasApiKey
+                            ? l10n.printingPrinterApiKeyStored
+                            : l10n.printingPrinterApiKeyNotSet,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
 
-            // Active spool section
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SectionHeader(
-                      label: l10n.printingPrinterSectionActiveSpool,
-                    ),
-                    if (printer.activeSpoolId != null &&
-                        printer.activeSpoolId!.isNotEmpty)
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: const Icon(Icons.inbox_outlined),
-                        title: Text(
-                          printer.activeSpoolName.isEmpty
-                              ? printer.activeSpoolId!
-                              : printer.activeSpoolName,
-                        ),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => context.push(
-                          Routes.printingSpoolDetail_(
-                            id: printer.activeSpoolId!,
+              // Active spool section
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SectionHeader(
+                        label: l10n.printingPrinterSectionActiveSpool,
+                      ),
+                      if (printer.activeSpoolId != null &&
+                          printer.activeSpoolId!.isNotEmpty)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.inbox_outlined),
+                          title: Text(
+                            printer.activeSpoolName.isEmpty
+                                ? printer.activeSpoolId!
+                                : printer.activeSpoolName,
                           ),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => context.push(
+                            Routes.printingSpoolDetail_(
+                              id: printer.activeSpoolId!,
+                            ),
+                          ),
+                        )
+                      else
+                        Text(
+                          l10n.printingPrinterNoActiveSpool,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: colors.inkMuted),
                         ),
-                      )
-                    else
-                      Text(
-                        l10n.printingPrinterNoActiveSpool,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                    ],
+                  ),
+                ),
+              ),
+
+              // Monitoring section (toggle uses /toggle, divergence #7+#19)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SectionHeader(
+                        label: l10n.printingPrinterSectionMonitoring,
                       ),
-                  ],
-                ),
-              ),
-            ),
-
-            // Monitoring section (toggle uses /toggle, divergence #7+#19)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SectionHeader(label: l10n.printingPrinterSectionMonitoring),
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(l10n.printingPrinterToggleMonitoring),
-                      value: printer.enabled,
-                      onChanged: (v) =>
-                          _onToggle(context, ref, l10n, notifier, v),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            // Auto-tracked jobs section (Phase 98) — fetches jobs for
-            // printer.activeSpoolId and filters by printerId/printerName.
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SectionHeader(label: 'Auto-tracked jobs'),
-                    PrintingPrinterAutoJobsSection(printer: printer),
-                  ],
-                ),
-              ),
-            ),
-
-            // Actions section
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                  vertical: HoomiSpacing.sm,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SectionHeader(label: l10n.printingPrinterSectionActions),
-                    OutlinedButton.icon(
-                      icon: const Icon(Icons.wifi_tethering),
-                      label: Text(l10n.printingPrinterTestConnectionButton),
-                      onPressed: () =>
-                          _runConnectionTest(context, ref, l10n, notifier),
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    OutlinedButton.icon(
-                      icon: const Icon(Icons.edit_outlined),
-                      label: Text(l10n.printingPrinterEditTooltip),
-                      onPressed: () => _openEditSheet(context, printer),
-                    ),
-                    const SizedBox(height: HoomiSpacing.sm),
-                    OutlinedButton.icon(
-                      icon: Icon(Icons.delete_outline, color: colors.danger),
-                      label: Text(
-                        l10n.printingPrinterDeleteTooltip,
-                        style: TextStyle(color: colors.danger),
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(l10n.printingPrinterToggleMonitoring),
+                        value: printer.enabled,
+                        onChanged: (v) =>
+                            _onToggle(context, ref, l10n, notifier, v),
                       ),
-                      onPressed: () =>
-                          _confirmDelete(context, ref, l10n, notifier),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
 
-            const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
-          ],
+              // Auto-tracked jobs section (Phase 98) — fetches jobs for
+              // printer.activeSpoolId and filters by printerId/printerName.
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SectionHeader(label: 'Auto-tracked jobs'),
+                      PrintingPrinterAutoJobsSection(printer: printer),
+                    ],
+                  ),
+                ),
+              ),
+
+              // Actions section
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                    vertical: HoomiSpacing.sm,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SectionHeader(label: l10n.printingPrinterSectionActions),
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.wifi_tethering),
+                        label: Text(l10n.printingPrinterTestConnectionButton),
+                        onPressed: () =>
+                            _runConnectionTest(context, ref, l10n, notifier),
+                      ),
+                      const SizedBox(height: HoomiSpacing.sm),
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.edit_outlined),
+                        label: Text(l10n.printingPrinterEditTooltip),
+                        onPressed: () => _openEditSheet(context, printer),
+                      ),
+                      const SizedBox(height: HoomiSpacing.sm),
+                      OutlinedButton.icon(
+                        icon: Icon(Icons.delete_outline, color: colors.danger),
+                        label: Text(
+                          l10n.printingPrinterDeleteTooltip,
+                          style: TextStyle(color: colors.danger),
+                        ),
+                        onPressed: () =>
+                            _confirmDelete(context, ref, l10n, notifier),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              const SliverToBoxAdapter(
+                child: SizedBox(height: HoomiSpacing.xl2),
+              ),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }

@@ -27,9 +27,8 @@ void main() {
       expect(entries.any((r) => r.id == 'shoppingRoot'), isFalse);
       expect(entries.any((r) => r.id == 'recipesRoot'), isFalse);
 
-      // Core-only has no showInDrawer module roots to render — the drawer
-      // surfaces just the bottom-nav shell destinations.
-      expect(entries, isEmpty);
+      // Core-only renders just the always-on entries.
+      expect(entries.map((r) => r.id).toSet(), {'dashboard', 'tags'});
     });
 
     test(
@@ -82,6 +81,42 @@ void main() {
         drawerEntries(
           enabled: enabledWithout,
         ).any((r) => r.id == 'printingRoot'),
+        isFalse,
+      );
+    });
+
+    test('wardrobe drawer entry requires the wardrobe module id', () {
+      final enabledWithWardrobe = <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+        'wardrobe',
+      };
+      final enabledWithout = <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+      };
+      expect(
+        drawerEntries(
+          enabled: enabledWithWardrobe,
+        ).any((r) => r.id == 'wardrobeRoot'),
+        isTrue,
+      );
+      expect(
+        drawerEntries(
+          enabled: enabledWithout,
+        ).any((r) => r.id == 'wardrobeRoot'),
+        isFalse,
+        reason: 'wardrobe must never be always-allowed like a core module',
+      );
+      // Enabling an unrelated module must not leak wardrobe visibility.
+      expect(
+        drawerEntries(
+          enabled: <String>{...enabledWithout, 'food', 'recipes'},
+        ).any((r) => r.id == 'wardrobeRoot'),
         isFalse,
       );
     });

@@ -9,11 +9,24 @@ class LoggingInterceptor extends Interceptor {
     if (kDebugMode) {
       options.extra['_requestStart'] = DateTime.now();
       final body = options.data != null
-          ? ' | body: ${_truncate(options.data.toString(), 200)}'
+          ? ' | body: ${_truncate(_redact(options.data).toString(), 200)}'
           : '';
       printLog('[Dio] --> ${options.method} ${options.uri}$body');
     }
     handler.next(options);
+  }
+
+  /// Masks known-sensitive fields (currently: Wardrobe AI settings'
+  /// `api_key`) before a request body reaches the debug log. Even a
+  /// debug-only log must never carry a live provider credential.
+  static dynamic _redact(dynamic data) {
+    if (data is Map) {
+      return data.map(
+        (key, value) =>
+            MapEntry(key, key == 'api_key' ? '***redacted***' : value),
+      );
+    }
+    return data;
   }
 
   @override

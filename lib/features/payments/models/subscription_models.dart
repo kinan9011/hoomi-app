@@ -11,7 +11,7 @@ enum SubscriptionTier { free, premium, selfHost }
 
 extension SubscriptionTierAccess on SubscriptionTier {
   bool hasAccess(SubscriptionTier required) {
-    if (Env.devUnlockAll) return true;
+    if (!Env.paymentsEnabled || Env.devUnlockAll) return true;
     switch (this) {
       case SubscriptionTier.free:
         return required == SubscriptionTier.free;

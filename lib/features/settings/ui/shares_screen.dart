@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/shares_controller.dart';
@@ -46,7 +47,7 @@ class SharesScreen extends ConsumerWidget {
             child: RefreshIndicator(
               onRefresh: () async => notifier.load(),
               child: state.shares.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const LoadingView(),
                 error: (e, _) => Center(
                   child: AuthErrorBanner(message: l10n.sharesLoadError),
                 ),

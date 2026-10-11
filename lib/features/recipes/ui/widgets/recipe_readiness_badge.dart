@@ -18,28 +18,28 @@ class RecipeReadinessBadge extends StatelessWidget {
 
     final presentation = switch (readiness.status) {
       RecipeReadinessStatus.ready => (
-      background: colors.success.withValues(alpha: 0.12),
-      foreground: colors.success,
-      icon: Icons.check_circle_outline_rounded,
-      label: l10n.recipeReadinessReady,
+        background: colors.success.withValues(alpha: 0.12),
+        foreground: colors.success,
+        icon: Icons.check_circle_outline_rounded,
+        label: l10n.recipeReadinessReady,
       ),
       RecipeReadinessStatus.partial => (
-      background: colors.warning.withValues(alpha: 0.12),
-      foreground: colors.warning,
-      icon: Icons.timelapse_rounded,
-      label: l10n.recipeReadinessPartial,
+        background: colors.warning.withValues(alpha: 0.12),
+        foreground: colors.warning,
+        icon: Icons.timelapse_rounded,
+        label: l10n.recipeReadinessPartial,
       ),
       RecipeReadinessStatus.missing => (
-      background: colors.danger.withValues(alpha: 0.12),
-      foreground: colors.danger,
-      icon: Icons.error_outline_rounded,
-      label: l10n.recipeReadinessMissing,
+        background: colors.danger.withValues(alpha: 0.12),
+        foreground: colors.danger,
+        icon: Icons.error_outline_rounded,
+        label: l10n.recipeReadinessMissing,
       ),
       RecipeReadinessStatus.needsLinking => (
-      background: colors.info.withValues(alpha: 0.12),
-      foreground: colors.info,
-      icon: Icons.link_off_rounded,
-      label: l10n.recipeReadinessNeedsLinking,
+        background: colors.info.withValues(alpha: 0.12),
+        foreground: colors.info,
+        icon: Icons.link_off_rounded,
+        label: l10n.recipeReadinessNeedsLinking,
       ),
     };
 

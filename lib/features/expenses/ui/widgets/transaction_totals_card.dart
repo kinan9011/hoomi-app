@@ -44,10 +44,9 @@ class TransactionTotalsCard extends StatelessWidget {
                 children: [
                   Text(
                     l10n.expensesDashboardTitle,
-                    style: HoomiOneUi.title(context)?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: colors.ink,
-                    ),
+                    style: HoomiOneUi.title(
+                      context,
+                    )?.copyWith(fontWeight: FontWeight.w700, color: colors.ink),
                   ),
                   if (selectedCount > 0)
                     Padding(

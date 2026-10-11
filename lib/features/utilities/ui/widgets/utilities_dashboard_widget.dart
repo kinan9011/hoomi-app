@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/utilities_dashboard_provider.dart';
 
@@ -20,19 +22,17 @@ class UtilitiesDashboardWidget extends ConsumerWidget {
     final async = ref.watch(utilitiesPrimaryMeterProvider);
 
     if (async.isLoading) {
-      return HoomiCard(
-        child: const SizedBox(
-          height: 120,
-          child: Center(child: CircularProgressIndicator()),
-        ),
+      return const HoomiCard(
+        child: SizedBox(height: 120, child: LoadingView()),
       );
     }
 
     if (async.hasError) {
       return HoomiCard(
-        child: Text(
-          l10n.error,
-          style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+        child: ErrorView(
+          message: l10n.error,
+          onRetry: () => ref.invalidate(utilitiesPrimaryMeterProvider),
+          retryLabel: l10n.retry,
         ),
       );
     }

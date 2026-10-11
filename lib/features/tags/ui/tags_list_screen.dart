@@ -3,21 +3,42 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/tags_repository.dart';
 import '../models/tag_models.dart';
 import 'widgets/tag_delete_dialog.dart';
 import 'widgets/tag_inline_editor.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 final _tagsProvider = FutureProvider<List<InventoryTag>>(
   (ref) => ref.read(tagsRepositoryProvider).fetchTags(),
 );
 
-class TagsListScreen extends ConsumerWidget {
-  const TagsListScreen({super.key});
+class TagsListScreen extends ConsumerStatefulWidget {
+  const TagsListScreen({super.key, this.openCreate = false});
+
+  /// Opens the new-tag editor on first frame (quick-create entry).
+  final bool openCreate;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TagsListScreen> createState() => _TagsListScreenState();
+}
+
+class _TagsListScreenState extends ConsumerState<TagsListScreen> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.openCreate) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openEditor(context, ref, tag: null);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final tagsAsync = ref.watch(_tagsProvider);
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
@@ -25,7 +46,11 @@ class TagsListScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: colors.bg,
-      appBar: AppBar(title: const Text('Tags'), backgroundColor: colors.bg),
+      appBar: AppBar(
+        leading: shellLeading(context),
+        title: Text(l10n.navTags),
+        backgroundColor: colors.bg,
+      ),
       floatingActionButton: FloatingActionButton(
         heroTag: null,
         tooltip: l10n.tagsNewTag,
@@ -36,8 +61,12 @@ class TagsListScreen extends ConsumerWidget {
       ),
       body: SafeArea(
         child: tagsAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text(l10n.couldNotLoadTags)),
+          loading: () => const LoadingView(),
+          error: (e, _) => ErrorView(
+            message: l10n.couldNotLoadTags,
+            retryLabel: l10n.retry,
+            onRetry: () => ref.invalidate(_tagsProvider),
+          ),
           data: (tags) => ListView.separated(
             itemCount: tags.length,
             separatorBuilder: (_, i) => const Divider(height: 1),
@@ -49,7 +78,7 @@ class TagsListScreen extends ConsumerWidget {
                 title: Text(tag.name, style: theme.textTheme.bodyLarge),
                 subtitle: Text('${tag.itemCount ?? 0} items'),
                 trailing: PopupMenuButton<_TagAction>(
-                  tooltip: '',
+                  tooltip: l10n.tagsMoreActions(tag.name),
                   icon: Icon(Icons.more_vert, color: colors.inkSoft),
                   onSelected: (action) =>
                       _handleAction(context, ref, action, tag),

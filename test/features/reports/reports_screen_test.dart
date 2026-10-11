@@ -5,6 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/features/dashboard/data/analytics_controller.dart';
+import 'package:hoomi_app/features/dashboard/data/analytics_repository.dart';
+import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart'
+    show DashboardSection;
+import 'package:hoomi_app/features/dashboard/models/analytics_models.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/reports/data/reports_repository.dart';
@@ -22,6 +27,39 @@ class MockReportsRepository extends Mock implements ReportsRepository {}
 class MockLocationsRepository extends Mock implements LocationsRepository {}
 
 class MockTagsRepository extends Mock implements TagsRepository {}
+
+/// Doesn't touch the network — every analytics section is forced to its
+/// empty state instead of the (indefinitely-animating) loading shimmer,
+/// which would keep `pumpAndSettle()` from ever settling.
+class _IdleAnalyticsController extends AnalyticsController {
+  _IdleAnalyticsController()
+    : super(
+        repository: AnalyticsRepository(Dio()),
+        cancelToken: CancelToken(),
+      ) {
+    state = AnalyticsState(
+      tagStats: DashboardSection.empty(data: []),
+      locationStats: DashboardSection.empty(data: []),
+      mostExpensive: DashboardSection.empty(data: []),
+      warrantyExpiring: DashboardSection.empty(data: []),
+      activeLending: DashboardSection.empty(
+        data: ActiveLendingResponse(count: 0),
+      ),
+      maintenanceCosts: DashboardSection.empty(data: []),
+      valueOverTime: DashboardSection.empty(
+        data: ValueOverTime(
+          priceAtStart: 0,
+          priceAtEnd: 0,
+          start: null,
+          end: null,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+}
 
 void main() {
   late MockReportsRepository mockReportsRepo;
@@ -64,6 +102,13 @@ void main() {
   testWidgets(
     'RPT-01: ReportsScreen renders Insurance, Label Sheet, and BOM cards',
     (tester) async {
+      // Tall viewport: the Wave 3 insights section sits above the export
+      // cards now, pushing them well below a phone-sized fold.
+      tester.view.physicalSize = const Size(390, 5000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -88,6 +133,9 @@ void main() {
             labelSheetControllerProvider.overrideWith(
               (ref) => LabelSheetController(),
             ),
+            analyticsControllerProvider.overrideWith(
+              (ref) => _IdleAnalyticsController(),
+            ),
           ],
           child: MaterialApp(
             theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
@@ -105,6 +153,8 @@ void main() {
       expect(find.text('Insurance Report'), findsOneWidget);
       expect(find.text('Label Sheet'), findsOneWidget);
       expect(find.text('Bill of Materials'), findsOneWidget);
+      // Wave 3: item-value insights now sit above the export cards.
+      expect(find.text('Total Value Over Time'), findsOneWidget);
     },
   );
 }

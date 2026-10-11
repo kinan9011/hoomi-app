@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/one_ui.dart';
 import '../../../../core/widgets/inline_error_banner.dart';
 import '../../../../core/widgets/section_header.dart';
@@ -66,7 +67,7 @@ class RecentItemsSection extends StatelessWidget {
             // Improved Loading State
             const Padding(
               padding: EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
-              child: Center(child: CircularProgressIndicator.adaptive()),
+              child: LoadingView(),
             ),
 
           // If we have cached data but the background refresh failed

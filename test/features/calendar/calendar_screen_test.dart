@@ -2,13 +2,19 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/features/calendar/models/calendar_event.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_controller.dart';
 import 'package:hoomi_app/features/calendar/data/calendar_repository.dart';
 import 'package:hoomi_app/features/calendar/ui/calendar_screen.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
+
+// Fixed so the screen never watches subscriptionStatusNotifierProvider (a
+// real network call — leaves a pending timer flutter_test flags at teardown).
+const _testUsableModules = {'maintenance', 'subscriptionTracker', 'wardrobe'};
 
 class _MockCalendarRepository extends Mock implements CalendarRepository {}
 
@@ -21,7 +27,10 @@ class _StubCalendarController extends CalendarController {
   }
 
   @override
-  Future<void> loadMonth(DateTime month) async {}
+  Future<void> loadMonth(
+    DateTime month, {
+    required Set<String> usableModules,
+  }) async {}
 }
 
 MaintenanceEntrySummary _makeEntry({
@@ -53,6 +62,7 @@ Future<void> _pumpCalendarScreen(
   when(
     () => mockRepo.fetchMonthEvents(
       any(),
+      usableModules: any(named: 'usableModules'),
       cancelToken: any(named: 'cancelToken'),
     ),
   ).thenAnswer((_) async => {});
@@ -64,8 +74,11 @@ Future<void> _pumpCalendarScreen(
 
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [calendarControllerProvider.overrideWith((ref) => controller)],
-      child: const MaterialApp(
+      overrides: [
+        calendarControllerProvider.overrideWith((ref) => controller),
+        usableModulesProvider.overrideWithValue(_testUsableModules),
+      ],
+      child: MaterialApp(
         theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -88,6 +101,7 @@ void main() {
       when(
         () => mockRepo.fetchMonthEvents(
           any(),
+          usableModules: any(named: 'usableModules'),
           cancelToken: any(named: 'cancelToken'),
         ),
       ).thenAnswer((_) async => {});
@@ -104,8 +118,10 @@ void main() {
         ProviderScope(
           overrides: [
             calendarControllerProvider.overrideWith((ref) => controller),
+            usableModulesProvider.overrideWithValue(_testUsableModules),
           ],
-          child: const MaterialApp(
+          child: MaterialApp(
+            theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: CalendarScreen(),
@@ -149,7 +165,7 @@ void main() {
 
       expect(find.text('Nothing scheduled'), findsOneWidget);
       expect(
-        find.text('No maintenance events are scheduled for this month'),
+        find.text('No events are scheduled for this month'),
         findsOneWidget,
       );
     });
@@ -160,7 +176,9 @@ void main() {
       final now = DateTime.now();
       final todayUtc = DateTime.utc(now.year, now.month, now.day);
       final monthKey = DateTime.utc(now.year, now.month);
-      final entry = _makeEntry(id: 'e1', scheduledDate: todayUtc);
+      final entry = CalendarEventMaintenance(
+        _makeEntry(id: 'e1', scheduledDate: todayUtc),
+      );
 
       await _pumpCalendarScreen(
         tester,

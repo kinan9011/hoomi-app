@@ -84,16 +84,16 @@ class AccountListState {
 // before the account was created in another client) persists across navigation
 // and the wallets page renders the empty state until a manual pull-to-refresh.
 final accountListControllerProvider =
-    StateNotifierProvider.autoDispose<AccountListController, AccountListState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return AccountListController(
-          repository: ref.read(expensesRepositoryProvider),
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider.autoDispose<AccountListController, AccountListState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return AccountListController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

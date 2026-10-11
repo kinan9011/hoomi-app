@@ -87,7 +87,11 @@ final statisticsControllerProvider =
         repository: ref.read(expensesRepositoryProvider),
         cancelToken: cancelToken,
         fiscalYearReader: () =>
-            ref.read(formatPreferencesControllerProvider).preferences?.fiscalYearStart ?? 0,
+            ref
+                .read(formatPreferencesControllerProvider)
+                .preferences
+                ?.fiscalYearStart ??
+            0,
       );
     });
 

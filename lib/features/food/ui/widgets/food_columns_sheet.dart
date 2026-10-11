@@ -88,9 +88,7 @@ class _FoodColumnsSheetState extends State<FoodColumnsSheet> {
             Flexible(
               child: ListView(
                 shrinkWrap: true,
-                padding: const EdgeInsets.symmetric(
-                  vertical: HoomiSpacing.sm,
-                ),
+                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
                 children: <Widget>[
                   for (final column in FoodTableColumn.values)
                     CheckboxListTile(
@@ -103,14 +101,14 @@ class _FoodColumnsSheetState extends State<FoodColumnsSheet> {
                       onChanged: column == FoodTableColumn.name
                           ? null
                           : (selected) {
-                        setState(() {
-                          if (selected == true) {
-                            _selectedColumns.add(column);
-                          } else {
-                            _selectedColumns.remove(column);
-                          }
-                        });
-                      },
+                              setState(() {
+                                if (selected == true) {
+                                  _selectedColumns.add(column);
+                                } else {
+                                  _selectedColumns.remove(column);
+                                }
+                              });
+                            },
                     ),
                 ],
               ),
@@ -120,9 +118,9 @@ class _FoodColumnsSheetState extends State<FoodColumnsSheet> {
               padding: const EdgeInsets.all(HoomiSpacing.md),
               child: FilledButton.icon(
                 onPressed: () {
-                  widget.onApply(Set<FoodTableColumn>.unmodifiable(
-                    _selectedColumns,
-                  ));
+                  widget.onApply(
+                    Set<FoodTableColumn>.unmodifiable(_selectedColumns),
+                  );
                   Navigator.of(context).pop();
                 },
                 icon: const Icon(Icons.check),

@@ -30,8 +30,7 @@ class _ShoppingUnlinkedItemsSheetState
   final Map<String, _Resolution> _resolutions = {};
   bool _selectingLink = false;
 
-  bool get _allResolved =>
-      _resolutions.length == widget.unlinkedItems.length;
+  bool get _allResolved => _resolutions.length == widget.unlinkedItems.length;
 
   void _save() {
     if (!_allResolved) return;
@@ -46,9 +45,7 @@ class _ShoppingUnlinkedItemsSheetState
     Navigator.of(context).pop(_buildActions(skipped));
   }
 
-  List<CompleteItemAction> _buildActions(
-      Map<String, _Resolution> resolutions,
-      ) {
+  List<CompleteItemAction> _buildActions(Map<String, _Resolution> resolutions) {
     return [
       for (final entry in resolutions.entries)
         CompleteItemAction(
@@ -59,10 +56,7 @@ class _ShoppingUnlinkedItemsSheetState
     ];
   }
 
-  Future<void> _onResolved(
-      ShoppingItemOut item,
-      CompleteAction action,
-      ) async {
+  Future<void> _onResolved(ShoppingItemOut item, CompleteAction action) async {
     String? linkToId;
     if (action == CompleteAction.linkExisting) {
       setState(() => _selectingLink = true);
@@ -81,10 +75,7 @@ class _ShoppingUnlinkedItemsSheetState
 
     if (!mounted) return;
     setState(() {
-      _resolutions[item.id] = _Resolution(
-        action: action,
-        linkToId: linkToId,
-      );
+      _resolutions[item.id] = _Resolution(action: action, linkToId: linkToId);
     });
   }
 
@@ -166,9 +157,9 @@ class _ShoppingUnlinkedItemsSheetState
                       onPressed: _allResolved && !_selectingLink ? _save : null,
                       icon: _selectingLink
                           ? const SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
                           : const Icon(Icons.check),
                       label: Text(l10n.shoppingUnlinkedItemsSave),
                     ),

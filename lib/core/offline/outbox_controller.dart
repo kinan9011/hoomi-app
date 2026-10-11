@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:dio/dio.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
 
+import '../api/app_exception.dart';
 import 'hoomi_offline_database.dart';
 import 'outbox_operation.dart';
 
@@ -245,6 +247,88 @@ class OutboxController extends ChangeNotifier {
       const OutboxEntriesCompanion(status: Value('failed')),
     );
     notifyListeners();
+  }
+
+  /// Runs the direct network [call] for a mutation already recorded as
+  /// outbox row [record]:
+  /// - success → row marked `synced`;
+  /// - the request never got a response (offline) → row stays `pending`
+  ///   for `SyncEngine` to replay, and [QueuedOfflineException] is thrown so
+  ///   the UI can say "saved, will sync" instead of "failed";
+  /// - anything else (4xx, 5xx, …) → row is discarded and the error
+  ///   rethrown: the caller already shows it, a later replay would only
+  ///   repeat it.
+  ///
+  /// The entity is marked dispatching for the duration so a concurrent
+  /// `SyncEngine.flushOutbox` never sends the same row twice.
+  Future<T> dispatch<T>(OutboxRecord record, Future<T> Function() call) async {
+    markDispatching(record.entityId);
+    try {
+      final result = await call();
+      await markSynced(record.id);
+      return result;
+    } catch (e) {
+      if (isOfflineError(
+        e,
+        create: record.operation == OutboxOperation.create,
+      )) {
+        throw const QueuedOfflineException();
+      }
+      await discard(record.id);
+      rethrow;
+    } finally {
+      markDispatchComplete(record.entityId);
+    }
+  }
+
+  /// True when [error] means the request got no response at all. For a
+  /// [create] only a connection that never opened counts: a send/receive
+  /// timeout may already have landed server-side, and replaying a
+  /// non-idempotent create would duplicate it.
+  static bool isOfflineError(Object error, {bool create = false}) {
+    final dio = switch (error) {
+      DioException() => error,
+      NetworkException(:final DioException details) => details,
+      _ => null,
+    };
+    if (dio == null || dio.response != null) return false;
+    return switch (dio.type) {
+      DioExceptionType.connectionError ||
+      DioExceptionType.connectionTimeout => true,
+      DioExceptionType.sendTimeout ||
+      DioExceptionType.receiveTimeout ||
+      DioExceptionType.unknown => !create,
+      _ => false,
+    };
+  }
+
+  /// Deletes outbox row [id] outright (a mutation the caller already
+  /// reported as failed and that must not be replayed).
+  Future<void> discard(String id) async {
+    await (_db.delete(_db.outboxEntries)..where((t) => t.id.equals(id))).go();
+    notifyListeners();
+  }
+
+  /// After a queued create for [clientId] lands server-side as [serverId],
+  /// repoints every still-pending row (e.g. an offline edit of the
+  /// just-created entity) at the server id so its replay hits the real row.
+  Future<void> remapEntityId(String clientId, String serverId) async {
+    final rows = await (_db.select(
+      _db.outboxEntries,
+    )..where((t) => t.status.equals('pending'))).get();
+    var changed = false;
+    for (final r in rows) {
+      final payload = jsonDecode(r.payloadJson) as Map<String, dynamic>;
+      if (payload['id'] != clientId) continue;
+      payload['id'] = serverId;
+      await (_db.update(
+        _db.outboxEntries,
+      )..where((t) => t.id.equals(r.id))).write(
+        OutboxEntriesCompanion(payloadJson: Value(jsonEncode(payload))),
+      );
+      changed = true;
+    }
+    if (changed) notifyListeners();
   }
 
   /// Increments the outbox row [id]'s `attempts` counter by exactly 1 —

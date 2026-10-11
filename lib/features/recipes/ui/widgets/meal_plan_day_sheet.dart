@@ -54,12 +54,12 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
       await ref
           .read(mealPlanCalendarControllerProvider(widget.rangeKey).notifier)
           .createEntry(
-        MealPlanCreate(
-          recipeId: recipeId,
-          plannedDate: _dateKey,
-          mealSlot: _selectedMealSlot,
-        ),
-      );
+            MealPlanCreate(
+              recipeId: recipeId,
+              plannedDate: _dateKey,
+              mealSlot: _selectedMealSlot,
+            ),
+          );
       if (!mounted) return;
       final updatedState = ref.read(
         mealPlanCalendarControllerProvider(widget.rangeKey),
@@ -131,16 +131,12 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
       }
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.mealPlanRemoveSuccess)),
-        );
+        ..showSnackBar(SnackBar(content: Text(l10n.mealPlanRemoveSuccess)));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.mealPlanRemoveFailure)),
-        );
+        ..showSnackBar(SnackBar(content: Text(l10n.mealPlanRemoveFailure)));
     } finally {
       if (mounted) setState(() => _deletingEntryId = null);
     }
@@ -172,9 +168,7 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
       child: AnimatedPadding(
         duration: const Duration(milliseconds: 180),
         curve: Curves.easeOut,
-        padding: EdgeInsets.only(
-          bottom: mediaQuery.viewInsets.bottom,
-        ),
+        padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
         child: ConstrainedBox(
           constraints: BoxConstraints(maxHeight: maxHeight),
           child: Padding(
@@ -222,8 +216,9 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
                       ),
                     ),
                     IconButton(
-                      tooltip: MaterialLocalizations.of(context)
-                          .closeButtonTooltip,
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).closeButtonTooltip,
                       onPressed: () => Navigator.of(context).pop(),
                       icon: const Icon(Icons.close_rounded),
                     ),
@@ -233,15 +228,14 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
                 Flexible(
                   child: SingleChildScrollView(
                     keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
+                        ScrollViewKeyboardDismissBehavior.onDrag,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _ExistingMeals(
                           entries: existingEntries,
                           colors: colors,
-                          mealSlotLabel: (slot) =>
-                              _mealSlotLabel(slot, l10n),
+                          mealSlotLabel: (slot) => _mealSlotLabel(slot, l10n),
                           deletingEntryId: _deletingEntryId,
                           onDelete: _confirmDelete,
                         ),
@@ -262,7 +256,7 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
                             showProgress: true,
                           )
                         else if (recipeState.status ==
-                            RecipeListStatus.failure &&
+                                RecipeListStatus.failure &&
                             recipeState.recipes.isEmpty)
                           _SheetStatus(
                             icon: Icons.cloud_off_outlined,
@@ -272,95 +266,95 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
                             onAction: recipeController.retry,
                           )
                         else if (recipeState.recipes.isEmpty)
-                            _SheetStatus(
-                              icon: Icons.menu_book_outlined,
-                              message: l10n.mealPlanNoRecipes,
-                              color: colors.inkMuted,
-                            )
-                          else
-                            Form(
-                              key: _formKey,
-                              child: Column(
-                                children: [
-                                  DropdownButtonFormField<String>(
-                                    key: ValueKey(_selectedRecipeId),
-                                    initialValue: _selectedRecipeId,
-                                    isExpanded: true,
-                                    decoration: InputDecoration(
-                                      labelText: l10n.mealPlanRecipeLabel,
-                                      prefixIcon: const Icon(
-                                        Icons.menu_book_outlined,
-                                      ),
-                                      filled: true,
-                                      fillColor: colors.surfaceAlt,
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(
-                                          HoomiSpacing.radiusMd,
-                                        ),
-                                        borderSide: BorderSide.none,
-                                      ),
+                          _SheetStatus(
+                            icon: Icons.menu_book_outlined,
+                            message: l10n.mealPlanNoRecipes,
+                            color: colors.inkMuted,
+                          )
+                        else
+                          Form(
+                            key: _formKey,
+                            child: Column(
+                              children: [
+                                DropdownButtonFormField<String>(
+                                  key: ValueKey(_selectedRecipeId),
+                                  initialValue: _selectedRecipeId,
+                                  isExpanded: true,
+                                  decoration: InputDecoration(
+                                    labelText: l10n.mealPlanRecipeLabel,
+                                    prefixIcon: const Icon(
+                                      Icons.menu_book_outlined,
                                     ),
-                                    items: recipeState.recipes
-                                        .map(
-                                          (recipe) => DropdownMenuItem(
-                                        value: recipe.id,
-                                        child: Text(
-                                          recipe.name,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
+                                    filled: true,
+                                    fillColor: colors.surfaceAlt,
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        HoomiSpacing.radiusMd,
                                       ),
-                                    )
-                                        .toList(growable: false),
-                                    validator: (value) => value == null
-                                        ? l10n.mealPlanRecipeRequired
-                                        : null,
-                                    onChanged: _isSubmitting
-                                        ? null
-                                        : (value) => setState(
+                                      borderSide: BorderSide.none,
+                                    ),
+                                  ),
+                                  items: recipeState.recipes
+                                      .map(
+                                        (recipe) => DropdownMenuItem(
+                                          value: recipe.id,
+                                          child: Text(
+                                            recipe.name,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      )
+                                      .toList(growable: false),
+                                  validator: (value) => value == null
+                                      ? l10n.mealPlanRecipeRequired
+                                      : null,
+                                  onChanged: _isSubmitting
+                                      ? null
+                                      : (value) => setState(
                                           () => _selectedRecipeId = value,
+                                        ),
+                                ),
+                                const SizedBox(height: HoomiSpacing.md),
+                                DropdownButtonFormField<MealSlot>(
+                                  initialValue: _selectedMealSlot,
+                                  isExpanded: true,
+                                  decoration: InputDecoration(
+                                    labelText: l10n.mealPlanMealTypeLabel,
+                                    prefixIcon: const Icon(
+                                      Icons.restaurant_outlined,
+                                    ),
+                                    filled: true,
+                                    fillColor: colors.surfaceAlt,
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        HoomiSpacing.radiusMd,
+                                      ),
+                                      borderSide: BorderSide.none,
                                     ),
                                   ),
-                                  const SizedBox(height: HoomiSpacing.md),
-                                  DropdownButtonFormField<MealSlot>(
-                                    initialValue: _selectedMealSlot,
-                                    isExpanded: true,
-                                    decoration: InputDecoration(
-                                      labelText: l10n.mealPlanMealTypeLabel,
-                                      prefixIcon: const Icon(
-                                        Icons.restaurant_outlined,
-                                      ),
-                                      filled: true,
-                                      fillColor: colors.surfaceAlt,
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(
-                                          HoomiSpacing.radiusMd,
+                                  items: MealSlot.values
+                                      .map(
+                                        (slot) => DropdownMenuItem(
+                                          value: slot,
+                                          child: Text(
+                                            _mealSlotLabel(slot, l10n),
+                                          ),
                                         ),
-                                        borderSide: BorderSide.none,
-                                      ),
-                                    ),
-                                    items: MealSlot.values
-                                        .map(
-                                          (slot) => DropdownMenuItem(
-                                        value: slot,
-                                        child: Text(
-                                          _mealSlotLabel(slot, l10n),
-                                        ),
-                                      ),
-                                    )
-                                        .toList(growable: false),
-                                    onChanged: _isSubmitting
-                                        ? null
-                                        : (value) {
-                                      if (value != null) {
-                                        setState(
+                                      )
+                                      .toList(growable: false),
+                                  onChanged: _isSubmitting
+                                      ? null
+                                      : (value) {
+                                          if (value != null) {
+                                            setState(
                                               () => _selectedMealSlot = value,
-                                        );
-                                      }
-                                    },
-                                  ),
-                                ],
-                              ),
+                                            );
+                                          }
+                                        },
+                                ),
+                              ],
                             ),
+                          ),
                       ],
                     ),
                   ),
@@ -374,10 +368,10 @@ class _MealPlanDaySheetState extends ConsumerState<MealPlanDaySheet> {
                         : _assignMeal,
                     icon: _isSubmitting
                         ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
                         : const Icon(Icons.add_rounded),
                     label: Text(l10n.mealPlanDaySheetAssign),
                   ),
@@ -486,18 +480,18 @@ class _ExistingMeals extends StatelessWidget {
                     tooltip: l10n.mealPlanRemoveTooltip(entry.recipeName),
                     icon: deletingEntryId == entry.id
                         ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
                         : Icon(
-                      Icons.delete_outline_rounded,
-                      color: colors.danger,
-                    ),
+                            Icons.delete_outline_rounded,
+                            color: colors.danger,
+                          ),
                     onPressed: deletingEntryId == null
                         ? () {
-                      onDelete(entry);
-                    }
+                            onDelete(entry);
+                          }
                         : null,
                   ),
                 ],

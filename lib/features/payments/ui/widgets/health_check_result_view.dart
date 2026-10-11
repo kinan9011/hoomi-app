@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'purchase_loading_button.dart';
 
@@ -30,14 +31,7 @@ class HealthCheckResultView extends StatelessWidget {
     final colors = theme.extension<HoomiColors>();
 
     if (isChecking) {
-      return Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const CircularProgressIndicator(),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(l10n.payWizardStep3Checking, style: theme.textTheme.bodyMedium),
-        ],
-      );
+      return LoadingView(message: l10n.payWizardStep3Checking);
     }
 
     if (success == true) {

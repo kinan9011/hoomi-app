@@ -41,6 +41,7 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
     if (state.status == PrintingSpoolDetailStatus.loading &&
         state.spool == null) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: LoadingView(
             message: l10n.printingLoadingSpool,
@@ -52,6 +53,7 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
 
     if (state.status == PrintingSpoolDetailStatus.notFound) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: Center(
             child: ErrorView(
@@ -67,6 +69,7 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
     if (state.status == PrintingSpoolDetailStatus.failure &&
         state.spool == null) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: ErrorView(
             message: l10n.printingSpoolNotFound,
@@ -150,7 +153,6 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
             onSelected: (v) async {
               if (v == 'edit') {
                 context.push("/3d-printing/${spoolId}/edit");
-
               } else if (v == 'label') {
                 showPrintingLabelSheet(context, ref, spoolId);
               } else if (v == 'delete') {
@@ -172,7 +174,10 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
               // Spool header with color swatch, weight gauge, detail grid
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md, vertical: HoomiSpacing.md),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                    vertical: HoomiSpacing.md,
+                  ),
                   child: _SpoolHeaderSection(spool: spool),
                 ),
               ),
@@ -199,7 +204,9 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
                         style: FilledButton.styleFrom(
                           visualDensity: VisualDensity.compact,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                            borderRadius: BorderRadius.circular(
+                              HoomiSpacing.radiusMd,
+                            ),
                           ),
                         ),
                         onPressed: () => _showAddJobSheet(context),
@@ -220,13 +227,16 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
                     child: Center(
                       child: Column(
                         children: [
-                          Icon(Icons.print_disabled, size: 48, color: colors.inkMuted.withValues(alpha: 0.5)),
+                          Icon(
+                            Icons.print_disabled,
+                            size: 48,
+                            color: colors.inkMuted.withValues(alpha: 0.5),
+                          ),
                           const SizedBox(height: HoomiSpacing.md),
                           Text(
                             l10n.printingEmptyJobs,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: colors.inkMuted,
-                            ),
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(color: colors.inkMuted),
                           ),
                         ],
                       ),
@@ -247,7 +257,9 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
                 ),
               ),
 
-              const SliverToBoxAdapter(child: SizedBox(height: HoomiSpacing.xl2)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: HoomiSpacing.xl2),
+              ),
             ],
           ),
         ),
@@ -515,7 +527,10 @@ class _SpoolHeaderSection extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
                                   color: colors.surfaceAlt,
                                   borderRadius: BorderRadius.circular(8),
@@ -628,12 +643,16 @@ class _DetailGrid extends ConsumerWidget {
       ),
       child: Column(
         children: [
-          for (var i = 0; i < rows.length; i++)
-            ...[
-              _renderRow(context, textTheme, colors, rows[i]),
-              if (i < rows.length - 1)
-                Divider(height: 1, indent: 48, endIndent: 16, color: colors.outline.withValues(alpha: 0.1)),
-            ],
+          for (var i = 0; i < rows.length; i++) ...[
+            _renderRow(context, textTheme, colors, rows[i]),
+            if (i < rows.length - 1)
+              Divider(
+                height: 1,
+                indent: 48,
+                endIndent: 16,
+                color: colors.outline.withValues(alpha: 0.1),
+              ),
+          ],
         ],
       ),
     );
@@ -650,13 +669,19 @@ class _DetailGrid extends ConsumerWidget {
       valueWidget = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(r.value, style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+          Text(
+            r.value,
+            style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+          ),
           const SizedBox(width: 4),
           Icon(Icons.chevron_right, size: 18, color: colors.inkMuted),
         ],
       );
     } else {
-      valueWidget = Text(r.value, style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600));
+      valueWidget = Text(
+        r.value,
+        style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+      );
     }
 
     final body = Padding(

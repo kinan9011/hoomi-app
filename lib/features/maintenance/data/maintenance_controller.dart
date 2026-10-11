@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/websocket/websocket_event.dart';
 import '../../../core/websocket/websocket_provider.dart';
@@ -208,6 +209,8 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
       );
       await load();
       state = state.copyWith(isSubmitting: false);
+    } on QueuedOfflineException catch (e) {
+      await _onQueuedOffline(e);
     } catch (error) {
       printError(error, null, '[MaintenanceController] markComplete failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
@@ -231,6 +234,8 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
       );
       await load();
       state = state.copyWith(isSubmitting: false);
+    } on QueuedOfflineException catch (e) {
+      await _onQueuedOffline(e);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[MaintenanceController] snooze failed');
@@ -259,6 +264,8 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
       );
       await load();
       state = state.copyWith(isSubmitting: false);
+    } on QueuedOfflineException catch (e) {
+      await _onQueuedOffline(e);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[MaintenanceController] snoozeToDate failed');
@@ -276,10 +283,21 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
       await _repository.deleteEntry(entryId, cancelToken: _cancelToken);
       await load();
       state = state.copyWith(isSubmitting: false);
+    } on QueuedOfflineException catch (e) {
+      await _onQueuedOffline(e);
     } catch (error) {
       printError(error, null, '[MaintenanceController] deleteEntry failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
+  }
+
+  /// A write that was queued in the offline outbox counts as a success:
+  /// refresh from the local cache and surface the [QueuedOfflineException] as
+  /// [MaintenanceState.mutationError] so the UI shows the "saved offline"
+  /// snackbar instead of a failure.
+  Future<void> _onQueuedOffline(QueuedOfflineException e) async {
+    await load();
+    state = state.copyWith(isSubmitting: false, mutationError: e);
   }
 
   void refresh() {

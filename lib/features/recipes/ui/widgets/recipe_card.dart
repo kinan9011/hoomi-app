@@ -88,11 +88,11 @@ class RecipeCard extends StatelessWidget {
     final semanticsLabel = readiness == null
         ? l10n.recipeCardSemanticsWithoutReadiness(recipe.name)
         : l10n.recipeCardSemantics(
-      recipe.name,
-      _readinessLabel(l10n),
-      l10n.recipeCoverageLabel(coverage),
-      l10n.recipeMissingLabel(missing),
-    );
+            recipe.name,
+            _readinessLabel(l10n),
+            l10n.recipeCoverageLabel(coverage),
+            l10n.recipeMissingLabel(missing),
+          );
 
     return Semantics(
       button: true,
@@ -116,9 +116,9 @@ class RecipeCard extends StatelessWidget {
           badge: recipe.readiness == null
               ? null
               : _buildReadinessBadge(
-            context,
-            compact: MediaQuery.textScalerOf(context).scale(1) > 1.4,
-          ),
+                  context,
+                  compact: MediaQuery.textScalerOf(context).scale(1) > 1.4,
+                ),
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(HoomiSpacing.radiusMd),
             topRight: Radius.circular(HoomiSpacing.radiusMd),
@@ -132,9 +132,7 @@ class RecipeCard extends StatelessWidget {
               recipe: recipe,
               coverage: coverage,
               missing: missing,
-              readinessLabel: _readinessLabel(
-                AppLocalizations.of(context)!,
-              ),
+              readinessLabel: _readinessLabel(AppLocalizations.of(context)!),
               readinessIcon: _readinessIcon(),
               readinessColor: _readinessForeground(
                 Theme.of(context).extension<HoomiColors>()!,
@@ -251,20 +249,20 @@ class _RecipeImage extends StatelessWidget {
       borderRadius: borderRadius,
       child: recipe.coverUrl != null
           ? HoomiNetworkImage(
-        url: recipe.coverUrl!,
-        thumbWidth: 600,
-        thumbQuality: 85,
-      )
+              url: recipe.coverUrl!,
+              thumbWidth: 600,
+              thumbQuality: 85,
+            )
           : ColoredBox(
-        color: colors.surfaceAlt,
-        child: Center(
-          child: Icon(
-            Icons.menu_book_outlined,
-            size: 36,
-            color: colors.inkMuted,
-          ),
-        ),
-      ),
+              color: colors.surfaceAlt,
+              child: Center(
+                child: Icon(
+                  Icons.menu_book_outlined,
+                  size: 36,
+                  color: colors.inkMuted,
+                ),
+              ),
+            ),
     );
 
     final stack = Stack(
@@ -365,9 +363,7 @@ class _RecipeDetails extends StatelessWidget {
                   textAlign: TextAlign.end,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: textTheme.labelMedium?.copyWith(
-                    color: colors.inkSoft,
-                  ),
+                  style: textTheme.labelMedium?.copyWith(color: colors.inkSoft),
                 ),
               ),
             ],

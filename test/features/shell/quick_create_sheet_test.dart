@@ -13,6 +13,11 @@ Widget _buildTestWidget({
   bool canPantrySupplies = false,
   bool canShopping = false,
   bool canRecipes = false,
+  bool canWardrobe = false,
+  bool canExpenses = false,
+  bool canSubscriptionTracker = false,
+  bool canPrinting = false,
+  bool canUtilities = false,
 }) {
   return MaterialApp(
     localizationsDelegates: const [
@@ -31,6 +36,11 @@ Widget _buildTestWidget({
         canPantrySupplies: canPantrySupplies,
         canShopping: canShopping,
         canRecipes: canRecipes,
+        canWardrobe: canWardrobe,
+        canExpenses: canExpenses,
+        canSubscriptionTracker: canSubscriptionTracker,
+        canPrinting: canPrinting,
+        canUtilities: canUtilities,
       ),
     ),
   );
@@ -204,5 +214,44 @@ void main() {
         expect(find.byIcon(Icons.set_meal_outlined), findsNothing);
       },
     );
+
+    testWidgets('FAB-02k: shows all Wave 4 cells when their flags are true', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _buildTestWidget(
+          canItems: true,
+          canLocations: true,
+          canTags: true,
+          canWardrobe: true,
+          canExpenses: true,
+          canSubscriptionTracker: true,
+          canPrinting: true,
+          canUtilities: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.checkroom_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.receipt_long_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.subscriptions_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.print_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.speed_outlined), findsOneWidget);
+    });
+
+    testWidgets('FAB-02l: hides each Wave 4 cell when its own flag is false', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _buildTestWidget(canItems: true, canLocations: true, canTags: true),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.checkroom_outlined), findsNothing);
+      expect(find.byIcon(Icons.receipt_long_outlined), findsNothing);
+      expect(find.byIcon(Icons.subscriptions_outlined), findsNothing);
+      expect(find.byIcon(Icons.print_outlined), findsNothing);
+      expect(find.byIcon(Icons.speed_outlined), findsNothing);
+    });
   });
 }

@@ -70,9 +70,7 @@ class _PrintingLabelPresetFormDialogState
     _marginLeft = TextEditingController(
       text: (e?.marginLeftMm ?? 5.0).toStringAsFixed(1),
     );
-    _perItemCopies = TextEditingController(
-      text: '${e?.perItemCopies ?? 1}',
-    );
+    _perItemCopies = TextEditingController(text: '${e?.perItemCopies ?? 1}');
     _template = TextEditingController(text: e?.template ?? 'default');
     if (e != null) {
       _paperSize = e.paperSize;
@@ -98,13 +96,15 @@ class _PrintingLabelPresetFormDialogState
 
   String? _validateName(String? v) {
     final l10n = AppLocalizations.of(context)!;
-    if (v == null || v.trim().isEmpty) return l10n.printingLabelPresetNameRequired;
+    if (v == null || v.trim().isEmpty)
+      return l10n.printingLabelPresetNameRequired;
     return null;
   }
 
   String? _validateMargin(String? v) {
     final l10n = AppLocalizations.of(context)!;
-    if (v == null || v.trim().isEmpty) return l10n.printingLabelPresetMarginRequired;
+    if (v == null || v.trim().isEmpty)
+      return l10n.printingLabelPresetMarginRequired;
     final parsed = double.tryParse(v.trim());
     if (parsed == null || parsed < 0) {
       return l10n.printingLabelPresetMarginRequired;
@@ -124,11 +124,15 @@ class _PrintingLabelPresetFormDialogState
   String? _validateCustomDims(String? v) {
     if (!_isCustom) return null;
     if (v == null || v.trim().isEmpty) {
-      return AppLocalizations.of(context)!.printingLabelPresetCustomDimsRequired;
+      return AppLocalizations.of(
+        context,
+      )!.printingLabelPresetCustomDimsRequired;
     }
     final parsed = double.tryParse(v.trim());
     if (parsed == null || parsed <= 0) {
-      return AppLocalizations.of(context)!.printingLabelPresetCustomDimsRequired;
+      return AppLocalizations.of(
+        context,
+      )!.printingLabelPresetCustomDimsRequired;
     }
     return null;
   }
@@ -143,8 +147,9 @@ class _PrintingLabelPresetFormDialogState
     final h = _isCustom ? double.tryParse(_heightMm.text.trim()) : null;
     try {
       final repo = ref.read(printingRepositoryProvider);
-      final controller =
-          ref.read(printingLabelPresetsControllerProvider.notifier);
+      final controller = ref.read(
+        printingLabelPresetsControllerProvider.notifier,
+      );
       final preset = _isEditing
           ? await repo.updateLabelPreset(
               widget.existing!.id,
@@ -160,8 +165,7 @@ class _PrintingLabelPresetFormDialogState
                 marginBottomMm:
                     double.tryParse(_marginBottom.text.trim()) ?? 5.0,
                 marginLeftMm: double.tryParse(_marginLeft.text.trim()) ?? 5.0,
-                perItemCopies:
-                    int.tryParse(_perItemCopies.text.trim()) ?? 1,
+                perItemCopies: int.tryParse(_perItemCopies.text.trim()) ?? 1,
                 template: _template.text.trim().isEmpty
                     ? 'default'
                     : _template.text.trim(),
@@ -181,8 +185,7 @@ class _PrintingLabelPresetFormDialogState
                 marginBottomMm:
                     double.tryParse(_marginBottom.text.trim()) ?? 5.0,
                 marginLeftMm: double.tryParse(_marginLeft.text.trim()) ?? 5.0,
-                perItemCopies:
-                    int.tryParse(_perItemCopies.text.trim()) ?? 1,
+                perItemCopies: int.tryParse(_perItemCopies.text.trim()) ?? 1,
                 template: _template.text.trim().isEmpty
                     ? 'default'
                     : _template.text.trim(),
@@ -234,7 +237,9 @@ class _PrintingLabelPresetFormDialogState
                     ),
                     child: Text(
                       _errorMessage!,
-                      style: TextStyle(color: theme.colorScheme.onErrorContainer),
+                      style: TextStyle(
+                        color: theme.colorScheme.onErrorContainer,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -454,7 +459,9 @@ class _PrintingLabelPresetFormDialogState
       ),
       actions: [
         TextButton(
-          onPressed: _submitting ? null : () => Navigator.of(context).pop(false),
+          onPressed: _submitting
+              ? null
+              : () => Navigator.of(context).pop(false),
           child: Text(l10n.cancel),
         ),
         FilledButton(

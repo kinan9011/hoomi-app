@@ -3,12 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/core/widgets/hoomi_network_image.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/items/ui/widgets/item_attachment_sheet.dart';
 import 'package:hoomi_app/features/items/ui/widgets/item_photo_gallery.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+
+import '../../helpers/fake_network_image_http.dart';
 
 void main() {
+  // flutter_test's TestWidgetsFlutterBinding already fails every HTTP
+  // request fast (with a 400), but flutter_cache_manager still looks up its
+  // on-disk cache directory via path_provider *before* that — and that
+  // plugin's default MethodChannel implementation has no native side under
+  // flutter_test, hanging forever. Only the path_provider fake is needed
+  // here; see fake_network_image_http.dart for the full rationale.
+  setUpAll(() => PathProviderPlatform.instance = FakePathProviderPlatform());
+
   final photo = ItemAttachment(
     id: 'photo-1',
     createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
@@ -70,9 +82,14 @@ void main() {
         ),
       ),
     );
-    expect(find.text('photo.jpg'), findsOneWidget);
-    expect(find.text('Primary Photo'), findsOneWidget);
-    expect(find.byIcon(Icons.add_a_photo_outlined), findsOneWidget);
+    await tester.pump();
+    // The title caption + "Primary Photo" chip overlay are commented out in
+    // the widget (not currently rendered for any photo), and the add-photo
+    // affordance only appears in the empty state above — so once a photo
+    // exists, the gallery shows just the PageView'd image itself.
+    expect(find.text('No item photos yet'), findsNothing);
+    expect(find.byType(PageView), findsOneWidget);
+    expect(find.byType(HoomiNetworkImage), findsOneWidget);
   });
 
   testWidgets('attachment sheet lists only non-photo attachments', (

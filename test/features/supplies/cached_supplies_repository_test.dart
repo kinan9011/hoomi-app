@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
@@ -63,17 +62,21 @@ void main() {
 
   group('fetchSupplyItem', () {
     test('cache miss falls through to network and writes cache', () async {
-      when(() => inner.fetchSupplyItem(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleItem());
+      when(
+        () => inner.fetchSupplyItem(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => sampleItem());
 
       final result = await cache.fetchSupplyItem('sup-1');
       expect(result.id, 'sup-1');
-      verify(() => inner.fetchSupplyItem(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).called(1);
+      verify(
+        () => inner.fetchSupplyItem(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
 
       final rows = await db.select(db.cachedEntities).get();
       expect(rows.where((r) => r.entityType == 'supplies_item'), hasLength(1));
@@ -81,20 +84,25 @@ void main() {
     });
 
     test('cache hit returns cached value without network round-trip', () async {
-      await db.into(db.cachedEntities).insert(
+      await db
+          .into(db.cachedEntities)
+          .insert(
             CachedEntitiesCompanion.insert(
               id: '1:supplies_item:sup-1',
               groupId: 1,
               entityType: 'supplies_item',
               entityId: 'sup-1',
-              payloadJson: '{"id":"sup-1","name":"Cached","description":"","quantity":1,"unit":"pieces","lowStockThreshold":0,"barcode":"","notes":"","icon":"","createdAt":"2026-05-01T08:30:00.000Z","updatedAt":"2026-05-02T09:45:00.000Z"}',
+              payloadJson:
+                  '{"id":"sup-1","name":"Cached","description":"","quantity":1,"unit":"pieces","lowStockThreshold":0,"barcode":"","notes":"","icon":"","createdAt":"2026-05-01T08:30:00.000Z","updatedAt":"2026-05-02T09:45:00.000Z"}',
               updatedAt: 1700000000000,
             ),
           );
-      when(() => inner.fetchSupplyItem(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleItem());
+      when(
+        () => inner.fetchSupplyItem(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => sampleItem());
 
       final result = await cache.fetchSupplyItem('sup-1');
       expect(result.name, 'Cached');
@@ -105,13 +113,14 @@ void main() {
 
   group('fetchSupplyItems', () {
     test('cache miss falls through to network and writes list cache', () async {
-      when(() => inner.fetchSupplyItems(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => SupplyItemPaginatedResult(
-            items: [sampleItem()],
-            total: 1,
-          ));
+      when(
+        () => inner.fetchSupplyItems(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => SupplyItemPaginatedResult(items: [sampleItem()], total: 1),
+      );
 
       final result = await cache.fetchSupplyItems(const SupplyItemQuery());
       expect(result.items, hasLength(1));
@@ -122,23 +131,28 @@ void main() {
 
   group('fetchCategories', () {
     test('cache miss falls through to network and writes cache', () async {
-      when(() => inner.fetchCategories(cancelToken: any(named: 'cancelToken')))
-          .thenAnswer((_) async => const <SupplyCategoryOut>[]);
+      when(
+        () => inner.fetchCategories(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const <SupplyCategoryOut>[]);
 
       final result = await cache.fetchCategories();
       expect(result, isEmpty);
       final rows = await db.select(db.cachedEntities).get();
-      expect(rows.where((r) => r.entityType == 'supplies_categories'),
-          isNotEmpty);
+      expect(
+        rows.where((r) => r.entityType == 'supplies_categories'),
+        isNotEmpty,
+      );
     });
   });
 
   group('mutations bypass cache', () {
     test('createSupplyItem delegates to inner', () async {
-      when(() => inner.createSupplyItem(
-            any(),
-            cancelToken: any(named: 'cancelToken'),
-          )).thenAnswer((_) async => sampleItem(id: 'new'));
+      when(
+        () => inner.createSupplyItem(
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => sampleItem(id: 'new'));
 
       final result = await cache.createSupplyItem(
         const SupplyItemCreate(

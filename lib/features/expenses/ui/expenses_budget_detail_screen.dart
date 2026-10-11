@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/budget_list_controller.dart';
@@ -12,7 +14,11 @@ import '../models/expenses_models.dart';
 
 /// Budget detail screen — renders budget metadata + live progress widget.
 class ExpensesBudgetDetailScreen extends ConsumerWidget {
-  const ExpensesBudgetDetailScreen({super.key, required this.budgetId, this.showAppBar = true});
+  const ExpensesBudgetDetailScreen({
+    super.key,
+    required this.budgetId,
+    this.showAppBar = true,
+  });
 
   final String budgetId;
   final bool showAppBar;
@@ -33,14 +39,15 @@ class ExpensesBudgetDetailScreen extends ConsumerWidget {
                 if (budget != null)
                   IconButton(
                     icon: const Icon(Icons.edit_outlined),
-                    onPressed: () => context.push('/expenses/budgets/${budget.id}/edit'),
+                    onPressed: () =>
+                        context.push('/expenses/budgets/${budget.id}/edit'),
                   ),
               ],
             )
           : null,
       body: SafeArea(
         child: budget == null
-            ? const Center(child: CircularProgressIndicator())
+            ? const LoadingView()
             : HoomiOneUiResponsiveContent(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(
@@ -77,17 +84,23 @@ class _Header extends StatelessWidget {
           const SizedBox(height: HoomiSpacing.xs),
           Text(
             '${budget.currency} ${budget.amount.toStringAsFixed(2)}',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(
+              context,
+            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Text(
             '${budget.periodStart} → ${budget.periodEnd}',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
           ),
           const SizedBox(height: HoomiSpacing.xs),
           Text(
             budget.repeatCycle.wireValue,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
           ),
         ],
       ),
@@ -110,27 +123,25 @@ class _ProgressBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    
+
     switch (progressState.status) {
       case BudgetProgressStatus.loading:
-        return HoomiOneUiFocusBlock(
-          child: const Center(child: CircularProgressIndicator()),
-        );
+        return const HoomiOneUiFocusBlock(child: LoadingView());
       case BudgetProgressStatus.error:
         return HoomiOneUiFocusBlock(
-          child: Text(l10n.expensesBudgetSaveError, style: TextStyle(color: colors.danger)),
+          child: ErrorView(message: l10n.expensesBudgetSaveError),
         );
       case BudgetProgressStatus.loaded:
         final p = progressState.progress;
         if (p == null) {
           return HoomiOneUiFocusBlock(
-            child: Text(l10n.expensesBudgetSaveError, style: TextStyle(color: colors.danger)),
+            child: ErrorView(message: l10n.expensesBudgetSaveError),
           );
         }
-        
+
         final percent = (p.percent / 100).clamp(0.0, 1.0);
         final progressColor = _progressColor(percent, colors);
-        
+
         return HoomiOneUiFocusBlock(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -153,7 +164,9 @@ class _ProgressBlock extends StatelessWidget {
               Text(
                 '${p.percent.toStringAsFixed(1)}%',
                 textAlign: TextAlign.end,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
               ),
             ],
           ),

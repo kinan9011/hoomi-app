@@ -278,7 +278,17 @@ class _SubscriptionTrackerListScreenState
       child: FocusTraversalGroup(
         child: Scaffold(
           appBar: widget.showAppBar
-              ? AppBar(title: Text(l10n.subTrackerAllSubscriptions))
+              ? AppBar(
+                  title: Text(l10n.subTrackerAllSubscriptions),
+                  actions: [
+                    IconButton(
+                      icon: const Icon(Icons.bar_chart_outlined),
+                      tooltip: l10n.subTrackerExpensesTooltip,
+                      onPressed: () =>
+                          context.push(Routes.subscriptionTrackerExpenses_),
+                    ),
+                  ],
+                )
               : null,
           floatingActionButton: showHeaderAction
               ? null

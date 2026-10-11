@@ -42,6 +42,36 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
 
+  /// Set by `_HoomiAppState` once the router exists (Wave 4). Routes a
+  /// notification tap — local (background task) or FCM — to its target
+  /// screen. Null before the widget tree is built; in that case the tap
+  /// is buffered in [_pendingRoute] and drained via [consumePendingRoute]
+  /// on the app's first frame.
+  void Function(String route)? onNotificationTap;
+
+  String? _pendingRoute;
+
+  /// Public so it can be unit-tested directly — the surrounding `init()` is
+  /// gated behind Firebase, which isn't available in `flutter_test` (same
+  /// gap noted for `_checkPantryExpiry` et al. in background_tasks.dart).
+  void handleNotificationTap(String? payload) {
+    if (payload == null || payload.isEmpty) return;
+    final handler = onNotificationTap;
+    if (handler != null) {
+      handler(payload);
+    } else {
+      _pendingRoute = payload;
+    }
+  }
+
+  /// Consumes and clears the route buffered by a notification tap that
+  /// happened before [onNotificationTap] was wired up (cold launch).
+  String? consumePendingRoute() {
+    final route = _pendingRoute;
+    _pendingRoute = null;
+    return route;
+  }
+
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
     'hoomi_general',
     'Hoomi Notifications',
@@ -76,7 +106,19 @@ class NotificationService {
         android: androidSettings,
         iOS: darwinSettings,
       );
-      await _localNotifications.initialize(settings: initSettings);
+      await _localNotifications.initialize(
+        settings: initSettings,
+        onDidReceiveNotificationResponse: (response) =>
+            handleNotificationTap(response.payload),
+      );
+
+      // App launched by tapping a local notification (cold start) — the
+      // response callback above isn't invoked for this case.
+      final launchDetails = await _localNotifications
+          .getNotificationAppLaunchDetails();
+      if (launchDetails?.didNotificationLaunchApp == true) {
+        handleNotificationTap(launchDetails?.notificationResponse?.payload);
+      }
 
       // Create Android notification channel.
       await _localNotifications

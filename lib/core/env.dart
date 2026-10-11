@@ -86,6 +86,11 @@ abstract final class Env {
   static const bool enableAdminPanel = true;
   static const bool enableSelfHost = true;
 
+  // ponytail: app is free for now — false unlocks every tier, skips the
+  // subscription-status fetch (no offline "unable to verify access") and
+  // hides paywall entry points. Flip to true to bring the paywall back.
+  static const bool paymentsEnabled = false;
+
   // ponytail: dev-only bypass for premium gates (stats lock, route guards,
   // SubscriptionGuard). Const-folded at compile time → always false in release.
   // Activate: flutter run --dart-define=DEV_UNLOCK_ALL=true
@@ -172,12 +177,16 @@ abstract final class Env {
   static const String keyPrintingVisibleColumns = 'printing_visible_columns';
   static const String keyPrintingViewMode = 'printing_view_mode';
   static const String keyPrintingCatalogViewMode = 'printing_catalog_view_mode';
-  static const String keyPrintingCatalogVisibleColumns = 'printing_catalog_visible_columns';
-  static const String keyPrintingManufacturersViewMode = 'printing_manufacturers_view_mode';
-  static const String keyPrintingMaterialsViewMode = 'printing_materials_view_mode';
+  static const String keyPrintingCatalogVisibleColumns =
+      'printing_catalog_visible_columns';
+  static const String keyPrintingManufacturersViewMode =
+      'printing_manufacturers_view_mode';
+  static const String keyPrintingMaterialsViewMode =
+      'printing_materials_view_mode';
   static const String keyUtilitiesVisibleColumns = 'utilities_visible_columns';
   static const String keySubscriptionViewMode = 'subscription_view_mode';
-  static const String keySubscriptionVisibleColumns = 'subscription_visible_columns';
+  static const String keySubscriptionVisibleColumns =
+      'subscription_visible_columns';
   static const String keyUtilitiesViewMode = 'utilities_view_mode';
   static const String keySuppliesViewMode = 'supplies_view_mode';
   static const String keySuppliesVisibleColumns = 'supplies_visible_columns';
@@ -190,6 +199,10 @@ abstract final class Env {
   // Persisted here so onboarding picks and settings toggles survive app
   // restarts without round-tripping through the backend.
   static const String keyEnabledModules = 'enabled_modules';
+  static const String keyDashboardSectionOrder = 'dashboard_section_order';
+  static const String keyDashboardHiddenSections = 'dashboard_hidden_sections';
+  static const String keyDashboardDiscoverDismissed =
+      'dashboard_discover_dismissed';
 
   // ── SecureStorage keys ────────────────────────────────────────────────────
   static const String keyAuthToken = 'auth_token';

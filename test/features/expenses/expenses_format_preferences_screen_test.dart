@@ -76,8 +76,8 @@ class _Loaded extends FormatPreferencesState {
 }
 
 class _StubController extends FormatPreferencesController {
-  _StubController(FormatPreferencesState initial, this._stubRepo)
-    : super(repository: _stubRepo, cancelToken: CancelToken()) {
+  _StubController(FormatPreferencesState initial, ExpensesRepository repo)
+    : super(repository: repo, cancelToken: CancelToken()) {
     state = initial is _Loaded
         ? const FormatPreferencesState(
             status: FormatPreferencesStatus.loaded,
@@ -88,8 +88,6 @@ class _StubController extends FormatPreferencesController {
           )
         : initial;
   }
-
-  final ExpensesRepository _stubRepo;
 }
 
 class _StubRepo extends ExpensesRepository {

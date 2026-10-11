@@ -21,9 +21,9 @@ class CachedTagsRepository implements TagsRepository {
     required this.activeGroupId,
     DateTime Function()? clock,
     Duration refreshCooldown = const Duration(seconds: 5),
-  })  : _inner = inner,
-        _clock = clock ?? DateTime.now,
-        _refreshCooldown = refreshCooldown;
+  }) : _inner = inner,
+       _clock = clock ?? DateTime.now,
+       _refreshCooldown = refreshCooldown;
 
   static const _listType = 'tag_list';
   static const _detailType = 'tag_detail';
@@ -44,11 +44,12 @@ class CachedTagsRepository implements TagsRepository {
   String _paramsHash({CancelToken? c}) => (c?.hashCode ?? 0).toString();
 
   Future<Map<String, dynamic>?> _readJson(int g, String type, String id) async {
-    final row = await (db.select(db.cachedEntities)
-          ..where((t) => t.groupId.equals(g))
-          ..where((t) => t.entityType.equals(type))
-          ..where((t) => t.entityId.equals(id)))
-        .getSingleOrNull();
+    final row =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(g))
+              ..where((t) => t.entityType.equals(type))
+              ..where((t) => t.entityId.equals(id)))
+            .getSingleOrNull();
     if (row == null) return null;
     try {
       final v = jsonDecode(row.payloadJson);
@@ -58,8 +59,15 @@ class CachedTagsRepository implements TagsRepository {
     }
   }
 
-  Future<void> _writeJson(int g, String type, String id, Map<String, dynamic> payload) async {
-    await db.into(db.cachedEntities).insertOnConflictUpdate(
+  Future<void> _writeJson(
+    int g,
+    String type,
+    String id,
+    Map<String, dynamic> payload,
+  ) async {
+    await db
+        .into(db.cachedEntities)
+        .insertOnConflictUpdate(
           CachedEntitiesCompanion.insert(
             id: '$g:$type:$id',
             groupId: g,
@@ -138,12 +146,9 @@ class CachedTagsRepository implements TagsRepository {
     }
 
     final tags = await _inner.fetchTags(cancelToken: cancelToken);
-    await _writeJson(
-      g,
-      _listType,
-      'list:${_paramsHash(c: cancelToken)}',
-      {'items': tags.map((t) => t.toJson()).toList(growable: false)},
-    );
+    await _writeJson(g, _listType, 'list:${_paramsHash(c: cancelToken)}', {
+      'items': tags.map((t) => t.toJson()).toList(growable: false),
+    });
     return tags;
   }
 
@@ -180,16 +185,14 @@ class CachedTagsRepository implements TagsRepository {
   Future<InventoryTag> createTag(
     TagCreateInput input, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createTag(input, cancelToken: cancelToken);
+  }) => _inner.createTag(input, cancelToken: cancelToken);
 
   @override
   Future<InventoryTag> updateTag(
     String id,
     TagUpdateInput input, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateTag(id, input, cancelToken: cancelToken);
+  }) => _inner.updateTag(id, input, cancelToken: cancelToken);
 
   @override
   Future<void> deleteTag(String id, {CancelToken? cancelToken}) =>

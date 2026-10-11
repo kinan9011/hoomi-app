@@ -34,7 +34,8 @@ class _PrintingSpendChartState extends State<PrintingSpendChart> {
   SpendFilter _filter = SpendFilter.oneYear;
 
   List<QuarterlySpend> _getFilteredData() {
-    if (_filter == SpendFilter.allTime || widget.data.length <= _filter.quarters) {
+    if (_filter == SpendFilter.allTime ||
+        widget.data.length <= _filter.quarters) {
       return widget.data;
     }
     return widget.data.sublist(widget.data.length - _filter.quarters);
@@ -79,10 +80,7 @@ class _PrintingSpendChartState extends State<PrintingSpendChart> {
             children: [
               SegmentedButton<SpendFilter>(
                 segments: SpendFilter.values
-                    .map((f) => ButtonSegment(
-                          value: f,
-                          label: Text(f.label),
-                        ))
+                    .map((f) => ButtonSegment(value: f, label: Text(f.label)))
                     .toList(),
                 selected: {_filter},
                 onSelectionChanged: (set) {
@@ -120,7 +118,8 @@ class _PrintingSpendChartState extends State<PrintingSpendChart> {
                         return touchedSpots.map((touchedSpot) {
                           final amount = touchedSpot.y;
                           final index = touchedSpot.x.toInt();
-                          if (index < 0 || index >= filteredData.length) return null;
+                          if (index < 0 || index >= filteredData.length)
+                            return null;
                           final quarter = filteredData[index].quarter;
                           return LineTooltipItem(
                             '$quarter\n',
@@ -130,7 +129,9 @@ class _PrintingSpendChartState extends State<PrintingSpendChart> {
                             ),
                             children: [
                               TextSpan(
-                                text: NumberFormat.compact(locale: locale).format(amount),
+                                text: NumberFormat.compact(
+                                  locale: locale,
+                                ).format(amount),
                                 style: theme.textTheme.bodyMedium!.copyWith(
                                   color: colors.accent,
                                   fontWeight: FontWeight.bold,
@@ -205,7 +206,9 @@ class _PrintingSpendChartState extends State<PrintingSpendChart> {
                           return Padding(
                             padding: const EdgeInsets.only(right: 8.0),
                             child: Text(
-                              NumberFormat.compact(locale: locale).format(value),
+                              NumberFormat.compact(
+                                locale: locale,
+                              ).format(value),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: colors.inkMuted,
                                 fontSize: 10,

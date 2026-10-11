@@ -79,11 +79,7 @@ const List<({String label, List<String> icons})> kIconCategories = [
   ),
   (
     label: 'Shopping',
-    icons: [
-      'shopping_bag_outlined',
-      'checkroom_outlined',
-      'devices_outlined',
-    ],
+    icons: ['shopping_bag_outlined', 'checkroom_outlined', 'devices_outlined'],
   ),
   (
     label: 'Entertainment',
@@ -102,13 +98,7 @@ const List<({String label, List<String> icons})> kIconCategories = [
       'savings_outlined',
     ],
   ),
-  (
-    label: 'General',
-    icons: [
-      'category_outlined',
-      'more_horiz_outlined',
-    ],
-  ),
+  (label: 'General', icons: ['category_outlined', 'more_horiz_outlined']),
 ];
 
 Color _hexToColor(String hex) {
@@ -188,7 +178,9 @@ class _ExpensesCategoryFormScreenState
     super.initState();
     _nameController = TextEditingController();
     if (_isEdit) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _loadExistingCategory());
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _loadExistingCategory(),
+      );
     }
   }
 
@@ -267,9 +259,9 @@ class _ExpensesCategoryFormScreenState
     } catch (_) {
       if (mounted) {
         setState(() => _submitting = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.expensesCategorySaveError)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.expensesCategorySaveError)));
       }
     }
   }
@@ -313,10 +305,7 @@ class _ExpensesCategoryFormScreenState
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (!widget.showAppBar)
-                  HoomiOneUiViewingHeader(
-                    title: titleText,
-                    subtitle: '',
-                  ),
+                  HoomiOneUiViewingHeader(title: titleText, subtitle: ''),
 
                 // Live Category Preview Focus Block
                 _buildLivePreviewCard(colors: colors, l10n: l10n),
@@ -432,10 +421,7 @@ class _ExpensesCategoryFormScreenState
   }
 
   PreferredSizeWidget _buildAppBar(BuildContext context, String title) {
-    return AppBar(
-      title: Text(title),
-      leading: const BackButton(),
-    );
+    return AppBar(title: Text(title), leading: const BackButton());
   }
 
   Widget _buildLivePreviewCard({
@@ -462,11 +448,7 @@ class _ExpensesCategoryFormScreenState
                 width: 2,
               ),
             ),
-            child: Icon(
-              previewIcon,
-              size: 26,
-              color: previewColor,
-            ),
+            child: Icon(previewIcon, size: 26, color: previewColor),
           ),
           const SizedBox(width: HoomiSpacing.md),
           Expanded(
@@ -485,10 +467,7 @@ class _ExpensesCategoryFormScreenState
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
-                CategoryTypeBadge(
-                  categoryType: _categoryType,
-                  compact: false,
-                ),
+                CategoryTypeBadge(categoryType: _categoryType, compact: false),
               ],
             ),
           ),
@@ -543,7 +522,9 @@ class _CategorizedIconPicker extends StatelessWidget {
                     button: true,
                     child: InkWell(
                       onTap: () => onSelected(iconName),
-                      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusMd,
+                      ),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 150),
                         width: 48,
@@ -552,10 +533,13 @@ class _CategorizedIconPicker extends StatelessWidget {
                           color: isSelected
                               ? accentColor.withValues(alpha: 0.15)
                               : colors.surfaceAlt,
-                          borderRadius:
-                              BorderRadius.circular(HoomiSpacing.radiusMd),
+                          borderRadius: BorderRadius.circular(
+                            HoomiSpacing.radiusMd,
+                          ),
                           border: Border.all(
-                            color: isSelected ? accentColor : Colors.transparent,
+                            color: isSelected
+                                ? accentColor
+                                : Colors.transparent,
                             width: 2,
                           ),
                         ),

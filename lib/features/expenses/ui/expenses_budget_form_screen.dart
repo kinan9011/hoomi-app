@@ -62,11 +62,7 @@ class _ExpensesBudgetFormScreenState
     final now = DateTime.now();
     _periodStart = DateTime(now.year, now.month, now.day);
     final nextMonthFirst = DateTime(now.year, now.month + 1, 1);
-    _periodEnd = DateTime(
-      nextMonthFirst.year,
-      nextMonthFirst.month + 1,
-      0,
-    );
+    _periodEnd = DateTime(nextMonthFirst.year, nextMonthFirst.month + 1, 0);
     _currency = _initialCurrency();
     if (_isEdit) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _prefill());
@@ -97,11 +93,7 @@ class _ExpensesBudgetFormScreenState
       }
       final parsedEnd = DateTime.tryParse(budget.periodEnd);
       if (parsedEnd != null) {
-        _periodEnd = DateTime(
-          parsedEnd.year,
-          parsedEnd.month,
-          parsedEnd.day,
-        );
+        _periodEnd = DateTime(parsedEnd.year, parsedEnd.month, parsedEnd.day);
       }
       _repeatCycle = budget.repeatCycle;
       _rollover = budget.rollover;
@@ -288,8 +280,7 @@ class _ExpensesBudgetFormScreenState
                         const SizedBox(height: HoomiSpacing.md),
                         CurrencyPickerField(
                           value: _currency.isEmpty ? null : _currency,
-                          onChanged: (v) =>
-                              setState(() => _currency = v ?? ''),
+                          onChanged: (v) => setState(() => _currency = v ?? ''),
                           decoration: InputDecoration(
                             labelText: l10n.expensesBudgetCurrencyLabel,
                           ),
@@ -324,8 +315,7 @@ class _ExpensesBudgetFormScreenState
                                 ),
                               ),
                             ],
-                            onChanged: (v) =>
-                                setState(() => _categoryId = v),
+                            onChanged: (v) => setState(() => _categoryId = v),
                           ),
                         ),
                         const SizedBox(width: HoomiSpacing.md),
@@ -350,8 +340,7 @@ class _ExpensesBudgetFormScreenState
                                 ),
                               ),
                             ],
-                            onChanged: (v) =>
-                                setState(() => _walletId = v),
+                            onChanged: (v) => setState(() => _walletId = v),
                           ),
                         ),
                       ],

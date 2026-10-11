@@ -76,7 +76,13 @@ class HoomiViewToggle<T> extends StatelessWidget {
         minimumSize: WidgetStatePropertyAll(
           Size(HoomiOneUi.minimumTouchTarget, HoomiOneUi.minimumTouchTarget),
         ),
-        visualDensity: VisualDensity.compact,
+        // ponytail: VisualDensity.compact used to sit here too, but it
+        // shrinks the segment's rendered size below minimumSize regardless
+        // (measured 56x40) — dropping it is what actually keeps the 48dp
+        // floor. tapTargetSize.padded alone did not help: it only pads the
+        // invisible hit-test area, not the semantics/paint rect the a11y
+        // guideline checks.
+        tapTargetSize: MaterialTapTargetSize.padded,
       ),
     );
   }

@@ -1,12 +1,10 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/events/local_mutation_event.dart';
 import 'package:hoomi_app/core/offline/hoomi_offline_database.dart';
 import 'package:hoomi_app/core/offline/outbox_controller.dart';
-import 'package:hoomi_app/core/offline/outbox_operation.dart';
 import 'package:hoomi_app/core/offline/pending_sync_registry.dart';
 import 'package:hoomi_app/features/items/data/cached_items_repository.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
@@ -313,89 +311,94 @@ void main() {
   // and an outbox row; without a guard the SyncEngine flush loop will POST
   // the same clientId a second time and collide on the backend primary key.
   group('F-004 in-flight dispatch guard', () {
-    test(
-      'createItem fires exactly one POST and ends with the row removed '
-      'from the flush queue',
-      () async {
-        when(
-          () =>
-              inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
-        ).thenAnswer((_) async => sampleSummary(id: 'server-id'));
+    test('createItem fires exactly one POST and ends with the row removed '
+        'from the flush queue', () async {
+      when(
+        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => sampleSummary(id: 'server-id'));
 
-        final result = await cache.createItem(
-          const ItemCreateRequest(name: 'New Item', locationId: 'loc-1'),
-        );
+      final result = await cache.createItem(
+        const ItemCreateRequest(name: 'New Item', locationId: 'loc-1'),
+      );
 
-        // Drain microtasks so the unawaited background .then() callback runs
-        // (markSynced + markDispatchComplete fire in the next microtask).
-        await Future<void>.delayed(Duration.zero);
+      // Drain microtasks so the unawaited background .then() callback runs
+      // (markSynced + markDispatchComplete fire in the next microtask).
+      await Future<void>.delayed(Duration.zero);
 
-        // The background call ran exactly once.
-        verify(
-          () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
-        ).called(1);
+      // The background call ran exactly once.
+      verify(
+        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).called(1);
 
-        // After the background call resolved and called markSynced, the row
-        // is excluded from the pending queue (status='synced').
-        final pendingAfter = await outbox.pendingForActiveGroup();
-        expect(pendingAfter, isEmpty,
-            reason: 'background call success path marks the row synced');
+      // After the background call resolved and called markSynced, the row
+      // is excluded from the pending queue (status='synced').
+      final pendingAfter = await outbox.pendingForActiveGroup();
+      expect(
+        pendingAfter,
+        isEmpty,
+        reason: 'background call success path marks the row synced',
+      );
 
-        // The optimistic placeholder is returned to the caller.
-        expect(result.id, isNot('server-id'),
-            reason: 'caller sees the clientId optimistic row immediately');
+      // The optimistic placeholder is returned to the caller.
+      expect(
+        result.id,
+        isNot('server-id'),
+        reason: 'caller sees the clientId optimistic row immediately',
+      );
 
-        // The cache write-through updated the cached row with the server
-        // snapshot.
-        final cached = await db
-            .select(db.cachedEntities)
-            .get()
-            .then((rows) => rows.firstWhere((r) => r.entityType == 'item'));
-        expect(cached.payloadJson.contains('server-id'), isTrue,
-            reason: 'background call wrote the server snapshot through');
-      },
-    );
+      // The cache write-through updated the cached row with the server
+      // snapshot.
+      final cached = await db
+          .select(db.cachedEntities)
+          .get()
+          .then((rows) => rows.firstWhere((r) => r.entityType == 'item'));
+      expect(
+        cached.payloadJson.contains('server-id'),
+        isTrue,
+        reason: 'background call wrote the server snapshot through',
+      );
+    });
 
-    test(
-      'outbox.pendingForActiveGroup skips rows whose background dispatch '
-      'is still in flight',
-      () async {
-        // Use a Completer so the background call does NOT resolve before the
-        // flush loop runs. This simulates the race window.
-        final pendingCall = Completer<ItemSummary>();
-        when(
-          () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
-        ).thenAnswer((_) => pendingCall.future);
+    test('outbox.pendingForActiveGroup skips rows whose background dispatch '
+        'is still in flight', () async {
+      // Use a Completer so the background call does NOT resolve before the
+      // flush loop runs. This simulates the race window.
+      final pendingCall = Completer<ItemSummary>();
+      when(
+        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) => pendingCall.future);
 
-        // Trigger the create; the background POST is now in flight.
-        await cache.createItem(
-          const ItemCreateRequest(name: 'Race Item', locationId: 'loc-1'),
-        );
+      // Trigger the create; the background POST is now in flight.
+      await cache.createItem(
+        const ItemCreateRequest(name: 'Race Item', locationId: 'loc-1'),
+      );
 
-        // While the background call is in flight, the outbox row must be
-        // marked dispatching and therefore excluded from the flush queue.
-        final pendingDuringRace = await outbox.pendingForActiveGroup();
-        expect(pendingDuringRace, isEmpty,
-            reason: 'in-flight rows are filtered out of the flush queue');
+      // While the background call is in flight, the outbox row must be
+      // marked dispatching and therefore excluded from the flush queue.
+      final pendingDuringRace = await outbox.pendingForActiveGroup();
+      expect(
+        pendingDuringRace,
+        isEmpty,
+        reason: 'in-flight rows are filtered out of the flush queue',
+      );
 
-        // The full unfiltered queue still contains the row (sanity: the
-        // row exists, it's just hidden from flush).
-        final allRows = await db.select(db.outboxEntries).get();
-        expect(allRows.where((r) => r.status == 'pending'), hasLength(1));
+      // The full unfiltered queue still contains the row (sanity: the
+      // row exists, it's just hidden from flush).
+      final allRows = await db.select(db.outboxEntries).get();
+      expect(allRows.where((r) => r.status == 'pending'), hasLength(1));
 
-        // Now resolve the background call and verify markDispatchComplete
-        // clears the flag.
-        pendingCall.complete(sampleSummary(id: 'server-id'));
-        await Future<void>.delayed(Duration.zero);
+      // Now resolve the background call and verify markDispatchComplete
+      // clears the flag.
+      pendingCall.complete(sampleSummary(id: 'server-id'));
+      await Future<void>.delayed(Duration.zero);
 
-        // Background success marks the row synced, so it stays out of the
-        // pending queue.
-        final pendingAfterResolve = await outbox.pendingForActiveGroup();
-        expect(pendingAfterResolve, isEmpty);
-        verify(
-          () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
-        ).called(1);
-      },
-    );
+      // Background success marks the row synced, so it stays out of the
+      // pending queue.
+      final pendingAfterResolve = await outbox.pendingForActiveGroup();
+      expect(pendingAfterResolve, isEmpty);
+      verify(
+        () => inner.createItem(any(), cancelToken: any(named: 'cancelToken')),
+      ).called(1);
+    });
   });
 }

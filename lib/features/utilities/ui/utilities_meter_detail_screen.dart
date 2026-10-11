@@ -84,8 +84,12 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
     final query = GoRouterState.of(context).uri.queryParameters;
 
     return meterAsync.when(
-      loading: () => const Scaffold(body: SafeArea(child: LoadingView())),
+      loading: () => Scaffold(
+        appBar: AppBar(),
+        body: SafeArea(child: LoadingView()),
+      ),
       error: (e, _) => Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: ErrorView(
             message: l10n.utilitiesErrorState,

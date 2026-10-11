@@ -110,11 +110,11 @@ class _RecipeScrapePreviewState extends State<RecipeScrapePreview> {
   }
 
   void _updateIngredient(
-      int index, {
-        num? quantity,
-        String? unit,
-        String? name,
-      }) {
+    int index, {
+    num? quantity,
+    String? unit,
+    String? name,
+  }) {
     final ingredients = List<ScrapedIngredient>.from(
       _state.recipe.ingredients ?? const <ScrapedIngredient>[],
     );
@@ -154,7 +154,6 @@ class _RecipeScrapePreviewState extends State<RecipeScrapePreview> {
     _emit();
   }
 
-
   String _normalizeDigits(String value) {
     const arabicIndic = '٠١٢٣٤٥٦٧٨٩';
     const easternArabic = '۰۱۲۳۴۵۶۷۸۹';
@@ -177,10 +176,9 @@ class _RecipeScrapePreviewState extends State<RecipeScrapePreview> {
   }
 
   num? _parseQuantity(String raw) {
-    var normalized = _normalizeDigits(raw.trim())
-        .replaceAll('٬', '')
-        .replaceAll('٫', '.')
-        .replaceAll(' ', '');
+    var normalized = _normalizeDigits(
+      raw.trim(),
+    ).replaceAll('٬', '').replaceAll('٫', '.').replaceAll(' ', '');
     if (normalized.isEmpty) return null;
 
     final languageCode = Localizations.localeOf(context).languageCode;
@@ -223,9 +221,7 @@ class _RecipeScrapePreviewState extends State<RecipeScrapePreview> {
 
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(
-          color: colors.info.withValues(alpha: 0.35),
-        ),
+        border: Border.all(color: colors.info.withValues(alpha: 0.35)),
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
       ),
       padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -345,7 +341,7 @@ class _RecipeScrapePreviewState extends State<RecipeScrapePreview> {
                   nameLabel: l10n.recipeCreateIngredientName,
                   quantityNumberError: l10n.recipeCreateValidationNumber,
                   quantityNonNegativeError:
-                  l10n.recipeCreateValidationNonNegative,
+                      l10n.recipeCreateValidationNonNegative,
                   removeTooltip: l10n.recipeCreateRemoveIngredient,
                   parseQuantity: _parseQuantity,
                   onQuantityChanged: (value) =>
@@ -360,9 +356,7 @@ class _RecipeScrapePreviewState extends State<RecipeScrapePreview> {
           const SizedBox(height: HoomiSpacing.lg),
           Text(
             l10n.recipeCreateTagChip,
-            style: textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Wrap(
@@ -493,10 +487,7 @@ class _IngredientEditor extends StatelessWidget {
           );
           final nameField = TextFormField(
             initialValue: ingredient.name,
-            decoration: InputDecoration(
-              labelText: nameLabel,
-              isDense: true,
-            ),
+            decoration: InputDecoration(labelText: nameLabel, isDense: true),
             textInputAction: TextInputAction.next,
             onChanged: onNameChanged,
           );

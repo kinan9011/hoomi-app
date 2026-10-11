@@ -64,6 +64,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       appearanceRoute,
       syncDiagnosticsRoute,
       adminShellRoute,
+      wardrobePublicShareRoute,
       sharedViewRoute,
     ],
   );

@@ -70,7 +70,9 @@ class SubscriptionGridCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         subscription.name,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 16),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleMedium?.copyWith(fontSize: 16),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -83,7 +85,9 @@ class SubscriptionGridCard extends StatelessWidget {
                   const SizedBox(height: HoomiSpacing.xs),
                   Text(
                     subscription.provider,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -103,7 +107,9 @@ class SubscriptionGridCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         nextBillingStr,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),

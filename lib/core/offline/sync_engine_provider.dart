@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/items/data/items_repository.dart';
 import '../../features/maintenance/data/maintenance_repository.dart';
 import '../../features/recipes/data/recipes_repository.dart';
 import '../../features/templates/data/templates_repository.dart';
+import '../../features/wardrobe/data/wardrobe_items_repository.dart';
 import '../api/dio_provider.dart';
 import '../network/connectivity_service.dart';
 import 'conflict_record_store.dart';
@@ -41,6 +44,9 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
     maintenanceRepository: MaintenanceRepository(ref.watch(dioProvider)),
     recipesRepository: RecipesRepository(ref.watch(dioProvider)),
     templatesRepository: TemplatesRepository(ref.watch(dioProvider)),
+    // Wave 7: raw (never cached) repository, so replaying an outbox entry
+    // can never re-trigger another outbox enqueue.
+    wardrobeItemsRepository: WardrobeItemsRepository(ref.watch(dioProvider)),
   );
 
   ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {
@@ -48,6 +54,16 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
       wasOnline: prev?.valueOrNull ?? false,
       isOnline: next.valueOrNull ?? false,
     );
+  });
+
+  // Switching group exposes that group's pending rows (the outbox is
+  // group-scoped) — push them right away instead of on the next flip.
+  ref.listen<int?>(outboxActiveGroupIdProvider, (prev, next) {
+    if (next != null &&
+        next != prev &&
+        ref.read(onlineStatusProvider).valueOrNull == true) {
+      unawaited(engine.flushOutbox());
+    }
   });
 
   // A fresh app launch that is already online still needs to flush any

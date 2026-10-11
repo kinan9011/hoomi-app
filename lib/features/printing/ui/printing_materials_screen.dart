@@ -73,7 +73,9 @@ class _PrintingMaterialsScreenState
           (e) => e.name == mode,
           orElse: () => PrintingViewMode.list,
         );
-        _viewMode = loaded == PrintingViewMode.table ? PrintingViewMode.list : loaded;
+        _viewMode = loaded == PrintingViewMode.table
+            ? PrintingViewMode.list
+            : loaded;
       }
     });
   }
@@ -225,19 +227,21 @@ class _PrintingMaterialsScreenState
     }
 
     // Extract unique materials & manufacturers for filters
-    final uniqueMaterials = state.filaments
-        .map((f) => f.material)
-        .where((m) => m.isNotEmpty)
-        .toSet()
-        .toList()
-      ..sort();
+    final uniqueMaterials =
+        state.filaments
+            .map((f) => f.material)
+            .where((m) => m.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
 
-    final uniqueManufacturers = state.filaments
-        .map((f) => f.manufacturer)
-        .whereType<ManufacturerOut>()
-        .toSet()
-        .toList()
-      ..sort((a, b) => a.name.compareTo(b.name));
+    final uniqueManufacturers =
+        state.filaments
+            .map((f) => f.manufacturer)
+            .whereType<ManufacturerOut>()
+            .toSet()
+            .toList()
+          ..sort((a, b) => a.name.compareTo(b.name));
 
     // Filter filaments list locally
     final filteredFilaments = state.filaments.where((f) {
@@ -246,7 +250,9 @@ class _PrintingMaterialsScreenState
         final nameMatch = f.name.toLowerCase().contains(query);
         final materialMatch = f.material.toLowerCase().contains(query);
         final colorNameMatch = f.colorName.toLowerCase().contains(query);
-        final mfgMatch = (f.manufacturer?.name ?? '').toLowerCase().contains(query);
+        final mfgMatch = (f.manufacturer?.name ?? '').toLowerCase().contains(
+          query,
+        );
         if (!nameMatch && !materialMatch && !colorNameMatch && !mfgMatch) {
           return false;
         }
@@ -305,7 +311,9 @@ class _PrintingMaterialsScreenState
                               filled: true,
                               fillColor: colors.surfaceAlt,
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(HoomiSpacing.sm),
+                                borderRadius: BorderRadius.circular(
+                                  HoomiSpacing.sm,
+                                ),
                                 borderSide: BorderSide.none,
                               ),
                               contentPadding: const EdgeInsets.symmetric(
@@ -368,9 +376,11 @@ class _PrintingMaterialsScreenState
               ],
             ),
             IconButton(
-              icon: Icon(_viewMode == PrintingViewMode.list
-                  ? Icons.grid_view
-                  : Icons.view_list),
+              icon: Icon(
+                _viewMode == PrintingViewMode.list
+                    ? Icons.grid_view
+                    : Icons.view_list,
+              ),
               tooltip: _viewMode == PrintingViewMode.list
                   ? l10n.printingMaterialsViewGrid
                   : l10n.printingMaterialsViewList,
@@ -521,7 +531,8 @@ class _PrintingMaterialsScreenState
     if (_selectedManufacturerId != null) {
       final mfg = uniqueManufacturers.firstWhere(
         (m) => m.id == _selectedManufacturerId,
-        orElse: () => ManufacturerOut(id: _selectedManufacturerId!, name: 'Unknown'),
+        orElse: () =>
+            ManufacturerOut(id: _selectedManufacturerId!, name: 'Unknown'),
       );
       chips.add(
         Chip(
@@ -542,10 +553,12 @@ class _PrintingMaterialsScreenState
       ),
       child: Row(
         children: chips
-            .map((c) => Padding(
-                  padding: const EdgeInsets.only(right: HoomiSpacing.xs),
-                  child: c,
-                ))
+            .map(
+              (c) => Padding(
+                padding: const EdgeInsets.only(right: HoomiSpacing.xs),
+                child: c,
+              ),
+            )
             .toList(),
       ),
     );
@@ -722,10 +735,7 @@ class _FilamentCardWithMenu extends StatelessWidget {
                   children: [
                     Icon(Icons.delete_outline, color: colors.danger),
                     const SizedBox(width: HoomiSpacing.sm),
-                    Text(
-                      l10n.delete,
-                      style: TextStyle(color: colors.danger),
-                    ),
+                    Text(l10n.delete, style: TextStyle(color: colors.danger)),
                   ],
                 ),
               ),
@@ -813,7 +823,9 @@ class _FilamentGridCard extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: colors.accentSoft.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+                        borderRadius: BorderRadius.circular(
+                          HoomiSpacing.radiusXs,
+                        ),
                       ),
                       child: Text(
                         filament.material.toUpperCase(),
@@ -881,10 +893,7 @@ class _FilamentGridCard extends StatelessWidget {
                     children: [
                       Icon(Icons.delete_outline, color: colors.danger),
                       const SizedBox(width: HoomiSpacing.sm),
-                      Text(
-                        l10n.delete,
-                        style: TextStyle(color: colors.danger),
-                      ),
+                      Text(l10n.delete, style: TextStyle(color: colors.danger)),
                     ],
                   ),
                 ),
@@ -957,7 +966,8 @@ class _MaterialsFilterSheet extends StatefulWidget {
   final String? initialType;
   final String? initialMaterial;
   final String? initialManufacturerId;
-  final Function(String? type, String? material, String? manufacturerId) onApply;
+  final Function(String? type, String? material, String? manufacturerId)
+  onApply;
 
   @override
   State<_MaterialsFilterSheet> createState() => _MaterialsFilterSheetState();
@@ -997,9 +1007,9 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
             children: [
               Text(
                 l10n.printingMaterialsFilterTitle,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
               ),
               TextButton(
                 onPressed: () {
@@ -1020,17 +1030,14 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
           Text(
             l10n.printingMaterialsFilterType,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: colors.inkSoft,
-                ),
+              fontWeight: FontWeight.bold,
+              color: colors.inkSoft,
+            ),
           ),
           const SizedBox(height: HoomiSpacing.xs),
           SegmentedButton<String?>(
             segments: [
-              ButtonSegment<String?>(
-                value: null,
-                label: Text(l10n.all),
-              ),
+              ButtonSegment<String?>(value: null, label: Text(l10n.all)),
               ButtonSegment<String?>(
                 value: 'filament',
                 label: Text(l10n.printingFilamentTypeFilament),
@@ -1053,9 +1060,9 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
             Text(
               l10n.printingMaterialsFilterMaterial,
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: colors.inkSoft,
-                  ),
+                fontWeight: FontWeight.bold,
+                color: colors.inkSoft,
+              ),
             ),
             const SizedBox(height: HoomiSpacing.xs),
             SizedBox(
@@ -1078,7 +1085,9 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
                       padding: const EdgeInsets.only(right: HoomiSpacing.xs),
                       child: ChoiceChip(
                         label: Text(mat.toUpperCase()),
-                        selected: _selectedMaterial?.toLowerCase() == mat.toLowerCase(),
+                        selected:
+                            _selectedMaterial?.toLowerCase() ==
+                            mat.toLowerCase(),
                         onSelected: (selected) {
                           setState(() {
                             _selectedMaterial = selected ? mat : null;
@@ -1098,9 +1107,9 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
             Text(
               l10n.printingMaterialsFilterManufacturer,
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: colors.inkSoft,
-                  ),
+                fontWeight: FontWeight.bold,
+                color: colors.inkSoft,
+              ),
             ),
             const SizedBox(height: HoomiSpacing.xs),
             SizedBox(
@@ -1140,7 +1149,11 @@ class _MaterialsFilterSheetState extends State<_MaterialsFilterSheet> {
 
           ElevatedButton(
             onPressed: () {
-              widget.onApply(_selectedType, _selectedMaterial, _selectedManufacturerId);
+              widget.onApply(
+                _selectedType,
+                _selectedMaterial,
+                _selectedManufacturerId,
+              );
               Navigator.of(context).pop();
             },
             style: ElevatedButton.styleFrom(

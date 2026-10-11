@@ -230,6 +230,15 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
         deleteStatus: RecipeMutationStatus.success,
         clearDetail: true,
       );
+    } on QueuedOfflineException catch (e) {
+      // Queued in the offline outbox (already removed from the local cache):
+      // treat as success, keeping the exception so the UI can say so.
+      if (!mounted) return;
+      state = state.copyWith(
+        deleteStatus: RecipeMutationStatus.success,
+        deleteError: e,
+        clearDetail: true,
+      );
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -479,6 +488,9 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
         cancelToken: _cancelToken,
       );
       await _loadDetail(refreshing: true);
+    } on QueuedOfflineException {
+      // Saved to the offline outbox; let the caller report it as such.
+      rethrow;
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;

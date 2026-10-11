@@ -37,8 +37,8 @@ class FoodStatsGrid extends ConsumerWidget {
         value: isLoading
             ? null
             : NumberFormat.compactSimpleCurrency(
-          locale: locale,
-        ).format(stats?.stockValue ?? 0),
+                locale: locale,
+              ).format(stats?.stockValue ?? 0),
       ),
       StatCard(
         icon: Icons.favorite_outline,
@@ -61,11 +61,7 @@ class FoodStatsGrid extends ConsumerWidget {
           spacing: density.gap,
           runSpacing: density.gap,
           children: [
-            for (final card in cards)
-              SizedBox(
-                width: itemWidth,
-                child: card,
-              ),
+            for (final card in cards) SizedBox(width: itemWidth, child: card),
           ],
         );
       },

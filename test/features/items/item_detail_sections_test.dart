@@ -132,17 +132,6 @@ Map<String, List<ItemAttachment>> groupAttachments(
 // Widget wrapper
 // ---------------------------------------------------------------------------
 
-Widget _wrap(Widget child) {
-  return ProviderScope(
-    child: MaterialApp(
-      theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(body: SingleChildScrollView(child: child)),
-    ),
-  );
-}
-
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------

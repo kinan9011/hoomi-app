@@ -89,34 +89,29 @@ class EnvelopesListController extends StateNotifier<EnvelopesListState> {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[EnvelopesListController] load failed');
-      state = state.copyWith(
-        status: EnvelopesListStatus.error,
-        error: e,
-      );
+      state = state.copyWith(status: EnvelopesListStatus.error, error: e);
     } catch (e, st) {
       if (!mounted) return;
       printError(e, st, '[EnvelopesListController] load failed');
-      state = state.copyWith(
-        status: EnvelopesListStatus.error,
-        error: e,
-      );
+      state = state.copyWith(status: EnvelopesListStatus.error, error: e);
     }
   }
 }
 
 final envelopesListControllerProvider =
-    StateNotifierProvider.autoDispose<EnvelopesListController, EnvelopesListState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        final controller = EnvelopesListController(
-          repository: ref.read(expensesRepositoryProvider),
-          cancelToken: cancelToken,
-        );
-        controller.load();
-        return controller;
-      },
-    );
+    StateNotifierProvider.autoDispose<
+      EnvelopesListController,
+      EnvelopesListState
+    >((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final controller = EnvelopesListController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+      );
+      controller.load();
+      return controller;
+    });
 
 // ─── Form (create + edit) ────────────────────────────────────────────────────
 
@@ -172,9 +167,11 @@ class EnvelopeFormController extends StateNotifier<EnvelopeFormState> {
   }) : _repository = repository,
        _cancelToken = cancelToken,
        _editId = editId,
-       super(editId == null
-           ? const EnvelopeFormState.createInitial()
-           : _loadEdit(repository, cancelToken, editId));
+       super(
+         editId == null
+             ? const EnvelopeFormState.createInitial()
+             : _loadEdit(repository, cancelToken, editId),
+       );
 
   final ExpensesRepository _repository;
   final CancelToken _cancelToken;
@@ -228,10 +225,7 @@ class EnvelopeFormController extends StateNotifier<EnvelopeFormState> {
     bool? rolloverSurplus,
     String? notes,
   }) async {
-    state = state.copyWith(
-      status: EnvelopeFormStatus.saving,
-      clearError: true,
-    );
+    state = state.copyWith(status: EnvelopeFormStatus.saving, clearError: true);
     try {
       final EnvelopeOutV2 result;
       switch (state.mode) {
@@ -295,27 +289,18 @@ class EnvelopeFormController extends StateNotifier<EnvelopeFormState> {
           break;
       }
       if (!mounted) return result;
-      state = state.copyWith(
-        status: EnvelopeFormStatus.saved,
-        draft: result,
-      );
+      state = state.copyWith(status: EnvelopeFormStatus.saved, draft: result);
       return result;
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return null;
       if (!mounted) return null;
       printError(e, null, '[EnvelopeFormController] submit failed');
-      state = state.copyWith(
-        status: EnvelopeFormStatus.error,
-        error: e,
-      );
+      state = state.copyWith(status: EnvelopeFormStatus.error, error: e);
       return null;
     } catch (e, st) {
       if (!mounted) return null;
       printError(e, st, '[EnvelopeFormController] submit failed');
-      state = state.copyWith(
-        status: EnvelopeFormStatus.error,
-        error: e,
-      );
+      state = state.copyWith(status: EnvelopeFormStatus.error, error: e);
       return null;
     }
   }
@@ -323,17 +308,15 @@ class EnvelopeFormController extends StateNotifier<EnvelopeFormState> {
 
 /// Key: nullable envelope id. null = create mode, non-null = edit mode.
 final envelopeFormControllerProvider = StateNotifierProvider.autoDispose
-    .family<EnvelopeFormController, EnvelopeFormState, String?>(
-      (ref, editId) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return EnvelopeFormController(
-          repository: ref.read(expensesRepositoryProvider),
-          cancelToken: cancelToken,
-          editId: editId,
-        );
-      },
-    );
+    .family<EnvelopeFormController, EnvelopeFormState, String?>((ref, editId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return EnvelopeFormController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+        editId: editId,
+      );
+    });
 
 // ─── Detail (envelope + forecast + funding events) ──────────────────────────
 
@@ -407,10 +390,7 @@ class EnvelopeDetailController extends StateNotifier<EnvelopeDetailState> {
           _envelopeId,
           cancelToken: _cancelToken,
         ),
-        _repository.fetchFundingEvents(
-          _envelopeId,
-          cancelToken: _cancelToken,
-        ),
+        _repository.fetchFundingEvents(_envelopeId, cancelToken: _cancelToken),
       ]);
       if (!mounted) return;
       state = state.copyWith(
@@ -464,14 +444,15 @@ class EnvelopeDetailController extends StateNotifier<EnvelopeDetailState> {
 }
 
 final envelopeDetailControllerProvider = StateNotifierProvider.autoDispose
-    .family<EnvelopeDetailController, EnvelopeDetailState, String>(
-      (ref, envelopeId) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return EnvelopeDetailController(
-          repository: ref.read(expensesRepositoryProvider),
-          cancelToken: cancelToken,
-          envelopeId: envelopeId,
-        );
-      },
-    );
+    .family<EnvelopeDetailController, EnvelopeDetailState, String>((
+      ref,
+      envelopeId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return EnvelopeDetailController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+        envelopeId: envelopeId,
+      );
+    });

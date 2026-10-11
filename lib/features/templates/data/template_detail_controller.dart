@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../items/models/item_models.dart';
 import 'templates_repository.dart';
 
@@ -123,6 +124,17 @@ class TemplateDetailController extends StateNotifier<TemplateDetailState> {
         cancelToken: _cancelToken,
       );
       if (mounted && context.mounted) Navigator.of(context).maybePop();
+    } on QueuedOfflineException {
+      // Queued in the offline outbox (already removed from the local cache):
+      // behave like a successful delete.
+      if (mounted && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.savedOfflineWillSync),
+          ),
+        );
+        Navigator.of(context).maybePop();
+      }
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TemplateDetailController] deleteTemplate failed');

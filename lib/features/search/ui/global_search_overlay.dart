@@ -6,25 +6,39 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/routing/adaptive_shell.dart';
 import '../../../core/routing/app_router.dart';
+import '../../../core/routing/module_drawer.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../_shared/module_definitions.dart';
+import '../../_shared/providers.dart';
+import '../../expenses/data/expenses_repository.dart';
+import '../../expenses/models/expenses_models.dart';
+import '../../expenses/models/transaction_query.dart';
 import '../../food/data/food_repository.dart';
 import '../../food/models/food_models.dart';
 import '../../items/data/items_repository.dart';
 import '../../items/models/item_models.dart';
 import '../../locations/data/locations_repository.dart';
 import '../../locations/models/location_models.dart';
+import '../../maintenance/data/maintenance_repository.dart';
+import '../../printing/data/printing_repository.dart';
+import '../../printing/models/printing_models.dart';
 import '../../recipes/data/recipes_repository.dart';
 import '../../recipes/models/recipe_models.dart';
 import '../../shopping/data/shopping_repository.dart';
 import '../../shopping/models/shopping_models.dart';
+import '../../subscription_tracker/data/subscription_tracker_repository.dart';
+import '../../subscription_tracker/models/subscription_tracker_models.dart';
 import '../../supplies/data/supplies_repository.dart';
 import '../../supplies/models/supplies_models.dart';
 import '../../tags/data/tags_repository.dart';
 import '../../tags/models/tag_models.dart';
+import '../../wardrobe/data/wardrobe_items_repository.dart';
+import '../../wardrobe/models/wardrobe_core_models.dart';
 import '../data/recent_searches_store.dart';
 import 'search_result_tile.dart';
 
@@ -78,6 +92,12 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
   List<LocationSummary> _locationResults = [];
   List<RecipeOutSummary> _recipeResults = [];
   List<ShoppingListOut> _shoppingResults = [];
+  List<WardrobeSearchHit> _wardrobeResults = [];
+  List<TransactionOut> _transactionResults = [];
+  List<TrackedSubscriptionOut> _subscriptionResults = [];
+  List<MaintenanceEntrySummary> _maintenanceResults = [];
+  List<SpoolOut> _spoolResults = [];
+  List<RouteSpec> _screenResults = [];
   List<String> _recentSearches = [];
   bool _isLoading = false;
   bool _showShopping = true;
@@ -103,18 +123,28 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
     super.dispose();
   }
 
+  void _clearResults() {
+    _results = [];
+    _foodResults = [];
+    _supplyResults = [];
+    _tagResults = [];
+    _locationResults = [];
+    _recipeResults = [];
+    _shoppingResults = [];
+    _wardrobeResults = [];
+    _transactionResults = [];
+    _subscriptionResults = [];
+    _maintenanceResults = [];
+    _spoolResults = [];
+    _screenResults = [];
+  }
+
   void _onSearchChanged(String value) {
     _debounce?.cancel();
     final trimmed = value.trim();
     if (trimmed.length < Env.searchMinChars) {
       setState(() {
-        _results = [];
-        _foodResults = [];
-        _supplyResults = [];
-        _tagResults = [];
-        _locationResults = [];
-        _recipeResults = [];
-        _shoppingResults = [];
+        _clearResults();
         _error = null;
       });
       return;
@@ -125,32 +155,155 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
     );
   }
 
+  /// Runs [body] and returns [fallback] on any failure, so one source dying
+  /// (a flaky endpoint, a disabled/402 module slipping through) never blanks
+  /// the whole results screen — matches the dashboard upcoming-strip pattern.
+  Future<T> _safe<T>(
+    String source,
+    T fallback,
+    Future<T> Function() body,
+  ) async {
+    try {
+      return await body();
+    } catch (e) {
+      printLog('[GlobalSearchOverlay] $source failed: $e');
+      return fallback;
+    }
+  }
+
   Future<void> _executeSearch(String query) async {
     setState(() {
       _isLoading = true;
       _error = null;
     });
 
+    final usable = ref.read(usableModulesProvider);
+    bool isUsable(HoomiModule module) => usable.contains(module.id);
+
     try {
-      final itemsFuture = ref
-          .read(itemsRepositoryProvider)
-          .fetchItems(ItemsQuery(search: query, pageSize: 10));
-      final foodFuture = ref
-          .read(foodRepositoryProvider)
-          .fetchFoodItems(FoodItemQuery(q: query, limit: 5));
-      final suppliesFuture = ref
-          .read(suppliesRepositoryProvider)
-          .fetchSupplyItems(SupplyItemQuery(search: query, pageSize: 5));
-      final tagsFuture = ref.read(tagsRepositoryProvider).fetchTags();
-      final locationsFuture = ref
-          .read(locationsRepositoryProvider)
-          .fetchLocations();
-      final recipesFuture = ref
-          .read(recipesRepositoryProvider)
-          .fetchRecipes(RecipeQuery(q: query));
-      final shoppingFuture = ref
-          .read(shoppingRepositoryProvider)
-          .fetchLists(const ShoppingListQuery());
+      final itemsFuture = _safe(
+        'items',
+        const ItemsPage(page: 1, pageSize: 10, total: 0, items: []),
+        () => ref
+            .read(itemsRepositoryProvider)
+            .fetchItems(ItemsQuery(search: query, pageSize: 10)),
+      );
+      final foodFuture = isUsable(HoomiModule.food)
+          ? _safe(
+              'food',
+              const FoodItemPaginatedResult(items: [], total: 0),
+              () => ref
+                  .read(foodRepositoryProvider)
+                  .fetchFoodItems(FoodItemQuery(q: query, limit: 5)),
+            )
+          : Future.value(const FoodItemPaginatedResult(items: [], total: 0));
+      final suppliesFuture = isUsable(HoomiModule.supplies)
+          ? _safe(
+              'supplies',
+              const SupplyItemPaginatedResult(items: [], total: 0),
+              () => ref
+                  .read(suppliesRepositoryProvider)
+                  .fetchSupplyItems(
+                    SupplyItemQuery(search: query, pageSize: 5),
+                  ),
+            )
+          : Future.value(const SupplyItemPaginatedResult(items: [], total: 0));
+      final tagsFuture = _safe(
+        'tags',
+        const <InventoryTag>[],
+        () => ref.read(tagsRepositoryProvider).fetchTags(),
+      );
+      final locationsFuture = _safe(
+        'locations',
+        const <LocationSummary>[],
+        () => ref.read(locationsRepositoryProvider).fetchLocations(),
+      );
+      final recipesFuture = isUsable(HoomiModule.recipes)
+          ? _safe(
+              'recipes',
+              const <RecipeOutSummary>[],
+              () => ref
+                  .read(recipesRepositoryProvider)
+                  .fetchRecipes(RecipeQuery(q: query)),
+            )
+          : Future.value(const <RecipeOutSummary>[]);
+      final shoppingFuture = isUsable(HoomiModule.shopping)
+          ? _safe(
+              'shopping',
+              const <ShoppingListOut>[],
+              () => ref
+                  .read(shoppingRepositoryProvider)
+                  .fetchLists(const ShoppingListQuery()),
+            )
+          : Future.value(const <ShoppingListOut>[]);
+      final wardrobeFuture = isUsable(HoomiModule.wardrobe)
+          ? _safe(
+              'wardrobe',
+              const <WardrobeSearchHit>[],
+              () async =>
+                  (await ref
+                          .read(wardrobeItemsRepositoryProvider)
+                          .search(
+                            WardrobeSearchRequest(query: query, limit: 5),
+                          ))
+                      .hits,
+            )
+          : Future.value(const <WardrobeSearchHit>[]);
+      final transactionsFuture = isUsable(HoomiModule.expenses)
+          ? _safe(
+              'transactions',
+              const <TransactionOut>[],
+              () async =>
+                  (await ref
+                          .read(expensesRepositoryProvider)
+                          .fetchTransactions(
+                            TransactionQuery(
+                              page: 1,
+                              pageSize: 5,
+                              keyword: query,
+                            ),
+                          ))
+                      .transactions,
+            )
+          : Future.value(const <TransactionOut>[]);
+      final subscriptionsFuture = isUsable(HoomiModule.subscriptionTracker)
+          ? _safe(
+              'subscriptions',
+              const <TrackedSubscriptionOut>[],
+              () async =>
+                  (await ref
+                          .read(subscriptionTrackerRepositoryProvider)
+                          .fetchSubscriptions(
+                            query: SubscriptionListQuery(
+                              search: query,
+                              limit: 5,
+                            ),
+                          ))
+                      .data,
+            )
+          : Future.value(const <TrackedSubscriptionOut>[]);
+      final maintenanceFuture = isUsable(HoomiModule.maintenance)
+          ? _safe(
+              'maintenance',
+              const <MaintenanceEntrySummary>[],
+              () async =>
+                  (await ref
+                          .read(maintenanceRepositoryProvider)
+                          .fetchMaintenance(
+                            status: 'scheduled',
+                            page: 1,
+                            pageSize: 50,
+                          ))
+                      .items,
+            )
+          : Future.value(const <MaintenanceEntrySummary>[]);
+      final spoolsFuture = isUsable(HoomiModule.printing)
+          ? _safe(
+              'printing',
+              const <SpoolOut>[],
+              () => ref.read(printingRepositoryProvider).fetchSpools(),
+            )
+          : Future.value(const <SpoolOut>[]);
 
       final results = await Future.wait([
         itemsFuture,
@@ -160,6 +313,11 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
         locationsFuture,
         recipesFuture,
         shoppingFuture,
+        wardrobeFuture,
+        transactionsFuture,
+        subscriptionsFuture,
+        maintenanceFuture,
+        spoolsFuture,
       ]);
 
       if (!mounted) return;
@@ -171,6 +329,11 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
       final locationsList = results[4] as List<LocationSummary>;
       final recipeList = results[5] as List<RecipeOutSummary>;
       final shoppingList = results[6] as List<ShoppingListOut>;
+      final wardrobeList = results[7] as List<WardrobeSearchHit>;
+      final transactionList = results[8] as List<TransactionOut>;
+      final subscriptionList = results[9] as List<TrackedSubscriptionOut>;
+      final maintenanceList = results[10] as List<MaintenanceEntrySummary>;
+      final spoolList = results[11] as List<SpoolOut>;
 
       final lower = query.toLowerCase();
       final filteredTags = tagsList
@@ -185,6 +348,21 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
           .where((l) => l.name.toLowerCase().contains(lower))
           .take(5)
           .toList(growable: false);
+      final filteredMaintenance = maintenanceList
+          .where((m) => m.name.toLowerCase().contains(lower))
+          .take(5)
+          .toList(growable: false);
+      final filteredSpools = spoolList
+          .where(
+            (s) => (s.filament?.name ?? s.lotNumber ?? '')
+                .toLowerCase()
+                .contains(lower),
+          )
+          .take(5)
+          .toList(growable: false);
+      final screenResults = drawerEntries(
+        enabled: usable,
+      ).where((r) => !r.params.contains('id')).toList(growable: false);
 
       setState(() {
         _results = itemsPage.items;
@@ -194,6 +372,12 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
         _locationResults = filteredLocations;
         _recipeResults = recipeList;
         _shoppingResults = filteredShopping;
+        _wardrobeResults = wardrobeList;
+        _transactionResults = transactionList;
+        _subscriptionResults = subscriptionList;
+        _maintenanceResults = filteredMaintenance;
+        _spoolResults = filteredSpools;
+        _screenResults = screenResults;
         _isLoading = false;
       });
 
@@ -206,13 +390,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
       final l10n = AppLocalizations.of(context)!;
       setState(() {
         _error = l10n.globalSearchError;
-        _results = [];
-        _foodResults = [];
-        _supplyResults = [];
-        _tagResults = [];
-        _locationResults = [];
-        _recipeResults = [];
-        _shoppingResults = [];
+        _clearResults();
         _isLoading = false;
       });
     }
@@ -290,6 +468,16 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
       );
     }
 
+    final matchingScreens = _screenResults
+        .where(
+          (r) => drawerLabel(
+            r.id,
+            l10n,
+          ).toLowerCase().contains(queryText.toLowerCase()),
+        )
+        .take(8)
+        .toList(growable: false);
+
     final hasAnyResults =
         _results.isNotEmpty ||
         _foodResults.isNotEmpty ||
@@ -297,6 +485,12 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
         _tagResults.isNotEmpty ||
         _locationResults.isNotEmpty ||
         _recipeResults.isNotEmpty ||
+        _wardrobeResults.isNotEmpty ||
+        _transactionResults.isNotEmpty ||
+        _subscriptionResults.isNotEmpty ||
+        _maintenanceResults.isNotEmpty ||
+        _spoolResults.isNotEmpty ||
+        matchingScreens.isNotEmpty ||
         (_showShopping && _shoppingResults.isNotEmpty);
 
     // No results.
@@ -310,14 +504,18 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
 
     // Results list.
     if (hasAnyResults) {
-      final hasPantryResults =
+      final hasOtherResults =
           _foodResults.isNotEmpty ||
           _supplyResults.isNotEmpty ||
           _tagResults.isNotEmpty ||
           _locationResults.isNotEmpty ||
-          _recipeResults.isNotEmpty;
-
-      final otherPantryResults = hasPantryResults;
+          _recipeResults.isNotEmpty ||
+          _wardrobeResults.isNotEmpty ||
+          _transactionResults.isNotEmpty ||
+          _subscriptionResults.isNotEmpty ||
+          _maintenanceResults.isNotEmpty ||
+          _spoolResults.isNotEmpty ||
+          matchingScreens.isNotEmpty;
 
       return ListView(
         children: [
@@ -330,7 +528,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
               spacing: HoomiSpacing.sm,
               children: [
                 FilterChip(
-                  label: const Text('Shopping'),
+                  label: Text(l10n.shoppingModule),
                   selected: _showShopping,
                   onSelected: (v) => setState(() => _showShopping = v),
                 ),
@@ -347,9 +545,8 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
                 onTap: () => _onResultTap(item),
               );
             }),
-          if (otherPantryResults ||
-              (_showShopping && _shoppingResults.isNotEmpty))
-            _PantrySearchSection(
+          if (hasOtherResults || (_showShopping && _shoppingResults.isNotEmpty))
+            _OtherSearchSection(
               foodResults: _foodResults,
               supplyResults: _supplyResults,
               tagResults: _tagResults,
@@ -358,8 +555,15 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
               shoppingResults: _showShopping
                   ? _shoppingResults
                   : const <ShoppingListOut>[],
+              wardrobeResults: _wardrobeResults,
+              transactionResults: _transactionResults,
+              subscriptionResults: _subscriptionResults,
+              maintenanceResults: _maintenanceResults,
+              spoolResults: _spoolResults,
+              screenResults: matchingScreens,
               onClose: () => Navigator.of(context).pop(),
               onNavigate: (route) => context.go(route),
+              onOpenScreen: (route) => openModuleRoute(context, route),
             ),
         ],
       );
@@ -411,19 +615,27 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
   }
 }
 
-/// Displays pantry domain results (food items, supplies, tags, locations,
-/// recipes, shopping lists) in a labelled section below the main items
-/// results.
-class _PantrySearchSection extends StatelessWidget {
-  const _PantrySearchSection({
+/// Displays every non-item domain's results (pantry, wardrobe, expenses,
+/// subscriptions, maintenance, printing, shopping) plus a "Screens" section
+/// for name-based navigation, each in its own labelled group below the main
+/// items results.
+class _OtherSearchSection extends StatelessWidget {
+  const _OtherSearchSection({
     required this.foodResults,
     required this.supplyResults,
     required this.tagResults,
     required this.locationResults,
     required this.recipeResults,
     required this.shoppingResults,
+    required this.wardrobeResults,
+    required this.transactionResults,
+    required this.subscriptionResults,
+    required this.maintenanceResults,
+    required this.spoolResults,
+    required this.screenResults,
     required this.onClose,
     required this.onNavigate,
+    required this.onOpenScreen,
   });
 
   final List<FoodItemOut> foodResults;
@@ -432,12 +644,20 @@ class _PantrySearchSection extends StatelessWidget {
   final List<LocationSummary> locationResults;
   final List<RecipeOutSummary> recipeResults;
   final List<ShoppingListOut> shoppingResults;
+  final List<WardrobeSearchHit> wardrobeResults;
+  final List<TransactionOut> transactionResults;
+  final List<TrackedSubscriptionOut> subscriptionResults;
+  final List<MaintenanceEntrySummary> maintenanceResults;
+  final List<SpoolOut> spoolResults;
+  final List<RouteSpec> screenResults;
   final VoidCallback onClose;
   final void Function(String route) onNavigate;
+  final void Function(String route) onOpenScreen;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final rows = <Widget>[];
     bool addedAny = false;
 
@@ -469,7 +689,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (foodResults.isNotEmpty) {
-      addSectionHeader('Food');
+      addSectionHeader(l10n.foodModule);
       for (final food in foodResults) {
         addDivider();
         rows.add(
@@ -487,7 +707,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (supplyResults.isNotEmpty) {
-      addSectionHeader('Supplies');
+      addSectionHeader(l10n.suppliesModule);
       for (final supply in supplyResults) {
         addDivider();
         rows.add(
@@ -508,7 +728,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (tagResults.isNotEmpty) {
-      addSectionHeader('Tags');
+      addSectionHeader(l10n.navTags);
       for (final tag in tagResults) {
         addDivider();
         rows.add(
@@ -518,7 +738,7 @@ class _PantrySearchSection extends StatelessWidget {
             subtitle: tag.description.isNotEmpty ? Text(tag.description) : null,
             onTap: () {
               onClose();
-              onNavigate(Routes.tags_);
+              onNavigate(Routes.tagDetail_(id: tag.id));
             },
           ),
         );
@@ -527,7 +747,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (locationResults.isNotEmpty) {
-      addSectionHeader('Locations');
+      addSectionHeader(l10n.locationsModule);
       for (final location in locationResults) {
         addDivider();
         rows.add(
@@ -545,7 +765,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (recipeResults.isNotEmpty) {
-      addSectionHeader('Recipes');
+      addSectionHeader(l10n.recipesModule);
       for (final recipe in recipeResults) {
         addDivider();
         rows.add(
@@ -563,7 +783,7 @@ class _PantrySearchSection extends StatelessWidget {
     }
 
     if (shoppingResults.isNotEmpty) {
-      addSectionHeader('Shopping Lists');
+      addSectionHeader(l10n.shoppingListsTitle);
       for (final list in shoppingResults) {
         addDivider();
         rows.add(
@@ -573,6 +793,114 @@ class _PantrySearchSection extends StatelessWidget {
             onTap: () {
               onClose();
               onNavigate(Routes.shoppingListDetail_(id: list.id));
+            },
+          ),
+        );
+        addedAny = true;
+      }
+    }
+
+    if (wardrobeResults.isNotEmpty) {
+      addSectionHeader(l10n.wardrobeModule);
+      for (final hit in wardrobeResults) {
+        addDivider();
+        rows.add(
+          ListTile(
+            leading: const Icon(Icons.checkroom_outlined),
+            title: Text(hit.name),
+            onTap: () {
+              onClose();
+              onNavigate(Routes.wardrobeItemDetail_(id: hit.itemId));
+            },
+          ),
+        );
+        addedAny = true;
+      }
+    }
+
+    if (transactionResults.isNotEmpty) {
+      addSectionHeader(l10n.expensesModule);
+      for (final tx in transactionResults) {
+        addDivider();
+        rows.add(
+          ListTile(
+            leading: const Icon(Icons.receipt_long_outlined),
+            title: Text(tx.comment.isNotEmpty ? tx.comment : tx.merchant),
+            onTap: () {
+              onClose();
+              onNavigate(Routes.expensesTransactionDetail_(txId: tx.id));
+            },
+          ),
+        );
+        addedAny = true;
+      }
+    }
+
+    if (subscriptionResults.isNotEmpty) {
+      addSectionHeader(l10n.subTrackerModule);
+      for (final sub in subscriptionResults) {
+        addDivider();
+        rows.add(
+          ListTile(
+            leading: const Icon(Icons.subscriptions_outlined),
+            title: Text(sub.name),
+            onTap: () {
+              onClose();
+              onNavigate(Routes.subscriptionTrackerDetail_(id: sub.id));
+            },
+          ),
+        );
+        addedAny = true;
+      }
+    }
+
+    if (maintenanceResults.isNotEmpty) {
+      addSectionHeader(l10n.maintenanceModule);
+      for (final entry in maintenanceResults) {
+        addDivider();
+        rows.add(
+          ListTile(
+            leading: const Icon(Icons.build_outlined),
+            title: Text(entry.name),
+            onTap: () {
+              onClose();
+              onNavigate(Routes.itemsDetail_(id: entry.itemId));
+            },
+          ),
+        );
+        addedAny = true;
+      }
+    }
+
+    if (spoolResults.isNotEmpty) {
+      addSectionHeader(l10n.threeDPrintingModule);
+      for (final spool in spoolResults) {
+        addDivider();
+        rows.add(
+          ListTile(
+            leading: const Icon(Icons.print_outlined),
+            title: Text(spool.filament?.name ?? spool.lotNumber ?? spool.id),
+            onTap: () {
+              onClose();
+              onNavigate(Routes.printingSpoolDetail_(id: spool.id));
+            },
+          ),
+        );
+        addedAny = true;
+      }
+    }
+
+    if (screenResults.isNotEmpty) {
+      addSectionHeader(l10n.globalSearchScreensSection);
+      for (final screen in screenResults) {
+        addDivider();
+        rows.add(
+          ListTile(
+            leading: Icon(drawerIcon(screen.id)),
+            title: Text(drawerLabel(screen.id, l10n)),
+            onTap: () {
+              onClose();
+              onOpenScreen(screen.path);
             },
           ),
         );

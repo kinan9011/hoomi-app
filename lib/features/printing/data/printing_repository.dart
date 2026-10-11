@@ -779,10 +779,7 @@ class PrintingRepository {
     String? color,
     CancelToken? cancelToken,
   }) async {
-    final query = <String, dynamic>{
-      'page': page,
-      'limit': limit,
-    };
+    final query = <String, dynamic>{'page': page, 'limit': limit};
     void putIfNotEmpty(String key, String? value) {
       if (value != null && value.isNotEmpty) query[key] = value;
     }
@@ -813,7 +810,7 @@ class PrintingRepository {
       if (!map.containsKey('items')) {
         map['items'] = map['data'] ?? map['filaments'] ?? map['results'] ?? [];
       }
-// Normalise legacy / snake_case keys the freezed `ExternalFilament`
+      // Normalise legacy / snake_case keys the freezed `ExternalFilament`
       // parser expects. Note: the backend sends BOTH `id` (catalog DB row
       // UUID) and `externalId` (upstream SKU like `3dxtech_asa_*`) — these
       // must stay distinct; see `ExternalFilament.externalId` doc.
@@ -999,9 +996,7 @@ class PrintingRepository {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PrintingApiPaths.externalBulkResolve,
-        data: {
-          'resolutions': resolutions.map((r) => r.toJson()).toList(),
-        },
+        data: {'resolutions': resolutions.map((r) => r.toJson()).toList()},
         cancelToken: cancelToken,
       ),
     );
@@ -1018,10 +1013,7 @@ class PrintingRepository {
     int limit = 100,
     CancelToken? cancelToken,
   }) async {
-    final query = <String, dynamic>{
-      'page': page,
-      'limit': limit,
-    };
+    final query = <String, dynamic>{'page': page, 'limit': limit};
     if (enabledOnly != null) query['enabledOnly'] = enabledOnly.toString();
     final response = await _guard(
       () => _dio.get<dynamic>(
@@ -1068,7 +1060,10 @@ class PrintingRepository {
   }
 
   /// DELETE /catalog/sources/{id}.
-  Future<void> deleteCatalogSource(String id, {CancelToken? cancelToken}) async {
+  Future<void> deleteCatalogSource(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard<void>(
       () => _dio.delete<void>(
         PrintingApiPaths.catalogSourceById(id),

@@ -57,6 +57,16 @@ void main() {
       expect(isManifestModuleAllowed('expenses', const {}), isFalse);
       expect(isManifestModuleAllowed('expenses', {'expenses'}), isTrue);
     });
+
+    test('wardrobe module id must be in enabled set (never core-allowed)', () {
+      expect(isManifestModuleAllowed('wardrobe', const {}), isFalse);
+      expect(isManifestModuleAllowed('wardrobe', {'wardrobe'}), isTrue);
+      expect(
+        isManifestModuleAllowed('wardrobe', {'food', 'recipes'}),
+        isFalse,
+        reason: 'enabling unrelated modules must not leak wardrobe access',
+      );
+    });
   });
 
   group('moduleRedirectForPath', () {
@@ -69,7 +79,7 @@ void main() {
           'tags',
           'scanner',
         });
-        expect(result, Routes.dashboard_);
+        expect(result, '${Routes.dashboard_}?moduleOff=utilities');
       },
     );
 
@@ -91,7 +101,7 @@ void main() {
           '/subscription-tracker',
           const <String>{'inventory', 'locations', 'tags', 'scanner'},
         );
-        expect(result, Routes.dashboard_);
+        expect(result, '${Routes.dashboard_}?moduleOff=subscriptionTracker');
       },
     );
 
@@ -119,7 +129,7 @@ void main() {
         '/3d-printing',
         const <String>{'inventory', 'locations', 'tags', 'scanner'},
       );
-      expect(disabledResult, Routes.dashboard_);
+      expect(disabledResult, startsWith(Routes.dashboard_));
 
       final enabledResult = moduleRedirectForPath('/3d-printing', <String>{
         'inventory',
@@ -147,7 +157,7 @@ void main() {
           '/pantry/food',
           const <String>{'inventory', 'locations', 'tags', 'scanner'},
         );
-        expect(disabledResult, Routes.dashboard_);
+        expect(disabledResult, startsWith(Routes.dashboard_));
       },
     );
 
@@ -164,7 +174,7 @@ void main() {
         'shopping',
         'supplies',
       });
-      expect(r, Routes.dashboard_);
+      expect(r, startsWith(Routes.dashboard_));
     });
 
     test('/pantry/food passes when food module is enabled', () {
@@ -186,7 +196,7 @@ void main() {
         'scanner',
         'food',
       });
-      expect(blocked, Routes.dashboard_);
+      expect(blocked, startsWith(Routes.dashboard_));
 
       final ok = moduleRedirectForPath('/pantry/supplies', <String>{
         'inventory',
@@ -205,7 +215,61 @@ void main() {
         'tags',
         'scanner',
       });
-      expect(r, Routes.dashboard_);
+      expect(r, startsWith(Routes.dashboard_));
+    });
+
+    test(
+      'redirects /wardrobe to /dashboard when wardrobe module is disabled',
+      () {
+        final result = moduleRedirectForPath('/wardrobe', const <String>{
+          'inventory',
+          'locations',
+          'tags',
+          'scanner',
+        });
+        expect(result, startsWith(Routes.dashboard_));
+      },
+    );
+
+    test('allows /wardrobe when wardrobe module is enabled', () {
+      final result = moduleRedirectForPath('/wardrobe', <String>{
+        'inventory',
+        'locations',
+        'tags',
+        'scanner',
+        'wardrobe',
+      });
+      expect(result, isNull);
+    });
+
+    test('wardrobe sub-routes (item detail, looks, lending) resolve to the '
+        'wardrobe module and are gated the same as the root', () {
+      const disabled = <String>{'inventory', 'locations', 'tags', 'scanner'};
+      final enabled = <String>{...disabled, 'wardrobe'};
+
+      for (final path in const [
+        '/wardrobe/items/new',
+        '/wardrobe/items/abc-123',
+        '/wardrobe/items/abc-123/edit',
+        '/wardrobe/today',
+        '/wardrobe/looks',
+        '/wardrobe/looks/def-456',
+        '/wardrobe/looks/def-456/edit',
+        '/wardrobe/calendar',
+        '/wardrobe/lending',
+        '/wardrobe/reports',
+      ]) {
+        expect(
+          moduleRedirectForPath(path, disabled),
+          startsWith(Routes.dashboard_),
+          reason: '$path should be blocked when wardrobe is disabled',
+        );
+        expect(
+          moduleRedirectForPath(path, enabled),
+          isNull,
+          reason: '$path should be allowed when wardrobe is enabled',
+        );
+      }
     });
   });
 }

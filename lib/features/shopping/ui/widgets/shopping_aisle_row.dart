@@ -45,9 +45,7 @@ class ShoppingAisleRow extends StatelessWidget {
                   height: 48,
                   child: Icon(
                     Icons.drag_indicator,
-                    color: reorderEnabled
-                        ? colors.inkMuted
-                        : colors.inkSoft,
+                    color: reorderEnabled ? colors.inkMuted : colors.inkSoft,
                   ),
                 ),
               ),

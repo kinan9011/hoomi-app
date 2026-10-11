@@ -361,9 +361,7 @@ class SubscriptionTrackerRepository {
     bool? active,
     CancelToken? cancelToken,
   }) async {
-    final queryParams = <String, dynamic>{
-      'months': months.clamp(1, 24),
-    };
+    final queryParams = <String, dynamic>{'months': months.clamp(1, 24)};
     if (from != null) queryParams['from'] = from.toIso8601String();
     if (to != null) queryParams['to'] = to.toIso8601String();
     if (category != null) queryParams['category'] = category;

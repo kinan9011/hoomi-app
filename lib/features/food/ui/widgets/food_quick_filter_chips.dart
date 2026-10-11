@@ -23,30 +23,26 @@ class FoodQuickFilterChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final entries = <({
-    FoodQuickFilter value,
-    IconData icon,
-    String label,
-    })>[
+    final entries = <({FoodQuickFilter value, IconData icon, String label})>[
       (
-      value: FoodQuickFilter.all,
-      icon: Icons.inventory_2_outlined,
-      label: l10n.foodQuickAll,
+        value: FoodQuickFilter.all,
+        icon: Icons.inventory_2_outlined,
+        label: l10n.foodQuickAll,
       ),
       (
-      value: FoodQuickFilter.expiring,
-      icon: Icons.schedule_outlined,
-      label: l10n.foodFilterExpiringSoon,
+        value: FoodQuickFilter.expiring,
+        icon: Icons.schedule_outlined,
+        label: l10n.foodFilterExpiringSoon,
       ),
       (
-      value: FoodQuickFilter.expired,
-      icon: Icons.event_busy_outlined,
-      label: l10n.foodFilterExpired,
+        value: FoodQuickFilter.expired,
+        icon: Icons.event_busy_outlined,
+        label: l10n.foodFilterExpired,
       ),
       (
-      value: FoodQuickFilter.lowStock,
-      icon: Icons.trending_down_outlined,
-      label: l10n.foodFilterLowStock,
+        value: FoodQuickFilter.lowStock,
+        icon: Icons.trending_down_outlined,
+        label: l10n.foodFilterLowStock,
       ),
     ];
 

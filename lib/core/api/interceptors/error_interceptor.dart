@@ -10,7 +10,8 @@ class ErrorInterceptor extends Interceptor {
     // may contain Authorization headers, session tokens, attachment tokens,
     // or other credentials that should never land in debug logs. The status
     // code + method + URI is enough to diagnose the failure.
-    final summary = '[ErrorInterceptor] '
+    final summary =
+        '[ErrorInterceptor] '
         '${err.requestOptions.method} ${err.requestOptions.uri} '
         '-> ${err.response?.statusCode ?? 'no-response'} '
         '(type: ${err.type.name})';

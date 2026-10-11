@@ -79,6 +79,7 @@ class ItemsSearchField extends ConsumerWidget {
                     )
                   : onInfoTap != null
                   ? IconButton(
+                      tooltip: l10n.itemsSearchTipsTitle,
                       icon: const Icon(Icons.info_outline),
                       onPressed: onInfoTap,
                     )
@@ -98,12 +99,10 @@ class ItemsSearchField extends ConsumerWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const SizedBox(width: HoomiSpacing.sm),
-                      Tooltip(
-                        message: filterTooltip,
-                        child: IconButton(
-                          onPressed: onFilterTap,
-                          icon: const Icon(Icons.tune),
-                        ),
+                      IconButton(
+                        tooltip: filterTooltip,
+                        onPressed: onFilterTap,
+                        icon: const Icon(Icons.tune),
                       ),
                       const SizedBox(width: HoomiSpacing.xs),
                       PopupMenuButton<ItemsSort>(

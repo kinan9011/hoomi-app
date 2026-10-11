@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../../../core/api/app_exception.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -120,7 +121,10 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
     } catch (err) {
       if (mounted) {
         setState(() {
-          _errorMessage = err.toString();
+          _errorMessage = userErrorMessage(
+            err,
+            AppLocalizations.of(context)!.expensesImportPreviewError,
+          );
           _busy = false;
         });
       }
@@ -150,7 +154,10 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
     } catch (err) {
       if (mounted) {
         setState(() {
-          _errorMessage = err.toString();
+          _errorMessage = userErrorMessage(
+            err,
+            AppLocalizations.of(context)!.expensesImportConfirmError,
+          );
           _busy = false;
         });
       }
@@ -176,19 +183,22 @@ class _ExpensesImportScreenState extends ConsumerState<ExpensesImportScreen> {
       final dir = await getTemporaryDirectory();
       final file = File('${dir.path}/expenses_import_template.csv');
       await file.writeAsString(tpl, flush: true);
-      await Share.shareXFiles(
-        [XFile(file.path, mimeType: 'text/csv', name: 'expenses_import_template.csv')],
-        subject: l10n.expensesImportTitle,
-      );
+      await Share.shareXFiles([
+        XFile(
+          file.path,
+          mimeType: 'text/csv',
+          name: 'expenses_import_template.csv',
+        ),
+      ], subject: l10n.expensesImportTitle);
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(
-          content: Text(l10n.expensesImportTemplateReady(tpl.length)),
-        ),
+        SnackBar(content: Text(l10n.expensesImportTemplateReady(tpl.length))),
       );
     } catch (err) {
       if (!mounted) return;
-      messenger.showSnackBar(SnackBar(content: Text(err.toString())));
+      messenger.showSnackBar(
+        SnackBar(content: Text(userErrorMessage(err, l10n.commonActionFailed))),
+      );
     }
   }
 
@@ -630,7 +640,11 @@ class _BatchesTab extends ConsumerWidget {
             );
           } catch (err) {
             if (!context.mounted) return;
-            messenger.showSnackBar(SnackBar(content: Text(err.toString())));
+            messenger.showSnackBar(
+              SnackBar(
+                content: Text(userErrorMessage(err, l10n.commonActionFailed)),
+              ),
+            );
           }
         },
       ),
@@ -786,7 +800,11 @@ class _RulesTab extends ConsumerWidget {
                 .delete(rule.id);
           } catch (err) {
             if (!context.mounted) return;
-            messenger.showSnackBar(SnackBar(content: Text(err.toString())));
+            messenger.showSnackBar(
+              SnackBar(
+                content: Text(userErrorMessage(err, l10n.commonActionFailed)),
+              ),
+            );
           }
         },
       ),
@@ -1262,16 +1280,14 @@ class _ClusterRow extends ConsumerWidget {
             children: [
               HoomiMetaChip(
                 icon: Icons.people_outline,
-                label: '${cluster.memberCount} ${l10n.expensesImportClustersMembers}',
+                label:
+                    '${cluster.memberCount} ${l10n.expensesImportClustersMembers}',
               ),
               HoomiMetaChip(
                 icon: Icons.receipt_long_outlined,
                 label: '${cluster.transactionCount} tx',
               ),
-              HoomiMetaChip(
-                icon: Icons.flag_outlined,
-                label: cluster.status,
-              ),
+              HoomiMetaChip(icon: Icons.flag_outlined, label: cluster.status),
             ],
           ),
           if (cluster.sampleMerchants.isNotEmpty) ...[
@@ -1279,25 +1295,31 @@ class _ClusterRow extends ConsumerWidget {
             Wrap(
               spacing: 4,
               runSpacing: 4,
-              children: cluster.sampleMerchants.take(5).map((s) {
-                return Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: colors.surface,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text(
-                    s,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontFamily: 'monospace',
-                      color: colors.ink,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                );
-              }).toList(growable: false),
+              children: cluster.sampleMerchants
+                  .take(5)
+                  .map((s) {
+                    return Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.surface,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Text(
+                        s,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontFamily: 'monospace',
+                          color: colors.ink,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    );
+                  })
+                  .toList(growable: false),
             ),
           ],
           const SizedBox(height: HoomiSpacing.sm),
@@ -1306,16 +1328,12 @@ class _ClusterRow extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TextButton(
-                  onPressed: isBusy
-                      ? null
-                      : () => _onReject(context, ref),
+                  onPressed: isBusy ? null : () => _onReject(context, ref),
                   child: Text(l10n.expensesImportClustersReject),
                 ),
                 const SizedBox(width: HoomiSpacing.xs),
                 FilledButton(
-                  onPressed: isBusy
-                      ? null
-                      : () => _onAccept(context, ref),
+                  onPressed: isBusy ? null : () => _onAccept(context, ref),
                   child: Text(l10n.expensesImportClustersAccept),
                 ),
               ],
@@ -1376,11 +1394,12 @@ class _ClusterRow extends ConsumerWidget {
               onPressed: () {
                 final v = nameCtrl.text.trim();
                 if (v.isEmpty) return;
-                Navigator.of(ctx).pop(
-                  (v, categoryCtrl.text.trim().isEmpty
+                Navigator.of(ctx).pop((
+                  v,
+                  categoryCtrl.text.trim().isEmpty
                       ? null
-                      : categoryCtrl.text.trim()),
-                );
+                      : categoryCtrl.text.trim(),
+                ));
               },
               child: Text(l10n.expensesImportClustersAccept),
             ),
@@ -1445,8 +1464,7 @@ class _NormalizationRulesSection extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(normalizationRulesControllerProvider);
-    final controller =
-        ref.read(normalizationRulesControllerProvider.notifier);
+    final controller = ref.read(normalizationRulesControllerProvider.notifier);
 
     return HoomiOneUiFocusBlock(
       padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -1469,10 +1487,7 @@ class _NormalizationRulesSection extends ConsumerWidget {
                 l10n.expensesNormalizationRulesActiveToggle,
                 style: TextStyle(fontSize: 13, color: colors.inkMuted),
               ),
-              Switch(
-                value: state.active,
-                onChanged: controller.setActive,
-              ),
+              Switch(value: state.active, onChanged: controller.setActive),
             ],
           ),
           const SizedBox(height: HoomiSpacing.xs),
@@ -1488,7 +1503,8 @@ class _NormalizationRulesSection extends ConsumerWidget {
             )
           else if (state.status == NormalizationRulesStatus.error)
             ErrorView(
-              message: state.error?.toString() ?? l10n.expensesStatisticsLoadError,
+              message:
+                  state.error?.toString() ?? l10n.expensesStatisticsLoadError,
               onRetry: () => controller.load(),
             )
           else if (state.rules.isEmpty)
@@ -1503,9 +1519,15 @@ class _NormalizationRulesSection extends ConsumerWidget {
           else
             HoomiDataTable(
               columns: [
-                DataColumn(label: Text(l10n.expensesNormalizationRulesColPattern)),
-                DataColumn(label: Text(l10n.expensesNormalizationRulesColReplacement)),
-                DataColumn(label: Text(l10n.expensesNormalizationRulesColTarget)),
+                DataColumn(
+                  label: Text(l10n.expensesNormalizationRulesColPattern),
+                ),
+                DataColumn(
+                  label: Text(l10n.expensesNormalizationRulesColReplacement),
+                ),
+                DataColumn(
+                  label: Text(l10n.expensesNormalizationRulesColTarget),
+                ),
               ],
               rows: [
                 for (final r in state.rules)
@@ -1513,9 +1535,13 @@ class _NormalizationRulesSection extends ConsumerWidget {
                     cells: [
                       DataCell(Text(r.replacement)),
                       DataCell(Text(r.targetField)),
-                      DataCell(Text(r.batchId.length >= 8
-                          ? r.batchId.substring(0, 8)
-                          : r.batchId)),
+                      DataCell(
+                        Text(
+                          r.batchId.length >= 8
+                              ? r.batchId.substring(0, 8)
+                              : r.batchId,
+                        ),
+                      ),
                     ],
                   ),
               ],

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/one_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/taxonomy_controller.dart';
 import '../../models/location_models.dart';
@@ -52,7 +53,7 @@ class LocationTreeRow extends ConsumerWidget {
                 child: Row(
                   children: [
                     SizedBox(
-                      width: 40,
+                      width: HoomiOneUi.minimumTouchTarget,
                       child: hasChildren
                           ? IconButton(
                               tooltip: expanded ? 'Collapse' : 'Expand',

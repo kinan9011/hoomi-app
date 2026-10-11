@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 import 'package:hoomi_app/core/pantry/widgets/pantry_batch_form_sheet.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/features/_shared/providers.dart';
 import 'package:hoomi_app/features/food/data/food_detail_controller.dart';
 import 'package:hoomi_app/features/food/data/food_repository.dart';
 import 'package:hoomi_app/features/food/models/food_models.dart';
@@ -121,6 +122,7 @@ void main() {
     Locale locale = const Locale('en'),
     FoodItemOut? item,
     double textScale = 1,
+    Set<String> usableModules = const {},
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -137,6 +139,10 @@ void main() {
           foodDetailControllerProvider(
             detail.id,
           ).overrideWith((ref) => controller),
+          // Wave 4: also stops the add-to-shopping-list gating watch from
+          // falling through to a real network call for subscription status,
+          // which would leave a pending Timer at teardown.
+          usableModulesProvider.overrideWithValue(usableModules),
         ],
         child: MaterialApp(
           locale: locale,
@@ -160,7 +166,7 @@ void main() {
             ).copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
-          home: FoodItemDetailScreen(itemId: detail.id),
+          home: FoodItemDetailScreen(itemId: detail.id, showAppBar: true),
         ),
       ),
     );
@@ -176,14 +182,24 @@ void main() {
     tester,
   ) async {
     await pumpScreen(tester, size: const Size(390, 844));
+    // The stock-actions card sits below the overview + warnings banner and
+    // starts outside the 844-tall viewport for this fixture. Scroll to the
+    // restock stepper's increment button (the top of the card) rather than
+    // its "Add stock" button below — ensureVisible top-aligns its target,
+    // which would otherwise scroll the increment button itself off-screen.
+    final increment = find.byIcon(Icons.add, skipOffstage: false).first;
+    await tester.ensureVisible(increment);
+    await tester.pumpAndSettle();
 
     expect(find.text('Add stock'), findsOneWidget);
     expect(find.text('Consume'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.add_circle_outline).first);
+    await tester.tap(increment);
     await tester.pump();
     await tester.tap(find.text('Add stock'));
-    await tester.pumpAndSettle();
+    // pumpAndSettle hangs here: the sheet's quantity field ends up focused
+    // and its cursor blink timer reschedules a frame forever.
+    await tester.pump(const Duration(milliseconds: 500));
 
     final form = find.byType(PantryBatchFormSheet);
     expect(form, findsOneWidget);
@@ -201,17 +217,16 @@ void main() {
       item: _item.copyWith(quantity: 0.5),
     );
 
-    final fields = find.byType(TextField);
+    final fields = find.byType(TextField, skipOffstage: false);
+    final decrement = find.byIcon(Icons.remove, skipOffstage: false).last;
+    await tester.ensureVisible(decrement);
+    await tester.pumpAndSettle();
     expect(tester.widget<TextField>(fields.last).controller?.text, '0.5');
 
-    await tester.ensureVisible(find.byIcon(Icons.remove_circle_outline).last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.remove_circle_outline).last);
+    await tester.tap(decrement);
     await tester.pump();
     expect(tester.widget<TextField>(fields.last).controller?.text, '0.4');
 
-    await tester.ensureVisible(find.text('Consume'));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Consume'));
     await tester.pump();
 
@@ -223,12 +238,16 @@ void main() {
   ) async {
     await pumpScreen(tester, size: const Size(390, 844));
 
-    await tester.enterText(find.byType(TextField).last, '4');
+    final field = find.byType(TextField, skipOffstage: false).last;
+    await tester.ensureVisible(field);
+    await tester.pumpAndSettle();
+    await tester.enterText(field, '4');
     await tester.pump();
 
     final increaseButtons = find.widgetWithIcon(
       IconButton,
-      Icons.add_circle_outline,
+      Icons.add,
+      skipOffstage: false,
     );
     expect(tester.widget<IconButton>(increaseButtons.last).onPressed, isNull);
   });
@@ -240,8 +259,13 @@ void main() {
       locale: const Locale('de'),
     );
 
-    await tester.tap(find.text('Bestand hinzufügen'));
+    final addButton = find.text('Bestand hinzufügen', skipOffstage: false);
+    await tester.ensureVisible(addButton);
     await tester.pumpAndSettle();
+    await tester.tap(addButton);
+    // pumpAndSettle hangs: the sheet's quantity field ends up focused and
+    // its cursor blink timer reschedules a frame forever.
+    await tester.pump(const Duration(milliseconds: 500));
     final quantityField = find
         .descendant(
           of: find.byType(PantryBatchFormSheet),
@@ -249,8 +273,19 @@ void main() {
         )
         .first;
     await tester.enterText(quantityField, '2,5');
-    await tester.tap(find.widgetWithText(FilledButton, 'Speichern'));
-    await tester.pumpAndSettle();
+    final saveButton = find.widgetWithText(
+      FilledButton,
+      'Speichern',
+      skipOffstage: false,
+    );
+    // The sheet has its own scrollable and the save button starts below its
+    // fold. ensureVisible's scroll is animated, so give it bounded frames
+    // rather than pumpAndSettle (the focused quantity field's cursor blink
+    // would otherwise reschedule frames forever).
+    await tester.ensureVisible(saveButton);
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(saveButton);
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(controller.addedBatch?.quantity, 2.5);
   });
@@ -260,8 +295,13 @@ void main() {
   ) async {
     await pumpScreen(tester, size: const Size(390, 844));
 
-    await tester.tap(find.text('Add stock'));
+    final addButton = find.text('Add stock', skipOffstage: false);
+    await tester.ensureVisible(addButton);
     await tester.pumpAndSettle();
+    await tester.tap(addButton);
+    // pumpAndSettle hangs: the sheet's quantity field ends up focused and
+    // its cursor blink timer reschedules a frame forever.
+    await tester.pump(const Duration(milliseconds: 500));
     final quantityField = find
         .descendant(
           of: find.byType(PantryBatchFormSheet),
@@ -269,7 +309,16 @@ void main() {
         )
         .first;
     await tester.enterText(quantityField, '');
-    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    final saveButton = find.widgetWithText(
+      FilledButton,
+      'Save',
+      skipOffstage: false,
+    );
+    // The sheet has its own scrollable and the save button starts below its
+    // fold; ensureVisible's scroll is animated, so give it bounded frames.
+    await tester.ensureVisible(saveButton);
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(saveButton);
     await tester.pump();
 
     expect(
@@ -284,7 +333,7 @@ void main() {
     await pumpScreen(tester, size: const Size(390, 844));
 
     final consumeButton = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, 'Consume'),
+      find.widgetWithText(FilledButton, 'Consume', skipOffstage: false),
     );
     final buttonBackground = consumeButton.style?.backgroundColor?.resolve({});
     final buttonForeground = consumeButton.style?.foregroundColor?.resolve({});
@@ -418,5 +467,54 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     }
+  });
+
+  group('Wave 4: pantry → shopping link', () {
+    testWidgets(
+      'shows "Add to list" for a low-stock item when shopping is usable',
+      (tester) async {
+        // Fixture item is quantity 4 <= lowStockThreshold 5 — already low stock.
+        await pumpScreen(
+          tester,
+          size: const Size(390, 844),
+          usableModules: const {'shopping'},
+        );
+        await tester.scrollUntilVisible(
+          find.text('Add to list'),
+          300,
+          scrollable: find
+              .descendant(
+                of: find.byType(CustomScrollView),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+
+        expect(find.text('Add to list'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'hides "Add to list" when shopping is not usable, even if low stock',
+      (tester) async {
+        await pumpScreen(tester, size: const Size(390, 844));
+
+        expect(find.text('Add to list'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'hides "Add to list" when shopping is usable but stock is healthy',
+      (tester) async {
+        await pumpScreen(
+          tester,
+          size: const Size(390, 844),
+          item: _item.copyWith(quantity: 10, expiryDate: null),
+          usableModules: const {'shopping'},
+        );
+
+        expect(find.text('Add to list'), findsNothing);
+      },
+    );
   });
 }

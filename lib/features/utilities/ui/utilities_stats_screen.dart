@@ -5,8 +5,10 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/fold_aware_pane.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/one_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_repository.dart';
@@ -351,7 +353,7 @@ class _UtilitiesStatsScreenState extends ConsumerState<UtilitiesStatsScreen> {
             maxWidth: HoomiOneUi.defaultMaxContentWidth,
             padding: EdgeInsets.zero,
             child: statsAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => const LoadingView(),
               error: (_, _) => ErrorView(
                 message: l10n.utilitiesStatsLoadError,
                 retryLabel: l10n.retry,
@@ -657,11 +659,9 @@ class _StatsView extends StatelessWidget {
               if (series.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(HoomiSpacing.xl),
-                  child: Center(
-                    child: Text(
-                      l10n.utilitiesStatsEmpty,
-                      style: TextStyle(color: colors.inkMuted),
-                    ),
+                  child: EmptyStateView(
+                    icon: Icons.bar_chart_outlined,
+                    title: l10n.utilitiesStatsEmpty,
                   ),
                 )
               else ...[

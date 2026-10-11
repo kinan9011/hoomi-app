@@ -109,7 +109,14 @@ class _PrintingPrintersListScreenState
           onRefresh: notifier.refresh,
           child: state.printers.isEmpty
               ? _buildEmptyState(context, l10n)
-              : _buildList(context, ref, l10n, state.printers, notifier, density),
+              : _buildList(
+                  context,
+                  ref,
+                  l10n,
+                  state.printers,
+                  notifier,
+                  density,
+                ),
         ),
       ),
     );

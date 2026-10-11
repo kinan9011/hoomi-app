@@ -13,6 +13,7 @@ import '../../items/models/item_models.dart';
 import '../../items/ui/widgets/maintenance_form_sheet.dart';
 import '../data/maintenance_controller.dart';
 import 'widgets/maintenance_entry_card.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 class MaintenanceScreen extends ConsumerStatefulWidget {
   const MaintenanceScreen({super.key});
@@ -76,6 +77,7 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
+        tooltip: l10n.maintenanceAddAction,
         onPressed: () => _showItemPicker(context),
         child: const Icon(Icons.add),
       ),
@@ -84,47 +86,52 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
           slivers: [
             SliverAppBar(
               pinned: true,
+              leading: shellLeading(context),
               backgroundColor: colors.surface,
               surfaceTintColor: Colors.transparent,
               elevation: 0,
               title: Text(
                 l10n.maintenanceModule,
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.w800,
-                color: colors.ink,
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  color: colors.ink,
+                ),
+              ),
+              bottom: TabBar(
+                controller: _tabController,
+                indicatorColor: colors.accent,
+                labelColor: colors.ink,
+                unselectedLabelColor: colors.inkMuted,
+                labelStyle: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+                unselectedLabelStyle: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w400,
+                ),
+                tabs: [
+                  Tab(text: l10n.maintenanceTabScheduled),
+                  Tab(text: l10n.maintenanceTabCompleted),
+                ],
               ),
             ),
-            bottom: TabBar(
-              controller: _tabController,
-              indicatorColor: colors.accent,
-              labelColor: colors.ink,
-              unselectedLabelColor: colors.inkMuted,
-              labelStyle: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
+            SliverFillRemaining(
+              child: TabBarView(
+                controller: _tabController,
+                children: const [
+                  _MaintenanceTabBody(
+                    status: MaintenanceFilterStatus.scheduled,
+                  ),
+                  _MaintenanceTabBody(
+                    status: MaintenanceFilterStatus.completed,
+                  ),
+                ],
               ),
-              unselectedLabelStyle: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
-              ),
-              tabs: [
-                Tab(text: l10n.maintenanceTabScheduled),
-                Tab(text: l10n.maintenanceTabCompleted),
-              ],
             ),
-          ),
-          SliverFillRemaining(
-            child: TabBarView(
-              controller: _tabController,
-              children: const [
-                _MaintenanceTabBody(status: MaintenanceFilterStatus.scheduled),
-                _MaintenanceTabBody(status: MaintenanceFilterStatus.completed),
-              ],
-            ),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }
@@ -383,9 +390,14 @@ class _ItemPickerDialogState extends ConsumerState<_ItemPickerDialog> {
             const SizedBox(height: HoomiSpacing.xs),
             Expanded(
               child: _loading
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const LoadingView()
                   : _filtered.isEmpty
-                  ? const Center(child: Text('No items found'))
+                  ? EmptyStateView(
+                      icon: Icons.search_off,
+                      title: AppLocalizations.of(
+                        context,
+                      )!.maintenanceNoItemsFound,
+                    )
                   : ListView.builder(
                       itemCount: _filtered.length,
                       itemBuilder: (ctx, i) {

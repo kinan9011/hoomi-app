@@ -3,11 +3,7 @@ import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_spacing.dart';
 
 class SettingsCard extends StatelessWidget {
-  const SettingsCard({
-    super.key,
-    required this.children,
-    this.margin,
-  });
+  const SettingsCard({super.key, required this.children, this.margin});
 
   final List<Widget> children;
   final EdgeInsetsGeometry? margin;
@@ -15,7 +11,7 @@ class SettingsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    
+
     return Card(
       color: colors.surfaceAlt,
       elevation: 0,
@@ -36,7 +32,7 @@ class SettingsCard extends StatelessWidget {
 
   List<Widget> _buildChildrenWithDividers(HoomiColors colors) {
     if (children.isEmpty) return [];
-    
+
     final List<Widget> withDividers = [];
     for (var i = 0; i < children.length; i++) {
       withDividers.add(children[i]);

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/subscription_status_notifier.dart';
 import '../../models/subscription_models.dart';
@@ -34,7 +35,7 @@ class SubscriptionGuard extends ConsumerWidget {
       // Keep the child's footprint during loading to prevent layout shifts
       loading: () => useOverlay
           ? _BlurOverlay(child: child, isLoading: true)
-          : const Center(child: CircularProgressIndicator()),
+          : const LoadingView(),
 
       // SECURITY FIX: Fail-closed. Do not return `child` on error.
       error: (error, stackTrace) => useOverlay

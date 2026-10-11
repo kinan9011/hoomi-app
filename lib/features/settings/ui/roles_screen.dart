@@ -9,6 +9,8 @@ import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/roles_controller.dart';
 import '../models/settings_models.dart';
 import 'widgets/role_list_tile.dart';
+import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/responsive_scaffold.dart';
 
 class RolesScreen extends ConsumerWidget {
@@ -77,7 +79,7 @@ class RolesScreen extends ConsumerWidget {
             child: RefreshIndicator(
               onRefresh: () async => notifier.load(),
               child: state.roles.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const LoadingView(),
                 error: (_, _) => Center(
                   child: AuthErrorBanner(message: l10n.rolesLoadError),
                 ),
@@ -116,30 +118,10 @@ class RolesScreen extends ConsumerWidget {
     ColorScheme colorScheme,
   ) {
     final l10n = AppLocalizations.of(context)!;
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.shield_outlined,
-            size: 48,
-            color: colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            l10n.rolesEmpty,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-          Text(
-            l10n.rolesEmptyHint,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
+    return EmptyStateView(
+      icon: Icons.shield_outlined,
+      title: l10n.rolesEmpty,
+      subtitle: l10n.rolesEmptyHint,
     );
   }
 

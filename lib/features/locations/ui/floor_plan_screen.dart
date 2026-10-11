@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/floor_plan_controller.dart';
 import '../models/location_models.dart';
@@ -65,10 +67,10 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
         ],
       ),
       body: switch (state.loadStatus) {
-        FloorPlanLoadStatus.initial || FloorPlanLoadStatus.loading =>
-          const Center(child: CircularProgressIndicator()),
-        FloorPlanLoadStatus.failure => Center(
-          child: Text(l10n.locationsFloorPlanLoadError),
+        FloorPlanLoadStatus.initial ||
+        FloorPlanLoadStatus.loading => const LoadingView(),
+        FloorPlanLoadStatus.failure => ErrorView(
+          message: l10n.locationsFloorPlanLoadError,
         ),
         FloorPlanLoadStatus.empty => _EmptyFloorPlanView(
           onUpload: () => _onUpload(controller),

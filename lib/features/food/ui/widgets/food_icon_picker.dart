@@ -226,8 +226,7 @@ class _IconGrid extends StatelessWidget {
             const SizedBox(height: HoomiSpacing.sm),
             Expanded(
               child: GridView.builder(
-                gridDelegate:
-                const SliverGridDelegateWithMaxCrossAxisExtent(
+                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                   maxCrossAxisExtent: 76,
                   mainAxisSpacing: HoomiSpacing.sm,
                   crossAxisSpacing: HoomiSpacing.sm,
@@ -248,10 +247,7 @@ class _IconGrid extends StatelessWidget {
                     semanticLabel: emoji,
                     selected: emoji == selected,
                     onTap: () => Navigator.of(context).pop(emoji),
-                    child: Text(
-                      emoji,
-                      style: const TextStyle(fontSize: 28),
-                    ),
+                    child: Text(emoji, style: const TextStyle(fontSize: 28)),
                   );
                 },
               ),

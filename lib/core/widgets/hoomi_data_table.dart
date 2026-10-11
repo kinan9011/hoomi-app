@@ -3,11 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/hoomi_colors.dart';
 
 class HoomiDataTable extends StatelessWidget {
-  const HoomiDataTable({
-    super.key,
-    required this.columns,
-    required this.rows,
-  });
+  const HoomiDataTable({super.key, required this.columns, required this.rows});
 
   final List<DataColumn> columns;
   final List<DataRow> rows;
@@ -39,9 +35,9 @@ class HoomiDataTable extends StatelessWidget {
                   Theme.of(context).colorScheme.surfaceContainerHighest,
             ),
             headingTextStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: colors?.ink ?? Theme.of(context).colorScheme.onSurface,
-                ),
+              fontWeight: FontWeight.bold,
+              color: colors?.ink ?? Theme.of(context).colorScheme.onSurface,
+            ),
             columns: columns,
             rows: rows,
           ),

@@ -13,11 +13,15 @@ import '../models/location_models.dart';
 import 'widgets/catalog_chips.dart';
 import 'widgets/location_form_sheet.dart';
 import 'widgets/location_tree_section.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 enum _LocationMenuAction { expandAll, collapseAll, openTags }
 
 class LocationsScreen extends ConsumerStatefulWidget {
-  const LocationsScreen({super.key});
+  const LocationsScreen({super.key, this.openCreate = false});
+
+  /// Opens the create-location sheet on first frame (quick-create entry).
+  final bool openCreate;
 
   @override
   ConsumerState<LocationsScreen> createState() => _LocationsScreenState();
@@ -26,6 +30,16 @@ class LocationsScreen extends ConsumerStatefulWidget {
 class _LocationsScreenState extends ConsumerState<LocationsScreen> {
   List<String> _itemTypes = const <String>[];
   List<String> _assignedModules = const <String>[];
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.openCreate) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _showLocationSheet(context);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,13 +57,10 @@ class _LocationsScreenState extends ConsumerState<LocationsScreen> {
           ..hideCurrentSnackBar()
           ..showSnackBar(
             SnackBar(
-              // TODO(l10n): Move to AppLocalizations
-              content: const Text(
-                'Failed to refresh locations. Check your connection.',
-              ),
+              content: Text(l10n.locationsRefreshError),
               behavior: SnackBarBehavior.floating,
               action: SnackBarAction(
-                label: 'Retry', // TODO(l10n): Move to AppLocalizations
+                label: l10n.commonRetry,
                 onPressed: controller.refresh,
               ),
             ),
@@ -62,12 +73,12 @@ class _LocationsScreenState extends ConsumerState<LocationsScreen> {
         state.locationTree.isEmpty;
 
     if (showFullScreenLoading) {
-      return const Scaffold(
+      return Scaffold(
+        appBar: AppBar(leading: shellLeading(context)),
         body: SafeArea(
           child: LoadingView(
-            // TODO(l10n): Move to AppLocalizations
-            message: 'Loading locations...',
-            semanticsLabel: 'Loading locations...',
+            message: l10n.locationsLoading,
+            semanticsLabel: l10n.locationsLoading,
           ),
         ),
       );
@@ -79,12 +90,11 @@ class _LocationsScreenState extends ConsumerState<LocationsScreen> {
 
     if (showFullScreenError) {
       return Scaffold(
+        appBar: AppBar(leading: shellLeading(context)),
         body: SafeArea(
           child: ErrorView(
-            // TODO(l10n): Move to AppLocalizations
-            message:
-                'Hoomi could not load locations. Check the connection and try again.',
-            retryLabel: 'Reload Locations',
+            message: l10n.locationsLoadErrorFull,
+            retryLabel: l10n.locationsReload,
             onRetry: controller.load,
           ),
         ),
@@ -104,7 +114,7 @@ class _LocationsScreenState extends ConsumerState<LocationsScreen> {
       floatingActionButton: FloatingActionButton(
         heroTag: null,
         onPressed: () => _showLocationSheet(context),
-        tooltip: 'Add Location', // TODO(l10n): Move to AppLocalizations
+        tooltip: l10n.locationsAddTooltip,
         child: const Icon(Icons.add),
       ),
       body: SafeArea(
@@ -124,6 +134,7 @@ class _LocationsScreenState extends ConsumerState<LocationsScreen> {
                 slivers: [
                   SliverAppBar(
                     pinned: true,
+                    leading: shellLeading(context),
                     backgroundColor: colors.surface,
                     surfaceTintColor: Colors.transparent,
                     elevation: 0,

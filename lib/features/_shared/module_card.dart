@@ -26,6 +26,8 @@ class ModuleCard extends StatelessWidget {
       context,
     )!.onboardingStepModulesCoreLocked;
 
+    final l10n = AppLocalizations.of(context)!;
+
     return Tooltip(
       message: locked ? lockedLabel : '',
       child: InkWell(
@@ -43,20 +45,45 @@ class ModuleCard extends StatelessWidget {
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                module.icon,
-                color: enabled ? colors.accent : colors.inkMuted,
-                size: 28,
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Icon(
+                    module.icon,
+                    color: enabled ? colors.accent : colors.inkMuted,
+                    size: 28,
+                  ),
+                  if (module.isPremium)
+                    Positioned(
+                      right: -6,
+                      top: -6,
+                      child: Icon(
+                        Icons.lock_outline,
+                        size: 14,
+                        color: colors.inkMuted,
+                        semanticLabel: l10n.payFeatureModules,
+                      ),
+                    ),
+                ],
               ),
               const SizedBox(height: HoomiSpacing.xs),
               Text(
-                module.id,
+                module.label(l10n),
                 style: TextStyle(
                   color: colors.ink,
                   fontSize: 12,
                   fontWeight: enabled ? FontWeight.w600 : FontWeight.w400,
                 ),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 2),
+              Text(
+                module.description(l10n),
+                style: TextStyle(color: colors.inkMuted, fontSize: 10),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

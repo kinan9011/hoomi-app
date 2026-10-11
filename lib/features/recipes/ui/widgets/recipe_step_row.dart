@@ -15,16 +15,17 @@ import 'package:hoomi_app/l10n/app_localizations.dart';
 import '../../data/recipe_detail_controller.dart';
 
 Future<bool> _pushStepEdit(
-    BuildContext context, {
-      required WidgetRef ref,
-      required String recipeId,
-      required RecipeStepOut step,
-      required ImageEditResult result,
-    }) async {
+  BuildContext context, {
+  required WidgetRef ref,
+  required String recipeId,
+  required RecipeStepOut step,
+  required ImageEditResult result,
+}) async {
   final l10n = AppLocalizations.of(context)!;
   final messenger = ScaffoldMessenger.of(context);
   final extension = p.extension(step.imagePath);
-  final filename = 'step_${step.position}${extension.isEmpty ? '.jpg' : extension}';
+  final filename =
+      'step_${step.position}${extension.isEmpty ? '.jpg' : extension}';
   final controller = ref.read(
     recipeDetailControllerProvider(recipeId).notifier,
   );
@@ -185,11 +186,7 @@ class RecipeStepRow extends ConsumerWidget {
 
           if (!hasImage) return textContent;
 
-          final image = _StepImage(
-            recipeId: recipeId,
-            step: step,
-            ref: ref,
-          );
+          final image = _StepImage(recipeId: recipeId, step: step, ref: ref);
 
           if (stackImage) {
             return Column(

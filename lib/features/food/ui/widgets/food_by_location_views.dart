@@ -216,16 +216,15 @@ class _LocationListTile extends StatelessWidget {
                         bucket.displayName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: HoomiSpacing.xs),
                       Text(
                         l10n.foodByLocationItemCount(bucket.count),
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: colors.inkSoft,
-                        ),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
                       ),
                     ],
                   ),
@@ -328,9 +327,7 @@ class _LocationIcon extends StatelessWidget {
       ),
       alignment: Alignment.center,
       child: Icon(
-        bucket.hasLocation
-            ? Icons.place_outlined
-            : Icons.location_off_outlined,
+        bucket.hasLocation ? Icons.place_outlined : Icons.location_off_outlined,
         size: compact ? 20 : 26,
         color: bucket.hasLocation ? colors.accent : colors.warning,
       ),
@@ -368,93 +365,20 @@ class _RefreshableState extends StatelessWidget {
         children: [
           SizedBox(
             height: MediaQuery.sizeOf(context).height * 0.42,
-            child: _ScreenState(
+            child: EmptyStateView(
               icon: icon,
               title: title,
-              body: body,
-              actionLabel: actionLabel,
-              actionIcon: actionIcon,
-              onAction: onAction,
+              subtitle: body,
+              action: actionLabel != null && onAction != null
+                  ? FilledButton.icon(
+                      onPressed: onAction,
+                      icon: Icon(actionIcon ?? Icons.refresh_outlined),
+                      label: Text(actionLabel!),
+                    )
+                  : null,
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ScreenState extends StatelessWidget {
-  const _ScreenState({
-    required this.icon,
-    required this.title,
-    this.body,
-    this.actionLabel,
-    this.actionIcon,
-    this.onAction,
-    this.loading = false,
-  });
-
-  final IconData icon;
-  final String title;
-  final String? body;
-  final String? actionLabel;
-  final IconData? actionIcon;
-  final VoidCallback? onAction;
-  final bool loading;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (loading)
-                const CircularProgressIndicator()
-              else
-                Container(
-                  width: 72,
-                  height: 72,
-                  decoration: BoxDecoration(
-                    color: colors.surfaceAlt,
-                    shape: BoxShape.circle,
-                  ),
-                  alignment: Alignment.center,
-                  child: Icon(icon, size: 34, color: colors.inkMuted),
-                ),
-              const SizedBox(height: HoomiSpacing.lg),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              if (body != null) ...[
-                const SizedBox(height: HoomiSpacing.sm),
-                Text(
-                  body!,
-                  textAlign: TextAlign.center,
-                  style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
-                ),
-              ],
-              if (actionLabel != null && onAction != null) ...[
-                const SizedBox(height: HoomiSpacing.lg),
-                FilledButton.icon(
-                  onPressed: onAction,
-                  icon: Icon(actionIcon ?? Icons.refresh_outlined),
-                  label: Text(actionLabel!),
-                ),
-              ],
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -478,6 +402,5 @@ class _LocationBucket {
       locationId!.trim().isNotEmpty &&
       locationName.trim().isNotEmpty;
 
-  String get displayName =>
-      hasLocation ? locationName.trim() : noLocationLabel;
+  String get displayName => hasLocation ? locationName.trim() : noLocationLabel;
 }

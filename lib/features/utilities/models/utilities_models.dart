@@ -161,7 +161,10 @@ class MeterContractCreate with _$MeterContractCreate {
     required DateTime periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required DateTime validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validUntil,
     @Default(false) bool autoRenew,
     @Default(0.0) double basePrice,
@@ -187,11 +190,20 @@ class MeterContractUpdate with _$MeterContractUpdate {
     String? contractNumber,
     String? currency,
     PeriodKind? periodKind,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? periodStart,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validUntil,
     bool? autoRenew,
     double? basePrice,
@@ -224,7 +236,10 @@ class MeterContractOut with _$MeterContractOut {
     required DateTime periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateWithMidnightUTC)
     required DateTime validFrom,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? validUntil,
     required bool autoRenew,
     @Default(0.0) double basePrice,
@@ -265,7 +280,10 @@ class PrepaymentAdjustmentCreate with _$PrepaymentAdjustmentCreate {
 class PrepaymentAdjustmentUpdate with _$PrepaymentAdjustmentUpdate {
   const factory PrepaymentAdjustmentUpdate({
     double? amount,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: apiDateWithMidnightUTCOrNull)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: apiDateWithMidnightUTCOrNull,
+    )
     DateTime? effectiveFrom,
     String? note,
   }) = _PrepaymentAdjustmentUpdate;

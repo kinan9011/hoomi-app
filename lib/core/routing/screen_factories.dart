@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../features/items/ui/trash_bin_screen.dart';
+import '../../features/expenses/ui/expenses_envelopes_screen.dart';
+import '../../features/expenses/ui/expenses_clusters_screen.dart';
+import '../../features/_shared/module_off_notice.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/calendar/ui/calendar_screen.dart';
@@ -130,13 +134,38 @@ import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
 import '../../features/utilities/ui/utilities_meter_form_screen.dart';
 import '../../features/utilities/ui/utilities_reading_history_screen.dart';
 import '../../features/utilities/ui/utilities_stats_screen.dart';
+import '../../features/wardrobe/ui/calendar/wardrobe_calendar_screen.dart';
+import '../../features/wardrobe/ui/items/wardrobe_item_detail_screen.dart';
+import '../../features/wardrobe/ui/items/wardrobe_item_form_screen.dart';
+import '../../features/wardrobe/ui/items/wardrobe_care_search_screen.dart';
+import '../../features/wardrobe/ui/items/wardrobe_today_screen.dart';
+import '../../features/wardrobe/ui/lifecycle/wardrobe_lending_screen.dart';
+import '../../features/wardrobe/ui/ai/wardrobe_ai_audit_screen.dart';
+import '../../features/wardrobe/ui/ai/wardrobe_ai_screen.dart';
+import '../../features/wardrobe/ui/ai/wardrobe_ai_settings_screen.dart';
+import '../../features/wardrobe/ui/looks/wardrobe_look_detail_screen.dart';
+import '../../features/wardrobe/ui/looks/wardrobe_look_form_screen.dart';
+import '../../features/wardrobe/ui/looks/wardrobe_looks_screen.dart';
+import '../../features/wardrobe/ui/reports/wardrobe_reports_screen.dart';
+import '../../features/wardrobe/ui/sharing/wardrobe_shares_screen.dart';
+import '../../features/wardrobe/ui/transfer/wardrobe_import_screen.dart';
+import '../../features/wardrobe/ui/trips/wardrobe_trip_detail_screen.dart';
+import '../../features/wardrobe/ui/trips/wardrobe_trip_form_screen.dart';
+import '../../features/wardrobe/ui/trips/wardrobe_trips_screen.dart';
+import '../../features/wardrobe/ui/wardrobe_home_screen.dart';
+import '../../features/wardrobe/ui/wishlist/wardrobe_wishlist_detail_screen.dart';
+import '../../features/wardrobe/ui/wishlist/wardrobe_wishlist_form_screen.dart';
+import '../../features/wardrobe/ui/wishlist/wardrobe_wishlist_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 
 final Map<String, ScreenFactory> screenFactories = {
-  'dashboard': (c, s) => const DashboardScreen(),
+  'dashboard': (c, s) => ModuleOffNotice(
+    moduleId: s.uri.queryParameters['moduleOff'],
+    child: const DashboardScreen(),
+  ),
   'items': (c, s) => const ItemsListScreen(),
   'itemsNew': (c, s) => ItemFormScreen(
     args: ItemFormArgs.create(initialBarcode: s.uri.queryParameters['barcode']),
@@ -147,7 +176,8 @@ final Map<String, ScreenFactory> screenFactories = {
   'itemsActivity': (c, s) =>
       ItemActivityScreen(itemId: s.pathParameters['id']!),
   'itemsLending': (c, s) => ItemLendingScreen(itemId: s.pathParameters['id']!),
-  'locations': (c, s) => const LocationsScreen(),
+  'locations': (c, s) =>
+      LocationsScreen(openCreate: s.uri.queryParameters['create'] == '1'),
   'locationsTags': (c, s) => const TagsListScreen(),
   'locationDetail': (c, s) =>
       LocationDetailScreen(locationId: s.pathParameters['id']!),
@@ -155,7 +185,9 @@ final Map<String, ScreenFactory> screenFactories = {
     locationId: s.pathParameters['id']!,
     locationName: s.extra as String?,
   ),
-  'tags': (c, s) => const TagsListScreen(),
+  'trash': (c, s) => const TrashBinScreen(),
+  'tags': (c, s) =>
+      TagsListScreen(openCreate: s.uri.queryParameters['create'] == '1'),
   'tagDetail': (c, s) => TagDetailScreen(tagId: s.pathParameters['id']!),
   'more': (c, s) => const MoreMenuScreen(),
   'settings': (c, s) => const SettingsScreen(),
@@ -164,7 +196,7 @@ final Map<String, ScreenFactory> screenFactories = {
   'pantryFoodNew': (c, s) => const FoodItemCreateScreen(),
   'pantryLocations': (c, s) => const FoodByLocationScreen(),
   'pantryFoodCategories': (c, s) => const FoodCategoriesScreen(),
-  'pantryFoodAuditGlobal': (c, s) => const FoodAuditScreen(showAppBar: true,),
+  'pantryFoodAuditGlobal': (c, s) => const FoodAuditScreen(showAppBar: true),
   'pantryFoodDetail': (c, s) =>
       FoodItemDetailScreen(itemId: s.pathParameters['id']!, showAppBar: true),
   'pantryFoodBatches': (c, s) =>
@@ -172,31 +204,38 @@ final Map<String, ScreenFactory> screenFactories = {
   'pantryFoodEdit': (c, s) =>
       FoodItemCreateScreen(itemId: s.pathParameters['id']!),
   'pantryFoodItemAudit': (c, s) =>
-      FoodAuditScreen(itemId: s.pathParameters['id'], showAppBar: true,),
-  'pantrySupplies': (c, s) => const SuppliesListScreen(showAppBar: false,),
+      FoodAuditScreen(itemId: s.pathParameters['id'], showAppBar: true),
+  'pantrySupplies': (c, s) => const SuppliesListScreen(showAppBar: false),
   'pantrySuppliesNew': (c, s) => const SupplyItemCreateScreen(),
-  'pantrySuppliesCategories': (c, s) => const SuppliesCategoriesScreen(showAppBar: true,),
+  'pantrySuppliesCategories': (c, s) =>
+      const SuppliesCategoriesScreen(showAppBar: true),
   'pantrySuppliesDetail': (c, s) =>
       SupplyItemDetailScreen(itemId: s.pathParameters['id']!),
   'pantrySuppliesBatches': (c, s) =>
-      SuppliesBatchesScreen(itemId: s.pathParameters['id']!,showAppBar: true,),
+      SuppliesBatchesScreen(itemId: s.pathParameters['id']!, showAppBar: true),
   'pantrySuppliesEdit': (c, s) =>
       SupplyItemCreateScreen(initial: s.extra as SupplyItemOut?),
   'shoppingRoot': (c, s) {
     final showCreate = s.uri.queryParameters['showCreate'] == 'true';
-    return ShoppingListsScreen(showCreateSheet: showCreate, showAppBar: false
-    );
+    return ShoppingListsScreen(showCreateSheet: showCreate, showAppBar: false);
   },
-  'shoppingStores': (c, s) => const ShoppingStoresScreen(showAppBar: true,),
-  'shoppingStoreDetail': (c, s) =>
-      ShoppingStoreDetailScreen(storeId: s.pathParameters['id']!, showAppBar: true,),
-  'shoppingAnalytics': (c, s) => const ShoppingAnalyticsScreen(showAppBar: true),
-  'shoppingTemplates': (c, s) => const ShoppingTemplatesScreen(showAppBar: true),
-  'shoppingListDetail': (c, s) =>
-      ShoppingListDetailScreen(listId: s.pathParameters['id']!, showAppBar: true),
+  'shoppingStores': (c, s) => const ShoppingStoresScreen(showAppBar: true),
+  'shoppingStoreDetail': (c, s) => ShoppingStoreDetailScreen(
+    storeId: s.pathParameters['id']!,
+    showAppBar: true,
+  ),
+  'shoppingAnalytics': (c, s) =>
+      const ShoppingAnalyticsScreen(showAppBar: true),
+  'shoppingTemplates': (c, s) =>
+      const ShoppingTemplatesScreen(showAppBar: true),
+  'shoppingListDetail': (c, s) => ShoppingListDetailScreen(
+    listId: s.pathParameters['id']!,
+    showAppBar: true,
+  ),
   'shoppingListTrip': (c, s) => ShoppingTripScreen(
     listId: s.pathParameters['id']!,
-    storeId: s.uri.queryParameters['storeId'], showAppBar: true
+    storeId: s.uri.queryParameters['storeId'],
+    showAppBar: true,
   ),
   'recipesRoot': (c, s) => const RecipesScreen(showAppBar: false),
   'recipesNew': (c, s) => const RecipeCreateScreen(showAppBar: true),
@@ -220,7 +259,8 @@ final Map<String, ScreenFactory> screenFactories = {
       RecipeCreateScreen(recipeId: s.pathParameters['id']!, showAppBar: true),
   'printingRoot': (c, s) => const PrintingDashboardScreen(),
   'printingCreate': (c, s) => const PrintingSpoolCreateScreen(),
-  'printingSpoolEdit': (c, s) => PrintingSpoolCreateScreen(spoolId: s.pathParameters['id']),
+  'printingSpoolEdit': (c, s) =>
+      PrintingSpoolCreateScreen(spoolId: s.pathParameters['id']),
   'printingMaterials': (c, s) => const PrintingMaterialsScreen(),
   'printingCatalog': (c, s) => const PrintingCatalogScreen(),
   // 'printingLabelPresets': (c, s) => const PrintingLabelPresetsScreen(), // ToDo: Not Implemented yet
@@ -263,21 +303,21 @@ final Map<String, ScreenFactory> screenFactories = {
   'meterStats': (c, s) =>
       UtilitiesStatsScreen(meterId: s.pathParameters['id']!),
   'subscriptionTrackerRoot': (c, s) => const OfflineGuard(
-        icon: Icons.subscriptions_outlined,
-        child: SubscriptionTrackerDashboardScreen(),
-      ),
+    icon: Icons.subscriptions_outlined,
+    child: SubscriptionTrackerDashboardScreen(),
+  ),
   'subscriptionTrackerAll': (c, s) => const OfflineGuard(
-        icon: Icons.subscriptions_outlined,
-        child: SubscriptionTrackerListScreen(),
-      ),
+    icon: Icons.subscriptions_outlined,
+    child: SubscriptionTrackerListScreen(),
+  ),
   'subscriptionTrackerCreate': (c, s) => const OfflineGuard(
-        icon: Icons.subscriptions_outlined,
-        child: SubscriptionTrackerCreateScreen(),
-      ),
+    icon: Icons.subscriptions_outlined,
+    child: SubscriptionTrackerCreateScreen(),
+  ),
   'subscriptionTrackerExpenses': (c, s) => const OfflineGuard(
-        icon: Icons.subscriptions_outlined,
-        child: SubscriptionTrackerExpensesScreen(),
-      ),
+    icon: Icons.subscriptions_outlined,
+    child: SubscriptionTrackerExpensesScreen(),
+  ),
   // 'subscriptionTrackerCalendar': (c, s) =>
   //     const SubscriptionTrackerCalendarScreen(),
   'subscriptionTrackerBudgets': (c, s) =>
@@ -317,19 +357,19 @@ final Map<String, ScreenFactory> screenFactories = {
   'expensesWalletEdit': (c, s) =>
       ExpensesAccountFormScreen(accountId: s.pathParameters['id']!),
   'expensesWalletTransactions': (c, s) =>
-      ExpensesTransactionsAllScreen(
-        initialAccountId: s.pathParameters['id']!,
-      ),
+      ExpensesTransactionsAllScreen(initialAccountId: s.pathParameters['id']!),
 
   'expensesCategories': (c, s) => const ExpensesCategoryListScreen(),
   'expensesCategoryCreate': (c, s) => const ExpensesCategoryFormScreen(),
   'expensesCategoryEdit': (c, s) =>
       ExpensesCategoryFormScreen(categoryId: s.pathParameters['id']!),
 
-  'expensesTransactionsList': (c, s) =>
-      const ExpensesTransactionsAllScreen(),
+  'expensesTransactionsList': (c, s) => const ExpensesTransactionsAllScreen(),
   'expensesTransactionCreate': (c, s) => ExpensesTransactionFormScreen(
     accountId: s.uri.queryParameters['accountId'],
+    initialAmount: double.tryParse(s.uri.queryParameters['amount'] ?? ''),
+    initialComment: s.uri.queryParameters['comment'],
+    initialDate: DateTime.tryParse(s.uri.queryParameters['date'] ?? ''),
   ),
   'expensesTransactionDetail': (c, s) =>
       ExpensesTransactionDetailScreen(transactionId: s.pathParameters['txId']!),
@@ -360,14 +400,16 @@ final Map<String, ScreenFactory> screenFactories = {
   'expensesExchangeRates': (c, s) => const ExpensesExchangeRatesScreen(),
   'expensesImport': (c, s) => const ExpensesImportScreen(),
   'expensesStatistics': (c, s) => const ExpensesStatisticsScreen(),
+  'expensesClusters': (c, s) => const ExpensesClustersScreen(showAppBar: true),
+  'expensesNormalizationRules': (c, s) =>
+      const ExpensesNormalizationRulesScreen(showAppBar: true),
+  'expensesEnvelopes': (c, s) =>
+      const ExpensesEnvelopesScreen(showAppBar: true),
   'expensesFormat': (c, s) => const ExpensesFormatPreferencesScreen(),
   'expensesSettings': (c, s) {
     final tabKey = s.uri.queryParameters['tab'];
-    final index = SettingsTab.values
-        .indexWhere((t) => t.urlKey == tabKey);
-    return ExpensesSettingsScreen(
-      initialTabIndex: index >= 0 ? index : 0,
-    );
+    final index = SettingsTab.values.indexWhere((t) => t.urlKey == tabKey);
+    return ExpensesSettingsScreen(initialTabIndex: index >= 0 ? index : 0);
   },
   'expensesMcp': (c, s) => const ExpensesMcpInfoScreen(),
   'expensesMap': (c, s) {
@@ -386,7 +428,8 @@ final Map<String, ScreenFactory> screenFactories = {
   },
 
   'expensesExplorers': (c, s) => const ExpensesExplorersScreen(),
-  'expensesExplorerCreate': (c, s) => const ExpensesExplorerFormScreen(showAppBar: true),
+  'expensesExplorerCreate': (c, s) =>
+      const ExpensesExplorerFormScreen(showAppBar: true),
   'expensesExplorerEdit': (c, s) =>
       ExpensesExplorerFormScreen(explorerId: s.pathParameters['explorerId']!),
   'expensesExplorerResults': (c, s) => ExpensesExplorerResultsScreen(
@@ -403,20 +446,55 @@ final Map<String, ScreenFactory> screenFactories = {
       TemplateDetailScreen(templateId: s.pathParameters['id']!),
   'calendar': (c, s) => const CalendarScreen(),
   'reports': (c, s) => const OfflineGuard(
-        icon: Icons.summarize_outlined,
-        child: ReportsScreen(),
-      ),
+    icon: Icons.summarize_outlined,
+    child: ReportsScreen(),
+  ),
   'apiKeys': (c, s) => const ApiKeysScreen(),
   'profileRoot': (c, s) => const ProfileScreen(),
   'profileSecurity': (c, s) => const SecurityScreen(),
   'appearance': (c, s) => const AppearanceScreen(),
   'syncDiagnostics': (c, s) => const SyncDiagnosticsScreen(),
-  'billingRoot': (c, s) => const OfflineGuard(
-        icon: Icons.payments_outlined,
-        child: PaywallScreen(),
-      ),
+  'billingRoot': (c, s) =>
+      const OfflineGuard(icon: Icons.payments_outlined, child: PaywallScreen()),
   'billingSelfHostPurchase': (c, s) => const OfflineGuard(
-        icon: Icons.payments_outlined,
-        child: SelfHostPurchaseScreen(),
-      ),
+    icon: Icons.payments_outlined,
+    child: SelfHostPurchaseScreen(),
+  ),
+
+  // Wardrobe. wardrobeRoot (Phase 2 shell, now Phase 3 dashboard+item-list),
+  // item new/detail/edit, and today are Phase 3; looks/look detail/look
+  // edit/calendar/lending/reports are Phase 4. There is no Sets entry
+  // anywhere — the backend Sets capability is a non-functional stub, see
+  // docs/wardrobe/CONTRACT.md.
+  'wardrobeRoot': (c, s) => const WardrobeHomeScreen(),
+  'wardrobeItemNew': (c, s) => const WardrobeItemFormScreen(),
+  'wardrobeItemDetail': (c, s) =>
+      WardrobeItemDetailScreen(itemId: s.pathParameters['id']!),
+  'wardrobeItemEdit': (c, s) => WardrobeItemFormScreen(
+    itemId: s.pathParameters['id']!,
+    prefill: s.extra as Map<String, String>?,
+  ),
+  'wardrobeToday': (c, s) => const WardrobeTodayScreen(),
+  'wardrobeCareSearch': (c, s) => const WardrobeCareSearchScreen(),
+  'wardrobeImport': (c, s) => const WardrobeImportScreen(),
+  'wardrobeShares': (c, s) => const WardrobeSharesScreen(),
+  'wardrobeAi': (c, s) => const WardrobeAiScreen(),
+  'wardrobeAiSettings': (c, s) => const WardrobeAiSettingsScreen(),
+  'wardrobeAiAudit': (c, s) => const WardrobeAiAuditScreen(),
+  'wardrobeLooks': (c, s) => const WardrobeLooksScreen(),
+  'wardrobeLookDetail': (c, s) =>
+      WardrobeLookDetailScreen(lookId: s.pathParameters['id']!),
+  'wardrobeLookEdit': (c, s) =>
+      WardrobeLookFormScreen(lookId: s.pathParameters['id']!),
+  'wardrobeCalendar': (c, s) => const WardrobeCalendarScreen(),
+  'wardrobeLending': (c, s) => const WardrobeLendingScreen(),
+  'wardrobeReports': (c, s) => const WardrobeReportsScreen(),
+  'wardrobeTrips': (c, s) => const WardrobeTripsScreen(),
+  'wardrobeTripNew': (c, s) => const WardrobeTripFormScreen(),
+  'wardrobeTripDetail': (c, s) =>
+      WardrobeTripDetailScreen(tripId: s.pathParameters['id']!),
+  'wardrobeWishlist': (c, s) => const WardrobeWishlistScreen(),
+  'wardrobeWishlistNew': (c, s) => const WardrobeWishlistFormScreen(),
+  'wardrobeWishlistDetail': (c, s) =>
+      WardrobeWishlistDetailScreen(wishlistItemId: s.pathParameters['id']!),
 };

@@ -26,9 +26,19 @@ Widget _wrap(_MockRepo repo) {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const ShoppingAnalyticsScreen(),
+      home: const ShoppingAnalyticsScreen(showAppBar: true),
     ),
   );
+}
+
+Future<void> _pumpAnalytics(WidgetTester tester, _MockRepo repo) async {
+  // Wide enough for _AnalyticsWindowClass.expanded (>=840) — the frequency
+  // section renders a DataTable only at that width, a Column list below it.
+  tester.view.physicalSize = const Size(1024, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  await tester.pumpWidget(_wrap(repo));
 }
 
 void main() {
@@ -99,7 +109,7 @@ void main() {
   testWidgets(
     'analytics screen renders three sections + period selector + charts',
     (tester) async {
-      await tester.pumpWidget(_wrap(repo));
+      await _pumpAnalytics(tester, repo);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
 
@@ -108,20 +118,20 @@ void main() {
       expect(find.text('SPENDING'), findsOneWidget);
       expect(find.text('PURCHASE FREQUENCY'), findsOneWidget);
       expect(find.text('SEASONAL SUGGESTIONS'), findsOneWidget);
-      expect(find.text('Totals'), findsOneWidget);
+      expect(find.text('Spending trend'), findsOneWidget);
       expect(find.text('By store'), findsOneWidget);
       expect(find.text('Top items'), findsOneWidget);
       expect(find.byType(LineChart), findsOneWidget);
       expect(find.byType(PieChart), findsOneWidget);
-      expect(find.byType(BarChart), findsOneWidget);
+      // Top items is a ranked-row list (_RankedAmountRow), not a bar chart.
       expect(find.byType(DataTable), findsOneWidget);
       expect(find.text('Milk'), findsWidgets);
       expect(find.text('Bread'), findsOneWidget);
       expect(find.text('Pumpkin'), findsOneWidget);
-      // ponytail: predictions now show date strings — sample one and assert
-      // the count column shows the avg days.
-      expect(find.text('3'), findsOneWidget);
-      expect(find.text('14'), findsOneWidget);
+      // Average-days column formats with 1 decimal digit
+      // (NumberFormat.decimalPatternDigits(decimalDigits: 1)).
+      expect(find.text('3.0'), findsOneWidget);
+      expect(find.text('14.0'), findsOneWidget);
     },
   );
 
@@ -151,10 +161,12 @@ void main() {
       ),
     ).thenAnswer((_) => pendingSeasonal.future);
 
-    await tester.pumpWidget(_wrap(repo));
+    await _pumpAnalytics(tester, repo);
     await tester.pump();
 
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    // One per pending section (spending/frequency/seasonal) plus the small
+    // spinner inside the header's refresh button while any is loading.
+    expect(find.byType(CircularProgressIndicator), findsNWidgets(4));
 
     pendingSpending.complete(const SpendingOverview());
     pendingFrequency.complete(const FrequencyResult());
@@ -174,15 +186,20 @@ void main() {
         ),
       ).thenThrow(Exception('boom 500'));
 
-      await tester.pumpWidget(_wrap(repo));
+      await _pumpAnalytics(tester, repo);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
 
       // No global error screen — page rendered.
       expect(find.byType(ShoppingAnalyticsScreen), findsOneWidget);
       // Failing Spending section shows inline failure + retry.
-      expect(find.text('Could not load this section.'), findsOneWidget);
-      expect(find.widgetWithText(TextButton, 'Retry'), findsOneWidget);
+      expect(
+        find.text(
+          'This section could not be loaded. Check the connection and try again.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.widgetWithText(FilledButton, 'Retry'), findsOneWidget);
       // Healthy Frequency + Seasonal sections still rendered.
       expect(find.byType(DataTable), findsOneWidget);
       expect(find.text('Milk'), findsWidgets);

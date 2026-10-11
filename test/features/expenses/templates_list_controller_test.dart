@@ -5,30 +5,6 @@ import 'package:hoomi_app/features/expenses/data/templates_list_controller.dart'
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 
 void main() {
-  TemplateOut makeTpl({
-    required String id,
-    required String name,
-    String templateType = 'recurring',
-  }) {
-    return TemplateOut(
-      id: id,
-      groupId: 'g1',
-      templateType: templateType,
-      name: name,
-      transactionType: TransactionType.expense,
-      amount: '100',
-      relatedAccountAmount: '0',
-      comment: '',
-      scheduleType: ScheduleType.monthly,
-      scheduleInterval: 1,
-      scheduleNextTime: '1700000000000',
-      autoExecute: false,
-      isActive: true,
-      createdAt: null,
-      updatedAt: null,
-    );
-  }
-
   group('TemplatesListState', () {
     test('initial has empty list + initial status', () {
       const s = TemplatesListState.initial();

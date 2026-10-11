@@ -327,24 +327,26 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
       return;
     }
 
-    final filtered = state.allSpools.where((spool) {
-      if (hasType && (spool.filament?.type ?? '') != typeFilter) {
-        return false;
-      }
-      if (hasQuery) {
-        final filament = spool.filament;
-        final fields = <String>[
-          if (filament != null) filament.name,
-          if (filament != null) filament.material,
-          spool.notes,
-          if (spool.lotNumber != null) spool.lotNumber!,
-        ];
-        if (!fields.any((f) => f.toLowerCase().contains(query))) {
-          return false;
-        }
-      }
-      return true;
-    }).toList(growable: false);
+    final filtered = state.allSpools
+        .where((spool) {
+          if (hasType && (spool.filament?.type ?? '') != typeFilter) {
+            return false;
+          }
+          if (hasQuery) {
+            final filament = spool.filament;
+            final fields = <String>[
+              if (filament != null) filament.name,
+              if (filament != null) filament.material,
+              spool.notes,
+              if (spool.lotNumber != null) spool.lotNumber!,
+            ];
+            if (!fields.any((f) => f.toLowerCase().contains(query))) {
+              return false;
+            }
+          }
+          return true;
+        })
+        .toList(growable: false);
 
     state = state.copyWith(
       filteredSpools: filtered,

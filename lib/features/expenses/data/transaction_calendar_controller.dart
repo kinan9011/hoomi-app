@@ -37,14 +37,13 @@ class TransactionCalendarState {
     bool? loading,
     Object? error,
     bool clearError = false,
-  }) =>
-      TransactionCalendarState(
-        year: year ?? this.year,
-        month: month ?? this.month,
-        days: days ?? this.days,
-        loading: loading ?? this.loading,
-        error: clearError ? null : (error ?? this.error),
-      );
+  }) => TransactionCalendarState(
+    year: year ?? this.year,
+    month: month ?? this.month,
+    days: days ?? this.days,
+    loading: loading ?? this.loading,
+    error: clearError ? null : (error ?? this.error),
+  );
 }
 
 class TransactionCalendarController
@@ -53,17 +52,22 @@ class TransactionCalendarController
     required ExpensesRepository repository,
     required CancelToken cancelToken,
     String? accountId,
-  })  : _repository = repository,
-        _cancelToken = cancelToken,
-        _accountId = accountId,
-        super(TransactionCalendarState.initial());
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       _accountId = accountId,
+       super(TransactionCalendarState.initial());
 
   final ExpensesRepository _repository;
   final CancelToken _cancelToken;
   final String? _accountId;
 
   Future<void> loadMonth(int year, int month) async {
-    state = state.copyWith(year: year, month: month, loading: true, clearError: true);
+    state = state.copyWith(
+      year: year,
+      month: month,
+      loading: true,
+      clearError: true,
+    );
     try {
       final out = await _repository.fetchTransactionCalendar(
         query: {
@@ -95,16 +99,17 @@ class TransactionCalendarController
 }
 
 final transactionCalendarControllerProvider = StateNotifierProvider.autoDispose
-    .family<TransactionCalendarController, TransactionCalendarState, String?>(
-  (ref, accountId) {
-    final cancelToken = CancelToken();
-    ref.onDispose(cancelToken.cancel);
-    final controller = TransactionCalendarController(
-      repository: ref.read(expensesRepositoryProvider),
-      cancelToken: cancelToken,
-      accountId: accountId,
-    );
-    controller.loadMonth(DateTime.now().year, DateTime.now().month);
-    return controller;
-  },
-);
+    .family<TransactionCalendarController, TransactionCalendarState, String?>((
+      ref,
+      accountId,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final controller = TransactionCalendarController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+        accountId: accountId,
+      );
+      controller.loadMonth(DateTime.now().year, DateTime.now().month);
+      return controller;
+    });

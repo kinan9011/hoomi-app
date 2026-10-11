@@ -981,9 +981,7 @@ class _BillingModelRadioCards extends StatelessWidget {
                               : Colors.transparent,
                           child: Row(
                             children: [
-                              Radio<BillingModel>(
-                                value: model,
-                              ),
+                              Radio<BillingModel>(value: model),
                               const SizedBox(width: HoomiSpacing.sm),
                               Expanded(
                                 child: Column(

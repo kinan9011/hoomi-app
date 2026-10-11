@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/inline_error_banner.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/routing/app_router.dart';
+import '../../../../core/routing/generated/manifest.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
@@ -13,7 +15,6 @@ import '../../data/item_detail_controller.dart';
 import '../../data/items_repository.dart';
 import '../../models/item_models.dart';
 import 'item_attachment_row.dart';
-import 'photo_card_with_star.dart';
 
 final itemSubItemsProvider = FutureProvider.autoDispose
     .family<List<ItemSummary>, String>((ref, itemId) async {
@@ -118,7 +119,18 @@ class ItemDetailSections extends ConsumerWidget {
                 spacing: HoomiSpacing.xs,
                 runSpacing: HoomiSpacing.xs,
                 children: path
-                    .map((entry) => Chip(label: Text(entry.name)))
+                    .map(
+                      (entry) => entry.id == item.id
+                          ? Chip(label: Text(entry.name))
+                          : ActionChip(
+                              label: Text(entry.name),
+                              onPressed: () => context.push(
+                                entry.type == ItemPathEntryType.location
+                                    ? Routes.locationDetail_(id: entry.id)
+                                    : Routes.itemsDetail_(id: entry.id),
+                              ),
+                            ),
+                    )
                     .toList(growable: false),
               ),
             ],
@@ -195,18 +207,16 @@ class ItemDetailSections extends ConsumerWidget {
                   l10n.itemFormConditionLabel,
                   item.condition!,
                 ),
-              if ((dateFmt.format(item.createdAt) ?? '').isNotEmpty)
-                detailRow(
-                  Icons.star_outline,
-                  l10n.createdAt,
-                  dateFmt.format(item.createdAt.toLocal()),
-                ),
-              if ((dateFmt.format(item.updatedAt) ?? '').isNotEmpty)
-                detailRow(
-                  Icons.star_outline,
-                  l10n.updatedAt,
-                  dateFmt.format(item.updatedAt.toLocal()),
-                ),
+              detailRow(
+                Icons.star_outline,
+                l10n.createdAt,
+                dateFmt.format(item.createdAt.toLocal()),
+              ),
+              detailRow(
+                Icons.star_outline,
+                l10n.updatedAt,
+                dateFmt.format(item.updatedAt.toLocal()),
+              ),
               // ── Inline quantity control (ITEM-09) ──────────────────────
               const SizedBox(height: HoomiSpacing.sm),
               Consumer(
@@ -431,7 +441,16 @@ class ItemDetailSections extends ConsumerWidget {
                       ),
                     ),
                   ],
-                  error: (e, _) => [const SizedBox.shrink()],
+                  error: (e, _) => [
+                    HoomiInlineErrorBanner(
+                      message: AppLocalizations.of(
+                        context,
+                      )!.analyticsSectionError,
+                      retryLabel: AppLocalizations.of(context)!.commonRetry,
+                      onRetry: () =>
+                          ref.invalidate(itemSubItemsProvider(item.id)),
+                    ),
+                  ],
                   data: (subItems) => [
                     for (final sub in subItems)
                       ListTile(

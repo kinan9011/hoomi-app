@@ -49,11 +49,11 @@ class HoomiBottomBar extends StatelessWidget {
   }
 
   Widget _buildNotched(BuildContext context) => _NotchedShell(
-        selectedIndex: selectedIndex,
-        onBranchSelected: onBranchSelected,
-        hoomiColors: hoomiColors,
-        l10n: l10n,
-      );
+    selectedIndex: selectedIndex,
+    onBranchSelected: onBranchSelected,
+    hoomiColors: hoomiColors,
+    l10n: l10n,
+  );
 
   Widget _buildFlat(BuildContext context) {
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
@@ -81,7 +81,12 @@ class HoomiBottomBar extends StatelessWidget {
               ),
             ),
           ),
-          Positioned(top: -2, left: 0, right: 0, child: _buildScannerFab(context)),
+          Positioned(
+            top: -2,
+            left: 0,
+            right: 0,
+            child: _buildScannerFab(context),
+          ),
         ],
       ),
     );
@@ -329,11 +334,7 @@ class _NotchedShell extends HoomiBottomBar {
           type: MaterialType.transparency,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ...leftTabs,
-              _buildArchSpacer(context),
-              ...rightTabs,
-            ],
+            children: [...leftTabs, _buildArchSpacer(context), ...rightTabs],
           ),
         ),
       ),
