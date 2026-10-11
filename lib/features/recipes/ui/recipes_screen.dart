@@ -22,10 +22,7 @@ class RecipesScreen extends ConsumerStatefulWidget {
   // Future optional app bar support:
   final bool showAppBar;
 
-  const RecipesScreen({
-    super.key,
-      required this.showAppBar,
-  });
+  const RecipesScreen({super.key, required this.showAppBar});
 
   @override
   ConsumerState<RecipesScreen> createState() => _RecipesScreenState();
@@ -117,10 +114,8 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     final mediaQuery = MediaQuery.of(context);
     final l10n = AppLocalizations.of(context)!;
     final visibleRecipes = _prepareRecipes(state.recipes);
-    final hasVerticalObstruction = _verticalObstruction(
-      mediaQuery.displayFeatures,
-      mediaQuery.size,
-    ) !=
+    final hasVerticalObstruction =
+        _verticalObstruction(mediaQuery.displayFeatures, mediaQuery.size) !=
         null;
     final showCompactFab =
         mediaQuery.size.width < 600 && !hasVerticalObstruction;
@@ -143,7 +138,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
               onRefresh: _refresh,
               child: CustomScrollView(
                 keyboardDismissBehavior:
-                ScrollViewKeyboardDismissBehavior.onDrag,
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
                   SliverPadding(
@@ -205,8 +200,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                       state: state,
                       recipes: visibleRecipes,
                       availableWidth: layout.contentWidth,
-                      adaptiveWidth:
-                      layout.contentWidth + HoomiSpacing.md * 2,
+                      adaptiveWidth: layout.contentWidth + HoomiSpacing.md * 2,
                       renderGrid: renderGrid,
                       textScale: textScale,
                       l10n: l10n,
@@ -227,11 +221,11 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   }
 
   Widget _buildHeader(
-      BuildContext context,
-      RecipeListState state,
-      int visibleCount, {
-        required bool showInlinePrimaryAction,
-      }) {
+    BuildContext context,
+    RecipeListState state,
+    int visibleCount, {
+    required bool showInlinePrimaryAction,
+  }) {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
@@ -331,32 +325,32 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         const SizedBox(height: HoomiSpacing.sm),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 180),
-          child: state.status == RecipeListStatus.loading &&
-              state.recipes.isEmpty
+          child:
+              state.status == RecipeListStatus.loading && state.recipes.isEmpty
               ? Text(
-            l10n.recipeListLoading,
-            key: const ValueKey('recipe-loading-label'),
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: colors.inkSoft,
-            ),
-          )
+                  l10n.recipeListLoading,
+                  key: const ValueKey('recipe-loading-label'),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: colors.inkSoft,
+                  ),
+                )
               : Text(
-            l10n.recipeListResultsCount(visibleCount),
-            key: ValueKey(visibleCount),
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: colors.inkSoft,
-            ),
-          ),
+                  l10n.recipeListResultsCount(visibleCount),
+                  key: ValueKey(visibleCount),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: colors.inkSoft,
+                  ),
+                ),
         ),
       ],
     );
   }
 
   Widget _buildSearchField(
-      BuildContext context,
-      HoomiColors colors,
-      AppLocalizations l10n,
-      ) {
+    BuildContext context,
+    HoomiColors colors,
+    AppLocalizations l10n,
+  ) {
     return TextField(
       controller: _searchCtrl,
       focusNode: _searchFocusNode,
@@ -367,10 +361,10 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         suffixIcon: _searchCtrl.text.isEmpty
             ? null
             : IconButton(
-          icon: const Icon(Icons.clear_rounded),
-          tooltip: l10n.recipeListClearSearch,
-          onPressed: _clearSearch,
-        ),
+                icon: const Icon(Icons.clear_rounded),
+                tooltip: l10n.recipeListClearSearch,
+                onPressed: _clearSearch,
+              ),
         filled: true,
         fillColor: colors.surfaceAlt,
         border: OutlineInputBorder(
@@ -395,10 +389,10 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   }
 
   Widget _buildActionBar(
-      BuildContext context,
-      RecipeListState state,
-      AppLocalizations l10n,
-      ) {
+    BuildContext context,
+    RecipeListState state,
+    AppLocalizations l10n,
+  ) {
     return Wrap(
       spacing: HoomiSpacing.xs,
       runSpacing: HoomiSpacing.xs,
@@ -409,8 +403,9 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
           icon: Icon(
             _isGridView ? Icons.view_list_outlined : Icons.grid_view_outlined,
           ),
-          tooltip:
-          _isGridView ? l10n.recipeListViewList : l10n.recipeListViewGrid,
+          tooltip: _isGridView
+              ? l10n.recipeListViewList
+              : l10n.recipeListViewGrid,
           onPressed: _toggleViewMode,
         ),
         _buildFilterButton(state, l10n),
@@ -428,10 +423,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     );
   }
 
-  Widget _buildFilterButton(
-      RecipeListState state,
-      AppLocalizations l10n,
-      ) {
+  Widget _buildFilterButton(RecipeListState state, AppLocalizations l10n) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final count = _activeFilterCount(state);
 
@@ -503,14 +495,14 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                 : l10n.recipeListEmptyBody,
             action: isFilteredEmpty
                 ? TextButton(
-              onPressed: _clearAllFilters,
-              child: Text(l10n.recipeListFilteredEmptyCta),
-            )
+                    onPressed: _clearAllFilters,
+                    child: Text(l10n.recipeListFilteredEmptyCta),
+                  )
                 : FilledButton.icon(
-              onPressed: () => context.push(Routes.recipesNew_),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.recipeListEmptyCta),
-            ),
+                    onPressed: () => context.push(Routes.recipesNew_),
+                    icon: const Icon(Icons.add),
+                    label: Text(l10n.recipeListEmptyCta),
+                  ),
           ),
         ),
       );
@@ -524,19 +516,14 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
       final detailsExtent = 122 + extraScale * 88;
       final tileExtent = tileWidth * 9 / 16 + detailsExtent;
       return SliverGrid(
-        delegate: SliverChildBuilderDelegate(
-              (context, index) {
-            final recipe = recipes[index];
-            return RecipeCard(
-              key: ValueKey(recipe.id),
-              recipe: recipe,
-              onTap: () => context.push(
-                Routes.recipesDetail_(id: recipe.id),
-              ),
-            );
-          },
-          childCount: recipes.length,
-        ),
+        delegate: SliverChildBuilderDelegate((context, index) {
+          final recipe = recipes[index];
+          return RecipeCard(
+            key: ValueKey(recipe.id),
+            recipe: recipe,
+            onTap: () => context.push(Routes.recipesDetail_(id: recipe.id)),
+          );
+        }, childCount: recipes.length),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: crossAxisCount,
           crossAxisSpacing: HoomiSpacing.md,
@@ -547,29 +534,24 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     }
 
     return SliverList(
-      delegate: SliverChildBuilderDelegate(
-            (context, index) {
-          final recipe = recipes[index];
-          return Align(
-            alignment: AlignmentDirectional.center,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: _maxListWidth),
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                child: RecipeCard(
-                  key: ValueKey(recipe.id),
-                  recipe: recipe,
-                  isListLayout: true,
-                  onTap: () => context.push(
-                    Routes.recipesDetail_(id: recipe.id),
-                  ),
-                ),
+      delegate: SliverChildBuilderDelegate((context, index) {
+        final recipe = recipes[index];
+        return Align(
+          alignment: AlignmentDirectional.center,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: _maxListWidth),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+              child: RecipeCard(
+                key: ValueKey(recipe.id),
+                recipe: recipe,
+                isListLayout: true,
+                onTap: () => context.push(Routes.recipesDetail_(id: recipe.id)),
               ),
             ),
-          );
-        },
-        childCount: recipes.length,
-      ),
+          ),
+        );
+      }, childCount: recipes.length),
     );
   }
 
@@ -577,15 +559,15 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     final filtered = _readinessFilter == null
         ? List<RecipeOutSummary>.from(recipes)
         : recipes
-        .where(
-          (recipe) =>
-      recipe.readiness?.status.toJson() == _readinessFilter,
-    )
-        .toList(growable: true);
+              .where(
+                (recipe) =>
+                    recipe.readiness?.status.toJson() == _readinessFilter,
+              )
+              .toList(growable: true);
 
     if (_sort == 'stocked') {
       filtered.sort(
-            (a, b) => (b.readiness?.coveragePercent ?? 0).compareTo(
+        (a, b) => (b.readiness?.coveragePercent ?? 0).compareTo(
           a.readiness?.coveragePercent ?? 0,
         ),
       );
@@ -628,10 +610,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
 
   void _scheduleSearch(String value) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(
-      _searchDebounceDuration,
-          () => _queueSearch(value),
-    );
+    _searchDebounce = Timer(_searchDebounceDuration, () => _queueSearch(value));
   }
 
   Future<void> _clearSearch() async {
@@ -696,9 +675,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     if (!mounted) return;
     final query = ref.read(recipeListControllerProvider).query;
     try {
-      await ref
-          .read(recipeListControllerProvider.notifier)
-          .applyQuery(query);
+      await ref.read(recipeListControllerProvider.notifier).applyQuery(query);
     } catch (_) {
       if (mounted) _showQueryFailure();
     }
@@ -775,10 +752,10 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   }
 
   _ContentLayout _contentLayout(
-      BuildContext context,
-      double viewportWidth,
-      MediaQueryData mediaQuery,
-      ) {
+    BuildContext context,
+    double viewportWidth,
+    MediaQueryData mediaQuery,
+  ) {
     const baseInset = HoomiSpacing.md;
     final obstruction = _verticalObstruction(
       mediaQuery.displayFeatures,
@@ -805,8 +782,9 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         ? regionWidth
         : _maxContentWidth;
     final centeredInset = (regionWidth - boundedWidth) / 2 + baseInset;
-    final regionInnerInset =
-    centeredInset > baseInset ? centeredInset : baseInset;
+    final regionInnerInset = centeredInset > baseInset
+        ? centeredInset
+        : baseInset;
     final physicalStart = regionStart + regionInnerInset;
     final physicalEnd =
         viewportWidth - (regionStart + regionWidth) + regionInnerInset;
@@ -823,10 +801,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     );
   }
 
-  Rect? _verticalObstruction(
-      List<DisplayFeature> features,
-      Size screenSize,
-      ) {
+  Rect? _verticalObstruction(List<DisplayFeature> features, Size screenSize) {
     for (final feature in features) {
       final bounds = feature.bounds;
       final splitsWidth = bounds.left > 0 && bounds.right < screenSize.width;
@@ -870,7 +845,8 @@ class _RefreshErrorBanner extends StatelessWidget {
         padding: const EdgeInsets.all(HoomiSpacing.sm),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final stackAction = constraints.maxWidth < 520 ||
+            final stackAction =
+                constraints.maxWidth < 520 ||
                 MediaQuery.textScalerOf(context).scale(1) > 1.3;
             final messageRow = Row(
               crossAxisAlignment: CrossAxisAlignment.start,

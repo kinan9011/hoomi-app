@@ -12,20 +12,11 @@ import 'wardrobe_items_repository.dart';
 /// Cache-aware `WardrobeItemsRepository` provider used in production.
 ///
 /// Swaps in place of `wardrobeItemsRepositoryProvider` via the
-/// `ProviderScope` override in `lib/main.dart` (Wave 7 / offline). Also
-/// bridges the active group id into `outboxActiveGroupIdProvider` — the
-/// hash `SyncEngine` reads to scope its own outbox reads — the same way
-/// `cachedItemsRepositoryProvider` does. Only one feature needs to own this
-/// bridge; Wardrobe reuses the items pilot's rather than writing a second,
-/// competing listener onto the same provider.
+/// `ProviderScope` override in `lib/main.dart` (Wave 7 / offline). The
+/// outbox group comes from `outboxActiveGroupIdProvider`, which derives it
+/// from `activeGroupIdProvider` itself.
 final cachedWardrobeItemsRepositoryProvider = Provider<WardrobeItemsRepository>(
   (ref) {
-    ref.listen<String?>(activeGroupIdProvider, (_, next) {
-      ref.read(outboxActiveGroupIdProvider.notifier).state = next == null
-          ? null
-          : groupIdHash(next);
-    }, fireImmediately: true);
-
     final dio = ref.watch(dioProvider);
     return CachedWardrobeItemsRepository(
       inner: WardrobeItemsRepository(dio),

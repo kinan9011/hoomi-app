@@ -60,9 +60,14 @@ class RecentTransactionsWidget extends ConsumerWidget {
                   style: theme.textTheme.titleMedium,
                 ),
               ),
-              TextButton(
-                onPressed: onSeeAll,
-                child: Text(l10n.expensesDashboardSeeAll),
+              Flexible(
+                child: TextButton(
+                  onPressed: onSeeAll,
+                  child: Text(
+                    l10n.expensesDashboardSeeAll,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ),
             ],
           ),

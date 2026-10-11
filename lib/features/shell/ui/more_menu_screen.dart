@@ -25,6 +25,7 @@ import '../../settings/ui/widgets/language_selector_tile.dart';
 import '../../settings/ui/widgets/notification_toggle_tile.dart';
 import '../../settings/ui/widgets/server_url_stub_tile.dart';
 import '../../settings/ui/widgets/theme_selector_tile.dart';
+import '../../../core/env.dart';
 
 final _groupStorageProvider = FutureProvider.autoDispose<GroupStorageInfo>((
   ref,
@@ -159,7 +160,7 @@ class MoreMenuScreen extends ConsumerWidget {
               SettingsTile(
                 icon: Icons.delete_outline,
                 title: l10n.trashTitle,
-                onTap: () => context.push(Routes.trash_),
+                onTap: () => context.go(Routes.trash_),
               ),
             ],
           ),
@@ -287,11 +288,12 @@ class MoreMenuScreen extends ConsumerWidget {
                 title: l10n.securityTitle,
                 onTap: () => context.push(Routes.profileSecurity_),
               ),
-              SettingsTile(
-                icon: Icons.workspace_premium_outlined,
-                title: l10n.subscriptionTile,
-                onTap: () => context.push(Routes.settingsSubscription_),
-              ),
+              if (Env.paymentsEnabled)
+                SettingsTile(
+                  icon: Icons.workspace_premium_outlined,
+                  title: l10n.subscriptionTile,
+                  onTap: () => context.push(Routes.settingsSubscription_),
+                ),
               SettingsTile(
                 icon: Icons.health_and_safety_outlined,
                 title: l10n.syncDiagnosticsTitle,
@@ -386,8 +388,10 @@ class _ProfileFocusBlock extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
-                  const SizedBox(height: 6),
-                  const TierBadge(),
+                  if (Env.paymentsEnabled) ...[
+                    const SizedBox(height: 6),
+                    const TierBadge(),
+                  ],
                 ],
               ),
             ),

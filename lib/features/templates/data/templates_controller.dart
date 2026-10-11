@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
 import 'templates_repository.dart';
@@ -188,6 +189,9 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       await load();
       state = state.copyWith(isSubmitting: false);
       return true;
+    } on QueuedOfflineException catch (e) {
+      await _onQueuedOffline(e);
+      return true;
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
       printError(e, null, '[TemplatesController] createTemplate failed');
@@ -209,6 +213,9 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       await load();
       state = state.copyWith(isSubmitting: false);
       return true;
+    } on QueuedOfflineException catch (e) {
+      await _onQueuedOffline(e);
+      return true;
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return false;
       printError(e, null, '[TemplatesController] updateTemplate failed');
@@ -228,6 +235,8 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       await _repository.deleteTemplate(id, cancelToken: _cancelToken);
       await load();
       state = state.copyWith(isSubmitting: false);
+    } on QueuedOfflineException catch (e) {
+      await _onQueuedOffline(e);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TemplatesController] deleteTemplate failed');
@@ -236,6 +245,15 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       printError(error, null, '[TemplatesController] deleteTemplate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
+  }
+
+  /// A write that was queued in the offline outbox counts as a success:
+  /// refresh from the local cache and surface the [QueuedOfflineException] as
+  /// [TemplatesState.mutationError] so the screen shows the "saved offline"
+  /// snackbar instead of a failure.
+  Future<void> _onQueuedOffline(QueuedOfflineException e) async {
+    await load();
+    state = state.copyWith(isSubmitting: false, mutationError: e);
   }
 
   Future<void> duplicateTemplate(String id) async {

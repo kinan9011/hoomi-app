@@ -74,9 +74,7 @@ class _FoodSortSheetState extends State<FoodSortSheet> {
             Flexible(
               child: ListView(
                 shrinkWrap: true,
-                padding: const EdgeInsets.symmetric(
-                  vertical: HoomiSpacing.sm,
-                ),
+                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
                 children: <Widget>[
                   for (final key in FoodSortKey.values)
                     RadioListTile<FoodSortKey>(
@@ -120,9 +118,9 @@ class _FoodSortSheetState extends State<FoodSortSheet> {
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                   FilledButton.icon(
-                    onPressed: () => Navigator.of(context).pop(
-                      (key: _selected, asc: _ascending),
-                    ),
+                    onPressed: () => Navigator.of(
+                      context,
+                    ).pop((key: _selected, asc: _ascending)),
                     icon: const Icon(Icons.check),
                     label: Text(l10n.apply),
                   ),

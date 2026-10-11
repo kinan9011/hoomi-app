@@ -80,7 +80,12 @@ class MonthlyExpenseChart extends StatelessWidget {
                           ),
                           backDrawRodData: BackgroundBarChartRodData(
                             show: true,
-                            toY: expenses.isEmpty ? 100 : expenses.map((e) => e.total).reduce((a, b) => a > b ? a : b) * 1.1,
+                            toY: expenses.isEmpty
+                                ? 100
+                                : expenses
+                                          .map((e) => e.total)
+                                          .reduce((a, b) => a > b ? a : b) *
+                                      1.1,
                             color: colors.bgRaised,
                           ),
                         ),
@@ -102,7 +107,10 @@ class MonthlyExpenseChart extends StatelessWidget {
                             child: Text(
                               expenses[i].month,
                               style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(color: colors.inkMuted, fontSize: 11),
+                                  ?.copyWith(
+                                    color: colors.inkMuted,
+                                    fontSize: 11,
+                                  ),
                             ),
                           );
                         },
@@ -124,7 +132,10 @@ class MonthlyExpenseChart extends StatelessWidget {
                     enabled: true,
                     touchTooltipData: BarTouchTooltipData(
                       getTooltipColor: (_) => colors.ink,
-                      tooltipPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      tooltipPadding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       tooltipMargin: 4,
                       getTooltipItem: (group, groupIndex, rod, rodIndex) {
                         return BarTooltipItem(

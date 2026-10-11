@@ -932,8 +932,7 @@ class CatalogSyncResult with _$CatalogSyncResult {
   const factory CatalogSyncResult({
     @Default(0) int synced,
     int? skipped,
-    @Default(<CatalogImportRowError>[])
-    List<CatalogImportRowError> errors,
+    @Default(<CatalogImportRowError>[]) List<CatalogImportRowError> errors,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: apiDateTimeOrNull)
     required DateTime fetchedAt,
   }) = _CatalogSyncResult;
@@ -1074,6 +1073,7 @@ class ExternalFilament with _$ExternalFilament {
   @JsonSerializable(explicitToJson: true)
   const factory ExternalFilament({
     required String id,
+
     /// Upstream SKU identifier (e.g. SpoolmanDB `3dxtech_asa_3dxmaxblack_*`).
     /// Distinct from [id], which is the catalog DB row UUID. The import
     /// endpoint at `/external/filaments/{externalId}/import` expects this

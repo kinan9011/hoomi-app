@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
@@ -11,6 +12,7 @@ import '../../items/ui/widgets/items_pagination_footer.dart';
 import '../data/templates_controller.dart';
 import 'widgets/template_card.dart';
 import 'widgets/template_form_sheet.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 class TemplatesScreen extends ConsumerStatefulWidget {
   const TemplatesScreen({super.key});
@@ -38,7 +40,9 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
       if (next.mutationError != null &&
           prev?.mutationError != next.mutationError) {
         final l10n = AppLocalizations.of(context)!;
-        final message = next.mutationError is String
+        final message = next.mutationError is QueuedOfflineException
+            ? l10n.savedOfflineWillSync
+            : next.mutationError is String
             ? next.mutationError as String
             : l10n.templatesCreateError;
         ScaffoldMessenger.of(
@@ -51,7 +55,10 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
   Future<void> _showCreateSheet(BuildContext context) async {
     final result = await TemplateFormSheet.show(context);
     if (!context.mounted) return;
-    if (result == true) {
+    final queued =
+        ref.read(templatesControllerProvider).mutationError
+            is QueuedOfflineException;
+    if (result == true && !queued) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppLocalizations.of(context)!.templatesCreatedSnackbar),
@@ -67,6 +74,14 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
     final state = ref.watch(templatesControllerProvider);
 
     return Scaffold(
+      // Loading / error / empty states have no sliver bar; keep navigation
+      // and the title visible there too.
+      appBar: state.templates.isEmpty
+          ? AppBar(
+              leading: shellLeading(context),
+              title: Text(l10n.templatesModule),
+            )
+          : null,
       body: SafeArea(
         child: NotificationListener<ScrollNotification>(
           onNotification: (notification) {
@@ -138,6 +153,7 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
       slivers: [
         SliverAppBar(
           pinned: true,
+          leading: shellLeading(context),
           backgroundColor: colors.surface,
           surfaceTintColor: Colors.transparent,
           elevation: 0,

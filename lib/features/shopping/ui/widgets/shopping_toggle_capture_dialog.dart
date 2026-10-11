@@ -64,20 +64,20 @@ class _ShoppingToggleCaptureDialogState
     final price = priceRaw.isEmpty
         ? null
         : parseShoppingMajorAmountToMinorUnits(
-      priceRaw,
-      Localizations.localeOf(context),
-    );
+            priceRaw,
+            Localizations.localeOf(context),
+          );
 
     setState(() => _submitting = true);
     try {
       await ref
           .read(shoppingDetailControllerProvider(widget.listId).notifier)
           .toggleItemCheckedWithActuals(
-        widget.item.id,
-        ShoppingItemStatus.checked,
-        actualQuantity: quantity,
-        actualPrice: price,
-      );
+            widget.item.id,
+            ShoppingItemStatus.checked,
+            actualQuantity: quantity,
+            actualPrice: price,
+          );
       if (!mounted) return;
       Navigator.of(context).pop(true);
     } catch (_) {
@@ -109,9 +109,9 @@ class _ShoppingToggleCaptureDialogState
             children: [
               Text(
                 widget.item.name,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: HoomiSpacing.md),
               TextFormField(
@@ -172,9 +172,9 @@ class _ShoppingToggleCaptureDialogState
           onPressed: _submitting ? null : _save,
           icon: _submitting
               ? const SizedBox.square(
-            dimension: 18,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          )
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
               : const Icon(Icons.check),
           label: Text(l10n.shoppingCaptureSave),
         ),

@@ -306,8 +306,8 @@ void main() {
     await tester.tap(find.text('Sign In to Hoomi'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Email'), findsAtLeastNWidgets(1));
-    expect(find.text('Password'), findsAtLeastNWidgets(1));
+    expect(find.text('Email is required'), findsOneWidget);
+    expect(find.text('Password is required'), findsOneWidget);
   });
 
   testWidgets('auth failure shows backend error and preserves inputs', (

@@ -234,11 +234,13 @@ class CachedRecipesRepository implements RecipesRepository {
     _pendingSyncRegistry?.markPending(clientId);
     _fireLocalMutation(groupId, OutboxOperation.create, clientId);
 
-    final result = await _inner.createRecipe(request, cancelToken: cancelToken);
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.createRecipe(request, cancelToken: cancelToken),
+    );
     if (groupId != null) {
       await _writeEntry(groupId, result);
     }
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -264,15 +266,13 @@ class CachedRecipesRepository implements RecipesRepository {
     _pendingSyncRegistry?.markPending(id);
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
-    final result = await _inner.updateRecipe(
-      id,
-      request,
-      cancelToken: cancelToken,
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.updateRecipe(id, request, cancelToken: cancelToken),
     );
     if (groupId != null) {
       await _writeEntry(groupId, result);
     }
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -299,8 +299,10 @@ class CachedRecipesRepository implements RecipesRepository {
     _pendingSyncRegistry?.clear(id);
     _fireLocalMutation(groupId, OutboxOperation.delete, id);
 
-    await _inner.deleteRecipe(id, cancelToken: cancelToken);
-    await outbox.markSynced(record.id);
+    await outbox.dispatch(
+      record,
+      () => _inner.deleteRecipe(id, cancelToken: cancelToken),
+    );
   }
 
   // ─── Sub-resource methods (pass through; not in Phase 163 scope) ────

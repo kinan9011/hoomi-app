@@ -19,9 +19,9 @@ class CachedSuppliesRepository implements SuppliesRepository {
     required this.activeGroupId,
     DateTime Function()? clock,
     Duration refreshCooldown = const Duration(seconds: 5),
-  })  : _inner = inner,
-        _clock = clock ?? DateTime.now,
-        _refreshCooldown = refreshCooldown;
+  }) : _inner = inner,
+       _clock = clock ?? DateTime.now,
+       _refreshCooldown = refreshCooldown;
 
   static const _itemsType = 'supplies_items';
   static const _itemType = 'supplies_item';
@@ -43,11 +43,12 @@ class CachedSuppliesRepository implements SuppliesRepository {
       p.entries.map((e) => '${e.key}=${e.value}').join('&').hashCode.toString();
 
   Future<Map<String, dynamic>?> _read(int g, String type, String id) async {
-    final row = await (db.select(db.cachedEntities)
-          ..where((t) => t.groupId.equals(g))
-          ..where((t) => t.entityType.equals(type))
-          ..where((t) => t.entityId.equals(id)))
-        .getSingleOrNull();
+    final row =
+        await (db.select(db.cachedEntities)
+              ..where((t) => t.groupId.equals(g))
+              ..where((t) => t.entityType.equals(type))
+              ..where((t) => t.entityId.equals(id)))
+            .getSingleOrNull();
     if (row == null) return null;
     try {
       final v = jsonDecode(row.payloadJson);
@@ -57,8 +58,15 @@ class CachedSuppliesRepository implements SuppliesRepository {
     }
   }
 
-  Future<void> _write(int g, String type, String id, Map<String, dynamic> payload) async {
-    await db.into(db.cachedEntities).insertOnConflictUpdate(
+  Future<void> _write(
+    int g,
+    String type,
+    String id,
+    Map<String, dynamic> payload,
+  ) async {
+    await db
+        .into(db.cachedEntities)
+        .insertOnConflictUpdate(
           CachedEntitiesCompanion.insert(
             id: '$g:$type:$id',
             groupId: g,
@@ -95,13 +103,15 @@ class CachedSuppliesRepository implements SuppliesRepository {
     if (g == null) return;
     await (db.delete(db.cachedEntities)
           ..where((t) => t.groupId.equals(g))
-          ..where((t) => t.entityType.isIn([
-                _itemsType,
-                _itemType,
-                _batchesType,
-                _categoriesType,
-                _statsType,
-              ])))
+          ..where(
+            (t) => t.entityType.isIn([
+              _itemsType,
+              _itemType,
+              _batchesType,
+              _categoriesType,
+              _statsType,
+            ]),
+          ))
         .go();
     _trackedKeys.clear();
   }
@@ -123,7 +133,10 @@ class CachedSuppliesRepository implements SuppliesRepository {
     if (hit != null) {
       return SupplyItemPaginatedResult.fromJson(hit);
     }
-    final fresh = await _inner.fetchSupplyItems(query, cancelToken: cancelToken);
+    final fresh = await _inner.fetchSupplyItems(
+      query,
+      cancelToken: cancelToken,
+    );
     await _write(g, _itemsType, id, fresh.toJson());
     return fresh;
   }
@@ -178,14 +191,13 @@ class CachedSuppliesRepository implements SuppliesRepository {
       }
       return const <SupplyItemBatchOut>[];
     }
-    final fresh =
-        await _inner.fetchSupplyItemBatches(itemId, cancelToken: cancelToken);
-    await _write(
-      g,
-      _batchesType,
-      id,
-      {'items': fresh.map((b) => b.toJson()).toList(growable: false)},
+    final fresh = await _inner.fetchSupplyItemBatches(
+      itemId,
+      cancelToken: cancelToken,
     );
+    await _write(g, _batchesType, id, {
+      'items': fresh.map((b) => b.toJson()).toList(growable: false),
+    });
     return fresh;
   }
 
@@ -208,12 +220,9 @@ class CachedSuppliesRepository implements SuppliesRepository {
       return const <SupplyCategoryOut>[];
     }
     final fresh = await _inner.fetchCategories(cancelToken: cancelToken);
-    await _write(
-      g,
-      _categoriesType,
-      id,
-      {'items': fresh.map((c) => c.toJson()).toList(growable: false)},
-    );
+    await _write(g, _categoriesType, id, {
+      'items': fresh.map((c) => c.toJson()).toList(growable: false),
+    });
     return fresh;
   }
 
@@ -247,16 +256,14 @@ class CachedSuppliesRepository implements SuppliesRepository {
   Future<SupplyItemOut> createSupplyItem(
     SupplyItemCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createSupplyItem(request, cancelToken: cancelToken);
+  }) => _inner.createSupplyItem(request, cancelToken: cancelToken);
 
   @override
   Future<SupplyItemOut> updateSupplyItem(
     String id,
     SupplyItemUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateSupplyItem(id, request, cancelToken: cancelToken);
+  }) => _inner.updateSupplyItem(id, request, cancelToken: cancelToken);
 
   @override
   Future<void> deleteSupplyItem(String id, {CancelToken? cancelToken}) =>
@@ -267,24 +274,21 @@ class CachedSuppliesRepository implements SuppliesRepository {
     String id,
     SupplyRestockRequest request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.restockSupplyItem(id, request, cancelToken: cancelToken);
+  }) => _inner.restockSupplyItem(id, request, cancelToken: cancelToken);
 
   @override
   Future<SupplyItemOut> consumeSupplyItem(
     String id,
     SupplyConsumeRequest request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.consumeSupplyItem(id, request, cancelToken: cancelToken);
+  }) => _inner.consumeSupplyItem(id, request, cancelToken: cancelToken);
 
   @override
   Future<SupplyItemBatchOut> createSupplyItemBatch(
     String itemId,
     SupplyItemBatchCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createSupplyItemBatch(itemId, request, cancelToken: cancelToken);
+  }) => _inner.createSupplyItemBatch(itemId, request, cancelToken: cancelToken);
 
   @override
   Future<SupplyItemBatchOut> updateSupplyItemBatch(
@@ -292,36 +296,32 @@ class CachedSuppliesRepository implements SuppliesRepository {
     String batchId,
     SupplyItemBatchUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateSupplyItemBatch(
-        itemId,
-        batchId,
-        request,
-        cancelToken: cancelToken,
-      );
+  }) => _inner.updateSupplyItemBatch(
+    itemId,
+    batchId,
+    request,
+    cancelToken: cancelToken,
+  );
 
   @override
   Future<void> deleteSupplyItemBatch(
     String itemId,
     String batchId, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.deleteSupplyItemBatch(itemId, batchId, cancelToken: cancelToken);
+  }) => _inner.deleteSupplyItemBatch(itemId, batchId, cancelToken: cancelToken);
 
   @override
   Future<SupplyCategoryOut> createCategory(
     SupplyCategoryCreate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.createCategory(request, cancelToken: cancelToken);
+  }) => _inner.createCategory(request, cancelToken: cancelToken);
 
   @override
   Future<SupplyCategoryOut> updateCategory(
     String id,
     SupplyCategoryUpdate request, {
     CancelToken? cancelToken,
-  }) =>
-      _inner.updateCategory(id, request, cancelToken: cancelToken);
+  }) => _inner.updateCategory(id, request, cancelToken: cancelToken);
 
   @override
   Future<void> deleteCategory(String id, {CancelToken? cancelToken}) =>

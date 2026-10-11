@@ -731,17 +731,8 @@ class _PrintingDashboardScreenState
   }
 
   Widget _buildInitialStateScaffold({required Widget child}) {
-    final l10n = AppLocalizations.of(context)!;
-
+    // Shell chrome owns the app bar (menu + title), as in the loaded state.
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => context.go(Routes.dashboard_),
-          icon: const Icon(Icons.arrow_back_rounded),
-        ),
-        title: Text(l10n.printingDashboardTitle),
-      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(

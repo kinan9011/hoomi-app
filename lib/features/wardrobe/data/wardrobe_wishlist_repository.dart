@@ -12,10 +12,11 @@ import '../../../core/api/wardrobe_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/wardrobe_secondary_models.dart';
 
-final wardrobeWishlistRepositoryProvider =
-    Provider<WardrobeWishlistRepository>((ref) {
-      return WardrobeWishlistRepository(ref.watch(dioProvider));
-    });
+final wardrobeWishlistRepositoryProvider = Provider<WardrobeWishlistRepository>(
+  (ref) {
+    return WardrobeWishlistRepository(ref.watch(dioProvider));
+  },
+);
 
 class WardrobeWishlistRepository {
   const WardrobeWishlistRepository(this._dio);
@@ -43,9 +44,7 @@ class WardrobeWishlistRepository {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         WardrobeApiPaths.wishlist,
-        queryParameters: {
-          if (includeFulfilled) 'include_fulfilled': 'true',
-        },
+        queryParameters: {if (includeFulfilled) 'include_fulfilled': 'true'},
         cancelToken: cancelToken,
       ),
     );

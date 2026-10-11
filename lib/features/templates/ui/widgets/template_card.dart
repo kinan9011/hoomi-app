@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/api/app_exception.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
@@ -21,7 +22,11 @@ class TemplateCard extends ConsumerWidget {
   Future<void> _showEditSheet(BuildContext context, WidgetRef ref) async {
     final result = await TemplateFormSheet.show(context, template: template);
     if (!context.mounted) return;
-    if (result == true) {
+    // A queued offline save is announced by TemplatesScreen's listener.
+    final queued =
+        ref.read(templatesControllerProvider).mutationError
+            is QueuedOfflineException;
+    if (result == true && !queued) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppLocalizations.of(context)!.templatesUpdatedSnackbar),

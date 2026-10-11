@@ -12107,6 +12107,7 @@
   "wardrobeDetailMoveSuccess": "Location updated",
   "wardrobeDetailMoveError": "Couldn't update location",
   "wardrobeQueuedOffline": "No connection — saved, will sync automatically",
+  "savedOfflineWillSync": "Saved offline — will sync when you're back online",
   "wardrobeDetailWearOccasionLabel": "Occasion",
   "wardrobeDetailWearNotesLabel": "Notes",
   "wardrobeDetailWearRatingLabel": "Rating (1-5)",

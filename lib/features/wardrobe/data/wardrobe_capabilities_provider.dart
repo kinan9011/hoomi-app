@@ -90,7 +90,12 @@ final wardrobeCapabilitiesProvider = Provider<WardrobeCapabilities>((ref) {
     return WardrobeCapabilities.none;
   }
 
-  final bool isGroupOwner = user.groupRole == 'Owner';
+  // Backend `requireWardrobeOwner` also accepts "superuser" (instance
+  // superusers hold every permission in every group).
+  final bool isGroupOwner =
+      user.isSuperuser ||
+      user.groupRole == 'Owner' ||
+      user.groupRole == 'superuser';
   bool manage(String action) => isGroupOwner || user.can('wardrobe:$action');
 
   return WardrobeCapabilities(

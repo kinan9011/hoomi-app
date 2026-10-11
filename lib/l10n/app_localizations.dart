@@ -31228,6 +31228,12 @@ abstract class AppLocalizations {
   /// **'No connection — saved, will sync automatically'**
   String get wardrobeQueuedOffline;
 
+  /// No description provided for @savedOfflineWillSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved offline — will sync when you\'re back online'**
+  String get savedOfflineWillSync;
+
   /// No description provided for @wardrobeDetailWearOccasionLabel.
   ///
   /// In en, this message translates to:

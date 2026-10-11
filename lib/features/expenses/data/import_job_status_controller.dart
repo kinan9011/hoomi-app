@@ -25,14 +25,19 @@ import 'expenses_repository.dart';
 enum ImportJobPollStatus {
   /// No job is being tracked yet.
   idle,
+
   /// Polling is in flight (after submit / retry).
   polling,
+
   /// Job reached `completed` — terminal success.
   completed,
+
   /// Job reached `failed` — terminal error.
   failed,
+
   /// Polling stopped because updatedAtMs did not advance for 30 iterations.
   stalled,
+
   /// Polling was cancelled by the user.
   cancelled,
 }
@@ -112,8 +117,7 @@ class ImportJobStatusController extends StateNotifier<ImportJobPollState> {
   /// Bounded exponential backoff with jitter: `min(maxDelay, base * 2^n)`
   /// and ±25% jitter, capped at [_backoffMax].
   Duration nextBackoff(int iteration) {
-    final base = _backoffMin.inMilliseconds *
-        (1 << iteration.clamp(0, 12));
+    final base = _backoffMin.inMilliseconds * (1 << iteration.clamp(0, 12));
     final capped = base.clamp(
       _backoffMin.inMilliseconds,
       _backoffMax.inMilliseconds,
@@ -263,13 +267,14 @@ class ImportJobStatusController extends StateNotifier<ImportJobPollState> {
 /// One polling controller per import job. Use `ref.read(...notifier).start(id)`
 /// from the wizard after enqueueing.
 final importJobStatusControllerProvider = StateNotifierProvider.autoDispose
-    .family<ImportJobStatusController, ImportJobPollState, String>(
-      (ref, jobId) {
-        final controller = ImportJobStatusController(
-          repository: ref.read(expensesRepositoryProvider),
-        );
-        controller.start(jobId);
-        ref.onDispose(controller.dispose);
-        return controller;
-      },
-    );
+    .family<ImportJobStatusController, ImportJobPollState, String>((
+      ref,
+      jobId,
+    ) {
+      final controller = ImportJobStatusController(
+        repository: ref.read(expensesRepositoryProvider),
+      );
+      controller.start(jobId);
+      ref.onDispose(controller.dispose);
+      return controller;
+    });

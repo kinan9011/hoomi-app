@@ -6491,6 +6491,7 @@
   "wardrobeDetailMoveSuccess": "تم تحديث المكان",
   "wardrobeDetailMoveError": "تعذّر تحديث المكان",
   "wardrobeQueuedOffline": "لا يوجد اتصال — تم الحفظ وستتم المزامنة تلقائيًا",
+  "savedOfflineWillSync": "تم الحفظ دون اتصال — ستتم المزامنة عند عودة الاتصال",
   "wardrobeDetailWearOccasionLabel": "المناسبة",
   "wardrobeDetailWearNotesLabel": "ملاحظات",
   "wardrobeDetailWearRatingLabel": "التقييم (1-5)",

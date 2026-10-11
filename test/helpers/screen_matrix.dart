@@ -43,6 +43,7 @@ Future<GoRouter> pumpScreenAt(
   required List<Override> overrides,
   double width = 390,
   double height = 844,
+  bool settle = true,
   MatrixLocale locale = kMatrixLocaleEn,
 }) async {
   tester.view.physicalSize = Size(width, height);
@@ -90,7 +91,14 @@ Future<GoRouter> pumpScreenAt(
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  // settle: false for screens with spinners that never resolve under fake
+  // async (e.g. widgets fetching over Dio).
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+  }
   return router;
 }
 
@@ -105,6 +113,7 @@ Future<void> pumpScreenMatrix(
   List<double> widths = kMatrixWidths,
   List<MatrixLocale> locales = kMatrixLocales,
   double height = 844,
+  bool settle = true,
 }) async {
   for (final width in widths) {
     for (final locale in locales) {
@@ -115,6 +124,7 @@ Future<void> pumpScreenMatrix(
         width: width,
         height: height,
         locale: locale,
+        settle: settle,
       );
       expect(
         tester.takeException(),

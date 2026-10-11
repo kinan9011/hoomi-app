@@ -30,7 +30,10 @@ class SubscriptionSortSheet extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.lg),
               child: Text(
                 l10n.subTrackerSortBy,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
             const SizedBox(height: HoomiSpacing.sm),

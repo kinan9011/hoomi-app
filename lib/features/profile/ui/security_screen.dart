@@ -132,9 +132,9 @@ class _SecurityColumn extends StatelessWidget {
       children: [
         Text(
           title,
-          style: HoomiOneUi.title(context)?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: HoomiOneUi.title(
+            context,
+          )?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: HoomiSpacing.md),
         for (var index = 0; index < children.length; index++) ...[

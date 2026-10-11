@@ -22,7 +22,8 @@ class PrintingCatalogFilterSheet extends ConsumerStatefulWidget {
     String? material,
     String? manufacturer,
     double? diameter,
-  }) onApply;
+  })
+  onApply;
 
   @override
   ConsumerState<PrintingCatalogFilterSheet> createState() =>
@@ -77,7 +78,10 @@ class _PrintingCatalogFilterSheetState
 
     // Watch the manufacturers list to display as search suggestions
     final mfrState = ref.watch(printingManufacturersControllerProvider);
-    final manufacturers = mfrState.manufacturers.map((m) => m.name).toSet().toList();
+    final manufacturers = mfrState.manufacturers
+        .map((m) => m.name)
+        .toSet()
+        .toList();
 
     return SafeArea(
       child: Padding(
@@ -96,8 +100,8 @@ class _PrintingCatalogFilterSheetState
                     child: Text(
                       l10n.printingCatalogFilterTitle,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                   IconButton(
@@ -118,9 +122,9 @@ class _PrintingCatalogFilterSheetState
                     Text(
                       l10n.printingCatalogFilterManufacturer,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            color: colors.inkMuted,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        color: colors.inkMuted,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: HoomiSpacing.xs),
                     RawAutocomplete<String>(
@@ -131,8 +135,9 @@ class _PrintingCatalogFilterSheetState
                         if (text.isEmpty) {
                           return manufacturers;
                         }
-                        return manufacturers.where((mfr) =>
-                            mfr.toLowerCase().contains(text));
+                        return manufacturers.where(
+                          (mfr) => mfr.toLowerCase().contains(text),
+                        );
                       },
                       optionsViewBuilder: (context, onSelected, options) {
                         return Align(
@@ -143,7 +148,9 @@ class _PrintingCatalogFilterSheetState
                               elevation: 4.0,
                               color: colors.surface,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                                borderRadius: BorderRadius.circular(
+                                  HoomiSpacing.radiusMd,
+                                ),
                                 side: BorderSide(color: colors.hairline),
                               ),
                               child: ConstrainedBox(
@@ -155,45 +162,58 @@ class _PrintingCatalogFilterSheetState
                                   padding: EdgeInsets.zero,
                                   shrinkWrap: true,
                                   itemCount: options.length,
-                                  itemBuilder: (BuildContext context, int index) {
-                                    final String option = options.elementAt(index);
-                                    return ListTile(
-                                      title: Text(option),
-                                      onTap: () => onSelected(option),
-                                    );
-                                  },
+                                  itemBuilder:
+                                      (BuildContext context, int index) {
+                                        final String option = options.elementAt(
+                                          index,
+                                        );
+                                        return ListTile(
+                                          title: Text(option),
+                                          onTap: () => onSelected(option),
+                                        );
+                                      },
                                 ),
                               ),
                             ),
                           ),
                         );
                       },
-                      fieldViewBuilder: (context, textEditingController, focusNode, onFieldSubmitted) {
-                        return TextField(
-                          controller: textEditingController,
-                          focusNode: focusNode,
-                          onChanged: (_) => setState(() {}),
-                          decoration: InputDecoration(
-                            hintText: l10n.printingCatalogFilterManufacturer,
-                            prefixIcon: const Icon(Icons.business_outlined),
-                            suffixIcon: textEditingController.text.isNotEmpty
-                                ? IconButton(
-                                    icon: const Icon(Icons.clear),
-                                    onPressed: () {
-                                      textEditingController.clear();
-                                      setState(() {});
-                                    },
-                                  )
-                                : null,
-                            filled: true,
-                            fillColor: colors.surfaceAlt,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                              borderSide: BorderSide.none,
-                            ),
-                          ),
-                        );
-                      },
+                      fieldViewBuilder:
+                          (
+                            context,
+                            textEditingController,
+                            focusNode,
+                            onFieldSubmitted,
+                          ) {
+                            return TextField(
+                              controller: textEditingController,
+                              focusNode: focusNode,
+                              onChanged: (_) => setState(() {}),
+                              decoration: InputDecoration(
+                                hintText:
+                                    l10n.printingCatalogFilterManufacturer,
+                                prefixIcon: const Icon(Icons.business_outlined),
+                                suffixIcon:
+                                    textEditingController.text.isNotEmpty
+                                    ? IconButton(
+                                        icon: const Icon(Icons.clear),
+                                        onPressed: () {
+                                          textEditingController.clear();
+                                          setState(() {});
+                                        },
+                                      )
+                                    : null,
+                                filled: true,
+                                fillColor: colors.surfaceAlt,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    HoomiSpacing.radiusMd,
+                                  ),
+                                  borderSide: BorderSide.none,
+                                ),
+                              ),
+                            );
+                          },
                     ),
                     const SizedBox(height: HoomiSpacing.lg),
 
@@ -201,9 +221,9 @@ class _PrintingCatalogFilterSheetState
                     Text(
                       l10n.printingCatalogFilterMaterial,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            color: colors.inkMuted,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        color: colors.inkMuted,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: HoomiSpacing.sm),
                     Wrap(
@@ -223,7 +243,9 @@ class _PrintingCatalogFilterSheetState
                           },
                         ),
                         ..._commonMaterials.map((material) {
-                          final isSelected = _selectedMaterial == material && !_showCustomMaterial;
+                          final isSelected =
+                              _selectedMaterial == material &&
+                              !_showCustomMaterial;
                           return ChoiceChip(
                             label: Text(material),
                             selected: isSelected,
@@ -244,7 +266,8 @@ class _PrintingCatalogFilterSheetState
                             setState(() {
                               _showCustomMaterial = selected;
                               if (selected) {
-                                _selectedMaterial = _customMaterialController.text;
+                                _selectedMaterial =
+                                    _customMaterialController.text;
                               } else {
                                 _selectedMaterial = null;
                               }
@@ -262,13 +285,17 @@ class _PrintingCatalogFilterSheetState
                           filled: true,
                           fillColor: colors.surfaceAlt,
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                            borderRadius: BorderRadius.circular(
+                              HoomiSpacing.radiusMd,
+                            ),
                             borderSide: BorderSide.none,
                           ),
                         ),
                         onChanged: (val) {
                           setState(() {
-                            _selectedMaterial = val.trim().isEmpty ? null : val.trim();
+                            _selectedMaterial = val.trim().isEmpty
+                                ? null
+                                : val.trim();
                           });
                         },
                       ),
@@ -279,9 +306,9 @@ class _PrintingCatalogFilterSheetState
                     Text(
                       l10n.printingCatalogFilterDiameter,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            color: colors.inkMuted,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        color: colors.inkMuted,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: HoomiSpacing.sm),
                     Wrap(

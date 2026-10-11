@@ -22,7 +22,7 @@ import 'expenses_statistics_sankey.dart';
 /// amounts groupBy) feeds all 6 chart cards.
 class ExpensesStatisticsScreen extends ConsumerStatefulWidget {
   const ExpensesStatisticsScreen({super.key, this.showAppBar = false});
-  
+
   final bool showAppBar;
 
   @override
@@ -166,7 +166,9 @@ class _ExpensesStatisticsScreenState
 
     return Scaffold(
       backgroundColor: colors.bg,
-      appBar: widget.showAppBar ? AppBar(title: Text(l10n.expensesStatisticsTitle)) : null,
+      appBar: widget.showAppBar
+          ? AppBar(title: Text(l10n.expensesStatisticsTitle))
+          : null,
       body: SafeArea(
         child: Column(
           children: [
@@ -230,7 +232,11 @@ class _ExpensesStatisticsScreenState
   /// buckets aligned to the configured month instead of calendar months.
   String _monthlyTitle(AppLocalizations l10n, WidgetRef ref) {
     final fys =
-        ref.watch(formatPreferencesControllerProvider).preferences?.fiscalYearStart ?? 0;
+        ref
+            .watch(formatPreferencesControllerProvider)
+            .preferences
+            ?.fiscalYearStart ??
+        0;
     if (fys > 1) {
       return '${l10n.expensesStatisticsMonthlyTitle} '
           '(${l10n.expensesFormatFiscalYearLabel})';
@@ -257,10 +263,7 @@ class _SectionCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                title,
-                style: HoomiOneUi.title(context),
-              ),
+              Text(title, style: HoomiOneUi.title(context)),
               const SizedBox(height: HoomiSpacing.md),
               child,
             ],

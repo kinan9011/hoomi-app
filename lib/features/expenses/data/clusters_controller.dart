@@ -90,34 +90,29 @@ class ClustersListController extends StateNotifier<ClustersListState> {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[ClustersListController] load failed');
-      state = state.copyWith(
-        status: ClustersListStatus.error,
-        error: e,
-      );
+      state = state.copyWith(status: ClustersListStatus.error, error: e);
     } catch (e, st) {
       if (!mounted) return;
       printError(e, st, '[ClustersListController] load failed');
-      state = state.copyWith(
-        status: ClustersListStatus.error,
-        error: e,
-      );
+      state = state.copyWith(status: ClustersListStatus.error, error: e);
     }
   }
 }
 
 final clustersListControllerProvider =
-    StateNotifierProvider.autoDispose<ClustersListController, ClustersListState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        final controller = ClustersListController(
-          repository: ref.read(expensesRepositoryProvider),
-          cancelToken: cancelToken,
-        );
-        controller.load();
-        return controller;
-      },
-    );
+    StateNotifierProvider.autoDispose<
+      ClustersListController,
+      ClustersListState
+    >((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final controller = ClustersListController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+      );
+      controller.load();
+      return controller;
+    });
 
 // ─── Normalization rules ─────────────────────────────────────────────────────
 
@@ -196,50 +191,38 @@ class NormalizationRulesController
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[NormalizationRulesController] load failed');
-      state = state.copyWith(
-        status: NormalizationRulesStatus.error,
-        error: e,
-      );
+      state = state.copyWith(status: NormalizationRulesStatus.error, error: e);
     } catch (e, st) {
       if (!mounted) return;
       printError(e, st, '[NormalizationRulesController] load failed');
-      state = state.copyWith(
-        status: NormalizationRulesStatus.error,
-        error: e,
-      );
+      state = state.copyWith(status: NormalizationRulesStatus.error, error: e);
     }
   }
 }
 
-final normalizationRulesControllerProvider = StateNotifierProvider.autoDispose<
-  NormalizationRulesController,
-  NormalizationRulesState
->(
-  (ref) {
-    final cancelToken = CancelToken();
-    ref.onDispose(cancelToken.cancel);
-    final controller = NormalizationRulesController(
-      repository: ref.read(expensesRepositoryProvider),
-      cancelToken: cancelToken,
-    );
-    controller.load();
-    return controller;
-  },
-);
+final normalizationRulesControllerProvider =
+    StateNotifierProvider.autoDispose<
+      NormalizationRulesController,
+      NormalizationRulesState
+    >((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      final controller = NormalizationRulesController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+      );
+      controller.load();
+      return controller;
+    });
 
 // ─── Cluster action (accept / reject) ────────────────────────────────────────
 
 enum ClusterActionType { accept, reject }
 
 class ClusterActionState {
-  const ClusterActionState({
-    required this.inFlightId,
-    required this.lastError,
-  });
+  const ClusterActionState({required this.inFlightId, required this.lastError});
 
-  const ClusterActionState.initial()
-    : inFlightId = null,
-      lastError = null;
+  const ClusterActionState.initial() : inFlightId = null, lastError = null;
 
   /// id of the cluster currently being accepted / rejected, if any.
   final String? inFlightId;
@@ -330,13 +313,14 @@ class ClusterActionController extends StateNotifier<ClusterActionState> {
 }
 
 final clusterActionControllerProvider =
-    StateNotifierProvider.autoDispose<ClusterActionController, ClusterActionState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return ClusterActionController(
-          repository: ref.read(expensesRepositoryProvider),
-          cancelToken: cancelToken,
-        );
-      },
-    );
+    StateNotifierProvider.autoDispose<
+      ClusterActionController,
+      ClusterActionState
+    >((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return ClusterActionController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+      );
+    });

@@ -17,6 +17,7 @@ import '../../_shared/providers.dart';
 import '../data/calendar_controller.dart';
 import '../models/calendar_event.dart';
 import 'widgets/calendar_event_card.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 class CalendarScreen extends ConsumerStatefulWidget {
   const CalendarScreen({super.key});
@@ -68,11 +69,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           slivers: [
             SliverAppBar(
               pinned: true,
+              leading: shellLeading(context),
               backgroundColor: colors.surface,
               surfaceTintColor: Colors.transparent,
               elevation: 0,
               title: Text(
-                'Calendar',
+                AppLocalizations.of(context)!.calendarModule,
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w800,

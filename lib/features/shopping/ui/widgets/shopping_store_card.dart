@@ -32,10 +32,7 @@ class ShoppingStoreCard extends StatelessWidget {
 
     return Semantics(
       button: onTap != null,
-      label: l10n.shoppingStoreCardSemantics(
-        store.name,
-        store.aisles.length,
-      ),
+      label: l10n.shoppingStoreCardSemantics(store.name, store.aisles.length),
       child: Card(
         elevation: 0,
         margin: EdgeInsets.zero,
@@ -61,10 +58,7 @@ class ShoppingStoreCard extends StatelessWidget {
                       color: baseColor.withValues(alpha: 0.16),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
-                      Icons.storefront_outlined,
-                      color: baseColor,
-                    ),
+                    child: Icon(Icons.storefront_outlined, color: baseColor),
                   ),
                   const SizedBox(width: HoomiSpacing.md),
                   Expanded(

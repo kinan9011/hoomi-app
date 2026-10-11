@@ -97,28 +97,6 @@ final List<RouteBase> standaloneTopLevelRoutes = [
     ],
   ),
   GoRoute(
-    path: Routes.maintenance_,
-    builder: (c, s) => screenFactories['maintenance']!(c, s),
-  ),
-  GoRoute(
-    path: Routes.templatesRoot_,
-    builder: (c, s) => screenFactories['templatesRoot']!(c, s),
-    routes: [
-      GoRoute(
-        path: ':id',
-        builder: (c, s) => screenFactories['templateDetail']!(c, s),
-      ),
-    ],
-  ),
-  GoRoute(
-    path: Routes.calendar_,
-    builder: (c, s) => screenFactories['calendar']!(c, s),
-  ),
-  GoRoute(
-    path: Routes.reports_,
-    builder: (c, s) => screenFactories['reports']!(c, s),
-  ),
-  GoRoute(
     path: Routes.apiKeys_,
     builder: (c, s) => screenFactories['apiKeys']!(c, s),
   ),
@@ -133,6 +111,10 @@ final List<RouteBase> standaloneTopLevelRoutes = [
     ],
   ),
   GoRoute(path: '/utilities/meters', redirect: (_, _) => Routes.utilitiesRoot_),
+  // Top-level legacy aliases declared in the manifest (e.g. /subscriptions).
+  for (final r in routeManifest)
+    if (r.redirectTo != null && r.parent == null)
+      GoRoute(path: r.path, redirect: (_, _) => r.redirectTo),
 ];
 
 final GoRoute scanRoute = GoRoute(

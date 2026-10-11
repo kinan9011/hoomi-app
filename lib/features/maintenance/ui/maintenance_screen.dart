@@ -13,6 +13,7 @@ import '../../items/models/item_models.dart';
 import '../../items/ui/widgets/maintenance_form_sheet.dart';
 import '../data/maintenance_controller.dart';
 import 'widgets/maintenance_entry_card.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 class MaintenanceScreen extends ConsumerStatefulWidget {
   const MaintenanceScreen({super.key});
@@ -85,6 +86,7 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
           slivers: [
             SliverAppBar(
               pinned: true,
+              leading: shellLeading(context),
               backgroundColor: colors.surface,
               surfaceTintColor: Colors.transparent,
               elevation: 0,

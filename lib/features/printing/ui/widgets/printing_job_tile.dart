@@ -34,9 +34,7 @@ class PrintingJobTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-          border: Border.all(
-            color: colors.outline.withValues(alpha: 0.1),
-          ),
+          border: Border.all(color: colors.outline.withValues(alpha: 0.1)),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.02),
@@ -60,9 +58,7 @@ class PrintingJobTile extends StatelessWidget {
           ),
           title: Text(
             job.name,
-            style: textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
           subtitle: _buildSubtitle(context, colors, textTheme),
           trailing: Row(
@@ -181,7 +177,10 @@ class PrintingJobTile extends StatelessWidget {
   Widget _buildPopupMenu(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return PopupMenuButton<String>(
-      icon: Icon(Icons.more_vert, color: Theme.of(context).extension<HoomiColors>()!.inkSoft),
+      icon: Icon(
+        Icons.more_vert,
+        color: Theme.of(context).extension<HoomiColors>()!.inkSoft,
+      ),
       onSelected: (value) {
         if (value == 'edit') {
           onEdit();
@@ -204,7 +203,10 @@ class PrintingJobTile extends StatelessWidget {
             value: 'delete',
             child: ListTile(
               leading: Icon(Icons.delete_outline, color: colors.danger),
-              title: Text(l10n.printingJobDeleteMenu, style: TextStyle(color: colors.danger)),
+              title: Text(
+                l10n.printingJobDeleteMenu,
+                style: TextStyle(color: colors.danger),
+              ),
               dense: true,
             ),
           ),

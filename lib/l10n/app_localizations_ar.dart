@@ -17471,6 +17471,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا يوجد اتصال — تم الحفظ وستتم المزامنة تلقائيًا';
 
   @override
+  String get savedOfflineWillSync =>
+      'تم الحفظ دون اتصال — ستتم المزامنة عند عودة الاتصال';
+
+  @override
   String get wardrobeDetailWearOccasionLabel => 'المناسبة';
 
   @override

@@ -50,7 +50,7 @@ class UpcomingStrip extends ConsumerWidget {
                   ),
                   if (calendarEnabled)
                     TextButton(
-                      onPressed: () => context.push(Routes.calendar_),
+                      onPressed: () => context.go(Routes.calendar_),
                       child: Text(l10n.dashboardUpcomingViewCalendar),
                     ),
                 ],

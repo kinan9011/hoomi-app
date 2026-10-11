@@ -219,4 +219,76 @@ void main() {
     final pending = await outbox.pendingForActiveGroup();
     expect(pending, hasLength(2));
   });
+
+  test('a non-HTTP dispatch error fails that row without blocking the '
+      'rest of the queue', () async {
+    when(
+      () => itemsRepository.createItem(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((invocation) async {
+      final request = invocation.positionalArguments.first as ItemCreateRequest;
+      return sampleSummary('srv-${request.name}');
+    });
+    // Malformed payload: no 'request' key -> TypeError in _dispatchItem.
+    final bad = await outbox.enqueue(
+      entityType: 'item',
+      entityId: 'client-bad',
+      operation: OutboxOperation.create,
+      payload: {'id': 'client-bad'},
+    );
+    final goodId = await enqueueCreate('good');
+
+    await engine.flushOutbox();
+
+    final rows = {
+      for (final r in await db.select(db.outboxEntries).get()) r.id: r.status,
+    };
+    expect(rows[bad.id], 'failed');
+    expect(rows[goodId], 'synced');
+  });
+
+  test('a replayed create repoints queued edits of the placeholder at the '
+      'server id', () async {
+    when(
+      () => itemsRepository.createItem(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => sampleSummary('srv-1'));
+    when(
+      () => itemsRepository.deleteItem(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
+      () => itemsRepository.fetchItem(
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenThrow(
+      DioException(
+        requestOptions: requestOptions,
+        response: Response(requestOptions: requestOptions, statusCode: 404),
+      ),
+    );
+    await enqueueCreate('x');
+    await outbox.enqueue(
+      entityType: 'item',
+      entityId: 'client-x',
+      operation: OutboxOperation.delete,
+      payload: {'id': 'client-x'},
+    );
+
+    await engine.flushOutbox();
+
+    verify(
+      () => itemsRepository.fetchItem(
+        'srv-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
+  });
 }

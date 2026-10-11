@@ -159,6 +159,13 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     try {
       await _repository.deleteItem(state.itemId, cancelToken: _cancelToken);
       state = state.copyWith(deleteStatus: ItemDeleteStatus.success);
+    } on QueuedOfflineException catch (e) {
+      // Queued in the offline outbox (already removed from the local cache):
+      // treat as success, keeping the exception so the UI can say so.
+      state = state.copyWith(
+        deleteStatus: ItemDeleteStatus.success,
+        deleteError: e,
+      );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[ItemDetailController] deleteItem failed');
@@ -387,6 +394,8 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
         ItemPatchRequest(quantity: newQty),
         cancelToken: _cancelToken,
       );
+    } on QueuedOfflineException {
+      // Saved to the offline outbox — keep the optimistic quantity.
     } catch (e) {
       printLog('[ItemDetailController] patchQuantity: $e');
       state = state.copyWith(detail: detail.copyWith(quantity: current));

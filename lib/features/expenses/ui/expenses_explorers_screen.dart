@@ -140,7 +140,8 @@ class _ExplorerRow extends ConsumerWidget {
     final description = explorer.decodedSettings.description;
 
     return HoomiOneUiFocusBlock(
-      onTap: () => context.push(Routes.expensesExplorerEdit_(explorerId: explorer.id)),
+      onTap: () =>
+          context.push(Routes.expensesExplorerEdit_(explorerId: explorer.id)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -166,10 +167,7 @@ class _ExplorerRow extends ConsumerWidget {
                     ),
                     Text(
                       chartLabel,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: colors.inkMuted,
-                      ),
+                      style: TextStyle(fontSize: 14, color: colors.inkMuted),
                     ),
                   ],
                 ),

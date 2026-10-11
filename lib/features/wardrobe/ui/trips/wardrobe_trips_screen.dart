@@ -30,9 +30,7 @@ class WardrobeTripsScreen extends ConsumerWidget {
     final canManage = capabilities.canManagePlanning;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.wardrobeTripsTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.wardrobeTripsTitle)),
       floatingActionButton: canManage
           ? FloatingActionButton(
               tooltip: l10n.wardrobeTripNewAction,
@@ -42,52 +40,49 @@ class WardrobeTripsScreen extends ConsumerWidget {
           : null,
       body: SafeArea(
         child: switch (state.status) {
-          WardrobeTripsListStatus.initial ||
-          WardrobeTripsListStatus.loading => Center(
-              child: LoadingView(message: l10n.wardrobeTripsLoadError),
-            ),
+          WardrobeTripsListStatus.initial || WardrobeTripsListStatus.loading =>
+            Center(child: LoadingView(message: l10n.wardrobeTripsLoadError)),
           WardrobeTripsListStatus.failure => Center(
-              child: ErrorView(
-                message: l10n.wardrobeTripsLoadError,
-                retryLabel: l10n.retry,
-                onRetry: controller.retry,
-              ),
+            child: ErrorView(
+              message: l10n.wardrobeTripsLoadError,
+              retryLabel: l10n.retry,
+              onRetry: controller.retry,
             ),
+          ),
           WardrobeTripsListStatus.empty => Center(
-              child: EmptyStateView(
-                icon: Icons.luggage_outlined,
-                title: l10n.wardrobeTripsEmptyTitle,
-                subtitle: l10n.wardrobeTripsEmptyBody,
-                action: canManage
-                    ? FilledButton.icon(
-                        icon: const Icon(Icons.add),
-                        label: Text(l10n.wardrobeTripNewAction),
-                        onPressed: () => context.push(Routes.wardrobeTripNew_),
-                      )
-                    : null,
-              ),
+            child: EmptyStateView(
+              icon: Icons.luggage_outlined,
+              title: l10n.wardrobeTripsEmptyTitle,
+              subtitle: l10n.wardrobeTripsEmptyBody,
+              action: canManage
+                  ? FilledButton.icon(
+                      icon: const Icon(Icons.add),
+                      label: Text(l10n.wardrobeTripNewAction),
+                      onPressed: () => context.push(Routes.wardrobeTripNew_),
+                    )
+                  : null,
             ),
+          ),
           WardrobeTripsListStatus.loaded => RefreshIndicator(
-              onRefresh: controller.refresh,
-              child: ListView.separated(
-                padding: const EdgeInsets.all(HoomiSpacing.md),
-                itemCount: state.trips.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(height: HoomiSpacing.sm),
-                itemBuilder: (context, index) {
-                  final trip = state.trips[index];
-                  return _TripTile(
-                    trip: trip,
-                    isOwner: canManage,
-                    isDeleting: state.pendingDeleteIds.contains(trip.id),
-                    onTap: () => context.push(
-                      Routes.wardrobeTripDetail_(id: trip.id),
-                    ),
-                    onDelete: () => _confirmDelete(context, controller, trip),
-                  );
-                },
-              ),
+            onRefresh: controller.refresh,
+            child: ListView.separated(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              itemCount: state.trips.length,
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: HoomiSpacing.sm),
+              itemBuilder: (context, index) {
+                final trip = state.trips[index];
+                return _TripTile(
+                  trip: trip,
+                  isOwner: canManage,
+                  isDeleting: state.pendingDeleteIds.contains(trip.id),
+                  onTap: () =>
+                      context.push(Routes.wardrobeTripDetail_(id: trip.id)),
+                  onDelete: () => _confirmDelete(context, controller, trip),
+                );
+              },
             ),
+          ),
         },
       ),
     );

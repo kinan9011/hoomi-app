@@ -105,7 +105,7 @@ Future<void> _runExpiryNotifications() async {
   await _checkPantryExpiry(dio, plugin);
 
   // ── 6. Subscription renewal — renewing within 7 days ────────────────────
-  await _checkSubscriptionRenewal(dio, plugin);
+  if (Env.paymentsEnabled) await _checkSubscriptionRenewal(dio, plugin);
 
   // ── 7. Wardrobe lending due — reminder within 1 day ─────────────────────
   await _checkWardrobeLendings(dio, plugin);

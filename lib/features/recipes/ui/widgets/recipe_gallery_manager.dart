@@ -61,9 +61,7 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
       if (!mounted) return;
       messenger
         ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.recipeGalleryUploadFailed)),
-        );
+        ..showSnackBar(SnackBar(content: Text(l10n.recipeGalleryUploadFailed)));
     } finally {
       if (mounted) setState(() => _uploading = false);
     }
@@ -84,11 +82,11 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
       final succeeded = await ref
           .read(recipeDetailControllerProvider(widget.recipeId).notifier)
           .replacePhotoBytes(
-        photo.id,
-        caption: photo.caption,
-        bytes: bytes,
-        filename: file.name,
-      );
+            photo.id,
+            caption: photo.caption,
+            bytes: bytes,
+            filename: file.name,
+          );
       if (!mounted) return;
       messenger
         ..clearSnackBars()
@@ -123,13 +121,8 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
           autofocus: true,
           maxLines: 3,
           textInputAction: TextInputAction.done,
-          decoration: InputDecoration(
-            labelText: l10n.recipeGalleryCaptionHint,
-          ),
-          onSubmitted: (value) => Navigator.pop(
-            dialogContext,
-            value.trim(),
-          ),
+          decoration: InputDecoration(labelText: l10n.recipeGalleryCaptionHint),
+          onSubmitted: (value) => Navigator.pop(dialogContext, value.trim()),
         ),
         actions: [
           TextButton(
@@ -137,10 +130,8 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
             child: Text(l10n.recipeGalleryCancel),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(
-              dialogContext,
-              controller.text.trim(),
-            ),
+            onPressed: () =>
+                Navigator.pop(dialogContext, controller.text.trim()),
             child: Text(l10n.recipeGallerySave),
           ),
         ],
@@ -193,9 +184,7 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(l10n.recipeGalleryDeleteFailed)),
-        );
+        ..showSnackBar(SnackBar(content: Text(l10n.recipeGalleryDeleteFailed)));
     }
   }
 
@@ -329,9 +318,9 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
           onPressed: _uploading ? null : _pickAndUpload,
           icon: _uploading
               ? const SizedBox.square(
-            dimension: 18,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          )
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
               : const Icon(Icons.add_a_photo_outlined),
           label: Text(l10n.recipeGalleryAdd),
         ),
@@ -354,9 +343,9 @@ class _RecipeGalleryManagerState extends ConsumerState<RecipeGalleryManager> {
             IconButton(
               icon: _uploading
                   ? const SizedBox.square(
-                dimension: 18,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : const Icon(Icons.add_a_photo_outlined),
               tooltip: l10n.recipeGalleryAdd,
               onPressed: _uploading ? null : _pickAndUpload,

@@ -55,14 +55,16 @@ class SubscriptionHistoryQuery {
 /// Variable months spend history.
 final subscriptionTrackerMonthlyHistoryProvider = FutureProvider.autoDispose
     .family<List<MonthlySpend>, SubscriptionHistoryQuery>((ref, query) {
-  return ref.watch(subscriptionTrackerRepositoryProvider).fetchMonthlyHistory(
-        months: query.months,
-        from: query.from,
-        to: query.to,
-        category: query.category,
-        active: query.active,
-      );
-});
+      return ref
+          .watch(subscriptionTrackerRepositoryProvider)
+          .fetchMonthlyHistory(
+            months: query.months,
+            from: query.from,
+            to: query.to,
+            category: query.category,
+            active: query.active,
+          );
+    });
 
 /// Distinct subscription categories for filter UI.
 final subscriptionTrackerCategoriesProvider =

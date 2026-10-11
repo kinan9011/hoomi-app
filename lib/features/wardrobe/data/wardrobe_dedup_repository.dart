@@ -12,10 +12,11 @@ import '../../../core/api/wardrobe_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../models/wardrobe_secondary_models.dart';
 
-final wardrobeDedupRepositoryProvider =
-    Provider<WardrobeDedupRepository>((ref) {
-      return WardrobeDedupRepository(ref.watch(dioProvider));
-    });
+final wardrobeDedupRepositoryProvider = Provider<WardrobeDedupRepository>((
+  ref,
+) {
+  return WardrobeDedupRepository(ref.watch(dioProvider));
+});
 
 class WardrobeDedupRepository {
   const WardrobeDedupRepository(this._dio);
@@ -77,10 +78,7 @@ class WardrobeDedupRepository {
     return WardrobeDedupFlagStatus.fromJson(response.data ?? const {});
   }
 
-  Future<bool> setFlagEnabled(
-    bool enabled, {
-    CancelToken? cancelToken,
-  }) async {
+  Future<bool> setFlagEnabled(bool enabled, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<Map<String, dynamic>>(
         WardrobeApiPaths.dedupFlag,

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/env.dart';
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 
 void main() {
@@ -23,10 +24,10 @@ void main() {
   });
 
   group('SubscriptionTierAccess.hasAccess', () {
-    test('Free tier denies Premium', () {
+    test('Free tier denies Premium (unless the app is free)', () {
       expect(
         SubscriptionTier.free.hasAccess(SubscriptionTier.premium),
-        isFalse,
+        Env.paymentsEnabled ? isFalse : isTrue,
       );
     });
   });

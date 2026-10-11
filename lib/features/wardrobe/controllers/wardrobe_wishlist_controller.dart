@@ -150,10 +150,7 @@ class WardrobeWishlistController extends StateNotifier<WardrobeWishlistState> {
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[WardrobeWishlistController] load failed');
-      state = state.copyWith(
-        status: WardrobeWishlistStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: WardrobeWishlistStatus.failure, error: e);
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[WardrobeWishlistController] load failed');

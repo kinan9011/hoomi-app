@@ -18,20 +18,20 @@ class ProjectedStatusBadge extends StatelessWidget {
 
     final (label, icon, tint) = switch (status) {
       'behind' => (
-          l10n.expensesEnvelopeForecastBehind,
-          Icons.trending_down,
-          theme.colorScheme.error,
-        ),
+        l10n.expensesEnvelopeForecastBehind,
+        Icons.trending_down,
+        theme.colorScheme.error,
+      ),
       'ahead' => (
-          l10n.expensesEnvelopeForecastAhead,
-          Icons.trending_up,
-          Colors.green.shade700,
-        ),
+        l10n.expensesEnvelopeForecastAhead,
+        Icons.trending_up,
+        Colors.green.shade700,
+      ),
       _ => (
-          l10n.expensesEnvelopeForecastOnTrack,
-          Icons.trending_flat,
-          theme.colorScheme.primary,
-        ),
+        l10n.expensesEnvelopeForecastOnTrack,
+        Icons.trending_flat,
+        theme.colorScheme.primary,
+      ),
     };
 
     return Container(

@@ -16,6 +16,9 @@ import '../preferences/data/preferences_controller.dart';
 import 'data/auth_repository.dart';
 import 'models/auth_models.dart';
 import '../onboarding/data/onboarding_flush_service.dart';
+import '../settings/controllers/active_group_notifier.dart';
+import '../../core/offline/last_known_cache.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum AuthStatus {
   checkingSession,
@@ -368,10 +371,15 @@ class AuthController extends StateNotifier<AuthState> {
     // ponytail: the initial PreferencesController.load() fires before auth and
     // 401s. For users with no onboarding draft, nothing else populates prefs.
     // Re-fire after every authenticated transition.
-    unawaited(read(preferencesControllerProvider.notifier).load());
     // ponytail: one-time backfill of enabled modules from server prefs into
     // the local module store so existing installs don't have to re-pick.
-    unawaited(_backfillLocalModules());
+    // Backfill must wait for the prefs load, else it reads empty prefs.
+    unawaited(_reloadPrefsThenBackfill());
+  }
+
+  Future<void> _reloadPrefsThenBackfill() async {
+    await read(preferencesControllerProvider.notifier).load();
+    await _backfillLocalModules();
   }
 
   Future<void> _backfillLocalModules() async {
@@ -384,6 +392,16 @@ class AuthController extends StateNotifier<AuthState> {
     _pendingToken = null;
     read(activeAuthTokenProvider.notifier).state = null;
     await _tokenStore.clearToken();
+    // Drop the active group so the next user of a shared device doesn't send
+    // the previous user's X-Group-Id header.
+    read(activeGroupIdProvider.notifier).state = null;
+    try {
+      final sp = await SharedPreferences.getInstance();
+      await sp.remove('active_group_id');
+      await clearLastKnown();
+    } catch (e) {
+      printLog('[AuthController] _clearSession group reset failed: $e');
+    }
     // F-022 audit: wipe per-user Drift state so the next user of a shared
     // device cannot read the previous user's inventory, queued mutations,
     // conflict history, or attachment upload queue. Failure is logged but

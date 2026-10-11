@@ -47,17 +47,16 @@ class SecurityDangerZone extends ConsumerWidget {
               onTap: isDeleting || userEmail.isEmpty
                   ? null
                   : () => showModalBottomSheet<void>(
-                        context: context,
-                        isScrollControlled: true,
-                        useSafeArea: true,
-                        shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(HoomiOneUi.focusBlockRadius),
-                          ),
+                      context: context,
+                      isScrollControlled: true,
+                      useSafeArea: true,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(HoomiOneUi.focusBlockRadius),
                         ),
-                        builder: (_) =>
-                            _DeleteAccountSheet(userEmail: userEmail),
                       ),
+                      builder: (_) => _DeleteAccountSheet(userEmail: userEmail),
+                    ),
             ),
           ],
         ),
@@ -72,7 +71,8 @@ class _DeleteAccountSheet extends ConsumerStatefulWidget {
   final String userEmail;
 
   @override
-  ConsumerState<_DeleteAccountSheet> createState() => _DeleteAccountSheetState();
+  ConsumerState<_DeleteAccountSheet> createState() =>
+      _DeleteAccountSheetState();
 }
 
 class _DeleteAccountSheetState extends ConsumerState<_DeleteAccountSheet> {
@@ -112,8 +112,8 @@ class _DeleteAccountSheetState extends ConsumerState<_DeleteAccountSheet> {
         left: HoomiOneUi.minimumSideMargin,
         right: HoomiOneUi.minimumSideMargin,
         top: HoomiOneUi.sectionSpacing,
-        bottom: HoomiOneUi.sectionSpacing +
-            MediaQuery.viewInsetsOf(context).bottom,
+        bottom:
+            HoomiOneUi.sectionSpacing + MediaQuery.viewInsetsOf(context).bottom,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -160,9 +160,7 @@ class _DeleteAccountSheetState extends ConsumerState<_DeleteAccountSheet> {
           // Description
           Text(
             l10n.securityDeleteAccountBody,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors.inkSoft,
-            ),
+            style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: HoomiSpacing.lg),
@@ -211,7 +209,9 @@ class _DeleteAccountSheetState extends ConsumerState<_DeleteAccountSheet> {
             children: [
               Expanded(
                 child: OutlinedButton(
-                  onPressed: isDeleting ? null : () => Navigator.of(context).pop(),
+                  onPressed: isDeleting
+                      ? null
+                      : () => Navigator.of(context).pop(),
                   child: Text(l10n.cancel),
                 ),
               ),
@@ -222,7 +222,9 @@ class _DeleteAccountSheetState extends ConsumerState<_DeleteAccountSheet> {
                     backgroundColor: colors.danger,
                     foregroundColor: colors.accentInk,
                   ),
-                  onPressed: emailMatches && !isDeleting ? _deleteAccount : null,
+                  onPressed: emailMatches && !isDeleting
+                      ? _deleteAccount
+                      : null,
                   child: isDeleting
                       ? SizedBox.square(
                           dimension: 20,

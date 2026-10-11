@@ -175,9 +175,11 @@ class SyncEngine {
           // naturally picks up the new front of the queue.
         } on _RetryRequestedSignal {
           // A resolver verdict was retryNextCycle (transient fetch
-          // failure). Leave the row pending and stop this flush loop so
-          // the next cycle retries it. The pull path is not affected.
+          // failure). Leave the row pending, stop this flush loop and
+          // schedule a backoff retry — otherwise it would wait for the
+          // next connectivity flip. The pull path is not affected.
           lastError.value = StateError('Sync will retry on the next cycle');
+          await _scheduleRetry(record);
           break;
         } on DioException catch (e) {
           final shouldContinue = await _handleDispatchFailure(record, e);
@@ -190,6 +192,13 @@ class SyncEngine {
           // exception subtype instead of HTTP status code.
           final shouldContinue = await _handleAppExceptionFailure(record, e);
           if (!shouldContinue) break;
+        } catch (e, st) {
+          // Anything else (malformed payload, unsupported operation, a
+          // missing repository) can never succeed on replay. Fail this row
+          // so it doesn't block every entry queued behind it forever.
+          lastError.value = e;
+          developer.log('sync dispatch failed', error: e, stackTrace: st);
+          await outbox.markFailed(record.id);
         }
       }
     } catch (error, stackTrace) {
@@ -223,10 +232,7 @@ class SyncEngine {
       // a 5xx server error. Bump the persisted attempts counter and
       // schedule a retry using the shared backoff formula — the same one
       // WebSocketService._scheduleReconnect uses.
-      await outbox.incrementAttempts(record.id);
-      final attempts = record.attempts + 1;
-      final delaySeconds = computeBackoff(attempts, maxDelaySeconds: 30);
-      Timer(Duration(seconds: delaySeconds), flushOutbox);
+      await _scheduleRetry(record);
       return false;
     }
 
@@ -246,6 +252,18 @@ class SyncEngine {
     return true;
   }
 
+  /// Bumps [record]'s persisted attempts counter and schedules a
+  /// backoff-delayed [flushOutbox] — the same formula
+  /// `WebSocketService._scheduleReconnect` uses.
+  Future<void> _scheduleRetry(OutboxRecord record) async {
+    await outbox.incrementAttempts(record.id);
+    final delaySeconds = computeBackoff(
+      record.attempts + 1,
+      maxDelaySeconds: 30,
+    );
+    Timer(Duration(seconds: delaySeconds), flushOutbox);
+  }
+
   /// Same three-way classification as [_handleDispatchFailure], for
   /// repositories (currently only Wardrobe) that throw the already-mapped
   /// [AppException] rather than a raw [DioException].
@@ -259,10 +277,7 @@ class SyncEngine {
       // Transient: no response, or a 5xx (ServerException also covers the
       // rare unmapped-status catch-all in ApiErrorMapper — treated the
       // same as a 5xx here, since it's never a client-side rejection).
-      await outbox.incrementAttempts(record.id);
-      final attempts = record.attempts + 1;
-      final delaySeconds = computeBackoff(attempts, maxDelaySeconds: 30);
-      Timer(Duration(seconds: delaySeconds), flushOutbox);
+      await _scheduleRetry(record);
       return false;
     }
 
@@ -537,7 +552,19 @@ class SyncEngine {
         final request = ItemCreateRequest.fromJson(
           record.payload['request'] as Map<String, dynamic>,
         );
-        await itemsRepository.createItem(request);
+        final created = await itemsRepository.createItem(request);
+        // Swap the offline placeholder (keyed by the client- id) for the
+        // server row, and repoint queued edits of it at the server id.
+        await _writeItemCacheFromServer(
+          entityId: created.id,
+          serverSnapshotJson: jsonEncode(created.toJson()),
+        );
+        await (_db.delete(_db.cachedEntities)
+              ..where((t) => t.groupId.equals(groupId))
+              ..where((t) => t.entityType.equals('item'))
+              ..where((t) => t.entityId.equals(record.entityId)))
+            .go();
+        await outbox.remapEntityId(record.entityId, created.id);
       case OutboxOperation.update:
         final id = record.payload['id'] as String;
         final requestJson = record.payload['request'] as Map<String, dynamic>;

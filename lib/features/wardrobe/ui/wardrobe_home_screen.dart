@@ -42,6 +42,7 @@ import 'items/widgets/wardrobe_saved_views_bar.dart';
 import 'items/widgets/wardrobe_saved_views_sheet.dart';
 import 'items/widgets/wardrobe_unknown_locations_sheet.dart';
 import 'sharing/wardrobe_share_create_sheet.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 enum _WardrobeViewMode { list, grid }
 
@@ -417,6 +418,7 @@ class _WardrobeHomeScreenState extends ConsumerState<WardrobeHomeScreen> {
                 ],
               )
             : AppBar(
+                leading: shellLeading(context),
                 title: Text(l10n.wardrobeModule),
                 actions: [
                   PopupMenuButton<_WardrobeMenuAction>(

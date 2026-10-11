@@ -286,12 +286,10 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
     _pendingSyncRegistry?.markPending(entryId);
     _fireLocalMutation(groupId, OutboxOperation.update, entryId);
 
-    final result = await _inner.markComplete(
-      entryId,
-      name: name,
-      cancelToken: cancelToken,
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.markComplete(entryId, name: name, cancelToken: cancelToken),
     );
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -342,13 +340,15 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
     _pendingSyncRegistry?.markPending(entryId);
     _fireLocalMutation(groupId, OutboxOperation.update, entryId);
 
-    final result = await _inner.snoozeEntry(
-      entryId,
-      name: name,
-      newScheduledDate: newScheduledDate,
-      cancelToken: cancelToken,
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.snoozeEntry(
+        entryId,
+        name: name,
+        newScheduledDate: newScheduledDate,
+        cancelToken: cancelToken,
+      ),
     );
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -375,8 +375,10 @@ class CachedMaintenanceRepository implements MaintenanceRepository {
     _pendingSyncRegistry?.clear(entryId);
     _fireLocalMutation(groupId, OutboxOperation.delete, entryId);
 
-    await _inner.deleteEntry(entryId, cancelToken: cancelToken);
-    await outbox.markSynced(record.id);
+    await outbox.dispatch(
+      record,
+      () => _inner.deleteEntry(entryId, cancelToken: cancelToken),
+    );
   }
 
   void _fireLocalMutation(int? groupId, OutboxOperation op, String entityId) {

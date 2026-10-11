@@ -15,18 +15,18 @@ import 'maintenance_repository.dart';
 /// reads from the cache.
 final cachedMaintenanceRepositoryProvider =
     Provider<CachedMaintenanceRepository>((ref) {
-  final inner = MaintenanceRepository(ref.watch(dioProvider));
-  final db = ref.read(appDatabaseProvider);
-  final outbox = ref.read(outboxControllerProvider);
-  final registry = ref.read(pendingSyncRegistryProvider);
-  final bus = LocalMutationEvent(0, 'maintenance_entry', '', '');
-  ref.onDispose(bus.close);
-  return CachedMaintenanceRepository(
-    inner: inner,
-    db: db,
-    activeGroupId: () => ref.read(outboxActiveGroupIdProvider),
-    outbox: outbox,
-    localMutationBus: bus,
-    pendingSyncRegistry: registry,
-  );
-});
+      final inner = MaintenanceRepository(ref.watch(dioProvider));
+      final db = ref.read(appDatabaseProvider);
+      final outbox = ref.read(outboxControllerProvider);
+      final registry = ref.read(pendingSyncRegistryProvider);
+      final bus = LocalMutationEvent(0, 'maintenance_entry', '', '');
+      ref.onDispose(bus.close);
+      return CachedMaintenanceRepository(
+        inner: inner,
+        db: db,
+        activeGroupId: () => ref.read(outboxActiveGroupIdProvider),
+        outbox: outbox,
+        localMutationBus: bus,
+        pendingSyncRegistry: registry,
+      );
+    });

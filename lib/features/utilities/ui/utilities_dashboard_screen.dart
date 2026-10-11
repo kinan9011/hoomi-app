@@ -248,7 +248,7 @@ class _UtilitiesDashboardScreenState
     if (metersState.status == UtilitiesMetersStatus.loading &&
         metersState.meters.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.utilitiesTitle)),
+        appBar: widget.showAppBar ? _buildAppBar(context) : null,
         body: SafeArea(
           child: RefreshIndicator(
             onRefresh: controller.refresh,
@@ -263,7 +263,7 @@ class _UtilitiesDashboardScreenState
     if (metersState.status == UtilitiesMetersStatus.failure &&
         metersState.meters.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.utilitiesTitle)),
+        appBar: widget.showAppBar ? _buildAppBar(context) : null,
         body: SafeArea(
           child: RefreshIndicator(
             onRefresh: controller.refresh,
@@ -281,13 +281,7 @@ class _UtilitiesDashboardScreenState
 
     if (metersState.status == UtilitiesMetersStatus.empty) {
       return Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.utilitiesTitle),
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.go(Routes.dashboard_),
-          ),
-        ),
+        appBar: widget.showAppBar ? _buildAppBar(context) : null,
         body: SafeArea(
           child: RefreshIndicator(
             onRefresh: controller.refresh,

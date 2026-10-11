@@ -10,6 +10,7 @@ import '../data/tags_repository.dart';
 import '../models/tag_models.dart';
 import 'widgets/tag_delete_dialog.dart';
 import 'widgets/tag_inline_editor.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 final _tagsProvider = FutureProvider<List<InventoryTag>>(
   (ref) => ref.read(tagsRepositoryProvider).fetchTags(),
@@ -45,7 +46,11 @@ class _TagsListScreenState extends ConsumerState<TagsListScreen> {
 
     return Scaffold(
       backgroundColor: colors.bg,
-      appBar: AppBar(title: Text(l10n.navTags), backgroundColor: colors.bg),
+      appBar: AppBar(
+        leading: shellLeading(context),
+        title: Text(l10n.navTags),
+        backgroundColor: colors.bg,
+      ),
       floatingActionButton: FloatingActionButton(
         heroTag: null,
         tooltip: l10n.tagsNewTag,

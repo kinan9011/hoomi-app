@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:hoomi_app/core/env.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
@@ -305,7 +306,11 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    // Bounded pumps, not pumpAndSettle: unlocked premium widgets fetch over
+    // Dio, which never resolves under fake async, so their spinners never
+    // settle.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
   }
 
   testWidgets('loaded stats render core dashboard copy', (tester) async {
@@ -441,8 +446,12 @@ void main() {
     ]) {
       await pumpDashboard(tester, state: state, size: size);
 
-      // 4 real stat cards + 7 locked GatedStatsSection placeholders.
-      expect(find.byType(StatCard), findsNWidgets(11));
+      // 4 real stat cards + 7 locked GatedStatsSection placeholders (hidden
+      // while the app is free).
+      expect(
+        find.byType(StatCard),
+        findsNWidgets(Env.paymentsEnabled ? 11 : 4),
+      );
       expect(tester.takeException(), isNull);
     }
   });
@@ -615,8 +624,8 @@ void main() {
 
     expect(find.text('INVENTORY SNAPSHOT'), findsOneWidget);
     expect(find.byType(MaintenanceAlertsSection), findsOneWidget);
-    // Premium-gated sections still render their header + an upgrade prompt
-    // (subscription is faked to free tier in this helper).
+    // Premium-gated sections render their header (+ an upgrade prompt when
+    // payments are enabled; subscription is faked to free tier here).
     expect(find.text('PANTRY SNAPSHOT'), findsOneWidget);
     expect(find.text('3D PRINTING'), findsOneWidget);
     expect(find.byType(SubscriptionGuard), findsWidgets);

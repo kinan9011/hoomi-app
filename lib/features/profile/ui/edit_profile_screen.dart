@@ -62,7 +62,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     });
 
     try {
-      await ref.read(profileControllerProvider.notifier).save(
+      await ref
+          .read(profileControllerProvider.notifier)
+          .save(
             name: _nameController.text.trim(),
             email: _emailController.text.trim(),
           );

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../_shared/enabled_modules_store.dart';
 import '../../../_shared/module_definitions.dart';
 import '../../data/onboarding_notifier.dart';
 import '../../data/onboarding_draft_store.dart';
@@ -30,7 +31,14 @@ class _DashboardPromptStepState extends ConsumerState<DashboardPromptStep> {
     // Persist the draft locally instead of PATCHing the backend — the user is
     // not authenticated yet. Phase 137 flushes this draft after sign-in. A
     // failed save is logged inside the store and must not block completion.
-    await draftStore.save(flow.finishSnapshot());
+    final snapshot = flow.finishSnapshot();
+    await draftStore.save(snapshot);
+    // The enabled-modules controller loaded (core only) before onboarding ran
+    // and caches that load; push the picks in so the drawer updates without
+    // an app restart.
+    await ref
+        .read(enabledModulesControllerProvider.notifier)
+        .setAll(snapshot.enabledModules);
     await firstRun.complete();
   }
 

@@ -16,11 +16,7 @@ import '../../../core/api/app_exception.dart';
 /// call sites that already do `error is AppException ? error.message : ...`
 /// (e.g. the item form's write-error handler) should surface it verbatim
 /// rather than a generic "failed" fallback.
-class WardrobeQueuedOfflineException extends AppException {
+class WardrobeQueuedOfflineException extends QueuedOfflineException {
   const WardrobeQueuedOfflineException()
-    : super(
-        message:
-            'No connection — this change is saved and will sync automatically.',
-        code: 'wardrobe_queued_offline',
-      );
+    : super(code: 'wardrobe_queued_offline');
 }

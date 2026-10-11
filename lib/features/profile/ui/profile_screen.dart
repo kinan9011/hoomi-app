@@ -16,6 +16,7 @@ import '../../auth/models/auth_models.dart';
 import '../../payments/ui/widgets/tier_badge.dart';
 import '../data/profile_controller.dart';
 import 'widgets/profile_avatar.dart';
+import '../../../core/env.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({
@@ -150,23 +151,24 @@ class _IdentityBlock extends StatelessWidget {
               Text(
                 displayName.isEmpty ? user.email : displayName,
                 textAlign: stack ? TextAlign.center : TextAlign.start,
-                style: HoomiOneUi.title(context)?.copyWith(
-                  color: colors.ink,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: HoomiOneUi.title(
+                  context,
+                )?.copyWith(color: colors.ink, fontWeight: FontWeight.w600),
               ),
               if (displayName.isNotEmpty) ...[
                 const SizedBox(height: HoomiSpacing.xs),
                 Text(
                   user.email,
                   textAlign: stack ? TextAlign.center : TextAlign.start,
-                  style: HoomiOneUi.body(context)?.copyWith(
-                    color: colors.inkMuted,
-                  ),
+                  style: HoomiOneUi.body(
+                    context,
+                  )?.copyWith(color: colors.inkMuted),
                 ),
               ],
-              const SizedBox(height: HoomiSpacing.md),
-              const TierBadge(),
+              if (Env.paymentsEnabled) ...[
+                const SizedBox(height: HoomiSpacing.md),
+                const TierBadge(),
+              ],
             ],
           );
 

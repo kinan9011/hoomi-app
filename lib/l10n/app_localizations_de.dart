@@ -17605,6 +17605,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine Verbindung — gespeichert, wird automatisch synchronisiert';
 
   @override
+  String get savedOfflineWillSync =>
+      'Offline gespeichert — wird synchronisiert, sobald du wieder online bist';
+
+  @override
   String get wardrobeDetailWearOccasionLabel => 'Anlass';
 
   @override

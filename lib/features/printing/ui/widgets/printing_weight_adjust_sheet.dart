@@ -128,8 +128,7 @@ class _PrintingWeightAdjustSheetState
       return;
     }
     if (tare != null && value <= tare) {
-      setState(() =>
-          _grossError = l10n.printingWeightAdjustErrorBelowTare);
+      setState(() => _grossError = l10n.printingWeightAdjustErrorBelowTare);
       return;
     }
     setState(() {
@@ -148,8 +147,9 @@ class _PrintingWeightAdjustSheetState
   Future<void> _handleResult(_TabKind kind) async {
     if (!mounted) return;
     final l10n = AppLocalizations.of(context)!;
-    final state =
-        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
+    final state = ref.read(
+      printingSpoolDetailControllerProvider(widget.spoolId),
+    );
     if (state.mutationStatus == PrintingMutationStatus.success) {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
@@ -165,7 +165,9 @@ class _PrintingWeightAdjustSheetState
           _retryAttempted = true;
         });
         await ref
-            .read(printingSpoolDetailControllerProvider(widget.spoolId).notifier)
+            .read(
+              printingSpoolDetailControllerProvider(widget.spoolId).notifier,
+            )
             .refresh();
         if (!mounted) return;
         // Auto re-submit after refresh
@@ -181,8 +183,9 @@ class _PrintingWeightAdjustSheetState
             break;
         }
       } else {
-        setState(() =>
-            _conflictMessage = l10n.printingWeightAdjustErrorConflictFinal);
+        setState(
+          () => _conflictMessage = l10n.printingWeightAdjustErrorConflictFinal,
+        );
       }
       return;
     }
@@ -277,15 +280,15 @@ class _PrintingWeightAdjustSheetState
             ),
             const SizedBox(height: HoomiSpacing.md),
             PrintingWeightGauge(
-              remaining:
-                  (weightTotal - weightUsed).clamp(0.0, weightTotal),
+              remaining: (weightTotal - weightUsed).clamp(0.0, weightTotal),
               initial: weightTotal,
             ),
             const SizedBox(height: HoomiSpacing.md),
             TabBar(
               controller: _tabController,
-              labelStyle: textTheme.titleSmall
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              labelStyle: textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
               unselectedLabelStyle: textTheme.titleSmall,
               tabs: [
                 Tab(text: l10n.printingWeightAdjustModeByWeight),
@@ -386,7 +389,11 @@ class _ByWeightTab extends StatelessWidget {
                     height: 18,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : Text(l10n.printingWeightAdjustSubmitUse(l10n.printingWeightAdjustModeByWeight)),
+                : Text(
+                    l10n.printingWeightAdjustSubmitUse(
+                      l10n.printingWeightAdjustModeByWeight,
+                    ),
+                  ),
           ),
         ],
       ),
@@ -452,7 +459,11 @@ class _ByLengthTab extends StatelessWidget {
                     height: 18,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : Text(l10n.printingWeightAdjustSubmitUse(l10n.printingWeightAdjustModeByLength)),
+                : Text(
+                    l10n.printingWeightAdjustSubmitUse(
+                      l10n.printingWeightAdjustModeByLength,
+                    ),
+                  ),
           ),
         ],
       ),

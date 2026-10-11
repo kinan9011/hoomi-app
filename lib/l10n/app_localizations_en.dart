@@ -17418,6 +17418,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'No connection — saved, will sync automatically';
 
   @override
+  String get savedOfflineWillSync =>
+      'Saved offline — will sync when you\'re back online';
+
+  @override
   String get wardrobeDetailWearOccasionLabel => 'Occasion';
 
   @override

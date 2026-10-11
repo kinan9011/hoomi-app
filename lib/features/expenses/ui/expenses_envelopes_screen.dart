@@ -64,8 +64,7 @@ class _ExpensesEnvelopesScreenState
           children: [
             _Header(
               showArchived: _showArchived,
-              onToggleArchived: (v) =>
-                  setState(() => _showArchived = v),
+              onToggleArchived: (v) => setState(() => _showArchived = v),
             ),
             Expanded(child: _body(context, state, l10n)),
           ],
@@ -118,26 +117,20 @@ class _ExpensesEnvelopesScreenState
         padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
         itemCount: envelopes.length,
         separatorBuilder: (_, _) => const SizedBox(height: HoomiSpacing.sm),
-        itemBuilder: (context, i) =>
-            _EnvelopeRow(envelope: envelopes[i]),
+        itemBuilder: (context, i) => _EnvelopeRow(envelope: envelopes[i]),
       ),
     );
   }
 
   void _openCreate(BuildContext context) {
     Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => const ExpensesEnvelopeFormScreen(),
-      ),
+      MaterialPageRoute(builder: (_) => const ExpensesEnvelopeFormScreen()),
     );
   }
 }
 
 class _Header extends StatelessWidget {
-  const _Header({
-    required this.showArchived,
-    required this.onToggleArchived,
-  });
+  const _Header({required this.showArchived, required this.onToggleArchived});
 
   final bool showArchived;
   final ValueChanged<bool> onToggleArchived;
@@ -223,8 +216,9 @@ class _ExpensesEnvelopeFormScreenState
     if (widget.editId != null) {
       // Load the existing envelope into the form once the controller is ready.
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        final controller =
-            ref.read(envelopeFormControllerProvider(widget.editId).notifier);
+        final controller = ref.read(
+          envelopeFormControllerProvider(widget.editId).notifier,
+        );
         controller.loadExisting(widget.editId!).then((_) {
           final draft = ref
               .read(envelopeFormControllerProvider(widget.editId))
@@ -276,7 +270,9 @@ class _ExpensesEnvelopeFormScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEdit ? l10n.expensesEnvelopesTitle : l10n.expensesEnvelopesAdd),
+        title: Text(
+          isEdit ? l10n.expensesEnvelopesTitle : l10n.expensesEnvelopesAdd,
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.save_outlined),
@@ -410,17 +406,16 @@ class _ExpensesEnvelopeFormScreenState
       return;
     }
     if (_dueDate == null) return;
-    final controller =
-        ref.read(envelopeFormControllerProvider(widget.editId).notifier);
+    final controller = ref.read(
+      envelopeFormControllerProvider(widget.editId).notifier,
+    );
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final result = await controller.submit(
       name: _name.text.trim(),
       kind: _kind,
       targetAmount: _target.text.trim().isEmpty ? '0' : _target.text.trim(),
-      currency: _currency.text.trim().isEmpty
-          ? 'EUR'
-          : _currency.text.trim(),
+      currency: _currency.text.trim().isEmpty ? 'EUR' : _currency.text.trim(),
       fundingAccountId: _fundingAccount.text.trim(),
       dueDate: _dueDate,
       cadence: _cadence,
@@ -454,8 +449,9 @@ class ExpensesEnvelopeDetailScreen extends ConsumerWidget {
     final locale = Localizations.localeOf(context).toString();
     final currency = NumberFormat.simpleCurrency(name: 'EUR');
     final state = ref.watch(envelopeDetailControllerProvider(envelopeId));
-    final controller =
-        ref.read(envelopeDetailControllerProvider(envelopeId).notifier);
+    final controller = ref.read(
+      envelopeDetailControllerProvider(envelopeId).notifier,
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -464,16 +460,14 @@ class ExpensesEnvelopeDetailScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.archive_outlined),
             tooltip: l10n.expensesEnvelopeArchiveTitle,
-            onPressed: state.envelope == null ||
-                    state.envelope!.status == 'archived'
+            onPressed:
+                state.envelope == null || state.envelope!.status == 'archived'
                 ? null
                 : () => _confirmArchive(context, ref, controller),
           ),
         ],
       ),
-      body: SafeArea(
-        child: _body(context, state, locale, currency, l10n),
-      ),
+      body: SafeArea(child: _body(context, state, locale, currency, l10n)),
     );
   }
 
@@ -595,10 +589,9 @@ class _BalanceCard extends StatelessWidget {
             ),
             Text(
               currency.format(balance),
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: HoomiSpacing.sm),
             LinearProgressIndicator(value: fraction == 0 ? null : fraction),
@@ -636,13 +629,11 @@ class _FundingEventTile extends StatelessWidget {
             ? statusLabel
             : '$statusLabel · ${event.occurredAt!.toLocal()}',
       ),
-      leading: Icon(
-        switch (event.status) {
-          'applied' => Icons.check_circle_outline,
-          'skipped' => Icons.skip_next_outlined,
-          _ => Icons.schedule_outlined,
-        },
-      ),
+      leading: Icon(switch (event.status) {
+        'applied' => Icons.check_circle_outline,
+        'skipped' => Icons.skip_next_outlined,
+        _ => Icons.schedule_outlined,
+      }),
     );
   }
 }
@@ -657,10 +648,9 @@ class _SectionTitle extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
       child: Text(
         text,
-        style: Theme.of(context)
-            .textTheme
-            .titleMedium
-            ?.copyWith(fontWeight: FontWeight.w600),
+        style: Theme.of(
+          context,
+        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
       ),
     );
   }

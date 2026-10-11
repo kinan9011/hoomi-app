@@ -8,6 +8,7 @@ import '../../features/payments/ui/widgets/subscription_guard.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/hoomi_spacing.dart';
 import 'generated/manifest.dart';
+import '../env.dart';
 
 const String _signOutRouteId = 'signOut';
 
@@ -251,7 +252,7 @@ class _DestinationTile extends StatelessWidget {
           fontWeight: selected ? FontWeight.bold : FontWeight.normal,
         ),
       ),
-      trailing: spec.premium
+      trailing: Env.paymentsEnabled && spec.premium
           ? Icon(
               Icons.lock_outline,
               size: 18,
@@ -335,7 +336,7 @@ class _ExpandableGroup extends StatelessWidget {
               ? theme.colorScheme.primary
               : theme.colorScheme.onSurface,
         ),
-        trailing: node.spec.premium
+        trailing: Env.paymentsEnabled && node.spec.premium
             ? Icon(
                 Icons.lock_outline,
                 size: 18,
@@ -405,19 +406,15 @@ IconData drawerIcon(String id) {
       return Icons.dashboard_outlined;
     case 'pantryRoot':
       return Icons.kitchen_outlined;
-    case 'pantryRootScreen':
-      return Icons.kitchen_outlined;
     case 'pantryFood':
       return Icons.restaurant_outlined;
     case 'pantrySupplies':
       return Icons.inventory_2_outlined;
     case 'shoppingRoot':
-    case 'shoppingRootScreen':
       return Icons.shopping_cart_outlined;
     case 'shoppingStores':
       return Icons.store_outlined;
     case 'recipesRoot':
-    case 'recipesRootScreen':
       return Icons.menu_book_outlined;
     case 'printingRoot':
       return Icons.precision_manufacturing_outlined;
@@ -487,21 +484,15 @@ String drawerLabel(String id, AppLocalizations l10n) {
       return l10n.dashboardTitle;
     case 'pantryRoot':
       return l10n.pantryModule;
-    case 'pantryRootScreen':
-      return l10n.pantryModule;
     case 'pantryFood':
       return l10n.foodModule;
     case 'pantrySupplies':
       return l10n.pantrySuppliesTitle;
     case 'shoppingRoot':
       return l10n.shoppingModule;
-    case 'shoppingRootScreen':
-      return l10n.shoppingModule;
     case 'shoppingStores':
       return l10n.shoppingStoresTitle;
     case 'recipesRoot':
-      return l10n.recipesModule;
-    case 'recipesRootScreen':
       return l10n.recipesModule;
     case 'printingRoot':
       return l10n.threeDPrintingModule;
@@ -555,6 +546,8 @@ String drawerLabel(String id, AppLocalizations l10n) {
       return l10n.reportsModule;
     case 'templatesRoot':
       return l10n.templatesModule;
+    case 'settings':
+      return l10n.settingsTitle;
     default:
       return id;
   }

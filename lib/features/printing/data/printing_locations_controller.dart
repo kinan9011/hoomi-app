@@ -63,9 +63,7 @@ class PrintingLocationsController
       clearError: true,
     );
     try {
-      final items = await _repository.fetchLocations(
-        cancelToken: _cancelToken,
-      );
+      final items = await _repository.fetchLocations(cancelToken: _cancelToken);
       if (!mounted) return;
       state = PrintingLocationsState(
         status: items.isEmpty
@@ -77,17 +75,11 @@ class PrintingLocationsController
       if (e.type == DioExceptionType.cancel) return;
       if (!mounted) return;
       printError(e, null, '[PrintingLocationsController] refresh failed');
-      state = state.copyWith(
-        status: PrintingLocationsStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: PrintingLocationsStatus.failure, error: e);
     } catch (e) {
       if (!mounted) return;
       printError(e, null, '[PrintingLocationsController] refresh failed');
-      state = state.copyWith(
-        status: PrintingLocationsStatus.failure,
-        error: e,
-      );
+      state = state.copyWith(status: PrintingLocationsStatus.failure, error: e);
     }
   }
 
@@ -108,9 +100,9 @@ class PrintingLocationsController
 }
 
 final printingLocationsControllerProvider =
-    StateNotifierProvider<PrintingLocationsController, PrintingLocationsState>(
-      (ref) {
-        final repo = ref.watch(locationsRepositoryProvider);
-        return PrintingLocationsController(repo);
-      },
-    );
+    StateNotifierProvider<PrintingLocationsController, PrintingLocationsState>((
+      ref,
+    ) {
+      final repo = ref.watch(locationsRepositoryProvider);
+      return PrintingLocationsController(repo);
+    });

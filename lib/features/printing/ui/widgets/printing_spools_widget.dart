@@ -156,7 +156,7 @@ class PrintingSpoolsWidget extends ConsumerWidget {
           message: l10n.printingSpoolsWidgetViewAll,
           child: IconButton(
             icon: const Icon(Icons.arrow_forward_ios, size: 16),
-            onPressed: () => context.push(Routes.printingRoot_),
+            onPressed: () => context.go(Routes.printingRoot_),
             visualDensity: VisualDensity.compact,
           ),
         ),

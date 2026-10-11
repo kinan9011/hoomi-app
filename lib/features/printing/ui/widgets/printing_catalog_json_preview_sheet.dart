@@ -47,7 +47,8 @@ PrintingCatalogUrlValidation validatePrintingCatalogJsonUrl(String raw) {
     final parts = host.split('.').map(int.parse).toList();
     final a = parts[0];
     final b = parts[1];
-    final isPrivate = a == 10 ||
+    final isPrivate =
+        a == 10 ||
         (a == 172 && b >= 16 && b <= 31) ||
         (a == 192 && b == 168) ||
         a == 127 ||
@@ -156,9 +157,7 @@ class _PrintingCatalogJsonPreviewSheetState
             controller: _controller,
             enabled: !widget.isSubmitting,
             keyboardType: TextInputType.url,
-            inputFormatters: [
-              FilteringTextInputFormatter.deny(RegExp(r'\s')),
-            ],
+            inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))],
             decoration: InputDecoration(
               labelText: l10n.printingCatalogJsonPreviewUrlLabel,
               border: const OutlineInputBorder(),
@@ -171,9 +170,9 @@ class _PrintingCatalogJsonPreviewSheetState
               l10n.printingCatalogJsonPreviewLoadFailed(
                 widget.error.toString(),
               ),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: colors.inkMuted,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: colors.inkMuted),
             ),
           ],
           const SizedBox(height: HoomiSpacing.md),

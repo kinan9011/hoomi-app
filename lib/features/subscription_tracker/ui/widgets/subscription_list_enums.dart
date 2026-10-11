@@ -22,7 +22,10 @@ String subscriptionSortLabel(AppLocalizations l10n, SubscriptionSortKey key) {
   }
 }
 
-String subscriptionColumnLabel(AppLocalizations l10n, SubscriptionTableColumn column) {
+String subscriptionColumnLabel(
+  AppLocalizations l10n,
+  SubscriptionTableColumn column,
+) {
   switch (column) {
     case SubscriptionTableColumn.name:
       return l10n.subTrackerColumnName;

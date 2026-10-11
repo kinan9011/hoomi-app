@@ -246,10 +246,12 @@ bool _nodeMatchesCatalog({
 }) {
   // Wildcard: empty filter side = match. Otherwise intersect required.
   // AND across dimensions, OR within.
-  final modOk = filterModules.isEmpty ||
+  final modOk =
+      filterModules.isEmpty ||
       nodeAssignedModules.isEmpty ||
       filterModules.any(nodeAssignedModules.contains);
-  final typeOk = filterItemTypes.isEmpty ||
+  final typeOk =
+      filterItemTypes.isEmpty ||
       nodeItemTypes.isEmpty ||
       filterItemTypes.any(nodeItemTypes.contains);
   return modOk && typeOk;

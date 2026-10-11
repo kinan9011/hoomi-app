@@ -21,6 +21,5 @@ class PendingSyncGuard {
   }
 
   bool isPending(String entityId) =>
-      ClientIdGenerator.isClientId(entityId) ||
-      _registry.isPending(entityId);
+      ClientIdGenerator.isClientId(entityId) || _registry.isPending(entityId);
 }

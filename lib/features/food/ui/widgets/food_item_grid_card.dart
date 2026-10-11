@@ -76,20 +76,20 @@ class FoodItemGridCard extends StatelessWidget {
                         ),
                         child: item.icon.trim().isNotEmpty
                             ? Text(
-                          item.icon,
-                          style: const TextStyle(fontSize: 26),
-                        )
+                                item.icon,
+                                style: const TextStyle(fontSize: 26),
+                              )
                             : Text(
-                          item.name.trim().isEmpty
-                              ? '?'
-                              : item.name.trim()[0].toUpperCase(),
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            color: expiry.isExpired
-                                ? colorScheme.onErrorContainer
-                                : colorScheme.onPrimaryContainer,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
+                                item.name.trim().isEmpty
+                                    ? '?'
+                                    : item.name.trim()[0].toUpperCase(),
+                                style: theme.textTheme.titleLarge?.copyWith(
+                                  color: expiry.isExpired
+                                      ? colorScheme.onErrorContainer
+                                      : colorScheme.onPrimaryContainer,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
                       ),
                       const Spacer(),
                       if (isBusy)
@@ -115,34 +115,36 @@ class FoodItemGridCard extends StatelessWidget {
                             }
                           },
                           itemBuilder: (context) =>
-                          <PopupMenuEntry<_GridItemAction>>[
-                            PopupMenuItem<_GridItemAction>(
-                              value: _GridItemAction.consume,
-                              child: ListTile(
-                                contentPadding: EdgeInsets.zero,
-                                leading: const Icon(
-                                  Icons.check_circle_outline,
+                              <PopupMenuEntry<_GridItemAction>>[
+                                PopupMenuItem<_GridItemAction>(
+                                  value: _GridItemAction.consume,
+                                  child: ListTile(
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: const Icon(
+                                      Icons.check_circle_outline,
+                                    ),
+                                    title: Text(l10n.markConsumed),
+                                    dense: true,
+                                  ),
                                 ),
-                                title: Text(l10n.markConsumed),
-                                dense: true,
-                              ),
-                            ),
-                            PopupMenuItem<_GridItemAction>(
-                              value: _GridItemAction.delete,
-                              child: ListTile(
-                                contentPadding: EdgeInsets.zero,
-                                leading: Icon(
-                                  Icons.delete_outline,
-                                  color: colorScheme.error,
+                                PopupMenuItem<_GridItemAction>(
+                                  value: _GridItemAction.delete,
+                                  child: ListTile(
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: Icon(
+                                      Icons.delete_outline,
+                                      color: colorScheme.error,
+                                    ),
+                                    title: Text(
+                                      l10n.delete,
+                                      style: TextStyle(
+                                        color: colorScheme.error,
+                                      ),
+                                    ),
+                                    dense: true,
+                                  ),
                                 ),
-                                title: Text(
-                                  l10n.delete,
-                                  style: TextStyle(color: colorScheme.error),
-                                ),
-                                dense: true,
-                              ),
-                            ),
-                          ],
+                              ],
                         ),
                     ],
                   ),
@@ -190,11 +192,7 @@ class FoodItemGridCard extends StatelessWidget {
                     ),
                     child: Row(
                       children: <Widget>[
-                        Icon(
-                          expiry.icon,
-                          size: 16,
-                          color: expiry.foreground,
-                        ),
+                        Icon(expiry.icon, size: 16, color: expiry.foreground),
                         const SizedBox(width: HoomiSpacing.xs),
                         Expanded(
                           child: Text(
@@ -220,23 +218,24 @@ class FoodItemGridCard extends StatelessWidget {
   }
 
   ({
-  String label,
-  IconData icon,
-  Color foreground,
-  Color background,
-  bool isExpired,
-  }) _expiryPresentation(BuildContext context, DateTime? expiryDate) {
+    String label,
+    IconData icon,
+    Color foreground,
+    Color background,
+    bool isExpired,
+  })
+  _expiryPresentation(BuildContext context, DateTime? expiryDate) {
     final colorScheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
 
     if (expiryDate == null) {
       return (
-      label: l10n.foodNoExpiry,
-      icon: Icons.event_outlined,
-      foreground: colorScheme.onSurfaceVariant,
-      background: colorScheme.surfaceContainerHighest,
-      isExpired: false,
+        label: l10n.foodNoExpiry,
+        icon: Icons.event_outlined,
+        foreground: colorScheme.onSurfaceVariant,
+        background: colorScheme.surfaceContainerHighest,
+        isExpired: false,
       );
     }
 
@@ -246,49 +245,49 @@ class FoodItemGridCard extends StatelessWidget {
 
     if (days < 0) {
       return (
-      label: l10n.foodBatchExpired,
-      icon: Icons.event_busy_outlined,
-      foreground: colorScheme.onErrorContainer,
-      background: colorScheme.errorContainer,
-      isExpired: true,
+        label: l10n.foodBatchExpired,
+        icon: Icons.event_busy_outlined,
+        foreground: colorScheme.onErrorContainer,
+        background: colorScheme.errorContainer,
+        isExpired: true,
       );
     }
     if (days == 0) {
       return (
-      label: l10n.foodBatchExpiresToday,
-      icon: Icons.warning_amber_rounded,
-      foreground: colorScheme.onTertiaryContainer,
-      background: colorScheme.tertiaryContainer,
-      isExpired: false,
+        label: l10n.foodBatchExpiresToday,
+        icon: Icons.warning_amber_rounded,
+        foreground: colorScheme.onTertiaryContainer,
+        background: colorScheme.tertiaryContainer,
+        isExpired: false,
       );
     }
     if (days == 1) {
       return (
-      label: l10n.foodBatchExpiresTomorrow,
-      icon: Icons.schedule_outlined,
-      foreground: colorScheme.onTertiaryContainer,
-      background: colorScheme.tertiaryContainer,
-      isExpired: false,
+        label: l10n.foodBatchExpiresTomorrow,
+        icon: Icons.schedule_outlined,
+        foreground: colorScheme.onTertiaryContainer,
+        background: colorScheme.tertiaryContainer,
+        isExpired: false,
       );
     }
     if (days <= 7) {
       return (
-      label: l10n.foodBatchExpiresInDays(days),
-      icon: Icons.schedule_outlined,
-      foreground: colorScheme.onTertiaryContainer,
-      background: colorScheme.tertiaryContainer,
-      isExpired: false,
+        label: l10n.foodBatchExpiresInDays(days),
+        icon: Icons.schedule_outlined,
+        foreground: colorScheme.onTertiaryContainer,
+        background: colorScheme.tertiaryContainer,
+        isExpired: false,
       );
     }
 
     return (
-    label: l10n.foodBatchExpiresOn(
-      DateFormat.yMMMd(locale).format(expiryDate),
-    ),
-    icon: Icons.event_available_outlined,
-    foreground: colorScheme.onSecondaryContainer,
-    background: colorScheme.secondaryContainer,
-    isExpired: false,
+      label: l10n.foodBatchExpiresOn(
+        DateFormat.yMMMd(locale).format(expiryDate),
+      ),
+      icon: Icons.event_available_outlined,
+      foreground: colorScheme.onSecondaryContainer,
+      background: colorScheme.secondaryContainer,
+      isExpired: false,
     );
   }
 }

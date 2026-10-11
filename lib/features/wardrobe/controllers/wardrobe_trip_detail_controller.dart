@@ -110,7 +110,9 @@ class WardrobeTripDetailState {
       isRefreshing: isRefreshing ?? this.isRefreshing,
       error: clearError ? null : (error ?? this.error),
       addItemStatus: addItemStatus ?? this.addItemStatus,
-      addItemError: clearAddItemError ? null : (addItemError ?? this.addItemError),
+      addItemError: clearAddItemError
+          ? null
+          : (addItemError ?? this.addItemError),
       pendingItemStateIds: pendingItemStateIds ?? this.pendingItemStateIds,
       pendingRemoveItemIds: pendingRemoveItemIds ?? this.pendingRemoveItemIds,
       evaluateWarningsStatus:
@@ -240,7 +242,11 @@ class WardrobeTripDetailController
       return true;
     } catch (error) {
       if (!mounted) return false;
-      printError(error, null, '[WardrobeTripDetailController] addPackItem failed');
+      printError(
+        error,
+        null,
+        '[WardrobeTripDetailController] addPackItem failed',
+      );
       state = state.copyWith(
         addItemStatus: WardrobeMutationStatus.failure,
         addItemError: error,
@@ -306,7 +312,8 @@ class WardrobeTripDetailController
         items: state.items
             .where((item) => item.id != packItemId)
             .toList(growable: false),
-        pendingRemoveItemIds: {...state.pendingRemoveItemIds}..remove(packItemId),
+        pendingRemoveItemIds: {...state.pendingRemoveItemIds}
+          ..remove(packItemId),
       );
       return true;
     } catch (error) {
@@ -317,7 +324,8 @@ class WardrobeTripDetailController
         '[WardrobeTripDetailController] removePackItem failed',
       );
       state = state.copyWith(
-        pendingRemoveItemIds: {...state.pendingRemoveItemIds}..remove(packItemId),
+        pendingRemoveItemIds: {...state.pendingRemoveItemIds}
+          ..remove(packItemId),
       );
       return false;
     }
@@ -361,10 +369,7 @@ class WardrobeTripDetailController
       clearEvaluateWarningsError: true,
     );
     try {
-      await _repository.evaluateWarnings(
-        tripId,
-        cancelToken: _cancelToken,
-      );
+      await _repository.evaluateWarnings(tripId, cancelToken: _cancelToken);
       if (!mounted) return true;
       state = state.copyWith(
         evaluateWarningsStatus: WardrobeMutationStatus.success,
@@ -439,7 +444,11 @@ class WardrobeTripDetailController
       return true;
     } catch (error) {
       if (!mounted) return false;
-      printError(error, null, '[WardrobeTripDetailController] updateTrip failed');
+      printError(
+        error,
+        null,
+        '[WardrobeTripDetailController] updateTrip failed',
+      );
       state = state.copyWith(
         updateTripStatus: WardrobeMutationStatus.failure,
         updateTripError: error,

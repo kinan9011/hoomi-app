@@ -14,6 +14,8 @@ class GatedStatsSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Placeholder-only upsell cards; nothing to show while the app is free.
+    if (!Env.paymentsEnabled) return const SizedBox.shrink();
     final unlocked = Env.devUnlockAll;
     final density = ref.watch(appearanceNotifierProvider).density;
     final l10n = AppLocalizations.of(context)!;

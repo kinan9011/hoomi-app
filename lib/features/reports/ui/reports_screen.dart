@@ -11,6 +11,7 @@ import 'widgets/bom_report_card.dart';
 import 'widgets/insurance_report_card.dart';
 import 'widgets/label_sheet_card.dart';
 import 'widgets/reports_insights_section.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 /// Main reports screen: item-value insights (Wave 3, moved here from the
 /// dashboard) above the 3 on-demand export cards.
@@ -36,6 +37,7 @@ class ReportsScreen extends ConsumerWidget {
             slivers: [
               SliverAppBar(
                 pinned: true,
+                leading: shellLeading(context),
                 backgroundColor: colors.surface,
                 surfaceTintColor: Colors.transparent,
                 elevation: 0,

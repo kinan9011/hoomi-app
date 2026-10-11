@@ -281,14 +281,14 @@ class _WardrobeWishlistFormScreenState
     setState(() => _isSubmitting = false);
 
     if (createdId != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.wardrobeWishlistSaveSuccess)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.wardrobeWishlistSaveSuccess)));
       context.pop();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.wardrobeWishlistSaveError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.wardrobeWishlistSaveError)));
     }
   }
 }

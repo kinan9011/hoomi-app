@@ -4479,6 +4479,7 @@
   "wardrobeDetailMoveSuccess": "Ort aktualisiert",
   "wardrobeDetailMoveError": "Ort konnte nicht aktualisiert werden",
   "wardrobeQueuedOffline": "Keine Verbindung — gespeichert, wird automatisch synchronisiert",
+  "savedOfflineWillSync": "Offline gespeichert — wird synchronisiert, sobald du wieder online bist",
   "wardrobeDetailWearOccasionLabel": "Anlass",
   "wardrobeDetailWearNotesLabel": "Notizen",
   "wardrobeDetailWearRatingLabel": "Bewertung (1-5)",

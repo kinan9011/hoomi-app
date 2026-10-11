@@ -16,25 +16,25 @@ class RecipeIngredientRow extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final quantity = NumberFormat.decimalPattern(locale).format(
-      ingredient.quantity,
-    );
+    final quantity = NumberFormat.decimalPattern(
+      locale,
+    ).format(ingredient.quantity);
 
     final presentation = switch (ingredient.availabilityStatus) {
       'available' => (
-      color: colors.success,
-      icon: Icons.check_circle_outline_rounded,
-      label: l10n.recipeDetailIngredientAvailable,
+        color: colors.success,
+        icon: Icons.check_circle_outline_rounded,
+        label: l10n.recipeDetailIngredientAvailable,
       ),
       'partial' => (
-      color: colors.warning,
-      icon: Icons.timelapse_rounded,
-      label: l10n.recipeDetailIngredientPartial,
+        color: colors.warning,
+        icon: Icons.timelapse_rounded,
+        label: l10n.recipeDetailIngredientPartial,
       ),
       _ => (
-      color: colors.danger,
-      icon: Icons.error_outline_rounded,
-      label: l10n.recipeDetailIngredientMissing,
+        color: colors.danger,
+        icon: Icons.error_outline_rounded,
+        label: l10n.recipeDetailIngredientMissing,
       ),
     };
 

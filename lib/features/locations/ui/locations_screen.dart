@@ -13,6 +13,7 @@ import '../models/location_models.dart';
 import 'widgets/catalog_chips.dart';
 import 'widgets/location_form_sheet.dart';
 import 'widgets/location_tree_section.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 enum _LocationMenuAction { expandAll, collapseAll, openTags }
 
@@ -73,6 +74,7 @@ class _LocationsScreenState extends ConsumerState<LocationsScreen> {
 
     if (showFullScreenLoading) {
       return Scaffold(
+        appBar: AppBar(leading: shellLeading(context)),
         body: SafeArea(
           child: LoadingView(
             message: l10n.locationsLoading,
@@ -88,6 +90,7 @@ class _LocationsScreenState extends ConsumerState<LocationsScreen> {
 
     if (showFullScreenError) {
       return Scaffold(
+        appBar: AppBar(leading: shellLeading(context)),
         body: SafeArea(
           child: ErrorView(
             message: l10n.locationsLoadErrorFull,
@@ -131,6 +134,7 @@ class _LocationsScreenState extends ConsumerState<LocationsScreen> {
                 slivers: [
                   SliverAppBar(
                     pinned: true,
+                    leading: shellLeading(context),
                     backgroundColor: colors.surface,
                     surfaceTintColor: Colors.transparent,
                     elevation: 0,

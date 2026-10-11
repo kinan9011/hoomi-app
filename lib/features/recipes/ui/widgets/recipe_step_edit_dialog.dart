@@ -125,7 +125,7 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
   bool _hasInstructionContent() {
     return _bodyController.text.trim().isNotEmpty ||
         _subStepControllers.any(
-              (controller) => controller.text.trim().isNotEmpty,
+          (controller) => controller.text.trim().isNotEmpty,
         );
   }
 
@@ -151,14 +151,9 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
     if (values.isEmpty) return null;
     return [
       for (var index = 0; index < values.length; index++)
-        SubStepData(
-          text: values[index],
-          durationMinutes: 0,
-          position: index,
-        ),
+        SubStepData(text: values[index], durationMinutes: 0, position: index),
     ];
   }
-
 
   int? _parseDuration() {
     final raw = _durationController.text.trim();
@@ -316,9 +311,9 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
     return AlertDialog(
       title: Text(
         _isEdit ? l10n.recipeStepEditTitle : l10n.recipeStepAddTitle,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.w700,
-        ),
+        style: Theme.of(
+          context,
+        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
       ),
       contentPadding: const EdgeInsetsDirectional.fromSTEB(
         HoomiSpacing.lg,
@@ -386,10 +381,10 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
                     Expanded(
                       child: Text(
                         l10n.recipeStepSubStepsTitle,
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleSmall
-                            ?.copyWith(fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onPrimary),
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
                       ),
                     ),
                     TextButton.icon(
@@ -399,9 +394,7 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
                     ),
                   ],
                 ),
-                for (var index = 0;
-                index < _subStepControllers.length;
-                index++)
+                for (var index = 0; index < _subStepControllers.length; index++)
                   Padding(
                     padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
                     child: Row(
@@ -411,8 +404,8 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
                           child: TextFormField(
                             controller: _subStepControllers[index],
                             enabled: !_submitting,
-                            textInputAction: index ==
-                                _subStepControllers.length - 1
+                            textInputAction:
+                                index == _subStepControllers.length - 1
                                 ? TextInputAction.done
                                 : TextInputAction.next,
                             decoration: InputDecoration(
@@ -459,9 +452,9 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
                           : _uploadPhoto,
                       icon: _uploading
                           ? const SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
                           : const Icon(Icons.upload_outlined),
                       label: Text(l10n.recipeStepUploadPhoto),
                     ),
@@ -493,9 +486,9 @@ class _RecipeStepEditDialogState extends ConsumerState<RecipeStepEditDialog> {
           onPressed: _submitting ? null : _save,
           child: _submitting
               ? const SizedBox.square(
-            dimension: 20,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          )
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
               : Text(_isEdit ? l10n.recipeStepSave : l10n.recipeStepAdd),
         ),
       ],

@@ -86,6 +86,11 @@ abstract final class Env {
   static const bool enableAdminPanel = true;
   static const bool enableSelfHost = true;
 
+  // ponytail: app is free for now — false unlocks every tier, skips the
+  // subscription-status fetch (no offline "unable to verify access") and
+  // hides paywall entry points. Flip to true to bring the paywall back.
+  static const bool paymentsEnabled = false;
+
   // ponytail: dev-only bypass for premium gates (stats lock, route guards,
   // SubscriptionGuard). Const-folded at compile time → always false in release.
   // Activate: flutter run --dart-define=DEV_UNLOCK_ALL=true

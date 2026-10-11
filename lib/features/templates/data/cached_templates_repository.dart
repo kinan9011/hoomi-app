@@ -243,14 +243,13 @@ class CachedTemplatesRepository implements TemplatesRepository {
     _pendingSyncRegistry?.markPending(clientId);
     _fireLocalMutation(groupId, OutboxOperation.create, clientId);
 
-    final result = await _inner.createTemplate(
-      request,
-      cancelToken: cancelToken,
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.createTemplate(request, cancelToken: cancelToken),
     );
     if (groupId != null) {
       await _writeEntry(groupId, result);
     }
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -276,15 +275,13 @@ class CachedTemplatesRepository implements TemplatesRepository {
     _pendingSyncRegistry?.markPending(id);
     _fireLocalMutation(groupId, OutboxOperation.update, id);
 
-    final result = await _inner.updateTemplate(
-      id,
-      request,
-      cancelToken: cancelToken,
+    final result = await outbox.dispatch(
+      record,
+      () => _inner.updateTemplate(id, request, cancelToken: cancelToken),
     );
     if (groupId != null) {
       await _writeEntry(groupId, result);
     }
-    await outbox.markSynced(record.id);
     return result;
   }
 
@@ -311,8 +308,10 @@ class CachedTemplatesRepository implements TemplatesRepository {
     _pendingSyncRegistry?.clear(id);
     _fireLocalMutation(groupId, OutboxOperation.delete, id);
 
-    await _inner.deleteTemplate(id, cancelToken: cancelToken);
-    await outbox.markSynced(record.id);
+    await outbox.dispatch(
+      record,
+      () => _inner.deleteTemplate(id, cancelToken: cancelToken),
+    );
   }
 
   // ─── Sub-resource methods (pass through) ────────────────────────────

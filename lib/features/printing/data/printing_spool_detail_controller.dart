@@ -202,9 +202,7 @@ class PrintingSpoolDetailController
     if (delta < 0) {
       state = state.copyWith(
         mutationStatus: PrintingMutationStatus.failure,
-        error: Exception(
-          'Cannot restore weight via consumption endpoint.',
-        ),
+        error: Exception('Cannot restore weight via consumption endpoint.'),
       );
       return;
     }

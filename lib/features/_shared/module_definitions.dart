@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/routing/generated/manifest.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/env.dart';
 
 /// Canonical module taxonomy for the Hoomi Go app.
 ///
@@ -43,6 +44,7 @@ enum HoomiModule {
   /// Derived from the generated manifest instead of hardcoded so it can
   /// never drift from `manifest.yaml`.
   bool get isPremium =>
+      Env.paymentsEnabled &&
       routeManifest.any((s) => s.path == rootRoute && s.premium);
 
   /// Landing route for the module.

@@ -145,10 +145,7 @@ class _ExpensesExchangeRatesScreenState
     }
 
     if (showPullToRefresh) {
-      body = RefreshIndicator(
-        onRefresh: _onRefresh,
-        child: body,
-      );
+      body = RefreshIndicator(onRefresh: _onRefresh, child: body);
     }
 
     return Scaffold(
@@ -390,9 +387,7 @@ class _HistoryCard extends ConsumerWidget {
               ExchangeRateHistoryStatus.error => ErrorView(
                 message: l10n.expensesExchangeRateLoadError,
                 onRetry: () => ref
-                    .read(
-                      exchangeRateHistoryControllerProvider(query).notifier,
-                    )
+                    .read(exchangeRateHistoryControllerProvider(query).notifier)
                     .load(),
               ),
               ExchangeRateHistoryStatus.loaded =>

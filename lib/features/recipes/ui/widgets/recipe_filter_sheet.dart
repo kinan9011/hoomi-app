@@ -128,12 +128,12 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final rawAvailableHeight = mediaQuery.size.height -
+    final rawAvailableHeight =
+        mediaQuery.size.height -
         mediaQuery.viewInsets.bottom -
         mediaQuery.padding.top -
         HoomiSpacing.lg;
-    final availableHeight =
-    rawAvailableHeight > 0 ? rawAvailableHeight : 0.0;
+    final availableHeight = rawAvailableHeight > 0 ? rawAvailableHeight : 0.0;
     final sheetHeight = availableHeight < 760.0 ? availableHeight : 760.0;
 
     return SafeArea(
@@ -160,7 +160,7 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
               Expanded(
                 child: ListView(
                   keyboardDismissBehavior:
-                  ScrollViewKeyboardDismissBehavior.onDrag,
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
                   children: [
                     _SectionLabel(text: l10n.recipeListFilterCategory),
@@ -217,9 +217,9 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
                     _buildTags(context, l10n),
                     const SizedBox(height: HoomiSpacing.lg),
                     Material(
-                      color: Theme.of(context)
-                          .extension<HoomiColors>()!
-                          .surfaceAlt,
+                      color: Theme.of(
+                        context,
+                      ).extension<HoomiColors>()!.surfaceAlt,
                       borderRadius: BorderRadius.circular(
                         HoomiSpacing.radiusMd,
                       ),
@@ -230,8 +230,8 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
                         onChanged: _applying
                             ? null
                             : (value) {
-                          setState(() => _favoritesOnly = value);
-                        },
+                                setState(() => _favoritesOnly = value);
+                              },
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
                             HoomiSpacing.radiusMd,
@@ -255,10 +255,7 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
     );
   }
 
-  Widget _buildCategoryField(
-      BuildContext context,
-      AppLocalizations l10n,
-      ) {
+  Widget _buildCategoryField(BuildContext context, AppLocalizations l10n) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     if (_categoriesLoading) {
@@ -359,14 +356,14 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
             onSelected: _applying
                 ? null
                 : (selected) {
-              setState(() {
-                if (selected) {
-                  _selectedTagIds.add(tag.id);
-                } else {
-                  _selectedTagIds.remove(tag.id);
-                }
-              });
-            },
+                    setState(() {
+                      if (selected) {
+                        _selectedTagIds.add(tag.id);
+                      } else {
+                        _selectedTagIds.remove(tag.id);
+                      }
+                    });
+                  },
           ),
       ],
     );
@@ -385,19 +382,19 @@ class _RecipeFilterSheetState extends ConsumerState<RecipeFilterSheet> {
           onPressed: _applying ? null : _apply,
           child: _applying
               ? Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox.square(
-                dimension: 18,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  semanticsLabel: l10n.recipeListFilterApplying,
-                ),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Flexible(child: Text(l10n.recipeListFilterApplying)),
-            ],
-          )
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        semanticsLabel: l10n.recipeListFilterApplying,
+                      ),
+                    ),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    Flexible(child: Text(l10n.recipeListFilterApplying)),
+                  ],
+                )
               : Text(l10n.recipeListFilterApply),
         );
 
@@ -536,7 +533,8 @@ class _LoadFailure extends StatelessWidget {
         padding: const EdgeInsets.all(HoomiSpacing.sm),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final stackAction = constraints.maxWidth < 420 ||
+            final stackAction =
+                constraints.maxWidth < 420 ||
                 MediaQuery.textScalerOf(context).scale(1) > 1.3;
             final messageRow = Row(
               crossAxisAlignment: CrossAxisAlignment.start,

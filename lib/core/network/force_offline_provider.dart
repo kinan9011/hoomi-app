@@ -37,9 +37,9 @@ class ForceOfflineNotifier extends StateNotifier<bool> {
 /// Riverpod provider for the force-offline override.
 ///
 /// Requires [sharedPreferencesProvider] to be overridden (done in main.dart).
-final forceOfflineProvider = StateNotifierProvider<ForceOfflineNotifier, bool>(
-  (ref) {
-    final prefs = ref.watch(sharedPreferencesProvider);
-    return ForceOfflineNotifier(prefs);
-  },
-);
+final forceOfflineProvider = StateNotifierProvider<ForceOfflineNotifier, bool>((
+  ref,
+) {
+  final prefs = ref.watch(sharedPreferencesProvider);
+  return ForceOfflineNotifier(prefs);
+});

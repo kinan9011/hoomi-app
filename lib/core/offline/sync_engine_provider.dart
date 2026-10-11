@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/items/data/items_repository.dart';
@@ -52,6 +54,16 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
       wasOnline: prev?.valueOrNull ?? false,
       isOnline: next.valueOrNull ?? false,
     );
+  });
+
+  // Switching group exposes that group's pending rows (the outbox is
+  // group-scoped) — push them right away instead of on the next flip.
+  ref.listen<int?>(outboxActiveGroupIdProvider, (prev, next) {
+    if (next != null &&
+        next != prev &&
+        ref.read(onlineStatusProvider).valueOrNull == true) {
+      unawaited(engine.flushOutbox());
+    }
   });
 
   // A fresh app launch that is already online still needs to flush any

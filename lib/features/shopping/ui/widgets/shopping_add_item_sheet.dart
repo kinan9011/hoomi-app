@@ -92,9 +92,9 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
     final estimatedPrice = priceRaw.isEmpty
         ? null
         : parseShoppingMajorAmountToMinorUnits(
-      priceRaw,
-      Localizations.localeOf(context),
-    );
+            priceRaw,
+            Localizations.localeOf(context),
+          );
     final notifier = ref.read(
       shoppingDetailControllerProvider(widget.listId).notifier,
     );
@@ -163,9 +163,9 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -247,7 +247,7 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
                           labelText: l10n.shoppingUnitLabel,
                         ),
                         validator: (value) =>
-                        value == null || value.trim().isEmpty
+                            value == null || value.trim().isEmpty
                             ? l10n.shoppingUnitRequired
                             : null,
                       );
@@ -290,10 +290,10 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
                     onChanged: _submitting
                         ? null
                         : (value) {
-                      if (value != null) {
-                        setState(() => _selectedCategory = value);
-                      }
-                    },
+                            if (value != null) {
+                              setState(() => _selectedCategory = value);
+                            }
+                          },
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                   TextFormField(
@@ -360,14 +360,14 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
                               onSelected: _submitting
                                   ? null
                                   : (selected) {
-                                setState(() {
-                                  if (selected) {
-                                    _selectedStoreIds.add(store.id);
-                                  } else {
-                                    _selectedStoreIds.remove(store.id);
-                                  }
-                                });
-                              },
+                                      setState(() {
+                                        if (selected) {
+                                          _selectedStoreIds.add(store.id);
+                                        } else {
+                                          _selectedStoreIds.remove(store.id);
+                                        }
+                                      });
+                                    },
                             ),
                         ],
                       );
@@ -375,13 +375,10 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
                     loading: () => const LinearProgressIndicator(),
                     error: (_, __) => Row(
                       children: [
-                        Expanded(
-                          child: Text(l10n.shoppingStoresLoadFailure),
-                        ),
+                        Expanded(child: Text(l10n.shoppingStoresLoadFailure)),
                         TextButton(
-                          onPressed: () => ref.invalidate(
-                            _addItemStoresProvider,
-                          ),
+                          onPressed: () =>
+                              ref.invalidate(_addItemStoresProvider),
                           child: Text(l10n.shoppingRetry),
                         ),
                       ],
@@ -403,16 +400,16 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
                         onPressed: _submitting ? null : _submit,
                         icon: _submitting
                             ? const SizedBox.square(
-                          dimension: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
-                        )
-                            : Icon(_isEditing ? Icons.save_outlined : Icons.add),
+                                dimension: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Icon(
+                                _isEditing ? Icons.save_outlined : Icons.add,
+                              ),
                         label: Text(
-                          _isEditing
-                              ? l10n.shoppingSave
-                              : l10n.shoppingAddItem,
+                          _isEditing ? l10n.shoppingSave : l10n.shoppingAddItem,
                         ),
                       ),
                     ],
@@ -427,6 +424,8 @@ class _ShoppingAddItemSheetState extends ConsumerState<ShoppingAddItemSheet> {
   }
 }
 
-final _addItemStoresProvider = FutureProvider.autoDispose<List<StoreOut>>((ref) {
+final _addItemStoresProvider = FutureProvider.autoDispose<List<StoreOut>>((
+  ref,
+) {
   return ref.read(shoppingRepositoryProvider).fetchStores();
 });

@@ -87,3 +87,15 @@ String userErrorMessage(Object error, String fallback) =>
     error is AppException && error.message.isNotEmpty
     ? error.message
     : fallback;
+
+/// A mutation could not reach the server and was saved to the offline
+/// outbox instead; `SyncEngine` replays it once the connection is back.
+/// Carries a user-facing [message] so `error is AppException ? error.message`
+/// call sites surface it verbatim instead of a generic failure.
+class QueuedOfflineException extends AppException {
+  const QueuedOfflineException({
+    super.message =
+        'No connection — this change is saved and will sync automatically.',
+    super.code = 'queued_offline',
+  });
+}

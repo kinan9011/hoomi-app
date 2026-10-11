@@ -20,6 +20,7 @@ import 'core/theme/appearance_notifier.dart';
 import 'l10n/app_localizations.dart';
 import 'core/theme/app_theme.dart';
 import 'core/network/network_banner.dart';
+import 'core/env.dart';
 
 class HoomiApp extends ConsumerStatefulWidget {
   const HoomiApp({super.key});
@@ -54,6 +55,7 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
   }
 
   Future<void> _initializePayments() async {
+    if (!Env.paymentsEnabled) return;
     final notifier = ref.read(subscriptionStatusNotifierProvider.notifier);
     _paymentRepository.initIAP(notifier);
   }

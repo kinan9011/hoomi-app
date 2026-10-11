@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -33,6 +34,7 @@ class ItemFormScreen extends ConsumerWidget {
 
     if (state.status == ItemFormStatus.loading) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: LoadingView(
             message: l10n.itemFormLoading,
@@ -46,6 +48,7 @@ class ItemFormScreen extends ConsumerWidget {
         state.isEditMode &&
         state.itemId == null) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: ErrorView(
             message: l10n.itemFormLoadError,
@@ -187,6 +190,12 @@ class ItemFormScreen extends ConsumerWidget {
 
       final savedItemId = postState.savedItemId;
       if (savedItemId == null) return;
+
+      if (postState.error is QueuedOfflineException) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.savedOfflineWillSync)));
+      }
 
       await ref
           .read(itemsControllerProvider.notifier)

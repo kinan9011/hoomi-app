@@ -31,9 +31,9 @@ class ShoppingTripItemRow extends StatelessWidget {
     final colors = theme.extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final localizedQuantity = NumberFormat.decimalPattern(locale).format(
-      quantity,
-    );
+    final localizedQuantity = NumberFormat.decimalPattern(
+      locale,
+    ).format(quantity);
     final quantityLabel = l10n.shoppingTripItemQuantity(
       localizedQuantity,
       l10n.foodUnitName(unit),
@@ -81,17 +81,17 @@ class ShoppingTripItemRow extends StatelessWidget {
                         child: Center(
                           child: isUpdating
                               ? const SizedBox.square(
-                            dimension: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                            ),
-                          )
+                                  dimension: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
                               : Checkbox(
-                            value: checked,
-                            onChanged: isEnabled
-                                ? (_) => onToggle()
-                                : null,
-                          ),
+                                  value: checked,
+                                  onChanged: isEnabled
+                                      ? (_) => onToggle()
+                                      : null,
+                                ),
                         ),
                       ),
                       const SizedBox(width: HoomiSpacing.sm),
@@ -107,9 +107,7 @@ class ShoppingTripItemRow extends StatelessWidget {
                                 decoration: checked
                                     ? TextDecoration.lineThrough
                                     : null,
-                                color: checked
-                                    ? colors.inkMuted
-                                    : colors.ink,
+                                color: checked ? colors.inkMuted : colors.ink,
                               ),
                             ),
                             if (quantity > 0) ...[
@@ -117,8 +115,7 @@ class ShoppingTripItemRow extends StatelessWidget {
                               Text(
                                 quantityLabel,
                                 style: theme.textTheme.bodyMedium?.copyWith(
-                                  color:
-                                  theme.colorScheme.onSurfaceVariant,
+                                  color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             ],

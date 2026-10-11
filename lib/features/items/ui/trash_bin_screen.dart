@@ -6,6 +6,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../data/trash_bin_controller.dart';
 import '../models/item_models.dart';
+import '../../../core/routing/adaptive_shell.dart';
 
 class TrashBinScreen extends ConsumerWidget {
   const TrashBinScreen({super.key});
@@ -19,7 +20,10 @@ class TrashBinScreen extends ConsumerWidget {
     final notifier = ref.read(trashBinControllerProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.trashTitle)),
+      appBar: AppBar(
+        leading: shellLeading(context),
+        title: Text(l10n.trashTitle),
+      ),
       body: SafeArea(
         child: Column(
           children: [

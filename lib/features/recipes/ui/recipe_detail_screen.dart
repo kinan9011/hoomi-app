@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/routing/app_router.dart';
@@ -73,13 +74,20 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
 
       if (next == RecipeMutationStatus.success) {
         final messenger = ScaffoldMessenger.of(context);
+        final queued = ref.read(provider).deleteError is QueuedOfflineException;
         controller.clearDeleteFeedback();
         if (!context.mounted) return;
         context.pop();
         messenger
           ..clearSnackBars()
           ..showSnackBar(
-            SnackBar(content: Text(l10n.recipeDetailDeletedSuccess)),
+            SnackBar(
+              content: Text(
+                queued
+                    ? l10n.savedOfflineWillSync
+                    : l10n.recipeDetailDeletedSuccess,
+              ),
+            ),
           );
       } else if (next == RecipeMutationStatus.failure) {
         controller.clearDeleteFeedback();
@@ -1329,6 +1337,16 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
         ..showSnackBar(
           SnackBar(content: Text(l10n.recipeDetailNotesSaveSuccess)),
         );
+    } on QueuedOfflineException {
+      if (!mounted || !context.mounted) return;
+      setState(() {
+        _savingNotes = false;
+        _editingNotes = false;
+        _notesDraft = const [];
+      });
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(l10n.savedOfflineWillSync)));
     } catch (_) {
       if (!mounted) return;
       setState(() => _savingNotes = false);

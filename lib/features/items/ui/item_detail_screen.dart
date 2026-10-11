@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/routing/generated/manifest.dart';
 import '../../../core/permissions/auth_user_permissions.dart';
 import '../../auth/auth_controller.dart';
@@ -98,6 +99,7 @@ class ItemDetailScreen extends ConsumerWidget {
 
     if (state.status == ItemDetailStatus.loading && state.detail == null) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: LoadingView(
             message: l10n.itemDetailLoading,
@@ -109,6 +111,7 @@ class ItemDetailScreen extends ConsumerWidget {
 
     if (state.status == ItemDetailStatus.notFound && state.detail == null) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: Center(
             child: EmptyStateView(
@@ -127,6 +130,7 @@ class ItemDetailScreen extends ConsumerWidget {
 
     if (state.status == ItemDetailStatus.failure && state.detail == null) {
       return Scaffold(
+        appBar: AppBar(),
         body: SafeArea(
           child: ErrorView(
             message: l10n.itemDetailLoadError,
@@ -249,17 +253,21 @@ class ItemDetailScreen extends ConsumerWidget {
                             onConfirm: () async {
                               await controller.deleteItem();
                               if (!context.mounted) return;
+                              final deleteState = ref.read(
+                                itemDetailControllerProvider(itemId),
+                              );
                               final ok =
-                                  ref
-                                      .read(
-                                        itemDetailControllerProvider(itemId),
-                                      )
-                                      .deleteStatus ==
+                                  deleteState.deleteStatus ==
                                   ItemDeleteStatus.success;
+                              final queued =
+                                  deleteState.deleteError
+                                      is QueuedOfflineException;
                               messenger.showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    ok
+                                    queued
+                                        ? l10n.savedOfflineWillSync
+                                        : ok
                                         ? l10n.deleteItemSuccess
                                         : l10n.deleteItemError,
                                   ),

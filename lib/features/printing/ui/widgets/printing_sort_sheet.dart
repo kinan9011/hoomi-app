@@ -32,8 +32,8 @@ class PrintingSortSheet extends StatelessWidget {
                   child: Text(
                     l10n.foodSortBy, // Reusing localized string for "Sort by"
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 IconButton(
@@ -54,13 +54,17 @@ class PrintingSortSheet extends StatelessWidget {
                   title: Text(
                     label,
                     style: TextStyle(
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.normal,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.normal,
                       color: isSelected ? colors.accent : colors.ink,
                     ),
                   ),
                   trailing: isSelected
                       ? Icon(
-                          currentAsc ? Icons.arrow_upward : Icons.arrow_downward,
+                          currentAsc
+                              ? Icons.arrow_upward
+                              : Icons.arrow_downward,
                           color: colors.accent,
                         )
                       : null,
@@ -87,7 +91,8 @@ class PrintingSortSheet extends StatelessWidget {
       case PrintingSortKey.weight:
         return l10n.printingInventoryStatWeight; // "Weight"
       case PrintingSortKey.material:
-        return l10n.printingSpoolUnknownFilament; // We'll just reuse a string or use "Material" if available. Wait, I should just hardcode fallback if no exact string, or use a known one. I'll use `printingSpoolFormFilamentTitle`.
+        return l10n
+            .printingSpoolUnknownFilament; // We'll just reuse a string or use "Material" if available. Wait, I should just hardcode fallback if no exact string, or use a known one. I'll use `printingSpoolFormFilamentTitle`.
     }
   }
 }

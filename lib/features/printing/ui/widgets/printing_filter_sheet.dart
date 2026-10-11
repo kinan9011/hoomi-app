@@ -15,7 +15,8 @@ class PrintingFilterSheet extends StatefulWidget {
 
   final PrintingFilterType initialType;
   final PrintingStockFilter initialStock;
-  final void Function(PrintingFilterType type, PrintingStockFilter stock) onApply;
+  final void Function(PrintingFilterType type, PrintingStockFilter stock)
+  onApply;
 
   @override
   State<PrintingFilterSheet> createState() => _PrintingFilterSheetState();
@@ -54,8 +55,8 @@ class _PrintingFilterSheetState extends State<PrintingFilterSheet> {
                     child: Text(
                       l10n.foodFilterItemsTooltip, // "Filters"
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                   IconButton(
@@ -75,9 +76,9 @@ class _PrintingFilterSheetState extends State<PrintingFilterSheet> {
                     Text(
                       l10n.printingFilamentType, // "Type"
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            color: colors.inkMuted,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        color: colors.inkMuted,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: HoomiSpacing.sm),
                     Wrap(
@@ -98,9 +99,9 @@ class _PrintingFilterSheetState extends State<PrintingFilterSheet> {
                     Text(
                       l10n.printingInventoryStatLow, // "Low stock"
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            color: colors.inkMuted,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        color: colors.inkMuted,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: HoomiSpacing.sm),
                     Wrap(

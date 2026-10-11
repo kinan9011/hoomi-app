@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/env.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/_shared/module_card.dart';
 import 'package:hoomi_app/features/_shared/module_definitions.dart';
@@ -50,7 +51,10 @@ void main() {
   ) async {
     await tester.pumpWidget(_wrap(HoomiModule.wardrobe));
     await tester.pump();
-    expect(find.byIcon(Icons.lock_outline), findsOneWidget);
+    expect(
+      find.byIcon(Icons.lock_outline),
+      Env.paymentsEnabled ? findsOneWidget : findsNothing,
+    );
 
     await tester.pumpWidget(_wrap(HoomiModule.maintenance));
     await tester.pump();

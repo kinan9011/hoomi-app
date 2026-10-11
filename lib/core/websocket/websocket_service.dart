@@ -11,6 +11,7 @@ import '../logging/logs.dart';
 import '../api/dio_provider.dart';
 import '../api/server_config_provider.dart';
 import '../env.dart';
+import '../network/connectivity_service.dart';
 import '../utils/backoff.dart';
 import 'websocket_event.dart';
 
@@ -217,6 +218,12 @@ final webSocketServiceProvider = Provider.autoDispose<WebSocketService>((ref) {
 
   if (token != null && token.isNotEmpty) {
     service.connect();
+    // Network back: reconnect now instead of sitting out the backoff timer.
+    ref.listen<AsyncValue<bool>>(onlineStatusProvider, (prev, next) {
+      if (prev?.valueOrNull == false && next.valueOrNull == true) {
+        service.manualReconnect();
+      }
+    });
   }
 
   ref.onDispose(() => service.dispose());

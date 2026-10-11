@@ -244,6 +244,7 @@ void main() {
         tester,
         screenBuilder: () => const DashboardScreen(),
         overrides: overrides,
+        settle: false,
       );
     },
   );
@@ -294,6 +295,7 @@ void main() {
         tester,
         screenBuilder: () => const DashboardScreen(),
         overrides: overrides,
+        settle: false,
         width: 390,
         locale: kMatrixLocaleEn,
       );

@@ -48,16 +48,17 @@ class CategoryListState {
 // matching accountListControllerProvider / clustersListControllerProvider /
 // envelopesListControllerProvider.
 final categoryListControllerProvider =
-    StateNotifierProvider.autoDispose<CategoryListController, CategoryListState>(
-      (ref) {
-        final cancelToken = CancelToken();
-        ref.onDispose(cancelToken.cancel);
-        return CategoryListController(
-          repository: ref.read(expensesRepositoryProvider),
-          cancelToken: cancelToken,
-        )..load();
-      },
-    );
+    StateNotifierProvider.autoDispose<
+      CategoryListController,
+      CategoryListState
+    >((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return CategoryListController(
+        repository: ref.read(expensesRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

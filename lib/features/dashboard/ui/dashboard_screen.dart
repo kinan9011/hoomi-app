@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -73,8 +74,21 @@ class DashboardScreen extends ConsumerWidget {
 
     // When fetch fails (e.g. user has no group / 404), show NoCollectionsScreen
     if (collectionState.groupInfo is AsyncError) {
-      return const Scaffold(
-        body: SafeArea(child: Center(child: NoCollectionsScreen())),
+      // 404 = genuinely no group; anything else (offline, 401, 5xx) is
+      // retryable, so don't strand the user on "no home".
+      final err = (collectionState.groupInfo as AsyncError).error;
+      final isNoGroup = err is NotFoundException;
+      return Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: NoCollectionsScreen(
+              onRetry: isNoGroup
+                  ? null
+                  : () =>
+                        ref.read(collectionControllerProvider.notifier).load(),
+            ),
+          ),
+        ),
       );
     }
 
@@ -196,8 +210,7 @@ class DashboardScreen extends ConsumerWidget {
                                         0,
                                     onRetry: controller.reloadStats,
                                     currency: currency,
-                                    onItemsTap: () =>
-                                        context.push(Routes.items_),
+                                    onItemsTap: () => context.go(Routes.items_),
                                     onValueTap: () => context.push(
                                       enabledModules.contains(
                                             HoomiModule.reports.id,
@@ -206,9 +219,9 @@ class DashboardScreen extends ConsumerWidget {
                                           : Routes.items_,
                                     ),
                                     onLocationsTap: () =>
-                                        context.push(Routes.locations_),
+                                        context.go(Routes.locations_),
                                     onMaintenanceTap: () =>
-                                        context.push(Routes.maintenance_),
+                                        context.go(Routes.maintenance_),
                                   ),
                                   SizedBox(height: density.gap),
                                   const GatedStatsSection(),

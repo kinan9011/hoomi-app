@@ -203,10 +203,7 @@ class ShoppingSSEService {
       // though the stream is live. Idempotent: if the server later pushes
       // its own connectionCount, the same value is simply reasserted.
       _controller.add(
-        ShoppingSSEEvent(
-          type: ShoppingSSEEventType.connectionCount,
-          count: 1,
-        ),
+        ShoppingSSEEvent(type: ShoppingSSEEventType.connectionCount, count: 1),
       );
 
       _subscription = response.data!.stream.cast<Uint8List>().listen(

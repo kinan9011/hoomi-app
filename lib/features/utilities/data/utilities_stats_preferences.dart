@@ -5,7 +5,9 @@ import '../../../core/api/server_config_provider.dart';
 import '../ui/utilities_stats_screen.dart'; // To access StatsPeriod
 import '../models/utilities_models.dart'; // To access StatsGranularity
 
-final utilitiesStatsPreferencesProvider = Provider<_UtilitiesStatsPreferences>((ref) {
+final utilitiesStatsPreferencesProvider = Provider<_UtilitiesStatsPreferences>((
+  ref,
+) {
   final prefs = ref.watch(sharedPreferencesProvider);
   return _UtilitiesStatsPreferences(prefs);
 });

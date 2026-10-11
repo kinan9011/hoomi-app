@@ -35,17 +35,24 @@ class WardrobeDashboardCard extends ConsumerWidget {
             children: [
               Icon(Icons.checkroom_outlined, color: colors.accent, size: 20),
               const SizedBox(width: HoomiSpacing.xs),
-              Text(
-                l10n.wardrobeModule,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+              Expanded(
+                child: Text(
+                  l10n.wardrobeModule,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
-              const Spacer(),
-              TextButton(
-                onPressed: () => context.push(Routes.wardrobeToday_),
-                child: Text(l10n.wardrobeDetailLogWearAction),
+              Flexible(
+                child: TextButton(
+                  onPressed: () => context.push(Routes.wardrobeToday_),
+                  child: Text(
+                    l10n.wardrobeDetailLogWearAction,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ),
             ],
           ),
